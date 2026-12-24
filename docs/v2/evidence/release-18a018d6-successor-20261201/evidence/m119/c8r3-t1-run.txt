@@ -1,0 +1,1129 @@
+== m119-run c8r3-t1 2026-12-24T07:17:00Z workstation Office; T 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f; CAND-M 3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+[SHIP] scripts manifest sha256 0eacb74a434fc43cb966f7b825b0fa1df32390927f19e3df082a61d21a6ddf03 (16 entries); m119-host.sh sha256 79901506bee60cb8fe55e0cb9799187b18145962ffae78df87d186d71b4259c5
+[BUNDLE] refs: main=3c079f3a candm=3439bb3f : 423894269 bytes, sha256 87e35511ed0b1e5bb6b96a045b57fe611a5baa9daf61a0bb1d2bb35010216dda (made from git objects of T; the DEV checkout is not read)
+[WORKSPACE] streamanator:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z (mode 700; left in place; delete it after the run; every other path the run creates is printed below as 'CREATED')
+== m119-host 2026-12-24T07:18:11Z streamanator WS=/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z T=3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f port=55905 node v22.23.2 psql 16.16
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z (workspace, mode 700, made by m119-run.sh; everything below is inside it)
+PRE marker /mnt/ssd/afldb-offhost-prod/.verified-afldb_prod-20261222-022645.dump present (0 bytes, mode 664); it names the dump sha: no (informational: its format is the off-host jobs own')
+PRE dump /mnt/ssd/afldb-offhost-prod/afldb_prod-20261222-022645.dump sha256 99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11 (30049047 bytes); node_modules /mnt/ssd/afldb/workspaces/cand5-check-20261208/src/node_modules lock 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86 (hash printed in full); free 431G
+BUNDLE refs: main=3c079f3a candm=3439bb3f ; sha256 87e35511ed0b1e5bb6b96a045b57fe611a5baa9daf61a0bb1d2bb35010216dda
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co (private clone: HEAD = main = CAND-M, refs/remotes/origin/main = <T>)
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/pgt (git archive of CAND-M, no .env), /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk (row 5a's backups), /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/pg (the cluster, below), /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/dump (the dump copy, below)
+CLONE /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co HEAD 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch main; refs: refs/heads/main refs/remotes/origin/main 
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/candm-package-lock.json (CAND-M's package-lock.json, for the comparison)
+  lock packages: 553 vs 553; identical apart from the root engines: true; lockfileVersion 3/3
+M119REH PASS CAND-M's package-lock.json is b00efd0c (b00efd0cd7ad6abd) and the retained node_modules' lock is 984b4422 (984b44221f8f7256); apart from the root engines entry they hold the same 553 package entries
+M119REH PASS CAND-M's package-lock.json hashes to the pinned b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/dump (mode 700) and its copy /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/dump/afldb_prod-20261222-022645.dump (30049047 bytes, sha256 99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11 verified; the original /mnt/ssd/afldb-offhost-prod/afldb_prod-20261222-022645.dump was only read and still hashes to the same value)
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/pg (the isolated cluster: data directory and logs; stopped, not removed, at the end)
+CLUSTER isolated-pg init/start/roles/create-db afldb_v2_m119_test on 127.0.0.1:55905: OK
+  restore isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55905); running node
+  restore pg_restore exit=0 seconds=215 stderrLines=0
+ENV /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co/.env mode 600, 2 lines, keys: AFLDB_OWNER_DATABASE_URL AFLDB_BACKUP_DATABASE_URL (values not printed)
+M119REH PASS the migration 119 state block is byte-identical in r1-m119-migrate.sh and r1-p4-gate-promote.sh (cba99307740ed88b)
+-- 1. the checkout and the 118 state (F-006 baseline: read as afldb_backup in a read-only transaction)
+PASS checkout HEAD = CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310, git status exit 0, porcelain empty
+M119REH PASS r1_at_cand: the private clone is a clean CAND
+    | PASS 119_draftguru_gate_app_read.sql at CAND and in the checkout = pinned 506dc73e6136
+M119REH PASS m119_bytes: 119 at CAND and in the checkout = the pinned bytes
+M119REH PASS C8: the clone is the sitting shape after P2: HEAD = CAND-M, origin/main = <T> = PREP, no refs/remotes/r1-hold/*; CAND..<T> adds exactly 120_data_issue_adjudications.sql
+    |   finding|missing-base-migration|worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+    |   inventory|refs/remotes/origin/main|3|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+M119REH PASS C8 WITHOUT the bracket (the c23b finding, on the real-database harness): m119_inventory STOPs 'missing-base-migration ... 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main'
+    | ERROR: migration set is not safe to apply to target 'prod':
+    |   - worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+M119REH PASS   ... and the runner itself refuses to apply ('ERROR: migration set is not safe to apply to target', exit non-zero, before any write)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS C8 INSIDE the shipped bracket: BRACKET OPEN, the pinned delta PASS, m119_inventory PASS with base origin/main = CAND-M, then the bracket closed
+M119REH PASS   ... the refs are restored (origin/main = <T>, no r1-hold ref)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS the restored 22 Dec production state classifies as EXACTLY 118 (ledger 118, names digest e3ffb49e, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)
+M119REH PASS F-009 at the 118 state: the state line '  state namesdigest|e3ffb49e...' is read from the real restored dump, and equals the sha256 of CAND-M's 118 migration file names computed from git (118 names)
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/rename.sh (the F-009 ledger-row rename helper for the isolated cluster; it holds no credential)
+  rename isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55905); running bash
+M119REH PASS F-009 NEGATIVE at 118: the first ledger row renamed (001_foundations.sql -> 001_foundations.sql.mutant; the count 118 and the last name are unchanged)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|4500b422e85525f41a5a6c3bcf5f3fa998741e08685cf55ad049989be8760ae9
+  state ledgerdigest|9cd2c7684a00fa826b8f3291615e56a2f0b4b722d01b39083af89939a35dc128
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the mutant ledger classifies as OTHER (never 118): its namesdigest differs from e3ffb49e although ledger|118|<same head> holds
+M119REH PASS   ... and the mutant's state lines show ledger|118|118_fixtures_unconfirmed_participants.sql with a namesdigest that is not the 118 literal
+M119REH PASS   ... P4's m119_state 119 and the runner's 118 requirement both STOP on the mutant (m119_state 118 refuses: not exactly the 118 state)
+  rename isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55905); running bash
+M119REH PASS   ... the row renamed back
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... EXACTLY the 118 state again (the restored dump is as it was)
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | STOP the database is not the 119 state (it reads as '118'): RUNBOOK row 5a has not passed; nothing was changed
+M119REH PASS P4's m119_state 119 at the 118 state: STOP 'RUNBOOK row 5a has not passed' (P4 would not promote)
+    | STOP AFLDB_BACKUP_DATABASE_URL names afldb_backup@127.0.0.1:55905/afldb_v2_m119_test, not afldb_backup@127.0.0.1:55905/afldb_prod; nothing was read or changed
+M119REH PASS identity: with the shipped M_DB afldb_prod the fixture DSN is refused ('names afldb_backup@127.0.0.1:55905/afldb_v2_m119_test, not afldb_backup@127.0.0.1:55905/afldb_prod'), nothing read
+-- 2. F-001: the runner's ref inventory refuses before any write, and so does the runner itself
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-name|119_draftguru_gate_app_read.sql has different contents across relevant refs/worktrees: ref:refs/heads/fixture-collide, ref:refs/heads/main, ref:refs/remotes/origin/main, ref:refs/remotes/r1-hold/prep, worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS an unmerged ref carrying a DIFFERENT 119, inside the C8 bracket: m119_inventory STOPs (finding printed)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | ERROR: migration collision across relevant refs/worktrees:
+    |   - 119_draftguru_gate_app_read.sql has different contents across relevant refs/worktrees: ref:refs/heads/fixture-collide, ref:refs/heads/main, ref:refs/remotes/origin/main, ref:refs/remotes/r1-hold/prep, worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co
+    | Reserve a unique migration number/name before touching a shared database.
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... and the runner itself refuses to apply inside the bracket (exit non-zero AND its own 'ERROR: migration collision' text, so a broken helper cannot pass: B-04)
+M119REH PASS   ... the refs are restored after both
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the database is still EXACTLY the 118 state
+    | STOP the migration delta CAND..d5b335c67bff is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   A	src/db/migrations/121_fixture_extra.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8: PREP (= origin/main) carrying a 121 merged after C8: row 5a backup STOPs at the pinned delta ('is not exactly the one excluded migration', the A 121 line printed) before any state read, backup or ref change
+    | ERROR: migration set is not safe to apply to target 'prod':
+    |   - worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+    |   - worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is missing 121_fixture_extra.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+M119REH PASS   ... and without any bracket the runner itself refuses that origin/main (exit non-zero AND 'ERROR: migration set is not safe to apply': B-04)
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the database is still EXACTLY the 118 state
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS fixture refs removed: m119_inventory PASSes again inside the bracket, and the refs are restored
+M119REH PASS   ... refs
+-- 3. row 5a: apply needs this row's backup; backup mode; the hook; apply
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | STOP /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261208T000000Z is not a backup directory made by row 5a's backup mode (directly under /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk); nothing was changed
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS apply naming a backup directory that does not exist: STOP, nothing changed
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the 118 state
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | RECORD free space for the dump: 424G on /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk
+    |   backup ==> Backing up afldb_v2_m119_test to /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z/afldb_v2_m119_test-20261224-182351.dump
+    |   backup     wrote 29M in 10s
+    |   backup     archive readable, 1329 objects
+    |   backup     a dump is not proven until restored: tools/maintenance/restore-test.sh
+    |   backup ==> Pruning backups older than the newest 1000
+    |   backup ==> Done. 1 backup(s) of afldb_v2_m119_test retained in /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z
+    | M119 BACKUP DONE /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z afldb_v2_m119_test-20261224-182351.dump sha256 e5d4dec7f429c6ca891acdb5108b3df2341b0da2dda766e628ce7ea858938d64 ledger-digest 91c21e786ab9eab0 (the 118 state; nothing migrated)
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+    | M119 RESULT BACKUP PASS: next, in this sitting and within 60 minutes of the dump: row 5a apply <PREP> <HOLD_ID> <the directory above>
+M119REH PASS backup mode at the 118 state: M119 RESULT BACKUP PASS, one verified dump in a new directory, the ledger digest recorded
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+M119REH PASS   ... RECORD free-space line printed
+-- 3a. B-02: apply accepts only this row's backup (directly under the backup root, one <db>-*.dump that pg_restore lists)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | STOP /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/elsewhere/afldb-r1-m119-pre-20261224T072351Z is not a backup directory made by row 5a's backup mode (directly under /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk); nothing was changed
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a byte-identical copy of the real backup OUTSIDE the backup root: STOP 'directly under', before the status read
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | STOP the one file /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261208T000001Z/SHA256SUMS names is not a regular afldb_v2_m119_test-*.dump in that directory; nothing was changed
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a hand-made directory under the root: one file, a matching checksum line, the current ledger digest (the review's B-02 scenario): STOP 'is not a regular <db>-*.dump'
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | STOP pg_restore --list does not name dbname afldb_v2_m119_test in /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261208T000002Z/afldb_v2_m119_test-forged.dump: not this row's backup; nothing was changed
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a hand-made directory whose <db>-*.dump is not a dump: STOP at pg_restore --list
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the 118 state after the three refusals
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | PASS backup /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z/afldb_v2_m119_test-20261224-182351.dump under /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk verified (checksum, pg_restore --list names afldb_v2_m119_test), 0 min old (limit 60), taken at the current ledger (digest 91c21e786ab9eab0)
+    |   status-before AFLDB migrations -> prod (afldb_owner@127.0.0.1:55905/afldb_v2_m119_test)
+    |   status-before   119 migration file(s), 118 already applied
+    |   status-before 
+    |   status-before   PENDING  119_draftguru_gate_app_read.sql
+    |   status-before 
+    |   status-before 1 pending.
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS apply with a refusing hook (the lease re-check stand-in): STOP after the status read, before the write
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+  state db|afldb_v2_m119_test|on
+  state ledger|118|118_fixtures_unconfirmed_participants.sql
+  state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+  state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+  state checksum119|none
+  state registry|55|0
+  state appselect|false|false
+M119REH PASS   ... the 118 state (nothing written)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|118|118_fixtures_unconfirmed_participants.sql
+    |   state namesdigest|e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+    |   state ledgerdigest|91c21e786ab9eab0ffbac16b34fa9abd313a027ced60dd36d6823f17d4c43bbe
+    |   state checksum119|none
+    |   state registry|55|0
+    |   state appselect|false|false
+    | PASS the 118 state: ledger 118 (head 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c5), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either
+    | PASS backup /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z/afldb_v2_m119_test-20261224-182351.dump under /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk verified (checksum, pg_restore --list names afldb_v2_m119_test), 0 min old (limit 60), taken at the current ledger (digest 91c21e786ab9eab0)
+    |   status-before AFLDB migrations -> prod (afldb_owner@127.0.0.1:55905/afldb_v2_m119_test)
+    |   status-before   119 migration file(s), 118 already applied
+    |   status-before 
+    |   status-before   PENDING  119_draftguru_gate_app_read.sql
+    |   status-before 
+    |   status-before 1 pending.
+    |   migrate AFLDB migrations -> prod (afldb_owner@127.0.0.1:55905/afldb_v2_m119_test)
+    |   migrate   119 migration file(s), 118 already applied
+    |   migrate 
+    |   migrate   applying 119_draftguru_gate_app_read.sql ... ok (9 ms)
+    |   migrate 
+    |   migrate Applied 1 migration(s).
+    | PASS runner: 119_draftguru_gate_app_read.sql applied as afldb_owner, 0 pending
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, names digest e8692e64e522, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+    | M119 RESULT PASS ledger 118 -> 119, app_readable_tables 55 -> 57, afldb_app SELECT on player_link_resolutions and data_overrides (backup /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/bk/afldb-r1-m119-pre-20261224T072351Z)
+M119REH PASS apply: status names the owner target, exactly 119 pending, 'Applied 1 migration(s).', 0 pending, then the 119 state: M119 RESULT PASS
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS F-006: the 119 state (ledger 119 with the pinned checksum, registry 57 with both tables, afldb_app SELECT true on both) WITHOUT tools/db/privileges.ts
+M119REH PASS F-009 at the 119 state: '  state namesdigest|e8692e64...' is read from the real database after row 5a ran, and equals the sha256 of CAND-M's 119 migration file names computed from git (119 names)
+  rename isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55905); running bash
+M119REH PASS F-009 NEGATIVE at 119: the first ledger row renamed (the count 119 and the last name unchanged)
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|c467daa2244c7045d7381866739b0fd60512145fcfd068b9d047c61b78812484
+  state ledgerdigest|398ca51c9f4cb6353880baff385542013023de97838d11ef2e79ceeec83cb5f9
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... the mutant ledger classifies as OTHER (never 119) although ledger|119|<head>, the stored 119 checksum, registry 57|2 and appselect true|true all still hold
+M119REH PASS   ... and P4's m119_state 119 STOPs on it
+  rename isolated-pg: afldb_v2_m119_test verified (cluster afldb_v2_isolated, 127.0.0.1:55905); running bash
+M119REH PASS   ... the row renamed back
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... EXACTLY the 119 state again
+M119REH PASS   ... the state lines
+    | AFLDB migrations -> prod (afldb_owner@127.0.0.1:55905/afldb_v2_m119_test)
+    |   119 migration file(s), 119 already applied
+    | 
+    |   applied  001_foundations.sql
+    |   applied  002_core_entities.sql
+    |   applied  003_matches.sql
+    |   applied  004_player_match_stats.sql
+    |   applied  005_brownlow_awards.sql
+    |   applied  006_draft_relationships.sql
+    |   applied  007_derived_stats.sql
+    |   applied  008_search.sql
+    |   applied  009_fix_name_normalisation.sql
+    |   applied  010_import_role_truncate.sql
+    |   applied  011_import_role_sequences.sql
+    |   applied  012_clubs_deferrable_identity.sql
+    |   applied  013_drop_season_premier_fk.sql
+    |   applied  014_staging_schema.sql
+    |   applied  015_brownlow_grain_and_coverage.sql
+    |   applied  016_brownlow_grain_availability.sql
+    |   applied  017_club_organizations.sql
+    |   applied  018_player_birth_evidence.sql
+    |   applied  019_draft_persons.sql
+    |   applied  020_attendance_provenance.sql
+    |   applied  021_club_organizations_reloadable.sql
+    |   applied  022_match_result_integrity.sql
+    |   applied  023_auth_submissions.sql
+    |   applied  024_beta_join_requests.sql
+    |   applied  025_staging_aflw.sql
+    |   applied  026_aflw_read_model.sql
+    |   applied  027_aflw_read_model_fixes.sql
+    |   applied  028_totp_replay_guard.sql
+    |   applied  029_admin_roles.sql
+    |   applied  030_admin_invites.sql
+    |   applied  031_afldb_app_read_only_fix.sql
+    |   applied  032_auth_reads_matches_venues.sql
+    |   applied  033_contributor_role.sql
+    |   applied  034_site_settings.sql
+    |   applied  035_early_access_answers.sql
+    |   applied  036_unlimited_access_codes.sql
+    |   applied  037_site_media.sql
+    |   applied  038_site_media_not_public.sql
+    |   applied  039_app_read_is_fail_closed.sql
+    |   applied  040_password_reset.sql
+    |   applied  041_fk_indexes_and_dead_indexes.sql
+    |   applied  042_awards_natural_keys.sql
+    |   applied  043_submission_content_lookup.sql
+    |   applied  044_schema_integrity.sql
+    |   applied  045_import_write_is_fail_closed.sql
+    |   applied  046_nl_search_log.sql
+    |   applied  047_nl_search_log_observability.sql
+    |   applied  048_nl_search_log_jsonb_repair.sql
+    |   applied  049_nl_search_feedback.sql
+    |   applied  050_nl_search_fk_indexes.sql
+    |   applied  051_nl_search_run_tag.sql
+    |   applied  052_app_health_events.sql
+    |   applied  053_player_achievements.sql
+    |   applied  054_fix_player_achievement_comments.sql
+    |   applied  055_nl_search_log_achievement_grain.sql
+    |   applied  056_player_link_review.sql
+    |   applied  057_data_edits.sql
+    |   applied  058_data_edits_editor_entities.sql
+    |   applied  059_honour_team_member_identity.sql
+    |   applied  060_wikipedia_22_under_22_source.sql
+    |   applied  061_award_winner_sort_order.sql
+    |   applied  062_player_match_period_stats.sql
+    |   applied  063_external_current_match_sources.sql
+    |   applied  064_matches_external_provenance.sql
+    |   applied  065_career_frees_derived.sql
+    |   applied  066_atomic_audit_import_grants.sql
+    |   applied  067_player_link_match_candidates.sql
+    |   applied  068_import_reads_link_resolutions.sql
+    |   applied  069_draft_source_identity.sql
+    |   applied  070_import_reads_link_suggestions.sql
+    |   applied  071_audit_link_fk_indexes.sql
+    |   applied  072_dob_conflict_ownership.sql
+    |   applied  073_data_overrides.sql
+    |   applied  074_source_observation_spine.sql
+    |   applied  075_data_overrides_fk_index.sql
+    |   applied  076_afltables_settle_projections.sql
+    |   applied  077_afl_api_lineups.sql
+    |   applied  078_data_overrides_admin_write.sql
+    |   applied  079_nl_search_log_head_to_head_grain.sql
+    |   applied  080_external_grids.sql
+    |   applied  081_nl_search_telemetry_clear.sql
+    |   applied  082_auth_audit_log_jsonb_repair.sql
+    |   applied  083_canonical_auto_apply.sql
+    |   applied  084_round_type_wildcard_final.sql
+    |   applied  085_matches_is_finals_series.sql
+    |   applied  086_player_height_evidence.sql
+    |   applied  087_coaches.sql
+    |   applied  088_father_son_link_checks.sql
+    |   applied  089_after_siren_kicks.sql
+    |   applied  090_players_height_evidence_fk_index.sql
+    |   applied  091_access_code_delete.sql
+    |   applied  092_nl_search_log_coach_record_grain.sql
+    |   applied  093_nl_search_log_after_siren_grain.sql
+    |   applied  094_brownlow_admin_workflow.sql
+    |   applied  095_coach_admin_overrides.sql
+    |   applied  096_season_list_members.sql
+    |   applied  097_fixtures.sql
+    |   applied  098_club_leadership.sql
+    |   applied  099_normalise_unicode_whitespace.sql
+    |   applied  100_nl_search_log_family_grain.sql
+    |   applied  101_awards_honours_lifecycle.sql
+    |   applied  102_special_records_lifecycle.sql
+    |   applied  103_afl_api_match_projections.sql
+    |   applied  104_afl_api_identity_adjudications.sql
+    |   applied  105_prod_actor_lifecycle_assertion.sql
+    |   applied  106_afl_api_identity_corrected_action.sql
+    |   applied  107_canonical_applications_delete_audit.sql
+    |   applied  108_import_reads_data_edits.sql
+    |   applied  109_import_reads_player_match_period_stats.sql
+    |   applied  110_match_sheet_player_match_stats_authority.sql
+    |   applied  111_curated_award_proposals.sql
+    |   applied  112_derived_award_results.sql
+    |   applied  113_brownlow_eligibility_decisions.sql
+    |   applied  114_award_projections_and_curated_revisions.sql
+    |   applied  115_adjudication_supersession_fk_index.sql
+    |   applied  116_brownlow_correction_receipts.sql
+    |   applied  117_brownlow_provider_eligibility_unknown.sql
+    |   applied  118_fixtures_unconfirmed_participants.sql
+    |   applied  119_draftguru_gate_app_read.sql
+    | 
+    | 0 pending.
+M119REH PASS the runner's own --status: 0 pending
+-- 4. after row 5a: P4, a re-sit, a repeated apply
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, names digest e8692e64e522, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+M119REH PASS P4's m119_state 119: PASS the 119 state
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state (verified above)
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+    | M119 RESULT ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with row 5b, then P3
+M119REH PASS a re-sit's backup mode at the 119 state: M119 RESULT ALREADY APPLIED, no new backup directory
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | STOP the database is not exactly the 118 state (it reads as '119'): nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS apply at the 119 state: STOP 'not exactly the 118 state', nothing changed
+M119REH PASS   ... C8: the bracket closed, the refs restored, the RESULT line (if any) after the final PASS refs line
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... still the 119 state
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, names digest e8692e64e522, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+M119REH PASS verify mode's check (m119_state 119): PASS
+-- 5. B-01: main() in verify mode, operator form (bash -s -- verify < script), every psql call recorded by a PATH-first shim
+M119REH PASS fixtures: the undated copy differs from the shipped script in exactly 2 lines (identity, paths), the mutant in those and the 1 removed gate line, the dated copies in 3 lines (4/5/6/6 diff lines)
+M119REH PASS the shipped literal is SITTING_DATE='PENDING'
+    | == R1 M119 verify 2026-12-24T07:24:09Z
+    | STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+M119REH PASS SHIPPED bytes, undated, verify: exit 1 with 'STOP sitting date PENDING', no state line, and the database client was NOT invoked (0 psql calls)
+    | == R1 M119 verify 2026-12-24T07:24:09Z
+    | STOP sitting date PENDING: no sitting date or window is approved (owner input); nothing was read or changed
+M119REH PASS fixture-path copy, undated, verify: the same STOP, 0 psql calls
+    | == R1 M119 verify 2026-12-24T07:24:09Z
+    | STOP the read-only state query failed (psql); nothing was changed
+M119REH PASS CONTROL (the pre-fix behaviour: the same copy without the gate line): verify reaches the database client (1 psql call) and prints no sitting-date STOP, so the shim does detect a connection attempt
+    | == R1 M119 verify 2026-12-24T07:24:09Z
+    | STOP today is 2026-12-24 (Australia/Melbourne), not the approved sitting date 2026-01-01; nothing was read or changed
+M119REH PASS fixture dated another day (2026-01-01), verify: STOP 'today is ...', 0 psql calls
+    | == R1 M119 verify 2026-12-24T07:24:09Z
+    | PASS sitting date 2026-12-24 = today (Australia/Melbourne, AEDT)
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state: ledger 119 (head 119_draftguru_gate_app_read.sql, names digest e8692e64e522, stored checksum 506dc73e6136), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both
+    | M119 RESULT VERIFIED: the 119 state, read-only; nothing was changed
+M119REH PASS VALID PATH: fixture dated today (2026-12-24), verify, the real psql against the isolated database at the 119 state: 'PASS sitting date', 'PASS the 119 state', 'M119 RESULT VERIFIED', exit 0
+M119REH PASS   ... the sitting-date PASS precedes the first state line
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... still the 119 state
+-- 6. C8 fix A-prime: the delta pin, the widened collision set, attempts to include 120, interrupted brackets, mid-row fetches, r1-ready input 8
+M119REH PASS the pins: 120_data_issue_adjudications.sql at <T> is blob db11d48da3a8aecf12cda86f2fc5fe796e320131 with the pinned sha256; the historic contents at b2677109 / 15435116 are blobs 2c7ab702 / c8abe4d3; both commits are ancestors of <T> and not of CAND-M
+-- 6a. the delta pin (r1_excluded) and the bracket's refusal to open
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+M119REH PASS POSITIVE: CAND..<T> is exactly A 120_data_issue_adjudications.sql with the pinned blob and sha256: r1_excluded PASS
+    | STOP the migration delta CAND..15acffc92c00 is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   A	src/db/migrations/121_c8_fixture.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8 delta pin, a synthetic 121 on PREP (merged to main after C8): r1_excluded STOPs ('A	src/db/migrations/121_c8_fixture.sql')
+    | STOP the migration delta CAND..15acffc92c00 is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   A	src/db/migrations/121_c8_fixture.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP the migration delta CAND..ead8f68c04ce is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   (empty)
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8 delta pin, the excluded 120 missing from PREP: r1_excluded STOPs ('(empty)')
+    | STOP the migration delta CAND..ead8f68c04ce is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   (empty)
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP 120_data_issue_adjudications.sql at c9e0aa3a5dbf is blob 6674feef71d2c24ff70042ddb0b4e7b827c4324e sha256 3684c6a1ed47037ca736e3327013c58868ca029845ca5695ca3ae84871a893e6, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS C8 delta pin, 120 with other bytes on PREP (sha mismatch): r1_excluded STOPs ('is blob 6674feef71d2c24ff70042ddb0b4e7b827c4324e sha256')
+    | STOP 120_data_issue_adjudications.sql at c9e0aa3a5dbf is blob 6674feef71d2c24ff70042ddb0b4e7b827c4324e sha256 3684c6a1ed47037ca736e3327013c58868ca029845ca5695ca3ae84871a893e6, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP 120_data_issue_adjudications.sql at 73300976007e is blob 2c7ab702a6c0502ff6ddb7c2697c4a1d9b3c982f sha256 955aaded34ed1ef8e76d84b91d48fec6c6baf2fc7e7ae5e80a6dc6eed7de9a63, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS C8 delta pin, 120 holding the historic b2677109 contents on PREP: r1_excluded STOPs ('is blob 2c7ab702a6c0502ff6ddb7c2697c4a1d9b3c982f sha256')
+    | STOP 120_data_issue_adjudications.sql at 73300976007e is blob 2c7ab702a6c0502ff6ddb7c2697c4a1d9b3c982f sha256 955aaded34ed1ef8e76d84b91d48fec6c6baf2fc7e7ae5e80a6dc6eed7de9a63, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP 120_data_issue_adjudications.sql at b565c3137470 is blob b3c5a0babece2b02a5be31c17a49cc6eaf857bb3 sha256 317e8cabbe825e6d8e653fab5985c1342132619a8a9875af88f78fefb9dd7931, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS C8 delta pin, 120 with CRLF line ends (the runner's contentId would normalise it; the packet pin does not): r1_excluded STOPs ('is blob b3c5a0babece2b02a5be31c17a49cc6eaf857bb3 sha256')
+    | STOP 120_data_issue_adjudications.sql at b565c3137470 is blob b3c5a0babece2b02a5be31c17a49cc6eaf857bb3 sha256 317e8cabbe825e6d8e653fab5985c1342132619a8a9875af88f78fefb9dd7931, not the pinned blob db11d48da3a8aecf12cda86f2fc5fe796e320131 sha256 8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf; nothing was changed
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP the migration delta CAND..bbab06537504 is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/120_data_issue_adjudications_v2.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8 delta pin, 120 renamed on PREP (same bytes, another name): r1_excluded STOPs ('A	src/db/migrations/120_data_issue_adjudications_v2.sql')
+    | STOP the migration delta CAND..bbab06537504 is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/120_data_issue_adjudications_v2.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP the migration delta CAND..ca8dc72f1aaf is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   M	src/db/migrations/119_draftguru_gate_app_read.sql
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8 delta pin, 119 changed on PREP: r1_excluded STOPs ('M	src/db/migrations/119_draftguru_gate_app_read.sql')
+    | STOP the migration delta CAND..ca8dc72f1aaf is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   M	src/db/migrations/119_draftguru_gate_app_read.sql
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP the migration delta CAND..ca1c6dd775af is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   D	src/db/migrations/118_fixtures_unconfirmed_participants.sql
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS C8 delta pin, 118 deleted on PREP: r1_excluded STOPs ('D	src/db/migrations/118_fixtures_unconfirmed_participants.sql')
+    | STOP the migration delta CAND..ca1c6dd775af is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   D	src/db/migrations/118_fixtures_unconfirmed_participants.sql
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS   ... with origin/main = PREP = that commit the bracket refuses to open: no BRACKET OPEN, origin/main unchanged, no r1-hold ref
+    | STOP CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 is not an ancestor of 7d92042fd11010eaa20966e2f49ae7a93e286568; nothing was changed
+M119REH PASS C8 delta pin, a REF that does not descend from CAND-M (7d92042f): STOP 'is not an ancestor'
+    | STOP bracket: CAND and PREP must be two different 40-hex commits; nothing was changed
+M119REH PASS incorrect candidate selection: CAND = PREP (the candidate replaced by main): the bracket STOPs ('two different'), no ref changed
+M119REH PASS   ... refs
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 24a21815706d; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS candidate selection: CAND5 24a21815 carries 119 too (the same migration set as CAND-M), so CAND5..PREP is exactly 120 and the delta pin passes: the candidate is fixed by main's CAND literal, r1_at_cand and P2, not by the pin
+M119REH PASS   ... refs
+    | STOP the migration delta CAND..3c079f3a1487 is not exactly the one excluded migration (A src/db/migrations/120_data_issue_adjudications.sql); it is:
+    |   A	src/db/migrations/119_draftguru_gate_app_read.sql
+    |   A	src/db/migrations/120_data_issue_adjudications.sql
+    |   nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)
+M119REH PASS incorrect candidate selection: CAND = the serving 7d92042f: STOP, no ref changed
+M119REH PASS   ... refs
+    | STOP checkout HEAD 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 is not CAND 24a21815706dbff29991bb2bdd32cab253f498db; nothing was changed
+M119REH PASS incorrect candidate selection: r1_at_cand with CAND5 against the CAND-M checkout STOPs
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... the 119 state throughout
+-- 6b. the widened collision set (review RR3 MED-2): refs in CAND..PREP
+    |   finding|missing-base-migration|worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+    |   inventory|refs/remotes/origin/main|3|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+M119REH PASS a branch left at b2677109 (historic 120, blob 2c7ab702), WITHOUT the bracket: merged into origin/main = <T>, so it adds no finding (only the known missing-base 120 of section 1)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-name|120_data_issue_adjudications.sql has different contents across relevant refs/worktrees: ref:refs/heads/fx-old120, ref:refs/remotes/r1-hold/prep
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... INSIDE the bracket it is unmerged into CAND-M and its 120 differs from PREP's: m119_inventory STOPs (duplicate-name 120_data_issue_adjudications.sql)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | ERROR: migration collision across relevant refs/worktrees:
+    |   - 120_data_issue_adjudications.sql has different contents across relevant refs/worktrees: ref:refs/heads/fx-old120, ref:refs/remotes/r1-hold/prep
+    | Reserve a unique migration number/name before touching a shared database.
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... and the runner itself refuses inside the bracket ('ERROR: migration collision across relevant refs/worktrees'), before any write
+M119REH PASS   ... refs restored after both
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-name|120_data_issue_adjudications.sql has different contents across relevant refs/worktrees: ref:refs/heads/fx-old120b, ref:refs/remotes/r1-hold/prep
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a branch left at 15435116 (historic 120, blob c8abe4d3) inside the bracket: STOP duplicate-name
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|5|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a branch at <T>~1 (in CAND..PREP, its 120 = the pinned bytes) inside the bracket: no finding, PASS
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a branch at CAND5 (an ancestor of CAND-M) inside the bracket: merged, ignored, PASS
+M119REH PASS   ... refs restored, no fixture ref left
+-- 6c. attempts to include 120
+    | STOP checkout HEAD 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f is not CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310; nothing was changed
+M119REH PASS the checkout at PREP (<T>, which carries 120): r1_at_cand STOPs (main never reaches the bracket)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|branch-local-migration|120_data_issue_adjudications.sql exists in worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co but not ref:refs/remotes/origin/main; merge it before rebuild/promotion/deploy work.
+    |   inventory|refs/remotes/origin/main|4|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... defence in depth: inside the bracket the inventory STOPs (the checkout's 120 is not in the base CAND-M: branch-local-migration)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | ERROR: migration set is not safe to apply to target 'prod':
+    |   - 120_data_issue_adjudications.sql exists in worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co but not ref:refs/remotes/origin/main; merge it before rebuild/promotion/deploy work.
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... and the runner itself refuses ('ERROR: migration set is not safe to apply'), so 120 is never applied
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... still EXACTLY the 119 state (no 120 in the ledger)
+PASS checkout HEAD = CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310, git status exit 0, porcelain empty
+M119REH PASS   ... the checkout is back at main = CAND-M, clean
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co/src/db/migrations/120_data_issue_adjudications.sql (fixture, removed below)
+    | STOP checkout /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co is not clean (git status --porcelain --untracked-files=all); nothing was changed:
+    |   ?? src/db/migrations/120_data_issue_adjudications.sql
+M119REH PASS an untracked copy of 120 in the CAND-M checkout: r1_at_cand STOPs (the tree is not clean)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|branch-local-migration|120_data_issue_adjudications.sql exists in worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co but not ref:refs/remotes/origin/main; merge it before rebuild/promotion/deploy work.
+    |   inventory|refs/remotes/origin/main|4|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... inside the bracket the inventory STOPs (branch-local-migration 120_data_issue_adjudications.sql)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | ERROR: migration set is not safe to apply to target 'prod':
+    |   - 120_data_issue_adjudications.sql exists in worktree:/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co but not ref:refs/remotes/origin/main; merge it before rebuild/promotion/deploy work.
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... and the runner refuses ('not safe to apply'); 120 is not applied
+REMOVED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/co/src/db/migrations/120_data_issue_adjudications.sql (the fixture created above)
+M119REH PASS   ... the checkout is a clean CAND-M again
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... still EXACTLY the 119 state
+-- 6d. interrupted brackets: signals through main's own trap line, SIGKILL and the repair, a stale or unexpected hold, a fetch during the row
+M119REH PASS main sets one trap line, in backup and in apply (EXIT closes an open bracket; HUP, INT and TERM are turned into exits)
+    sig| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    sig| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    sig| OPENED
+    sig| TRAP the row ended with the bracket open: closing it
+    sig| PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS SIGTERM while the bracket is open (origin/main read CAND-M: yes): the trap closes it ('TRAP ...', 'PASS refs:'), exit 143
+M119REH PASS   ... refs restored (origin/main = <T>, no r1-hold ref)
+    sig| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    sig| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    sig| OPENED
+    sig| TRAP the row ended with the bracket open: closing it
+    sig| PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS SIGHUP while the bracket is open (origin/main read CAND-M: yes): the trap closes it ('TRAP ...', 'PASS refs:'), exit 129
+M119REH PASS   ... refs restored (origin/main = <T>, no r1-hold ref)
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/r1-m119-migrate-659f92e3.sh (the C8 r1 bytes, for the M-1 control)
+M119REH PASS the control script is the C8 r1 member (sha256 407a7bf9..., SREV4 659f92e3)
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS M-1 CONTROL at the 659f92e3 bytes, stdout dead, stderr alive, the row writes (SIGPIPE): the trap dies on its first write under errexit and the refs are left OPEN (exit 141): the case discriminates
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... the control's refs put back by the harness
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS shipped bytes, stdout dead, stderr alive, the row writes (SIGPIPE): the trap closes the bracket with no session (exit 141)
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... refs restored (origin/main = <T>, no r1-hold ref)
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS M-1 CONTROL at the 659f92e3 bytes, stdout and stderr dead, the row writes (SIGPIPE): the trap dies on its first write under errexit and the refs are left OPEN (exit 141): the case discriminates
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... the control's refs put back by the harness
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS shipped bytes, stdout and stderr dead, the row writes (SIGPIPE): the trap closes the bracket with no session (exit 141)
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... refs restored (origin/main = <T>, no r1-hold ref)
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS M-1 CONTROL at the 659f92e3 bytes, stdout and stderr dead, then SIGHUP: the trap dies on its first write under errexit and the refs are left OPEN (exit 1): the case discriminates
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... the control's refs put back by the harness
+    dead| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    dead| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    dead| OPENED
+M119REH PASS shipped bytes, stdout and stderr dead, then SIGHUP: the trap closes the bracket with no session (exit 129)
+    refs: origin/main=3c079f3a1487 r1-hold: 
+M119REH PASS   ... refs restored (origin/main = <T>, no r1-hold ref)
+/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/m119-host.sh: line 366: 3198055 Killed                  R1_LIB_ONLY=1 bash -c '. "$1"; set -euo pipefail; CHK=$2; M_CAND=$3; M_PREP=$4; eval "$5"; m119_bracket_open "$CHK" || exit 7; echo OPENED; while :; do sleep 0.2; done' _ "$S/r1-m119-migrate.sh" "$CO" "$CAND" "$T" "$TRAPL" > "$f" 2>&1
+    sig| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    sig| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    sig| OPENED
+M119REH PASS SIGKILL while the bracket is open (no trap can run): exit 137, the refs are left OPEN (origin/main = CAND-M, refs/remotes/r1-hold/prep = <T>)
+    | STOP the refs are not restored: refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (want PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f), refs/remotes/r1-hold/: refs/remotes/r1-hold/prep; owner (the next backup or apply repairs an interrupted bracket)
+M119REH PASS   ... m119_refs_assert STOPs on that state
+    | REPAIR an interrupted bracket of an earlier run: refs/remotes/origin/main CAND -> 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f (the held value), refs/remotes/r1-hold/prep deleted
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state (verified above)
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+    | M119 RESULT ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with row 5b, then P3
+M119REH PASS   ... the next row 5a (a re-sit's backup at 119) repairs first ('REPAIR an interrupted bracket'), then opens, ALREADY APPLIED, closes; no new backup
+M119REH PASS   ... refs restored
+    sig| PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    sig| BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    sig| OPENED
+/mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/m119-host.sh: line 366: 3198705 Killed                  R1_LIB_ONLY=1 bash -c '. "$1"; set -euo pipefail; CHK=$2; M_CAND=$3; M_PREP=$4; eval "$5"; m119_bracket_open "$CHK" || exit 7; echo OPENED; while :; do sleep 0.2; done' _ "$S/r1-m119-migrate.sh" "$CO" "$CAND" "$T" "$TRAPL" > "$f" 2>&1
+M119REH PASS SIGKILL, then a fetch during the gap (origin/main back at <T>, the hold still present)
+    | REPAIR a stale refs/remotes/r1-hold/prep (3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f) deleted: refs/remotes/origin/main is 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f (fetched since); it is checked below like any other value
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS   ... the next bracket deletes the stale hold ('REPAIR a stale'), then opens and the inventory PASSes
+M119REH PASS   ... refs restored
+    | REPAIR a stale refs/remotes/r1-hold/prep (24a21815706dbff29991bb2bdd32cab253f498db) deleted: refs/remotes/origin/main is 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f (fetched since); it is checked below like any other value
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a stale hold naming an older commit (CAND5), origin/main = <T>: deleted ('REPAIR a stale'), then PASS
+M119REH PASS   ... refs restored
+    | STOP unexpected ref(s) under refs/remotes/r1-hold/: refs/remotes/r1-hold/other; nothing was changed; owner
+M119REH PASS an unexpected ref under refs/remotes/r1-hold/ (other): STOP before any change
+M119REH PASS   ... refs (after the fixture ref is deleted)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | RECORD refs/remotes/origin/main was already back at PREP (a fetch during the row)
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS a fetch DURING the row (origin/main back at PREP before the close): the close accepts it ('RECORD ... already back at PREP') and restores
+M119REH PASS   ... refs restored
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    | STOP the bracket cannot be closed safely: refs/remotes/origin/main = a1f9892b85eac9cbbbebad7e77f1527489de5e30, refs/remotes/r1-hold/: refs/remotes/r1-hold/prep (3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f); want the hold = PREP 3c079f3a1487 and refs/remotes/origin/main CAND or PREP; nothing more was changed; owner
+    | M_BRK=stuck
+M119REH PASS origin/main moved to ANOTHER commit during the row (a fetch after a new merge): the close STOPs ('cannot be closed safely') and touches nothing; state stuck
+    | REPAIR a stale refs/remotes/r1-hold/prep (3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f) deleted: refs/remotes/origin/main is a1f9892b85eac9cbbbebad7e77f1527489de5e30 (fetched since); it is checked below like any other value
+    | STOP refs/remotes/origin/main is a1f9892b85eac9cbbbebad7e77f1527489de5e30, not PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f (the section 0a value P2 verified); nothing was changed; owner
+M119REH PASS   ... the next bracket deletes the stale hold and then STOPs: origin/main is not PREP (the section 0a value); nothing opened
+M119REH PASS   ... refs (after origin/main is reset to <T> by the harness)
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... the 119 state after every interruption
+-- 6e. r1-ready.sh input 8 (the read-only pre-freeze ref check) on fixture refs, each verdict compared with the runner's inventory inside the bracket
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/refscan-lib.sh (r1-ready.sh's shipped functions, extracted)
+M119REH PASS the C8 excluded-migration block is byte-identical in r1-m119-migrate.sh and r1-ready.sh (822fa310b2ed), and r1_refscan was extracted
+    | 3 refs (CAND, PREP and 1 refs/remotes/origin/* not merged into CAND): one blob per migration name, one name per number, every name NNN_description.sql
+M119REH PASS input 8 (b) on the sitting-shape clone: PASS
+    | duplicate-name 120_data_issue_adjudications.sql has different contents (a second blob at refs/remotes/origin/fx)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-name|120_data_issue_adjudications.sql has different contents across relevant refs/worktrees: ref:refs/remotes/origin/fx, ref:refs/remotes/r1-hold/prep
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx at b2677109 (historic 120): both STOP with duplicate-name (1/1)
+    | duplicate-name 120_data_issue_adjudications.sql has different contents (a second blob at refs/remotes/origin/fx)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-name|120_data_issue_adjudications.sql has different contents across relevant refs/worktrees: ref:refs/remotes/origin/fx, ref:refs/remotes/r1-hold/prep
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx at 15435116 (historic 120): both STOP with duplicate-name (1/1)
+    | 3 refs (CAND, PREP and 1 refs/remotes/origin/* not merged into CAND): one blob per migration name, one name per number, every name NNN_description.sql
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx at CAND5 (merged into CAND-M): both PASS (0/0)
+    | 4 refs (CAND, PREP and 2 refs/remotes/origin/* not merged into CAND): one blob per migration name, one name per number, every name NNN_description.sql
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|5|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx at <T>~1 (pinned 120): both PASS (0/0)
+    | duplicate-number 120 is claimed by two names (second: 120_c8_other.sql at refs/remotes/origin/fx)
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|duplicate-number|migration number 120 is claimed by: 120_c8_other.sql [ref:refs/remotes/origin/fx]; 120_data_issue_adjudications.sql [ref:refs/remotes/origin/fx, ref:refs/remotes/r1-hold/prep]
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx with a second 120 under another name: both STOP with duplicate-number (1/1)
+    | invalid-name notes.txt at refs/remotes/origin/fx
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   finding|invalid-name|notes.txt in ref:refs/remotes/origin/fx is not named NNN_description.sql.
+    |   inventory|refs/remotes/origin/main|5|1
+    | STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS input 8 and the in-bracket inventory agree, origin/fx with a non-migration file in src/db/migrations: both STOP with invalid-name (1/1)
+M119REH PASS   ... refs restored after every comparison
+-- 7. application rollback with ledger 119 RETAINED: CAND-M's own deploy/release.mjs on a sandbox root, the ledger head read from the real database
+CREATED /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/rb (CAND-M's release.mjs, the 17822b29 rehearsal's make-release.mjs and stub server, and the sandbox release root)
+made 7d92042fd110-XWruOm_9nLCSMY8nGPqYU: 3 files, manifest acd8d87f836c, supervisor 9882 B
+made 3439bb3f3c5e-R1C8x: 3 files, manifest e1f726f8edb6, supervisor 11190 B
+M119REH PASS the real database's ledger head after row 5a is 119_draftguru_gate_app_read.sql = r1-rollback.sh's LEDGER literal (119_draftguru_gate_app_read.sql); the rollback target is r1-rollback.sh's OLD (7d92042fd110-XWruOm_9nLCSMY8nGPqYU)
+M119REH PASS CAND-M's checkRollbackLedger: ledger 118 with the existing release (head 118) = match; ledger 119 without and with the acceptance = mismatch, accepted (match/true mismatch/false accepted/true)
+release: VERIFY PASS 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (revision 7d92042fd11010eaa20966e2f49ae7a93e286568, BUILD_ID c8serveBUILD, 3 files)
+M119REH PASS release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the retained rollback target, sandbox root)
+    rb| release: ledger: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); confirm the older application tolerates this schema (docs/deployment.md §11, ISSUE-257 guard), then repeat with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+M119REH PASS rollback at ledger 119_draftguru_gate_app_read.sql WITHOUT --accept-schema-ahead: refused (1 migration ahead), links unchanged
+M119REH PASS   ... links current=3439bb3f3c5e-R1C8x previous=7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+    rb| release: ledger: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); confirm the older application tolerates this schema (docs/deployment.md §11, ISSUE-257 guard), then repeat with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+M119REH PASS rollback accepting 118 (not the ledger head): refused, links unchanged
+M119REH PASS   ... links
+    rb| release: ledger: the database is 2 migration(s) ahead of the target (120_data_issue_adjudications.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); confirm the older application tolerates this schema (docs/deployment.md §11, ISSUE-257 guard), then repeat with --accept-schema-ahead 120_data_issue_adjudications.sql
+M119REH PASS rollback with ledger 120 (as if 120 had been applied) and the packet's 119 acceptance: refused (2 ahead, the acceptance names another head)
+M119REH PASS   ... links
+    rb| release: ledger: the ledger head 118_c8_diverged.sql and the target's head 118_fixtures_unconfirmed_participants.sql share number 118 but not the name: the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)
+    rb| release: REFUSED: rollback: the ledger head 118_c8_diverged.sql and the target's head 118_fixtures_unconfirmed_participants.sql share number 118 but not the name: the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)
+M119REH PASS rollback with a diverged 118 name: refused (name-mismatch: no acknowledgement accepts it)
+M119REH PASS   ... links
+    rb| release: ledger: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+    rb| release: ROLLED BACK to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (no rebuild); previous is now 3439bb3f3c5e-R1C8x.
+M119REH PASS POSITIVE, as r1-rollback.sh links: --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql: exit 0, exactly one ledger line and it is r1-rollback.sh's LEDGER_OK text (ROLLBACK LEDGER PASS)
+M119REH PASS   ... links current=7d92042fd110-XWruOm_9nLCSMY8nGPqYU previous=3439bb3f3c5e-R1C8x
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... the database is untouched by the rollback: EXACTLY the 119 state (ledger 119 retained, schema ahead of the serving release)
+    | AFLDB migrations -> prod (afldb_owner@127.0.0.1:55905/afldb_v2_m119_test)
+    |   119 migration file(s), 119 already applied
+    | 
+    |   applied  001_foundations.sql
+    |   applied  002_core_entities.sql
+    |   applied  003_matches.sql
+    |   applied  004_player_match_stats.sql
+    |   applied  005_brownlow_awards.sql
+    |   applied  006_draft_relationships.sql
+    |   applied  007_derived_stats.sql
+    |   applied  008_search.sql
+    |   applied  009_fix_name_normalisation.sql
+    |   applied  010_import_role_truncate.sql
+    |   applied  011_import_role_sequences.sql
+    |   applied  012_clubs_deferrable_identity.sql
+    |   applied  013_drop_season_premier_fk.sql
+    |   applied  014_staging_schema.sql
+    |   applied  015_brownlow_grain_and_coverage.sql
+    |   applied  016_brownlow_grain_availability.sql
+    |   applied  017_club_organizations.sql
+    |   applied  018_player_birth_evidence.sql
+    |   applied  019_draft_persons.sql
+    |   applied  020_attendance_provenance.sql
+    |   applied  021_club_organizations_reloadable.sql
+    |   applied  022_match_result_integrity.sql
+    |   applied  023_auth_submissions.sql
+    |   applied  024_beta_join_requests.sql
+    |   applied  025_staging_aflw.sql
+    |   applied  026_aflw_read_model.sql
+    |   applied  027_aflw_read_model_fixes.sql
+    |   applied  028_totp_replay_guard.sql
+    |   applied  029_admin_roles.sql
+    |   applied  030_admin_invites.sql
+    |   applied  031_afldb_app_read_only_fix.sql
+    |   applied  032_auth_reads_matches_venues.sql
+    |   applied  033_contributor_role.sql
+    |   applied  034_site_settings.sql
+    |   applied  035_early_access_answers.sql
+    |   applied  036_unlimited_access_codes.sql
+    |   applied  037_site_media.sql
+    |   applied  038_site_media_not_public.sql
+    |   applied  039_app_read_is_fail_closed.sql
+    |   applied  040_password_reset.sql
+    |   applied  041_fk_indexes_and_dead_indexes.sql
+    |   applied  042_awards_natural_keys.sql
+    |   applied  043_submission_content_lookup.sql
+    |   applied  044_schema_integrity.sql
+    |   applied  045_import_write_is_fail_closed.sql
+    |   applied  046_nl_search_log.sql
+    |   applied  047_nl_search_log_observability.sql
+    |   applied  048_nl_search_log_jsonb_repair.sql
+    |   applied  049_nl_search_feedback.sql
+    |   applied  050_nl_search_fk_indexes.sql
+    |   applied  051_nl_search_run_tag.sql
+    |   applied  052_app_health_events.sql
+    |   applied  053_player_achievements.sql
+    |   applied  054_fix_player_achievement_comments.sql
+    |   applied  055_nl_search_log_achievement_grain.sql
+    |   applied  056_player_link_review.sql
+    |   applied  057_data_edits.sql
+    |   applied  058_data_edits_editor_entities.sql
+    |   applied  059_honour_team_member_identity.sql
+    |   applied  060_wikipedia_22_under_22_source.sql
+    |   applied  061_award_winner_sort_order.sql
+    |   applied  062_player_match_period_stats.sql
+    |   applied  063_external_current_match_sources.sql
+    |   applied  064_matches_external_provenance.sql
+    |   applied  065_career_frees_derived.sql
+    |   applied  066_atomic_audit_import_grants.sql
+    |   applied  067_player_link_match_candidates.sql
+    |   applied  068_import_reads_link_resolutions.sql
+    |   applied  069_draft_source_identity.sql
+    |   applied  070_import_reads_link_suggestions.sql
+    |   applied  071_audit_link_fk_indexes.sql
+    |   applied  072_dob_conflict_ownership.sql
+    |   applied  073_data_overrides.sql
+    |   applied  074_source_observation_spine.sql
+    |   applied  075_data_overrides_fk_index.sql
+    |   applied  076_afltables_settle_projections.sql
+    |   applied  077_afl_api_lineups.sql
+    |   applied  078_data_overrides_admin_write.sql
+    |   applied  079_nl_search_log_head_to_head_grain.sql
+    |   applied  080_external_grids.sql
+    |   applied  081_nl_search_telemetry_clear.sql
+    |   applied  082_auth_audit_log_jsonb_repair.sql
+    |   applied  083_canonical_auto_apply.sql
+    |   applied  084_round_type_wildcard_final.sql
+    |   applied  085_matches_is_finals_series.sql
+    |   applied  086_player_height_evidence.sql
+    |   applied  087_coaches.sql
+    |   applied  088_father_son_link_checks.sql
+    |   applied  089_after_siren_kicks.sql
+    |   applied  090_players_height_evidence_fk_index.sql
+    |   applied  091_access_code_delete.sql
+    |   applied  092_nl_search_log_coach_record_grain.sql
+    |   applied  093_nl_search_log_after_siren_grain.sql
+    |   applied  094_brownlow_admin_workflow.sql
+    |   applied  095_coach_admin_overrides.sql
+    |   applied  096_season_list_members.sql
+    |   applied  097_fixtures.sql
+    |   applied  098_club_leadership.sql
+    |   applied  099_normalise_unicode_whitespace.sql
+    |   applied  100_nl_search_log_family_grain.sql
+    |   applied  101_awards_honours_lifecycle.sql
+    |   applied  102_special_records_lifecycle.sql
+    |   applied  103_afl_api_match_projections.sql
+    |   applied  104_afl_api_identity_adjudications.sql
+    |   applied  105_prod_actor_lifecycle_assertion.sql
+    |   applied  106_afl_api_identity_corrected_action.sql
+    |   applied  107_canonical_applications_delete_audit.sql
+    |   applied  108_import_reads_data_edits.sql
+    |   applied  109_import_reads_player_match_period_stats.sql
+    |   applied  110_match_sheet_player_match_stats_authority.sql
+    |   applied  111_curated_award_proposals.sql
+    |   applied  112_derived_award_results.sql
+    |   applied  113_brownlow_eligibility_decisions.sql
+    |   applied  114_award_projections_and_curated_revisions.sql
+    |   applied  115_adjudication_supersession_fk_index.sql
+    |   applied  116_brownlow_correction_receipts.sql
+    |   applied  117_brownlow_provider_eligibility_unknown.sql
+    |   applied  118_fixtures_unconfirmed_participants.sql
+    |   applied  119_draftguru_gate_app_read.sql
+    | 
+    | 0 pending.
+M119REH PASS   ... the runner's own --status from the CAND-M checkout: 0 pending
+    rb| release: REFUSED: 7d92042fd110-XWruOm_9nLCSMY8nGPqYU is already current
+M119REH PASS re-run of the rollback: refused ('already current'), links unchanged
+M119REH PASS   ... links
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | PASS the 119 state (verified above)
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+    | M119 RESULT ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with row 5b, then P3
+M119REH PASS row 5a after the application rollback (a later re-sit): inside the bracket, ALREADY APPLIED, no new backup, refs restored
+M119REH PASS   ... refs
+    | PASS the migration delta CAND..3c079f3a1487 is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+    | BRACKET OPEN refs/remotes/origin/main PREP 3c079f3a1487 -> CAND 3439bb3f3c5e; PREP held as refs/remotes/r1-hold/prep (an unmerged ref: it stays in the collision check)
+    |   inventory|refs/remotes/origin/main|4|0
+    | PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's
+    |   state db|afldb_v2_m119_test|on
+    |   state ledger|119|119_draftguru_gate_app_read.sql
+    |   state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+    |   state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+    |   state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+    |   state registry|57|2
+    |   state appselect|true|true
+    | STOP the database is not exactly the 118 state (it reads as '119'): nothing was changed; owner
+    | PASS refs: refs/remotes/origin/main = PREP 3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f, no ref under refs/remotes/r1-hold/
+M119REH PASS row 5a apply after the rollback: STOP 'not exactly the 118 state' (no second apply), refs restored
+M119REH PASS   ... refs
+  state db|afldb_v2_m119_test|on
+  state ledger|119|119_draftguru_gate_app_read.sql
+  state namesdigest|e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+  state ledgerdigest|0a5bc5d202182723300282eec4c425b5df32a58d09ca3cf1ccff0e4c3687f9ed
+  state checksum119|506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  state registry|57|2
+  state appselect|true|true
+M119REH PASS   ... EXACTLY the 119 state at the end
+CLUSTER stopped (data kept under /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z/pg)
+C8: also inside /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z: rb (rollback sandbox), refscan-lib.sh, sig-TERM.out sig-HUP.out sig-KILL.out
+LEFT IN PLACE (the orchestrator deletes these; nothing outside /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z was created or changed; the production dump original /mnt/ssd/afldb-offhost-prod/afldb_prod-20261222-022645.dump was only read): /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z and, inside it: co pgt bk pg dump shim rename.sh candm-package-lock.json m119.bundle scripts state.txt psql-calls ipg-setup.txt fx-*.sh
+M119REH RESULT PASS (180 passed, 0 failed); workspace left in place: /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z
+== ssh exit 0; secret scan of c8r3-t1-run.txt: 0 match(es) for private key blocks, DSNs or password assignments
+== to delete what this run left (the orchestrator, after reading the evidence): ssh arm@10.0.40.100 'rm -rf /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-20261224T071700Z'   (the dump copy and the stopped cluster are inside it)

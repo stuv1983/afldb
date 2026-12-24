@@ -1,17 +1,20 @@
 /** DB-free regression coverage for the post-ISSUE-139 fail-fast workflow. */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -39,6 +42,7 @@ import {
 } from '../tools/db/migration-safety';
 import {
   branchPolicyProblems,
+  checkoutFinding,
   classifyWorktreeStatus,
   databaseTargetProblems,
   defaultsFor,
@@ -78,7 +82,7 @@ import {
 import { LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
 import { QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { ACTOR_EMAIL, EVIDENCE_PATH, EXPECTED_ROOKIES } from '../tools/v2/rebuild-tier-p';
-import { runBootstrap } from '../tools/dev/bootstrap-worktree';
+import { dependencyDifferences, runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
 import * as evidence from '../tools/dev/evidence-check.mjs';
 import * as rollbackFp from '../tools/v2/rollback-fingerprint';
@@ -930,6 +934,418 @@ describe('safe issue worktree bootstrap', () => {
     expect(run.stderr).toContain('main is not clean');
     expect(run.stderr).toContain('notes.txt');
     expect(existsSync(fixture.target)).toBe(false);
+  });
+});
+
+describe('worktree bootstrap: cycle layout, dependencies, recovery and removal', () => {
+  const branch = 'claude/c24b-demo';
+  const layout = ['--cycle', '20261224b', '--workstream', 'demo', '--branch', branch];
+  const lock = (packages: Record<string, object>) => ({ lockfileVersion: 3, packages: { '': {}, ...packages } });
+  const wanted = lock({
+    'node_modules/a': { version: '1.0.0', integrity: 'sha512-a' },
+    'node_modules/win-only': { version: '1.0.0', integrity: 'sha512-w', optional: true },
+  });
+
+  /** The owner's layout: the primary repository is on another branch, and a linked worktree holds main. */
+  function makeCoordinator() {
+    const { root: scratchRoot, main: primary } = makeRepository({ eslint: false });
+    writeFileSync(join(primary, 'package-lock.json'), JSON.stringify(wanted));
+    writeFileSync(join(primary, '.gitignore'), 'node_modules\n*.log\n');
+    git(primary, 'add', '.');
+    git(primary, 'commit', '-m', 'lockfile');
+    git(primary, 'push', 'origin', 'main');
+    git(primary, 'switch', '-c', 'claude/old-work');
+    const base = realpathSync(scratchRoot);
+    const coordinator = join(base, 'coordinator');
+    git(primary, 'worktree', 'add', coordinator, 'main');
+    return {
+      base, primary: join(base, 'main'), coordinator,
+      cycleDir: join(base, 'afldb-worktrees', '20261224b'),
+      target: join(base, 'afldb-worktrees', '20261224b', 'demo'),
+    };
+  }
+
+  function install(directory: string, installed: object = lock({ 'node_modules/a': { version: '1.0.0', integrity: 'sha512-a' } })) {
+    const modules = join(directory, 'node_modules');
+    mkdirSync(join(modules, 'a'), { recursive: true });
+    writeFileSync(join(modules, 'a', 'package.json'), '{"version":"1.0.0"}');
+    writeFileSync(join(modules, '.package-lock.json'), JSON.stringify(installed));
+    return modules;
+  }
+
+  const branches = (cwd: string) => git(cwd, 'for-each-ref', '--format=%(refname:strip=2)', 'refs/heads').split(/\r?\n/);
+  const registered = (cwd: string) => git(cwd, 'worktree', 'list', '--porcelain')
+    .split(/\r?\n/).filter((line) => line.startsWith('worktree ')).map((line) => basename(line));
+
+  /** Nothing of the failed run may remain: no directory, registration or branch. */
+  function expectNothingLeft(fixture: ReturnType<typeof makeCoordinator>) {
+    expect(existsSync(join(fixture.base, 'afldb-worktrees'))).toBe(false);
+    expect(registered(fixture.coordinator)).toEqual(['main', 'coordinator']);
+    expect(branches(fixture.coordinator)).toEqual(['claude/old-work', 'main']);
+  }
+
+  it('creates <base>/afldb-worktrees/<cycle>/<workstream> from a linked coordinator on main', () => {
+    const fixture = makeCoordinator();
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout);
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.stdout).toContain(`Primary:   ${fixture.primary}`);
+    expect(git(fixture.target, 'rev-parse', 'HEAD')).toBe(git(fixture.coordinator, 'rev-parse', 'origin/main'));
+    expect(git(fixture.target, 'branch', '--show-current')).toBe(branch);
+    expect(git(fixture.primary, 'branch', '--show-current')).toBe('claude/old-work');
+  });
+
+  it('keeps the older sibling layout, beside the primary repository, and refuses to run off main', () => {
+    const fixture = makeCoordinator();
+    const args = ['--issue', '145', '--branch', 'codex/issue-145'];
+    const refused = tool(fixture.primary, bootstrapCli, ...args);
+    expect(refused.status).toBe(1);
+    expect(refused.stderr).toContain('bootstrap must run from main');
+    const run = tool(fixture.coordinator, bootstrapCli, ...args);
+    expect(run.status, run.stderr).toBe(0);
+    expect(git(join(fixture.base, 'afldb-issue-145'), 'branch', '--show-current')).toBe('codex/issue-145');
+  });
+
+  it('ignores Git redirection variables exported by a hook', () => {
+    const fixture = makeCoordinator();
+    const other = makeRepository();
+    vi.stubEnv('GIT_DIR', join(other.main, '.git'));
+    try {
+      const run = tool(fixture.coordinator, bootstrapCli, ...layout);
+      expect(run.status, run.stderr).toBe(0);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(existsSync(fixture.target)).toBe(true);
+    expect(branches(other.main)).toEqual(['main']);
+  });
+
+  it.each([
+    ['another depth', 'afldb-worktrees/20261224b'],
+    ['a deeper path', 'afldb-worktrees/20261224b/demo/x'],
+    ['another container', 'elsewhere/20261224b/demo'],
+    ['the layout directory itself', 'afldb-worktrees'],
+    ['a parent', '../demo'],
+    ['inside the primary repository', 'main/x/demo'],
+    ['an impossible date', 'afldb-worktrees/20261324/demo'],
+    ['an uppercase suffix', 'afldb-worktrees/20261224B/demo'],
+    ['the shared dependency directory', 'afldb-worktrees/20261224b/_deps'],
+    ['a reserved Windows name', 'afldb-worktrees/20261224b/nul'],
+    ['a sibling with a trailing dot', 'foo.'],
+    ['a sibling with a trailing space', 'foo '],
+    ['a sibling with a reserved name', 'con.x'],
+    ['a sibling that aliases the coordinator', 'coordinator.'],
+    ['a sibling in 8.3 form', 'AFLDB-~1'],
+  ])('refuses %s as a location', (_label, path) => {
+    const fixture = makeCoordinator();
+    const run = tool(fixture.coordinator, bootstrapCli, '--issue', '145', '--branch', branch, '--path', path);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toMatch(/must be a sibling|must be a real date|directory name must use/);
+    expectNothingLeft(fixture);
+  });
+
+  it('refuses a cycle directory that is a link, and leaves its target alone', () => {
+    const fixture = makeCoordinator();
+    const elsewhere = join(fixture.base, 'elsewhere');
+    mkdirSync(elsewhere);
+    mkdirSync(dirname(fixture.cycleDir));
+    symlinkSync(elsewhere, fixture.cycleDir, 'junction');
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('not a plain directory');
+    expect(readdirSync(elsewhere)).toEqual([]);
+  });
+
+  it('refuses a non-empty target and a dangling link at the target', () => {
+    const fixture = makeCoordinator();
+    mkdirSync(fixture.target, { recursive: true });
+    writeFileSync(join(fixture.target, 'keep.txt'), 'keep\n');
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout).stderr).toContain('target directory already exists');
+    expect(readFileSync(join(fixture.target, 'keep.txt'), 'utf8')).toBe('keep\n');
+
+    const gone = join(fixture.base, 'gone');
+    mkdirSync(gone);
+    symlinkSync(gone, join(fixture.cycleDir, 'other'), 'junction');
+    rmSync(gone, { recursive: true });
+    const run = tool(fixture.coordinator, bootstrapCli,
+      '--cycle', '20261224b', '--workstream', 'other', '--branch', branch);
+    expect(run.stderr).toContain('target directory already exists');
+    expect(branches(fixture.coordinator)).not.toContain(branch);
+  });
+
+  it('refuses a branch that exists on origin or differs only in case', () => {
+    const fixture = makeCoordinator();
+    git(fixture.primary, 'push', 'origin', `claude/old-work:refs/heads/${branch}`);
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout).stderr).toContain('already exists on origin');
+    git(fixture.primary, 'push', 'origin', '--delete', branch);
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout.slice(0, -1), 'Claude/Old-Work');
+    expect(run.status).toBe(1);
+    expect(run.stderr).toMatch(/only in case|branch already exists/);
+    expectNothingLeft(fixture);
+  });
+
+  it('links matching dependencies and removes the worktree without touching the shared install', () => {
+    const fixture = makeCoordinator();
+    const modules = install(join(fixture.cycleDir, '_deps'));
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', join(fixture.cycleDir, '_deps'));
+    expect(run.status, run.stderr).toBe(0);
+    const link = join(fixture.target, 'node_modules');
+    expect(lstatSync(link).isSymbolicLink()).toBe(true);
+    expect(realpathSync(link)).toBe(realpathSync(modules));
+
+    const removed = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(removed.status, removed.stderr).toBe(0);
+    expect(existsSync(fixture.target)).toBe(false);
+    expect(existsSync(join(modules, 'a', 'package.json'))).toBe(true);
+    expect(registered(fixture.coordinator)).toEqual(['main', 'coordinator']);
+    expect(branches(fixture.coordinator)).toEqual(['claude/old-work', 'main']);
+  });
+
+  it('refuses to link an install that does not match the lockfile, before creating anything', () => {
+    const fixture = makeCoordinator();
+    install(fixture.primary, lock({}));
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain("does not match main's package-lock.json");
+    expect(run.stderr).toContain('missing: node_modules/a@1.0.0');
+    expect(run.stderr).toContain("run 'npm ci'");
+    expectNothingLeft(fixture);
+  });
+
+  it('refuses an install whose record names a package that is absent on disk', () => {
+    const fixture = makeCoordinator();
+    rmSync(join(install(fixture.primary), 'a'), { recursive: true });
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary);
+    expect(run.stderr).toContain('recorded but absent on disk: node_modules/a');
+    expectNothingLeft(fixture);
+  });
+
+  it('compares versions and integrity, and allows only absent optional packages', () => {
+    const entry = { version: '1.0.0', integrity: 'sha512-a' };
+    expect(dependencyDifferences(wanted, lock({ 'node_modules/a': entry }))).toEqual([]);
+    expect(dependencyDifferences(wanted, lock({ 'node_modules/a': { ...entry, version: '2.0.0' } }))).toHaveLength(1);
+    expect(dependencyDifferences(wanted, lock({ 'node_modules/a': { ...entry, integrity: 'sha512-x' } }))).toHaveLength(1);
+    expect(dependencyDifferences(wanted, lock({ 'node_modules/a': entry, 'node_modules/b': entry })))
+      .toEqual(['not in the lockfile: node_modules/b']);
+  });
+
+  it("requires this platform's native optional packages, except optional peers", () => {
+    const native = { version: '1.0.0', integrity: 'sha512-n', optional: true, os: ['win32'], cpu: ['x64'] };
+    const lockfile = lock({ 'node_modules/native': native, 'node_modules/peer-native': { ...native, peer: true } });
+    expect(dependencyDifferences(lockfile, lock({}), { os: 'win32', cpu: 'x64' }))
+      .toEqual(['missing: node_modules/native@1.0.0']);
+    expect(dependencyDifferences(lockfile, lock({}), { os: 'win32', cpu: 'arm64' })).toEqual([]);
+    expect(dependencyDifferences(lockfile, lock({}), { os: 'linux', cpu: 'x64' })).toEqual([]);
+  });
+
+  it('refuses to link an install without the native packages of this platform', () => {
+    const fixture = makeCoordinator();
+    writeFileSync(join(fixture.coordinator, 'package-lock.json'), JSON.stringify(lock({
+      'node_modules/a': { version: '1.0.0', integrity: 'sha512-a' },
+      'node_modules/native': {
+        version: '1.0.0', integrity: 'sha512-n', optional: true, os: [process.platform], cpu: [process.arch],
+      },
+    })));
+    git(fixture.coordinator, 'commit', '-am', 'native package');
+    git(fixture.coordinator, 'push', 'origin', 'main');
+    install(fixture.primary);
+    const run = tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('missing: node_modules/native@1.0.0');
+    expectNothingLeft(fixture);
+  });
+
+  it('undoes its branch and directories when git worktree add fails', () => {
+    const fixture = makeCoordinator();
+    childProcess.gitOverride = (args) => (args[0] === 'worktree' && args[1] === 'add'
+      ? { status: 128, stdout: '', stderr: 'fatal: simulated' } : undefined);
+    try {
+      const run = tool(fixture.coordinator, bootstrapCli, ...layout);
+      expect(run.status).toBe(1);
+      expect(run.stderr).toContain('fatal: simulated');
+      expect(run.stderr).toContain('Recovery: complete');
+    } finally {
+      childProcess.gitOverride = undefined;
+    }
+    expectNothingLeft(fixture);
+  });
+
+  it('undoes a registered worktree and its link after a late failure, without entering the link', () => {
+    const fixture = makeCoordinator();
+    const modules = install(fixture.primary);
+    childProcess.gitOverride = (args) => (args.join(' ') === 'status --short --branch'
+      ? { status: 1, stdout: '', stderr: 'simulated late failure' } : undefined);
+    try {
+      const run = tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary);
+      expect(run.status).toBe(1);
+      expect(run.stderr).toContain('Recovery: complete');
+    } finally {
+      childProcess.gitOverride = undefined;
+    }
+    expectNothingLeft(fixture);
+    expect(existsSync(join(modules, 'a', 'package.json'))).toBe(true);
+  });
+
+  it('never deletes a branch that another process created first', () => {
+    const fixture = makeCoordinator();
+    childProcess.gitOverride = (args) => {
+      if (args[0] === 'branch' && args[1] === '--no-track') {
+        childProcess.gitOverride = undefined;
+        git(fixture.coordinator, 'branch', branch, 'main');
+      }
+      return undefined;
+    };
+    try {
+      expect(tool(fixture.coordinator, bootstrapCli, ...layout).status).toBe(1);
+    } finally {
+      childProcess.gitOverride = undefined;
+    }
+    expect(branches(fixture.coordinator)).toContain(branch);
+    expect(existsSync(join(fixture.base, 'afldb-worktrees'))).toBe(false);
+  });
+
+  it('reports what it could not undo instead of forcing it', () => {
+    const fixture = makeCoordinator();
+    childProcess.gitOverride = (args) => {
+      if (args.join(' ') !== 'status --short --branch') return undefined;
+      writeFileSync(join(fixture.target, 'foreign.txt'), 'not ours\n');
+      return { status: 1, stdout: '', stderr: 'simulated late failure' };
+    };
+    try {
+      const run = tool(fixture.coordinator, bootstrapCli, ...layout);
+      expect(run.stderr).toContain('NOT undone: worktree');
+      expect(run.stderr).toContain('?? foreign.txt');
+      expect(run.stderr).toContain('Recovery: INCOMPLETE');
+    } finally {
+      childProcess.gitOverride = undefined;
+    }
+    expect(readFileSync(join(fixture.target, 'foreign.txt'), 'utf8')).toBe('not ours\n');
+  });
+
+  it('refuses to remove a worktree with untracked or ignored files, and keeps its link', () => {
+    const fixture = makeCoordinator();
+    install(fixture.primary);
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary).status).toBe(0);
+    writeFileSync(join(fixture.target, 'evidence.log'), 'ignored\n');
+    mkdirSync(join(fixture.target, '.codex'));
+    writeFileSync(join(fixture.target, '.codex', 'config.toml'), 'protected\n');
+    const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('!! evidence.log');
+    expect(run.stderr).toContain('?? .codex/');
+    expect(existsSync(join(fixture.target, 'evidence.log'))).toBe(true);
+    expect(lstatSync(join(fixture.target, 'node_modules')).isSymbolicLink()).toBe(true);
+  });
+
+  it.runIf(process.platform === 'win32')('refuses to remove a worktree that a process holds open, and changes nothing [requires Windows: directory locks]', async () => {
+    const fixture = makeCoordinator();
+    const modules = install(fixture.primary);
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary).status).toBe(0);
+    for (const cwd of [fixture.target, join(fixture.target, 'src')]) {
+      const holder = spawn(process.execPath, ['-e', "console.log('ready'); setInterval(() => {}, 1000)"], { cwd, stdio: ['ignore', 'pipe', 'ignore'] });
+      const closed = new Promise((done) => { holder.once('close', done); });
+      try {
+        await new Promise((done, fail) => { holder.stdout.once('data', done); holder.once('error', fail); });
+        const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+        expect(run.status).toBe(1);
+        expect(run.stderr).toContain('the worktree is in use');
+        expect(run.stderr).toContain(`Branch kept: ${branch}`);
+      } finally {
+        holder.kill();
+        await closed;
+      }
+      expect(registered(fixture.coordinator)).toContain('demo');
+      expect(readdirSync(fixture.cycleDir)).toEqual(['demo']);
+      expect(git(fixture.target, 'status', '--porcelain')).toBe('');
+      expect(realpathSync(join(fixture.target, 'node_modules'))).toBe(realpathSync(modules));
+    }
+    const freed = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(freed.status, freed.stderr).toBe(0);
+    expect(existsSync(join(modules, 'a', 'package.json'))).toBe(true);
+  });
+
+  it('never links again in a directory that Git unregistered but left behind', () => {
+    const fixture = makeCoordinator();
+    install(fixture.primary);
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary).status).toBe(0);
+    childProcess.gitOverride = (args) => {
+      if (args[0] !== 'worktree' || args[1] !== 'remove') return undefined;
+      // Git's real half-way state: the registration is gone, the directory is not.
+      childProcess.gitOverride = undefined;
+      git(fixture.coordinator, 'worktree', 'remove', fixture.target);
+      mkdirSync(fixture.target);
+      return { status: 255, stdout: '', stderr: 'error: failed to delete: Permission denied' };
+    };
+    const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('Permission denied');
+    expect(run.stderr).toContain('unregistered, but its directory was left behind');
+    expect(run.stderr).toContain(`Branch kept: ${branch}`);
+    expect(readdirSync(fixture.target)).toEqual([]);
+    expect(branches(fixture.coordinator)).toContain(branch);
+  });
+
+  it('restores the link when Git refuses the removal and the worktree stays registered', () => {
+    const fixture = makeCoordinator();
+    const modules = install(fixture.primary);
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout, '--link-deps', fixture.primary).status).toBe(0);
+    git(fixture.coordinator, 'worktree', 'lock', fixture.target);
+    expect(tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target).status).toBe(1);
+    expect(realpathSync(join(fixture.target, 'node_modules'))).toBe(realpathSync(modules));
+  });
+
+  it.each(['--skip-worktree', '--assume-unchanged'])('refuses to remove a worktree with an edit hidden by %s', (flag) => {
+    const fixture = makeCoordinator();
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout).status).toBe(0);
+    git(fixture.target, 'update-index', flag, 'README.md');
+    writeFileSync(join(fixture.target, 'README.md'), 'hidden edit\n');
+    expect(git(fixture.target, 'status', '--porcelain')).toBe('');
+    const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('README.md (hidden from git status)');
+    expect(readFileSync(join(fixture.target, 'README.md'), 'utf8')).toBe('hidden edit\n');
+  });
+
+  it('refuses to remove a worktree with a stopped rebase', () => {
+    const fixture = makeCoordinator();
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout).status).toBe(0);
+    writeFileSync(join(fixture.target, 'work.txt'), 'work\n');
+    git(fixture.target, 'add', '.');
+    git(fixture.target, 'commit', '-m', 'work');
+    // `break` stops the rebase cleanly at a detached HEAD that is in origin/main.
+    git(fixture.target, '-c', 'sequence.editor=echo break >', 'rebase', '-i', '--force-rebase', 'main');
+    expect(git(fixture.target, 'branch', '--show-current')).toBe('');
+    const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(run.status).toBe(1);
+    expect(run.stderr).toContain('a Git operation is unfinished in the worktree (rebase-merge');
+    expect(existsSync(fixture.target)).toBe(true);
+  });
+
+  it('lets preflight merge mode run from a linked coordinator, and keeps implementation in linked worktrees', () => {
+    const fixture = makeCoordinator();
+    expect(checkoutFinding('merge', fixture.coordinator))
+      .toEqual({ status: 'INFO', label: 'linked worktree checkout', details: [] });
+    expect(checkoutFinding('merge', fixture.primary)).toMatchObject({ status: 'INFO', label: 'primary checkout' });
+    expect(checkoutFinding('implementation', fixture.primary).status).toBe('FAIL');
+    expect(checkoutFinding('implementation', fixture.coordinator).status).toBe('PASS');
+    // Merge mode still requires main, whichever checkout holds it.
+    expect(branchPolicyProblems('merge', git(fixture.coordinator, 'branch', '--show-current'))).toEqual([]);
+    expect(branchPolicyProblems('merge', git(fixture.primary, 'branch', '--show-current'))).toHaveLength(1);
+  });
+
+  it('keeps an unmerged branch on removal, and never removes the main or primary checkout', () => {
+    const fixture = makeCoordinator();
+    expect(tool(fixture.coordinator, bootstrapCli, ...layout).status).toBe(0);
+    writeFileSync(join(fixture.target, 'work.txt'), 'work\n');
+    git(fixture.target, 'add', '.');
+    git(fixture.target, 'commit', '-m', 'unmerged');
+    const run = tool(fixture.coordinator, bootstrapCli, '--remove', fixture.target);
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.stdout).toContain('Branch kept (not in origin/main)');
+    expect(branches(fixture.coordinator)).toContain(branch);
+    for (const path of [fixture.coordinator, fixture.primary]) {
+      expect(tool(fixture.coordinator, bootstrapCli, '--remove', path).stderr).toContain('refusing to remove');
+      expect(existsSync(path)).toBe(true);
+    }
   });
 });
 

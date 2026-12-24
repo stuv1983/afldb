@@ -12,6 +12,16 @@ IR create-db $APP --template $BASE || exit 3
 echo "insert into site_settings (key, value) values ('site.frontend_design', '\"classic\"'::jsonb) on conflict (key) do update set value = excluded.value returning value" > $W/design.sql
 irun node $W/sql.cjs $W/design.sql
 irun node $W/sql.cjs $W/admin-2027.sql
+# The old id's row on the date its game was played under the new id: proof of replacement (429b). Its postponed twin is refused.
+cat > $W/super431.sql <<'Q'
+UPDATE fixtures o SET match_date = n.match_date, status_reason = NULL FROM fixtures n
+ WHERE o.source_record_id = 'SYNTH-OLD27' AND n.source_record_id = 'SYNTH-NEW27';
+INSERT INTO fixtures (fixture_key, season, round_code, round_number, round_type, home_club_id, away_club_id, status, status_reason, source_id, source_record_id)
+SELECT md5('c24b431-twin')::uuid::text, 2027, '15', 15, 'home_and_away', home_club_id, away_club_id, 'scheduled',
+       'postponed: AFL API status POSTPONED (provider match SYNTH-TWIN27)', source_id, 'SYNTH-TWIN27' FROM fixtures WHERE source_record_id = 'SYNTH-NEW27';
+SELECT source_record_id, match_date::text FROM fixtures WHERE season = 2027 ORDER BY round_number;
+Q
+irun node $W/sql.cjs $W/super431.sql
 export AFLDB_SESSION_SECRET=$(head -c 32 /dev/urandom | base64 -w0) AFLDB_REVALIDATE_SECRET=$(head -c 32 /dev/urandom | base64 -w0)
 [ -n "${REUSE:-}" ] || HV 429:build-431 -- bash -c "source $W/env.sh; cd $CO; node --import tsx $W/src/tools/v2/isolated-pg.ts run $APP -- env NEXT_TELEMETRY_DISABLED=1 AFLDB_BUILD_WORKERS=4 AFLDB_STATEMENT_TIMEOUT_MS=60000 npm run build" > $W/logs/build-431.log 2>&1
 rc=$?; echo "build rc=$rc"; [ $rc -eq 0 ] || exit 4

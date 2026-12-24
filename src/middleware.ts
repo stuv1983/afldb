@@ -5,6 +5,7 @@ import { analyticsAllowed, CONSENT_COOKIE } from '@/lib/consent';
 import { secureCookies } from '@/lib/cookie-security';
 import { NL_SESSION_COOKIE, NL_SESSION_MAX_AGE_SECONDS } from '@/lib/nl-session';
 import { redirectTo } from '@/lib/redirect';
+import { returnQueryForRequest } from '@/lib/return-path';
 
 /**
  * Access control at the door.
@@ -154,9 +155,12 @@ export async function middleware(request: NextRequest) {
       request.cookies.get(ADMIN_COOKIE)?.value, secret, { kind: 'admin', minEpoch },
     );
     if (!beta && !admin) {
-      // Return the visitor to what they asked for once admitted.
-      const search = pathname === '/' ? '' : `?from=${encodeURIComponent(pathname)}`;
-      return withNlSession(request, redirectTo(request, '/beta', search));
+      // Return the visitor to what they asked for once admitted, filters
+      // included (AFLDB-ISSUE-430). The answer depends on a cookie, so no
+      // cache may keep it for a URL.
+      const gate = redirectTo(request, '/beta', returnQueryForRequest(request.nextUrl));
+      gate.headers.set('Cache-Control', 'private, no-store');
+      return withNlSession(request, gate);
     }
   }
 

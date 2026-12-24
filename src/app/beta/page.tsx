@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { BetaGateForm } from '@/app/beta/BetaGateForm';
 import { betaGateEnabled, hasBetaAccess } from '@/lib/auth/session';
 import { firstValue } from '@/lib/params';
+import { safeReturnPath } from '@/lib/return-path';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,12 +19,11 @@ export default async function BetaGatePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  // Nothing to gate: send the visitor to the site rather than showing a
-  // door standing in an open field.
-  if (!betaGateEnabled() || await hasBetaAccess()) redirect('/');
+  const from = safeReturnPath(firstValue((await searchParams).from));
 
-  const params = await searchParams;
-  const from = firstValue(params.from) ?? '/';
+  // Nothing to gate: send the visitor to what they asked for rather than
+  // showing a door standing in an open field.
+  if (!betaGateEnabled() || await hasBetaAccess()) redirect(from);
 
   return (
     <div className="gate">

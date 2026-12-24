@@ -27,8 +27,8 @@ Match identity fields never change after insertion (ISSUE-244 F010), so a result
 |---|---|---|
 | Two results carry the id; id is between other clubs; round candidate has another id; result is another fixture's by id; two fixtures claim one result | `ambiguous` | `fixture_identity_conflict` (invalid) |
 | Several results for the round and pair | `ambiguous` | `ambiguous_played_resolution` (unchanged) |
-| The pair has a result in another round and nothing proves it is this fixture | `unresolved` | `fixture_identity_unresolved` (warning) |
-| The provider holds the pairing under another id | `unresolved` | `fixture_identity_unresolved` (warning), with both ids |
+| The pair has a result on this fixture's own date in another round (superseded when that result has another id) | `unresolved` | `fixture_identity_unresolved` (warning), with both ids |
+| Overdue or postponed, and the pair has another meeting that might be this game | `unplayed` | `fixture_identity_uncertain` (warning) |
 | More than two whole days past its date, no result | `unplayed` | `overdue_without_result` (warning) |
 
 ## What the public sees
@@ -38,8 +38,10 @@ Match identity fields never change after insertion (ISSUE-244 F010), so a result
   evidence of one. Postponed and rescheduled tags are not shown on them.
 - Provider ids, reasons and diagnostics never reach a public page or its RSC payload.
 
-**Re-identified fixtures.** The old row is not bound, hidden or deleted. It reads "No linked result", because "Postponed" or
-"Scheduled" would be false. The settle prints `POSSIBLY RE-IDENTIFIED` when the feed holds the same home and away clubs under
+**Re-identified fixtures.** The old row is not bound, hidden or deleted. It is reported as superseded only when the clubs' game
+on its own date is recorded under another id. Otherwise it could be an ordinary second meeting with the same home side (2023
+two pairs, 2024 one, 2026 one), so administrators see "uncertain" and the public status does not change: a postponed game
+stays "Postponed" (review finding L-1, see `../429b/README.md`). The settle prints `POSSIBLY RE-IDENTIFIED` when the feed holds the same home and away clubs under
 another id.
 
 ## Limits
@@ -56,7 +58,7 @@ another id.
 | Admin fixtures list, detail and edit lock | same rule; a bound row locks, an unresolved one does not |
 | "Played matches without a fixture" | a match bound by id counts as having one |
 | Settle writer | report only; its writes are unchanged |
-| ISR | `/api/internal/revalidate-season` already covers the season's fixture page and club pages |
+| ISR | `/api/internal/revalidate-season` covers the season's fixture page and club pages, but the AFL API settles do not call it (D-232-3): a new result reaches the season page within 1 hour and the club panel within 24 hours |
 | Sitemap, NL search, Grid Solver, ladders, Brownlow | do not read `fixtures` |
 
 ## Validation

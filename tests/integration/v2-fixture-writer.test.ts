@@ -588,15 +588,9 @@ describe('the admin contract refuses provider-owned rows (D-229-6)', () => {
 });
 
 describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the settle keeps it void', () => {
-  const round6 = feed2026.find((m) => m.round?.roundNumber === 6)!;
   const NEW_ID = 'CD_MV2FX0061';
   const others = () => records().filter((r) => r.providerId !== R1);
   const postponed = () => ({ ...records().find((r) => r.providerId === R1)!, status: 'POSTPONED' });
-  const moved = () => preMatch(records().find((r) => r.providerId === R1)!, NEW_ID, (copy) => {
-    copy.round = clone(round6.round);
-    copy.utcStartTime = round6.utcStartTime; // the replacement is played on another date; the stage refuses two ids on one
-    copy.metadata = { ...(copy.metadata ?? {}), prematch_label: 'Rescheduled Match' };
-  });
   const ACK = ['POSTPONED', 'CANCELLED'];
   let actorId = 0;
   let madeActor = false;
@@ -609,18 +603,26 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
     actorId = made.id;
     madeActor = true;
   });
-  const forgetAudit = () => owner`
-    DELETE FROM data_edits WHERE table_name = 'fixtures' AND new_values->>'source_record_id' LIKE ${`${PREFIX}%`}`;
-  beforeEach(forgetAudit);
+  const cleanUp = async () => {
+    await owner`DELETE FROM data_edits WHERE table_name = 'fixtures' AND new_values->>'source_record_id' LIKE ${`${PREFIX}%`}`;
+    await owner`DELETE FROM matches WHERE match_key LIKE ${`${MARKER}|431%`}`;
+  };
+  beforeEach(cleanUp);
   afterAll(async () => {
-    await forgetAudit();
+    await cleanUp();
     if (madeActor) await owner`DELETE FROM auth_users WHERE id = ${actorId}`;
   });
 
+  /** R1 is settled, then its game is recorded on the same date in another round under NEW_ID. */
   async function replaced(): Promise<{ fixtureKey: string; updatedAt: string }> {
-    await settle(stageOf(records()));
-    const outcome = await settle(stageOf([...others(), postponed(), moved()], ACK));
-    expect(outcome.status, JSON.stringify(outcome.refusals)).toBe('applied');
+    expect((await settle(stageOf(records()))).status).toBe('applied');
+    await owner`
+      INSERT INTO matches (match_key, season, round_code, round_number, round_type, is_final, match_date, venue_raw,
+                           home_club_id, away_club_id, home_score, away_score, result, winner_club_id, margin,
+                           attendance, attendance_status, source_id, source_record_id)
+      SELECT ${`${MARKER}|431`}, f.season, '6', 6, 'home_and_away', false, f.match_date, 'x', f.home_club_id, f.away_club_id,
+             100, 50, 'home_win', f.home_club_id, 50, NULL, 'not_collected', f.source_id, ${NEW_ID}
+        FROM fixtures f WHERE f.source_record_id = ${R1}`;
     const [row] = await owner<{ fixtureKey: string; updatedAt: string }[]>`
       SELECT fixture_key AS "fixtureKey", updated_at::text AS "updatedAt" FROM fixtures WHERE source_record_id = ${R1}`;
     return row;
@@ -631,17 +633,18 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
   }
   const kindOf = (outcome: Awaited<ReturnType<typeof settle>>, id: string) => outcome.actions.find((a) => a.providerId === id)?.kind;
 
-  it('stays void and is never duplicated: still postponed, cancelled, gone from the feed, or concluded', async () => {
+  it('stays void and is never duplicated: still listed, postponed, cancelled, gone from the feed, or concluded', async () => {
     const row = await replaced();
     const done = await voidOld(row);
     expect(done, JSON.stringify(done)).toMatchObject({ ok: true });
     const held = await rows();
     expect(held.find((r) => r.sourceRecordId === R1)).toMatchObject({ status: 'void', statusReason: 'Replaced by the provider' });
     const feeds: [string, Json[], string | undefined][] = [
-      ['postponed', [...others(), postponed(), moved()], 'void_retained'],
-      ['cancelled', [...others(), { ...postponed(), status: 'CANCELLED' }, moved()], 'void_retained'],
-      ['gone', [...others(), moved()], undefined],
-      ['concluded', [...others(), { ...clone(round1), providerId: R1 }, moved()], 'void_retained'],
+      ['unchanged', records(), 'void_retained'],
+      ['postponed', [...others(), postponed()], 'void_retained'],
+      ['cancelled', [...others(), { ...postponed(), status: 'CANCELLED' }], 'void_retained'],
+      ['gone', others(), undefined],
+      ['concluded', [...others(), { ...clone(round1), providerId: R1 }], 'void_retained'],
     ];
     for (const [name, feed, kind] of feeds) {
       const outcome = await settle(stageOf(feed, ACK));
@@ -651,10 +654,11 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
     }
   });
 
-  it('refuses for review when the provider brings the old id back, and changes nothing at all', async () => {
+  it('refuses for review when the provider brings the old id back with another date, and changes nothing at all', async () => {
     expect(await voidOld(await replaced())).toMatchObject({ ok: true });
     const held = await rows();
-    const outcome = await settle(stageOf([...records(), moved()], ACK));
+    const back = preMatch(round1, R1, (c) => { c.utcStartTime = '2026-05-14T09:30:00.000+0000'; });
+    const outcome = await settle(stageOf([...others(), back], ACK));
     expect(outcome.status).toBe('refused');
     expect(outcome.refusals.map((r) => [r.providerId, r.code])).toEqual([[R1, 'void_row_reobserved']]);
     expect(await rows()).toEqual(held);
@@ -663,9 +667,9 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
   it('settle and void at the same time: one waits for the other, neither deadlocks, and the row ends void once', async () => {
     for (let round = 0; round < 6; round += 1) {
       await purgeFixtures();
-      await forgetAudit();
+      await cleanUp();
       const row = await replaced();
-      const feed = stageOf([...others(), postponed(), moved()], ACK);
+      const feed = stageOf(records(), ACK);
       const [settled, voided] = round % 2 === 0
         ? await Promise.all([settle(feed), voidOld(row)])
         : (await Promise.all([voidOld(row), settle(feed)])).reverse() as [Awaited<ReturnType<typeof settle>>, Awaited<ReturnType<typeof voidOld>>];
@@ -675,7 +679,7 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
     }
   });
 
-  it('a settle holding the season lock that brings the old id back wins: the waiting void then refuses', async () => {
+  it('a settle holding the season lock that changes the fixture first wins: the waiting void then refuses', async () => {
     const row = await replaced();
     const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
     try {

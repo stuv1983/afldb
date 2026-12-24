@@ -1,0 +1,118 @@
+== reboot-check-test 2026-12-24T07:23:12Z streamanator GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu); script sha256 dbf3575ba0a130e05b0e87e9570dba80091b75e695acfceb2a9f2dbcc7076ab6
+[1] PASS
+RBT PASS clean host, start: exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS clean host, promote, same token: exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS Automatic-Reboot "false": exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS cron: an @reboot entry and a comment are not findings: exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS older systemd form of nothing scheduled: exit 0, 'FIXTURE REBOOT RESULT PASS'
+[2] STOP: found
+RBT PASS reboot scheduled after the horizon still stops: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS any other scheduled mode: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade inside the 30 min margin: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade just past the margin: exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS reboot pending and Automatic-Reboot on: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 1 for decision'
+RBT PASS reboot pending and a reboot timer (found by what it runs) days away: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 1 for decision'
+RBT PASS a reboot timer in the window, nothing pending: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS an upgrade timer in the window (found by what it runs): exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS a restart timer in the window: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade.service running: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS process running: apt: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS process running: apt-get: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS process running: dpkg: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS process running: (^|/)(unattended-upgrade( |$)|apt\.systemd\.daily): exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS promote: the host rebooted since 0r: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS promote: afldb restarted since 0r: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS promote: PostgreSQL restarted since 0r: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+[3] STOP: unknown (a missing file, unit or tool is never a PASS)
+RBT PASS /run missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS /run missing and Automatic-Reboot on: unknown is treated as pending: exit 1, 'FIXTURE REBOOT RESULT STOP: 2 item(s), and 0 for decision'
+RBT PASS logind says none but the schedule file exists: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS busctl fails: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS busctl missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS busctl empty answer: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-config empty, exit 0: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-config missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS Automatic-Reboot unknown value: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS Automatic-Reboot twice: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS needrestart directory missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS needrestart file unreadable: exit 1
+RBT PASS apt-daily-upgrade.service not found: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS systemctl show fails: exit 1, 'FIXTURE REBOOT RESULT STOP: 4 item(s), and 0 for decision'
+RBT PASS pgrep error: exit 1, 'FIXTURE REBOOT RESULT STOP: 4 item(s), and 0 for decision'
+RBT PASS pgrep missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 4 item(s), and 0 for decision'
+RBT PASS systemctl missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 4 item(s), and 0 for decision'
+RBT PASS empty timer list: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS no timer output: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS list-timers fails: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade.timer not listed: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade.timer has no next run: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS apt-daily-upgrade.timer at infinity: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS an unreadable timer entry: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS a due timer whose unit is not found: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS a due timer that names no unit: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS /etc/crontab missing: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS uname empty: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS no kernel image listed: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS boot id unreadable: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+RBT PASS afldb has no invocation: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 0 for decision'
+[4] DECISION
+RBT PASS reboot pending, nothing will take it: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS newer kernel installed: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS numeric order, and another flavour is ignored: exit 0, 'FIXTURE REBOOT RESULT PASS'
+RBT PASS running newer than installed: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS Automatic-Reboot on, nothing pending: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS PostgreSQL blacklist gone: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS needrestart hold gone: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS needrestart hold commented out: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS a reboot timer after the horizon, nothing pending: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS cron reboot line: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+RBT PASS nothing writes reboot-required: exit 3, 'FIXTURE REBOOT RESULT DECISION: 1 item(s)'
+[5] usage and identity: exit 2, nothing read
+RBT PASS usage []: exit 2
+RBT PASS usage [start]: exit 2
+RBT PASS usage [start 2026-12-24]: exit 2
+RBT PASS usage [start 2026-02-30T22:00]: exit 2
+RBT PASS usage [start 2026-12-24T18:00]: exit 2
+RBT PASS usage [start 2026-12-25T18:08]: exit 2
+RBT PASS usage [promote 2026-12-24T22:00]: exit 2
+RBT PASS usage [promote 2026-12-24T22:00 abc]: exit 2
+RBT PASS usage [survey 2026-12-24T22:00]: exit 2
+RBT PASS usage [start 2026-12-24T22:00 extra]: exit 2
+RBT PASS wrong host: exit 2
+RBT PASS wrong user: exit 2
+RBT PASS a script cut short in transit (5 lengths) prints no RESULT line
+[6] real DEV output (24 Dec 2026 capture)
+RBT PASS DEV as captured, 22:00 end: exit 3, 'FIXTURE REBOOT RESULT DECISION: 5 item(s)'
+RBT PASS DEV as captured, window past 03:00: exit 1, 'FIXTURE REBOOT RESULT STOP: 1 item(s), and 4 for decision'
+RBT PASS DEV as it stood on 23 Dec after 06:53 (pending and scheduled; rebuilt from the c24 record): exit 1, 'FIXTURE REBOOT RESULT STOP: 3 item(s), and 4 for decision'
+REBOOT CHECK TEST RESULT PASS: 80 passed, 0 failed
+exit 0
+### LIVE DEV start 2026-12-24T21:23
+== R1 REBOOT CHECK start 2026-12-24 18:23 AEDT; window end 2026-12-24 21:23 AEDT; horizon 2026-12-24 21:53 AEDT; read-only
+PASS no reboot is pending (/run/reboot-required absent; a kernel hook that writes it is installed)
+PASS logind has no shutdown or reboot scheduled
+RECORD Unattended-Upgrade::Automatic-Reboot "true"; Unattended-Upgrade::Automatic-Reboot-Time "03:00"; 
+DECISION unattended-upgrades Automatic-Reboot is on (it was not set on 14 Nov 2026): the next upgrade that needs a reboot reboots the host by itself
+RECORD APT::Periodic::Unattended-Upgrade "1" (1 = security updates install daily)
+DECISION not held out of unattended upgrades: postgresql-16 postgresql-common (held on 22 Nov 2026): an unattended PostgreSQL update restarts the database, and afldb with it
+DECISION needrestart hold missing for: afldb postgresql (present on 22 Nov 2026): any package upgrade may restart it and activate whatever release 'current' names
+PASS no package upgrade is running
+DECISION apt-auto-reboot-if-required.timer (reboot) is not a stock production timer; next 2026-12-25 03:00 AEDT, after the horizon: explain it before going on
+RECORD the next unattended upgrade is 2026-12-25 06:41 AEDT
+DECISION apt-auto-upgrade.timer (upgrade) is not a stock production timer; next 2026-12-26 03:16 AEDT, after the horizon: explain it before going on
+RECORD other timers due before the horizon: afldb-settle-afl-api-brownlow.timer sysstat-collect.timer fwupd-refresh.timer mdmonitor-oneshot.timer
+PASS no reboot, upgrade or restart timer is due before 2026-12-24 21:53 AEDT
+PASS /etc/crontab and /etc/cron.d hold no reboot, upgrade or restart line
+PASS the running kernel 6.8.0-163-generic is the newest installed
+OWNER (arm cannot read these): in the admin session 'sudo crontab -l -u root; sudo atq' must show nothing that reboots, upgrades or restarts before the horizon; and no provider maintenance notice may cover the window
+REBOOT TOKEN 9c09961ca12d4187bf48bf8a58f8d080-abd3a51fb8e843bfa8454d4b2b1bc6dc-ad1eb2e170db4ffdb9f68a6915da44a8
+REBOOT RESULT DECISION: 5 item(s)
+exit 3
+PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r
+REBOOT RESULT DECISION: 5 item(s)
+mutant unknown-not-counted: REBOOT CHECK TEST RESULT FAIL: 50 passed, 30 failed
+mutant no-margin: REBOOT CHECK TEST RESULT FAIL: 79 passed, 1 failed
+mutant pending-unknown-as-no: REBOOT CHECK TEST RESULT FAIL: 79 passed, 1 failed
+mutant busctl-rc: REBOOT CHECK TEST RESULT FAIL: 78 passed, 2 failed
+mutant exec-ignored: REBOOT CHECK TEST RESULT FAIL: 77 passed, 3 failed
+mutant token: REBOOT CHECK TEST RESULT FAIL: 77 passed, 3 failed

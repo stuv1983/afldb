@@ -22,7 +22,6 @@ import {
   PLAYED_RESOLUTION_LATERAL,
   fixtureIdentityEvidence,
   isPlayedState,
-  isRescheduledReplacement,
   resolveBinding,
   resolvePlayed,
   type FixtureIdentityEvidence,
@@ -493,9 +492,7 @@ const FIXTURE_IDENTITY_SELECT = `
 /** One season's provider-match-id evidence (AFLDB-ISSUE-429): two season reads, matched in memory. */
 async function readSeasonIdentity(
   run: { unsafe: (query: string, args: number[]) => PromiseLike<unknown> }, season: number,
-): Promise<{
-  evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact>; fixtures: FixtureIdentityFact[];
-}> {
+): Promise<{ evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact> }> {
   const fixtures = await run.unsafe(
     `${FIXTURE_IDENTITY_SELECT} WHERE f.season = $1::smallint AND f.status <> 'void'`, [season],
   ) as FixtureIdentityFact[];
@@ -505,33 +502,21 @@ async function readSeasonIdentity(
   return {
     evidence: fixtureIdentityEvidence(fixtures, matches),
     matches: new Map(matches.map((m) => [m.id, m])),
-    fixtures,
   };
-}
-
-/** The other provider match id a `superseded_identity` fixture was replaced by; null when no single one is named. */
-function replacementProviderId(
-  fixtureKey: string, season: Awaited<ReturnType<typeof readSeasonIdentity>>,
-): string | null {
-  const evidence = season.evidence.get(fixtureKey);
-  if (evidence?.unresolved !== 'superseded_identity') return null;
-  if (evidence.relatedMatchId !== null) return season.matches.get(evidence.relatedMatchId)?.providerMatchId ?? null;
-  const own = season.fixtures.find((f) => f.fixtureKey === fixtureKey);
-  const replacements = own ? season.fixtures.filter((g) => isRescheduledReplacement(own, g)) : [];
-  return replacements.length === 1 ? replacements[0].providerMatchId : null;
 }
 
 /**
  * AFLDB-ISSUE-431: the ONE provider-owned fixture an operator may void, and nothing else about it. The rule is over the
  * resolved facts, so the page (which only decides whether to offer the control) and the transaction (which decides) share
- * it. A linked result, conflicting ids, a merely overdue row, and a replacement that is not exactly one are all refused.
+ * it. `superseded_identity` is proof: the clubs' game on this fixture's own date is recorded under another provider id. A
+ * linked result, conflicting ids, a postponed or merely overdue row, and an `uncertain` one are all refused.
  */
 export function isVoidableReplacedFixture(f: {
   sourceKey: string | null; status: FixtureStatus; playedState: PlayedState; playedReason?: PlayedReason | null;
-  replacedBy?: string | null;
+  relatedMatch?: Pick<MatchIdentityFact, 'providerMatchId'> | null;
 }): boolean {
   return f.sourceKey === PROVIDER_MATCH_SOURCE_KEY && f.status === 'scheduled' && f.playedState === 'unresolved'
-    && f.playedReason === 'superseded_identity' && (f.replacedBy ?? null) !== null;
+    && f.playedReason === 'superseded_identity' && (f.relatedMatch?.providerMatchId ?? null) !== null;
 }
 
 /**
@@ -1891,7 +1876,7 @@ export async function updateFixtureNotes(input: UpdateFixtureNotesInput) {
  *     first (as `editFixture()` may, because the settle never writes a manual row) could deadlock against it;
  *  2. the fixture row, FOR UPDATE;
  *  3. every result of the two clubs in the season, FOR SHARE, so the replacing result cannot change or go before commit;
- *  4. the played resolution, read again after those locks, must still be `superseded_identity` with one replacement.
+ *  4. the played resolution, read again after those locks, must still be `superseded_identity`.
  *
  * The audit is the required `data_edits` row in the same transaction. NO `data_overrides` row is written: its replay would
  * re-create the fixture as a manual one (D-229-7). The settle keeps the row void (`afl-api-fixture-writer.ts`).
@@ -1931,7 +1916,7 @@ export async function voidReplacedFixture(input: FixtureEditBase & { reason: str
         if (!isVoidableReplacedFixture(now)) {
           return refuse(now.status === 'void' ? 'invalid_transition' : 'not_replaced', now.status === 'void'
             ? 'That fixture is already void.'
-            : 'AFLDB does not find this fixture replaced by one other provider match, so it cannot be voided. '
+            : 'AFLDB has no proof that this fixture was replaced by another provider match, so it cannot be voided. '
               + 'Reload the page to see its current state.');
         }
 
@@ -1952,7 +1937,7 @@ export async function voidReplacedFixture(input: FixtureEditBase & { reason: str
             // The durable identity of a provider row: its fixture_key does not survive a rebuild (D-229-7).
             source_key: now.sourceKey, source_record_id: now.providerMatchId,
             status: 'void', status_reason: reason,
-            replaced_by_source_record_id: now.replacedBy,
+            replaced_by_source_record_id: now.relatedMatch?.providerMatchId ?? null,
           },
           adminUserId: input.adminUserId,
           note: input.note ?? reason,
@@ -2078,8 +2063,6 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   relatedMatch?: MatchIdentityFact | null;
   /** Scheduled, unplayed and more than two days past its date. */
   overdue?: boolean;
-  /** The provider match id that replaced a superseded fixture (AFLDB-ISSUE-431); null when none or not exactly one. */
-  replacedBy?: string | null;
 };
 
 type RawSeasonFixtureRow = ListedFixtureRow & {
@@ -2162,7 +2145,6 @@ function withPlayedResolution(
     relatedMatch: resolution.reason !== null && identity !== null && identity.relatedMatchId !== null
       ? season.matches.get(identity.relatedMatchId) ?? null : null,
     overdue: identity?.overdue ?? false,
-    replacedBy: resolution.reason === 'superseded_identity' ? replacementProviderId(raw.fixtureKey, season) : null,
   };
 }
 
@@ -2425,10 +2407,12 @@ export function classifyFixtureDiagnostics(input: {
   }
 
   // One line per fixture for the identity reasons (AFLDB-ISSUE-429): each names the rows an operator must compare.
+  const fixtureName = (f: SeasonFixtureRow): string => (
+    `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
+    + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''})`);
   const identityMessage = (f: SeasonFixtureRow, reason: PlayedReason): string => {
     const m = f.relatedMatch ?? null;
-    return `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
-      + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''}): ${PLAYED_REASON_TEXT[reason]}`
+    return `${fixtureName(f)}: ${PLAYED_REASON_TEXT[reason]}`
       + (m === null ? '' : ` Compare match ${m.id}: round ${m.roundCode}, ${m.matchDate ?? 'no date'}, `
         + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
       + ' Nothing is linked.';
@@ -2444,6 +2428,7 @@ export function classifyFixtureDiagnostics(input: {
 
   // --- warnings -----------------------------------------------------------
   pushIdentity('unresolved', 'warning', 'fixture_identity_unresolved');
+  pushIdentity('unplayed', 'warning', 'fixture_identity_uncertain');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
     severity: FixtureDiagnosticSeverity = 'warning',
@@ -2469,11 +2454,12 @@ export function classifyFixtureDiagnostics(input: {
     'unmapped_venue',
     'The venue is recorded by name but is not in the venue register yet.',
   );
+  const overdue = input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed');
   pushWhen(
-    input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed'),
+    overdue,
     'overdue_without_result',
     'The scheduled date is more than two days past and no played match is linked. The result may not have been '
-    + 'settled yet, or the provider may have replaced this fixture.',
+    + `settled yet, or the provider may have replaced the fixture: ${overdue.map(fixtureName).join('; ')}.`,
   );
   if (input.playedWithoutFixture.length) {
     out.push({

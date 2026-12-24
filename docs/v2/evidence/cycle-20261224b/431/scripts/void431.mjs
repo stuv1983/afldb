@@ -11,18 +11,19 @@ const errors = [];
 const page = await open(390, 844); page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 const pub = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
 const textOf = async (path) => { await pub.goto(base + path); return pub.locator('main').first().innerText(); };
-const postponed = (t) => (t.match(/postponed/gi) ?? []).length;
+const count = (t, re) => (t.match(re) ?? []).length;
+const old = (t) => count(t, /Round 3\b/g); // the old row is the only fixture in round 3
 // Twice, so the second read is the cached page.
 await textOf('/seasons/2027/fixtures'); const seasonBefore = await textOf('/seasons/2027/fixtures');
 await textOf('/clubs/richmond'); const clubBefore = await textOf('/clubs/richmond');
-check('public season page shows the postponed entry before', postponed(seasonBefore) > 0, postponed(seasonBefore));
+check('public season page shows the old entry before, and the postponed twin as Postponed', old(seasonBefore) > 0 && count(seasonBefore, /Postponed/g) > 0);
 await page.goto(`${base}/admin/fixtures/2027`);
 const links = [...new Set(await page.locator('main a[href^="/admin/fixtures/2027/"]').evaluateAll((a) => a.map((x) => x.getAttribute('href'))))].filter((x) => !x.endsWith('/new'));
 const offered = [];
 let target;
 for (const h of links) { await page.goto(base + h); if (await page.getByTestId('void-replaced-fixture').count()) { offered.push(h); target = h; } }
 const text = async () => page.locator('main').first().innerText();
-check('exactly one of the three fixtures offers the void', links.length === 3 && offered.length === 1, { links: links.length, offered: offered.length });
+check('exactly one of the four fixtures offers the void', links.length === 4 && offered.length === 1, { links: links.length, offered: offered.length });
 await page.goto(base + target);
 check('it is the old id', /SYNTH-OLD27/.test(await text()));
 const desk = await open(1280, 900); await desk.goto(base + target); await desk.getByTestId('void-replaced-fixture').scrollIntoViewIfNeeded(); await desk.screenshot({ path: `${out}/void-closed-1280.png` });
@@ -45,8 +46,8 @@ await page.getByTestId('provider-void-note').waitFor({ timeout: 20000 });
 check('page now reads void and offers no void', (await panel.count()) === 0 && /void/i.test(await text()));
 await page.screenshot({ path: `${out}/voided-390.png` });
 const seasonAfter = await textOf('/seasons/2027/fixtures'); const clubAfter = await textOf('/clubs/richmond');
-check('public season page dropped only that entry', postponed(seasonAfter) === 0 && /Carlton/.test(seasonAfter), postponed(seasonAfter));
-check('club page no longer shows it', postponed(clubAfter) === 0, { before: postponed(clubBefore), after: postponed(clubAfter) });
+check('public season page dropped only that entry', old(seasonAfter) === 0 && /Round 9\b/.test(seasonAfter) && count(seasonAfter, /Postponed/g) === count(seasonBefore, /Postponed/g));
+check('club page still lists the postponed twin', count(clubAfter, /Postponed/g) === count(clubBefore, /Postponed/g) && count(clubAfter, /Postponed/g) > 0, count(clubAfter, /Postponed/g));
 await pub.screenshot({ path: `${out}/club-after-1280.png` });
 check('no page or console errors', errors.length === 0, errors.slice(0, 5));
 await browser.close(); process.exit(failed ? 1 : 0);

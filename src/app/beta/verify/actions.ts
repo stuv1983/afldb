@@ -6,6 +6,7 @@ import { authSql } from '@/db/authClient';
 import { sha256Hex } from '@/lib/auth/crypto';
 import { RateLimiter } from '@/lib/auth/rate-limit';
 import { audit, grantBetaAccess, requestIp } from '@/lib/auth/session';
+import { returnQuery, safeReturnPath } from '@/lib/return-path';
 
 export type VerifyState = {
   error?: string;
@@ -32,9 +33,11 @@ export async function confirmMagicLink(
   formData: FormData,
 ): Promise<VerifyState> {
   const token = String(formData.get('token') ?? '');
+  const from = safeReturnPath(formData.get('from'));
+  const gate = `/beta${returnQuery(from)}`;
 
   if (token.length < 20 || token.length > 100) {
-    redirect('/beta');
+    redirect(gate);
   }
 
   if (VERIFY_LIMIT.check(`ip:${(await requestIp()) ?? 'unknown'}`)) {
@@ -53,7 +56,7 @@ export async function confirmMagicLink(
   if (!row) {
     // Expired, used or never issued: back to the gate, which explains
     // nothing — the distinction is only useful to someone probing.
-    redirect('/beta');
+    redirect(gate);
   }
 
   // The email must STILL be allowlisted: revocation between the link
@@ -64,10 +67,10 @@ export async function confirmMagicLink(
   `;
   if (!allowed) {
     await audit('beta.magic_link_revoked_email', { email: row.email }, { label: row.email });
-    redirect('/beta');
+    redirect(gate);
   }
 
   await audit('beta.magic_link_verified', { email: row.email }, { label: row.email });
   await grantBetaAccess(`email:${row.email}`);
-  redirect('/');
+  redirect(from);
 }

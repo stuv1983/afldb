@@ -1,0 +1,140 @@
+#!/bin/bash
+# AFLDB-ISSUE-428 — PREPARED, NOT INSTALLED (packet: docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md). Install as
+# /usr/local/sbin/streamanator-maintenance-check (root:root 0755) on the DEV host streamanator only.
+#
+# Hourly, read-only, as arm (streamanator-maintenance-check.timer). It asks the gate what it would decide now and raises an
+# alarm when maintenance is overdue, failed, interrupted or cannot be judged. Anything unreadable is a finding, never OK.
+# It writes $STATE/maintenance-status (the current view), $STATE/maintenance-alerted (what was delivered, and when) and, on
+# an alarm, $STATE/alarms.log. The alarm goes to AFLDB_ALARM_CMD, the same route as the settle and disk checks
+# (/home/arm/afldb-ops/alarm-email.sh); a finding is sent when it is new and then once every 24 h while it lasts.
+#
+# Exit 0 = healthy; 1 = findings, all delivered; 3 = no AFLDB_ALARM_CMD; 4 = the alarm command failed (retried next hour);
+# 5 = the state directory cannot be written. The unit counts 0 and 1 as success, so an UNDELIVERED alarm leaves a failed
+# unit in `systemctl --failed`: a log line is not delivery.
+set -u
+export LC_ALL=C
+root="${STREAMANATOR_MG_TEST_ROOT:-}" # tests only
+gate="${STREAMANATOR_MG_GATE:-/usr/local/sbin/streamanator-maintenance-gate}" # tests only
+STATE="${AFLDB_OPS_STATE:-/home/arm/afldb-ops/state}"
+reboot_overdue_h=30    # one missed 03:00 window (a kernel is normally at most 24 h old by the next one)
+upgrade_overdue_s=360000  # 100 h: two missed 48-hourly runs
+security_overdue_s=180000 # 50 h: two missed daily runs
+stuck_run_s=10800
+resend_s=86400
+now="$(date +%s)"
+keys=() texts=()
+add() { local k; for k in "${keys[@]}"; do [[ "$k" == "$1" ]] && return 0; done; keys+=("$1"); texts+=("$2"); }
+age_of() { # seconds since an epoch value; fails on an empty, malformed or future one
+  [[ "${1:-}" =~ ^[0-9]+$ ]] && (( $1 <= now + 60 )) && echo $(( now - $1 ))
+}
+
+# 1. The gate's own view: is it able to decide, what did it ignore, how long has a reboot been pending?
+decisions=''
+for mode in reboot upgrade security; do
+  out="$(timeout 60 "$gate" "$mode" 2>&1)"; rc=$?
+  decisions+="$out"$'\n'
+  (( rc <= 1 )) || add "gate-broken-$mode" "the maintenance gate cannot decide '$mode' (exit $rc): $(tail -n 1 <<<"$out" | cut -c1-200)"
+  while IFS= read -r line; do
+    text="${line#*): }"
+    if [[ "$text" =~ ^WARNING\ reboot\ pending\ since\ ([^ ]+)\ \(([0-9]+)\ h\)$ ]]; then
+      if (( BASH_REMATCH[2] >= 72 )); then
+        add reboot-past-cap "reboot pending since ${BASH_REMATCH[1]} (${BASH_REMATCH[2]} h): past the 72 h limit, the next 03:00 window ignores any hold"
+      elif (( BASH_REMATCH[2] >= reboot_overdue_h )); then
+        add reboot-overdue "reboot overdue: pending since ${BASH_REMATCH[1]} (${BASH_REMATCH[2]} h), at least one 03:00 window did not take it"
+      fi
+    elif [[ "$text" == *WARNING* || "$text" == UNKNOWN* || "$text" == IGNORED* ]]; then
+      add "gate:$(tr -cd 'A-Za-z ' <<<"$text" | tr ' ' '-' | cut -c1-120)" "$text"
+    fi
+  done <<<"$out"
+done
+
+# 2. The three jobs: failed, stuck, or their timer switched off.
+prop() { TZ=UTC systemctl show "$1" -p "$2" --value 2>/dev/null | head -n 1; }
+running=0
+for unit in apt-auto-reboot-if-required apt-auto-upgrade apt-daily-upgrade; do
+  active="$(prop "$unit.service" ActiveState)"
+  result="$(prop "$unit.service" Result)"
+  case "$active" in
+    '') add "unit-unknown-$unit" "$unit.service: its state could not be read" ;;
+    activating|active|deactivating)
+      running=1
+      since="$(prop "$unit.service" InactiveExitTimestamp)"
+      if ! age="$(age_of "$(date -d "${since:-n/a}" +%s 2>/dev/null)")"; then
+        add "unit-stuck-$unit" "$unit.service is running but since when could not be read"
+      elif (( age > stuck_run_s )); then
+        add "unit-stuck-$unit" "$unit.service has been running for $(( age / 3600 )) h"
+      fi
+      ;;
+    *)
+      # exec-condition: skipped by the gate, not a failure.
+      if [[ "$active" == failed ]] || [[ "$result" != success && "$result" != exec-condition ]]; then
+        add "unit-failed-$unit" "$unit.service failed (state $active, result ${result:-unknown})"
+      fi
+      ;;
+  esac
+  [[ "$(prop "$unit.timer" ActiveState)" == active ]] || add "timer-off-$unit" "$unit.timer is not active: this job no longer runs"
+done
+
+# 3. Did the update runs complete? These records survive a reboot, which clears systemd's own results.
+log="$root/var/log/apt-auto-upgrade.log"
+last_run="$(grep -aE '^===== .* : (Starting .*|Completed) =====$' "$log" 2>/dev/null | tail -n 1)"
+done_at="$(grep -a '^===== .* : Completed =====$' "$log" 2>/dev/null | tail -n 1 | cut -d' ' -f2)"
+if ! age="$(age_of "$([[ -n "$done_at" ]] && date -d "$done_at" +%s 2>/dev/null)")"; then
+  add upgrade-unknown "no completed dist-upgrade can be read from $log"
+elif (( age > upgrade_overdue_s )); then
+  add upgrade-overdue "dist-upgrade overdue: the last completed run was $done_at ($(( age / 3600 )) h ago)"
+fi
+if [[ "$last_run" == *': Starting '* ]] && (( ! running )); then
+  add upgrade-interrupted "the last dist-upgrade started but never completed (interrupted or failed): ${last_run//=/}"
+fi
+if ! age="$(age_of "$(stat -c %Y "$root/var/lib/apt/periodic/upgrade-stamp" 2>/dev/null)")"; then
+  add security-unknown "no completed unattended-upgrades run can be read"
+elif (( age > security_overdue_s )); then
+  add security-overdue "security updates overdue: the last successful unattended-upgrades run was $(( age / 3600 )) h ago"
+fi
+
+# 4. A package database left half-way (judged only while nothing is installing).
+if (( ! running )) && ! pgrep -x 'apt|apt-get|dpkg' >/dev/null 2>&1; then
+  audit="$(dpkg --admindir="$root/var/lib/dpkg" --audit 2>&1)"; rc=$?
+  if (( rc != 0 )) || [[ -n "$audit" ]] || compgen -G "$root/var/lib/dpkg/updates/[0-9]*" >/dev/null; then
+    add packages-interrupted "interrupted or inconsistent package state; the reboot window waits for the repair: sudo dpkg --configure -a"
+  fi
+fi
+
+# 5. Record, then deliver.
+stamp="$(date -u -d "@$now" +%Y-%m-%dT%H:%M:%SZ)"
+verdict=OK; (( ${#keys[@]} )) && verdict="ATTENTION (${#keys[@]})"
+report="$(
+  echo "DEV host maintenance $verdict on $(hostname) at $stamp"
+  for t in "${texts[@]}"; do echo "- $t"; done
+  echo; echo "Gate decisions now (reboot window 03:00 daily):"; printf '%s' "$decisions"
+  echo "What to do: docs/dev-host-maintenance.md section 5"
+)"
+echo "$report"
+result=0
+{ mkdir -p "$STATE" && printf '%s\n' "$report" > "$STATE/maintenance-status.tmp" \
+  && mv -f "$STATE/maintenance-status.tmp" "$STATE/maintenance-status"; } 2>/dev/null || result=5
+alerted="$STATE/maintenance-alerted"
+if (( ${#keys[@]} == 0 )); then
+  rm -f "$alerted" 2>/dev/null
+  exit "$result"
+fi
+due=0 kept=''
+for k in "${keys[@]}"; do
+  sent="$(awk -F'\t' -v k="$k" '$1 == k { print $2 }' "$alerted" 2>/dev/null | tail -n 1)"
+  if age="$(age_of "$sent")" && (( age < resend_s )); then kept+="$k"$'\t'"$sent"$'\n'; else due=1; fi
+done
+if (( due )); then
+  printf '%s\n---\n' "$report" 2>/dev/null >> "$STATE/alarms.log" || result=5
+  if [[ -z "${AFLDB_ALARM_CMD:-}" ]]; then
+    echo "NOT DELIVERED: no AFLDB_ALARM_CMD" >&2; result=3
+  elif printf '%s\n' "$report" | timeout 120 sh -c "$AFLDB_ALARM_CMD"; then
+    kept=''
+    for k in "${keys[@]}"; do kept+="$k"$'\t'"$now"$'\n'; done
+  else
+    echo "NOT DELIVERED: the alarm command failed" >&2; result=4
+  fi
+fi
+printf '%s' "$kept" 2>/dev/null > "$alerted" || { (( result )) || result=5; }
+(( result )) || result=1
+exit "$result"

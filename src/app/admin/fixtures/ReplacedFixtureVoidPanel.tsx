@@ -38,7 +38,7 @@ export function ReplacedFixtureVoidPanel({
       {state.ok ? <p className="notice" role="status">{state.message}</p> : (
         <>
           <p className="muted" style={{ fontSize: '0.85rem', overflowWrap: 'anywhere' }}>
-            The provider now holds this game as match {replacedBy}. Voiding removes this old entry from public pages. The
+            These clubs&rsquo; game on this date is recorded under provider match {replacedBy}. Voiding removes this old entry from public pages. The
             record and its audit trail are kept.
           </p>
           {!open ? (

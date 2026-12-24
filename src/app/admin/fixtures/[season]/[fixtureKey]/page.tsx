@@ -213,13 +213,13 @@ export default async function FixtureDetailPage(
           </p>
         </section>
       )}
-      {canEdit && isVoidableReplacedFixture(fixture) && fixture.providerMatchId && fixture.replacedBy && (
+      {canEdit && isVoidableReplacedFixture(fixture) && fixture.providerMatchId && fixture.relatedMatch?.providerMatchId && (
         <ReplacedFixtureVoidPanel
           fixtureKey={fixture.fixtureKey}
           expectedUpdatedAt={fixture.updatedAt}
           fixtureName={`${home.text} v ${away.text}, ${roundHeading(fixture)}, ${season}`}
           providerMatchId={fixture.providerMatchId}
-          replacedBy={fixture.replacedBy}
+          replacedBy={fixture.relatedMatch.providerMatchId}
         />
       )}
       {providerManaged && fixture.status !== 'void' && (

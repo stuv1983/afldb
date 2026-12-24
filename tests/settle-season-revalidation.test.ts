@@ -1249,10 +1249,11 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
 
   // AFLDB-ISSUE-362 / review REVIEW-D LOW-4: a redirect echoes the token in its response headers (Next answers
   // /admin/invite/<token>/ and /beta/verify/?token= with a 308 whose Location and Refresh hold it), and the access
-  // log records response headers. Measured red/green on Caddy 2.11.4 and 2.11.9 (run2/caddy357/low4/).
-  it.each(CADDYFILES)('%s redacts the token and query in the logged Location and Refresh response headers', (path) => {
+  // log records response headers. Measured red/green on Caddy 2.11.4 and 2.11.9 (run2/caddy357/low4/). A server-action
+  // redirect returns its target, query included, in X-Action-Redirect (AFLDB-ISSUE-430, review LOW-1).
+  it.each(CADDYFILES)('%s redacts the token and query in the logged Location, Refresh and X-Action-Redirect response headers', (path) => {
     const snippet = read(path).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '';
-    for (const header of ['Location', 'Refresh']) {
+    for (const header of ['Location', 'Refresh', 'X-Action-Redirect']) {
       const block = snippet.match(new RegExp(`resp_headers>${header} multi_regexp \\{[\\s\\S]*?\\n\\t\\t\\t\\}`))?.[0] ?? '';
       expect(block, header).toContain('(?:/|%2f|[\\\\]|%5c)+[^?#]*" "invite/REDACTED"');
       expect(block, header).toContain('regexp "\\?.*$" ""');
