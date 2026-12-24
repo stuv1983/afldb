@@ -1,0 +1,179 @@
+== q122 r1 2026-12-23T20:46:00Z dir src122 head 9acbeb5093089e7400461461e88abe935147b9a4 node v22.23.2 status 0
+== q122 r1 2026-12-23T20:47:27Z dir src122 head 9acbeb5093089e7400461461e88abe935147b9a4 node v22.23.2 status 0
+qa-create rc=2 1s 2026-12-23T20:47:29Z
+qa-admin rc=2 0s 2026-12-23T20:47:29Z
+qa-probe120 rc=2 1s 2026-12-23T20:47:30Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-rollback-at-120 rc=2 0s 2026-12-23T20:47:30Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-migrate rc=2 1s 2026-12-23T20:47:31Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-migrate-again rc=2 0s 2026-12-23T20:47:31Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-defs rc=2 1s 2026-12-23T20:47:32Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-rollback-empty rc=2 0s 2026-12-23T20:47:32Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-probe122 rc=2 1s 2026-12-23T20:47:33Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-rollback-with-rows rc=2 0s 2026-12-23T20:47:33Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qa-count rc=2 1s 2026-12-23T20:47:34Z
+refused: database_marker: database afldb_v2_j426qup_test does not carry the isolated-test marker comment
+qb-create rc=0 38s 2026-12-23T20:48:12Z
+qb-precond rc=0 0s 2026-12-23T20:48:12Z
+isolated-pg: afldb_v2_j426qpre_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qpre_test","check":"122-refuses-altered-type-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: unexpected issue_type constraint: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'x'::text])))","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre_test","check":"122-refuses-missing-subject-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: data_issue_adjudications lacks a migration 120 constraint (issue_type: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_c","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre_test","check":"precond-left-unchanged","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text])))"}
+qc-create rc=0 14s 2026-12-23T20:48:26Z
+qc-migrate rc=0 842s 2026-12-23T21:02:28Z
+  applying 120_data_issue_adjudications.sql ... ok (162 ms)
+  applying 122_data_issue_adjudications_internal_dob.sql ... ok (5 ms)
+
+Applied 121 migration(s).
+qc-privileges rc=0 1s 2026-12-23T21:02:29Z
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+qc-admin rc=0 1s 2026-12-23T21:02:30Z
+qc-defs rc=0 1s 2026-12-23T21:02:31Z
+isolated-pg: afldb_v2_j426qscratch_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_admin_user_id_fkey","def":"FOREIGN KEY (admin_user_id) REFERENCES auth_users(id)"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_decision_check","def":"CHECK ((decision = ANY (ARRAY['accepted'::text, 'reopened'::text])))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_evidence_check","def":"CHECK ((jsonb_typeof(evidence) = 'object'::text))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_fingerprint_ck","def":"CHECK ((evidence_fingerprint = md5((evidence)::text)))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_issue_type_check","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'dob_internal_conflict'::text])))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_pkey","def":"PRIMARY KEY (id)"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_reason_check","def":"CHECK (((btrim(reason) <> ''::text) AND (char_length(reason) <= 1000)))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_reopen_ck","def":"CHECK (((decision <> 'reopened'::text) OR (supersedes_id IS NOT NULL)))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_subject_ck","def":"CHECK ((((issue_type = 'unlinked_player_with_games'::text) AND (subject_key ~ '^draftguru-person:.+$'::text)) OR ((issue_type = ANY (ARRAY['dob_conflict'::text, 'dob_internal_conflict'::text])) AND (subject_key ~ '^(afltables:.+|manual_admin_edit:.+)$'::text))))"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_subject_uq","def":"UNIQUE (id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_supersedes_fk","def":"FOREIGN KEY (supersedes_id, issue_type, subject_key) REFERENCES data_issue_adjudications(id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qscratch_test","check":"constraint","name":"data_issue_adjudications_workflow_check","def":"CHECK ((btrim(workflow) <> ''::text))"}
+{"db":"afldb_v2_j426qscratch_test","check":"migrations","count":121,"max":"122_data_issue_adjudications_internal_dob.sql"}
+qd-dump rc=2 0s 2026-12-23T21:02:31Z
+qd-restore-122 rc=1 1s 2026-12-23T21:02:32Z
+qd-count-122 rc=0 1s 2026-12-23T21:02:33Z
+isolated-pg: afldb_v2_j426qscratch_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qscratch_test","check":"ledger-counts","rows":[]}
+qd-admin-120 rc=0 0s 2026-12-23T21:02:33Z
+qd-restore-120 rc=1 1s 2026-12-23T21:02:34Z
+pg_restore: error: could not open input file "/mnt/ssd/afldb-cycle-20261224/J/q122/ledger.dump": No such file or directory
+qd-count-120 rc=0 1s 2026-12-23T21:02:35Z
+isolated-pg: afldb_v2_j426qpre_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qpre_test","check":"ledger-counts","rows":[]}
+qz-drop-up rc=2 0s 2026-12-23T21:02:35Z
+qz-drop-pre rc=0 13s 2026-12-23T21:02:48Z
+qz-drop-scratch rc=0 1s 2026-12-23T21:02:49Z
+== q122 r1 done 2026-12-23T21:02:49Z
+== q122 r2 2026-12-23T21:02:53Z dir src122 head 9acbeb5093089e7400461461e88abe935147b9a4 node v22.23.2 status 0
+qa-create rc=0 13s 2026-12-23T21:03:08Z
+qa-admin rc=0 0s 2026-12-23T21:03:08Z
+qa-probe120 rc=0 1s 2026-12-23T21:03:09Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"120-refuses-internal-type","outcome":"error","code":"23514","constraint":"data_issue_adjudications_issue_type_check","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_issue_type_check\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"120-admits-dob-conflict","outcome":"error","code":"ROLLBACK_OK","constraint":null,"message":"rolled back on purpose","expected":"ROLLBACK_OK","pass":true}
+qa-rollback-at-120 rc=0 1s 2026-12-23T21:03:10Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"rollback-expect-ok","outcome":"error","code":"ROLLBACK_OK","constraint":null,"message":"rolled back on purpose","expected":"ROLLBACK_OK","pass":true}
+qa-migrate rc=0 1s 2026-12-23T21:03:11Z
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55965/afldb_v2_j426qup2_test)
+  121 migration file(s), 120 already applied
+
+  applying 122_data_issue_adjudications_internal_dob.sql ... ok (10 ms)
+
+Applied 1 migration(s).
+qa-migrate-again rc=0 1s 2026-12-23T21:03:12Z
+  121 migration file(s), 121 already applied
+
+Nothing to apply — schema is up to date.
+qa-defs rc=0 1s 2026-12-23T21:03:13Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_admin_user_id_fkey","def":"FOREIGN KEY (admin_user_id) REFERENCES auth_users(id)"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_decision_check","def":"CHECK ((decision = ANY (ARRAY['accepted'::text, 'reopened'::text])))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_evidence_check","def":"CHECK ((jsonb_typeof(evidence) = 'object'::text))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_fingerprint_ck","def":"CHECK ((evidence_fingerprint = md5((evidence)::text)))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_issue_type_check","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'dob_internal_conflict'::text])))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_pkey","def":"PRIMARY KEY (id)"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_reason_check","def":"CHECK (((btrim(reason) <> ''::text) AND (char_length(reason) <= 1000)))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_reopen_ck","def":"CHECK (((decision <> 'reopened'::text) OR (supersedes_id IS NOT NULL)))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_subject_ck","def":"CHECK ((((issue_type = 'unlinked_player_with_games'::text) AND (subject_key ~ '^draftguru-person:.+$'::text)) OR ((issue_type = ANY (ARRAY['dob_conflict'::text, 'dob_internal_conflict'::text])) AND (subject_key ~ '^(afltables:.+|manual_admin_edit:.+)$'::text))))"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_subject_uq","def":"UNIQUE (id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_supersedes_fk","def":"FOREIGN KEY (supersedes_id, issue_type, subject_key) REFERENCES data_issue_adjudications(id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qup2_test","check":"constraint","name":"data_issue_adjudications_workflow_check","def":"CHECK ((btrim(workflow) <> ''::text))"}
+{"db":"afldb_v2_j426qup2_test","check":"migrations","count":121,"max":"122_data_issue_adjudications_internal_dob.sql"}
+qa-rollback-empty rc=0 0s 2026-12-23T21:03:13Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"rollback-expect-ok","outcome":"error","code":"ROLLBACK_OK","constraint":null,"message":"rolled back on purpose","expected":"ROLLBACK_OK","pass":true}
+qa-probe122 rc=0 1s 2026-12-23T21:03:14Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"122-admits-internal-accept","outcome":"ok","expected":"ok","pass":true,"rows":1}
+{"db":"afldb_v2_j426qup2_test","check":"122-admits-internal-manual-subject","outcome":"ok","expected":"ok","pass":true,"rows":1}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-internal-bare-player-subject","outcome":"error","code":"23514","constraint":"data_issue_adjudications_subject_ck","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_subject_ck\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-internal-draftguru-subject","outcome":"error","code":"23514","constraint":"data_issue_adjudications_subject_ck","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_subject_ck\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-backlog-afltables-subject","outcome":"error","code":"23514","constraint":"data_issue_adjudications_subject_ck","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_subject_ck\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-unknown-type","outcome":"error","code":"23514","constraint":"data_issue_adjudications_issue_type_check","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_issue_type_check\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-bad-fingerprint","outcome":"error","code":"23514","constraint":"data_issue_adjudications_fingerprint_ck","message":"new row for relation \"data_issue_adjudications\" violates check constraint \"data_issue_adjudications_fingerprint_ck\"","expected":"23514","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-second-first-decision","outcome":"error","code":"23505","constraint":"uq_data_issue_adjudications_first","message":"duplicate key value violates unique constraint \"uq_data_issue_adjudications_first\"","expected":"23505","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-admits-dob-conflict-same-subject","outcome":"ok","expected":"ok","pass":true,"rows":1}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-cross-type-reopen","outcome":"error","code":"23503","constraint":"data_issue_adjudications_supersedes_fk","message":"insert or update on table \"data_issue_adjudications\" violates foreign key constraint \"data_issue_adjudications_supersedes_fk\"","expected":"23503","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-admits-same-type-reopen","outcome":"ok","expected":"ok","pass":true,"rows":1}
+{"db":"afldb_v2_j426qup2_test","check":"122-refuses-second-supersede","outcome":"error","code":"23505","constraint":"uq_data_issue_adjudications_supersedes","message":"duplicate key value violates unique constraint \"uq_data_issue_adjudications_supersedes\"","expected":"23505","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-import-refused-update","outcome":"error","code":"42501","constraint":null,"message":"permission denied for table data_issue_adjudications","expected":"42501","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-import-refused-delete","outcome":"error","code":"42501","constraint":null,"message":"permission denied for table data_issue_adjudications","expected":"42501","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-owner-refused-update","outcome":"error","code":"P0001","constraint":null,"message":"data_issue_adjudications is append-only (AFLDB-ISSUE-421): record a new decision instead","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qup2_test","check":"122-owner-refused-delete","outcome":"error","code":"P0001","constraint":null,"message":"data_issue_adjudications is append-only (AFLDB-ISSUE-421): record a new decision instead","expected":"P0001","pass":true}
+qa-rollback-with-rows rc=0 1s 2026-12-23T21:03:15Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"rollback-expect-fail","outcome":"error","code":"23514","constraint":"data_issue_adjudications_issue_type_check","message":"check constraint \"data_issue_adjudications_issue_type_check\" of relation \"data_issue_adjudications\" is violated by some row","expected":"23514","pass":true}
+qa-count rc=0 0s 2026-12-23T21:03:15Z
+isolated-pg: afldb_v2_j426qup2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qup2_test","check":"ledger-counts","rows":[{"issue_type":"dob_conflict","decision":"accepted","n":1},{"issue_type":"dob_internal_conflict","decision":"accepted","n":2},{"issue_type":"dob_internal_conflict","decision":"reopened","n":1}]}
+qb-create rc=0 25s 2026-12-23T21:03:40Z
+qb-precond rc=0 1s 2026-12-23T21:03:41Z
+isolated-pg: afldb_v2_j426qpre2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qpre2_test","check":"122-refuses-altered-type-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: unexpected issue_type constraint: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'x'::text])))","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre2_test","check":"122-refuses-missing-subject-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: data_issue_adjudications lacks a migration 120 constraint (issue_type: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_c","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre2_test","check":"precond-left-unchanged","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text])))"}
+qc-create rc=0 1s 2026-12-23T21:03:42Z
+qc-migrate rc=0 1527s 2026-12-23T21:29:09Z
+  applying 120_data_issue_adjudications.sql ... ok (67 ms)
+  applying 122_data_issue_adjudications_internal_dob.sql ... ok (5 ms)
+
+Applied 121 migration(s).
+qc-privileges rc=0 1s 2026-12-23T21:29:10Z
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+qc-admin rc=0 0s 2026-12-23T21:29:10Z
+qc-defs rc=0 1s 2026-12-23T21:29:11Z
+isolated-pg: afldb_v2_j426qscratch2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_admin_user_id_fkey","def":"FOREIGN KEY (admin_user_id) REFERENCES auth_users(id)"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_decision_check","def":"CHECK ((decision = ANY (ARRAY['accepted'::text, 'reopened'::text])))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_evidence_check","def":"CHECK ((jsonb_typeof(evidence) = 'object'::text))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_fingerprint_ck","def":"CHECK ((evidence_fingerprint = md5((evidence)::text)))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_issue_type_check","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'dob_internal_conflict'::text])))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_pkey","def":"PRIMARY KEY (id)"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_reason_check","def":"CHECK (((btrim(reason) <> ''::text) AND (char_length(reason) <= 1000)))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_reopen_ck","def":"CHECK (((decision <> 'reopened'::text) OR (supersedes_id IS NOT NULL)))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_subject_ck","def":"CHECK ((((issue_type = 'unlinked_player_with_games'::text) AND (subject_key ~ '^draftguru-person:.+$'::text)) OR ((issue_type = ANY (ARRAY['dob_conflict'::text, 'dob_internal_conflict'::text])) AND (subject_key ~ '^(afltables:.+|manual_admin_edit:.+)$'::text))))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_subject_uq","def":"UNIQUE (id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_supersedes_fk","def":"FOREIGN KEY (supersedes_id, issue_type, subject_key) REFERENCES data_issue_adjudications(id, issue_type, subject_key)"}
+{"db":"afldb_v2_j426qscratch2_test","check":"constraint","name":"data_issue_adjudications_workflow_check","def":"CHECK ((btrim(workflow) <> ''::text))"}
+{"db":"afldb_v2_j426qscratch2_test","check":"migrations","count":121,"max":"122_data_issue_adjudications_internal_dob.sql"}
+qd-dump rc=0 1s 2026-12-23T21:29:12Z
+qd-restore-122 rc=0 1s 2026-12-23T21:29:13Z
+qd-count-122 rc=0 0s 2026-12-23T21:29:13Z
+isolated-pg: afldb_v2_j426qscratch2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qscratch2_test","check":"ledger-counts","rows":[{"issue_type":"dob_conflict","decision":"accepted","n":1},{"issue_type":"dob_internal_conflict","decision":"accepted","n":2},{"issue_type":"dob_internal_conflict","decision":"reopened","n":1}]}
+qd-admin-120 rc=0 1s 2026-12-23T21:29:14Z
+qd-restore-120 rc=1 1s 2026-12-23T21:29:15Z
+pg_restore: error: COPY failed for table "data_issue_adjudications": ERROR:  new row for relation "data_issue_adjudications" violates check constraint "data_issue_adjudications_issue_type_check"
+qd-count-120 rc=0 0s 2026-12-23T21:29:15Z
+isolated-pg: afldb_v2_j426qpre2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qpre2_test","check":"ledger-counts","rows":[]}
+qz-drop-up rc=0 2s 2026-12-23T21:29:17Z
+qz-drop-pre rc=0 0s 2026-12-23T21:29:17Z
+qz-drop-scratch rc=0 1s 2026-12-23T21:29:18Z
+== q122 r2 done 2026-12-23T21:29:18Z

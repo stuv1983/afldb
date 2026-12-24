@@ -535,6 +535,26 @@ describe('the contract covers every non-football table the migrations create', (
         expect(acknowledged.verdict).toBe('WARN');
         expect(acknowledged.lines.join('\n')).toContain('unlinked_player_with_games issue 92');   // still listed
         expect((await verdict(undefined, [])).verdict).toBe('PASS');
+        // AFLDB-ISSUE-426 review RJ MED-1: a resolved dob_internal_conflict has no ledger type under migration 120, so
+        // the remedy never tells the operator to re-accept it (the page shows it read-only); only the owner's
+        // accepted-loss acknowledgement passes it.
+        const internal = { issueType: 'dob_internal_conflict', issueId: '93', subject: 'player 6357', resolutionStart: 'checked against the register' };
+        const mixed = await verdict(undefined, [...rows, internal]);
+        expect(mixed.verdict).toBe('FAIL');
+        const mixedText = mixed.lines.join('\n');
+        expect(mixedText).toContain('dob_internal_conflict issue 93 (player 6357)');
+        expect(mixedText).toContain('Re-accept each unlinked_player_with_games / dob_conflict row');
+        expect(mixedText).toContain('The 1 dob_internal_conflict row(s) cannot be re-accepted under migration 120');
+        expect(mixedText).toContain('--acknowledge-unledgered-resolutions 3');
+        const onlyInternal = await verdict(undefined, [internal]);
+        expect(onlyInternal.verdict).toBe('FAIL');
+        const onlyText = onlyInternal.lines.join('\n');
+        expect(onlyText).toContain('None of these can be re-accepted');
+        expect(onlyText).not.toMatch(/Re-accept/);
+        expect(onlyText).toContain('--acknowledge-unledgered-resolutions 1');
+        expect((await verdict(1, [internal])).verdict).toBe('WARN');
+        expect(refused.lines.join('\n')).not.toContain('cannot be re-accepted');   // no internal row, no internal text
+        expect((await verdict(undefined, [])).lines.join('\n')).toContain('player-discrepancy types');
       } finally {
         log.mockRestore();
       }
@@ -551,6 +571,10 @@ describe('the contract covers every non-football table the migrations create', (
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("(d.details -> 'acceptance' ->> 'adjudication_id') IS NULL");
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT coalesce(d.details ? 'reopened', false)");
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT starts_with(d.resolution, 'linked to player ')");
+      // AFLDB-ISSUE-426: a resolved dob_internal_conflict is a human resolution the promotion loses (no ledger type).
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain(
+        "AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict', 'dob_internal_conflict')");
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("AND (d.issue_type IN ('dob_conflict', 'dob_internal_conflict')");
       for (const writer of ['no longer reported as having played a senior game', 'no longer carried by the DraftGuru source',
         'superseded by keyed tracking (AFLDB-ISSUE-416)']) {
         expect(UNLEDGERED_RESOLUTIONS_SQL).toContain(`'${writer}'`);

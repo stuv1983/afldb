@@ -1,0 +1,57 @@
+{
+  "file": "unit-s1.json",
+  "success": false,
+  "total": 14880,
+  "passed": 14850,
+  "failed": 6,
+  "skipped": 24,
+  "todo": 0,
+  "files": 221,
+  "failedFiles": [
+    "tests/gap029-ops.test.ts"
+  ],
+  "failures": [
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "expects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)",
+      "message": "AssertionError: expected [ 1, 2, 3, 4, 5, 6, 7, 8, 9, …(112) ] to deeply equal [ 1, 2, 3, 4, 5, 6, 7, 8, 9, …(112) ]"
+    },
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "a future migration added without moving the profile is refused (simulated 121 in a scratch tree)",
+      "message": "AssertionError: expected 'profile EXPECT_LEDGER_ROWS is 120, bu…' to match /EXPECT_LEDGER_ROWS is 120, but the re…/"
+    },
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "refuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 120",
+      "message": "AssertionError: expected 'migration 122_data_issue_adjudication…' to match /EXPECT_LEDGER_ROWS is 118, but the re…/"
+    },
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "classifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise",
+      "message": "AssertionError: expected { problems: [ …(4) ], …(2) } to match object { problems: [], state: 'candidate' }"
+    },
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "accepts a correct, fresh capture",
+      "message": "AssertionError: expected [ …(3) ] to deeply equal []"
+    },
+    {
+      "file": "tests/gap029-ops.test.ts",
+      "title": "refuses a ledger of another size, another last migration, or one that changed during the capture",
+      "message": "AssertionError: expected 'ledger-after.tsv does not match its S…' not to match /ledger has|ledger ends/"
+    }
+  ],
+  "issue426": [
+    {
+      "file": "tests/player-link-mutations.test.ts",
+      "title": "AFLDB-ISSUE-426: internal conflict evidence and fingerprint keep NULL unknown and hold only unchanged evidence",
+      "status": "passed"
+    },
+    {
+      "file": "tests/player-link-mutations.test.ts",
+      "title": "AFLDB-ISSUE-426: the internal-conflict acceptance refuses a missing reason or a malformed form without a connection",
+      "status": "passed"
+    }
+  ]
+}

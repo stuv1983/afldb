@@ -292,7 +292,15 @@ Decide the stamp now and use it everywhere: `STAMP=$(date +%Y%m%d-%H%M%S)`.
 **AFLDB-ISSUE-421: count the human resolutions this promotion would lose, BEFORE the freeze.** The
 promotion keeps the rebuilt `data_issues`, so a resolved `unlinked_player_with_games` or
 `dob_conflict` row carrying a human decision survives only through the `data_issue_adjudications`
-ledger (migration 120). A row with a human resolution but no ledger link
+ledger (migration 120). A resolved `dob_internal_conflict` row (the legacy register pass,
+AFLDB-ISSUE-426) has no ledger type under migration 120 and is counted too: the canonical rebuild
+never files that type, so the decision is simply gone after the promotion. Nor can the type come back
+afterwards: `tools/migration/enrich_birth_dates.py` maps register rows to players only through
+`players.legacy_player_id`, which only the legacy core reload (`import_legacy_afl.py`) sets; on a
+canonically rebuilt database no player carries it, so the pass refuses (empty population) and files
+nothing. Open `dob_internal_conflict` rows also disappear on the promotion (and the players'
+`dob_disputed` flag with them); where the canonical club-list stage sees the same disagreement it
+files an open `dob_conflict` instead, which the ledger does carry. A row with a human resolution but no ledger link
 (`details.acceptance.adjudication_id`: operator SQL, a version-1 acceptance from before the ledger) is
 **lost**: the writers file it open again. Count them now, read-only, while the site can still
 record a fix (`--phase pre-cutover` refuses on the same rows under the freeze, when re-accepting is
@@ -314,10 +322,10 @@ BEGIN READ ONLY;
          left(coalesce(d.resolution, ''), 60) AS resolution_start
     FROM data_issues d
    WHERE d.resolved_at IS NOT NULL
-     AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict')
+     AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict', 'dob_internal_conflict')
      AND NOT coalesce(d.details ? 'reopened', false)
      AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
-     AND (d.issue_type = 'dob_conflict'
+     AND (d.issue_type IN ('dob_conflict', 'dob_internal_conflict')
           OR (d.resolution IS NOT NULL AND btrim(d.resolution) <> ''
               AND NOT starts_with(d.resolution, 'linked to player ')
               AND d.resolution NOT IN ('no longer reported as having played a senior game',
@@ -332,9 +340,11 @@ SQL
 The password stays in the environment: `.env` is sourced inside a subshell, psql receives it as
 `PGPASSWORD` and is given a DSN without it, and nothing is echoed. The host, port, user and database
 name do appear in psql's argv, as in the other runbook checks. Zero rows: nothing to do.
-Otherwise record the count, and for each row either re-accept it through
-`/admin/player-links/discrepancies` (which writes the ledger row the promotion carries), or the
-owner records it as an accepted loss; then `--phase pre-cutover` is run with
+Otherwise record the count, and for each `unlinked_player_with_games` or `dob_conflict` row either
+re-accept it through `/admin/player-links/discrepancies` (which writes the ledger row the promotion
+carries), or the owner records it as an accepted loss; a `dob_internal_conflict` row cannot be
+re-accepted (the page shows that type read-only), so it is reviewed and the owner records it as an
+accepted loss. Then `--phase pre-cutover` is run with
 `--acknowledge-unledgered-resolutions <that exact count>`. A `dob_conflict` row counts whatever its
 resolution says, because the birth-date passes never resolve a row they file (they delete it), so
 every resolved one is a human or operator decision.

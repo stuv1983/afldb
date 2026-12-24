@@ -1,0 +1,11 @@
+2026-12-23T20:12:09Z
+db|afldb_dev|read_only|on|ledger|120|120_data_issue_adjudications.sql
+dob_internal_conflict total|0
+dob_internal_conflict details shapes|(none)
+ledger rows total|0
+player_birth_evidence club_player_register rows|0
+players with >1 distinct club_player_register date|0
+player_birth_evidence by evidence_type|afltables_club_list|13255
+player_birth_evidence by evidence_type|fitzroy_player_stats|855
+import_batches by birth-date tool|enrich_birth_dates_afltables.py|1
+players dob_disputed|0|dob null|110|total|13365

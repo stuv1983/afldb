@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "scheme": "light",
+      "width": 1440,
+      "filter": "open",
+      "blocks": 2,
+      "docScrollWidth": 1440,
+      "viewport": 1440,
+      "tableScrollsInside": false,
+      "pass": true
+    },
+    {
+      "scheme": "light",
+      "width": 1440,
+      "filter": "resolved",
+      "blocks": 3,
+      "docScrollWidth": 1440,
+      "viewport": 1440,
+      "tableScrollsInside": false,
+      "pass": true
+    },
+    {
+      "scheme": "light",
+      "width": 390,
+      "filter": "open",
+      "blocks": 2,
+      "docScrollWidth": 390,
+      "viewport": 390,
+      "tableScrollsInside": true,
+      "pass": true
+    },
+    {
+      "scheme": "light",
+      "width": 390,
+      "filter": "resolved",
+      "blocks": 3,
+      "docScrollWidth": 390,
+      "viewport": 390,
+      "tableScrollsInside": true,
+      "pass": true
+    },
+    {
+      "scheme": "dark",
+      "width": 1440,
+      "filter": "open",
+      "blocks": 2,
+      "docScrollWidth": 1440,
+      "viewport": 1440,
+      "tableScrollsInside": false,
+      "pass": true
+    },
+    {
+      "scheme": "dark",
+      "width": 1440,
+      "filter": "resolved",
+      "blocks": 3,
+      "docScrollWidth": 1440,
+      "viewport": 1440,
+      "tableScrollsInside": false,
+      "pass": true
+    },
+    {
+      "scheme": "dark",
+      "width": 390,
+      "filter": "open",
+      "blocks": 2,
+      "docScrollWidth": 390,
+      "viewport": 390,
+      "tableScrollsInside": true,
+      "pass": true
+    },
+    {
+      "scheme": "dark",
+      "width": 390,
+      "filter": "resolved",
+      "blocks": 3,
+      "docScrollWidth": 390,
+      "viewport": 390,
+      "tableScrollsInside": true,
+      "pass": true
+    }
+  ],
+  "consoleErrors": []
+}

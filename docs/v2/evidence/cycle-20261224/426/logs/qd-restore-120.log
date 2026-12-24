@@ -1,0 +1,4 @@
+isolated-pg: afldb_v2_j426qpre2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+pg_restore: error: COPY failed for table "data_issue_adjudications": ERROR:  new row for relation "data_issue_adjudications" violates check constraint "data_issue_adjudications_issue_type_check"
+DETAIL:  Failing row contains (3, dob_internal_conflict, afltables:players/Q/Q426_Fixture.html, accepted, J qualification fixture reason, {"dates": ["1950-03-03", "1950-04-04"], "stored_dob": "1950-03-0..., 93b174a6eb3481914f824f75f77b5132, null, 900426, AFLDB-ISSUE-419, 2026-12-23 21:03:14.355291+00).
+CONTEXT:  COPY data_issue_adjudications, line 1: "3	dob_internal_conflict	afltables:players/Q/Q426_Fixture.html	accepted	J qualification fixture reaso..."

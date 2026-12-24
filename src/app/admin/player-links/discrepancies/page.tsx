@@ -6,15 +6,19 @@ import { AcceptForm } from '@/app/admin/player-links/discrepancies/AcceptForm';
 import {
   BACKLOG_STATUS_FILTERS,
   DOB_STATUS_FILTERS,
+  INTERNAL_DOB_STATUS_FILTERS,
   listBacklogDiscrepancies,
   listBirthDateDisagreements,
   listConfirmedUnlinkedIdentities,
+  listInternalBirthDateConflicts,
   type AdjudicationEntry,
   type BacklogDiscrepancyRow,
   type BacklogStatus,
   type BacklogStatusFilter,
   type DobDiscrepancyRow,
   type DobStatusFilter,
+  type InternalDobConflictRow,
+  type InternalDobStatusFilter,
 } from '@/db/queries/player-discrepancies';
 import { hasCapability } from '@/lib/auth/capabilities';
 import { requireCapability } from '@/lib/auth/session';
@@ -123,14 +127,18 @@ export default async function PlayerDiscrepanciesPage(
   const dobParam = firstValue(params.dob) ?? 'open';
   const dobFilter: DobStatusFilter = (DOB_STATUS_FILTERS as readonly string[]).includes(dobParam)
     ? dobParam as DobStatusFilter : 'open';
+  const idobParam = firstValue(params.idob) ?? 'open';
+  const idobFilter: InternalDobStatusFilter = (INTERNAL_DOB_STATUS_FILTERS as readonly string[]).includes(idobParam)
+    ? idobParam as InternalDobStatusFilter : 'open';
 
-  const [backlog, confirmed, dob] = await Promise.all([
+  const [backlog, confirmed, dob, internalDob] = await Promise.all([
     listBacklogDiscrepancies({ filter: backlogFilter, after }),
     listConfirmedUnlinkedIdentities(),
     canDob ? listBirthDateDisagreements({ filter: dobFilter }) : Promise.resolve(null),
+    canDob ? listInternalBirthDateConflicts({ filter: idobFilter }) : Promise.resolve(null),
   ]);
 
-  const href = (next: Partial<{ backlog: string; after: number | null; dob: string }>) => {
+  const href = (next: Partial<{ backlog: string; after: number | null; dob: string; idob: string }>) => {
     const q = new URLSearchParams();
     const b = next.backlog ?? backlogFilter;
     if (b !== 'open') q.set('backlog', b);
@@ -138,6 +146,8 @@ export default async function PlayerDiscrepanciesPage(
     if (a) q.set('after', String(a));
     const d = next.dob ?? dobFilter;
     if (d !== 'open') q.set('dob', d);
+    const i = next.idob ?? idobFilter;
+    if (i !== 'open') q.set('idob', i);
     const s = q.toString();
     return `/admin/player-links/discrepancies${s ? `?${s}` : ''}`;
   };
@@ -323,14 +333,17 @@ export default async function PlayerDiscrepanciesPage(
           <p className="muted">Birth-date disagreements need the data editor capability.</p>
         </section>
       )}
+      {internalDob && <InternalBirthDateSection data={internalDob} filter={idobFilter} href={href} />}
     </>
   );
 }
 
+type Href = (next: Partial<{ backlog: string; after: number | null; dob: string; idob: string }>) => string;
+
 function BirthDateSection({ dob, dobFilter, href }: {
   dob: Awaited<ReturnType<typeof listBirthDateDisagreements>>;
   dobFilter: DobStatusFilter;
-  href: (next: Partial<{ backlog: string; after: number | null; dob: string }>) => string;
+  href: Href;
 }) {
   return (
     <section className="section" aria-labelledby="dob-heading">
@@ -461,6 +474,138 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
                 return `${n} assertion(s), keeping ${String(e.evidence.stored_dob ?? 'no recorded date')}`;
               }}
             />
+          </DecisionBlock>
+        </td>
+      </tr>
+    </tbody>
+  );
+}
+
+/**
+ * AFLDB-ISSUE-426: `dob_internal_conflict`, the club register asserting more than one date of birth for one player.
+ * Read only: an acceptance must survive a rebuild and promotion through the AFLDB-ISSUE-421 ledger, which has no such
+ * type, and the canonical rebuild never files this type (review RJ HIGH-1: the legacy register pass needs
+ * `players.legacy_player_id`, which a rebuilt database does not carry). The stored date is never changed.
+ */
+function InternalBirthDateSection({ data, filter, href }: {
+  data: Awaited<ReturnType<typeof listInternalBirthDateConflicts>>;
+  filter: InternalDobStatusFilter;
+  href: Href;
+}) {
+  return (
+    <section className="section" aria-labelledby="idob-heading">
+      <h2 id="idob-heading">Internal birth-date conflicts (club register)</h2>
+      <p className="section-note">
+        The AFL Tables club register asserts more than one date of birth for the same player across its rows
+        (<span className="mono">dob_internal_conflict</span>, written by the legacy register pass,{' '}
+        <span className="mono">tools/migration/enrich_birth_dates.py</span>). No date is ever applied from a conflict:
+        the stored date, or its absence, is kept. Open: <strong>{formatNumber(data.counts.open)}</strong> · Resolved:{' '}
+        <strong>{formatNumber(data.counts.resolved)}</strong>
+      </p>
+      <p className="notice" role="note">
+        For review only: accepting an internal conflict is not available. The decision ledger has no place for this
+        issue type, and the canonical rebuild never files it, so neither a decision nor the conflict itself survives a
+        rebuild and promotion (AFLDB-ISSUE-426). Nothing in this section can be changed here.
+      </p>
+      <p>
+        Show:{' '}
+        {INTERNAL_DOB_STATUS_FILTERS.map((f, i) => (
+          <span key={f}>{i > 0 ? ' · ' : ''}{f === filter ? <strong>{f}</strong> : <Link href={href({ idob: f })}>{f}</Link>}</span>
+        ))}
+        {data.rows.length > 0 && (
+          <>
+            {' '}· Showing {formatNumber(data.rows.length)} of{' '}
+            {formatNumber(filter === 'open' ? data.counts.open : data.counts.resolved)},{' '}
+            {filter === 'open' ? 'oldest first' : 'most recently resolved first'}.
+          </>
+        )}
+      </p>
+      {data.rows.length === 0 ? (
+        <div className="empty"><p>No internal birth-date conflicts in this view.</p></div>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Stored date</th>
+                <th scope="col">Dates the register asserts (register rows)</th>
+                <th scope="col">Recorded evidence</th>
+              </tr>
+            </thead>
+            {data.rows.map((row) => <InternalDobRow key={row.issueId} row={row} />)}
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function InternalDobRow({ row }: { row: InternalDobConflictRow }) {
+  const drifted = row.detailsVersion !== null && row.existingAtDetection !== row.storedDob;
+  return (
+    <tbody>
+      <tr>
+        <td>
+          {row.playerSlug ? <Link href={playerPath(row.playerSlug, row.playerId)}>{row.playerName}</Link> : row.playerName}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>player {row.playerId}</div>
+        </td>
+        <td className="nowrap">
+          {row.storedDob ?? 'not recorded'}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>
+            {row.dobConfidence ?? ''}{row.dobDisputed ? ' · disputed' : ''}
+          </div>
+        </td>
+        <td className="wide" style={{ fontSize: '0.8rem' }}>
+          {row.asserted.length === 0 ? <span className="muted">no date recorded</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.asserted.map((a) => (
+                <li key={a.date}>
+                  <strong>{a.date}</strong>
+                  {' '}<span className="muted">
+                    ({a.registerRows === null ? 'row count not recorded' : `${formatNumber(a.registerRows)} register row${a.registerRows === 1 ? '' : 's'}`})
+                  </span>
+                  {a.date === row.storedDob && <span className="muted"> · equals the stored date</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="muted">
+            AFL Tables club register{row.externalId
+              ? <> · profile <span className="mono" style={{ fontSize: '0.7rem', overflowWrap: 'anywhere' }}>{row.externalId}</span></>
+              : <> · profile not recorded</>}
+          </div>
+        </td>
+        <td className="wide" style={{ fontSize: '0.75rem' }}>
+          {row.evidence.length === 0 ? <span className="muted">none</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.evidence.map((e, i) => (
+                <li key={i}>
+                  {e.dob} · {e.source} {e.evidenceType}{e.occurrences > 1 ? ` ×${e.occurrences}` : ''}
+                  {e.isStored ? ' (justifies the stored date)' : ''}
+                  {e.notes && <span className="muted"> · {e.notes}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </td>
+      </tr>
+      <tr>
+        <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+          <DecisionBlock>
+            {row.resolvedAt === null ? (
+              <>
+                <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
+                {row.detailsVersion === null && <div className="muted">Recorded before the evidence shape of AFLDB-ISSUE-426
+                  (dates only); the next register run records the full evidence.</div>}
+                {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
+              </>
+            ) : (
+              <>
+                <span className="badge">Resolved</span> {formatDate(row.resolvedAt)}: “{row.resolution ?? ''}”
+                {row.unledgered && <div className="badge badge-warn">no ledger record: a rebuild and promotion loses this resolution</div>}
+              </>
+            )}
           </DecisionBlock>
         </td>
       </tr>
