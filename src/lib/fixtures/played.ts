@@ -252,12 +252,18 @@ function isOverdue(matchDate: string | null, todayUtc: string): boolean {
  *
  * Both kinds of evidence are only for a scheduled home-and-away fixture between two clubs that no result binds.
  *
- * UNRESOLVED needs proof: the pair has a result in ANOTHER round on this fixture's OWN date. Two clubs never meet twice
- * in a day, so it is this game. Under a different provider id it is a provider RE-IDENTIFICATION (`superseded_identity`);
- * without one it is the provider / AFL Tables round-numbering difference (2025: the two moved Opening Round games).
+ * UNRESOLVED needs proof. The pair has exactly one result on this fixture's OWN date, in ANOTHER round, and:
+ * - `superseded_identity`: the result has another provider id, and that id's own fixture is held here, scheduled, with the
+ *   same home side AND on that same date. Two clubs never meet twice in a day, so these are two entries for one game: a
+ *   provider RE-IDENTIFICATION.
+ * - `result_in_other_round`: the result has no provider id and no other fixture accounts for it: the provider / AFL Tables
+ *   round-numbering difference (2025: the two moved Opening Round games).
+ * The date alone is not proof, because a stored date can be out of date: when two meetings swap dates and only the results
+ * have been settled, the unplayed game still holds the date the other one was played on (rev-429 M-1). The other fixture
+ * then holds a different date, or is missing, cancelled or void, and the answer is uncertain.
  *
- * UNCERTAIN is a hint, for an overdue or postponed fixture only: the pair has another result no other fixture accounts
- * for, or another meeting with the same home side that is played or marked rescheduled. That is what a re-identified or
+ * UNCERTAIN is a hint: a same-day result that is not proof; or, for an overdue or postponed fixture only, another result no
+ * other fixture accounts for, or another meeting with the same home side that is played or marked rescheduled. That is what a re-identified or
  * renumbered game looks like, AND what an ordinary second meeting looks like (same home side twice: 2023, 2024, 2026).
  * Nothing stored tells them apart, so it is reported to the operator and changes no state: a postponed game stays
  * postponed. Neither kind is ever bound, hidden or deleted (D-229-8).
@@ -334,10 +340,15 @@ export function fixtureIdentityEvidence(
     const sameSides = (o: { homeClubId: number | null; awayClubId: number | null }) => (
       o.homeClubId === f.homeClubId && o.awayClubId === f.awayClubId);
     const others = results.filter((m) => m.roundType === 'home_and_away');
-    const sameDay = f.matchDate === null ? undefined : others.find((m) => m.matchDate === f.matchDate);
-    if (sameDay) {
-      evidence.unresolved = idsDiffer(f, sameDay) ? 'superseded_identity' : 'result_in_other_round';
-      evidence.relatedMatchId = sameDay.id;
+    const sameDay = f.matchDate === null ? [] : others.filter((m) => m.matchDate === f.matchDate);
+    if (sameDay.length > 0) {
+      const [m] = sameDay;
+      evidence.relatedMatchId = m.id;
+      const proven = sameDay.length === 1 && (idsDiffer(f, m)
+        ? rivals.some((g) => ownsById(g, m) && g.status === 'scheduled' && g.matchDate === m.matchDate && sameSides(g) && sameSides(m))
+        : !rivals.some((g) => ownsById(g, m) || claimsByRound(g, m)));
+      if (proven) evidence.unresolved = idsDiffer(f, m) ? 'superseded_identity' : 'result_in_other_round';
+      else evidence.uncertain = true;
       continue;
     }
     if (!stale) continue;

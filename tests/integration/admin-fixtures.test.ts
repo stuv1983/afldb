@@ -1169,7 +1169,7 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
     try {
       await own(matchId, 'CD_M20710149903');
       const old = await providerFixture('CD_M20710149902', 9, null, 'postponed: AFL API status POSTPONED (provider match CD_M20710149902)');
-      const now = await providerFixture('CD_M20710149903', MARKER_ROUND, null);
+      const now = await providerFixture('CD_M20710149903', MARKER_ROUND, `${seasonNow}-08-01`);
       const before = await fixtureRow(old);
       const listed = await readSeasonFixtures(seasonNow);
       expect(listed.find((f) => f.fixtureKey === now)).toMatchObject({ playedState: 'played', playedMatchId: matchId });
@@ -1185,7 +1185,7 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       };
       await reportOf('fixture_identity_uncertain');
       expect(await fixtureRow(old)).toEqual(before);
-      // Dated on the day the game was played under the other id: that is proof.
+      // Both entries dated on the day the game was played under the other id: that is proof.
       await admin`UPDATE fixtures SET match_date = (SELECT match_date FROM matches WHERE id = ${matchId}), status_reason = NULL WHERE fixture_key = ${old}`;
       expect(await readFixture(old)).toMatchObject({
         playedState: 'unresolved', playedMatchId: null, playedReason: 'superseded_identity', relatedMatch: { id: matchId },

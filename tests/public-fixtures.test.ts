@@ -647,14 +647,51 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(read([olds.dated], [{ ...m, roundCode: '4' }]).old).toMatchObject({ state: 'ambiguous', reason: 'provider_id_contradicts' });
   });
 
-  it('re-identified while the result has AFL Tables numbering and no id: the old row holds its round, the new one is unresolved', () => {
+  it('re-identified while the result has AFL Tables numbering and no id: the old row holds its round, the new one is uncertain', () => {
     const old = fx('old', { roundCode: '1', postponed: true, matchDate: null });
     const moved = fx('new', { roundCode: '4', matchDate: '2027-05-10', rescheduled: true });
     const m = result({ roundCode: '1', matchDate: '2027-05-10' });
     const r = read([old, moved], [m], '2027-05-11');
     expect(r.old).toMatchObject({ state: 'played', matchId: m.id, via: 'round_pair' });
-    expect(r.new).toMatchObject({ state: 'unresolved', matchId: null, reason: 'result_in_other_round' });
+    // The old row accounts for the result by its round, so the shared date is a hint, not proof (rev-429 M-1).
+    expect(r.new).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
     expect(upcoming(r)).toEqual([]);
+  });
+
+  it('a same-day result proves nothing when the stored dates can be out of date (rev-429 M-1)', () => {
+    // The league swapped the two dates; only the results are settled. A is still to be played.
+    const a = fx('A', { matchDate: '2027-04-01' });
+    const b = fx('B', { roundCode: '20', matchDate: '2027-08-01' });
+    const playedB = result({ roundCode: '20', matchDate: '2027-04-01', providerMatchId: 'CD_M_B' });
+    const uncertain = (fixtures: FixtureIdentityFact[], results: MatchIdentityFact[], shape: string) => {
+      const r = read(fixtures, results, '2027-04-02').A;
+      expect(r, shape).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
+      expect(r.view.statusText, shape).toBe('Scheduled');
+    };
+    uncertain([a, b], [playedB], 'the other fixture holds another date');
+    uncertain([a, { ...b, homeClubId: CATS, awayClubId: LIONS }], [{ ...playedB, homeClubId: CATS, awayClubId: LIONS }], 'swapped sides');
+    uncertain([a], [playedB], 'the other fixture is missing');
+    uncertain([a, { ...b, matchDate: '2027-04-01', status: 'void' }], [playedB], 'the other fixture is void');
+    uncertain([a, { ...b, matchDate: '2027-04-01', status: 'cancelled' }], [playedB], 'the other fixture is cancelled');
+    uncertain([a, { ...b, matchDate: null, postponed: true }], [playedB], 'the other fixture is postponed');
+    uncertain([a, fx('C', { roundCode: '20', matchDate: '2027-04-01' })], [playedB], 'the other fixture was itself re-identified');
+    uncertain([a, { ...b, matchDate: '2027-04-01', homeClubId: CATS, awayClubId: LIONS }], [playedB], 'the other fixture has the other home side');
+    uncertain([a, { ...b, matchDate: '2027-04-01' }], [playedB, result({ roundCode: '9' })], 'two results on one day');
+    // Without a provider id on the result, the other fixture still accounts for it by its round.
+    uncertain([a, b], [{ ...playedB, providerMatchId: null }], 'no id on the result');
+    // Both entries hold the day the game was played: one game, two entries.
+    expect(read([a, { ...b, matchDate: '2027-04-01' }], [playedB], '2027-04-02').A)
+      .toMatchObject({ state: 'unresolved', reason: 'superseded_identity' });
+  });
+
+  it('a final is never a same-day result, and a fixture still to come is not uncertain because the clubs met before', () => {
+    const f = fx('A', { matchDate: '2027-09-03' });
+    const final = result({ roundCode: 'QF', roundType: 'qualifying_final', matchDate: '2027-09-03', providerMatchId: 'CD_M_qf' });
+    expect(read([f, fx('qf', { roundCode: 'QF', roundType: 'qualifying_final', matchDate: '2027-09-03' })], [final], '2027-09-04').A)
+      .toMatchObject({ state: 'unplayed', reason: null });
+    const next = fx('next', { roundCode: '20', matchDate: '2027-08-01' });
+    expect(read([fx('A'), next], [result({ providerMatchId: 'CD_M_A' })]).next).toMatchObject({ state: 'unplayed', reason: null });
+    expect(read([next], [result({ roundCode: '2', providerMatchId: 'CD_M_x' })]).next).toMatchObject({ state: 'unplayed', reason: null });
   });
 
   it('a genuinely postponed game is never superseded (rev-429 L-1), on the reviewer\'s three shapes', () => {
