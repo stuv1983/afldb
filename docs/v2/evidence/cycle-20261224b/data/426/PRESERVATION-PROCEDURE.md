@@ -18,7 +18,7 @@ These four files are never edited. The owner's dispositions go in a **separate s
 owner's own words.
 
 - **Place:** a new directory on the production host, `/home/<app user>/backups/afldb-426-preserve-<UTC stamp>`; directory 700, files 600.
-- **Host only.** `issues.jsonl` and `decisions.tsv` hold birth dates of real people. They never go into the repository, a ticket, a chat or a report. An off-host copy
+- **Host only.** `issues.jsonl` and `decisions.tsv` hold birth dates of real people, and the disposition sheet can, in the owner's own words. None of the three ever goes into the repository, a ticket, a chat or a report. An off-host copy
   goes only where the production database backups go, with the same protection.
 - **Keep** it at least as long as the pre-cutover backup. Never delete it as part of a cleanup.
 
@@ -43,6 +43,10 @@ bash $S check "$OUT" "$N"  # PASS: DISPOSITIONS-OK, exit 0
 **The second export, immediately before the freeze,** goes to a new directory: `export`, `verify`, then `check` with **the same sheet**. `check` passes only
 if the export's decisions are exactly the disposed ones, unchanged (each line carries the hash of its decision). If a decision is new, `check` prints the
 line to add; if one changed, it prints the new hash, and the owner looks at that decision again. Both exports are kept.
+
+**`check` does not notice a changed stored birth date.** The hash covers the decision's line in `decisions.tsv` only, not the player record. If a stored date changes between
+the two exports, `check` still passes, although a `kept` disposition is about that date. So also compare the two exports' records:
+`cmp <first export>/issues.jsonl <second export>/issues.jsonl`. If they differ, the owner looks at each changed record again before the freeze.
 
 `verify` checks modes and sums, that the three files agree with one another, and then reads the database again: the second read must equal the export
 byte for byte.

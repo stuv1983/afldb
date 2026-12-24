@@ -1,7 +1,7 @@
 # AFLDB-ISSUE-409: approval packet for the shared DEV correction
 
 **Prepared and rehearsed; NOT approved and NOT run.** The command blocks below were run in order, taken from this text, on a private copy
-([`results/packet-rehearsal.txt`](results/packet-rehearsal.txt)); the sudo and systemctl lines were not. It writes to `afldb_dev` only: 436 `match_coaches` rows (season 2026) and 1 `import_batches` row, in
+([`results/packet-rehearsal.txt`](results/packet-rehearsal.txt)); the `sudo`, `systemctl` and `curl` lines were not. It writes to `afldb_dev` only: 436 `match_coaches` rows (season 2026) and 1 `import_batches` row, in
 one transaction. No existing row changes. Production is not involved (it has had these rows since 4 Nov 2026).
 
 ## Approval sentence
@@ -112,6 +112,9 @@ after the write. Exit 3 means the connection failed during the commit: run `stat
 
 **Everything written to `afldb_dev` after `capture` is lost**, by anyone: administrator edits and decisions, sessions, audit rows, settled results. The site is
 down from the first line to the last. Read [`../dev-restore/README.md`](../dev-restore/README.md) first.
+
+**Not rehearsed, know this before approving it:** `candidate` and `swap` call `sudo -u postgres psql` inside the script. In the rehearsal those calls went to the private
+copy's own superuser, so the sudo path itself has never been run. Neither have the `sudo systemctl` and `systemctl` lines or the `curl` health check.
 
 ```bash
 # 5. restore the dump that capture made
