@@ -3874,6 +3874,34 @@ export async function gateUnledgeredResolutions(
   return rows.length;
 }
 
+/** AFLDB-ISSUE-426: every `dob_internal_conflict` row, open, resolved or reopened. READ-ONLY; one row of three counts. */
+export const INTERNAL_CONFLICT_ROWS_SQL = `
+  SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open,
+         count(*) FILTER (WHERE resolved_at IS NOT NULL)::int AS resolved,
+         count(*) FILTER (WHERE resolved_at IS NOT NULL AND coalesce(details ? 'reopened', false))::int AS reopened
+    FROM data_issues WHERE issue_type = '${DOB_INTERNAL_ISSUE_TYPE}'`;
+export const INTERNAL_CONFLICT_ROWS_GATE = `${DOB_INTERNAL_ISSUE_TYPE} rows this promotion removes (AFLDB-ISSUE-426)`;
+
+/**
+ * AFLDB-ISSUE-426, `--phase pre-cutover` on the live target: the promotion removes EVERY `dob_internal_conflict` row and
+ * the rebuild files none, but the residual-loss gate above counts only unreopened resolutions. Reported, never refused:
+ * a WARN names the counts and the preservation export (docs/production-promotion.md section 3), which must already exist.
+ */
+export async function gateInternalConflictRows(q: Query, present: readonly string[], report: Report): Promise<number> {
+  if (!present.includes('data_issues')) return 0;
+  const [row] = await q(INTERNAL_CONFLICT_ROWS_SQL);
+  const [open, resolved, reopened] = [Number(row?.open), Number(row?.resolved), Number(row?.reopened)];
+  if (![open, resolved, reopened].every(Number.isInteger)) throw new PromotionRefused(`${INTERNAL_CONFLICT_ROWS_GATE}: the count could not be read.`);
+  if (open + resolved === 0) {
+    report.add(INTERNAL_CONFLICT_ROWS_GATE, 'PASS', ['0 rows: nothing of this type to preserve']);
+  } else {
+    report.add(INTERNAL_CONFLICT_ROWS_GATE, 'WARN', [
+      `open ${open}, resolved ${resolved} (of which reopened ${reopened}): none survives the promotion, and the rebuild never files the type.`,
+      'Continue only with a verified preservation export of these rows (docs/production-promotion.md section 3, AFLDB-ISSUE-426).']);
+  }
+  return open + resolved;
+}
+
 async function openReadOnly(dsn: string, name: string): Promise<{ q: Query; end: () => Promise<void> }> {
   const postgres = (await import('postgres')).default;
   const sql = postgres(dsn, { max: 1, onnotice: () => {}, connection: { application_name: `afldb-promotion-check:${name}` } });
@@ -4263,6 +4291,7 @@ async function main(): Promise<number> {
     // check is --phase adjudications, after section 8's replays.
     if (phase === 'pre-cutover') {
       await gateUnledgeredResolutions(conn.q, present, opts.acknowledgeUnledgeredResolutions, report);
+      await gateInternalConflictRows(conn.q, present, report);
     }
     if (phase === 'production') {
       await gateAdjudicationReplay(conn.q, present, opts.database!, false, report);

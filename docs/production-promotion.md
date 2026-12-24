@@ -349,6 +349,15 @@ accepted loss. Then `--phase pre-cutover` is run with
 resolution says, because the birth-date passes never resolve a row they file (they delete it), so
 every resolved one is a human or operator decision.
 
+**AFLDB-ISSUE-426: preserve every `dob_internal_conflict` row before the first promotion.** The count above
+lists only unreopened resolutions; the promotion removes the open and the reopened rows of this type as well.
+Before the freeze the operator runs `i426-preserve.sh` (`count`, `export`, `verify`; read-only, `afldb_backup`,
+files on the PROD host only) as described in
+`docs/v2/evidence/cycle-20261224b/data/426/PRESERVATION-PROCEDURE.md`. `verify` exits 3 while resolved decisions
+exist: every one of them needs a recorded owner disposition before the promotion continues, and the
+accepted-loss acknowledgement is given only with a verified export in hand. `--phase pre-cutover` then reports the
+type's open, resolved and reopened counts as a WARN.
+
 ## 3a. Prepare the current season into the source (`AFLDB-ISSUE-252`)
 
 **Why.** `db:test:rebuild` stops at the last completed season (`rebuild-test.ts`'s pending-season
