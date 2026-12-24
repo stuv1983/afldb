@@ -1140,7 +1140,9 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       for (const anchor of anchors) {
         const [wrapper] = findAll(root, (n) => n.attrs.id === anchor);
         expect((wrapper.attrs.class ?? '').split(/\s+/), anchor).toContain('ds-fx-anchored');
-        // The shape the rule's :has() names: every body row has the date first and Home third.
+        // The shape the rule's mark names: every body row has the date first and Home third.
+        const [marked] = findAll(wrapper, (n) => n.tag === 'table');
+        expect(marked.attrs['data-ds-date-home'], anchor).toBe('3');
         for (const tr of findAll(wrapper, (n) => 'data-ds-row' in n.attrs)) {
           const cols = tr.children.filter((c): c is HNode => typeof c !== 'string').map((c) => c.attrs['data-ds-col']);
           expect(cols[0], anchor).toBe('date');
@@ -1149,8 +1151,7 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       }
       const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
-      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > `
-        + '[data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3))';
+      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table[data-ds-date-home="3"]`;
       const breakpoint = design === 'stats-desk' ? '1599.98px' : '999.98px';
       const start = css.indexOf(`@media (max-width: ${breakpoint}) {\n  ${table} tbody tr > [data-ds-col="date"],`);
       expect(start, 'the L-4 media block').toBeGreaterThan(-1);

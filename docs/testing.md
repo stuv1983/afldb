@@ -571,14 +571,17 @@ A separate Playwright config, `playwright.a11y.config.ts` (`npm run test:a11y`),
 its fixtures, a match, a club, a records table, `/admin/login`), light and dark, at 1440x900 and 390x844 (40 pages).
 WCAG 2.0-2.2 A/AA violations fail a page at any impact; best-practice results are written to the evidence JSON and do
 not fail it. No rule is disabled and nothing is excluded. Its `testDir` is outside `tests/e2e`, so the E2E lanes never
-pick it up.
+pick it up. The same config's `long-page-firefox` project runs `tests/a11y/long-page.spec.ts` (1 test): a club page of
+over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-435: 72 to 89 s before, 2 to 4 s after). It
+needs a populated database and `npx playwright install firefox`.
 
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
   `.next/standalone/server.js` on 127.0.0.1:3100.
 - **Designs:** the design is a build input (`AFLDB_SITE_DESIGN`), so run it once per design build.
 - **Options:** `AFLDB_E2E_LOOPBACK_ONLY=1` black-holes every non-loopback request; `AFLDB_A11Y_EVIDENCE_DIR` writes one
-  JSON per route x theme x viewport; `AFLDB_A11Y_SEASON` / `AFLDB_A11Y_CLUB` choose the season and club routes.
+  JSON per route x theme x viewport; `AFLDB_A11Y_SEASON` / `AFLDB_A11Y_CLUB` choose the season and club routes;
+  `AFLDB_A11Y_LONG_CLUB` the long page (default `carlton`).
 
 ```bash
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback

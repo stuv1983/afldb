@@ -3837,6 +3837,38 @@ function hasArguments(css: string): string[] {
   return out;
 }
 
+describe('no design rule asks every table about its rows with :has() (AFLDB-ISSUE-435)', () => {
+  // Firefox re-tests such a rule for each row it parses and reads the whole table each time: 72 to 89 s on a club page of 2,000 rows.
+  // The mark on the <table> (`dsTableMarks`) says the same. Allowed: a rule limited to one named table, and the one listed
+  // rule, limited to the short tables with no `data-ds-table` (captains, honours), which cost nothing measurable there.
+  const ALLOWED = new Set(['.ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child)']);
+  const offenders = (css: string): string[] => sdSelectors(css).flatMap(({ selector }) => (
+    [...selector.matchAll(/\.ds-(?:pinned-)?table(?![\w-])[^\s>]*?(?:\[[^\]]*\]|:not\((?:[^()]|\([^()]*\))*\)|:has\((?:[^()]|\([^()]*\))*\))+/g)]
+      .map((m) => m[0])
+      .filter((compound) => compound.includes(':has(') && !ALLOWED.has(compound)
+        && !/\[data-ds-table[~|^$*]?="[^"]+"\] /.test(selector.slice(0, selector.indexOf(compound))))
+  ));
+
+  it.each(SD_DESIGNS)('%s', (design) => {
+    expect(offenders(sdCss(design))).toEqual([]);
+  });
+
+  it('the checker finds the rules that froze Firefox, and spares a named table and a mark', () => {
+    const rule = (table: string) => `${sdPrefix('stats-desk')} .ds-page[data-ds-page] ${table} tr > * { left: 0; }`;
+    for (const bad of [
+      '[data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])',
+      '.ds-table:not(:has(tbody th[scope="row"]))',
+      '.ds-table:not(:has([data-ds-pin]))',
+      '.ds-pinned-table:has(tbody th[scope="row"]:nth-child(2))',
+    ]) expect(offenders(rule(bad)), bad).toHaveLength(1);
+    for (const good of [
+      '.ds-table[data-ds-date-home]',
+      '.ds-table:not([data-ds-row-header])',
+      '[data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2))',
+    ]) expect(offenders(rule(good)), good).toEqual([]);
+  });
+});
+
 describe('P6 stylesheet scoping (R22-388-12)', () => {
   for (const [design, banner] of Object.entries(P6_BANNERS)) {
     it(`${design}: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix`, () => {

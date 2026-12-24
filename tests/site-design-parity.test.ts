@@ -44,6 +44,7 @@ import { clientRefCount, nlSection, normaliseNl } from './site-design-parity/p5-
 import { P6_TODO_TITLE, p6Run, registerP6ClassicSelfTests, registerP6HelperSelfTests } from './site-design-parity/p6-cases';
 import { expectP6ShellTrail, extractDesignP6 } from './site-design-parity/p6-assert';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
+import { expectTableMarks } from './site-design-parity/table-marks';
 
 vi.mock('@/lib/site-design', async () => {
   const { state } = await import('./site-design-parity/state');
@@ -519,6 +520,17 @@ describe('design stub contract: one h1, the Classic JSON-LD in order, the page r
         if (isP6Route(fixture.route)) expectP6ShellTrail(rendered, fixture.route, design);
       });
     }
+  }
+});
+
+// AFLDB-ISSUE-435: the design CSS reads a table's shape from marks on its <table>, never from its rows with `:has()`.
+describe('design table marks agree with the rows (AFLDB-ISSUE-435)', () => {
+  for (const { design } of DESIGNS) {
+    it(`${design}: every table of every fixture route`, async () => {
+      let checked = 0;
+      for (const fixture of FIXTURES) checked += expectTableMarks(await renderRoute(fixture, design));
+      expect(checked, 'design tables rendered').toBeGreaterThan(50);
+    }, 60_000);
   }
 });
 
