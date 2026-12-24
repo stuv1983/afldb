@@ -154,7 +154,7 @@ echo "== D4 REHEARSAL $(date -u +%FT%TZ) host=$(hostname) user=$(id -un) workspa
 echo "-- 0. the packet pin and the node_modules pin"
 t "SHA256SUMS: every staged member verifies (sha256sum -c --strict)" bash -c "cd '$S' && sha256sum -c --strict SHA256SUMS"
 echo "SHA256SUMS digest (the RUNBOOK section 0 pin): $(sha256sum < "$S/SHA256SUMS" | cut -c1-64), $(wc -l < "$S/SHA256SUMS") lines"
-t "the staged scripts directory holds exactly the manifest and its fourteen members (fifteen entries)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 15 ]"
+t "the staged scripts directory holds exactly the manifest and its fifteen members (sixteen entries; C8 r3)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 16 ]"
 [ "$F" = 0 ] || { echo "STOP the staged packet does not match its manifest: nothing else is tested"; exit 1; }
 LOCKF=$(dirname "$NM")/package-lock.json; LK=$(sha256sum < "$LOCKF" 2>/dev/null | cut -c1-64)
 echo "node_modules package-lock: ${LK:-unreadable} ($LOCKF)"
@@ -218,9 +218,10 @@ t "guard r1-rawhead.sh baseline none"                guard "$S/r1-rawhead.sh" ba
 t "guard r1-p6-observe.sh <NEW> <INV>"               guard "$S/r1-p6-observe.sh" "$NEW" "$INV"
 t "guard r1-rollback.sh links"                       guard "$S/r1-rollback.sh" links
 t "guard r1-rollback.sh verify <INV> <BUILD_ID>"     guard "$S/r1-rollback.sh" verify "$INV" "$NEWB"
-t "guard r1-m119-migrate.sh backup <HOLD>"           guard "$S/r1-m119-migrate.sh" backup "$HOLD"
-t "guard r1-m119-migrate.sh apply <HOLD> <DIR>"      guard "$S/r1-m119-migrate.sh" apply "$HOLD" /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z
+t "guard r1-m119-migrate.sh backup <PREP> <HOLD>"    guard "$S/r1-m119-migrate.sh" backup "$BASE" "$HOLD"
+t "guard r1-m119-migrate.sh apply <PREP> <HOLD> <DIR>" guard "$S/r1-m119-migrate.sh" apply "$BASE" "$HOLD" /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z
 t "guard r1-m119-migrate.sh verify"                  guard "$S/r1-m119-migrate.sh" verify
+t "guard r1-reboot-check.sh start <END> (C8 r3)"     guard "$S/r1-reboot-check.sh" start 2027-01-01T22:00
 tn "the guard helper is not vacuous (P5 with a malformed InvocationID stops for another reason)" guard "$S/r1-p5-accept.sh" "$NEW" notaninvocation "$HOLD"
 tn "the guard helper is not vacuous (P4 without its HOLD_ID argument stops for another reason)"  guard "$S/r1-p4-gate-promote.sh" "$NEW"
 t "the guard runs wrote nothing in /home/arm (no r1-* file, no tmux session r1-build)" bash -c "[ -z \"\$(ls -d /home/arm/r1-* 2>/dev/null)\" ] && ! tmux has-session -t r1-build 2>/dev/null"
@@ -294,8 +295,8 @@ origin_history() { local c; for c in $BASE $CAND $CAND5 $DEV5 $PCAND $SUPC $MERG
   && git -C "$W/origin.git" merge-base --is-ancestor "$TESTED" "$OLD" && git -C "$W/origin.git" merge-base --is-ancestor "$SERVE" "$OLD"; }
 t "origin refs/heads/main = BASE = PREP = <T> $BASE (ls-remote)" origin_main_is_base
 t "origin holds PREP (= <T>), CAND-M 3439bb3f, CAND5 24a21815, DEV5 0fed73d1, a21eeb05, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP strictly descends from CAND-M, CAND-M from CAND5, CAND5 from DEV5, DEV5 from a21eeb05, a21eeb05 from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
-base_manifest() { git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" && [ "$(git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | wc -l)" = 14 ]; }
-t "SHA256SUMS at the bundle's main (BASE = <T>) is byte-identical to the staged manifest (14 lines): the reviewed main carries exactly the packet under test" base_manifest
+base_manifest() { git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" && [ "$(git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | wc -l)" = 15 ]; }
+t "SHA256SUMS at the bundle's main (BASE = <T>) is byte-identical to the staged manifest (15 lines): the reviewed main carries exactly the packet under test" base_manifest
 lock_sets() { local ckl=$W/candm-package-lock.json; git -C "$W/origin.git" show "$CAND:package-lock.json" > "$ckl" && [ "$(sha256sum < "$ckl" | cut -c1-64)" = "$CAND_LOCK_SHA" ] && "$NODE" -e '
 const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")), b = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
 const strip = (l) => { const p = { ...l.packages }; p[""] = { ...p[""] }; delete p[""].engines; return p; };

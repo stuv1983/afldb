@@ -69,7 +69,7 @@ NSTG=0
 unstage() { # OUTPUT: remove the staging directory the section 0 block made in that shell (only a /tmp/afldb-d4-succ.XXXXXX path)
   local d; d=$(sed -n 's/^SUCC4 VERIFIED \(\/tmp\/afldb-d4-succ\.[A-Za-z0-9]\{6\}\)\/x\/docs\/.*/\1/p' <<< "$1")
   if [ -n "$d" ] && [ -d "$d" ]; then rm -r -- "$d" && NSTG=$((NSTG+1)); fi; }
-SUBS() { sed -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
+SUBS() { sed -e "s|<END>|2027-01-01T22:00|g" -e "s|<TOKEN>|$RBTOK|g" -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
   -e "s|<LOG>|/home/arm/afldb-build-3439bb3f.log|g" -e "s|<NEW_ID>|3439bb3f3c5e-PrintedCheckBuild0000|g" -e "s|<BACKUP_DIR>|/home/arm/backups/afldb-r1-m119-pre-20261208T000000Z|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
   -e "s|<NEW_BUILD>|PrintedCheckBuild0000|g" -e "s|<SREV4>|$SREV4|g" -e "s|<manifest digest>|$MAN|g" -e 's|`||g' -e 's|^ *R[12]: ||'; }
 # Dated packet, section P fixture: a bare origin and a no-checkout clone (alternates onto this worktree's object store); main = the peeled
@@ -88,8 +88,10 @@ pblock() { printf '%s\n' "$PB0" | sed -e "s|/d/dev/afldb|$FXC|g" -e "s|https://g
 fxset() { # MAIN TAG(annotated; 'light:<sha>' for a lightweight tag) CLONE-ORIGIN-MAIN CLONE-HEAD
   fxg update-ref refs/heads/main "$1" && case $2 in light:*) fxg tag -d afldb-gate-reviewed > /dev/null && fxg tag afldb-gate-reviewed "${2#light:}";; *) fxg tag -f -a -m 'FIXTURE tag (printed-check; never pushed)' afldb-gate-reviewed "$2" > /dev/null;; esac \
     && git -C "$FXC" update-ref refs/remotes/origin/main "$3" && git -C "$FXC" update-ref refs/heads/main "$4"; }
+RBTOK=0123456789abcdef0123456789abcdef-0123456789abcdef0123456789abcdef-0123456789abcdef0123456789abcdef   # C8 r3 rows 0r and 7r
 # the arm rows: order, script, expected args after `bash -s --` (rows 3 and 5 send the section 0a PREP, here T)
-ARM=("3|r1-p1-precheck.sh|$T" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|$T 0123456789abcdef0123456789abcdef"
+ARM=("0r|r1-reboot-check.sh|start 2027-01-01T22:00" "7r|r1-reboot-check.sh|promote 2027-01-01T22:00 $RBTOK"
+     "3|r1-p1-precheck.sh|$T" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|$T 0123456789abcdef0123456789abcdef"
      "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-3439bb3f.log" "8|r1-p4-gate-promote.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
      "10|r1-p5-accept.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
      "12|r1-p6-observe.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
@@ -114,8 +116,8 @@ for e in "${ARM[@]}"; do
 done
 # CAND-M re-pin: no printed arm command names the superseded CAND5; rows 5w and 5b exist and name CAND-M in full (RUNBOOK-only rows: nothing is sent, so only the printed text is checked)
 CANDM=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; C5=0
-for r in 0 3 4 5 5a 6 7 8 10 11 12 13 14 R N; do row "$r" | grep -q '24a21815' && { C5=$((C5+1)); echo "  row $r prints a CAND5 literal"; }; done
-[ "$C5" = 0 ] && ok "no printed arm or check command (rows 0, 3-8, 5a, 10-14, R, N) carries the superseded CAND5 24a21815" || no "CAND5 literal in $C5 printed command cell(s)"
+for r in 0 0r 3 4 5 5a 6 7 7r 8 10 11 12 13 14 R N; do row "$r" | grep -q '24a21815' && { C5=$((C5+1)); echo "  row $r prints a CAND5 literal"; }; done
+[ "$C5" = 0 ] && ok "no printed arm or check command (rows 0, 0r, 3-8, 5a, 7r, 10-14, R, N) carries the superseded CAND5 24a21815" || no "CAND5 literal in $C5 printed command cell(s)"
 W5=$(row 5w); B5=$(row 5b)   # review 2 (22 Dec): 5w prints the pack, upload, verified prep and a ledger WANT branch (G-001, G-005)
 grep -qF "gap029-stage.ts pack --rev $CANDM --out-dir <NEW_DIR>" <<< "$W5" && grep -qF "cat > /home/arm/ops/gap029-stages/${CANDM:0:8}/in/cand.tar.gz" <<< "$W5" \
   && grep -qF "bash cand/tools/v2/gap029-ops/prod-stage.sh prep $CANDM <H>" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM <WANT>" <<< "$W5" \

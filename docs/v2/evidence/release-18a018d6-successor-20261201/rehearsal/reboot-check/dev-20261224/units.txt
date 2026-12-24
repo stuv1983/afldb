@@ -1,0 +1,19 @@
+## apt-daily.service
+ExecStartPre={ path=/usr/lib/apt/apt-helper ; argv[]=/usr/lib/apt/apt-helper wait-online ; ignore_errors=yes ; start_time=[Thu 2026-12-24 07:33:31 AEDT] ; stop_time=[Thu 2026-12-24 07:34:01 AEDT] ; pid=341383 ; code=exited ; status=100 }
+ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily update ; ignore_errors=no ; start_time=[Thu 2026-12-24 07:34:01 AEDT] ; stop_time=[Thu 2026-12-24 07:34:13 AEDT] ; pid=342303 ; code=exited ; status=0 }
+LoadState=loaded
+ActiveState=inactive
+## apt-daily-upgrade.service
+ExecStartPre={ path=/usr/lib/apt/apt-helper ; argv[]=/usr/lib/apt/apt-helper wait-online ; ignore_errors=yes ; start_time=[Thu 2026-12-24 06:26:58 AEDT] ; stop_time=[Thu 2026-12-24 06:27:28 AEDT] ; pid=241569 ; code=exited ; status=100 }
+ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily install ; ignore_errors=no ; start_time=[Thu 2026-12-24 06:27:28 AEDT] ; stop_time=[Thu 2026-12-24 06:27:31 AEDT] ; pid=242071 ; code=exited ; status=0 }
+LoadState=loaded
+ActiveState=inactive
+## apt-auto-upgrade.service
+ExecStart={ path=/usr/local/sbin/apt-auto-upgrade.sh ; argv[]=/usr/local/sbin/apt-auto-upgrade.sh ; ignore_errors=no ; start_time=[Thu 2026-12-24 03:16:22 AEDT] ; stop_time=[Thu 2026-12-24 03:16:44 AEDT] ; pid=34795 ; code=exited ; status=0 }
+LoadState=loaded
+ActiveState=inactive
+## apt-auto-reboot-if-required.service
+ExecStart={ path=/bin/bash ; argv[]=/bin/bash -lc [ -f /var/run/reboot-required ] && echo "Reboot required; rebooting." || echo "No reboot needed." ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStartPost={ path=/bin/bash ; argv[]=/bin/bash -lc [ -f /var/run/reboot-required ] && /sbin/reboot || true ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+LoadState=loaded
+ActiveState=inactive
