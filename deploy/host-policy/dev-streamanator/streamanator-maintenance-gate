@@ -1,0 +1,116 @@
+#!/bin/bash
+# c24 stream H — PREPARED, NOT INSTALLED (owner approval required; see
+# docs/v2/evidence/cycle-20261224/reboot/PROPOSED-HOST-CHANGE.md). Install as /usr/local/sbin/streamanator-maintenance-gate
+# (root:root 0755) on the DEV host streamanator only.
+#
+# The ExecCondition= of the host's two owner-made maintenance units:
+#   apt-auto-reboot-if-required.service  -> streamanator-maintenance-gate reboot
+#   apt-auto-upgrade.service             -> streamanator-maintenance-gate upgrade
+# Exit 0 lets the unit run; exit 1 skips it cleanly (systemd.service(5): ExecCondition exit 1-254 skips the remaining
+# commands and does not fail the unit); exit 255 is a usage error (the unit fails, visibly).
+#
+# It never reboots, upgrades or writes anything itself. It skips the unit when:
+#   - an operator maintenance hold is active: /run/streamanator-maintenance/hold, one line
+#       until=<epoch seconds> reason=<text>
+#     Only `until=` decides validity; any text after it is shown, sanitised and truncated, never required. The hold is
+#     honoured only while `until` is in the future, at most 24 h after the file was last written, at most 24 h from the
+#     gate's own clock, and only if the file was not written in the future. So no single write can hold for more than
+#     24 h, whatever modification time it carries; every renewal is a new, logged decision. /run is tmpfs: holds end at
+#     boot.
+#   - an AFLDB release operation is in progress (deploy/release.mjs build.lock / links.lock in the DEV release root),
+#     unless the lock is older than 6 h or has a modification time in the future (reported, not obeyed);
+#   - reboot only: no reboot is required, or a package manager is running.
+# The hold file is parsed, never sourced or executed.
+set -u
+export LC_ALL=C # the same parsing under systemd and in an operator's shell, whatever their locale
+mode="${1:-}"
+root="${STREAMANATOR_MG_TEST_ROOT:-}" # tests only: a fake filesystem root
+hold="$root/run/streamanator-maintenance/hold"
+flag="$root/var/run/reboot-required"
+releases="$root/home/arm/afldb-releases"
+max_hold_s=86400
+stale_lock_s=21600
+skew_s=60
+say() { echo "streamanator-maintenance-gate($mode): $*"; }
+iso() { date -d "@$1" -Iseconds; }
+mtime() { local t; t="$(stat -c %Y "$1" 2>/dev/null)" && [[ "$t" =~ ^[0-9]+$ ]] && echo "$t"; }
+case "$mode" in
+  reboot|upgrade) ;;
+  *) echo "usage: streamanator-maintenance-gate reboot|upgrade" >&2; exit 255 ;;
+esac
+now="$(date +%s)"
+pending_note() {
+  if [[ -f "$flag" ]]; then
+    local since; since="$(mtime "$flag")" || return 0
+    say "WARNING reboot pending since $(iso "$since") ($(( (now - since) / 3600 )) h)"
+  fi
+}
+
+# 1. The operator's maintenance hold.
+if [[ -e "$hold" || -L "$hold" ]]; then
+  if [[ -L "$hold" || ! -f "$hold" ]]; then
+    say "IGNORED hold: $hold is not a regular file"
+  else
+    line="$(head -c 512 "$hold" 2>/dev/null | head -n 1)"
+    if [[ "$line" =~ ^until=([0-9]{9,11})([[:space:]]+(.*))?$ ]]; then
+      until="${BASH_REMATCH[1]}"
+      reason="${BASH_REMATCH[3]:-}"
+      reason="${reason#reason=}"
+      reason="${reason//[^[:print:]]/?}"
+      (( ${#reason} > 200 )) && reason="${reason:0:200}..."
+      if ! written="$(mtime "$hold")"; then
+        say "IGNORED hold: its modification time could not be read"
+      elif (( written > now + skew_s )); then
+        say "IGNORED hold until $(iso "$until"): written in the future ($(iso "$written"))"
+      elif (( until > written + max_hold_s )); then
+        say "IGNORED hold until $(iso "$until"): more than 24 h after it was written ($(iso "$written"))"
+      elif (( until > now + max_hold_s )); then
+        say "IGNORED hold until $(iso "$until"): more than 24 h from now"
+      elif (( until > now )); then
+        say "SKIP: maintenance hold until $(iso "$until") (${reason:-no reason given})"
+        [[ "$mode" == reboot ]] && pending_note
+        exit 1
+      else
+        say "expired hold (until $(iso "$until")) ignored"
+      fi
+    else
+      say "IGNORED hold: unrecognised content (expected: until=<epoch seconds> reason=<text>)"
+    fi
+  fi
+fi
+
+# 2. An AFLDB release operation in progress.
+for name in build links; do
+  lock="$releases/$name.lock"
+  if [[ -e "$lock" ]] && lock_mtime="$(mtime "$lock")"; then
+    age=$(( now - lock_mtime ))
+    if (( age > stale_lock_s )); then
+      say "WARNING $lock is $(( age / 3600 )) h old: treated as a crashed tool's leftover, not obeyed"
+    elif (( age < -skew_s )); then
+      say "WARNING $lock has a modification time in the future ($(iso "$lock_mtime")): not obeyed"
+    else
+      say "SKIP: AFLDB release operation in progress ($lock)"
+      [[ "$mode" == reboot ]] && pending_note
+      exit 1
+    fi
+  fi
+done
+
+# 3. reboot only: something to do, and nothing installing packages right now.
+if [[ "$mode" == reboot ]]; then
+  if [[ ! -f "$flag" ]]; then
+    say "SKIP: no reboot required"
+    exit 1
+  fi
+  if pgrep -x apt >/dev/null || pgrep -x apt-get >/dev/null || pgrep -x dpkg >/dev/null \
+    || pgrep -f '(^|/)(unattended-upgrade( |$)|apt\.systemd\.daily)' >/dev/null; then
+    say "SKIP: a package manager is running"
+    pending_note
+    exit 1
+  fi
+  pending_note
+  say "PROCEED: reboot required; no hold, no release operation, no package manager"
+else
+  say "PROCEED: no hold, no release operation"
+fi
+exit 0

@@ -50,6 +50,11 @@ import {
   isServerOutput,
   migrationHeadOf,
   needrestartHold,
+  compareKernelReleases,
+  kernelState,
+  parseAutoReboot,
+  parseScheduledShutdown,
+  predictAutoRebootMs,
   APT_RUN_COMMAND_PATTERN,
   parseAptHistory,
   parseArgs,
@@ -711,6 +716,369 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
     expect(ACCESS_PATHS).toEqual({ lease: '/run/afldb-access/use.lock', record: '/run/afldb-access/hold', epoch: '/var/lib/afldb-access/epoch',
       bootId: '/proc/sys/kernel/random/boot_id', proc: '/proc', owner: 0, flock: '/usr/bin/flock' });
     expect(Object.isFrozen(ACCESS_PATHS)).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------- c24 stream H
+
+describe('c24 stream H — the host gate sees what can reboot the host (pure, synthetic fixtures)', () => {
+  // Local-time construction keeps these independent of the zone the suite runs in.
+  const NOW = new Date(2026, 11, 24, 1, 30, 0).getTime(); // 01:30 local
+  const H = 3_600_000;
+  const clear = () => ({
+    nowMs: NOW,
+    aptActive: [] as string[],
+    aptProcesses: [] as string[],
+    nextAptUpgradeMs: NOW + 5 * H as number | null,
+    rebootRequired: { present: false, pkgs: [] as string[] } as { present: boolean; pkgs: string[]; sinceMs?: number | null },
+    needrestartHold: { afldb: true, postgresql: true },
+    units: {},
+    kernel: { running: '6.8.0-163-generic', newest: '6.8.0-163-generic', overdue: false } as { running: string | null; newest: string | null; overdue: boolean | null } | null,
+    scheduledShutdown: { present: false } as { present: boolean; mode?: string; atMs?: number } | null,
+    autoReboot: { enabled: false, time: 'now', withUsers: true } as { enabled: boolean; time: string; withUsers: boolean } | null,
+    timers: [] as { unit: string; activates: string | null; nextMs: number | null }[] | null,
+  });
+  const pending = { present: true, pkgs: ['linux-image-6.8.0-163-generic', 'linux-base'], sinceMs: NOW - 20 * H };
+
+  it('reads logind\'s scheduled shutdown from busctl or its file, and never reads garbage as "none"', () => {
+    expect(parseScheduledShutdown('(st) "reboot" 1766505600000000\n')).toEqual({ present: true, mode: 'reboot', atMs: 1766505600000 });
+    expect(parseScheduledShutdown('(st) "" 0\n')).toEqual({ present: false });
+    // systemd 255 (the DEV host, 24 Dec 2026, read-only) reports "nothing scheduled" as an empty mode at USEC_INFINITY.
+    expect(parseScheduledShutdown('(st) "" 18446744073709551615\n')).toEqual({ present: false });
+    expect(parseScheduledShutdown('USEC=1766505600000000\nWARN_WALL=1\nMODE=reboot\nUID=0\n')).toEqual({ present: true, mode: 'reboot', atMs: 1766505600000 });
+    expect(parseScheduledShutdown('')).toBeNull();
+    expect(parseScheduledShutdown('Failed to get property ScheduledShutdown')).toBeNull();
+  });
+
+  it('a schedule whose time is not a real date is unknown, and never throws inside the gate (rollback included)', () => {
+    expect(parseScheduledShutdown('(st) "reboot" 18446744073709551615\n')).toBeNull();
+    expect(parseScheduledShutdown('(st) "reboot" 9999999999999999999\n')).toBeNull(); // below 2^64, beyond any Date
+    expect(parseScheduledShutdown('USEC=18446744073709551615\nMODE=reboot\n')).toBeNull();
+    // A snapshot (--host-state) can still carry one: reported as unreadable, in either mode, without a RangeError.
+    const odd = { ...clear(), rebootRequired: { ...pending, sinceMs: 1.8e16 }, scheduledShutdown: { present: true, mode: 'reboot', atMs: 1.8e16 } };
+    for (const mode of ['promote', 'rollback'] as const) {
+      const verdict = evaluateHostGate(odd, { windowMin: 120, mode });
+      expect(verdict.ok).toBe(true);
+      expect(verdict.warnings.join()).toMatch(/a reboot is scheduled at a time that could not be read/);
+      expect(verdict.warnings.join()).toMatch(/since an unreadable time/);
+    }
+  });
+
+  it('reads the unattended-upgrades reboot settings with the defaults unattended-upgrade itself applies', () => {
+    // The DEV host's apt-config dump (24 Dec 2026, read-only): Automatic-Reboot "true", Automatic-Reboot-Time "03:00".
+    const dev = ['APT::Periodic::Unattended-Upgrade "1";', 'Unattended-Upgrade::DevRelease "auto";',
+      'Unattended-Upgrade::Automatic-Reboot "true";', 'Unattended-Upgrade::Automatic-Reboot-Time "03:00";'].join('\n');
+    expect(parseAutoReboot(dev)).toEqual({ enabled: true, time: '03:00', withUsers: true });
+    expect(parseAutoReboot('APT::Periodic::Unattended-Upgrade "1";\n')).toEqual({ enabled: false, time: 'now', withUsers: true });
+    expect(parseAutoReboot('Unattended-Upgrade::Automatic-Reboot "false";\nUnattended-Upgrade::Automatic-Reboot-WithUsers "false";\n'))
+      .toEqual({ enabled: false, time: 'now', withUsers: false });
+    // A longer key that merely starts the same way is not the setting.
+    expect(parseAutoReboot('Unattended-Upgrade::Automatic-Reboot-Time "04:00";\n').enabled).toBe(false);
+  });
+
+  it('predicts the reboot unattended-upgrades schedules: now, +N, or the next HH:MM after its run', () => {
+    const run = new Date(2026, 11, 23, 6, 53, 20).getTime(); // the DEV host's 23 Dec 06:53 run
+    expect(predictAutoRebootMs('03:00', run)).toBe(new Date(2026, 11, 24, 3, 0, 0).getTime()); // what it scheduled
+    expect(predictAutoRebootMs('07:00', run)).toBe(new Date(2026, 11, 23, 7, 0, 0).getTime());
+    expect(predictAutoRebootMs('now', run)).toBe(run);
+    expect(predictAutoRebootMs('+15', run)).toBe(run + 15 * 60_000);
+    expect(predictAutoRebootMs('25:00', run)).toBeNull();
+    expect(predictAutoRebootMs('tomorrow', run)).toBeNull();
+    expect(predictAutoRebootMs('03:00', null)).toBeNull();
+  });
+
+  it('compares kernels numerically within one flavour, and calls an older running kernel an overdue restart', () => {
+    expect(compareKernelReleases('6.8.0-155-generic', '6.8.0-163-generic')).toBeLessThan(0);
+    expect(compareKernelReleases('6.8.0-99-generic', '6.8.0-100-generic')).toBeLessThan(0);
+    expect(compareKernelReleases('6.8.0-163-generic', '6.8.0-163-generic')).toBe(0);
+    const boot = ['config-6.8.0-155-generic', 'vmlinuz', 'vmlinuz.old', 'vmlinuz-6.8.0-155-generic', 'vmlinuz-6.8.0-163-generic', 'initrd.img-6.8.0-163-generic'];
+    expect(kernelState('6.8.0-155-generic', boot)).toEqual({ running: '6.8.0-155-generic', newest: '6.8.0-163-generic', overdue: true });
+    expect(kernelState('6.8.0-163-generic', boot)).toEqual({ running: '6.8.0-163-generic', newest: '6.8.0-163-generic', overdue: false });
+    // Another flavour's newer kernel is not the one this boot would load.
+    expect(kernelState('6.8.0-155-generic', ['vmlinuz-6.8.0-155-generic', 'vmlinuz-6.8.0-170-lowlatency']).overdue).toBe(false);
+    expect(kernelState('6.8.0-155-generic', ['config-6.8.0-155-generic']).overdue).toBeNull();
+  });
+
+  it('keeps older fixtures (no reboot facts) exactly as they were: nothing new is judged', () => {
+    const old: Record<string, unknown> = clear();
+    for (const key of ['kernel', 'scheduledShutdown', 'autoReboot', 'timers']) delete old[key];
+    const verdict = evaluateHostGate(old);
+    expect(verdict.ok).toBe(true);
+    expect(verdict.warnings).toEqual([]);
+  });
+
+  it('(a)+(b) refuses when a reboot is pending and the DEV host\'s reboot timer is due inside the window', () => {
+    const timers = [
+      { unit: 'apt-auto-reboot-if-required.timer', activates: 'apt-auto-reboot-if-required.service', nextMs: NOW + 90 * 60_000 },
+      { unit: 'apt-auto-upgrade.timer', activates: 'apt-auto-upgrade.service', nextMs: NOW + 49 * H },
+    ];
+    const due = evaluateHostGate({ ...clear(), rebootRequired: pending, timers }, { windowMin: 120 });
+    expect(due.ok).toBe(false);
+    expect(due.refusals.join()).toMatch(/apt-auto-reboot-if-required\.timer is due \(.*in 90 min\) and a reboot is pending: it would reboot the host inside the gate window \(120 min\)/);
+    expect(due.warnings.join()).toMatch(/reboot pending \(1 kernel package\(s\)\) since /);
+    // Outside the window it is advance notice, not a refusal.
+    const later = evaluateHostGate({ ...clear(), rebootRequired: pending, timers }, { windowMin: 60 });
+    expect(later.ok).toBe(true);
+    expect(later.warnings.join()).toMatch(/advance notice: apt-auto-reboot-if-required\.timer is due .* it will reboot the host then/);
+    // No reboot pending: the timer inside the window is only a warning (it reboots only if an upgrade leaves one pending).
+    const quiet = evaluateHostGate({ ...clear(), timers }, { windowMin: 120 });
+    expect(quiet.ok).toBe(true);
+    expect(quiet.warnings.join()).toMatch(/apt-auto-reboot-if-required\.timer is due in 90 min: it reboots the host if an upgrade/);
+    // The emergency path stays open.
+    expect(evaluateHostGate({ ...clear(), rebootRequired: pending, timers }, { windowMin: 120, mode: 'rollback' }).ok).toBe(true);
+    // The window includes its last minute.
+    expect(evaluateHostGate({ ...clear(), rebootRequired: pending, timers }, { windowMin: 90 }).ok).toBe(false);
+    expect(evaluateHostGate({ ...clear(), rebootRequired: pending, timers }, { windowMin: 89 }).ok).toBe(true);
+  });
+
+  it('says so when the reboot/upgrade timers could not be read', () => {
+    expect(evaluateHostGate({ ...clear(), timers: null }).warnings).toContain('the reboot/upgrade timers could not be read (systemctl list-timers)');
+    expect(evaluateHostGate(clear()).warnings.join()).not.toMatch(/timers could not be read/);
+  });
+
+  it('(b) refuses an upgrade timer other than apt-daily-upgrade inside the window (the DEV dist-upgrade restarts services)', () => {
+    const timers = [{ unit: 'apt-auto-upgrade.timer', activates: 'apt-auto-upgrade.service', nextMs: NOW + 30 * 60_000 }];
+    const verdict = evaluateHostGate({ ...clear(), timers }, { windowMin: 120 });
+    expect(verdict.refusals).toEqual(['apt-auto-upgrade.timer is due in 30 min (gate window 120 min); it may upgrade packages and restart the service']);
+    expect(evaluateHostGate({ ...clear(), timers }, { windowMin: 20 }).ok).toBe(true);
+    expect(evaluateHostGate({ ...clear(), timers }, { windowMin: 30 }).ok).toBe(false); // boundary: the last minute counts
+    expect(evaluateHostGate({ ...clear(), timers }, { windowMin: 29 }).ok).toBe(true);
+    // Rollback never refuses: the same message, as a warning.
+    const rollback = evaluateHostGate({ ...clear(), timers }, { windowMin: 120, mode: 'rollback' });
+    expect(rollback.ok).toBe(true);
+    expect(rollback.refusals).toEqual([]);
+    expect(rollback.warnings).toContain(verdict.refusals[0]);
+    // A timer with no next activation is not a guess.
+    expect(evaluateHostGate({ ...clear(), timers: [{ ...timers[0], nextMs: null }] }).ok).toBe(true);
+  });
+
+  it('(b) refuses a reboot logind already has scheduled inside the window, and gives advance notice of a later one', () => {
+    const soon = evaluateHostGate({ ...clear(), scheduledShutdown: { present: true, mode: 'reboot', atMs: NOW + 90 * 60_000 } }, { windowMin: 120 });
+    expect(soon.ok).toBe(false);
+    expect(soon.refusals.join()).toMatch(/a reboot is scheduled \(.*in 90 min\), inside the gate window \(120 min\); `shutdown -c` cancels it \(owner\)/);
+    const sched = { ...clear(), scheduledShutdown: { present: true, mode: 'reboot', atMs: NOW + 90 * 60_000 } };
+    expect(evaluateHostGate(sched, { windowMin: 90 }).ok).toBe(false); // boundary: the last minute counts
+    expect(evaluateHostGate(sched, { windowMin: 89 }).ok).toBe(true);
+    // Rollback never refuses: the same message, as a warning.
+    const rollback = evaluateHostGate(sched, { windowMin: 120, mode: 'rollback' });
+    expect(rollback.ok).toBe(true);
+    expect(rollback.refusals).toEqual([]);
+    expect(rollback.warnings).toContain(soon.refusals.find((r) => r.startsWith('a reboot is scheduled')));
+    const late = evaluateHostGate({ ...clear(), scheduledShutdown: { present: true, mode: 'reboot', atMs: NOW + 20 * H } });
+    expect(late.ok).toBe(true);
+    expect(late.warnings.join()).toMatch(/advance notice: a reboot is scheduled \(.*in 1200 min\)/);
+    expect(evaluateHostGate({ ...clear(), scheduledShutdown: null }).warnings.join()).toMatch(/ScheduledShutdown\) could not be read/);
+    expect(evaluateHostGate(clear()).facts).toContain('no shutdown or reboot is scheduled');
+  });
+
+  it('(b) predicts unattended-upgrades\' Automatic-Reboot from its next run when a reboot is pending and none is scheduled yet', () => {
+    const auto = { enabled: true, time: '03:00', withUsers: true };
+    // The next apt-daily-upgrade at 06:41 schedules the 03:00 reboot of the NEXT day: advance notice only.
+    const notice = evaluateHostGate({ ...clear(), rebootRequired: pending, autoReboot: auto, nextAptUpgradeMs: new Date(2026, 11, 24, 6, 41, 0).getTime() });
+    expect(notice.ok).toBe(true);
+    expect(notice.warnings.join()).toMatch(/advance notice: unattended-upgrades is expected to reboot the host \(.*in 1530 min\)/);
+    expect(notice.facts).toContain('unattended-upgrades Automatic-Reboot is on (Automatic-Reboot-Time 03:00)');
+    // Automatic-Reboot-Time "now" right after a run due inside the window: refused (the apt run itself is refused too).
+    const now = evaluateHostGate({ ...clear(), rebootRequired: pending, autoReboot: { ...auto, time: 'now' }, nextAptUpgradeMs: NOW + 60 * 60_000 });
+    expect(now.refusals.join(' | ')).toMatch(/apt-daily-upgrade is due in 60 min.*\| unattended-upgrades is expected to reboot the host \(.*in 60 min\)/);
+    // Rollback never refuses: the prediction is a warning.
+    const rollback = evaluateHostGate({ ...clear(), rebootRequired: pending, autoReboot: { ...auto, time: 'now' }, nextAptUpgradeMs: NOW + 60 * 60_000 }, { mode: 'rollback' });
+    expect(rollback.ok).toBe(true);
+    expect(rollback.refusals).toEqual([]);
+    expect(rollback.warnings).toContain(now.refusals.find((r) => r.startsWith('unattended-upgrades is expected')));
+    // Once logind has it scheduled, the schedule is the evidence: no second prediction.
+    const scheduled = evaluateHostGate({ ...clear(), rebootRequired: pending, autoReboot: auto, scheduledShutdown: { present: true, mode: 'reboot', atMs: NOW + 90 * 60_000 } });
+    expect(scheduled.refusals.join()).not.toMatch(/expected to reboot/);
+    // Off, unreadable, unpredictable.
+    expect(evaluateHostGate(clear()).facts).toContain('unattended-upgrades Automatic-Reboot is off');
+    expect(evaluateHostGate({ ...clear(), autoReboot: null }).warnings.join()).toMatch(/reboot settings could not be read/);
+    expect(evaluateHostGate({ ...clear(), rebootRequired: pending, autoReboot: { ...auto, time: 'whenever' } }).warnings.join()).toMatch(/cannot be predicted/);
+  });
+
+  it('(c) warns of an overdue kernel restart, and of kernels it cannot compare', () => {
+    const overdue = evaluateHostGate({ ...clear(), kernel: { running: '6.8.0-155-generic', newest: '6.8.0-163-generic', overdue: true } });
+    expect(overdue.ok).toBe(true);
+    expect(overdue.warnings).toContain('overdue kernel restart: running 6.8.0-155-generic, newest installed 6.8.0-163-generic; the next reboot loads it');
+    expect(evaluateHostGate(clear()).facts).toContain('running kernel 6.8.0-163-generic is the newest installed');
+    expect(evaluateHostGate({ ...clear(), kernel: null }).warnings.join()).toMatch(/overdue kernel restart cannot be ruled out/);
+    expect(evaluateHostGate({ ...clear(), kernel: { running: 'x', newest: null, overdue: null } }).warnings.join()).toMatch(/cannot be ruled out/);
+  });
+});
+
+describe('c24 stream H — the prepared DEV-host maintenance policy (not installed)', () => {
+  const DIR = join(REPO, 'deploy', 'host-policy', 'dev-streamanator');
+
+  it('turns off only unattended-upgrades\' own reboot: security updates and their schedule are untouched', () => {
+    const apt = readFileSync(join(DIR, 'apt-52-streamanator-no-auto-reboot.conf'), 'utf8');
+    const live = apt.split('\n').filter((l) => l.trim() && !l.trim().startsWith('//'));
+    expect(live).toEqual(['Unattended-Upgrade::Automatic-Reboot "false";']);
+    expect(parseAutoReboot(live.join('\n')).enabled).toBe(false);
+  });
+
+  it('gates the two owner-made units with ExecCondition only, keeping their own commands', () => {
+    for (const [unit, mode] of [['apt-auto-reboot-if-required', 'reboot'], ['apt-auto-upgrade', 'upgrade']]) {
+      const conf = readFileSync(join(DIR, `${unit}.service.d`, '50-maintenance-gate.conf'), 'utf8');
+      const live = conf.split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+      expect(live).toEqual(['[Service]', `ExecCondition=/usr/local/sbin/streamanator-maintenance-gate ${mode}`]);
+    }
+    const tmp = readFileSync(join(DIR, 'streamanator-maintenance.tmpfiles.conf'), 'utf8');
+    expect(tmp.split('\n').filter((l) => l.trim() && !l.startsWith('#'))).toEqual(['d /run/streamanator-maintenance 0770 root arm -']);
+  });
+
+  it('the owner-facing proposal shows exactly the files that would be installed', () => {
+    const proposal = readFileSync(join(REPO, 'docs', 'v2', 'evidence', 'cycle-20261224', 'reboot', 'PROPOSED-HOST-CHANGE.md'), 'utf8');
+    for (const file of ['streamanator-maintenance-gate', 'streamanator-maintenance.tmpfiles.conf', 'apt-52-streamanator-no-auto-reboot.conf',
+      join('apt-auto-reboot-if-required.service.d', '50-maintenance-gate.conf'), join('apt-auto-upgrade.service.d', '50-maintenance-gate.conf')]) {
+      expect(proposal).toContain(`\n${readFileSync(join(DIR, file), 'utf8').replace(/\n+$/, '')}\n\`\`\``);
+    }
+  });
+
+  describe.runIf(process.platform === 'linux')('streamanator-maintenance-gate against a fake root', () => {
+    const GATE = join(DIR, 'streamanator-maintenance-gate');
+    let base = '';
+    let stubs = '';
+    beforeAll(() => {
+      base = mkdtempSync(join(tmpdir(), 'h-gate-'));
+      stubs = join(base, 'stubs');
+      mkdirSync(stubs);
+      // pgrep: "running" only for the names listed in $FAKE_RUNNING (the real host's apt must not decide a case).
+      writeFileSync(join(stubs, 'pgrep'), '#!/usr/bin/env bash\nfor n in ${FAKE_RUNNING:-}; do [[ "$*" == *"$n"* ]] && exit 0; done\nexit 1\n');
+      chmodSync(join(stubs, 'pgrep'), 0o755);
+    });
+    afterAll(() => { if (base) rmSync(base, { recursive: true, force: true }); });
+    let n = 0;
+    const fresh = () => {
+      const root = join(base, `r${n += 1}`);
+      for (const d of ['run/streamanator-maintenance', 'var/run', 'home/arm/afldb-releases']) mkdirSync(join(root, d), { recursive: true });
+      return root;
+    };
+    const nowS = () => Math.floor(Date.now() / 1000);
+    const run = (root: string, mode: string, running = '', extra: Record<string, string> = {}) => {
+      const r = spawnSync('bash', [GATE, mode], {
+        encoding: 'utf8',
+        env: { ...process.env, STREAMANATOR_MG_TEST_ROOT: root, FAKE_RUNNING: running, PATH: `${stubs}:${process.env.PATH}`, ...extra },
+      });
+      return { status: r.status, out: `${r.stdout}${r.stderr}` };
+    };
+    const hold = (root: string, text: string, writtenS?: number) => {
+      const p = join(root, 'run/streamanator-maintenance/hold');
+      writeFileSync(p, text);
+      if (writtenS) utimesSync(p, writtenS, writtenS);
+      return p;
+    };
+    const pend = (root: string) => writeFileSync(join(root, 'var/run/reboot-required'), '*** System restart required ***\n');
+
+    it('reboot: skips when nothing is pending, proceeds when a reboot is pending and nothing holds it', () => {
+      const root = fresh();
+      expect(run(root, 'reboot')).toMatchObject({ status: 1 });
+      expect(run(root, 'reboot').out).toMatch(/SKIP: no reboot required/);
+      pend(root);
+      const go = run(root, 'reboot');
+      expect(go.status).toBe(0);
+      expect(go.out).toMatch(/WARNING reboot pending since .*\n.*PROCEED: reboot required/);
+    });
+
+    it('an active hold skips both units and reports the pending reboot; an expired one does not', () => {
+      const root = fresh();
+      pend(root);
+      hold(root, `until=${nowS() + 3600} reason=c24 sitting\n`);
+      const held = run(root, 'reboot');
+      expect(held.status).toBe(1);
+      expect(held.out).toMatch(/SKIP: maintenance hold until .* \(c24 sitting\)/);
+      expect(held.out).toMatch(/WARNING reboot pending since/);
+      expect(run(root, 'upgrade').status).toBe(1);
+      hold(root, `until=${nowS() - 60}\n`);
+      expect(run(root, 'reboot')).toMatchObject({ status: 0 });
+      expect(run(root, 'upgrade').out).toMatch(/expired hold .* ignored\n.*PROCEED: no hold, no release operation/);
+    });
+
+    it('a hold cannot postpone past 24 h, whatever its modification time, and only a regular file starting until= counts', () => {
+      const root = fresh();
+      pend(root);
+      hold(root, `until=${nowS() + 25 * 3600}\n`);
+      expect(run(root, 'reboot').out).toMatch(/IGNORED hold until .*: more than 24 h after it was written/);
+      expect(run(root, 'reboot').status).toBe(0);
+      // Written 2 h ago, until 23 h after the write (21 h from now): within the cap.
+      hold(root, `until=${nowS() + 21 * 3600}\n`, nowS() - 2 * 3600);
+      expect(run(root, 'reboot').status).toBe(1);
+      // A forged (or clock-ahead) modification time cannot stretch the cap: "written" in the future is not obeyed ...
+      const far = nowS() + 10 * 365 * 86400;
+      hold(root, `until=${far} reason=forever\n`, far - 3600);
+      for (const mode of ['reboot', 'upgrade']) {
+        const r = run(root, mode);
+        expect(r.out).toMatch(/IGNORED hold until .*: written in the future/);
+        expect(r.status).toBe(0);
+      }
+      // ... and nothing more than 24 h from the gate's own clock is, whatever the file says.
+      const ahead = nowS() + 30;
+      hold(root, `until=${ahead + 86400}\n`, ahead);
+      expect(run(root, 'reboot').out).toMatch(/IGNORED hold until .*: more than 24 h from now/);
+      expect(run(root, 'reboot').status).toBe(0);
+      const pwned = join(base, 'pwned');
+      for (const bad of ['until=soon\n', 'reason=x until=9999999999\n', `$(touch ${pwned})\n`, 'until=1234567890; reboot\n']) {
+        hold(root, bad);
+        const r = run(root, 'reboot');
+        expect(r.out).toMatch(/IGNORED hold: unrecognised content/);
+        expect(r.status).toBe(0);
+      }
+      expect(existsSync(pwned)).toBe(false); // parsed, never executed
+      // Only until= decides: any reason text, in any locale, is shown sanitised and truncated, never a reason to ignore.
+      for (const locale of ['C', 'C.UTF-8', 'en_US.UTF-8']) {
+        hold(root, `until=${nowS() + 3600} reason=c24 \u2013 sitting\n`);
+        const r = run(root, 'reboot', '', { LC_ALL: locale });
+        expect(r.status).toBe(1);
+        expect(r.out).toMatch(/SKIP: maintenance hold until .* \(c24 \?+ sitting\)/);
+      }
+      hold(root, `until=${nowS() + 3600} reason=${'x'.repeat(300)}\tend\n`);
+      const long = run(root, 'reboot');
+      expect(long.status).toBe(1);
+      expect(long.out).toMatch(new RegExp(`\\(${'x'.repeat(200)}\\.\\.\\.\\)`));
+      hold(root, `until=${nowS() + 3600} free text, no reason= key\n`);
+      expect(run(root, 'upgrade').out).toMatch(/SKIP: maintenance hold until .* \(free text, no reason= key\)/);
+      hold(root, `until=${nowS() + 3600}\n`);
+      expect(run(root, 'upgrade').out).toMatch(/\(no reason given\)/);
+      const p = join(root, 'run/streamanator-maintenance/hold');
+      rmSync(p);
+      const target = join(root, 'elsewhere');
+      writeFileSync(target, `until=${nowS() + 3600}\n`);
+      symlinkSync(target, p);
+      expect(run(root, 'reboot').out).toMatch(/IGNORED hold: .* is not a regular file/);
+      expect(run(root, 'reboot').status).toBe(0);
+    });
+
+    it('an AFLDB release lock skips both units; a lock older than 6 h or dated in the future is reported and not obeyed', () => {
+      const root = fresh();
+      pend(root);
+      const lock = join(root, 'home/arm/afldb-releases/links.lock');
+      writeFileSync(lock, '{}');
+      const busy = run(root, 'reboot');
+      expect(busy.status).toBe(1);
+      expect(busy.out).toMatch(/SKIP: AFLDB release operation in progress .*links\.lock/);
+      expect(run(root, 'upgrade').status).toBe(1);
+      const old = nowS() - 7 * 3600;
+      utimesSync(lock, old, old);
+      const stale = run(root, 'reboot');
+      expect(stale.status).toBe(0);
+      expect(stale.out).toMatch(/WARNING .*links\.lock is 7 h old: treated as a crashed tool's leftover, not obeyed/);
+      // A modification time in the future would never age: reported, not obeyed.
+      const future = nowS() + 3600;
+      utimesSync(lock, future, future);
+      const ahead = run(root, 'reboot');
+      expect(ahead.status).toBe(0);
+      expect(ahead.out).toMatch(/WARNING .*links\.lock has a modification time in the future .*: not obeyed/);
+    });
+
+    it('reboot waits for a running package manager; upgrade leaves apt to its own lock; a bad mode fails the unit', () => {
+      const root = fresh();
+      pend(root);
+      const busy = run(root, 'reboot', 'dpkg');
+      expect(busy.status).toBe(1);
+      expect(busy.out).toMatch(/SKIP: a package manager is running/);
+      expect(run(root, 'reboot', 'unattended-upgrade').status).toBe(1);
+      expect(run(root, 'upgrade', 'dpkg').status).toBe(0);
+      expect(run(root, 'nonsense').status).toBe(255);
+      expect(run(root, '').status).toBe(255);
+    });
   });
 });
 

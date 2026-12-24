@@ -28,6 +28,7 @@
  *                                    [--confirm-restart-invocation <InvocationID>]   owner-attested restart, that invocation only
  *                                    [--confirm-attended-restart]                    legacy unbound form, kept for compatibility
  *   node deploy/release.mjs host-gate [--mode promote|rollback] [--strict] [--window-min 90]     read-only packet gate
+ *                                    (apt runs, upgrade/reboot timers, a scheduled reboot, a pending reboot, an overdue kernel)
  *                                    [--not-after <epoch seconds>]   also proves this tool enforces that deadline (one exact line)
  *                                    [--access-hold <hold-id>]       also proves this tool enforces the access hold (one exact line)
  *   node deploy/release.mjs check-node-modules --checkout <dir>                                  installed tree vs lock
@@ -60,7 +61,7 @@ import {
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { createConnection } from 'node:net';
-import { hostname } from 'node:os';
+import { hostname, release as kernelRelease } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseEnv } from 'node:util';
@@ -284,8 +285,104 @@ export function needrestartHold(confText) {
 }
 
 /**
+ * c24 stream H (DEV host automatic reboots): logind's pending scheduled shutdown, from
+ * `busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager ScheduledShutdown`
+ * (`(st) "reboot" 1766505600000000`; when none, an empty mode: `(st) "" 18446744073709551615` (USEC_INFINITY) on systemd
+ * 255, the DEV host's, `(st) "" 0` on older ones) or the file logind keeps, /run/systemd/shutdown/scheduled (`USEC=`,
+ * `MODE=`). unattended-upgrades' Automatic-Reboot-Time is exactly such a schedule (`shutdown -r 03:00`).
+ * `{present: false}` when none is scheduled; null when the text is neither form, or names a schedule whose time is not a
+ * real date (USEC_INFINITY with a mode, say): unknown, never "none", and never a throw further on.
+ */
+export function parseScheduledShutdown(text) {
+  const s = String(text ?? '');
+  const toMs = (digits) => {
+    if (digits.length > 19) return null; // 2^63 µs and beyond: not a time
+    const ms = Number(BigInt(digits) / 1000n);
+    return Number.isFinite(new Date(ms).getTime()) ? ms : null;
+  };
+  const bus = /^\(st\)\s+"([^"]*)"\s+(\d+)\s*$/m.exec(s);
+  if (bus) {
+    if (!bus[1]) return { present: false };
+    if (/^0+$/.test(bus[2])) return { present: false };
+    const atMs = toMs(bus[2]);
+    return atMs === null ? null : { present: true, mode: bus[1], atMs };
+  }
+  const usec = /^USEC=(\d+)\s*$/m.exec(s);
+  if (usec) {
+    const atMs = toMs(usec[1]);
+    return atMs === null ? null : { present: true, mode: /^MODE=(\S+)\s*$/m.exec(s)?.[1] ?? 'unknown', atMs };
+  }
+  return null;
+}
+
+/**
+ * `apt-config dump` text -> the unattended-upgrades automatic-reboot settings, with the defaults
+ * /usr/bin/unattended-upgrade itself applies (2.9.1, reboot_if_requested_and_needed: Automatic-Reboot false,
+ * Automatic-Reboot-WithUsers true, Automatic-Reboot-Time "now").
+ */
+export function parseAutoReboot(dumpText) {
+  const get = (key) => {
+    const line = String(dumpText ?? '').split('\n').find((l) => l.startsWith(`${key} "`));
+    return line ? /^[^"]*"([^"]*)";\s*$/.exec(line)?.[1] ?? null : null;
+  };
+  const bool = (value, dflt) => (value === null ? dflt : /^(1|true|yes|on|with|enable)$/i.test(value.trim()));
+  return {
+    enabled: bool(get('Unattended-Upgrade::Automatic-Reboot'), false),
+    time: get('Unattended-Upgrade::Automatic-Reboot-Time') ?? 'now',
+    withUsers: bool(get('Unattended-Upgrade::Automatic-Reboot-WithUsers'), true),
+  };
+}
+
+/**
+ * When an unattended-upgrades run at `upgradeMs` that finds /var/run/reboot-required reboots the host: it runs
+ * `shutdown -r <Automatic-Reboot-Time>`, so "now" (or "+0") is the run itself, "+N" N minutes later and "HH:MM" the next
+ * such local time after the run. Anything else, or no known run time, is null (unknown).
+ */
+export function predictAutoRebootMs(time, upgradeMs) {
+  if (upgradeMs === null || upgradeMs === undefined) return null;
+  const t = String(time ?? '').trim();
+  if (t === 'now') return upgradeMs;
+  const plus = /^\+(\d+)$/.exec(t);
+  if (plus) return upgradeMs + Number(plus[1]) * 60_000;
+  const hm = /^(\d{1,2}):(\d{2})$/.exec(t);
+  if (!hm || Number(hm[1]) > 23 || Number(hm[2]) > 59) return null;
+  const at = new Date(upgradeMs);
+  at.setHours(Number(hm[1]), Number(hm[2]), 0, 0);
+  if (at.getTime() <= upgradeMs) at.setDate(at.getDate() + 1);
+  return at.getTime();
+}
+
+/** Kernel releases (`6.8.0-163-generic`) compared field by field, numerically where both fields are numbers. */
+export function compareKernelReleases(a, b) {
+  const pa = String(a).split(/[.-]/);
+  const pb = String(b).split(/[.-]/);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    const x = pa[i] ?? '';
+    const y = pb[i] ?? '';
+    if (x === y) continue;
+    if (/^\d+$/.test(x) && /^\d+$/.test(y)) return Number(x) - Number(y);
+    return x < y ? -1 : 1;
+  }
+  return 0;
+}
+
+/**
+ * The running kernel against the newest installed one of the same flavour (`/boot/vmlinuz-<release>`): `overdue` is true
+ * when a newer kernel is installed than the one running, i.e. a restart is owed. null fields when nothing can be compared.
+ */
+export function kernelState(running, bootNames) {
+  const flavour = /-([a-z][a-z0-9-]*)$/i.exec(String(running ?? ''))?.[1] ?? null;
+  const installed = (bootNames ?? []).map((n) => /^vmlinuz-(.+)$/.exec(String(n))?.[1]).filter(Boolean)
+    .filter((r) => (flavour ? r.endsWith(`-${flavour}`) : true)).sort(compareKernelReleases);
+  const newest = installed.length ? installed[installed.length - 1] : null;
+  return { running: running ?? null, newest, overdue: running && newest ? compareKernelReleases(running, newest) < 0 : null };
+}
+
+/**
  * The gate over a host-state snapshot. Refusals stop promote; warnings are reported and recorded.
  * `mode` 'rollback' never refuses (it only moves links; the emergency path must stay open), it warns instead.
+ * The reboot facts (c24 stream H: `kernel`, `scheduledShutdown`, `autoReboot`, `timers`) are judged only when the snapshot
+ * carries them (undefined = not collected, as in older fixtures); null means collected but unreadable.
  */
 export function evaluateHostGate(state, { windowMin = 90, strict = false, mode = 'promote' } = {}) {
   const refusals = [];
@@ -302,10 +399,57 @@ export function evaluateHostGate(state, { windowMin = 90, strict = false, mode =
     facts.push(`next apt-daily-upgrade in ${inMin} min`);
     if (inMin <= windowMin) problem(`apt-daily-upgrade is due in ${inMin} min (gate window ${windowMin} min); it may restart the service`);
   }
-  if (state.rebootRequired?.present) {
-    warnings.push(`reboot pending (${(state.rebootRequired.pkgs ?? []).filter((p) => p.startsWith('linux-image')).length} kernel package(s)); `
+  // A time that is not a real date prints as such; it never throws (a parse failure must not block rollback).
+  const isoOf = (ms) => (Number.isFinite(new Date(ms ?? NaN).getTime()) ? new Date(ms).toISOString() : 'an unreadable time');
+  const pending = Boolean(state.rebootRequired?.present);
+  if (pending) {
+    const since = state.rebootRequired.sinceMs ? ` since ${isoOf(state.rebootRequired.sinceMs)}` : '';
+    warnings.push(`reboot pending (${(state.rebootRequired.pkgs ?? []).filter((p) => p.startsWith('linux-image')).length} kernel package(s))${since}; `
       + 'a reboot is a separate owner operation (docs/deployment.md §3a)');
   }
+  // c24 stream H: what could reboot the host inside the window, with advance notice of what is due later.
+  const inMinOf = (ms) => Math.round((ms - nowMs) / 60_000);
+  const at = (ms) => `${isoOf(ms)}, in ${inMinOf(ms)} min`;
+  const kernel = state.kernel;
+  if (kernel === null || (kernel && kernel.overdue === null)) {
+    warnings.push('installed kernels could not be compared with the running one: an overdue kernel restart cannot be ruled out');
+  } else if (kernel?.overdue) {
+    warnings.push(`overdue kernel restart: running ${kernel.running}, newest installed ${kernel.newest}; the next reboot loads it`);
+  } else if (kernel) facts.push(`running kernel ${kernel.running} is the newest installed`);
+  const shutdown = state.scheduledShutdown;
+  if (shutdown === null) warnings.push('the scheduled shutdown (logind ScheduledShutdown) could not be read');
+  else if (shutdown?.present && !Number.isFinite(new Date(shutdown.atMs ?? NaN).getTime())) {
+    warnings.push(`a ${shutdown.mode} is scheduled at a time that could not be read: it may fall inside the gate window; \`shutdown -c\` cancels it (owner)`);
+  } else if (shutdown?.present) {
+    const text = `a ${shutdown.mode} is scheduled (${at(shutdown.atMs)})`;
+    if (inMinOf(shutdown.atMs) <= windowMin) problem(`${text}, inside the gate window (${windowMin} min); \`shutdown -c\` cancels it (owner)`);
+    else warnings.push(`advance notice: ${text}`);
+  } else if (shutdown) facts.push('no shutdown or reboot is scheduled');
+  if (state.timers === null) warnings.push('the reboot/upgrade timers could not be read (systemctl list-timers)');
+  for (const timer of state.timers ?? []) {
+    if (timer.nextMs === null || timer.nextMs === undefined) continue;
+    const inMin = inMinOf(timer.nextMs);
+    if (/reboot/i.test(timer.unit)) {
+      if (pending && inMin <= windowMin) problem(`${timer.unit} is due (${at(timer.nextMs)}) and a reboot is pending: it would reboot the host inside the gate window (${windowMin} min)`);
+      else if (pending) warnings.push(`advance notice: ${timer.unit} is due (${at(timer.nextMs)}) and a reboot is pending: it will reboot the host then`);
+      else if (inMin <= windowMin) warnings.push(`${timer.unit} is due in ${inMin} min: it reboots the host if an upgrade before then leaves a reboot pending`);
+      else facts.push(`next ${timer.unit} in ${inMin} min`);
+    } else if (/upgrade/i.test(timer.unit)) {
+      facts.push(`next ${timer.unit} in ${inMin} min`);
+      if (inMin <= windowMin) problem(`${timer.unit} is due in ${inMin} min (gate window ${windowMin} min); it may upgrade packages and restart the service`);
+    }
+  }
+  const auto = state.autoReboot;
+  if (auto === null) warnings.push('the unattended-upgrades reboot settings could not be read (apt-config dump)');
+  else if (auto?.enabled) {
+    facts.push(`unattended-upgrades Automatic-Reboot is on (Automatic-Reboot-Time ${auto.time}${auto.withUsers ? '' : '; not while users are logged in'})`);
+    if (pending && !shutdown?.present) {
+      const rebootMs = predictAutoRebootMs(auto.time, state.nextAptUpgradeMs);
+      if (rebootMs === null) warnings.push('a reboot is pending and unattended-upgrades Automatic-Reboot is on, but when it will reboot cannot be predicted');
+      else if (inMinOf(rebootMs) <= windowMin) problem(`unattended-upgrades is expected to reboot the host (${at(rebootMs)}): a reboot is pending and Automatic-Reboot is on, inside the gate window (${windowMin} min)`);
+      else warnings.push(`advance notice: unattended-upgrades is expected to reboot the host (${at(rebootMs)}): a reboot is pending and Automatic-Reboot is on`);
+    }
+  } else if (auto) facts.push('unattended-upgrades Automatic-Reboot is off');
   const hold = state.needrestartHold;
   if (hold === null || hold === undefined) warnings.push('needrestart configuration unreadable');
   else if (!hold.afldb || !hold.postgresql) {
@@ -1861,7 +2005,8 @@ function systemctlUnit(unit) {
 export const APT_RUN_COMMAND_PATTERN = '(^|/)(unattended-upgrade( |$)|apt\\.systemd\\.daily)';
 
 /**
- * The host facts the gate reads. READ-ONLY: `systemctl show/is-active/list-timers`, `pgrep`, two world-readable
+ * The host facts the gate reads. READ-ONLY: `systemctl show/is-active/list-timers`, `pgrep`, `busctl get-property`
+ * (logind's ScheduledShutdown), `apt-config dump` (prints configuration only), the `/boot` listing and world-readable
  * paths. Nothing here runs apt, needrestart or unattended-upgrade. `--host-state <json>` replaces the reads with a
  * fixture (tests, rehearsal) and is reported as such. With `--pid` (a service that is not the systemd unit) the
  * unit is not read at all.
@@ -1881,18 +2026,38 @@ export function collectHostState(opts) {
   }
   // NOT `pgrep -x unattended-upgr`: the always-running shutdown handler has that process name and would refuse every promote.
   if (quiet('pgrep', ['-f', APT_RUN_COMMAND_PATTERN]).status === 0) state.aptProcesses.push('unattended-upgrade');
+  state.timers = null;
   try {
-    const timers = JSON.parse(quiet('systemctl', ['list-timers', 'apt-daily-upgrade.timer', '--all', '-o', 'json', '--no-pager']).stdout);
+    // Every timer, once: apt-daily-upgrade as before, plus any other timer whose name says it upgrades or reboots (the DEV
+    // host's owner-made apt-auto-upgrade.timer and apt-auto-reboot-if-required.timer, c24 stream H).
+    const timers = JSON.parse(quiet('systemctl', ['list-timers', '--all', '-o', 'json', '--no-pager']).stdout);
     const next = timers.find((t) => t.unit === 'apt-daily-upgrade.timer')?.next;
     state.nextAptUpgradeMs = next ? Math.floor(next / 1000) : null;
+    state.timers = timers.filter((t) => typeof t.unit === 'string' && t.unit !== 'apt-daily-upgrade.timer' && /reboot|upgrade/i.test(t.unit))
+      .map((t) => ({ unit: t.unit, activates: t.activates ?? null, nextMs: t.next ? Math.floor(t.next / 1000) : null }));
   } catch { /* leave null: reported as unknown */ }
   if (existsSync('/var/run/reboot-required')) {
     let pkgs = [];
     try { pkgs = readFileSync('/var/run/reboot-required.pkgs', 'utf8').split('\n').filter(Boolean); } catch { /* optional file */ }
-    state.rebootRequired = { present: true, pkgs };
+    let sinceMs = null;
+    try { sinceMs = Math.floor(statSync('/var/run/reboot-required').mtimeMs); } catch { /* raced away: no age */ }
+    state.rebootRequired = { present: true, pkgs, sinceMs };
   } else {
     state.rebootRequired = { present: false, pkgs: [] };
   }
+  // c24 stream H: a reboot logind already has scheduled (unattended-upgrades' Automatic-Reboot-Time), unattended-upgrades'
+  // own reboot settings, and whether the running kernel is older than the newest installed one. All read-only.
+  const bus = quiet('busctl', ['get-property', 'org.freedesktop.login1', '/org/freedesktop/login1', 'org.freedesktop.login1.Manager', 'ScheduledShutdown']);
+  state.scheduledShutdown = bus.status === 0 ? parseScheduledShutdown(bus.stdout) : null;
+  if (state.scheduledShutdown === null) {
+    try { state.scheduledShutdown = parseScheduledShutdown(readFileSync('/run/systemd/shutdown/scheduled', 'utf8')); } catch (error) {
+      // logind removes the file when nothing is scheduled; with no bus answer, a missing file is the only evidence there is.
+      if (error?.code === 'ENOENT') state.scheduledShutdown = { present: false };
+    }
+  }
+  const apt = quiet('apt-config', ['dump']);
+  state.autoReboot = apt.status === 0 ? parseAutoReboot(apt.stdout) : null;
+  try { state.kernel = kernelState(kernelRelease(), readdirSync('/boot')); } catch { state.kernel = null; }
   try {
     const dir = '/etc/needrestart/conf.d';
     state.needrestartHold = needrestartHold(readdirSync(dir).filter((n) => n.endsWith('.conf')).sort()
