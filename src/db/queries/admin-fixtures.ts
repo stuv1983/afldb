@@ -1951,7 +1951,7 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   playedMatchId: number | null;
   /** True when the played row disagrees with the fixture on date, time or venue. */
   scheduleDiffersFromResult: boolean;
-  /** Why the state is ambiguous or unresolved (AFLDB-ISSUE-429); null otherwise. */
+  /** Why the state is ambiguous or needs checking (AFLDB-ISSUE-429); null otherwise. */
   playedReason?: PlayedReason | null;
   /** The provider match id of a provider-owned fixture; null for a manual one. */
   providerMatchId?: string | null;
@@ -2313,18 +2313,19 @@ export function classifyFixtureDiagnostics(input: {
         + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
       + ' Nothing is linked.';
   };
-  const pushIdentity = (state: PlayedState, severity: FixtureDiagnosticSeverity, code: string) => {
+  const isUncertain = (reason: PlayedReason) => (
+    reason === 'uncertain_other_meeting' || reason === 'possible_replacement' || reason === 'date_not_confirmed');
+  const pushIdentity = (uncertain: boolean, severity: FixtureDiagnosticSeverity, code: string) => {
     for (const f of input.fixtures) {
-      if (f.playedState === state && f.playedReason && f.playedReason !== 'several_candidates') {
+      if (f.playedReason && f.playedReason !== 'several_candidates' && isUncertain(f.playedReason) === uncertain) {
         out.push({ severity, code, message: identityMessage(f, f.playedReason), fixtureKeys: [f.fixtureKey] });
       }
     }
   };
-  pushIdentity('ambiguous', 'invalid', 'fixture_identity_conflict');
+  pushIdentity(false, 'invalid', 'fixture_identity_conflict');
 
   // --- warnings -----------------------------------------------------------
-  pushIdentity('unresolved', 'warning', 'fixture_identity_unresolved');
-  pushIdentity('unplayed', 'warning', 'fixture_identity_uncertain');
+  pushIdentity(true, 'warning', 'fixture_identity_uncertain');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
     severity: FixtureDiagnosticSeverity = 'warning',

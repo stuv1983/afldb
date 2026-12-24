@@ -21,9 +21,9 @@ import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePa
  * - "Played" is the read-time resolution of AFLDB-ISSUE-162 §18 and AFLDB-ISSUE-429 ({@link resolvePlayed}: provider
  *   match id first, then season + round + pair); a played fixture links to its match and is never also upcoming. A
  *   fixture is never presented as played on any other evidence.
- * - A fixture the evidence says is out of date, or whose date has passed with no result bound to it, is `unresolved`
- *   (AFLDB-ISSUE-429): it stays on the season page as "No linked result" and is never presented as still to be played.
- *   The wording claims only what is known; which game superseded it, if any, is an operator diagnostic.
+ * - A fixture whose date is more than two days past with no result bound to it is `unresolved` (AFLDB-ISSUE-429): it stays
+ *   on the season page as "No linked result". The wording claims only what is known. Evidence that another result may be
+ *   this game never changes the public status: it is an operator diagnostic.
  * - `void` is never shown (the reader excludes it). `cancelled` is shown as a generic status only ("Cancelled", or
  *   "Abandoned" for the writer's abandoned marker): no free-text reason is public (owner decision B, 23 Dec 2026
  *   evening, which answers D-411-12), and the public reader never selects the reason text.
@@ -86,10 +86,9 @@ export type PublicFixtureRow = {
  * - `cancelled`: a real scheduled event that did not happen. It reads "Cancelled" or "Abandoned" alone, whoever wrote
  *   it; an administrator's reason is an internal record and is never public (owner decision B, 23 Dec 2026).
  * - `played`: exactly one `matches` row is this fixture (§18, by provider match id first); links to it.
- * - `unresolved`: nothing is bound, and either recorded evidence says the row is out of date (its game is recorded in
- *   another round, or the provider re-identified it) or its date is past with no result. Never upcoming (ISSUE-429).
+ * - `unresolved`: nothing is bound and its date is more than two days past. Never upcoming (ISSUE-429).
  * - `result-recorded`: THIS fixture's own season, round and club pair (or its own provider id) has a result that cannot
- *   be bound to it alone: more than one, or one an id contradicts or another fixture claims (ambiguous). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
+ *   be bound to it alone: more than one, or one between other clubs (ambiguous). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
  *   in the round never make a fixture "recorded" (AFLDB-ISSUE-411 review L-1).
  *
  * Precedence: played (its own single result; the result is the authority, even over a stored cancellation) >
@@ -330,7 +329,7 @@ export function fixtureState(row: PublicFixtureRow): { state: FixtureState; matc
   }
   if (row.status === 'cancelled') return { state: 'cancelled', matchId: null };
   if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
-  if (resolution.state === 'unresolved' || row.identity?.overdue) return { state: 'unresolved', matchId: null };
+  if (row.identity?.overdue) return { state: 'unresolved', matchId: null };
   if (row.postponed) return { state: 'postponed', matchId: null };
   if (row.confirmation === 'unconfirmed') return { state: 'unconfirmed', matchId: null };
   if (row.rescheduled && row.matchDate !== null) return { state: 'rescheduled', matchId: null };

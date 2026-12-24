@@ -1144,7 +1144,7 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       expect((await readPlayedMatchesWithoutFixture(seasonNow)).map((m) => m.matchId)).not.toContain(matchId);
       // A manual fixture for the result's own round is not given the same result, and says why.
       const manual = await mustCreateBeside(matchId);
-      expect(await readFixture(manual)).toMatchObject({ playedState: 'ambiguous', playedMatchId: null, playedReason: 'claimed_by_provider_id' });
+      expect(await readFixture(manual)).toMatchObject({ playedState: 'unplayed', playedMatchId: null, playedReason: 'claimed_by_provider_id' });
       // It is not locked as played, so the operator can void it.
       const voided = await voidFixture({
         fixtureKey: manual, expectedUpdatedAt: await updatedAt(manual), adminUserId: actorId, reason: 'Duplicate of the provider fixture',
@@ -1185,12 +1185,13 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       };
       await reportOf('fixture_identity_uncertain');
       expect(await fixtureRow(old)).toEqual(before);
-      // Both entries dated on the day the game was played under the other id: that is proof.
+      // Both entries dated on the day the game was played under the other id: the strongest sign,
+      // and still only a flag, because out-of-date rows can look the same (rev-429 M-1).
       await admin`UPDATE fixtures SET match_date = (SELECT match_date FROM matches WHERE id = ${matchId}), status_reason = NULL WHERE fixture_key = ${old}`;
       expect(await readFixture(old)).toMatchObject({
-        playedState: 'unresolved', playedMatchId: null, playedReason: 'superseded_identity', relatedMatch: { id: matchId },
+        playedState: 'unplayed', playedMatchId: null, playedReason: 'possible_replacement', relatedMatch: { id: matchId },
       });
-      await reportOf('fixture_identity_unresolved');
+      await reportOf('fixture_identity_uncertain');
     } finally {
       await clearFixtureState();
       await admin`DELETE FROM matches WHERE id = ${matchId}`;

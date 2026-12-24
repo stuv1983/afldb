@@ -12,13 +12,12 @@ import type { FixtureStatus } from '@/lib/fixtures/spec';
  */
 
 /**
- * `unresolved` (AFLDB-ISSUE-429): nothing binds, but recorded evidence says this fixture is not simply still to be
- * played (its game may be recorded in another round, or the provider may have re-identified it). It links to nothing,
- * locks nothing and is never upcoming.
+ * `ambiguous`: more than one result could be this fixture, or its own provider id does not settle it. Every other fixture
+ * that no result is shown to be is `unplayed`, with a {@link PlayedReason} when an operator should look (AFLDB-ISSUE-429).
  */
-export type PlayedState = 'unplayed' | 'played' | 'played_home_away_differs' | 'ambiguous' | 'unresolved';
+export type PlayedState = 'unplayed' | 'played' | 'played_home_away_differs' | 'ambiguous';
 
-/** Why a fixture is `ambiguous` or `unresolved`, or an `unplayed` one is uncertain; otherwise null. Shown to operators, never public. */
+/** Why a fixture is `ambiguous`, or why an `unplayed` one needs a look; otherwise null. Shown to operators, never public. */
 export type PlayedReason =
   /** `ambiguous`: more than one result for this season, round and pair. */
   | 'several_candidates'
@@ -26,16 +25,16 @@ export type PlayedReason =
   | 'duplicate_provider_id'
   /** `ambiguous`: the result with this fixture's provider match id is between other clubs. */
   | 'provider_id_club_conflict'
-  /** `ambiguous`: the only result for this season, round and pair carries a DIFFERENT provider match id. */
+  /** `unplayed`: the only result for this season, round and pair carries a DIFFERENT provider match id. */
   | 'provider_id_contradicts'
-  /** `ambiguous`: that result is another fixture's by provider match id. */
+  /** `unplayed`: that result is another fixture's by provider match id. */
   | 'claimed_by_provider_id'
-  /** `ambiguous`: another fixture claims the same result by season, round and pair. */
+  /** `unplayed`: another fixture claims the same result by season, round and pair. */
   | 'competing_fixtures'
-  /** `unresolved`: this pair has a result in another round that may be this fixture's; no id says so. */
-  | 'result_in_other_round'
-  /** `unresolved`: the provider holds this pairing under another match id (a re-identified game). */
-  | 'superseded_identity'
+  /** `unplayed`: that result has another date and no id confirms it, so it may be another meeting moved into the round. */
+  | 'date_not_confirmed'
+  /** `unplayed`: two entries that look like one game, the other one played under its own id. Never proof of a replacement. */
+  | 'possible_replacement'
   /** `unplayed`: another meeting of these clubs might be this game, and nothing stored can tell. */
   | 'uncertain_other_meeting';
 
@@ -46,8 +45,8 @@ export const PLAYED_REASON_TEXT: Readonly<Record<PlayedReason, string>> = {
   provider_id_contradicts: 'The played match in this round carries a different provider match id.',
   claimed_by_provider_id: 'The played match in this round belongs to another fixture by provider match id.',
   competing_fixtures: 'Another fixture claims the same played match by season, round and clubs.',
-  result_in_other_round: 'These clubs have a played match in another round, which nothing proves is this fixture.',
-  superseded_identity: 'These clubs played on this date under another provider match id, so this fixture is superseded.',
+  date_not_confirmed: 'Uncertain: these clubs have a played match in this round, but on another date and with no provider match id to confirm it.',
+  possible_replacement: 'Uncertain: these clubs played on this date under another provider match id. The provider may have replaced this fixture, or its stored date may be out of date.',
   uncertain_other_meeting: 'Uncertain: these clubs also meet in another round. It may be a separate game or this one moved; AFLDB cannot tell.',
 };
 
@@ -89,17 +88,18 @@ export type PlayedBinding = PlayedResolution & {
  *
  *        exact 1, swapped 0  ->  played                     (exactMatchId)
  *        exact 0, swapped 1  ->  played_home_away_differs   (swappedMatchId)
- *        exact 0, swapped 0  ->  unplayed (or unresolved, below)
+ *        exact 0, swapped 0  ->  unplayed
  *        anything else       ->  ambiguous, linked to NOTHING
  *
  *    ONE exact candidate is not enough on its own: a competing swapped candidate means two different `matches` rows
  *    could each be this fixture, and preferring the exact one is precisely the guess D-6 forbids. The single candidate
  *    is also refused when an id contradicts it, or when another fixture claims it.
- * 3. A scheduled fixture that binds nothing but has recorded evidence of being out of date is `unresolved`, linked to
- *    nothing ({@link fixtureIdentityEvidence}).
+ * 3. Everything else stays `unplayed`, with a reason when an operator should look ({@link fixtureIdentityEvidence}).
+ *    Owner, 24 Dec 2026: data integrity takes priority over classifying a fixture as replaced. Stored rounds and dates can
+ *    be out of date, so a result that is not shown to be this fixture's never hides it or changes its public status.
  *
- * Names are never compared, and a date never BINDS anything (a reschedule changes it); dates only help decide whether
- * an unbound row is reported as unresolved.
+ * Names are never compared, and a date never BINDS anything (a reschedule changes it); a date that disagrees can only stop
+ * the fallback from binding.
  *
  * A `void` fixture resolves to `unplayed`: a row entered in error is not a record of anything, so it must not claim a
  * real result.
@@ -120,22 +120,15 @@ export function resolveBinding(input: PlayedCandidates): PlayedBinding {
   const candidates = input.exactCount + input.swappedCount;
   if (candidates > 1) return none('ambiguous', 'several_candidates');
   if (candidates === 1) {
-    // A cancelled fixture never takes a result that is demonstrably another fixture's: it stays simply cancelled.
-    if (id?.candidate === 'provider_id_contradicts') {
-      return input.status === 'cancelled' ? none('unplayed') : none('ambiguous', 'provider_id_contradicts');
-    }
-    if (id?.candidate === 'claimed_by_provider_id') {
-      return input.status === 'cancelled' ? none('unplayed') : none('ambiguous', 'claimed_by_provider_id');
-    }
+    // The result may be another meeting's, moved into this round while this row is out of date: this one is still to be
+    // played as far as anything stored shows. A cancelled fixture stays simply cancelled.
     if (id?.candidate === 'live_fixture_holds_it') return none('unplayed');
-    if (id?.candidate === 'competing_fixtures') return none('ambiguous', 'competing_fixtures');
+    if (id?.candidate) return none('unplayed', input.status === 'cancelled' ? null : id.candidate);
     return input.exactCount === 1
       ? { state: 'played', matchId: input.exactMatchId, via: 'round_pair', reason: null }
       : { state: 'played_home_away_differs', matchId: input.swappedMatchId, via: 'round_pair', reason: null };
   }
-  if (input.status === 'scheduled' && id?.unresolved) return none('unresolved', id.unresolved);
-  if (input.status === 'scheduled' && id?.uncertain) return none('unplayed', 'uncertain_other_meeting');
-  return none('unplayed');
+  return none('unplayed', input.status === 'scheduled' ? id?.uncertain ?? null : null);
 }
 
 /** {@link resolveBinding}'s state and match alone. */
@@ -225,12 +218,10 @@ export type FixtureIdentityEvidence = {
   byId: 'none' | 'exact' | 'swapped' | 'club_conflict' | 'duplicate';
   byIdMatchId: number | null;
   /** What stands against the single season + round + pair candidate; null when nothing does. */
-  candidate: 'provider_id_contradicts' | 'claimed_by_provider_id' | 'competing_fixtures' | 'live_fixture_holds_it' | null;
-  /** PROOF that an unbound scheduled fixture's game is recorded elsewhere; null when there is none. */
-  unresolved: 'result_in_other_round' | 'superseded_identity' | null;
-  /** A hint only: another meeting of these clubs might be this overdue or postponed game. Changes no state. */
-  uncertain: boolean;
-  /** The result the `candidate`, `unresolved` or `uncertain` evidence is about, for the operator. Never a binding. */
+  candidate: 'provider_id_contradicts' | 'claimed_by_provider_id' | 'competing_fixtures' | 'live_fixture_holds_it' | 'date_not_confirmed' | null;
+  /** A hint for the operator that an unbound scheduled fixture's game may be recorded elsewhere. Changes no state. */
+  uncertain: 'possible_replacement' | 'uncertain_other_meeting' | null;
+  /** The result the `candidate` or `uncertain` evidence is about, for the operator. Never a binding. */
   relatedMatchId: number | null;
   /** Scheduled, dated, and more than {@link RESULT_GRACE_DAYS} whole days past with no result bound. */
   overdue: boolean;
@@ -250,23 +241,19 @@ function isOverdue(matchDate: string | null, todayUtc: string): boolean {
  * The identity evidence of every fixture, from the season's fixtures and results already in memory (one pass over
  * each; no query and no per-row lookup). `todayUtc` is `YYYY-MM-DD`, today unless given.
  *
- * Both kinds of evidence are only for a scheduled home-and-away fixture between two clubs that no result binds.
+ * A result in the fixture's own round that is not shown to be its game is kept in `candidate`. With no provider id to confirm
+ * it, a result on another date is not taken when the fixture has a provider id (its settle keeps the date current) or when
+ * the clubs hold another fixture still without a result; nor is one with home and away reversed in the latter case.
  *
- * UNRESOLVED needs proof. The pair has exactly one result on this fixture's OWN date, in ANOTHER round, and:
- * - `superseded_identity`: the result has another provider id, and that id's own fixture is held here, scheduled, with the
- *   same home side AND on that same date. Two clubs never meet twice in a day, so these are two entries for one game: a
- *   provider RE-IDENTIFICATION.
- * - `result_in_other_round`: the result has no provider id and no other fixture accounts for it: the provider / AFL Tables
- *   round-numbering difference (2025: the two moved Opening Round games).
- * The date alone is not proof, because a stored date can be out of date: when two meetings swap dates and only the results
- * have been settled, the unplayed game still holds the date the other one was played on (rev-429 M-1). The other fixture
- * then holds a different date, or is missing, cancelled or void, and the answer is uncertain.
- *
- * UNCERTAIN is a hint: a same-day result that is not proof; or, for an overdue or postponed fixture only, another result no
- * other fixture accounts for, or another meeting with the same home side that is played or marked rescheduled. That is what a re-identified or
- * renumbered game looks like, AND what an ordinary second meeting looks like (same home side twice: 2023, 2024, 2026).
- * Nothing stored tells them apart, so it is reported to the operator and changes no state: a postponed game stays
- * postponed. Neither kind is ever bound, hidden or deleted (D-229-8).
+ * `uncertain` is only for a scheduled home-and-away fixture between two clubs that no result binds. It is a hint and never
+ * proof, because a stored date or round can be out of date, or the provider's last feed incomplete: the league swaps two
+ * meetings, one result is settled, and the unplayed game still holds the played one's date (rev-429 M-1).
+ * - `possible_replacement`: the pair's only result on this fixture's date has another provider id, and that id's own
+ *   fixture is held, scheduled, with the same home side on that date. A re-identified game looks exactly like this.
+ * - `uncertain_other_meeting`: any other result on this fixture's date; or, for an overdue or postponed fixture only, a
+ *   result no other fixture accounts for, or another meeting with the same home side that is played or marked
+ *   rescheduled. An ordinary second meeting looks like this too (same home side twice: 2023, 2024, 2026).
+ * The fixture keeps its public status and is never bound, hidden or deleted (D-229-8).
  */
 export function fixtureIdentityEvidence(
   fixtures: readonly FixtureIdentityFact[], matches: readonly MatchIdentityFact[],
@@ -302,7 +289,7 @@ export function fixtureIdentityEvidence(
   const out = new Map<string, FixtureIdentityEvidence>();
   for (const f of live) {
     const evidence: FixtureIdentityEvidence = {
-      byId: 'none', byIdMatchId: null, candidate: null, unresolved: null, uncertain: false, relatedMatchId: null, overdue: false,
+      byId: 'none', byIdMatchId: null, candidate: null, uncertain: null, relatedMatchId: null, overdue: false,
     };
     out.set(f.fixtureKey, evidence);
 
@@ -320,43 +307,47 @@ export function fixtureIdentityEvidence(
     const rivals = pair === null ? [] : fixturesByPair.get(pair)!.filter((g) => g.fixtureKey !== f.fixtureKey);
     const results = pair === null ? [] : matchesByPair.get(pair) ?? [];
     const inRound = results.filter((m) => m.roundCode === f.roundCode);
+    const sameSides = (o: { homeClubId: number | null; awayClubId: number | null }) => (
+      o.homeClubId === f.homeClubId && o.awayClubId === f.awayClubId);
+    const overdue = f.status === 'scheduled' && isOverdue(f.matchDate, todayUtc);
     if (inRound.length > 0) {
       const [m] = inRound;
       if (inRound.length === 1) {
         const claimants = rivals.filter((g) => claimsByRound(g, m));
+        const openRival = rivals.some((g) => (
+          g.status === 'scheduled' && idMatches(g).length === 0 && !results.some((r) => r.id !== m.id && claimsByRound(g, r))));
+        const otherDate = f.matchDate === null || f.matchDate !== m.matchDate;
         evidence.candidate = idsDiffer(f, m) ? 'provider_id_contradicts'
           : rivals.some((g) => ownsById(g, m)) ? 'claimed_by_provider_id'
             : f.status === 'cancelled' && claimants.some((g) => g.status === 'scheduled') ? 'live_fixture_holds_it'
-              : claimants.some((g) => f.status === 'cancelled' || g.status === 'scheduled') ? 'competing_fixtures' : null;
-        if (evidence.candidate !== null) evidence.relatedMatchId = m.id;
+              : claimants.some((g) => f.status === 'cancelled' || g.status === 'scheduled') ? 'competing_fixtures'
+                : (otherDate && (f.providerMatchId !== null || openRival)) || (!sameSides(m) && openRival) ? 'date_not_confirmed' : null;
+        if (evidence.candidate !== null) { evidence.relatedMatchId = m.id; evidence.overdue = overdue; }
       }
       continue;
     }
 
     if (f.status !== 'scheduled') continue;
-    evidence.overdue = isOverdue(f.matchDate, todayUtc);
+    evidence.overdue = overdue;
     if (f.roundType !== 'home_and_away') continue;
-    const stale = evidence.overdue || f.postponed;
-    const sameSides = (o: { homeClubId: number | null; awayClubId: number | null }) => (
-      o.homeClubId === f.homeClubId && o.awayClubId === f.awayClubId);
+    const stale = overdue || f.postponed;
     const others = results.filter((m) => m.roundType === 'home_and_away');
     const sameDay = f.matchDate === null ? [] : others.filter((m) => m.matchDate === f.matchDate);
     if (sameDay.length > 0) {
       const [m] = sameDay;
       evidence.relatedMatchId = m.id;
-      const proven = sameDay.length === 1 && (idsDiffer(f, m)
-        ? rivals.some((g) => ownsById(g, m) && g.status === 'scheduled' && g.matchDate === m.matchDate && sameSides(g) && sameSides(m))
-        : !rivals.some((g) => ownsById(g, m) || claimsByRound(g, m)));
-      if (proven) evidence.unresolved = idsDiffer(f, m) ? 'superseded_identity' : 'result_in_other_round';
-      else evidence.uncertain = true;
+      const oneGameTwice = sameDay.length === 1 && idsDiffer(f, m) && sameSides(m) && rivals.some((g) => (
+        ownsById(g, m) && g.status === 'scheduled' && g.matchDate === m.matchDate && sameSides(g)));
+      evidence.uncertain = oneGameTwice ? 'possible_replacement' : 'uncertain_other_meeting';
       continue;
     }
     if (!stale) continue;
     const similar = others.find((m) => (
       !rivals.some((g) => ownsById(g, m) || claimsByRound(g, m)) || (idsDiffer(f, m) && sameSides(m))));
-    evidence.uncertain = similar !== undefined || rivals.some((g) => g.status === 'scheduled' && g.rescheduled
+    const movedMeeting = rivals.some((g) => g.status === 'scheduled' && g.rescheduled
       && f.providerMatchId !== null && g.providerMatchId !== null && g.roundType === 'home_and_away'
       && g.roundCode !== f.roundCode && sameSides(g));
+    if (similar !== undefined || movedMeeting) evidence.uncertain = 'uncertain_other_meeting';
     if (similar) evidence.relatedMatchId = similar.id;
   }
   return out;

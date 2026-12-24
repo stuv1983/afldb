@@ -23,6 +23,9 @@ Match identity fields never change after insertion (ISSUE-244 F010), so a result
    an id contradicts it or another fixture claims the result.
 3. **Otherwise nothing is linked.** Club names and dates never bind anything.
 
+> **Superseded in part.** `../429b/README.md` replaces the states below: conflicting, claimed and possibly replaced fixtures are now
+> `unplayed` with an admin warning and keep their public status; the `unresolved` played state no longer exists.
+
 | Reason | State | Admin diagnostic |
 |---|---|---|
 | Two results carry the id; id is between other clubs; round candidate has another id; result is another fixture's by id; two fixtures claim one result | `ambiguous` | `fixture_identity_conflict` (invalid) |

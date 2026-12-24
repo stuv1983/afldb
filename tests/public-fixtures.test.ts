@@ -515,13 +515,17 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     const bound = read(fixtures, [lions, suns], '2025-09-01');
     expect(bound.lions).toMatchObject({ state: 'played', matchId: lions.id, via: 'provider_id' });
     expect(bound.suns).toMatchObject({ state: 'played', matchId: suns.id, via: 'provider_id' });
-    // As AFLDB holds them today (AFL Tables results, no provider id): reported from the first read, never guessed, never upcoming.
+    // With no provider id on the results nothing proves the link: flagged from the first read, and the public status stays
+    // the fixture's own until its date is more than two days past (owner, 24 Dec 2026: data integrity first).
     const tables = read(fixtures, [{ ...lions, providerMatchId: null }, { ...suns, providerMatchId: null }], '2025-03-30');
     for (const key of ['lions', 'suns']) {
-      expect(tables[key]).toMatchObject({ state: 'unresolved', matchId: null, reason: 'result_in_other_round' });
-      expect(tables[key].view).toMatchObject({ state: 'unresolved', statusText: 'No linked result', resultHref: '/seasons/2025' });
+      expect(tables[key]).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
+      expect(tables[key].view).toMatchObject({ state: 'rescheduled', resultHref: null });
     }
-    expect(upcoming(tables)).toEqual([]);
+    const later = read(fixtures, [{ ...lions, providerMatchId: null }, { ...suns, providerMatchId: null }], '2025-09-01');
+    for (const key of ['lions', 'suns']) {
+      expect(later[key].view).toMatchObject({ state: 'unresolved', statusText: 'No linked result', resultHref: '/seasons/2025' });
+    }
   });
 
   it('finals: a final binds by id, and a home-and-away meeting of the same clubs is never its result', () => {
@@ -567,10 +571,23 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect([done.r4.matchId, done.r20.matchId]).toEqual(plain.map((m) => m.id));
   });
 
-  it('changed venue or date never affects the binding', () => {
+  it('changed venue or date never affects an id binding; without an id, another date is not enough to bind', () => {
     const m = result({ venueId: 77, matchDate: '2027-04-02', providerMatchId: 'CD_M_a' });
     expect(read([fx('a')], [m]).a).toMatchObject({ state: 'played', matchId: m.id });
-    expect(read([fx('a')], [{ ...m, providerMatchId: null }]).a).toMatchObject({ state: 'played', matchId: m.id });
+    const plain = { ...m, providerMatchId: null };
+    expect(read([fx('a')], [{ ...plain, matchDate: '2027-04-01' }]).a).toMatchObject({ state: 'played', matchId: m.id });
+    expect(read([fx('a')], [plain]).a).toMatchObject({ state: 'unplayed', matchId: null, reason: 'date_not_confirmed' });
+    expect(read([fx('a')], [plain]).a.publicRow.identity).toMatchObject({ relatedMatchId: m.id, overdue: true });
+    expect(read([fx('a', { postponed: true, matchDate: null })], [plain]).a.view.statusText).toBe('Postponed');
+    // An administrator's own fixture keeps the season, round and pair rule, unless the clubs hold another one still to play.
+    const manual = fx('a', { providerMatchId: null });
+    expect(read([manual], [plain]).a).toMatchObject({ state: 'played', matchId: m.id });
+    expect(read([manual, fx('b', { roundCode: '20', matchDate: '2027-08-01' })], [plain]).a)
+      .toMatchObject({ state: 'unplayed', reason: 'date_not_confirmed' });
+    // Home and away reversed on the same day: only a doubt when the clubs hold another fixture still to play.
+    const reversed = result({ homeClubId: CATS, awayClubId: LIONS });
+    expect(read([fx('a'), fx('b', { roundCode: '20', homeClubId: CATS, awayClubId: LIONS, matchDate: '2027-08-01' })], [reversed]).a)
+      .toMatchObject({ state: 'unplayed', reason: 'date_not_confirmed' });
   });
 
   it('reversed home and away: linked and flagged, by id across rounds or by round without one', () => {
@@ -588,7 +605,9 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
 
   it('conflicting ids bind nothing: another id in the round, one id on two results, an id between other clubs', () => {
     const other = result({ providerMatchId: 'CD_M_x' });
-    expect(read([fx('a')], [other]).a).toMatchObject({ state: 'ambiguous', matchId: null, reason: 'provider_id_contradicts' });
+    // The result is another game's: this fixture is flagged and stays unplayed.
+    expect(read([fx('a')], [other]).a).toMatchObject({ state: 'unplayed', matchId: null, reason: 'provider_id_contradicts' });
+    expect(read([fx('a')], [other], '2027-04-02').a.view).toMatchObject({ state: 'scheduled', resultHref: null });
     expect(read([fx('a')], [result({ providerMatchId: 'CD_M_a' }), result({ roundCode: '9', providerMatchId: 'CD_M_a' })]).a)
       .toMatchObject({ state: 'ambiguous', matchId: null, reason: 'duplicate_provider_id' });
     // The round and pair would bind `mine`, but the id says the game was between other clubs: neither is believed.
@@ -603,10 +622,10 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     const m = result({ providerMatchId: 'CD_M_moved' });
     const byId = read([fx('moved', { roundCode: '9' }), fx('manual', { providerMatchId: null })], [m]);
     expect(byId.moved).toMatchObject({ state: 'played', matchId: m.id });
-    expect(byId.manual).toMatchObject({ state: 'ambiguous', matchId: null, reason: 'claimed_by_provider_id' });
+    expect(byId.manual).toMatchObject({ state: 'unplayed', matchId: null, reason: 'claimed_by_provider_id' });
     const plain = result();
     const both = read([fx('one', { providerMatchId: null }), fx('two')], [plain]);
-    for (const key of ['one', 'two']) expect(both[key]).toMatchObject({ state: 'ambiguous', matchId: null, reason: 'competing_fixtures' });
+    for (const key of ['one', 'two']) expect(both[key]).toMatchObject({ state: 'unplayed', matchId: null, reason: 'competing_fixtures' });
     // A cancelled entry yields to the live fixture that replaced it, and stays simply cancelled; a void one claims nothing.
     const replaced = read([fx('old', { providerMatchId: null, status: 'cancelled' }), fx('gone', { status: 'void' }), fx('two')], [plain]);
     expect(replaced.two).toMatchObject({ state: 'played', matchId: plain.id });
@@ -616,7 +635,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(read([fx('old', { status: 'cancelled' })], [plain]).old).toMatchObject({ state: 'played', matchId: plain.id });
   });
 
-  it('re-identification: superseded only on proof (the same date), otherwise uncertain; never bound or hidden', () => {
+  it('re-identification: never proven by stored rows, so always a flag; never bound, superseded or hidden', () => {
     const moved = fx('new', { roundCode: '9', matchDate: '2027-05-10', rescheduled: true });
     const m = result({ roundCode: '9', matchDate: '2027-05-10', providerMatchId: 'CD_M_new' });
     const olds = {
@@ -624,13 +643,14 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
       dated: fx('old', { matchDate: '2027-04-01' }),
       sameDate: fx('old', { matchDate: '2027-05-10' }),
     };
-    // Proof: the clubs' game on this fixture's own date is recorded under the other id.
+    // The strongest sign: the clubs' game on this fixture's own date is recorded under the other id. Out-of-date rows can
+    // look the same (rev-429 M-1), so it is a flag too.
     const proved = read([olds.sameDate, moved], [m]);
     expect(proved.new).toMatchObject({ state: 'played', matchId: m.id });
-    expect(proved.old).toMatchObject({ state: 'unresolved', matchId: null, reason: 'superseded_identity' });
+    expect(proved.old).toMatchObject({ state: 'unplayed', matchId: null, reason: 'possible_replacement' });
     expect(proved.old.view).toMatchObject({ state: 'unresolved', statusText: 'No linked result', scheduleTag: null });
     expect(proved.old.publicRow.identity?.relatedMatchId).toBe(m.id);
-    expect(upcoming(proved)).toEqual([]);
+    expect(read([olds.sameDate, moved], [m], '2027-05-11').old.view).toMatchObject({ state: 'scheduled', resultHref: null });
     // Without the shared date it could be a second meeting: uncertain, and the public status is what the row itself says.
     for (const [shape, status] of [['postponed', 'Postponed'], ['dated', 'No linked result']] as const) {
       const r = read([olds[shape], moved], [m]);
@@ -644,19 +664,20 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(before.old).toMatchObject({ state: 'unplayed', reason: 'uncertain_other_meeting' });
     expect(before.old.view.state).toBe('postponed');
     // Re-identified within its own round: the other id contradicts it, so nothing is claimed.
-    expect(read([olds.dated], [{ ...m, roundCode: '4' }]).old).toMatchObject({ state: 'ambiguous', reason: 'provider_id_contradicts' });
+    expect(read([olds.dated], [{ ...m, roundCode: '4' }]).old).toMatchObject({ state: 'unplayed', reason: 'provider_id_contradicts' });
   });
 
-  it('re-identified while the result has AFL Tables numbering and no id: the old row holds its round, the new one is uncertain', () => {
+  it('re-identified while the result has AFL Tables numbering and no id: both rows are uncertain', () => {
     const old = fx('old', { roundCode: '1', postponed: true, matchDate: null });
     const moved = fx('new', { roundCode: '4', matchDate: '2027-05-10', rescheduled: true });
     const m = result({ roundCode: '1', matchDate: '2027-05-10' });
     const r = read([old, moved], [m], '2027-05-11');
-    expect(r.old).toMatchObject({ state: 'played', matchId: m.id, via: 'round_pair' });
-    // The old row accounts for the result by its round, so the shared date is a hint, not proof (rev-429 M-1).
+    // The old row has the result's round but no date, the new one its date but not its round: neither is chosen.
+    expect(r.old).toMatchObject({ state: 'unplayed', matchId: null, reason: 'date_not_confirmed' });
+    expect(r.old.view.statusText).toBe('Postponed');
     expect(r.new).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
     // Its date has passed, so the club's panel drops it at once; the two-day rule changes its status word after that.
-    expect(selectClubUpcoming([r.old.publicRow, r.new.publicRow], LIONS, '2027-05-11')).toEqual([]);
+    expect(selectClubUpcoming([r.new.publicRow], LIONS, '2027-05-11')).toEqual([]);
   });
 
   it('a same-day result proves nothing when the stored dates can be out of date (rev-429 M-1)', () => {
@@ -680,9 +701,9 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     uncertain([a, { ...b, matchDate: '2027-04-01' }], [playedB, result({ roundCode: '9' })], 'two results on one day');
     // Without a provider id on the result, the other fixture still accounts for it by its round.
     uncertain([a, b], [{ ...playedB, providerMatchId: null }], 'no id on the result');
-    // Both entries hold the day the game was played: one game, two entries.
+    // Both entries hold the day the game was played: probably one game with two entries, still only a flag.
     expect(read([a, { ...b, matchDate: '2027-04-01' }], [playedB], '2027-04-02').A)
-      .toMatchObject({ state: 'unresolved', reason: 'superseded_identity' });
+      .toMatchObject({ state: 'unplayed', reason: 'possible_replacement', view: { statusText: 'Scheduled' } });
   });
 
   it('a final is never a same-day result, and a fixture still to come is not uncertain because the clubs met before', () => {
@@ -712,7 +733,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     const ret = read([g1, back], [result({ roundCode: '1' })], '2027-04-02');
     expect(ret.back).toMatchObject({ state: 'unplayed', reason: 'uncertain_other_meeting' });
     expect(ret.back.view.statusText).toBe('Postponed');
-    expect(ret.g1).toMatchObject({ state: 'unresolved', reason: 'result_in_other_round' });
+    expect(ret.g1).toMatchObject({ state: 'unplayed', reason: 'uncertain_other_meeting' });
   });
 
   it.each([
@@ -749,6 +770,170 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(r.view).toMatchObject({ state: 'unresolved', statusText: 'No linked result', resultHref: null });
     expect(selectClubUpcoming([r.publicRow], LIONS, '2027-04-04')).toEqual([]);
     expect(read([{ ...f, status: 'cancelled' }], [], '2027-04-04').a.view.state).toBe('cancelled');
+  });
+});
+
+describe('AFLDB-ISSUE-429: generated seasons with stale data never hide or misattribute a game still to be played', () => {
+  /** What is true of one meeting, against what AFLDB has stored about it. */
+  type Slot = { round: number; date: string };
+  type Meeting = { id: string; home: number; away: number; was: Slot; now: Slot; postponed: boolean };
+  type Scenario =
+    | 'swapped dates' | 'repeated meetings' | 'stale provider data' | 'changed provider ids' | 'cross-round rescheduling'
+    | 'postponed fixtures' | 'conflicting candidates' | 'delayed results and incomplete updates';
+  type Row = { fact: FixtureIdentityFact; meeting: Meeting };
+
+  const TODAY = '2027-06-15';
+  const day = (n: number) => new Date(Date.UTC(2027, 2, 11 + n)).toISOString().slice(0, 10);
+  const slot = (round: number, shift = 0): Slot => ({ round, date: day((round - 1) * 7 + shift) });
+  /** mulberry32: the same seasons on every run. */
+  const random = (seed: number) => {
+    let a = seed;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+
+  function season(scenario: Scenario, seed: number) {
+    const next = random(seed);
+    const chance = (p: number) => next() < p;
+    const pick = (n: number) => Math.floor(next() * n);
+    const rows: Row[] = [];
+    const results: { fact: MatchIdentityFact; meeting: Meeting }[] = [];
+    const push = (meeting: Meeting, key: string, at: Slot, over: Partial<FixtureIdentityFact> = {}) => rows.push({
+      meeting,
+      fact: {
+        fixtureKey: key, season: 2027, roundCode: String(at.round), roundType: 'home_and_away', matchDate: at.date, status: 'scheduled',
+        homeClubId: meeting.home, awayClubId: meeting.away, providerMatchId: key, postponed: false, rescheduled: false, ...over,
+      },
+    });
+    for (let pair = 0; pair < 9; pair += 1) {
+      const [home, away] = [100 + pair * 2, 101 + pair * 2];
+      const meeting = (n: number, round: number): Meeting => {
+        const reversed = n === 1 && chance(0.4);
+        const was = slot(round, pick(4));
+        return { id: `CD_M2027${pair}${n}`, home: reversed ? away : home, away: reversed ? home : away, was, now: was, postponed: false };
+      };
+      const a = meeting(0, 2 + pick(12));
+      const pairMeetings = [a];
+      if (scenario !== 'stale provider data' || chance(0.6)) pairMeetings.push(meeting(1, 15 + pick(8)));
+      const b = pairMeetings[1];
+
+      // What the league did.
+      const swap = (dates: boolean, rounds: boolean) => {
+        const [x, y] = [a.now, b.now];
+        a.now = { round: rounds ? y.round : x.round, date: dates ? y.date : x.date };
+        b.now = { round: rounds ? x.round : y.round, date: dates ? x.date : y.date };
+      };
+      if (scenario === 'swapped dates') swap(true, chance(0.3));
+      else if (scenario === 'cross-round rescheduling') {
+        if (chance(0.5)) swap(true, true); else { a.now = slot(15 + pick(8), pick(4)); b.now = slot(chance(0.5) ? a.was.round : 2 + pick(12), pick(4)); }
+      } else if (scenario === 'postponed fixtures') {
+        pairMeetings[pick(2)].postponed = true;
+        if (chance(0.5)) { const other = pairMeetings.find((m) => !m.postponed)!; other.now = slot(chance(0.5) ? a.was.round : other.was.round, pick(4)); }
+      } else if (scenario !== 'repeated meetings') {
+        for (const m of pairMeetings) if (chance(0.5)) m.now = slot(1 + pick(22), pick(4));
+        if (b && chance(0.4)) swap(true, chance(0.5));
+      }
+
+      // What AFLDB holds: each row current or still as first published, some rows missing, re-identified or duplicated.
+      for (const [n, m] of pairMeetings.entries()) {
+        const stale = scenario === 'repeated meetings' ? false : chance(0.6);
+        const held = stale ? m.was : m.now;
+        const rescheduled = !stale && m.now !== m.was;
+        if (scenario === 'delayed results and incomplete updates' && chance(0.3)) continue;
+        const parked = m.postponed && !stale ? { postponed: true, matchDate: null } : { rescheduled };
+        push(m, m.id, held, parked);
+        if (scenario === 'changed provider ids' && chance(0.6)) push(m, `${m.id}_new`, m.now, { rescheduled: true });
+        if (scenario === 'conflicting candidates' && n === 1 && chance(0.7)) {
+          // Another row for the same two clubs on the first meeting's day: a cancelled, void or administrator's entry.
+          const kind = pick(3);
+          push(m, `${m.id}_other`, { round: chance(0.5) ? a.was.round : 9, date: a.was.date }, kind === 0 ? { status: 'cancelled' }
+            : kind === 1 ? { status: 'void' } : { providerMatchId: null });
+        }
+      }
+      for (const m of pairMeetings) {
+        if (m.postponed || m.now.date > TODAY) continue;
+        if (scenario === 'delayed results and incomplete updates' && chance(0.5)) continue;
+        const id = scenario === 'changed provider ids' && chance(0.7) ? `${m.id}_new` : m.id;
+        results.push({
+          meeting: m,
+          fact: {
+            id: 1 + results.length, season: 2027, roundCode: String(m.now.round), roundType: 'home_and_away', matchDate: m.now.date, matchTime: null,
+            venueId: null, homeClubId: m.home, awayClubId: m.away, providerMatchId: chance(0.65) ? id : null,
+          },
+        });
+      }
+    }
+    return { rows, results };
+  }
+
+  it.each<Scenario>([
+    'swapped dates', 'repeated meetings', 'stale provider data', 'changed provider ids', 'cross-round rescheduling',
+    'postponed fixtures', 'conflicting candidates', 'delayed results and incomplete updates',
+  ])('%s', (scenario) => {
+    let unplayed = 0;
+    let risky = 0;
+    let linked = 0;
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const { rows, results } = season(scenario, seed);
+      const facts = results.map((r) => r.fact);
+      const evidence = fixtureIdentityEvidence(rows.map((r) => r.fact), facts, TODAY);
+      const bound = new Map<number, string>();
+      const publicRows = rows.map(({ fact, meeting }) => {
+        const where = `${scenario}, seed ${seed}, ${fact.fixtureKey}`;
+        const inRound = facts.filter((m) => m.roundCode === fact.roundCode && [m.homeClubId, m.awayClubId].includes(fact.homeClubId!));
+        const exact = inRound.filter((m) => m.homeClubId === fact.homeClubId);
+        const swapped = inRound.filter((m) => m.homeClubId !== fact.homeClubId);
+        const counts = {
+          status: fact.status, exactCount: exact.length, exactMatchId: exact[0]?.id ?? null, swappedCount: swapped.length,
+          swappedMatchId: swapped[0]?.id ?? null, identity: evidence.get(fact.fixtureKey) ?? null,
+        };
+        const binding = resolveBinding(counts);
+        const publicRow = row({
+          ...counts, fixtureKey: fact.fixtureKey, season: 2027, roundCode: fact.roundCode, roundNumber: Number(fact.roundCode),
+          matchDate: fact.matchDate, homeClubId: fact.homeClubId, awayClubId: fact.awayClubId, postponed: fact.postponed,
+          rescheduled: fact.rescheduled && fact.matchDate !== null,
+        });
+        const view = toFixtureView(publicRow);
+        if (binding.matchId !== null) {
+          linked += 1;
+          expect(bound.has(binding.matchId), `${where}: one result on two fixtures`).toBe(false);
+          bound.set(binding.matchId, fact.fixtureKey);
+        }
+        const played = !meeting.postponed && meeting.now.date <= TODAY;
+        // THE LIMIT: a result with no id on the row's own round AND date is, in everything stored, this row's game.
+        const same = facts.some((m) => m.providerMatchId === null && inRound.includes(m) && m.matchDate === fact.matchDate);
+        if (fact.status === 'scheduled' && !played && !same) {
+          unplayed += 1;
+          const near = facts.filter((m) => [m.homeClubId, m.awayClubId].includes(fact.homeClubId!)
+            && (m.roundCode === fact.roundCode || (m.matchDate === fact.matchDate)));
+          expect(binding, where).toMatchObject({ state: 'unplayed', matchId: null });
+          const pastDate = fact.matchDate !== null && Date.parse(TODAY) - Date.parse(fact.matchDate) > 2 * 86_400_000;
+          expect(view.state, where).toBe(pastDate ? 'unresolved'
+            : fact.postponed ? 'postponed' : fact.rescheduled ? 'rescheduled' : 'scheduled');
+          expect(view.resultHref ?? '', where).not.toMatch(/^\/matches\//);
+          expect(selectClubUpcoming([publicRow], fact.homeClubId!, TODAY).length, where)
+            .toBe(fact.matchDate === null || fact.matchDate >= TODAY ? 1 : 0);
+          if (near.length > 0) {
+            risky += 1;
+            expect(binding.reason, `${where}: flagged for review`).not.toBeNull();
+            expect(near.map((m) => m.id), where).toContain(evidence.get(fact.fixtureKey)!.relatedMatchId);
+          }
+        }
+        return publicRow;
+      });
+      // Every row is on the season's page once, whatever was decided about it.
+      expect(groupFixtureRounds(publicRows).flatMap((r) => r.fixtures.map((f) => f.key)).sort())
+        .toEqual(rows.map((r) => r.fact.fixtureKey).sort());
+    }
+    // The scenario really produced games still to play beside a misleading result, and links still happen.
+    expect(unplayed).toBeGreaterThan(500);
+    // (Current data for two ordinary meetings never puts one beside the other's result.)
+    if (scenario === 'repeated meetings') expect(risky).toBe(0); else expect(risky).toBeGreaterThan(50);
+    expect(linked).toBeGreaterThan(300);
   });
 });
 

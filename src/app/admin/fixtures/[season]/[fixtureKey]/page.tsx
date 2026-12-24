@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { ClubsPanel } from '@/app/admin/fixtures/ClubsPanel';
 import {
-  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, PLAYED_REASON_TEXT, PLAYED_STATE_LABELS, participantText,
+  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, PLAYED_REASON_TEXT, playedLabel, participantText,
   roundHeading,
 } from '@/app/admin/fixtures/labels';
 import { LifecyclePanel } from '@/app/admin/fixtures/LifecyclePanel';
@@ -135,11 +135,8 @@ export default async function FixtureDetailPage(
               <tr>
                 <th scope="row">Played</th>
                 <td colSpan={3}>
-                  <span className={
-                    fixture.playedState === 'ambiguous' ? 'badge badge-danger'
-                      : fixture.playedState === 'played_home_away_differs' || fixture.playedState === 'unresolved' ? 'badge badge-warn' : undefined
-                  }>
-                    {PLAYED_STATE_LABELS[fixture.playedState]}
+                  <span className={playedLabel(fixture).badge}>
+                    {playedLabel(fixture).text}
                   </span>
                   {played && fixture.playedMatchId !== null && (
                     <> · <a href={matchPath(fixture.playedMatchId)}>View the match →</a></>
