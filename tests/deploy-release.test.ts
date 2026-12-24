@@ -918,7 +918,7 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
 
   it('gates the three units with ExecCondition only, keeping their own commands', () => {
     // A gate that cannot run (127, 126, 2, 254) must fail the owner-made units visibly (255), and must never stop security updates.
-    const gate = '/usr/local/sbin/streamanator-maintenance-gate';
+    const gate = 'timeout 60 /usr/local/sbin/streamanator-maintenance-gate';
     for (const [unit, condition] of [
       ['apt-auto-reboot-if-required', `${gate} reboot; rc=$$?; [ $$rc -le 1 ] || rc=255; exit $$rc`],
       ['apt-auto-upgrade', `${gate} upgrade; rc=$$?; [ $$rc -le 1 ] || rc=255; exit $$rc`],
@@ -959,9 +959,9 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
       stubs = join(base, 'stubs');
       mkdirSync(stubs);
       // pgrep: "running" only for the names listed in $FAKE_RUNNING (the real host's apt must not decide a case).
-      writeFileSync(join(stubs, 'pgrep'), '#!/usr/bin/env bash\nfor n in ${FAKE_RUNNING:-}; do [[ "$*" == *"$n"* ]] && exit 0; done\nexit 1\n');
+      writeFileSync(join(stubs, 'pgrep'), '#!/usr/bin/env bash\nfor n in ${FAKE_RUNNING:-}; do [[ "$*" == *"$n"* ]] && exit 0; done\n[[ "$1" == -f ]] && grep -Eq -- "$2" <<<"${FAKE_ARGS:-}"\n');
       // ps, dpkg, systemctl: only what a case names. reboot, shutdown and apt-get must never be called by either script.
-      writeFileSync(join(stubs, 'ps'), '#!/usr/bin/env bash\n[[ "${FAKE_PS:-}" == fail ]] && exit 1\nprintf "1 999999 systemd /sbin/init\\n%s\\n" "${FAKE_PS:-}"\n');
+      writeFileSync(join(stubs, 'ps'), '#!/usr/bin/env bash\n[[ "${FAKE_PS:-}" == fail ]] && exit 1\nprintf "1 999999 - systemd /sbin/init\\n%s\\n" "${FAKE_PS:-}"\n');
       writeFileSync(join(stubs, 'dpkg'), '#!/usr/bin/env bash\nprintf "%s" "${FAKE_AUDIT:-}"\n');
       writeFileSync(join(stubs, 'systemctl'), '#!/usr/bin/env bash\n[[ "$1" == show ]] || { echo "systemctl $*" >> "$FAKE_CALLS"; exit 1; }\n'
         + 'v="FAKE_$(tr -c "A-Za-z\\n" _ <<<"$2")_$4"\n[[ "$4" == ActiveState && "$2" == *.timer ]] && d=active || d=inactive\n'
@@ -978,6 +978,7 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
     const fresh = () => {
       const root = join(base, `r${n += 1}`);
       for (const d of ['run/streamanator-maintenance', 'var/run', 'var/log', 'var/lib/dpkg/updates', 'var/lib/apt/periodic', 'proc', 'home/arm/afldb-releases']) mkdirSync(join(root, d), { recursive: true });
+      writeFileSync(join(root, 'var/lib/apt/periodic/upgrade-stamp'), '');
       return root;
     };
     const nowS = () => Math.floor(Date.now() / 1000);
@@ -1122,20 +1123,85 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
     it('ISSUE-428: a running restore, dump, release or database tool defers all three jobs; one older than 12 h does not', () => {
       const root = fresh();
       pend(root);
-      for (const ps of ['41 60 pg_restore pg_restore -d x', '41 60 pg_dump pg_dump -Fc x', '41 60 node node /x/deploy/release.mjs build --root y',
-        '41 60 MainThread /n/bin/node /x/tsx tools/db/migrate.ts']) {
+      for (const ps of ['41 60 - pg_restore pg_restore -d x', '41 60 - pg_dump pg_dump -Fc x', '41 60 - node node /x/deploy/release.mjs build --root y',
+        '41 60 - MainThread /n/bin/node /x/tsx tools/db/migrate.ts',
+        '41 60 - python3.12 /w/.venv/bin/python3.12 tools/migration/import_awards.py --apply', '41 60 - python3 python3 -m tools.rebuild.x',
+        '41 60 - node node --import tsx tools/v2/gap029-ops/restore.mjs', '41 60 x.scope node node /n/tsx /w/tools/current-season/settle-afl-api.ts',
+        '41 60 - R /usr/lib/R/bin/exec/R --no-echo --file=tools/rebuild/a.R']) {
         for (const mode of ['reboot', 'upgrade', 'security']) {
           const r = run(root, mode, '', { FAKE_PS: ps });
           expect([ps, mode, r.status]).toEqual([ps, mode, 1]);
           expect(r.out).toMatch(/SKIP: .* is running \(pid 41\)/);
         }
       }
-      for (const ps of ['41 60 vim vim deploy/release.mjs build', '41 60 node node deploy/server-cluster.mjs', '41 60 node node deploy/release.mjs status']) {
+      for (const ps of ['41 60 - vim vim deploy/release.mjs build', '41 60 - node node deploy/server-cluster.mjs', '41 60 - node node deploy/release.mjs status',
+        '41 60 - less less tools/migration/import_awards.py', '41 60 - grep grep -r python3 tools/migration/', '41 60 - nano /usr/bin/nano tools/v2/x.ts',
+        '41 60 - python3 python3 /opt/mytools/db/x.py', '41 60 - tail tail -F node tools/db/x.log',
+        '41 60 afldb-settle-afl-api-brownlow.service node node x/cli.mjs tools/current-season/settle-afl-api-brownlow.ts']) {
         expect(run(root, 'reboot', '', { FAKE_PS: ps }).status).toBe(0);
       }
-      const stuck = run(root, 'reboot', '', { FAKE_PS: `41 ${13 * H} pg_restore pg_restore` });
+      const stuck = run(root, 'reboot', '', { FAKE_PS: `41 ${13 * H} - pg_restore pg_restore` });
       expect(stuck.status).toBe(0);
       expect(stuck.out).toMatch(/WARNING pg_restore \(pid 41\) has run for 13 h: treated as stuck/);
+    });
+
+    it('ISSUE-428: live work defers security updates only until 70 h after the last success, and an unreadable success never counts as recent', () => {
+      const root = fresh();
+      const stamp = join(root, 'var/lib/apt/periodic/upgrade-stamp');
+      const busy = { FAKE_PS: '41 60 - pg_dump pg_dump' };
+      const at = (hours: number) => utimesSync(stamp, nowS() - hours * H, nowS() - hours * H);
+      at(69);
+      expect(run(root, 'security', '', busy).status).toBe(1);
+      const over = (expected: RegExp) => {
+        const r = run(root, 'security', '', busy);
+        expect(r.status).toBe(0);
+        expect(r.out).toMatch(expected);
+      };
+      at(71);
+      over(/WARNING security updates run despite live work \(pg_dump is running \(pid 41\)\): last success \d{4}-/);
+      writeFileSync(join(root, 'home/arm/afldb-releases/build.lock'), '{}');
+      over(/WARNING security updates run despite live work \(AFLDB release operation/);
+      expect(run(root, 'upgrade', '', busy).status).toBe(1); // so needrestart still leaves afldb and PostgreSQL running
+      at(-2);
+      over(/UNKNOWN: when security updates last succeeded cannot be read[^]*last success unknown/);
+      rmSync(stamp);
+      over(/UNKNOWN: when security updates last succeeded cannot be read/);
+    });
+
+    it('ISSUE-428: a hold that outlasts the total limit says when it stops counting', () => {
+      const root = fresh();
+      pendFor(root, 60);
+      hold(root, `until=${nowS() + 11 * H}\n`);
+      expect(run(root, 'reboot').out).not.toMatch(/stops counting/);
+      hold(root, `until=${nowS() + 14 * H}\n`);
+      const r = run(root, 'reboot');
+      expect(r.status).toBe(1);
+      const ends = Date.parse(/WARNING this hold stops counting at (\S+),/.exec(r.out)![1]) / 1000;
+      expect(Math.abs(ends - (nowS() + 12 * H))).toBeLessThan(10);
+      upgradeLog(root, 110);
+      expect(run(root, 'upgrade').out).toMatch(/WARNING this hold stops counting at/);
+    });
+
+    it('ISSUE-428: a leading-zero until, a FIFO lock and a viewer of apt\'s scripts change nothing; a shell error is exit 254', () => {
+      const root = fresh();
+      pend(root);
+      hold(root, 'until=0999999999\n');
+      expect(run(root, 'reboot').out).toMatch(/IGNORED hold: unrecognised content[^]*PROCEED/);
+      expect(spawnSync('mkfifo', [join(root, 'home/arm/afldb-releases/build.lock')]).status).toBe(0);
+      expect(run(root, 'reboot').out).toMatch(/WARNING .*build\.lock is not a regular file: not obeyed[^]*PROCEED/);
+      for (const args of ['vim /usr/bin/unattended-upgrade', 'less /usr/lib/apt/apt.systemd.daily', '/usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal']) {
+        expect([args, run(root, 'reboot', '', { FAKE_ARGS: args }).status]).toEqual([args, 0]);
+      }
+      for (const args of ['/usr/bin/python3 /usr/bin/unattended-upgrade', '/bin/sh /usr/lib/apt/apt.systemd.daily install']) {
+        expect([args, run(root, 'reboot', '', { FAKE_ARGS: args }).status]).toEqual([args, 1]);
+      }
+      const broken = join(base, 'broken-gate');
+      const text = readFileSync(GATE, 'utf8');
+      expect(text.split('\nuncertain=0\n')).toHaveLength(2);
+      writeFileSync(broken, text.replace('\nuncertain=0\n', '\n: "$never_set"\n'));
+      const r = spawnSync('bash', [broken, 'reboot'], { encoding: 'utf8' });
+      expect(r.status).toBe(254);
+      expect(r.stdout).toMatch(/ERROR: the gate ended without a decision/);
     });
 
     it('ISSUE-428: security updates are deferred by live work only, never by a hold or unreadable state', () => {
@@ -1157,7 +1223,7 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
       const over = run(root, 'reboot');
       expect(over.status).toBe(0);
       expect(over.out).toMatch(/WARNING hold until .* overruled: deferred too long already/);
-      expect(run(root, 'reboot', '', { FAKE_PS: '41 60 pg_restore pg_restore' }).status).toBe(1);
+      expect(run(root, 'reboot', '', { FAKE_PS: '41 60 - pg_restore pg_restore' }).status).toBe(1);
       upgradeLog(root, 119);
       expect(run(root, 'upgrade').status).toBe(1);
       upgradeLog(root, 121);
@@ -1215,7 +1281,6 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
       const healthy = () => {
         const root = fresh();
         upgradeLog(root, 20);
-        writeFileSync(join(root, 'var/lib/apt/periodic/upgrade-stamp'), '');
         return root;
       };
       const check = (root: string, extra: Record<string, string> = {}) => {
@@ -1251,6 +1316,8 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
         ['no upgrade record', (root: string) => rmSync(join(root, 'var/log/apt-auto-upgrade.log')), {}, /no completed dist-upgrade can be read/],
         ['overdue security updates', (root: string) => utimesSync(join(root, 'var/lib/apt/periodic/upgrade-stamp'), nowS() - 51 * H, nowS() - 51 * H), {}, /security updates overdue/],
         ['a half-configured package', () => {}, { FAKE_AUDIT: 'x' }, /interrupted or inconsistent package state/],
+        ['a hold that will be overruled', (root: string) => { pendFor(root, 60); hold(root, `until=${nowS() + 14 * H}\n`); }, {}, /this hold stops counting at/],
+        ['no security record', (root: string) => rmSync(join(root, 'var/lib/apt/periodic/upgrade-stamp')), {}, /no completed unattended-upgrades run can be read/],
         ['a missing gate', () => {}, { STREAMANATOR_MG_GATE: '/nonexistent/gate' }, /gate cannot decide 'reboot' \(exit 127\)/],
       ] as [string, (root: string) => void, Record<string, string>, RegExp][])('alarms on %s', (_name, arrange, env, expected) => {
         const root = healthy();

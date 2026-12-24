@@ -31,7 +31,8 @@ Files: `deploy/host-policy/dev-streamanator/`. Everything below is decided by on
 `streamanator-maintenance-gate`, which only answers run or skip.
 
 1. **Security updates keep installing, daily.** No origin, timer or package is removed. unattended-upgrades is skipped only
-   while live work runs (below), because a PostgreSQL package update stops the cluster itself; a hold never skips it.
+   while live work runs (below), because a PostgreSQL package update stops the cluster itself, and only up to a hard limit; a
+   hold never skips it.
 2. **One reboot path, one window.** unattended-upgrades' own `Automatic-Reboot` is off. The only automatic reboot is the
    daily 03:00 window, when `/var/run/reboot-required` exists and nothing below defers it.
 3. **What defers a job:**
@@ -39,14 +40,23 @@ Files: `deploy/host-policy/dev-streamanator/`. Everything below is decided by on
 | Condition | 03:00 reboot | 48-hourly dist-upgrade | daily security updates | `afldb`/PostgreSQL restart by needrestart |
 |---|---|---|---|---|
 | Maintenance hold | skip | skip | runs | left running |
-| Release lock whose holder runs; running `pg_restore`, `pg_dump`, `pg_basebackup`, `release.mjs`, `tools/db`, `tools/rebuild`, `tools/migration` | skip | skip | skip | left running |
+| Live work (defined below) | skip | skip | skip, until 70 h after the last success | left running |
 | Package manager running | skip | apt's own lock | apt's own lock | - |
 | Interrupted dpkg (a half-configured kernel may not boot) | skip until repaired | runs | runs (it repairs) | - |
 | State that cannot be read | skip | skip | runs | left running |
 
+   Live work is: a release lock whose holder runs; a running `pg_restore`, `pg_dump`, `pg_dumpall` or `pg_basebackup`; or
+   `node`, `python` or `R` running `deploy/release.mjs` (build, adopt, promote, rollback) or a script given by its path under
+   `tools/` `aflw`, `current-season`, `db`, `maintenance`, `migration`, `rebuild`, `records` or `v2`. A script started from inside
+   its own directory (`python import_x.py`) is not recognised. The 5-minute Brownlow poll is not counted: it coincides with
+   every 03:00 and repeats itself.
 4. **Deferral is time-limited.** One hold lasts at most 24 h from when it is written. In total, a hold or unreadable state no
    longer defers once the reboot has been pending 72 h, or the last completed dist-upgrade is 120 h old. Live work still
    does, but a lock older than 6 h, a lock whose process is gone and a process older than 12 h are leftovers, not live work.
+   The gate prints when a hold will stop counting, if that is before the hold ends.
+   **Security updates have a hard limit:** 70 h after the last successful run (in practice the third daily run after it), or
+   when that time cannot be read, they run even during live work, with a `WARNING` in the journal and an alarm. **A
+   PostgreSQL package update in that run stops the DEV cluster: a restore, importer or deploy using it fails at that moment.**
    The pending time counts from the first package that asked for a reboot, not the latest.
 5. **Failed and overdue maintenance raises an alarm.** `streamanator-maintenance-check` runs hourly at :27 as `arm` and mails
    through the route the settle and disk checks already use (`/home/arm/afldb-ops/alarm-email.sh`), once per new finding and
@@ -67,6 +77,8 @@ Limits:
 
 - Work that starts after a job has started is not protected. The DEV deploy preflight refuses inside 120 min of one.
 - Any other long job (a test run, an isolated cluster, `psql -f`, an owner backup running past 03:00) needs a hold.
+- When the time a reboot became pending, or the last dist-upgrade, cannot be read, the total limit for holds cannot be judged:
+  each hold still ends within 24 h, and the check alarms daily.
 - A skipped dist-upgrade is not retried before the next 48-hourly run. To catch up sooner, run
   `sudo systemctl start apt-auto-upgrade.service` in a window you own.
 - The check cannot report that the host is down or that it is itself switched off.
@@ -80,7 +92,7 @@ Limits:
 # before a sitting or long job that may cross 03:00 or 03:16 (as arm; no sudo). One hold file: look first.
 cat /run/streamanator-maintenance/hold 2>/dev/null
 printf 'until=%s reason=%s\n' "$(date -d '+6 hours' +%s)" 'ISSUE-351 sitting' > /run/streamanator-maintenance/hold
-# check that it counts (0 = the job would run, 1 = skipped, with the reason; read-only):
+# check that it counts (0 = the job would run, 1 = skipped, with the reason; read-only). A line "stops counting at" is a limit:
 /usr/local/sbin/streamanator-maintenance-gate reboot; /usr/local/sbin/streamanator-maintenance-gate upgrade
 # when it ends:
 rm -f /run/streamanator-maintenance/hold
@@ -104,6 +116,8 @@ that day's pull miss (cron does not catch up).
 |---|---|
 | reboot overdue / past the 72 h limit | read the gate lines in the mail for what deferred it; finish that work and remove the hold, or reboot in a window you own |
 | IGNORED hold, hold overruled | you are not protected: rewrite the hold (at most 24 h), or let the window run |
+| this hold stops counting at … | the total limit ends before the hold: finish by then, or take the reboot first |
+| security updates run despite live work | expected after 70 h: check that work using PostgreSQL survived (`systemctl status postgresql@16-main`), rerun it if not |
 | lock or process treated as a leftover | check that it is dead; the next `release.mjs` command clears its own stale lock |
 | interrupted or inconsistent package state | `sudo dpkg --configure -a`, then `sudo apt-get -f install`; confirm `dpkg --audit` prints nothing; only then reboot |
 | dist-upgrade never completed or overdue | `tail /var/log/apt-auto-upgrade.log`; `sudo systemctl start apt-auto-upgrade.service` in a window you own (it may restart `afldb`) |

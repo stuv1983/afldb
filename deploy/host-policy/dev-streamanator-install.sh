@@ -92,7 +92,9 @@ install_all() {
   for entry in "${files[@]}"; do
     IFS='|' read -r s t m <<<"$entry"
     [[ -d "$(dirname "$root$t")" ]] || install -d "${own[@]}" -m 0755 "$(dirname "$root$t")"
-    install "${own[@]}" -m "$m" "$src/$s" "$root$t"
+    # Never a half-written target: rollback could not tell that from an edited file. (No reader loads the temporary name.)
+    install "${own[@]}" -m "$m" "$src/$s" "$root$t.partial"
+    mv -f "$root$t.partial" "$root$t"
     echo "installed $t"
   done
   systemd-tmpfiles --create /etc/tmpfiles.d/streamanator-maintenance.conf
@@ -143,10 +145,10 @@ rollback() {
     [[ ! -e "$root$t" || "$(sum "$root$t")" == "$(sum "$src/$s")" ]] || stop "edited since installation, not removed: $t"
   done
   end rollback '' "removing"
-  if [[ -e "$root$sysd/$timer" ]]; then systemctl disable --now "$timer"; fi
+  if [[ -e "$root$sysd/$timer" ]]; then systemctl disable --now "$timer" || stop "$timer could not be disabled"; end rollback "Nothing was removed; rerun." "timer off"; fi
   for (( i = ${#files[@]} - 1; i >= 0; i-- )); do
     IFS='|' read -r s t _ <<<"${files[i]}"
-    rm -f "$root$t"
+    rm -f "$root$t" "$root$t.partial"
     [[ "$t" == *.service.d/* ]] && { rmdir "$root${t%/*}" 2>/dev/null || true; }
     [[ "$t" == "$sysd"/*.service.d/* ]] && systemctl daemon-reload
     echo "removed $t"
