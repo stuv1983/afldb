@@ -148,9 +148,18 @@ prod22 null; chk 'FORGOTTEN RESTART: r1-reboot-check.sh alone does not report it
 od restart; st 'after the restart: active, with a next run' "$RUNN"
 odset active activating enabled "$NXT"; od pause; st 'paused while the update was running: wait' "$WAI"
 echo inactive > "$OD/s"; st 'the update finished by itself' "$PAU"
-[ ! -e "$OD/forbidden" ] && ! grep -qE 'kill|(stop|restart) .*\.service|disable|mask' "$OD/log" && ok 'the running update was never stopped, killed, disabled or masked' || no 'an unexpected systemctl call'
+[ ! -e "$OD/forbidden" ] && ! grep -qE 'kill|(stop|restart) .*\.service|disable|mask' "$OD/log" && ok 'an update that installs nothing: the running update was never stopped, killed, disabled or masked' || no 'an unexpected systemctl call'
 touch "$OD/missed"; od restart; st 'the missed check runs at once on restart: wait' "$WAI"; echo inactive > "$OD/s"; st 'then running' "$RUNN"
+odset active activating enabled "$NXT"; od pause; st 'R4-M1: paused while an update is installing: wait' "$WAI"
+echo active > "$OD/t"; echo inactive > "$OD/s"; echo 'Thu 2026-12-24 21:07:31 AEDT' > "$OD/n"; st 'R4-M1: the install script started the timer again: WAIT, then RUNNING, never PAUSED' "$RUNN"
+od pause; st 'R4-M1: the second pause holds' "$PAU"
+[ "$(grep -c '^stop droplet-agent-update.timer$' "$OD/log")" = 2 ] && [ ! -e "$OD/forbidden" ] && ok 'R4-M1: two pauses, and nothing else was changed' || no 'R4-M1: calls'
 odset active inactive enabled "$NXT"; touch "$OD/stopfails"; od pause; st 'the stop failed: still running, not paused' "$RUNN"
+od pause; st 'R4-M1: still running after the second pause (RUNBOOK 4c step 3: STOP, no third pause)' "$RUNN"
+tr -d '\r' < "$RBK" | grep -qF 'after that second pause: STOP. Do not pause a third time.' && ok 'R4-M1: the RUNBOOK prints that limit' || no 'R4-M1: the RUNBOOK does not print the limit'
+odset inactive failed enabled ''; od restart; st 'R4-L2: closing after a failed update: the timer is active, the update failed' 'OD16 STOP timer=active service=failed enabled=enabled'
+echo inactive > "$OD/s"; st 'R4-L2: the second look, after a good hourly run' "$RUNN"
+odset inactive inactive enabled ''; od restart; st 'R4-L4: restarted, the missed check still delayed' "$RUNN"; echo activating > "$OD/s"; st 'R4-L4: it starts after RUNNING was printed' "$WAI"
 odset inactive inactive enabled ''; touch "$OD/startfails"; od restart; st 'the restart failed: still paused, not running' "$PAU"
 odset active inactive enabled "$NXT"; st 'a reboot during the pause (stopped, still enabled): it is running again' "$RUNN"
 prod22 "$(at '2026-12-24 20:02')"; chk 'the same: a repeated row 0r names it' 0 "$P" "$O droplet-agent-update.timer"
@@ -160,7 +169,7 @@ odset active inactive enabled ''; st 'active without a next run' 'OD16 STOP the 
 odset inactive inactive disabled ''; st 'disabled' 'OD16 STOP timer=inactive service=inactive enabled=disabled'
 odset inactive inactive masked ''; st 'masked' 'OD16 STOP timer=inactive service=inactive enabled=masked'
 odset inactive inactive not-found ''; st 'not installed' 'OD16 STOP timer=inactive service=inactive enabled=not-found'
-odset active failed enabled "$NXT"; st 'its last update failed' 'OD16 STOP timer=active service=failed enabled=enabled'
+odset active failed enabled "$NXT"; st 'its last update failed, before the pause' 'OD16 STOP timer=active service=failed enabled=enabled'
 odset active inactive enabled "$NXT"; touch "$OD/broken"; o=$(od state); [[ $o == 'OD16 STOP timer=Failed to connect to bus'* ]] && ok 'systemctl does not answer: OD16 STOP' || no "systemctl does not answer: '$o'"
 
 echo "[2] STOP: found"
