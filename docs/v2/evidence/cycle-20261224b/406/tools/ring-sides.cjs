@@ -1,16 +1,16 @@
 // Stream 406 (c24b), J2: contrast of a keyboard focus ring on each of its four sides, read from screenshot pixels.
 // For every control of Footy Record's section bar (and its phone menu) the page is photographed with the ring and with the
-// ring made transparent. On each side, at 15 points, the ring pixel is compared with (a) the pixel it covers, (b) the pixel
+// ring switched off. On each side, at 15 points, the ring pixel is compared with (a) the pixel it covers, (b) the pixel
 // just outside the ring and (c) the pixel just inside it. It also counts text pixels the ring paints over.
 // usage: node ring-sides.cjs <repo> <baseURL> <out.json> [--engine firefox|chromium] [--widths 1440,...] [--themes light,dark]
-//        [--routes /,...] [--forced] [--css "<rule body for the More button>"] [--shot <png> (More button, first case)]
+//        [--routes /,...] [--forced] [--css "<rule body for the More button>"] [--shot <png> (More button) [--shot-state open]] [--rest <dir> (header with nothing focused)]
 'use strict';
 const path = require('node:path'); const fs = require('node:fs'); const { createRequire } = require('node:module');
 const [repo, base, out] = process.argv.slice(2);
 const flag = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 if (!/^http:\/\/127\.0\.0\.1:38(2[5-9]|3\d)$/.test(base)) { console.error('refusing: base must be http://127.0.0.1:3825-3839'); process.exit(2); }
 const engine = flag('--engine', 'firefox'); const widths = flag('--widths', '1440').split(',').map(Number); const themes = flag('--themes', 'light,dark').split(',');
-const routes = flag('--routes', '/').split(','); const forced = process.argv.includes('--forced'); const css = flag('--css'); const shot = flag('--shot'); const DPR = 2;
+const routes = flag('--routes', '/').split(','); const forced = process.argv.includes('--forced'); const css = flag('--css'); const shot = flag('--shot'); const rest = flag('--rest'); const DPR = 2;
 (async () => {
   const b = await createRequire(path.join(repo, 'package.json'))('@playwright/test')[engine].launch();
   const lab = await (await b.newContext()).newPage(); await lab.setContent('<canvas></canvas>');
@@ -24,7 +24,7 @@ const routes = flag('--routes', '/').split(','); const forced = process.argv.inc
     const hx = (c) => (c ? `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}` : null);
     for (const side of Object.keys(line)) {
       const o = { under: [], outside: [], inside: [] }; const seen = new Set(); let drawn = 0;
-      for (let i = 0; i < 15; i += 1) { const k = 0.08 + (0.84 * i) / 14; const at = (d) => line[side](k, d); const ring = pf(...at(mid)); const und = pu(...at(mid)); if (!ring || !und) continue; if (hx(ring) !== hx(und)) drawn += 1; o.under.push(cr(ring, und)); o.outside.push(cr(ring, pf(...at(outer)))); o.inside.push(cr(ring, pf(...at(inner)))); seen.add(`${hx(ring)} on ${hx(und)}, outside ${hx(pf(...at(outer)))}`); }
+      for (let i = 0; i < 15; i += 1) { const len = side === 'top' || side === 'bottom' ? r - l : bt - t; const m = 11 / len; const k = m + ((1 - 2 * m) * i) / 14; /* 11px from each corner: clear of the ring's own other sides */ const at = (d) => line[side](k, d); const ring = pf(...at(mid)); const und = pu(...at(mid)); if (!ring || !und) continue; if (hx(ring) !== hx(und)) drawn += 1; o.under.push(cr(ring, und)); o.outside.push(cr(ring, pf(...at(outer)))); o.inside.push(cr(ring, pf(...at(inner)))); seen.add(`${hx(ring)} on ${hx(und)}, outside ${hx(pf(...at(outer)))}`); }
       const min = (a) => (a.length ? Math.min(...a.filter((v) => v !== null)) : null);
       res[side] = { points: o.under.length, drawn, under: min(o.under), outside: min(o.outside), inside: min(o.inside), seen: [...seen].slice(0, 4) };
     }
@@ -40,15 +40,16 @@ const routes = flag('--routes', '/').split(','); const forced = process.argv.inc
     await ctx.addInitScript((t) => { try { localStorage.setItem('afldb-theme', t); } catch { /* none */ } }, theme);
     const p = await ctx.newPage(); await p.goto(base + route, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(600); await p.mouse.move(1, 1);
     if (css) await p.addStyleTag({ content: `.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar .ds-fr-more-button{${css}}` });
+    if (rest) await p.locator('.ds-fr-header').screenshot({ path: path.join(rest, `rest-${engine}-${theme}-${width}${forced ? '-forced' : ''}.png`) });
     await p.keyboard.press('Tab');
     const bar = await p.evaluate(() => { const e = document.querySelector('.ds-fr-bar'); return e && getComputedStyle(e).display !== 'none'; });
     const menu = await p.evaluate(() => { const e = document.querySelector('.ds-fr-menu-button'); return e && getComputedStyle(e).display !== 'none'; });
     const one = async (sel, name, state) => {
       const g = await p.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.getClientRects().length) return null; e.focus({ focusVisible: true }); const c = getComputedStyle(e); const r = e.getBoundingClientRect(); const q = document.querySelector('.ds-fr-bar').getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, off: parseFloat(c.outlineOffset), w: c.outlineStyle === 'none' ? 0 : parseFloat(c.outlineWidth), color: c.outlineColor, fv: e.matches(':focus-visible'), text: (e.innerText || '').trim(), bar: [q.top, q.bottom] }; }, sel);
       if (!g) return;
-      await p.waitForTimeout(150); const f = (await p.screenshot()).toString('base64'); const st = await p.addStyleTag({ content: '*{outline-color:transparent !important}' }); await p.waitForTimeout(60); const u = (await p.screenshot()).toString('base64'); await st.evaluate((n) => n.remove());
+      await p.waitForTimeout(150); const f = (await p.screenshot()).toString('base64'); const st = await p.addStyleTag({ content: '*{outline-style:none !important}' }); await p.waitForTimeout(60); const u = (await p.screenshot()).toString('base64'); await st.evaluate((n) => n.remove());
       const m = await compare(f, u, { ...g, dpr: DPR }); rows.push({ theme, width, route, name, state, forced, text: g.text, focusVisible: g.fv, ring: `${g.w}px offset ${g.off}px ${g.color}`, box: [g.l, g.t, g.r, g.b].map((v) => Math.round(v * 10) / 10), bar: g.bar, ...m });
-      if (shot && !shotDone && name === 'more') { shotDone = true; const x = Math.max(0, g.l - 180); await p.screenshot({ path: shot, clip: { x, y: Math.max(0, g.t - 40), width: Math.min(width - x, 420), height: state === 'open' ? 260 : 130 } }); }
+      if (shot && !shotDone && name === 'more' && state === flag('--shot-state', 'closed')) { shotDone = true; const x = Math.max(0, g.l - 180); await p.screenshot({ path: shot, clip: { x, y: Math.max(0, g.t - 40), width: Math.min(width - x, 420), height: state === 'open' ? 260 : 130 } }); }
     };
     if (bar) {
       const n = await p.locator('.ds-fr-bar > ul > li > a').count();

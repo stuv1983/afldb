@@ -47,7 +47,8 @@ RA24-03 and RA24-04 change no rendering (documentation notes, two test assertion
 | RA24-03 (wording: two field-edge rows are the Classic login page) | Yes | **Fixed:** note under the c24 table |
 | RA24-04 (nothing pinned the hook's default scopes) | Yes | **Fixed:** two assertions; a default changed to `true` made the test fail |
 | F1 (inline field borders on unmeasured admin routes) | Yes, for 2 fields: 1.35:1 light, 1.43:1 dark | **Fixed (E1).** The other inline borders are on panels, not fields |
-| New: staff date fields | Yes: 2.25 to 2.49:1 in light on three screens | **Fixed (E2)** |
+| J2 (Footy Record section bar ring; owner: fix now) | Yes: 1.28:1 top and bottom in light, on "More" and the five links | **Fixed (E4)**, section 4.1 |
+| New: staff date fields | Yes: 2.25 to 2.49:1 in light on the 4 fields measured (three screens); the rule covers all 14 | **Fixed (E2)** |
 
 Staff fields in Windows Firefox, 44 page loads (390 and 1440, light and dark), 592 field measurements before and after
 (`fields-live.cjs`): edge and fill both under 3:1 **12 before, 0 after**; under 24 px high **190 before, 0 after**.
@@ -63,9 +64,9 @@ Images (before, after; light then dark): [E1](shots/E1-adjudication-note-390-win
 | Text groups under the required contrast, other than disabled buttons and the J1 glyph | 0 of 544 | 0 of 556 | 0 of 565 | 0 of 560 |
 | Fields with edge and fill under 3:1 (lowest) | 0 of 80 (3.35) | 0 of 102 (3.72) | 0 of 102 (3.40) | 0 of 102 (3.72) |
 | Focus rings missing or under 3:1 (lowest) | 0 of 120 (5.44) | 0 of 182 (5.44) | 0 of 166 (5.44) | 0 of 190 (5.37) |
-| Focused controls wholly hidden, in how many steps | 0 of 1,737 | 0 of 1,808 | 0 of 1,832 | 0 of 1,800 |
+| Focused controls wholly hidden, in how many steps (a tall table with no visible sample point was measured with `tall-strip.py`; each has a visible strip) | 0 of 1,737 | 0 of 1,808 | 0 of 1,832 | 0 of 1,800 |
 | Smallest visible strip of a tall table (R1) | 24 px | 157 px | 481 px | 177 px |
-| Sideways page scroll at 200 % and 400 % / 320 px, 24 loads | 0 | 0 | 0 | 0 |
+| Sideways page scroll at 200 % and 400 % / 320 px, 24 loads, panels as they open by default | 0 (**not** with season panels opened: section 3.1) | 0 | 0 | 0 |
 | Wide tables reached and scrolled by keyboard | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 | Consent banner: Decline, Accept and link reached and visible; declined by keyboard; stays away after reload | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 | Banner height at 390 / 320x568 | 201 / 222 px | 209 / 230 px | 201 / 222 px | 210 / 231 px |
@@ -86,23 +87,108 @@ Images: [Classic sticky bars and tables](shots/classic-sticky-tables-390-winfire
 [Footy Record](shots/footy-record-390-winfirefox.png), [Stats Desk](shots/stats-desk-390-winfirefox.png),
 [Club Archive](shots/club-archive-390-winfirefox.png). Magenta blocks cover the synthetic admin's address.
 
-## 4. Decision table for the owner
+### 3.1 Open defect found by the independent review (rev-406 MED-1), not fixed here
 
-None of these is a measured WCAG 2.2 A or AA failure. "Keep" needs no action.
+On the live Classic design, opening a panel on a season page makes the **whole page** scroll sideways on a phone. All panels open,
+Firefox 153 and Chromium 151 alike: `/seasons/2026` 97 px at 390 and 167 px at 320; `/seasons/2025` 197 and 267 px;
+`/seasons/1990` 92 and 162 px. Closed, as the pages load, it is 0, and that is all the table above measured. This branch did not
+cause it: the review found the same on base `5ef8bff7`. It is not one of the owner's keep rows, and it keeps ISSUE-406 open.
 
-| # | What you would see | Recommendation | If you prefer otherwise | Image |
-|---|---|---|---|---|
-| R1 | Firefox: Tab to a table taller than the screen shows only its top edge; worst case 24 px on a match page | **Keep.** The next arrow key or Tab brings it up | Scroll the table's top to the top of the screen on focus: a small change to the existing focus helper, all designs | [R1](shots/R1.png) |
-| R3 | The unanswered consent banner takes 39 to 41 % of a 320x568 screen (25 to 26 % at 390x800) | **Keep.** It goes for good once answered, and hides no focused control | Shorten the wording (a privacy-text decision) | [R3](shots/R3.png) |
-| R8 | Footy Record season page at 320: "Western Bulldogs" is cut by the table edge when focused | **Keep.** Most of it shows, and the table scrolls | Allow club names to wrap in that column | [R8](shots/R8.png) |
-| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic) | **Keep.** Decorative: the heading is the button and the active arrow is full strength | Raise its opacity; busier table headings | [J1](shots/J1.png) |
-| J2 | Footy Record "More" button: the yellow ring's top and bottom edges fall on cream (1.28:1); its sides are clear | **Change before Footy Record is ever made live;** nothing now, as Classic is live | One line, `outline-offset: -2px`, can be done now | [J2](shots/J2.png) |
-| J4 | Club Archive at 390: the header search box has no hint text | **Keep.** The label beside it says the same | Show the hint and drop the label | [J4](shots/J4.png) |
-| J7 | Classic light: "faint" and "muted" grey look the same (5.38 and 5.50:1) | **Keep.** Both are readable; making faint fainter would fail contrast | Darken "muted" so the two differ | [J7](shots/J7.png) |
-| C5 | Admin activity tables now take a focus ring so they can be scrolled by keyboard | **Accept** as merged in c24 | Reverting would restore a keyboard failure in WebKit | [C5](shots/C5.png) |
-| Safari | Not tested. Playwright WebKit is not Safari | **Check once** on an iPhone or Mac before production relies on it: home, a match page, consent, sign-in | Accept as untested | none |
-| Assistive technology | No screen reader was run; names and roles were checked by axe only | **One short NVDA + Firefox pass** by a person: search, a table, the admin menu | Accept as untested | none |
-| Retail Firefox | Only Playwright's Firefox 153 was available | **Keep;** same engine and version family | Install Firefox and look at 390 px | section 3 |
+Cause and tested fix: the items of `.grid-panels` (`src/styles/globals.css`) grow to the width of their table;
+`.grid-panels > * { min-width: 0; }`, injected, brought every case above to 0. It changes Classic, so it needs its own go-ahead.
+
+The review also found `/admin/content` scrolling sideways at 390 and 320 px (LOW-2, not re-measured here) and a disabled staff date
+field looking like an enabled one while a save is pending (LOW-1). Both are open and minor.
+
+## 4. Owner decisions, 24 December 2026
+
+Both answers were typed by the owner in the coordinator session on 24 December 2026:
+
+- J2: "fix the Footy Record More button focus ring now".
+- All other rows: "keep the other accessibility items as recommended".
+
+The keeps rest on the statement that none of these rows is a measured WCAG 2.2 A or AA failure. The independent review's first
+round (rev-406, at `dc3fc825`) agrees with it for every row; a row that later turns out to be a failure goes back to the owner.
+
+| # | What you would see | Decision | Image |
+|---|---|---|---|
+| R1 | Firefox: Tab to a table taller than the screen shows only its top edge; worst case 24 px on a match page. The next arrow key or Tab brings it up | **Keep as it is** | [R1](shots/R1.png) |
+| R3 | The unanswered consent banner takes 39 to 41 % of a 320x568 screen (25 to 26 % at 390x800). It goes for good once answered, and hides no focused control | **Keep as it is** | [R3](shots/R3.png) |
+| R8 | Footy Record season page at 320: "Western Bulldogs" is cut by the table edge when focused. Most of it shows, and the table scrolls | **Keep as it is** | [R8](shots/R8.png) |
+| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic). Judged not needed to identify the control: the heading is the control and the active arrow is full strength. It is the only resting sign that a heading sorts, so SC 1.4.11 can be argued (review LOW-3) | **Keep as it is** | [J1](shots/J1.png) |
+| J2 | Footy Record "More" button: the ring's top and bottom fell on cream (1.28:1), and the open panel covered the bottom | **Fix now: fixed** (E4, section 4.1) | [before and after](shots/J2-before-after.png) |
+| J4 | Club Archive at 390: the header search box has no hint text; the label beside it says the same | **Keep as it is** | [J4](shots/J4.png) |
+| J7 | Classic light: "faint" and "muted" grey look the same (5.38 and 5.50:1). Both are readable | **Keep as it is** | [J7](shots/J7.png) |
+| C5 | Admin activity tables take a focus ring so they can be scrolled by keyboard | **Accepted as merged** in c24 | [C5](shots/C5.png) |
+| Retail Firefox | Only Playwright's Firefox 153 was available | **Keep the current evidence** | section 3 |
+| Safari | Not tested. Playwright WebKit is not Safari | **Agreed, NOT DONE:** one look on a real iPhone or Mac, by a person (section 4.2) | none |
+| Assistive technology | No screen reader was run; names and roles were checked by axe only | **Agreed, NOT DONE:** one short NVDA + Firefox pass, by a person (section 4.2) | none |
+
+### 4.1 J2 fix (E4)
+
+**Cause.** The bar's controls are as tall as the bar. The shared ring (3 px, offset 2 px) therefore put its top and bottom outside
+the bar: on the cream page in light, and under the open panel when "More" is open. The five section links beside it (Seasons,
+Clubs, Players, Draft, Records) take their ring and padding from the same two rules and had the same fault, so one rule fixes all
+six. The panel's links and the phone Menu button and links did not have it and are unchanged.
+
+**Change** (`src/styles/designs/footy-record.css`, code commit `969175ea5caeadbbaba5c818001c9f04afa72e96`): `outline-offset: -5px`,
+with `padding-inline: 7px` and `margin-inline: -7px`. The one line this record first proposed, `outline-offset: -2px`, was
+measured and rejected: with no side padding the ring cuts through the "M" and the arrow, and its sides fall to 2.60 and 1.02:1.
+
+**Measured** (`tools/ring-sides.cjs`: screenshot pixels, 15 points a side, against what the ring covers and what lies just outside
+it; Windows Firefox 153.0 and Chromium 151, same figures; 761, 768, 1024 and 1440 px):
+
+| Lowest of the four sides | Before | After |
+|---|---|---|
+| "More" closed, light | 1.28:1 (top, bottom) | 12.07:1 |
+| "More" open, light | 1.28:1 (top); bottom not visible | 12.07:1 |
+| "More" closed, dark | 10.44:1; the ring lay across the bar's cream edge (1.19:1 on its inner side) | 10.44:1, clear of the edge |
+| "More" open, dark | bottom not visible | 10.44:1 |
+| Five section links, light / dark | 1.28:1 / 10.44:1 | 12.07:1 / 10.44:1 |
+| Forced colours, all six (Firefox / Chromium) | "More" open: bottom not visible | 9.4 / 14.37:1; the system still picks the colour |
+
+- At 390 and 320 px the bar and "More" are not shown. The Menu button there measures 5.93:1 light and 12.97:1 dark, its links
+  12.07 and 10.44:1, before and after.
+- With nothing focused, header screenshots before and after are byte-identical in every case (both engines, light and dark, six
+  widths, normal and forced colours: 48 pairs).
+- The arrow's tip sits against the inside of the ring's right side, as it did before.
+- Noted, not changed: in dark, the ring of the last link in the open panel touches the panel's cream edge on its outer side
+  (1.19:1); against what it is drawn on it is 10.44:1.
+
+**Test.** `tests/site-design.test.ts` "ISSUE-406 J2" requires the ring to lie wholly inside each control, clear of the text, at 3:1
+or more. It fails on the old rule, on `-2px`, and without the padding. Footy Record is still not live and no design setting changed.
+
+### 4.2 The two checks a person still has to do
+
+Neither has been done. Use the DEV site, signed in through its beta gate, or production once this code is released there. On
+production, sign-in and the admin steps need your own account; look only, change nothing. Allow about 15 minutes each.
+
+**Check A: Safari, on a real iPhone (or a Mac with the window made as narrow as it goes).** Use a private tab, so the cookie
+banner shows.
+
+| Step | Do this | It passes if |
+|---|---|---|
+| A1 | Open the home page | The cookie banner shows, its text is readable, and Accept and Decline are both fully visible above the bottom bar |
+| A2 | Tap Decline, then reload | The banner goes and does not come back |
+| A3 | Search for "Marcus Bontempelli" from the home page and open the player | Tapping the box does not leave the page stuck zoomed in; the player page opens |
+| A4 | Open any 2026 match from Seasons. Scroll down, then drag a player table sideways | The table slides inside its own frame and the page itself does not; the top and bottom bars stay in place and cover nothing you cannot scroll clear |
+| A5 | Turn on dark mode with the button at the top right, then look at the match page again | All text is readable; no white boxes or invisible text |
+| A6 | Open `/admin/login`. You need not sign in | Email, password and code boxes have a visible outline, and each can be tapped and typed in |
+| A7 | On a Mac only: press Tab (Option+Tab if Tab skips links) through the home page | A coloured ring shows where you are at every step |
+
+**Check B: screen reader, NVDA (free, nvaccess.org) with Firefox on Windows.** Start NVDA, then Firefox. Insert+Q quits NVDA.
+
+| Step | Do this | It passes if you hear |
+|---|---|---|
+| B1 | Open the home page. The search box is already focused: press Escape, then Ctrl+Home, then H a few times | Sensible headings, in page order |
+| B2 | Press C to reach the search box, press Enter, type "Marcus Bontempelli", press Enter | "Search AFL history", combo box; then the results page title |
+| B3 | Open Players. Press T to reach the table, then Ctrl+Alt+Down and Ctrl+Alt+Right | "Table" with rows and columns; the column heading read as you move across |
+| B4 | Go back to a heading in that table (Ctrl+Alt+Up) and press Enter on "Goals" | The heading's name and that it is a link; after the page loads, the Goals heading says it is sorted |
+| B5 | In a private window, find the cookie banner (press D to move by region) | A region called "Cookies", its text, and Accept and Decline as buttons |
+| B6 | Sign in as an administrator, press B to reach the admin menu button at a narrow window width, then Enter twice | "Expand the admin menu", "collapsed"; then "expanded"; then "collapsed" again |
+
+**Recording the result.** Note the date, device, browser version and each step as pass or fail. A check passes only when every
+step that applies passes. Any fail stays with ISSUE-406 (or a new issue) with the step number and a photo or the words heard.
 
 ## 5. axe-core and tests
 
@@ -124,10 +210,21 @@ The same counts as c24. The four sign-in results in each design render Classic.
 | `npm run lint:gate` | same | 338 errors in 43 files = the baseline | 0 |
 | `tests/site-design.test.ts`, `tests/auth.test.ts` | Windows | 744 passed, 0 failed | 0 |
 
-Integration tests were not run: no query, schema or server code changed. Later commits on the branch change only this evidence.
+Integration tests were not run: no query, schema or server code changed.
+
+J2 fix, all at `969175ea5caeadbbaba5c818001c9f04afa72e96` (later commits change only this evidence); totals from each suite's own log:
+
+| Check | Host | Result | Exit |
+|---|---|---|---|
+| `npm run test:unit` | streamanator, Node 22.23.2 | 14,965 passed, **2 failed**, 24 skipped: both were timeouts on a loaded host (30 s and 60 s limits), in `db-test-rebuild` and `v2-module-boundaries` | 1 |
+| those two files alone | same | 1,275 passed, 0 failed, 1 skipped | 0 |
+| `npm run typecheck` | same | clean | 0 |
+| `npm run lint:gate` | same | 338 errors in 43 files = the baseline | 0 |
+| axe-core lane, Footy Record | same | 40/40, 0 WCAG A/AA violations, `landmark-unique` 8, incomplete 28: as before | 0 |
+| `tests/site-design.test.ts` | Windows | 521 passed, 0 failed | 0 |
 
 ## 6. Tools
 
 `tools/`: `fields-live.cjs` (staff fields), `ff-design.sh` (one design's pass: `c-probe.cjs`, `a-probe.cjs`, `wf-probe.cjs`,
 `residual-shots.cjs`), `ff-summ.py` and `tall-strip.py` (the section 3 counts), `c3-pair.cjs`, `date-default.cjs`, `run-win.sh` (server and tunnel),
-`run-axe.sh`, `axe-summ.cjs`. Raw JSON stays in the cycle return directory.
+`run-axe.sh`, `axe-summ.cjs`; for J2, `ring-sides.cjs` and `ring-summ.py`. Raw JSON stays in the cycle return directory.
