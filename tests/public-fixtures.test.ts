@@ -1151,7 +1151,8 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       }
       const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
-      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table[data-ds-date-home="3"]`;
+      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table`
+        + '[data-ds-date-home][data-ds-date-home][data-ds-date-home][data-ds-date-home="3"]:not(tr td)';
       const breakpoint = design === 'stats-desk' ? '1599.98px' : '999.98px';
       const start = css.indexOf(`@media (max-width: ${breakpoint}) {\n  ${table} tbody tr > [data-ds-col="date"],`);
       expect(start, 'the L-4 media block').toBeGreaterThan(-1);

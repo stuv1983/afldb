@@ -3853,6 +3853,28 @@ describe('no design rule asks every table about its rows with :has() (AFLDB-ISSU
     expect(offenders(sdCss(design))).toEqual([]);
   });
 
+  // Club Hub's premiership players on Stats Desk lost a pinned heading when a mark weighed less than the `:has()` it replaced.
+  it.each(SD_DESIGNS)('%s: a mark weighs what the :has() it replaced weighed', (design) => {
+    const weights: Record<string, [number, number, number]> = {
+      '[data-ds-row-header][data-ds-row-header~="N"]:not(tr td)': sdSpecificity('table:has(tbody th[scope="row"]:nth-child(1))'),
+      ':not([data-ds-row-header]):not(tr td)': sdSpecificity('table:not(:has(tbody th[scope="row"]))'),
+      '[data-ds-date-home][data-ds-date-home][data-ds-date-home]:not(tr td)':
+        sdSpecificity('table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])'),
+      '[data-ds-date-home][data-ds-date-home][data-ds-date-home][data-ds-date-home="N"]:not(tr td)':
+        sdSpecificity('table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3))'),
+    };
+    const used = new Set<string>();
+    for (const { selector } of sdSelectors(sdCss(design))) {
+      if (!/data-ds-(?:row-header|date-home)/.test(selector)) continue;
+      const [, mark] = /table((?:\[data-ds-(?:row-header|date-home)[^\]]*\]|:not\(\[data-ds-row-header\]\)|:not\(tr td\))+)/.exec(selector) ?? [];
+      const form = (mark ?? selector).replace(/="\d"/, '="N"');
+      expect(Object.keys(weights), selector).toContain(form);
+      expect(sdSpecificity(`table${mark}`), mark).toEqual(weights[form]);
+      used.add(form);
+    }
+    expect([...used].sort()).toEqual(Object.keys(weights).sort());
+  });
+
   it('the checker finds the rules that froze Firefox, and spares a named table and a mark', () => {
     const rule = (table: string) => `${sdPrefix('stats-desk')} .ds-page[data-ds-page] ${table} tr > * { left: 0; }`;
     for (const bad of [
