@@ -818,7 +818,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
       ])(`AFLDB-ISSUE-414: refuses an OpenSSL engine (%s entry) through %s${N22}`, (extension, _name, code) => {
         const f = realFixture(extension), addon = join(f.src, 'addon.node');
         f.put(addon, JUNK);
-        refusedChild(f.run(code.split('ADDON').join(JSON.stringify(addon)).split('RC').join(JSON.stringify(RESOLUTION_REFUSED_CODE))));
+        refusedChild(f.run(code.split('RC').join(JSON.stringify(RESOLUTION_REFUSED_CODE)).split('ADDON').join(JSON.stringify(addon))));
       });
       // Review R414 round 2 N-1: the deprecated process.binding('crypto') hands out the native binding whose raw
       // setEngine is what crypto.setEngine wraps. The probe is the same one in both tests: unguarded it reaches the
