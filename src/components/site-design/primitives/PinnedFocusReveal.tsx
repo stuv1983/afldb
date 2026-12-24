@@ -87,6 +87,20 @@ export function revealPinnedFocus(target: Element, regionSelector: string = PINN
   if (delta !== 0) region.scrollLeft += delta;
 }
 
+/**
+ * Scrolls a horizontal strip that is not a table (Classic's home `.try-chips` at 640 px and narrower) so the focused
+ * control sits wholly inside it, `PINNED_FOCUS_GAP` clear of both inner edges: both engines left the first or last chip
+ * 17-83 % clipped on Tab (AFLDB-ISSUE-406 residual, cycle 24 Dec 2026). A strip that does not scroll is left alone.
+ */
+export function revealInStrip(target: Element, stripSelector: string): void {
+  const strip = target.closest<HTMLElement>(stripSelector);
+  if (!strip || strip === target || strip.scrollWidth <= strip.clientWidth + 1) return;
+  const box = target.getBoundingClientRect();
+  const start = strip.getBoundingClientRect().left + strip.clientLeft;
+  const delta = pinnedFocusDelta(box, start, start + strip.clientWidth);
+  if (delta !== 0) strip.scrollLeft += delta;
+}
+
 /** Scrolls the page so the focused element is not hidden under a fixed bar (checked at the element's centre). */
 export function revealPastFixedBars(target: Element): void {
   const box = target.getBoundingClientRect();
@@ -99,6 +113,40 @@ export function revealPastFixedBars(target: Element): void {
   if (!bar || bar.contains(target)) return;
   const delta = fixedBarDelta(box, bar.getBoundingClientRect(), window.innerHeight);
   if (delta !== 0) window.scrollBy(0, delta);
+}
+
+/**
+ * How far to scroll the page (positive: down) so a focused box left partly past the top or bottom of the viewport is
+ * wholly inside it, `PINNED_FOCUS_GAP` clear of the edge (its focus ring). 0 when it is inside, or when the box is
+ * taller than half the viewport (a scroll region: the browser's own scroll shows its top). A box taller than the room
+ * keeps its top in view.
+ */
+export function viewportEdgeDelta(box: { top: number; bottom: number }, viewportHeight: number): number {
+  if (box.bottom - box.top > viewportHeight / 2) return 0;
+  if (box.top < PINNED_FOCUS_GAP) return box.top - PINNED_FOCUS_GAP;
+  if (box.bottom > viewportHeight - PINNED_FOCUS_GAP) {
+    return Math.max(0, Math.min(box.bottom - viewportHeight + PINNED_FOCUS_GAP, box.top - PINNED_FOCUS_GAP));
+  }
+  return 0;
+}
+
+/**
+ * Scrolls the page so a focused control the browser left partly past the top or bottom of the viewport is wholly in it
+ * (AFLDB-ISSUE-406 residual, cycle 24 Dec 2026, amendment C3): Firefox does not scroll for a control already partly
+ * inside the viewport, so Shift+Tab left design links and `/draft` cards up to half above it and Tab left them half
+ * below it, with only part of the focus ring visible (Chromium scrolls them itself, so there this is a no-op). Left
+ * alone: a box wholly outside the viewport (the browser always scrolls that), and a box inside a fixed element or one
+ * stuck on the block axis (page scroll cannot move it). Whole pixels, rounded away from zero (amendment A2).
+ */
+export function revealInViewport(target: Element): void {
+  const box = target.getBoundingClientRect();
+  if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+  for (let el: Element | null = target; el; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    if (style.position === 'fixed' || (style.position === 'sticky' && isBlockSticky(style))) return;
+  }
+  const delta = viewportEdgeDelta(box, window.innerHeight);
+  if (delta !== 0) window.scrollBy(0, delta > 0 ? Math.ceil(delta) : Math.floor(delta));
 }
 
 /**
@@ -191,15 +239,18 @@ export interface PinnedFocusScope {
   readonly pastFixedBars: boolean;
   readonly fixedBarEdges?: boolean;
   readonly stickyBars?: string;
+  readonly strips?: string;
+  readonly viewportEdges?: boolean;
 }
 
 /**
  * The design root: the design table regions and the fixed bars (Stats Desk's bottom tab bar), at the element's centre
  * and, since amendment A4 (review RA-04, cycle 23 Dec 2026 (b)), at its edges too: Firefox left `/draft` cards 50-75 %
- * under Stats Desk's `.ds-sd-tabs`, and both engines left focus rings partly under it.
+ * under Stats Desk's `.ds-sd-tabs`, and both engines left focus rings partly under it. `viewportEdges` (amendment C3, cycle 24 Dec
+ * 2026): Firefox's Shift+Tab and Tab steps left partly past the viewport edge, under no bar.
  */
 export const DESIGN_FOCUS_SCOPE: PinnedFocusScope = {
-  within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true,
+  within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true, viewportEdges: true,
 };
 
 /** Classic's `/players` pinned table only (AFLDB-ISSUE-396 F-501): its own wrapper, and no fixed-bar handling. */
@@ -222,7 +273,8 @@ export const ADMIN_FOCUS_SCOPE: PinnedFocusScope = {
  * bar and consent banner, and the sticky `.site-header` (Firefox does not scroll for a control already inside the raw
  * viewport), by the edge rule only, as in the admin shell (the centre rule would scroll past a tall table region that
  * Firefox makes a tab stop). `/players` keeps its own pinned-column island for the table (its `.players-pin` wrapper
- * is left out of this region, so the table is moved once); the edge rule covers it like any other page.
+ * is left out of this region, so the table is moved once); the edge rule covers it like any other page. `strips`: the
+ * home `.try-chips` scroller, which is not a table, and `viewportEdges` (amendment C3), both cycle 24 Dec 2026.
  */
 export const CLASSIC_FOCUS_SCOPE: PinnedFocusScope = {
   within: 'body',
@@ -231,6 +283,8 @@ export const CLASSIC_FOCUS_SCOPE: PinnedFocusScope = {
   pastFixedBars: false,
   fixedBarEdges: true,
   stickyBars: '.site-header',
+  strips: '.try-chips',
+  viewportEdges: true,
 };
 
 /** Whether a focus target belongs to a scope: inside `within` and not inside `exclude` (when the scope sets one). */
@@ -246,7 +300,7 @@ export function inFocusScope(target: Element, within: string, exclude?: string):
  * pointer. Focus outside `scope.within` is ignored.
  */
 export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
-  const { within, exclude, region, pastFixedBars, fixedBarEdges = false, stickyBars } = scope;
+  const { within, exclude, region, pastFixedBars, fixedBarEdges = false, stickyBars, strips, viewportEdges = false } = scope;
   useEffect(() => {
     let frame = 0;
     let lastPointer = Number.NEGATIVE_INFINITY;
@@ -262,6 +316,8 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
         if (document.activeElement !== target) return;
         revealPinnedFocus(target, region);
         if (pastFixedBars) revealPastFixedBars(target);
+        if (strips) revealInStrip(target, strips);
+        if (viewportEdges) revealInViewport(target);
         if (fixedBarEdges) revealEdgesPastFixedBars(target, stickyBars);
       });
     };
@@ -272,7 +328,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
-  }, [within, exclude, region, pastFixedBars, fixedBarEdges, stickyBars]);
+  }, [within, exclude, region, pastFixedBars, fixedBarEdges, stickyBars, strips, viewportEdges]);
 }
 
 /**

@@ -4164,7 +4164,10 @@ import {
   isKeyboardFocus,
   pinnedBandEnd,
   pinnedFocusDelta,
+  viewportEdgeDelta,
   revealEdgesPastFixedBars,
+  revealInStrip,
+  revealInViewport,
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
@@ -4329,7 +4332,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).toContain("within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true");
     expect(source).toMatch(/export function PinnedFocusReveal\(\) \{\s*usePinnedFocusReveal\(DESIGN_FOCUS_SCOPE\);/);
     // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): plus the edge rule (fixedBarEdges)
-    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, amendment C3): plus the viewport-edge rule (viewportEdges)
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true, viewportEdges: true });
   });
 
   // ---- ISSUE-396 F-501 (shared-fixes 19 Dec 2026): Classic /players pin, keyboard focus never under the pinned column ----
@@ -4506,14 +4510,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     // Classic /players keeps its island scope: no edge test there (the Classic page scope covers the page)
     // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): the design scope now also runs the edge
     // rule (Stats Desk's fixed tab bar), keeping its centre rule, with no sticky bars
-    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, amendment C3): plus the viewport-edge rule (viewportEdges)
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true, viewportEdges: true });
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
     // RECORDED SUPERSESSION (AFLDB-ISSUE-406 residual 2, cycle 23 Dec 2026 (b)): the edge rule now also receives the
     // scope's optional `stickyBars`. The admin scope sets none (asserted above), so the admin call is unchanged in effect.
-    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic-only strip rule (`strips`, unset in this
+    // scope) now sits between the two page rules; their order is unchanged
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(strips\) revealInStrip\(target, strips\);\s*if \(viewportEdges\) revealInViewport\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
     expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
     const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
     expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
@@ -4772,6 +4779,180 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(PLAYERS_PIN_FOCUS_SCOPE.region).toBe('.players-pin');
   });
 
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment C3): a focused control left partly past the viewport edge is scrolled wholly into it, ring included; tall boxes, boxes wholly outside and fixed or block-sticky ones are left alone', () => {
+    // pure delta: Firefox 153, Footy Record /draft at 390x800, Tab: a card with its top at 750.9 and 100 px tall
+    expect(viewportEdgeDelta({ top: 750.9, bottom: 850.9 }, 800)).toBeCloseTo(850.9 - 800 + G);
+    // Shift+Tab: a link 53.9 px above the top
+    expect(viewportEdgeDelta({ top: -53.9, bottom: -30 }, 800)).toBeCloseTo(-53.9 - G);
+    expect(viewportEdgeDelta({ top: 100, bottom: 140 }, 800)).toBe(0);
+    expect(viewportEdgeDelta({ top: G, bottom: 800 - G }, 2000)).toBe(0);
+    expect(viewportEdgeDelta({ top: 300, bottom: 841 }, 800), 'taller than half the viewport').toBe(0);
+    // the ring counts: a box 2 px above the bottom edge still has its ring cut, so it moves by the rest of the gap
+    expect(viewportEdgeDelta({ top: 700, bottom: 798 }, 800)).toBe(798 - 800 + G);
+    // by behaviour: whole pixels away from zero; no scroll for a box outside the viewport or inside fixed chrome
+    const g = globalThis as unknown as Record<string, unknown>;
+    const saved = { window: g.window, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    g.window = { innerHeight: 800, innerWidth: 390, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((el: { pos?: string }) => ({ position: el.pos ?? 'static', top: 'auto', bottom: 'auto' })) as never;
+    try {
+      const at = (top: number, bottom: number, parent: unknown = null, pos?: string) => ({ pos, parentElement: parent, getBoundingClientRect: () => ({ top, bottom }) });
+      revealInViewport(at(750.9, 850.9) as never);
+      expect(scrolls).toEqual([Math.ceil(850.9 - 800 + G)]);
+      revealInViewport(at(-53.9, 20) as never); // partly above
+      expect(scrolls[1]).toBe(Math.floor(-53.9 - G));
+      revealInViewport(at(900, 960) as never); // wholly below: the browser's own scroll
+      revealInViewport(at(-90, -10) as never); // wholly above
+      revealInViewport(at(780, 820, { pos: 'fixed', parentElement: null }) as never); // in a fixed bar
+      revealInViewport(at(780, 820, null, 'fixed') as never);
+      revealInViewport(at(200, 240) as never); // inside
+      expect(scrolls).toHaveLength(2);
+    } finally {
+      g.window = saved.window;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+    // ordered after the strip rule and before the bar edge rule, so a bar is still cleared after the viewport scroll
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hook.indexOf('if (viewportEdges) revealInViewport(target);')).toBeGreaterThan(hook.indexOf('if (strips) revealInStrip(target, strips);'));
+    expect(hook.indexOf('if (viewportEdges) revealInViewport(target);')).toBeLessThan(hook.indexOf('if (fixedBarEdges) revealEdgesPastFixedBars(target, stickyBars);'));
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026) home `.try-chips`: revealInStrip scrolls the strip so a clipped chip is wholly inside it, by behaviour; a strip that does not scroll, or a target outside one, is left alone', () => {
+    // Chromium 151 at 390: Tab to the last chip left it 17 % visible past the strip's right edge
+    const strip = { scrollLeft: 0, scrollWidth: 620, clientWidth: 358, clientLeft: 0, getBoundingClientRect: () => ({ left: 16, right: 374 }) };
+    const chip = (box: Box, s: unknown) => ({ getBoundingClientRect: () => box, closest: (sel: string) => (sel === '.try-chips' ? s : null) });
+    revealInStrip(chip({ left: 340, right: 500 }, strip) as never, CLASSIC_FOCUS_SCOPE.strips as string);
+    expect(strip.scrollLeft).toBe(500 - 374 + G);
+    // a chip partly scrolled out to the left (Shift+Tab back) comes back to the start
+    strip.scrollLeft = 200;
+    revealInStrip(chip({ left: 0, right: 90 }, strip) as never, '.try-chips');
+    expect(strip.scrollLeft).toBe(200 + (0 - 16 - G));
+    // already inside: unchanged
+    revealInStrip(chip({ left: 100, right: 200 }, strip) as never, '.try-chips');
+    expect(strip.scrollLeft).toBe(200 + (0 - 16 - G));
+    // a wide screen, where the chips wrap and the strip does not scroll
+    const still = { ...strip, scrollLeft: 0, scrollWidth: 358 };
+    revealInStrip(chip({ left: 340, right: 500 }, still) as never, '.try-chips');
+    expect(still.scrollLeft).toBe(0);
+    // not in a strip
+    expect(() => revealInStrip(chip({ left: 340, right: 500 }, null) as never, '.try-chips')).not.toThrow();
+    // wired into the shared listener, after the table rule and before the edge rule
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hook).toContain('if (strips) revealInStrip(target, strips);');
+    expect(hook.indexOf('revealPinnedFocus(target, region);')).toBeLessThan(hook.indexOf('if (strips) revealInStrip(target, strips);'));
+    expect(hook.indexOf('if (strips) revealInStrip(target, strips);')).toBeLessThan(hook.indexOf('if (fixedBarEdges) revealEdgesPastFixedBars'));
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026, review RA-11, SC 2.4.11): while the consent banner is unanswered the page ends with a spacer of its measured height and the root scroll-padding-bottom adds it, so the footer links can be scrolled and focused clear of it; nothing applies once it is answered', () => {
+    const css = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+    const flat = norm(css);
+    expect(flat).toContain("body:has(> .consent-banner)::after { content: ''; display: block; height: var(--consent-banner-h, 0px); }");
+    expect(flat).toContain('html:has(body > .consent-banner) { scroll-padding-bottom: var(--consent-banner-h, 0px); }');
+    // the bars below the banner keep their own clearance: the banner's height is added to it, never replaces it
+    expect(flat).toContain('@media (max-width: 640px) { html:has(.tab-bar):has(body > .consent-banner) { scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px)); } }');
+    expect(flat).toContain('@media (max-width: 760px) { html:has(.ds-sd-tabs):has(body > .consent-banner) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px)); } }');
+    // the tab-bar-only rules are unchanged (an answered visitor's page is as before)
+    expect(flat).toContain('html:has(.tab-bar) { scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px)); }');
+    expect(flat).toContain('html:has(.ds-sd-tabs) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }');
+    // the combined rules come after the banner-only rule and out-rank it, so on a phone the bar's clearance stays in
+    expect(flat.indexOf('html:has(body > .consent-banner) {')).toBeLessThan(flat.indexOf('html:has(.tab-bar):has(body > .consent-banner)'));
+    // no design stylesheet sets the property or the spacer (one owner, globals.css)
+    for (const d of ['footy-record', 'stats-desk', 'club-archive', 'frame']) {
+      const dcss = bfs.readFileSync(bpath.resolve(__dirname, '..', `src/styles/designs/${d}.css`), 'utf8');
+      expect(dcss).not.toContain('--consent-banner-h');
+    }
+    // the banner publishes its height while shown, follows resizes, and removes the property when it goes
+    const banner = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/ConsentBanner.tsx'), 'utf8');
+    expect(banner).toContain("root.style.setProperty('--consent-banner-h', `${Math.ceil(el.getBoundingClientRect().height)}px`)");
+    expect(banner).toContain('new ResizeObserver(publish)');
+    expect(banner).toContain("root.style.removeProperty('--consent-banner-h');");
+    expect(banner).toContain('if (answered || !el) return undefined;');
+    expect(banner).toContain('}, [answered]);');
+    expect(banner).toContain('<aside ref={ref} className="consent-banner" role="region" aria-label="Cookies">');
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment C4): Classic light accent, win and draw meet 4.5:1 on all four surfaces; Classic fields get a 3:1 border and a 4.5:1 placeholder; no new root token', () => {
+    const css = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const lightRoot = css.slice(css.indexOf(':root {'), css.indexOf('}', css.indexOf(':root {')));
+    const tok = (name: string) => new RegExp(`${name}:\\s*(#[0-9a-f]{6});`).exec(lightRoot)?.[1];
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (h: string) => { const [r, g, b] = hex(h).map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const surfaces = ['--bg', '--bg-subtle', '--bg-raised', '--bg-hover'].map((n) => tok(n) as string);
+    expect(tok('--accent')).toBe('#715511');
+    expect(tok('--focus')).toBe('#715511');
+    expect(tok('--win')).toBe('#3a6331');
+    expect(tok('--draw')).toBe('#6e5616');
+    expect(tok('--loss')).toBe('#9a3a2d');
+    for (const name of ['--accent', '--win', '--loss', '--draw']) {
+      for (const bg of surfaces) expect(ratio(tok(name) as string, bg), `${name} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(tok('--accent') as string, tok('--accent-subtle') as string), 'badge').toBeGreaterThanOrEqual(4.5);
+    // the field border: --border-strong mixed 35 % towards --text, at least 3:1 on every light surface (light is the tighter theme)
+    const mix = (a: string, b: string, p: number) => `#${hex(a).map((x, i) => Math.round(x * (1 - p) + hex(b)[i] * p).toString(16).padStart(2, '0')).join('')}`;
+    const edge = mix(tok('--border-strong') as string, tok('--text') as string, 0.35);
+    for (const bg of surfaces) expect(ratio(edge, bg), `field border on ${bg}`).toBeGreaterThanOrEqual(3);
+    const flat = css.replace(/\s+/g, ' ');
+    expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']), select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }");
+    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) { color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    expect(flat).toContain(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }');
+    // the focused field border still wins: it comes after the new rules at the same or higher specificity
+    expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }'));
+    // the edge rule sits after the Classic field rule it overrides (same specificity, later wins)
+    expect(flat.indexOf("input:is([type='text'], [type='search'], [type='number']), select { border-color")).toBeGreaterThan(flat.indexOf("input[type='text'], input[type='search'], input[type='number'], select {"));
+    // C4g: the two staff fields the edge rule could not reach
+    expect(flat).toMatch(/\.audit-filters input\[type='date'\] \{[^}]*border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) 35%\);/);
+    const links = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/player-links/page.tsx'), 'utf8');
+    const search = links.slice(links.indexOf('type="search"'), links.indexOf('/>', links.indexOf('type="search"')));
+    expect(search).toContain('placeholder=');
+    expect(search).not.toMatch(/\bborder:/);
+    // C4h: the admin settings placeholder preview takes the same edge
+    const settings = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/settings/SearchPlaceholderSettings.tsx'), 'utf8');
+    const preview = settings.slice(settings.indexOf('readOnly'), settings.indexOf('/>', settings.indexOf('readOnly')));
+    expect(preview).toContain('placeholder=');
+    expect(preview).not.toMatch(/\bborder:/);
+    // no new root token (the designs' token-completeness contract is unchanged)
+    expect(css).not.toContain('--field-border');
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment D): Footy Record draw and the reused Classic fields inside Footy Record and Stats Desk meet their ratios; only one design token added', () => {
+    const read = (f: string) => bfs.readFileSync(bpath.resolve(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (h: string) => { const [r, g, b] = hex(h).map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const mix = (a: string, b: string, p: number) => `#${hex(a).map((x, i) => Math.round(x * (1 - p) + hex(b)[i] * p).toString(16).padStart(2, '0')).join('')}`;
+    // the first block of each file is the light wrapper; the system-dark block is the first inside the prefers-color-scheme media rule
+    const block = (css: string, at: number) => css.slice(at, css.indexOf('}', at));
+    const tok = (b: string, name: string) => new RegExp(`${name}:\\s*(#[0-9a-f]{6})`).exec(b)?.[1] as string;
+    const fr = read('src/styles/designs/footy-record.css');
+    const frLight = block(fr, fr.indexOf('{'));
+    expect(fr.match(/--draw:\s+#805e0f;/g)?.length, 'both Footy Record light blocks').toBe(2);
+    expect(fr).not.toMatch(/--draw:\s+#8a6410/);
+    for (const bg of ['--bg', '--bg-subtle', '--bg-hover']) expect(ratio(tok(frLight, '--draw'), tok(frLight, bg)), `FR draw on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    const sd = read('src/styles/designs/stats-desk.css');
+    expect(sd.match(/--ds-field-edge-mix:\s*45%;/g)?.length, 'both Stats Desk light blocks').toBe(2);
+    for (const design of ['footy-record', 'club-archive', 'frame']) expect(read(`src/styles/designs/${design}.css`)).not.toContain('--ds-field-edge-mix');
+    const sdLight = block(sd, sd.indexOf('{'));
+    const sdDarkAt = sd.indexOf('{', sd.indexOf('@media (prefers-color-scheme: dark)') + 40);
+    const sdDark = block(sd, sdDarkAt);
+    const edgeLight = mix(tok(sdLight, '--border-strong'), tok(sdLight, '--text'), 0.45);
+    const edgeDark = mix(tok(sdDark, '--border-strong'), tok(sdDark, '--text'), 0.45);
+    for (const bg of ['--bg', '--bg-subtle', '--bg-raised']) {
+      expect(ratio(edgeLight, tok(sdLight, bg)), `SD light edge on ${bg}`).toBeGreaterThanOrEqual(3);
+      expect(ratio(edgeDark, tok(sdDark, bg)), `SD dark edge on ${bg}`).toBeGreaterThanOrEqual(3);
+    }
+    // D2c: the design's own rule for the reused selects takes the same edge (it outranks the globals.css rule)
+    const reusedSelect = /\.ds-reused select \{([^}]*)\}/.exec(sd)?.[1] ?? '';
+    expect(reusedSelect).toMatch(/border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) var\(--ds-field-edge-mix, 45%\)\);/);
+    // the placeholder token each design's reused fields now read, on their fill (--bg-raised)
+    for (const b of [frLight, sdLight, sdDark]) expect(ratio(tok(b, '--text-faint'), tok(b, '--bg-raised'))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
     expect(CLASSIC_FOCUS_SCOPE).toEqual({
       within: 'body',
@@ -4780,12 +4961,19 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       pastFixedBars: false,
       fixedBarEdges: true,
       stickyBars: '.site-header',
+      // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic scope gains `strips`, the home
+      // `.try-chips` scroller (see the revealInStrip case below); every other field is unchanged
+      strips: '.try-chips',
+      viewportEdges: true, // amendment C3, the same cycle
     });
-    // the other scopes set neither new field: their behaviour is unchanged
+    // the other scopes set none of the new fields: their behaviour is unchanged
     for (const scope of [DESIGN_FOCUS_SCOPE, PLAYERS_PIN_FOCUS_SCOPE, ADMIN_FOCUS_SCOPE]) {
       expect(scope).not.toHaveProperty('exclude');
       expect(scope).not.toHaveProperty('stickyBars');
+      expect(scope).not.toHaveProperty('strips');
     }
+    expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
+    expect(ADMIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
@@ -4893,6 +5081,24 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     );
   });
 
+  it('ISSUE-406 C5 (c24): admin tables with nothing focusable inside are keyboard scroll regions (SC 2.1.1), as the player career table', () => {
+    const read = (f: string) => bfs.readFileSync(bpath.resolve(__dirname, '..', f), 'utf8');
+    const dash = read('src/app/admin/page.tsx');
+    const recent = dash.slice(dash.indexOf('<CollapsibleTable title="Last 15 events">'));
+    expect(recent).toMatch(/^<CollapsibleTable title="Last 15 events">[\s\S]*?<div className="table-wrap" tabIndex=\{0\} role="region" aria-label="Recent activity">\s*<table>/);
+    const audit = read('src/app/admin/audit/page.tsx');
+    for (const [label, firstCols] of [['Audit events', 'Action'], ['Audit edits', 'Entity']] as const) {
+      const at = audit.indexOf(`aria-label="${label}"`);
+      expect(at).toBeGreaterThan(0);
+      expect(audit.slice(at - 60, at)).toContain('<div className="table-wrap" tabIndex={0} role="region" ');
+      const table = audit.slice(at, audit.indexOf('</table>', at));
+      expect(table).toContain(`<th scope="col">${firstCols}</th>`);
+      // the reason for the wrapper's own focus: nothing inside the table takes focus
+      expect(table).not.toMatch(/<Link\b|<a\b|<button\b|href=/);
+    }
+    expect(audit.match(/<div className="table-wrap">/g) ?? []).toEqual([]);
+  });
+
   it('axe A3 (Club Archive): the dark rule token clears 4.5:1 under --bg text (search submit and the other token fills); one token, both dark blocks; light unchanged', () => {
     const css = sdRead('src/styles/designs/club-archive.css');
     const lum = (hex: string) => {
@@ -4987,11 +5193,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(top.map((r) => [r.selector, r.media, r.decls['scroll-padding-top']])).toEqual([['html:has(.site-header)', null, 'var(--anchor-offset)']]);
     // Bottom: only inside the 640px band where `.tab-bar` is fixed, and it clears the home-indicator inset.
     const bottom = padded.filter((r) => r.decls['scroll-padding-bottom']);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, review RA-11): three rules for the unanswered consent banner
+    // join the two bar rules; each adds the banner's measured height (`--consent-banner-h`) and the bar rules are unchanged.
     expect(bottom.map((r) => `${r.selector} @ ${r.media}`).sort()).toEqual([
       'html:has(.ds-sd-tabs) @ (max-width: 760px)', // Stats Desk's bottom tabs (its own band), the only design with fixed chrome
+      'html:has(.ds-sd-tabs):has(body > .consent-banner) @ (max-width: 760px)', // the same, plus the banner above them
       'html:has(.tab-bar) @ (max-width: 640px)', // Classic's tab bar
+      'html:has(.tab-bar):has(body > .consent-banner) @ (max-width: 640px)', // the same, plus the banner above it
+      'html:has(body > .consent-banner) @ null', // the banner alone (wider screens, designs without fixed chrome)
     ]);
-    for (const r of bottom) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
+    for (const r of bottom.filter((x) => !x.selector.includes('consent-banner'))) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
+    for (const r of bottom.filter((x) => x.selector.includes('consent-banner'))) expect(r.decls['scroll-padding-bottom']).toMatch(/^(var\(--consent-banner-h, 0px\)|calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\) \+ var\(--consent-banner-h, 0px\)\))$/);
     // No other scroll-padding anywhere (a container's padding re-scrolls every Tab inside a pinned column, globals.css pinned-table note);
     // the three designs and the frame carry none, and the block axis is the only one used. The one container exception is the
     // admin rail (ISSUE-406 admin residual, its own test below): a bounded vertical list with no pinned column, padded on the

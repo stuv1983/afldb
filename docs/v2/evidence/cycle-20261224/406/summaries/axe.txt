@@ -1,0 +1,6 @@
+f1-classic: results 40, WCAG A/AA violations 0, best practice {}, incomplete 30, designs {"classic":40}
+f1-club-archive: results 40, WCAG A/AA violations 0, best practice {"landmark-unique/moderate":28}, incomplete 28, designs {"classic":4,"club-archive":36}
+f1-footy-record: results 40, WCAG A/AA violations 0, best practice {"landmark-unique/moderate":8}, incomplete 28, designs {"classic":4,"footy-record":36}
+f1-stats-desk: results 40, WCAG A/AA violations 0, best practice {"landmark-unique/moderate":8}, incomplete 32, designs {"classic":4,"stats-desk":36}
+f2-stats-desk: results 40, WCAG A/AA violations 0, best practice {"landmark-unique/moderate":8}, incomplete 32, designs {"classic":4,"stats-desk":36}
+f3-classic: results 40, WCAG A/AA violations 0, best practice {}, incomplete 30, designs {"classic":40}

@@ -49,6 +49,9 @@
   --bg-hover:      #e6efe9;
   --border:        #e1e6e3;
   --border-strong: #cfd8d3;
+  /* The reused Classic fields' edge, --border-strong mixed this far towards --text (globals.css): 3:1 needs 45 % here,
+     not Classic's 35 % (c24 amendment D2a). Read by globals.css only; theme-independent, so declared once per light block. */
+  --ds-field-edge-mix: 45%;
 
   --text:          #1c2420;
   --text-muted:    #4b5650;
@@ -113,6 +116,9 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   --bg-hover:      #e6efe9;
   --border:        #e1e6e3;
   --border-strong: #cfd8d3;
+  /* The reused Classic fields' edge, --border-strong mixed this far towards --text (globals.css): 3:1 needs 45 % here,
+     not Classic's 35 % (c24 amendment D2a). Read by globals.css only; theme-independent, so declared once per light block. */
+  --ds-field-edge-mix: 45%;
 
   --text:          #1c2420;
   --text-muted:    #4b5650;
@@ -2046,7 +2052,9 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-reused select {
   min-height: 36px;
   padding: 0 10px;
-  border: 1px solid var(--border-strong);
+  /* The same 3:1 edge as the reused text boxes beside it (globals.css field edge; was --border-strong, 1.34:1 light and
+     1.84:1 dark; cycle 24 Dec 2026, ISSUE-406 amendment D2c). */
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 45%));
   border-radius: var(--radius);
   background: var(--bg-raised);
   color: var(--text);

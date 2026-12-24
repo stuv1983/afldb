@@ -1,0 +1,46 @@
+isolated-pg: afldb_v2_j426pfb1_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261224/J/src
+
+ ✓ tests/integration/dob-enrichment-issues.test.ts (37 tests) 50585ms
+       ✓ tests 1/2: rerunning is idempotent and the issue identity is stable  781ms
+       ✓ test 3: two club files retain distinct assertions for one player  376ms
+       ✓ test 6: an unprocessed file's scope is untouched by a partial run  717ms
+       ✓ test 7: an authoritative agreement removes the assertion  706ms
+       ✓ test 8: a present but unmatchable record is retained, not treated as cessation  703ms
+       ✓ test 9: a record deleted from a processed file is cleaned up  703ms
+       ✓ test 4: an existing register assertion survives a club-list run untouched  357ms
+       ✓ test 5: an existing club-list assertion survives a real register run untouched  426ms
+       ✓ test 24: a fixture-source run cannot touch the real afltables population  448ms
+       ✓ test 25: an empty asserted population is refused unconditionally (§4 check 1)  723ms
+       ✓ test 26: an over-threshold drop is refused, then permitted only with --acknowledge-population-drop (§4 check 2)  762ms
+       ✓ test 27: an equal-or-larger asserted population passes with no false positive (§11.5, recovery direction)  755ms
+       ✓ test 28: an external_identity_conflict is refiled, never duplicated (D4)  1453ms
+       ✓ test 10: an identical legacy-shape (B) resolved assertion is not refiled  352ms
+       ✓ test 11: an identical v2 resolved assertion is not refiled  355ms
+       ✓ test 12: a materially changed assertion (different asserted date) is filed as new  354ms
+       ✓ test 13: a changed baseline (players.dob moved) is filed as new  359ms
+       ✓ test 14: suppression is assertion-specific -- a resolved register conflict does not suppress a new club-list one  356ms
+       ✓ test 19: clears when no unresolved DOB issue remains  696ms
+       ✓ test 20: stays true when another unresolved DOB issue remains  723ms
+       ✓ test 21: becomes true when a new unresolved DOB issue appears  378ms
+       ✓ files, refreshes nothing, preserves other passes, honours adjudication, removes a vanished dispute and never writes a date  367ms
+       ✓ accepts through the admin path, survives an unchanged re-run, refiles a changed assertion, never writes the date  11629ms
+       ✓ records the conflicting values and their source, applies no date, and keeps NULL as unknown  448ms
+       ✓ keeps one stable open row across unchanged runs and withdraws it when the conflict clears  2030ms
+       ✓ holds an adjudication while the evidence is unchanged and files the conflict again when it changes  4592ms
+       ✓ a plain resolution holds on its detection evidence; only the latest resolution holds (review RJ LOW-3, LOW-4)  2038ms
+       ✓ a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds  1261ms
+ ✓ tests/integration/release-gates.test.ts (88 tests) 7999ms
+     ✓ 50-199 goals and zero Brownlow votes returns the cohort an independent oracle derives (261 through 2025)  344ms
+     ✓ computes the accepted set once, even on pre-import statistics and a nested-loop plan (AFLDB-ISSUE-427)  3831ms
+     ✓ opens a data issue for every disputed date  688ms
+     ✓ detects a zero vote, a settled status and a published Brownlow on a season in progress  435ms
+ ✓ tests/integration/privileges.test.ts (46 tests) 306ms
+
+ Test Files  3 passed (3)
+      Tests  171 passed (171)
+   Start at  12:36:19
+   Duration  66.05s (transform 791ms, setup 4.92s, import 1.36s, tests 58.89s, environment 1ms)
+
+JSON report written to /mnt/ssd/afldb-cycle-20261224/J/evidence/reports/integration-b1.json

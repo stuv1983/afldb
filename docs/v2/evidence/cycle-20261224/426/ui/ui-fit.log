@@ -1,0 +1,9 @@
+2026-12-23T21:58:04.419Z fit fit light @1440 idob=open: 2 decision blocks within [0,1440] PASS; page scrollWidth 1440; table scrolls inside its wrap: false
+2026-12-23T21:58:04.909Z fit fit light @1440 idob=resolved: 3 decision blocks within [0,1440] PASS; page scrollWidth 1440; table scrolls inside its wrap: false
+2026-12-23T21:58:05.630Z fit fit light @390 idob=open: 2 decision blocks within [0,390] PASS; page scrollWidth 390; table scrolls inside its wrap: true
+2026-12-23T21:58:06.055Z fit fit light @390 idob=resolved: 3 decision blocks within [0,390] PASS; page scrollWidth 390; table scrolls inside its wrap: true
+2026-12-23T21:58:06.771Z fit fit dark @1440 idob=open: 2 decision blocks within [0,1440] PASS; page scrollWidth 1440; table scrolls inside its wrap: false
+2026-12-23T21:58:07.261Z fit fit dark @1440 idob=resolved: 3 decision blocks within [0,1440] PASS; page scrollWidth 1440; table scrolls inside its wrap: false
+2026-12-23T21:58:08.056Z fit fit dark @390 idob=open: 2 decision blocks within [0,390] PASS; page scrollWidth 390; table scrolls inside its wrap: true
+2026-12-23T21:58:08.537Z fit fit dark @390 idob=resolved: 3 decision blocks within [0,390] PASS; page scrollWidth 390; table scrolls inside its wrap: true
+2026-12-23T21:58:08.572Z fit console errors 0

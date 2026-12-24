@@ -1,0 +1,15 @@
+== base start 2026-12-23T20:20:21Z head 4930000bc3fbefa08e5b764f98a61568e9d6b64b node v22.23.2 status 0
+ir-init rc=0 4s 2026-12-23T20:20:32Z
+ir-start rc=0 0s 2026-12-23T20:20:32Z
+ir-roles rc=0 1s 2026-12-23T20:20:33Z
+create-rb rc=0 0s 2026-12-23T20:20:33Z
+rebuild-plan rc=0 45s 2026-12-23T20:21:18Z
+rebuild rc=0 955s 2026-12-23T20:37:13Z
+
+Rebuild complete.
+WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+bridge-export rc=0 1s 2026-12-23T20:37:14Z
+create-base rc=0 82s 2026-12-23T20:38:36Z
+bridge-import rc=0 53s 2026-12-23T20:39:29Z
+analyze rc=0 44s 2026-12-23T20:40:13Z
+== base done 2026-12-23T20:40:13Z

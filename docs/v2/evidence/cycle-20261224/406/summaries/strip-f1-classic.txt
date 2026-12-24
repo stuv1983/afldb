@@ -1,0 +1,11 @@
+{"route":"/players","width":320,"dir":"fwd","step":6,"text":"Career totals. Brownlow votes are season","top":-875,"bottom":1248,"band":[55,290.20001220703125],"strip":235,"bars":["header.site-header top 55","nav.tab-bar bottom 515
+{"route":"/matches/16623","width":320,"dir":"fwd","step":16,"text":"23 players PLAYER ↕ G ↕ B ↕ K ↕ HB ↕ D ↓","top":270.9,"bottom":1180,"band":[55,290.20001220703125],"strip":19,"bars":["header.site-header top 55","nav
+{"route":"/matches/16623","width":320,"dir":"fwd","step":53,"text":"23 players PLAYER ↕ G ↕ B ↕ K ↕ HB ↕ D ↓","top":270.5,"bottom":1179.6,"band":[55,290.20001220703125],"strip":20,"bars":["header.site-header top 55","n
+{"route":"/players/scott-pendlebury-11797","width":320,"dir":"fwd","step":43,"text":"“—” means the statistic was not recorded","top":227.4,"bottom":1067.9,"band":[55,290.20001220703125],"strip":63,"bars":["header.site-header
+f1-classic-wn5-firefox.json firefox: covered rows 4; with a visible strip 4; wholly hidden 0
+{"route":"/players","width":390,"dir":"fwd","step":6,"text":"Career totals. Brownlow votes are season","top":304.8,"bottom":2427.7,"band":[55,342.6000061035156],"strip":38,"bars":["header.site-header top 55","nav.tab-bar bottom 54
+{"route":"/matches/16623","width":390,"dir":"fwd","step":15,"text":"23 players PLAYER ↕ G ↕ B ↕ K ↕ HB ↕ D ↓","top":296.9,"bottom":1206,"band":[55,342.6000061035156],"strip":46,"bars":["header.site-header top 55","nav.
+{"route":"/matches/16623","width":390,"dir":"fwd","step":52,"text":"23 players PLAYER ↕ G ↕ B ↕ K ↕ HB ↕ D ↓","top":296.5,"bottom":1205.6,"band":[55,342.6000061035156],"strip":46,"bars":["header.site-header top 55","na
+{"route":"/players/scott-pendlebury-11797","width":390,"dir":"fwd","step":43,"text":"“—” means the statistic was not recorded","top":253.4,"bottom":1093.9,"band":[55,342.6000061035156],"strip":89,"bars":["header.site-header 
+f1-classic-wn6-firefox.json firefox: covered rows 4; with a visible strip 4; wholly hidden 0
+f1-classic-w-firefox.json firefox: covered rows 0; with a visible strip 0; wholly hidden 0

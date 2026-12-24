@@ -1,0 +1,34 @@
+{
+  "file": "unit-b1.json",
+  "success": true,
+  "total": 14925,
+  "passed": 14901,
+  "failed": 0,
+  "skipped": 24,
+  "todo": 0,
+  "files": 221,
+  "failedFiles": [],
+  "failures": [],
+  "issue426": [
+    {
+      "file": "tests/db-promotion-check.test.ts",
+      "title": "refuses unledgered human resolutions at pre-cutover unless the owner's exact count is acknowledged",
+      "status": "passed"
+    },
+    {
+      "file": "tests/db-test-rebuild.test.ts",
+      "title": "refuses an unledgered link before any package import or child spawn",
+      "status": "passed"
+    },
+    {
+      "file": "tests/db-test-rebuild.test.ts",
+      "title": "refuses an unledgered directory link before any package import or child spawn",
+      "status": "passed"
+    },
+    {
+      "file": "tests/player-link-mutations.test.ts",
+      "title": "AFLDB-ISSUE-426: internal conflict evidence and fingerprint keep NULL unknown and hold only unchanged evidence",
+      "status": "passed"
+    }
+  ]
+}

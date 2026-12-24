@@ -1,0 +1,7 @@
+{"route":"/players","width":320,"dir":"fwd","step":8,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-831.1,"bottom":1148.1,"band":[0,317.33331298828125],"strip":317,"bars":["aside.consent-banner bottom 317"]}
+f1-footy-record-wn5-firefox.json firefox: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":320,"dir":"fwd","step":8,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-830.9,"bottom":1147.8,"band":[0,317.5],"strip":318,"bars":["aside.consent-banner bottom 318"]}
+f1-footy-record-wn5-chromium.json chromium: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":390,"dir":"fwd","step":8,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-794.1,"bottom":1185.1,"band":[0,391.5],"strip":392,"bars":["aside.consent-banner bottom 392"]}
+f1-footy-record-wn6-firefox.json firefox: covered rows 1; with a visible strip 1; wholly hidden 0
+stopped pgid 1358995

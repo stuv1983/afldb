@@ -1,0 +1,53 @@
+2026-12-23T21:54:07.076Z capture anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+2026-12-23T21:54:08.569Z capture plain admin GET /admin/player-links/discrepancies -> landed /admin, internal section visible 0
+2026-12-23T21:54:10.845Z capture shot 01-open-light-1440 (html data-theme=null)
+2026-12-23T21:54:10.865Z capture fit open Alpha light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:54:10.884Z capture fit open Bravo light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:54:10.900Z capture fit open Charlie light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:54:11.555Z capture shot 02-resolved-unledgered-light-1440
+2026-12-23T21:54:32.240Z capture console errors 0; aborted off-host requests 0
+2026-12-23T21:54:32.241Z capture FAILED page.waitForURL: Timeout 20000ms exceeded. / =========================== logs =========================== / waiting for navigation until "load"
+2026-12-23T21:55:24.965Z capture anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+2026-12-23T21:55:26.385Z capture plain admin GET /admin/player-links/discrepancies -> landed /admin, internal section visible 0
+2026-12-23T21:55:28.623Z capture shot 01-open-light-1440 (html data-theme=null)
+2026-12-23T21:55:28.638Z capture fit open Alpha light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:28.653Z capture fit open Bravo light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:28.666Z capture fit open Charlie light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:29.245Z capture shot 02-resolved-unledgered-light-1440
+2026-12-23T21:55:30.371Z capture shot 01-open-light-390 (html data-theme=null)
+2026-12-23T21:55:30.384Z capture fit open Alpha light @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:30.398Z capture fit open Bravo light @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:30.409Z capture fit open Charlie light @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:30.866Z capture shot 02-resolved-unledgered-light-390
+2026-12-23T21:55:32.117Z capture shot 01-open-dark-1440 (html data-theme=null)
+2026-12-23T21:55:32.133Z capture fit open Alpha dark @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:32.147Z capture fit open Bravo dark @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:32.159Z capture fit open Charlie dark @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:32.799Z capture shot 02-resolved-unledgered-dark-1440
+2026-12-23T21:55:33.851Z capture shot 01-open-dark-390 (html data-theme=null)
+2026-12-23T21:55:33.863Z capture fit open Alpha dark @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:33.875Z capture fit open Bravo dark @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:33.886Z capture fit open Charlie dark @390px: x=16.0 w=770.0 -> FAIL
+2026-12-23T21:55:34.323Z capture shot 02-resolved-unledgered-dark-390
+2026-12-23T21:55:35.372Z capture whitespace-only reason: ERROR A resolution reason is required. Nothing was changed.
+2026-12-23T21:55:36.253Z capture accept Alpha: status: Accepted issue 3524. The stored date is kept (or stays unknown); the register dates shown are adjudicated.
+2026-12-23T21:55:37.049Z capture accept Bravo: status: Accepted issue 3525. The stored date is kept (or stays unknown); the register dates shown are adjudicated.
+2026-12-23T21:55:37.646Z capture version-1 row buttons: 0
+2026-12-23T21:55:38.403Z capture fit accepted Alpha light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:38.591Z capture shot 04-accepted-history-light-1440
+2026-12-23T21:55:39.348Z capture fit accepted Alpha light @390px: x=16.0 w=737.0 -> FAIL
+2026-12-23T21:55:39.471Z capture shot 04-accepted-history-light-390
+2026-12-23T21:55:40.276Z capture fit accepted Alpha dark @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:40.478Z capture shot 04-accepted-history-dark-1440
+2026-12-23T21:55:41.242Z capture fit accepted Alpha dark @390px: x=16.0 w=737.0 -> FAIL
+2026-12-23T21:55:41.344Z capture shot 04-accepted-history-dark-390
+2026-12-23T21:55:42.479Z capture reopen Alpha: status: Reopened: issue 3528 is open again with the same evidence; the acceptance on issue 3524 is kept in the history.
+2026-12-23T21:55:43.220Z capture fit reopened Alpha light @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:43.411Z capture shot 05-reopened-open-light-1440
+2026-12-23T21:55:44.151Z capture fit reopened Alpha light @390px: x=16.0 w=764.0 -> FAIL
+2026-12-23T21:55:44.254Z capture shot 05-reopened-open-light-390
+2026-12-23T21:55:44.974Z capture fit reopened Alpha dark @1440px: x=304.0 w=1104.0 -> PASS
+2026-12-23T21:55:45.180Z capture shot 05-reopened-open-dark-1440
+2026-12-23T21:55:46.010Z capture fit reopened Alpha dark @390px: x=16.0 w=764.0 -> FAIL
+2026-12-23T21:55:46.100Z capture shot 05-reopened-open-dark-390
+2026-12-23T21:55:46.130Z capture console errors 0; aborted off-host requests 0

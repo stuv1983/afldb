@@ -1,0 +1,18 @@
+chains started 2026-12-23T20:41:06Z
+chainB stopped (pid 358453) and chainB2 started for 9acbeb50 2026-12-23T20:44:50Z
+chainB2 stopped (pgid 370715, during q122 qa-create); chainB3 started 2026-12-23T20:47:26Z
+chainQ started (q122 r2 under …2_test names) 2026-12-23T20:50:38Z
+chainApp started 2026-12-23T21:08:40Z
+chainQ done 2026-12-23T21:29:18Z
+chainApp done 2026-12-23T21:54:40Z
+app run 2 (one sign-in per admin) started 2026-12-23T21:55:21Z
+chainA done 2026-12-23T22:23:12Z
+chainB3 parent stopped 2026-12-23T22:24:05Z before pf s1 (test fixes pending); checks s1 continues
+chainM2 + chainS2 started 2026-12-23T22:26:06Z
+chainM2 done 2026-12-23T22:58:20Z
+chainM3S3 started 2026-12-23T22:59:20Z
+chainS2 done 2026-12-24T00:25:35Z
+chainM3S3 done 2026-12-24T00:44:38Z
+cluster stopped 2026-12-24T00:45:03Z
+chain426b started 2026-12-24T01:18:02Z
+chain426b done 2026-12-24T01:41:25Z

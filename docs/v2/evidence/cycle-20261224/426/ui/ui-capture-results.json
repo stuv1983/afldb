@@ -1,0 +1,146 @@
+{
+  "fits": [
+    {
+      "label": "open Alpha light",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Bravo light",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Charlie light",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Alpha light",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "open Bravo light",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "open Charlie light",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "open Alpha dark",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Bravo dark",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Charlie dark",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "open Alpha dark",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "open Bravo dark",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "open Charlie dark",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "accepted Alpha light",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "accepted Alpha light",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "accepted Alpha dark",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "accepted Alpha dark",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "reopened Alpha light",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "reopened Alpha light",
+      "width": 390,
+      "ok": false
+    },
+    {
+      "label": "reopened Alpha dark",
+      "width": 1440,
+      "ok": true
+    },
+    {
+      "label": "reopened Alpha dark",
+      "width": 390,
+      "ok": false
+    }
+  ],
+  "themes": {
+    "light-1440": null,
+    "light-390": null,
+    "dark-1440": null,
+    "dark-390": null
+  },
+  "anonymous": {
+    "status": 307,
+    "location": "/admin/login"
+  },
+  "plainAdmin": {
+    "finalPath": "/admin",
+    "status": 200,
+    "sectionVisible": 0
+  },
+  "text-light-1440": "Internal birth-date conflicts (club register)\n\nThe AFL Tables club register asserts more than one date of birth for the same player across its rows (dob_internal_conflict, written by the legacy register pass, tools/migration/enrich_birth_dates.py). No date is ever applied from a conflict: the stored date, or its absence, is kept. Accepting keeps it and adjudicates exactly the register dates, row counts and profile shown; another date, another register row, another profile or a change to the stored date files the conflict again on the next register run. Open: 3 · Resolved: 1\n\nShow: open · resolved\n\nPLAYER\tSTORED DATE\tDATES THE REGISTER ASSERTS (REGISTER ROWS)\tRECORDED EVIDENCE\nJ426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3524, detected 23 Dec 2026\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Bravo\nplayer 13367\n\tnot recorded\nunknown · disputed\n\t\n1951-01-01 (1 register row)\n1951-02-02 (1 register row)\n1951-03-03 (1 register row)\nAFL Tables club register · profile players/Z/J426_Bravo.html\n\tnone\n\nOPEN issue 3525, detected 23 Dec 2026\nProposed: accept with a reason, keeping the date unknown (no recorded date); the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Charlie\nplayer 13368\n\t1952-05-05\nsourced · disputed\n\t\n1952-05-05 (row count not recorded) · equals the stored date\n1952-06-06 (row count not recorded)\nAFL Tables club register · profile not recorded\n\tnone\n\nOPEN issue 3526, detected 23 Dec 2026\nRecorded before the evidence shape of AFLDB-ISSUE-426 (dates only); the next register run records the full evidence. Nothing to accept until then.",
+  "forms-light-1440": 2,
+  "text-light-390": "Internal birth-date conflicts (club register)\n\nThe AFL Tables club register asserts more than one date of birth for the same player across its rows (dob_internal_conflict, written by the legacy register pass, tools/migration/enrich_birth_dates.py). No date is ever applied from a conflict: the stored date, or its absence, is kept. Accepting keeps it and adjudicates exactly the register dates, row counts and profile shown; another date, another register row, another profile or a change to the stored date files the conflict again on the next register run. Open: 3 · Resolved: 1\n\nShow: open · resolved\n\nPLAYER\tSTORED DATE\tDATES THE REGISTER ASSERTS (REGISTER ROWS)\tRECORDED EVIDENCE\nJ426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3524, detected 23 Dec 2026\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Bravo\nplayer 13367\n\tnot recorded\nunknown · disputed\n\t\n1951-01-01 (1 register row)\n1951-02-02 (1 register row)\n1951-03-03 (1 register row)\nAFL Tables club register · profile players/Z/J426_Bravo.html\n\tnone\n\nOPEN issue 3525, detected 23 Dec 2026\nProposed: accept with a reason, keeping the date unknown (no recorded date); the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Charlie\nplayer 13368\n\t1952-05-05\nsourced · disputed\n\t\n1952-05-05 (row count not recorded) · equals the stored date\n1952-06-06 (row count not recorded)\nAFL Tables club register · profile not recorded\n\tnone\n\nOPEN issue 3526, detected 23 Dec 2026\nRecorded before the evidence shape of AFLDB-ISSUE-426 (dates only); the next register run records the full evidence. Nothing to accept until then.",
+  "forms-light-390": 2,
+  "text-dark-1440": "Internal birth-date conflicts (club register)\n\nThe AFL Tables club register asserts more than one date of birth for the same player across its rows (dob_internal_conflict, written by the legacy register pass, tools/migration/enrich_birth_dates.py). No date is ever applied from a conflict: the stored date, or its absence, is kept. Accepting keeps it and adjudicates exactly the register dates, row counts and profile shown; another date, another register row, another profile or a change to the stored date files the conflict again on the next register run. Open: 3 · Resolved: 1\n\nShow: open · resolved\n\nPLAYER\tSTORED DATE\tDATES THE REGISTER ASSERTS (REGISTER ROWS)\tRECORDED EVIDENCE\nJ426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3524, detected 23 Dec 2026\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Bravo\nplayer 13367\n\tnot recorded\nunknown · disputed\n\t\n1951-01-01 (1 register row)\n1951-02-02 (1 register row)\n1951-03-03 (1 register row)\nAFL Tables club register · profile players/Z/J426_Bravo.html\n\tnone\n\nOPEN issue 3525, detected 23 Dec 2026\nProposed: accept with a reason, keeping the date unknown (no recorded date); the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Charlie\nplayer 13368\n\t1952-05-05\nsourced · disputed\n\t\n1952-05-05 (row count not recorded) · equals the stored date\n1952-06-06 (row count not recorded)\nAFL Tables club register · profile not recorded\n\tnone\n\nOPEN issue 3526, detected 23 Dec 2026\nRecorded before the evidence shape of AFLDB-ISSUE-426 (dates only); the next register run records the full evidence. Nothing to accept until then.",
+  "forms-dark-1440": 2,
+  "text-dark-390": "Internal birth-date conflicts (club register)\n\nThe AFL Tables club register asserts more than one date of birth for the same player across its rows (dob_internal_conflict, written by the legacy register pass, tools/migration/enrich_birth_dates.py). No date is ever applied from a conflict: the stored date, or its absence, is kept. Accepting keeps it and adjudicates exactly the register dates, row counts and profile shown; another date, another register row, another profile or a change to the stored date files the conflict again on the next register run. Open: 3 · Resolved: 1\n\nShow: open · resolved\n\nPLAYER\tSTORED DATE\tDATES THE REGISTER ASSERTS (REGISTER ROWS)\tRECORDED EVIDENCE\nJ426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3524, detected 23 Dec 2026\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Bravo\nplayer 13367\n\tnot recorded\nunknown · disputed\n\t\n1951-01-01 (1 register row)\n1951-02-02 (1 register row)\n1951-03-03 (1 register row)\nAFL Tables club register · profile players/Z/J426_Bravo.html\n\tnone\n\nOPEN issue 3525, detected 23 Dec 2026\nProposed: accept with a reason, keeping the date unknown (no recorded date); the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\n\nJ426 Fixture Charlie\nplayer 13368\n\t1952-05-05\nsourced · disputed\n\t\n1952-05-05 (row count not recorded) · equals the stored date\n1952-06-06 (row count not recorded)\nAFL Tables club register · profile not recorded\n\tnone\n\nOPEN issue 3526, detected 23 Dec 2026\nRecorded before the evidence shape of AFLDB-ISSUE-426 (dates only); the next register run records the full evidence. Nothing to accept until then.",
+  "forms-dark-390": 2,
+  "whitespaceReason": "ERROR A resolution reason is required. Nothing was changed.",
+  "acceptAlpha": "status: Accepted issue 3524. The stored date is kept (or stays unknown); the register dates shown are adjudicated.",
+  "acceptBravo": "status: Accepted issue 3525. The stored date is kept (or stays unknown); the register dates shown are adjudicated.",
+  "v1Forms": 0,
+  "reopenForm-light-1440": 1,
+  "reopenForm-light-390": 1,
+  "reopenForm-dark-1440": 1,
+  "reopenForm-dark-390": 1,
+  "reopen": "status: Reopened: issue 3528 is open again with the same evidence; the acceptance on issue 3524 is kept in the history.",
+  "reopenedOpen-light-1440": 1,
+  "historyAfterReopen-light-1440": "J426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3528, detected 23 Dec 2026 · reopened from issue 3524\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\nDecision history (2)\nAccepted 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “Register rows reviewed; the stored value stands (J426 UI fixture Alpha, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “A further register entry needs a second look (J426 UI fixture, synthetic admin).” · decision 3 · reopened",
+  "reopenedOpen-light-390": 1,
+  "historyAfterReopen-light-390": "J426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3528, detected 23 Dec 2026 · reopened from issue 3524\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\nDecision history (2)\nAccepted 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “Register rows reviewed; the stored value stands (J426 UI fixture Alpha, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “A further register entry needs a second look (J426 UI fixture, synthetic admin).” · decision 3 · reopened",
+  "reopenedOpen-dark-1440": 1,
+  "historyAfterReopen-dark-1440": "J426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3528, detected 23 Dec 2026 · reopened from issue 3524\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\nDecision history (2)\nAccepted 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “Register rows reviewed; the stored value stands (J426 UI fixture Alpha, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “A further register entry needs a second look (J426 UI fixture, synthetic admin).” · decision 3 · reopened",
+  "reopenedOpen-dark-390": 1,
+  "historyAfterReopen-dark-390": "J426 Fixture Alpha\nplayer 13366\n\t1950-03-03\nsourced · disputed\n\t\n1950-03-03 (1 register row) · equals the stored date\n1950-04-04 (2 register rows)\nAFL Tables club register · profile players/Z/J426_Alpha.html\n\tnone\n\nOPEN issue 3528, detected 23 Dec 2026 · reopened from issue 3524\nProposed: accept with a reason, keeping 1950-03-03; the stored date is never changed here and no register date is adopted.\nResolution reason (required, 10–1,000 characters)\nAccept: keep the stored date\nDecision history (2)\nAccepted 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “Register rows reviewed; the stored value stands (J426 UI fixture Alpha, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (2 register date(s), keeping 1950-03-03): “A further register entry needs a second look (J426 UI fixture, synthetic admin).” · decision 3 · reopened",
+  "consoleErrors": [],
+  "abortedOffHost": 0
+}

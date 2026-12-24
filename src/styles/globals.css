@@ -32,15 +32,19 @@
      because a dark shadow vanishes on near-black paper. */
   --edge-shadow:   rgba(33, 31, 27, 0.24);
 
-  /* Accent: aged gold leaf, deliberately not a betting-site red */
-  --accent:        #765913;
+  /* Accent: aged gold leaf, deliberately not a betting-site red. At least 4.5:1 on all four surfaces and on
+     --accent-subtle: --bg-hover 4.60 (a link in a row under the pointer), --accent-subtle 4.64 (a badge); was #765913,
+     4.31 and 4.35 (cycle 24 Dec 2026, amendment C4a). */
+  --accent:        #715511;
   --accent-hover:  #57400b;
   --accent-subtle: #ddd2b5;
-  --focus:         #765913;
+  --focus:         #715511;
 
-  --win:           #3f6b34;
-  --loss:          #9c3b2e;
-  --draw:          #8a6d1f;
+  /* Results, at least 4.5:1 on all four surfaces (a result cell in a hovered row sits on --bg-hover): --win was #3f6b34
+     (4.11 on --bg-hover), --loss #9c3b2e (4.49), --draw #8a6d1f (3.83 on --bg) (cycle 24 Dec 2026, amendments C4b, C4c). */
+  --win:           #3a6331;
+  --loss:          #9a3a2d;
+  --draw:          #6e5616;
 
   /* A ledger is drawn with rules, not rounded cards. */
   --radius:        2px;
@@ -720,7 +724,8 @@ td.audit-wrap code, td.audit-payload code { font-size: 0.75rem; }
   font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg-raised);
-  border: 1px solid var(--border-strong);
+  /* the same 3:1 edge as the other Classic fields (C4f; was --border-strong, 1.84:1; cycle 24 Dec 2026, amendment C4g) */
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
   border-radius: var(--radius);
   min-height: 42px;
   padding: 0.55rem 0.7rem;
@@ -984,6 +989,27 @@ input[type='text'], input[type='search'], input[type='number'], select {
   padding: 0.55rem 0.7rem;
   width: 100%;
 }
+/* Field edge and placeholder (cycle 24 Dec 2026, amendments C4 and D).
+   C4f: the edge that marks a field (its fill is about 1.1:1 against the page, so the border is the only thing that does)
+   meets 3:1 (SC 1.4.11): --border-strong mixed 35 % towards --text, Classic light #797267 (3.12-4.06:1 on the four
+   surfaces; was 1.72-2.23) and dark #7c7f7f (4.06-4.91; was 1.76-2.14). --border-strong itself stays for rules and other
+   borders. D2a: at the field rule's own specificity, so inside a design this reaches only the reused Classic fields the
+   design does not style itself (every design rule is prefixed and wins); Stats Desk, whose --border-strong is lighter,
+   sets --ds-field-edge-mix: 45% (1.34 and 1.84:1 measured; after 3.40-3.70 light, 5.17-5.86 dark).
+   C4e: untyped, email and password inputs and textareas outside a design root (the sign-in form, admin forms) were left
+   to the browser's own field colours, which in dark mode are a grey #3b3b3b box whose placeholder measured 2.43:1. They
+   take the Classic field colours and the same 1px edge; their size, padding and font are unchanged.
+   C4d and D1b/D2b: placeholder text at --text-faint, at least 4.5:1 on the field in Classic and in each design (browser
+   defaults measured 3.94:1 Chromium, 3.49:1 Firefox, 2.01:1 WebKit in Classic light). Zero-specificity, so a design's own
+   placeholder rules win. The focused border below still wins over all of these. */
+input:is([type='text'], [type='search'], [type='number']),
+select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }
+:where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) {
+  color: var(--text);
+  background-color: var(--bg-raised);
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
+}
+:where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }
 input:focus-visible, select:focus-visible { border-color: var(--focus); }
 
 label {
@@ -2071,6 +2097,31 @@ details.admin-section > summary h2 {
 @media (max-width: 640px) {
   .consent-banner {
     bottom: var(--tabbar-height, 3.5rem);
+  }
+}
+
+/* AFLDB-ISSUE-406 (WCAG 2.2 SC 2.4.11 Focus Not Obscured; cycle 24 Dec 2026, review RA-11): while the banner is
+   unanswered it covers the bottom of the viewport, and the last controls of every page (the footer links) sat
+   wholly under it because the page could not scroll any further. ConsentBanner publishes its own measured height as
+   `--consent-banner-h` on <html> while it is shown; these rules add a spacer of that height at the end of <body>, so
+   the last control can be scrolled above the banner, and add the height to the root `scroll-padding-bottom`, so
+   focus and fragment scrolling treat the area under the banner as out of view (the scroll-padding technique of the
+   W3C Understanding document for SC 2.4.11). Every design: the banner is a child of <body> in all four. Nothing
+   changes once the banner is answered (the selector stops matching and the property is removed). */
+body:has(> .consent-banner)::after {
+  content: '';
+  display: block;
+  height: var(--consent-banner-h, 0px);
+}
+html:has(body > .consent-banner) { scroll-padding-bottom: var(--consent-banner-h, 0px); }
+@media (max-width: 760px) {
+  html:has(.ds-sd-tabs):has(body > .consent-banner) {
+    scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px));
+  }
+}
+@media (max-width: 640px) {
+  html:has(.tab-bar):has(body > .consent-banner) {
+    scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px));
   }
 }
 

@@ -1,0 +1,18 @@
+== start 2026-12-23T20:13:20Z head 4930000bc3fbefa08e5b764f98a61568e9d6b64b tree 22c3fdce4b561f541e6ae88bf49e2681717c70a2 status 0
+copy rc=0 status after staging: 0
+PREREQ data/sources/afl_api/rosters/rosters-20260905 files=16 tree-sha256=edc5290371e07894766235e3d253dfc0cc43032e8dc0193e6f9b37d154a2252b
+PREREQ data/sources/afltables/club_lists/club-lists-20260905 files=43 tree-sha256=a5bb75f8d7a0a8d27b7800a195f06d397f4cce32f1653fac04523e3bfa99b95f
+PREREQ data/sources/afltables/fitzroy_core/c2-2026-final-core-v1 files=132 tree-sha256=5f183a52be593d6deb3353699725b922276203aa9ea91a2e1a2b3f79517305cf
+PREREQ data/sources/afltables/fitzroy_core/c2-2026-final-ladder-v1 files=130 tree-sha256=6502c3a8e095cd120303429c1be1a53b2e069adc78d7e8fdf14c33f19fd2d377
+PREREQ data/sources/afltables/coaches/coaches-20260905/raw files=387 tree-sha256=4fc24055e91f0c97c49b04fbe0af025b414c231f83c0a4c121681b4ca78bb43f
+PREREQ data/sources/draftguru/annual-html-20260826 files=90 tree-sha256=ceea2d344aa5eb8826edd54c0dae574188738e94cc26ee67a9e7ab8368264de2
+PREREQ data/sources/afltables/fitzroy_core/full-history-20260902 files=131 tree-sha256=ac4733708f271db07a4620b1f296273f9fea2366218428627e7739dac3c961e6
+PREREQ data/sources/draftguru/person-html-20260826 files=247 tree-sha256=0efacd0e481cd079770d3d4d2095009646600aaeb51178bc999478b8e41660a7
+PREREQ data/sources/draftguru/full-history-20260826 files=42 tree-sha256=527a81bdb89dfa0b5e923b5cd7d423cda6f5dd3fdd3f1485d5e32af115bdf43e
+afl_api/fixtures absent (withheld inputs not staged)
+== npm ci node v22.23.2 npm 10.9.8
+npm-ci rc=0 12s
+venv pip rc=0
+python Python 3.12.3 psycopg 3.3.4
+status at end: 0
+== SETUP-DONE 2026-12-23T20:13:43Z

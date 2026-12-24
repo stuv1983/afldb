@@ -1,0 +1,18 @@
+{
+  "route": "records-table",
+  "path": "/records/most-games",
+  "theme": "dark",
+  "project": "a11y-desktop",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3814/records/most-games",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 602
+    }
+  ]
+}

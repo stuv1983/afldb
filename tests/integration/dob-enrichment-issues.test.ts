@@ -15,11 +15,13 @@ import {
   acceptBirthDateDiscrepancy,
   acceptBirthDateDiscrepancyLocked,
   listBirthDateDisagreements,
+  listInternalBirthDateConflicts,
   readBirthDateEvidenceToken,
   reopenDiscrepancyLocked,
 } from '@/db/queries/player-discrepancies';
 
 import {
+  UNLEDGERED_RESOLUTIONS_SQL,
   backlogEvidenceSql,
   dobEvidenceCoveredSql,
   dobEvidenceSql,
@@ -1873,6 +1875,225 @@ print(json.dumps(out, sort_keys=True))
         await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
       }
     }, 240_000);
+  });
+
+  // ---------------------------------------------------------------------
+  // AFLDB-ISSUE-426: dob_internal_conflict (the register asserts more than
+  // one date for one player) records its evidence, keeps one stable open row,
+  // never applies a date, and holds an adjudication while the evidence holds.
+  // ---------------------------------------------------------------------
+  describe('AFLDB-ISSUE-426: internal register conflicts', () => {
+    type InternalRow = { id: string; open: boolean; resolution: string | null; details: Record<string, unknown> };
+    const internalRows = (playerId: number) => sql<InternalRow[]>`
+      SELECT id::text AS id, resolved_at IS NULL AS open, resolution, details FROM data_issues
+       WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = 'dob_internal_conflict' ORDER BY id`;
+    const playerState = async (playerId: number) => (await sql<{ dob: string | null; disputed: boolean; confidence: string }[]>`
+      SELECT dob::text AS dob, dob_disputed AS disputed, dob_confidence::text AS confidence FROM players WHERE id = ${playerId}`)[0];
+    // One register row per entry; the same profile under several entries is how the register comes to disagree.
+    const register = (legacyId: number, profileUrl: string, dates: string[]) =>
+      dates.map((dobRaw) => ({ profileUrl, dobRaw, legacyId }));
+    const runWith = (rows: Array<{ profileUrl: string; dobRaw: string; legacyId: number }>, label: string, extraArgs: string[] = []) => {
+      const sqliteDb = join(mkdtempSync(join(tmpdir(), 'issue426-sqlite-')), 'legacy.sqlite');
+      try {
+        buildRegisterFixtureDb(sqliteDb, rows);
+        expectSuccess(runRegister(sqliteDb, extraArgs), label);
+      } finally {
+        rmSync(sqliteDb, { force: true });
+      }
+    };
+    // What an acceptance leaves on the row it resolves (the shape the AFLDB-ISSUE-426 acceptance and replay write):
+    // here by SQL, because this file's writer contract must hold whoever resolved the row.
+    const resolveAsAccepted = async (issueId: string, storedDob: string | null) => {
+      await sql`
+        UPDATE data_issues
+           SET resolved_at = now(), resolution = 'accepted: AFLDB-ISSUE-426 fixture decision',
+               details = details || jsonb_build_object('acceptance', jsonb_build_object('stored_dob', ${storedDob}::text))
+         WHERE id = ${issueId}::bigint`;
+    };
+
+    it('records the conflicting values and their source, applies no date, and keeps NULL as unknown', async () => {
+      const legacyNull = nextLegacyId();
+      const legacyReal = nextLegacyId();
+      const unknown = await createFixturePlayer({ legacyPlayerId: legacyNull });            // dob NULL: unknown
+      const known = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyReal });
+      runWith([
+        ...register(legacyNull, 'players/I/I426_N.html', ['1951-02-02', '1951-01-01', '1951-02-02']),
+        ...register(legacyReal, 'players/I/I426_R.html', ['1950-03-03', '1950-04-04']),
+      ], 'register run (internal conflicts)');
+
+      const [n] = await internalRows(unknown.id);
+      expect(n.open).toBe(true);
+      expect(n.details).toEqual({
+        version: 2, source: 'afltables', evidence_type: 'club_player_register', external_id: 'players/I/I426_N.html',
+        dates: ['1951-01-01', '1951-02-02'], occurrences: { '1951-01-01': 1, '1951-02-02': 2 }, existing_at_detection: null,
+      });
+      // NULL stays unknown: never filled from a conflict, never written as a date anywhere in the evidence.
+      expect(await playerState(unknown.id)).toEqual({ dob: null, disputed: true, confidence: 'unknown' });
+      const [r] = await internalRows(known.id);
+      expect(r.details).toMatchObject({ dates: ['1950-03-03', '1950-04-04'], occurrences: { '1950-03-03': 1, '1950-04-04': 1 },
+        existing_at_detection: '1950-03-03', external_id: 'players/I/I426_R.html' });
+      expect(await playerState(known.id)).toEqual({ dob: '1950-03-03', disputed: true, confidence: 'sourced' });
+      // Every asserted date is kept as evidence; none justifies the stored date.
+      const evidence = await sql<{ dob: string; occurrences: number; justifies: boolean }[]>`
+        SELECT e.dob::text AS dob, e.occurrences, e.id IS NOT DISTINCT FROM p.dob_evidence_id AS justifies
+          FROM player_birth_evidence e JOIN players p ON p.id = e.player_id
+         WHERE e.player_id = ${unknown.id} ORDER BY e.dob`;
+      expect(evidence).toEqual([{ dob: '1951-01-01', occurrences: 1, justifies: false }, { dob: '1951-02-02', occurrences: 2, justifies: false }]);
+
+      // The read model shows the same evidence; NULL is null, never a date.
+      const page = await listInternalBirthDateConflicts({ filter: 'open', limit: 1000 }, sql);
+      expect(page.rows.find((x) => x.issueId === n.id)).toMatchObject({
+        playerId: unknown.id, storedDob: null, existingAtDetection: null, detailsVersion: 2, externalId: 'players/I/I426_N.html',
+        asserted: [{ date: '1951-01-01', registerRows: 1 }, { date: '1951-02-02', registerRows: 2 }], unledgered: false,
+      });
+    });
+
+    it('keeps one stable open row across unchanged runs and withdraws it when the conflict clears', async () => {
+      const legacyId = nextLegacyId();
+      const fp = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyId });
+      const rows = register(legacyId, 'players/I/I426_S.html', ['1950-03-03', '1950-04-04']);
+      runWith(rows, 'register run 1');
+      const [first] = await internalRows(fp.id);
+      const [{ detectedAt: detected1 }] = await sql<{ detectedAt: string }[]>`
+        SELECT detected_at::text AS "detectedAt" FROM data_issues WHERE id = ${first.id}::bigint`;
+      runWith(rows, 'register run 2 (unchanged)');
+      runWith(rows, 'register run 3 (unchanged)');
+      const again = await internalRows(fp.id);
+      expect(again.map((x) => x.id)).toEqual([first.id]);        // no duplicate; the issue keeps its identity
+      expect(again[0].details).toEqual(first.details);
+      const [{ detectedAt: detected3 }] = await sql<{ detectedAt: string }[]>`
+        SELECT detected_at::text AS "detectedAt" FROM data_issues WHERE id = ${first.id}::bigint`;
+      expect(detected3).toBe(detected1);
+      // A version-1 row (dates only) is upgraded in place to the full evidence.
+      await sql`UPDATE data_issues SET details = ${sql.json({ dates: ['1950-03-03', '1950-04-04'] } as never)} WHERE id = ${first.id}::bigint`;
+      runWith(rows, 'register run 4 (v1 row)');
+      expect((await internalRows(fp.id)).map((x) => [x.id, x.details.version])).toEqual([[first.id, 2]]);
+      // The conflict clears (one date, the stored one): withdrawn, the flag cleared, the date untouched.
+      runWith(register(legacyId, 'players/I/I426_S.html', ['1950-03-03']), 'register run 5 (agreement)');
+      expect(await internalRows(fp.id)).toEqual([]);
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: false, confidence: 'sourced' });
+    });
+
+    it('holds an adjudication while the evidence is unchanged and files the conflict again when it changes', async () => {
+      const legacyId = nextLegacyId();
+      const fp = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyId });
+      const path = 'players/I/I426_H.html';
+      const base = register(legacyId, path, ['1950-03-03', '1950-04-04', '1950-04-04']);
+      runWith(base, 'register run (file)');
+      const [open0] = await internalRows(fp.id);
+      await resolveAsAccepted(open0.id, '1950-03-03');
+      await sql`UPDATE players SET dob_disputed = false WHERE id = ${fp.id}`;
+
+      const openCount = async () => (await internalRows(fp.id)).filter((x) => x.open).length;
+      // Unchanged evidence: nothing filed, the flag stays clear, the resolved row is kept untouched.
+      runWith(base, 'register run (unchanged)');
+      expect(await internalRows(fp.id)).toEqual([expect.objectContaining({ id: open0.id, open: false })]);
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: false, confidence: 'sourced' });
+
+      // (a) The same dates in other numbers (another register row): filed again; back to the accepted evidence: withdrawn.
+      runWith([...base, ...register(legacyId, path, ['1950-03-03'])], 'register run (occurrences)');
+      expect(await openCount()).toBe(1);
+      expect(await playerState(fp.id)).toMatchObject({ dob: '1950-03-03', disputed: true });
+      runWith(base, 'register run (back)');
+      expect(await openCount()).toBe(0);
+      expect((await playerState(fp.id)).disputed).toBe(false);
+      // (b) A new date.
+      runWith([...base, ...register(legacyId, path, ['1949-12-12'])], 'register run (new date)');
+      expect(await openCount()).toBe(1);
+      runWith(base, 'register run (back)');
+      expect(await openCount()).toBe(0);
+      // (c) Another source record (the same dates under another profile path). The profile moves, so the pass's
+      // external-identity population check (AFLDB-ISSUE-092) needs its explicit acknowledgement for both moves.
+      runWith(register(legacyId, 'players/I/I426_H2.html', ['1950-03-03', '1950-04-04', '1950-04-04']), 'register run (other profile)',
+        ['--acknowledge-population-drop']);
+      expect(await openCount()).toBe(1);
+      runWith(base, 'register run (back)', ['--acknowledge-population-drop']);
+      expect(await openCount()).toBe(0);
+      // (d) The stored date moved (another decision kept another date): filed again, and the date is still not touched.
+      await sql`UPDATE players SET dob = '1950-04-04' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (stored moved)');
+      expect(await openCount()).toBe(1);
+      expect(await playerState(fp.id)).toMatchObject({ dob: '1950-04-04', disputed: true });
+      await sql`UPDATE players SET dob = '1950-03-03' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (back)');
+      expect(await openCount()).toBe(0);
+      // (e) An audited reopen of the acceptance: no longer an adjudication, so the conflict is open again.
+      await sql`UPDATE data_issues SET details = details || '{"reopened": {"reason": "fixture"}}'::jsonb WHERE id = ${open0.id}::bigint`;
+      runWith(base, 'register run (reopened)');
+      expect(await openCount()).toBe(1);
+      expect((await playerState(fp.id)).disputed).toBe(true);
+      // Never a duplicate open row, whatever happened above; the date was never written.
+      expect((await internalRows(fp.id)).filter((x) => x.open)).toHaveLength(1);
+      expect((await playerState(fp.id)).dob).toBe('1950-03-03');
+    });
+
+    it('a plain resolution holds on its detection evidence; only the latest resolution holds (review RJ LOW-3, LOW-4)', async () => {
+      const legacyId = nextLegacyId();
+      const fp = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyId });
+      const base = register(legacyId, 'players/I/I426_L.html', ['1950-03-03', '1950-04-04']);
+      const openRows = async () => (await internalRows(fp.id)).filter((x) => x.open);
+      runWith(base, 'register run (file)');
+      const [a] = await openRows();
+      // LOW-4: the only resolution this branch has is operator SQL on a version-2 row (no `acceptance` key): it holds on
+      // the evidence recorded at detection, including the stored date then.
+      await sql`UPDATE data_issues SET resolved_at = now(), resolution = 'checked against the register by an operator'
+                 WHERE id = ${a.id}::bigint`;
+      runWith(base, 'register run (plainly resolved)');
+      expect(await openRows()).toEqual([]);
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: false, confidence: 'sourced' });
+      // LOW-3: the stored date moves, the conflict is filed and resolved again with the new date...
+      await sql`UPDATE players SET dob = '1950-04-04' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (stored moved)');
+      const [b] = await openRows();
+      expect(b.details).toMatchObject({ existing_at_detection: '1950-04-04' });
+      await sql`UPDATE data_issues SET resolved_at = now(), resolution = 'second operator decision' WHERE id = ${b.id}::bigint`;
+      runWith(base, 'register run (second decision holds)');
+      expect(await openRows()).toEqual([]);
+      // ...then the date is put back: the FIRST decision was replaced, so it no longer holds; the conflict is filed.
+      await sql`UPDATE players SET dob = '1950-03-03' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (date back; first decision replaced)');
+      const [c] = await openRows();
+      expect(c.details).toMatchObject({ existing_at_detection: '1950-03-03' });
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: true, confidence: 'sourced' });
+      // Every resolved row is kept as history; one open row; no date written by the pass.
+      expect((await internalRows(fp.id)).map((x) => [x.id, x.open])).toEqual([[a.id, false], [b.id, false], [c.id, true]]);
+    });
+
+    it('a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds', async () => {
+      const legacyNull = nextLegacyId();
+      const legacyOld = nextLegacyId();
+      const unknown = await createFixturePlayer({ legacyPlayerId: legacyNull });
+      const old = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyOld });
+      const nullRows = register(legacyNull, 'players/I/I426_U.html', ['1951-01-01', '1951-02-02']);
+      const oldRows = register(legacyOld, 'players/I/I426_O.html', ['1950-03-03', '1950-04-04']);
+      runWith([...nullRows, ...oldRows], 'register run (file)');
+      const [u] = await internalRows(unknown.id);
+      await resolveAsAccepted(u.id, null);                    // accepted: the date stays unknown
+      // A version-1 resolution (dates only, as operator SQL or a pre-AFLDB-ISSUE-426 run would leave it).
+      const [o] = await internalRows(old.id);
+      await sql`UPDATE data_issues SET resolved_at = now(), resolution = 'checked by hand',
+                       details = ${sql.json({ dates: ['1950-03-03', '1950-04-04'] } as never)} WHERE id = ${o.id}::bigint`;
+      runWith([...nullRows, ...oldRows], 'register run (rerun)');
+      expect((await internalRows(unknown.id)).map((x) => x.open)).toEqual([false]);      // held: JSON null = JSON null
+      expect(await playerState(unknown.id)).toMatchObject({ dob: null });
+      expect((await internalRows(old.id)).map((x) => x.open)).toEqual([false, true]);   // too little evidence to match
+      // The unknown date became known (another source, another decision): the acceptance no longer covers it.
+      await sql`UPDATE players SET dob = '1951-01-01', dob_confidence = 'sourced' WHERE id = ${unknown.id}`;
+      runWith([...nullRows, ...oldRows], 'register run (date now known)');
+      expect((await internalRows(unknown.id)).map((x) => x.open)).toEqual([false, true]);
+      expect((await playerState(unknown.id)).dob).toBe('1951-01-01');
+
+      // The residual-loss gate counts every human resolution of the type that no ledger carries (AFLDB-ISSUE-421 §3).
+      const residual = (await sql.unsafe<{ issueType: string; issueId: string }[]>(UNLEDGERED_RESOLUTIONS_SQL))
+        .filter((x) => x.issueId === u.id || x.issueId === o.id).map((x) => [x.issueType, x.issueId]);
+      // The gate lists in its own order: compare as a set (each row exactly once).
+      const byId = (a: string[], b: string[]) => Number(a[1]) - Number(b[1]);
+      expect(residual.sort(byId)).toEqual([['dob_internal_conflict', u.id], ['dob_internal_conflict', o.id]].sort(byId));
+      const page = await listInternalBirthDateConflicts({ filter: 'resolved', limit: 1000 }, sql);
+      expect(page.rows.find((x) => x.issueId === o.id)).toMatchObject({
+        detailsVersion: null, externalId: null, unledgered: true,
+        asserted: [{ date: '1950-03-03', registerRows: null }, { date: '1950-04-04', registerRows: null }] });
+    });
   });
 
   describe('harness integrity', () => {

@@ -1,0 +1,4 @@
+isolated-pg: afldb_v2_j426qpre2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+{"db":"afldb_v2_j426qpre2_test","check":"122-refuses-altered-type-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: unexpected issue_type constraint: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text, 'x'::text])))","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre2_test","check":"122-refuses-missing-subject-check","outcome":"error","code":"P0001","constraint":null,"message":"migration 122: data_issue_adjudications lacks a migration 120 constraint (issue_type: CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_c","expected":"P0001","pass":true}
+{"db":"afldb_v2_j426qpre2_test","check":"precond-left-unchanged","def":"CHECK ((issue_type = ANY (ARRAY['unlinked_player_with_games'::text, 'dob_conflict'::text])))"}

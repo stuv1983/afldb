@@ -1,0 +1,7 @@
+isolated-pg: afldb_v2_j426b122_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55965/afldb_v2_j426b122_test)
+  121 migration file(s), 120 already applied
+
+  applying 122_data_issue_adjudications_internal_dob.sql ... ok (181 ms)
+
+Applied 1 migration(s).

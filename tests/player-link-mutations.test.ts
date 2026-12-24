@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -123,6 +124,7 @@ import {
 } from './integration/afl-api-adjudication-fixtures';
 import { I18_FIXTURE } from '../tools/migration/afl_api_adjudication_i18_fixture';
 import { REPLAY_LOCK_TIMEOUT, parseReplayArgs } from '../tools/migration/replay_data_issue_adjudications';
+import { resolveTestPython } from './python-interpreter';
 
 type SeenQuery = { text: string; values: unknown[] };
 type QueryResponder = (text: string, values: unknown[]) => unknown[];
@@ -4373,6 +4375,68 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       expect(text, legacy).toContain("AND resolved_at IS NOT NULL\n                  AND NOT coalesce(details ? 'reopened', false)");
     }
     expect(dob).toContain('return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))');
+  });
+
+  // AFLDB-ISSUE-426: the register pass's dob_internal_conflict evidence and adjudication rule, evaluated in the real
+  // module (no database). The real runs are in tests/integration/dob-enrichment-issues.test.ts.
+  it('AFLDB-ISSUE-426: internal conflict evidence and fingerprint keep NULL unknown and hold only unchanged evidence', () => {
+    const script = String.raw`
+import json, sys
+from datetime import date
+sys.path.insert(0, "tools/migration")
+import enrich_birth_dates as m
+d = lambda s: date.fromisoformat(s)
+p_null = m._internal_payload("players/X/x.html", {d("1950-02-02"): 2, d("1950-01-01"): 1}, None)
+p_real = m._internal_payload("players/X/x.html", {d("1950-02-02"): 2, d("1950-01-01"): 1}, d("1950-01-01"))
+fp = m._internal_fingerprint
+def accepted(payload, kept):
+    out = dict(payload); out["acceptance"] = {"stored_dob": kept}; return out
+cases = {
+  "null_payload": p_null,
+  "null_fp": list(fp(p_null)),
+  "same_held": fp(accepted(p_null, None)) == fp(p_null),
+  "null_not_held_by_real": fp(accepted(p_null, "1950-01-01")) == fp(p_null),
+  "real_not_held_by_null": fp(accepted(p_real, None)) == fp(p_real),
+  "occurrences_change": fp(m._internal_payload("players/X/x.html", {d("1950-02-02"): 3, d("1950-01-01"): 1}, None)) == fp(p_null),
+  "profile_change": fp(m._internal_payload("players/X/y.html", {d("1950-02-02"): 2, d("1950-01-01"): 1}, None)) == fp(p_null),
+  "v1": fp({"dates": ["1950-01-01", "1950-02-02"]}),
+  "not_dict": fp(None),
+  "no_acceptance_uses_detection": fp(p_real) == fp(accepted(p_real, "1950-01-01")),
+  "unhashable_dates": fp({**p_null, "dates": [["1950-01-01"], "1950-02-02"]}),
+  "unhashable_occurrences": fp({**p_null, "occurrences": {"1950-01-01": [1], "1950-02-02": 2}}),
+  "unhashable_kept": fp(accepted(p_null, {"date": "1950-01-01"})),
+  "description": m._describe_internal_conflict(p_null),
+}
+print(json.dumps(cases, sort_keys=True, default=list))
+`;
+    const run = spawnSync(resolveTestPython(process.cwd()), ['-c', script], { cwd: process.cwd(), encoding: 'utf8' });
+    expect(run.status, run.stderr).toBe(0);
+    const out = JSON.parse(run.stdout.trim().split('\n').pop()!);
+    expect(out.null_payload).toEqual({
+      version: 2, source: 'afltables', evidence_type: 'club_player_register', external_id: 'players/X/x.html',
+      dates: ['1950-01-01', '1950-02-02'], occurrences: { '1950-01-01': 1, '1950-02-02': 2 }, existing_at_detection: null,
+    });
+    expect(out.null_fp).toEqual(['players/X/x.html', ['1950-01-01', '1950-02-02'], [['1950-01-01', 1], ['1950-02-02', 2]], null]);
+    expect(out).toMatchObject({
+      same_held: true, null_not_held_by_real: false, real_not_held_by_null: false, occurrences_change: false,
+      profile_change: false, v1: null, not_dict: null, no_acceptance_uses_detection: true,
+      // review RJ LOW-6: a hand-edited row holding a list or object where a scalar belongs matches nothing (it never
+      // holds) instead of aborting the run.
+      unhashable_dates: null, unhashable_occurrences: null, unhashable_kept: null,
+    });
+    expect(out.description).toContain('the stored value (no recorded date) is retained');
+    // Source contract: the pass never fills (or otherwise applies) a date for a player whose register disagrees, and an
+    // audited reopen is never read as an adjudication.
+    const text = readFileSync(join(process.cwd(), 'tools', 'migration', 'enrich_birth_dates.py'), 'utf8');
+    expect(text).toContain('internal_conflicts.append((afldb_id, dict(dates), external_id))\n            continue');
+    // Review RJ LOW-3/LOW-10: only the player's latest resolution can hold (DISTINCT ON, newest first), a reopened
+    // latest resolution holds nothing, and the open rows are locked before the resolutions are read.
+    const reconcile = text.slice(text.indexOf('# dob_internal_conflict: reconciled'));
+    expect(reconcile).toContain("SELECT DISTINCT ON (entity_id) entity_id, details FROM data_issues");
+    expect(reconcile).toContain('ORDER BY entity_id, resolved_at DESC, id DESC');
+    expect(reconcile).toContain('if isinstance(details, dict) and "reopened" in details:\n                continue');
+    expect(reconcile.indexOf('FOR UPDATE')).toBeGreaterThan(-1);
+    expect(reconcile.indexOf('FOR UPDATE')).toBeLessThan(reconcile.indexOf('SELECT DISTINCT ON (entity_id)'));
   });
 
   // AFLDB-ISSUE-421: the ledger statements go through tx.unsafe (the evidence SQL is shared with the replay). `head` is
