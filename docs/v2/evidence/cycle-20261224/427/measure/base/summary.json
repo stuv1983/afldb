@@ -1,0 +1,985 @@
+{
+ "dir": "measure/base",
+ "states": {
+  "committed": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "committed",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    },
+    "M": {
+     "planned": "Hash Join(Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "committed",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 6427.397,
+      "min": 5812.456,
+      "max": 6569.409
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.603,
+      "min": 1.192,
+      "max": 1.981
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2694929,
+      "min": 2694929,
+      "max": 2694929
+     },
+     "shapes": "Hash Join(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 14.53,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 6095.169,
+      "min": 5440.8,
+      "max": 6730.378
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.295,
+      "min": 1.174,
+      "max": 1.848
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2698340,
+      "min": 2698340,
+      "max": 2698340
+     },
+     "shapes": "Hash Join(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 14.42,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":752,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 6528.823,
+      "min": 5307.805,
+      "max": 6890.978
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.248,
+      "min": 1.195,
+      "max": 1.689
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2698306,
+      "min": 2698306,
+      "max": 2698306
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 14.67,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 6125.128,
+      "min": 5216.817,
+      "max": 7089.887
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.495,
+      "min": 1.212,
+      "max": 1.854
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2706331,
+      "min": 2706331,
+      "max": 2706331
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 14.67,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":753,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "forced": {
+   "equivalence": null,
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3902.903,
+      "min": 3750.375,
+      "max": 4724.337
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.123,
+      "min": 1.044,
+      "max": 1.444
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2694798,
+      "min": 2694798,
+      "max": 2694798
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.74,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3826.094,
+      "min": 3700.363,
+      "max": 4767.961
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.097,
+      "min": 0.995,
+      "max": 1.8
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2694691,
+      "min": 2694691,
+      "max": 2694691
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.74,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 0,
+     "executionMs": {
+      "n": 0
+     },
+     "planningMs": {
+      "n": 0
+     },
+     "sharedHit": {
+      "n": 0
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "",
+     "acceptedLoops": "",
+     "loadMedian": 11.89,
+     "notCompleted": [
+      "canceling statement due to statement timeout after cap"
+     ],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 0,
+     "executionMs": {
+      "n": 0
+     },
+     "planningMs": {
+      "n": 0
+     },
+     "sharedHit": {
+      "n": 0
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "",
+     "acceptedLoops": "",
+     "loadMedian": 11.89,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "rerun": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 0,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "rerun",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "first": {
+       "opened": 3519,
+       "refreshed": 0,
+       "resolved": 0,
+       "superseded": 0
+      }
+     }
+    },
+    "M": {
+     "planned": "Nested Loop(Anti)",
+     "result": {
+      "opened": 0,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "rerun",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "first": {
+       "opened": 3519,
+       "refreshed": 0,
+       "resolved": 0,
+       "superseded": 0
+      }
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 9438.392,
+      "min": 9220.584,
+      "max": 9726.256
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.085,
+      "min": 1.049,
+      "max": 1.197
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2673541,
+      "min": 2673541,
+      "max": 2673541
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 6.08,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 9265.287,
+      "min": 9018.027,
+      "max": 10134.294
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.047,
+      "min": 1.034,
+      "max": 1.102
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2673541,
+      "min": 2673541,
+      "max": 2673541
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 6.09,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 9359.606,
+      "min": 9109.642,
+      "max": 9714.969
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.132,
+      "min": 1.095,
+      "max": 1.275
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2673541,
+      "min": 2673541,
+      "max": 2673541
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 5.92,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 9156.374,
+      "min": 8971.177,
+      "max": 9707.771
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.112,
+      "min": 1.07,
+      "max": 1.739
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2673541,
+      "min": 2673541,
+      "max": 2673541
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 5.95,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "scale4": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 21111,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "scale4",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "extraHistory": 14076
+     }
+    },
+    "M": {
+     "planned": "Nested Loop(Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 21111,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "scale4",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "extraHistory": 14076
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 17300.517,
+      "min": 16552.823,
+      "max": 18723.528
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.134,
+      "min": 1.104,
+      "max": 1.252
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 3303196,
+      "min": 3303196,
+      "max": 3303196
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.31,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 17318.949,
+      "min": 16696.827,
+      "max": 18751.793
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.044,
+      "min": 1.026,
+      "max": 1.096
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 3304352,
+      "min": 3304352,
+      "max": 3304352
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.48,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 17091.05,
+      "min": 16113.59,
+      "max": 19809.823
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.148,
+      "min": 1.122,
+      "max": 1.898
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 3306489,
+      "min": 3306489,
+      "max": 3306489
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 8.13,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 16847.279,
+      "min": 15635.928,
+      "max": 21006.809
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.166,
+      "min": 1.094,
+      "max": 1.685
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 3307488,
+      "min": 3307488,
+      "max": 3307488
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 7.98,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "stale": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    },
+    "M": {
+     "planned": "Nested Loop(Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3865.283,
+      "min": 3690.743,
+      "max": 3904.325
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.152,
+      "min": 1.092,
+      "max": 1.801
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2694798,
+      "min": 2694798,
+      "max": 2694798
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.04,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3745.35,
+      "min": 3625.641,
+      "max": 4002.865
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.047,
+      "min": 1.019,
+      "max": 1.172
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2694691,
+      "min": 2694691,
+      "max": 2694691
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 7.88,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3728.779,
+      "min": 3641.153,
+      "max": 3987.22
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.176,
+      "min": 1.132,
+      "max": 1.899
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2698070,
+      "min": 2698070,
+      "max": 2698070
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 7.98,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 3849.051,
+      "min": 3657.582,
+      "max": 3948.923
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.091,
+      "min": 1.063,
+      "max": 1.749
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2704837,
+      "min": 2704837,
+      "max": 2704837
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 8.22,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":753,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "stale_acc": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 2821,
+      "refreshed": 277,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7441,
+     "open": 3098,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale_acc",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "acceptances": {
+       "same": 500,
+       "changed": 327,
+       "open": 277
+      }
+     }
+    },
+    "M": {
+     "planned": "Nested Loop(Anti)",
+     "result": {
+      "opened": 2821,
+      "refreshed": 277,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7441,
+     "open": 3098,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale_acc",
+      "backlogStats": "f",
+      "unlinked": 3519,
+      "acceptances": {
+       "same": 500,
+       "changed": 327,
+       "open": 277
+      }
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 5222.845,
+      "min": 5042.842,
+      "max": 5286.411
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.154,
+      "min": 1.111,
+      "max": 1.626
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2699979,
+      "min": 2699979,
+      "max": 2699979
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 6.47,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 5159.428,
+      "min": 5015.469,
+      "max": 5302.461
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.033,
+      "min": 1.018,
+      "max": 1.097
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2700719,
+      "min": 2700719,
+      "max": 2700719
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 6.29,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 4719.214,
+      "min": 4632.545,
+      "max": 4860.13
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.155,
+      "min": 1.132,
+      "max": 1.917
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2701629,
+      "min": 2701629,
+      "max": 2701629
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 6.73,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 7,
+     "completed": 7,
+     "executionMs": {
+      "n": 7,
+      "median": 4760.189,
+      "min": 4634.008,
+      "max": 4976.685
+     },
+     "planningMs": {
+      "n": 7,
+      "median": 1.08,
+      "min": 1.072,
+      "max": 1.615
+     },
+     "sharedHit": {
+      "n": 7,
+      "median": 2702366,
+      "min": 2702366,
+      "max": 2702366
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 6.63,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    }
+   }
+  }
+ }
+}

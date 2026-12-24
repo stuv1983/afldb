@@ -1,0 +1,13 @@
+== rebuild start 2026-12-23T20:12:51Z head 4930000bc3fbefa08e5b764f98a61568e9d6b64b
+init rc=0
+start rc=0
+roles rc=0
+create afldb_v2_rb_g427_test rc=0
+plan rc=0
+rebuild rc=0 522s; AFLDB-FINAL-VALIDATION PASSED: 91 checks
+bridge export rc=0
+create afldb_v2_g427base_test rc=0
+bridged import rc=0 46s
+analyze rc=0
+status 0
+== rebuild done 2026-12-23T20:22:58Z

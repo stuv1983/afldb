@@ -1,0 +1,12 @@
+isolated-pg: afldb_v2_g427t_test verified (cluster afldb_v2_isolated, 127.0.0.1:55925); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261224/G/src
+
+ ✓ tests/integration/release-gates.test.ts (88 tests | 87 skipped) 10902ms
+     ✓ computes the accepted set once, even on pre-import statistics and a nested-loop plan (AFLDB-ISSUE-427)  4076ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 87 skipped (88)
+   Start at  10:56:42
+   Duration  20.89s (transform 649ms, setup 8.83s, import 766ms, tests 10.90s, environment 0ms)
+

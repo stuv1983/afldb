@@ -1,0 +1,14 @@
+== phase3 start 2026-12-23T22:59:09Z head e0a141829ee4de08be9eb213294a8d2b648f2734 node v22.23.2 status 0
+integ release-gates rc=0 15s       Tests  88 passed (88)
+integ draftguru-import rc=0 1406s       Tests  35 passed (35)
+integ player-matching rc=0 16s       Tests  27 passed (27)
+negctl release-gates (original SQL) rc=1       Tests  1 failed | 87 skipped (88); restored status 0
+AssertionError: expected [] to have a length of 1 but got +0
+    976|     expect(latestLookups(result.control).map((n) => n.cte)).toEqual(['…
+    978|     expect(result.shape.filter((n) => n.node['Subplan Name'] === 'CTE …
+    979|     expect(latestLookups(result.shape).map((n) => n.cte)).toEqual(['ac…
+posctl release-gates (fixed SQL) rc=0       Tests  1 passed | 87 skipped (88)
+unit root rc=0 955s  Test Files 220 passed | 1 skipped (221)  Tests 14856 passed | 22 skipped (14878) 
+unit noroot rc=0 879s  Test Files 220 passed | 1 skipped (221)  Tests 14854 passed | 24 skipped (14878) 
+status at end 0
+== phase3 done 2026-12-24T00:27:37Z

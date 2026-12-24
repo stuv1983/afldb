@@ -1,0 +1,16 @@
+isolated-pg: afldb_v2_g427t_test verified (cluster afldb_v2_isolated, 127.0.0.1:55925); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261224/G/src
+
+ ✓ tests/integration/release-gates.test.ts (88 tests) 9984ms
+     ✓ 50-199 goals and zero Brownlow votes returns the cohort an independent oracle derives (261 through 2025)  398ms
+     ✓ computes the accepted set once, even on pre-import statistics and a nested-loop plan (AFLDB-ISSUE-427)  4355ms
+     ✓ opens a data issue for every disputed date  747ms
+     ✓ detects a zero vote, a settled status and a published Brownlow on a season in progress  448ms
+
+ Test Files  1 passed (1)
+      Tests  88 passed (88)
+   Start at  09:59:43
+   Duration  13.30s (transform 602ms, setup 2.11s, import 636ms, tests 9.98s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-cycle-20261224/G/tests/integ-release-gates.json

@@ -1,0 +1,7 @@
+== phase4 start 2026-12-23T23:01:49Z
+plans rc=0
+stale 0 M Nested Loop(Anti) 286.3 [ 3519 ] 
+long M 1s
+stale 0 O Nested Loop(Anti) 1255371.2 [ 12383361 ] 
+long O 1256s
+== phase4 done 2026-12-23T23:23:48Z

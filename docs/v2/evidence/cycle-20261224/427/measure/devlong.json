@@ -1,0 +1,37 @@
+{
+ "note": "ISSUE-427 stream G: DEV-shaped copy, stale state, default planner, one run each to completion, diagnostic cap 60 min",
+ "runs": {
+  "O": {
+   "executed": true,
+   "executionMs": 1255371.204,
+   "planningMs": 1.22,
+   "desiredShape": "Nested Loop(Anti)",
+   "lookupLoops": [
+    12383361
+   ],
+   "acceptedLoops": null,
+   "sharedHit": 2319127084,
+   "load": [
+    7.6,
+    6.68,
+    6.72
+   ]
+  },
+  "M": {
+   "executed": true,
+   "executionMs": 286.316,
+   "planningMs": 1.041,
+   "desiredShape": "Nested Loop(Anti)",
+   "lookupLoops": [
+    3519
+   ],
+   "acceptedLoops": 1,
+   "sharedHit": 74400,
+   "load": [
+    5.48,
+    7.52,
+    7.97
+   ]
+  }
+ }
+}

@@ -1,0 +1,471 @@
+isolated-pg: afldb_v2_g427plans_test verified (cluster afldb_v2_isolated, 127.0.0.1:55925); running bash
+Pager usage is off.
+BEGIN
+UPDATE 3519
+SET
+=== O (original), default planner, EXPLAIN
+                                                                                                                                                                                                                              QUERY PLAN                                                                                                                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=457.53..457.55 rows=1 width=16)
+   CTE backlog
+     ->  Index Scan using ix_draft_persons_backlog on draft_persons dp  (cost=1.46..16.46 rows=1 width=142)
+           Filter: (source_id = $1)
+           InitPlan 2 (returns $1)
+             ->  Seq Scan on sources  (cost=0.00..1.18 rows=1 width=2)
+                   Filter: (key = 'draftguru'::text)
+           SubPlan 1
+             ->  Aggregate  (cost=8.32..8.33 rows=1 width=32)
+                   ->  Sort  (cost=8.31..8.32 rows=1 width=16)
+                         Sort Key: k.draft_year, k.draft_kind, k.pick_number, k.id
+                         ->  Index Scan using ix_draft_picks_person on draft_picks k  (cost=0.28..8.30 rows=1 width=16)
+                               Index Cond: (draft_person_id = dp.id)
+   CTE desired
+     ->  Nested Loop Anti Join  (cost=0.00..16.06 rows=1 width=100)
+           Join Filter: (b_1.issue_key = b.issue_key)
+           ->  CTE Scan on backlog b  (cost=0.00..0.02 rows=1 width=140)
+           ->  Nested Loop Anti Join  (cost=0.00..16.00 rows=1 width=32)
+                 Join Filter: (o.issue_key = b_1.issue_key)
+                 ->  CTE Scan on backlog b_1  (cost=0.00..8.11 rows=1 width=32)
+                       Filter: (SubPlan 4)
+                       SubPlan 4
+                         ->  Subquery Scan on latest  (cost=8.06..8.09 rows=1 width=0)
+                               Filter: ((latest.resolution IS NOT NULL) AND (NOT starts_with(latest.resolution, 'linked to player '::text)) AND (latest.resolution <> ALL ('{"no longer reported as having played a senior game","no longer carried by the DraftGuru source","superseded by keyed tracking (AFLDB-ISSUE-416)"}'::text[])) AND (btrim(latest.resolution) <> ''::text) AND ((latest.details -> 'reported_games'::text) = to_jsonb(b_1.reported_games)))
+                               ->  Limit  (cost=8.06..8.07 rows=1 width=422)
+                                     ->  Sort  (cost=8.06..8.07 rows=1 width=422)
+                                           Sort Key: r.resolved_at DESC, r.id DESC
+                                           ->  Seq Scan on data_issues r  (cost=0.00..8.05 rows=1 width=422)
+                                                 Filter: ((resolved_at IS NOT NULL) AND (issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b_1.issue_key))
+                 ->  Seq Scan on data_issues o  (cost=0.00..7.88 rows=1 width=87)
+                       Filter: ((resolved_at IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+   CTE superseded
+     ->  Update on data_issues d  (cost=0.00..7.88 rows=1 width=46)
+           ->  Seq Scan on data_issues d  (cost=0.00..7.88 rows=1 width=46)
+                 Filter: ((resolved_at IS NULL) AND (issue_key IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+   CTE resolved
+     ->  Update on data_issues d_1  (cost=0.00..416.98 rows=1 width=102)
+           ->  Nested Loop Anti Join  (cost=0.00..416.98 rows=1 width=102)
+                 Join Filter: (w.issue_key = d_1.issue_key)
+                 ->  Seq Scan on data_issues d_1  (cost=0.00..8.05 rows=1 width=93)
+                       Filter: ((resolved_at IS NULL) AND starts_with(issue_key, 'draftguru-person:'::text) AND (issue_type = 'unlinked_player_with_games'::text))
+                 ->  CTE Scan on desired w  (cost=0.00..0.02 rows=1 width=88)
+                 SubPlan 8
+                   ->  Seq Scan on draft_persons p  (cost=1.18..408.89 rows=45 width=32)
+                         Filter: ((source_id = $8) AND (('draftguru-person:'::text || player_url) = d_1.issue_key))
+                         InitPlan 7 (returns $8)
+                           ->  Seq Scan on sources sources_1  (cost=0.00..1.18 rows=1 width=2)
+                                 Filter: (key = 'draftguru'::text)
+   CTE upserted
+     ->  Insert on data_issues  (cost=0.00..0.03 rows=1 width=228)
+           Conflict Resolution: UPDATE
+           Conflict Arbiter Indexes: uq_data_issues_open_by_key
+           Conflict Filter: ((data_issues.entity_type IS DISTINCT FROM excluded.entity_type) OR (data_issues.entity_id IS DISTINCT FROM excluded.entity_id) OR (data_issues.description IS DISTINCT FROM excluded.description) OR (data_issues.details IS DISTINCT FROM excluded.details))
+           ->  CTE Scan on desired w_1  (cost=0.00..0.03 rows=1 width=228)
+   InitPlan 11 (returns $14)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: inserted
+   InitPlan 12 (returns $15)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted upserted_1  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: (NOT inserted)
+   InitPlan 13 (returns $16)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on resolved  (cost=0.00..0.02 rows=1 width=0)
+   InitPlan 14 (returns $17)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on superseded  (cost=0.00..0.02 rows=1 width=0)
+ Settings: work_mem = '32MB'
+(69 rows)
+
+=== M (materialized), default planner, EXPLAIN
+                                                                                                                                                                                                                          QUERY PLAN                                                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=457.55..457.57 rows=1 width=16)
+   CTE backlog
+     ->  Index Scan using ix_draft_persons_backlog on draft_persons dp  (cost=1.46..16.46 rows=1 width=142)
+           Filter: (source_id = $1)
+           InitPlan 2 (returns $1)
+             ->  Seq Scan on sources  (cost=0.00..1.18 rows=1 width=2)
+                   Filter: (key = 'draftguru'::text)
+           SubPlan 1
+             ->  Aggregate  (cost=8.32..8.33 rows=1 width=32)
+                   ->  Sort  (cost=8.31..8.32 rows=1 width=16)
+                         Sort Key: k.draft_year, k.draft_kind, k.pick_number, k.id
+                         ->  Index Scan using ix_draft_picks_person on draft_picks k  (cost=0.28..8.30 rows=1 width=16)
+                               Index Cond: (draft_person_id = dp.id)
+   CTE accepted
+     ->  Nested Loop Anti Join  (cost=0.00..16.00 rows=1 width=32)
+           Join Filter: (o.issue_key = b.issue_key)
+           ->  CTE Scan on backlog b  (cost=0.00..8.11 rows=1 width=32)
+                 Filter: (SubPlan 4)
+                 SubPlan 4
+                   ->  Subquery Scan on latest  (cost=8.06..8.09 rows=1 width=0)
+                         Filter: ((latest.resolution IS NOT NULL) AND (NOT starts_with(latest.resolution, 'linked to player '::text)) AND (latest.resolution <> ALL ('{"no longer reported as having played a senior game","no longer carried by the DraftGuru source","superseded by keyed tracking (AFLDB-ISSUE-416)"}'::text[])) AND (btrim(latest.resolution) <> ''::text) AND ((latest.details -> 'reported_games'::text) = to_jsonb(b.reported_games)))
+                         ->  Limit  (cost=8.06..8.07 rows=1 width=422)
+                               ->  Sort  (cost=8.06..8.07 rows=1 width=422)
+                                     Sort Key: r.resolved_at DESC, r.id DESC
+                                     ->  Seq Scan on data_issues r  (cost=0.00..8.05 rows=1 width=422)
+                                           Filter: ((resolved_at IS NOT NULL) AND (issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b.issue_key))
+           ->  Seq Scan on data_issues o  (cost=0.00..7.88 rows=1 width=87)
+                 Filter: ((resolved_at IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+   CTE desired
+     ->  Nested Loop Anti Join  (cost=0.00..0.08 rows=1 width=100)
+           Join Filter: (a.issue_key = b_1.issue_key)
+           ->  CTE Scan on backlog b_1  (cost=0.00..0.02 rows=1 width=140)
+           ->  CTE Scan on accepted a  (cost=0.00..0.02 rows=1 width=32)
+   CTE superseded
+     ->  Update on data_issues d  (cost=0.00..7.88 rows=1 width=46)
+           ->  Seq Scan on data_issues d  (cost=0.00..7.88 rows=1 width=46)
+                 Filter: ((resolved_at IS NULL) AND (issue_key IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+   CTE resolved
+     ->  Update on data_issues d_1  (cost=0.00..416.98 rows=1 width=102)
+           ->  Nested Loop Anti Join  (cost=0.00..416.98 rows=1 width=102)
+                 Join Filter: (w.issue_key = d_1.issue_key)
+                 ->  Seq Scan on data_issues d_1  (cost=0.00..8.05 rows=1 width=93)
+                       Filter: ((resolved_at IS NULL) AND starts_with(issue_key, 'draftguru-person:'::text) AND (issue_type = 'unlinked_player_with_games'::text))
+                 ->  CTE Scan on desired w  (cost=0.00..0.02 rows=1 width=88)
+                 SubPlan 9
+                   ->  Seq Scan on draft_persons p  (cost=1.18..408.89 rows=45 width=32)
+                         Filter: ((source_id = $9) AND (('draftguru-person:'::text || player_url) = d_1.issue_key))
+                         InitPlan 8 (returns $9)
+                           ->  Seq Scan on sources sources_1  (cost=0.00..1.18 rows=1 width=2)
+                                 Filter: (key = 'draftguru'::text)
+   CTE upserted
+     ->  Insert on data_issues  (cost=0.00..0.03 rows=1 width=228)
+           Conflict Resolution: UPDATE
+           Conflict Arbiter Indexes: uq_data_issues_open_by_key
+           Conflict Filter: ((data_issues.entity_type IS DISTINCT FROM excluded.entity_type) OR (data_issues.entity_id IS DISTINCT FROM excluded.entity_id) OR (data_issues.description IS DISTINCT FROM excluded.description) OR (data_issues.details IS DISTINCT FROM excluded.details))
+           ->  CTE Scan on desired w_1  (cost=0.00..0.03 rows=1 width=228)
+   InitPlan 12 (returns $15)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: inserted
+   InitPlan 13 (returns $16)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted upserted_1  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: (NOT inserted)
+   InitPlan 14 (returns $17)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on resolved  (cost=0.00..0.02 rows=1 width=0)
+   InitPlan 15 (returns $18)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on superseded  (cost=0.00..0.02 rows=1 width=0)
+ Settings: work_mem = '32MB'
+(71 rows)
+
+SAVEPOINT
+=== M (materialized), default planner, EXPLAIN ANALYZE
+                                                                                                                                                                                                                          QUERY PLAN                                                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=457.55..457.57 rows=1 width=16) (actual time=323.883..323.895 rows=1 loops=1)
+   Buffers: shared hit=74382 dirtied=428 written=428
+   CTE backlog
+     ->  Index Scan using ix_draft_persons_backlog on draft_persons dp  (cost=1.46..16.46 rows=1 width=142) (actual time=0.142..79.798 rows=3519 loops=1)
+           Filter: (source_id = $1)
+           Buffers: shared hit=10957
+           InitPlan 2 (returns $1)
+             ->  Seq Scan on sources  (cost=0.00..1.18 rows=1 width=2) (actual time=0.008..0.009 rows=1 loops=1)
+                   Filter: (key = 'draftguru'::text)
+                   Rows Removed by Filter: 13
+                   Buffers: shared hit=1
+           SubPlan 1
+             ->  Aggregate  (cost=8.32..8.33 rows=1 width=32) (actual time=0.020..0.020 rows=1 loops=3519)
+                   Buffers: shared hit=10818
+                   ->  Sort  (cost=8.31..8.32 rows=1 width=16) (actual time=0.008..0.008 rows=1 loops=3519)
+                         Sort Key: k.draft_year, k.draft_kind, k.pick_number, k.id
+                         Sort Method: quicksort  Memory: 25kB
+                         Buffers: shared hit=10818
+                         ->  Index Scan using ix_draft_picks_person on draft_picks k  (cost=0.28..8.30 rows=1 width=16) (actual time=0.004..0.004 rows=1 loops=3519)
+                               Index Cond: (draft_person_id = dp.id)
+                               Buffers: shared hit=10809
+   CTE accepted
+     ->  Nested Loop Anti Join  (cost=0.00..16.00 rows=1 width=32) (actual time=161.163..161.166 rows=0 loops=1)
+           Join Filter: (o.issue_key = b.issue_key)
+           Buffers: shared hit=35580
+           ->  CTE Scan on backlog b  (cost=0.00..8.11 rows=1 width=32) (actual time=161.162..161.165 rows=0 loops=1)
+                 Filter: (SubPlan 4)
+                 Rows Removed by Filter: 3519
+                 Buffers: shared hit=35580
+                 SubPlan 4
+                   ->  Subquery Scan on latest  (cost=8.06..8.09 rows=1 width=0) (actual time=0.021..0.021 rows=0 loops=3519)
+                         Filter: ((latest.resolution IS NOT NULL) AND (NOT starts_with(latest.resolution, 'linked to player '::text)) AND (latest.resolution <> ALL ('{"no longer reported as having played a senior game","no longer carried by the DraftGuru source","superseded by keyed tracking (AFLDB-ISSUE-416)"}'::text[])) AND (btrim(latest.resolution) <> ''::text) AND ((latest.details -> 'reported_games'::text) = to_jsonb(b.reported_games)))
+                         Buffers: shared hit=24639
+                         ->  Limit  (cost=8.06..8.07 rows=1 width=422) (actual time=0.020..0.020 rows=0 loops=3519)
+                               Buffers: shared hit=24639
+                               ->  Sort  (cost=8.06..8.07 rows=1 width=422) (actual time=0.019..0.019 rows=0 loops=3519)
+                                     Sort Key: r.resolved_at DESC, r.id DESC
+                                     Sort Method: quicksort  Memory: 25kB
+                                     Buffers: shared hit=24639
+                                     ->  Seq Scan on data_issues r  (cost=0.00..8.05 rows=1 width=422) (actual time=0.016..0.016 rows=0 loops=3519)
+                                           Filter: ((resolved_at IS NOT NULL) AND (issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b.issue_key))
+                                           Rows Removed by Filter: 70
+                                           Buffers: shared hit=24633
+           ->  Seq Scan on data_issues o  (cost=0.00..7.88 rows=1 width=87) (never executed)
+                 Filter: ((resolved_at IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+   CTE desired
+     ->  Nested Loop Anti Join  (cost=0.00..0.08 rows=1 width=100) (actual time=161.330..202.814 rows=3519 loops=1)
+           Join Filter: (a.issue_key = b_1.issue_key)
+           Buffers: shared hit=35596
+           ->  CTE Scan on backlog b_1  (cost=0.00..0.02 rows=1 width=140) (actual time=0.144..2.007 rows=3519 loops=1)
+                 Buffers: shared hit=16
+           ->  CTE Scan on accepted a  (cost=0.00..0.02 rows=1 width=32) (actual time=0.046..0.046 rows=0 loops=3519)
+                 Buffers: shared hit=35580
+   CTE superseded
+     ->  Update on data_issues d  (cost=0.00..7.88 rows=1 width=46) (actual time=0.210..0.210 rows=0 loops=1)
+           Buffers: shared hit=367
+           ->  Seq Scan on data_issues d  (cost=0.00..7.88 rows=1 width=46) (actual time=0.209..0.209 rows=0 loops=1)
+                 Filter: ((resolved_at IS NULL) AND (issue_key IS NULL) AND (issue_type = 'unlinked_player_with_games'::text))
+                 Rows Removed by Filter: 70
+                 Buffers: shared hit=367
+   CTE resolved
+     ->  Update on data_issues d_1  (cost=0.00..416.98 rows=1 width=102) (actual time=0.431..0.433 rows=0 loops=1)
+           Buffers: shared hit=367
+           ->  Nested Loop Anti Join  (cost=0.00..416.98 rows=1 width=102) (actual time=0.430..0.431 rows=0 loops=1)
+                 Join Filter: (w.issue_key = d_1.issue_key)
+                 Buffers: shared hit=367
+                 ->  Seq Scan on data_issues d_1  (cost=0.00..8.05 rows=1 width=93) (actual time=0.429..0.429 rows=0 loops=1)
+                       Filter: ((resolved_at IS NULL) AND starts_with(issue_key, 'draftguru-person:'::text) AND (issue_type = 'unlinked_player_with_games'::text))
+                       Rows Removed by Filter: 70
+                       Buffers: shared hit=367
+                 ->  CTE Scan on desired w  (cost=0.00..0.02 rows=1 width=88) (never executed)
+                 SubPlan 9
+                   ->  Seq Scan on draft_persons p  (cost=1.18..408.89 rows=45 width=32) (never executed)
+                         Filter: ((source_id = $9) AND (('draftguru-person:'::text || player_url) = d_1.issue_key))
+                         InitPlan 8 (returns $9)
+                           ->  Seq Scan on sources sources_1  (cost=0.00..1.18 rows=1 width=2) (never executed)
+                                 Filter: (key = 'draftguru'::text)
+   CTE upserted
+     ->  Insert on data_issues  (cost=0.00..0.03 rows=1 width=228) (actual time=161.629..315.712 rows=3519 loops=1)
+           Conflict Resolution: UPDATE
+           Conflict Arbiter Indexes: uq_data_issues_open_by_key
+           Conflict Filter: ((data_issues.entity_type IS DISTINCT FROM excluded.entity_type) OR (data_issues.entity_id IS DISTINCT FROM excluded.entity_id) OR (data_issues.description IS DISTINCT FROM excluded.description) OR (data_issues.details IS DISTINCT FROM excluded.details))
+           Tuples Inserted: 3519
+           Conflicting Tuples: 0
+           Buffers: shared hit=73648 dirtied=428 written=428
+           ->  CTE Scan on desired w_1  (cost=0.00..0.03 rows=1 width=228) (actual time=161.451..217.205 rows=3519 loops=1)
+                 Buffers: shared hit=39124
+   InitPlan 12 (returns $15)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=322.770..322.770 rows=1 loops=1)
+           Buffers: shared hit=73648 dirtied=428 written=428
+           ->  CTE Scan on upserted  (cost=0.00..0.02 rows=1 width=0) (actual time=161.632..321.206 rows=3519 loops=1)
+                 Filter: inserted
+                 Buffers: shared hit=73648 dirtied=428 written=428
+   InitPlan 13 (returns $16)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=0.460..0.461 rows=1 loops=1)
+           ->  CTE Scan on upserted upserted_1  (cost=0.00..0.02 rows=1 width=0) (actual time=0.459..0.459 rows=0 loops=1)
+                 Filter: (NOT inserted)
+                 Rows Removed by Filter: 3519
+   InitPlan 14 (returns $17)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=0.433..0.434 rows=1 loops=1)
+           Buffers: shared hit=367
+           ->  CTE Scan on resolved  (cost=0.00..0.02 rows=1 width=0) (actual time=0.432..0.432 rows=0 loops=1)
+                 Buffers: shared hit=367
+   InitPlan 15 (returns $18)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=0.212..0.212 rows=1 loops=1)
+           Buffers: shared hit=367
+           ->  CTE Scan on superseded  (cost=0.00..0.02 rows=1 width=0) (actual time=0.210..0.211 rows=0 loops=1)
+                 Buffers: shared hit=367
+ Settings: work_mem = '32MB'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 1.028 ms
+ Execution Time: 324.851 ms
+(113 rows)
+
+ROLLBACK
+SET
+SET
+=== O (original), nested loops forced, EXPLAIN (the shape that hung)
+                                                                                                                                                                                                                              QUERY PLAN                                                                                                                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=991.05..991.07 rows=1 width=16)
+   CTE backlog
+     ->  Index Scan using ix_draft_persons_backlog on draft_persons dp  (cost=1.46..16.46 rows=1 width=142)
+           Filter: (source_id = $1)
+           InitPlan 2 (returns $1)
+             ->  Seq Scan on sources  (cost=0.00..1.18 rows=1 width=2)
+                   Filter: (key = 'draftguru'::text)
+           SubPlan 1
+             ->  Aggregate  (cost=8.32..8.33 rows=1 width=32)
+                   ->  Sort  (cost=8.31..8.32 rows=1 width=16)
+                         Sort Key: k.draft_year, k.draft_kind, k.pick_number, k.id
+                         ->  Index Scan using ix_draft_picks_person on draft_picks k  (cost=0.28..8.30 rows=1 width=16)
+                               Index Cond: (draft_person_id = dp.id)
+   CTE desired
+     ->  Nested Loop Anti Join  (cost=0.28..438.49 rows=1 width=100)
+           Join Filter: (b_1.issue_key = b.issue_key)
+           ->  CTE Scan on backlog b  (cost=0.00..0.02 rows=1 width=140)
+           ->  Nested Loop Anti Join  (cost=0.28..438.43 rows=1 width=32)
+                 ->  CTE Scan on backlog b_1  (cost=0.00..422.11 rows=1 width=32)
+                       Filter: (SubPlan 4)
+                       SubPlan 4
+                         ->  Subquery Scan on latest  (cost=422.06..422.09 rows=1 width=0)
+                               Filter: ((latest.resolution IS NOT NULL) AND (NOT starts_with(latest.resolution, 'linked to player '::text)) AND (latest.resolution <> ALL ('{"no longer reported as having played a senior game","no longer carried by the DraftGuru source","superseded by keyed tracking (AFLDB-ISSUE-416)"}'::text[])) AND (btrim(latest.resolution) <> ''::text) AND ((latest.details -> 'reported_games'::text) = to_jsonb(b_1.reported_games)))
+                               ->  Limit  (cost=422.06..422.06 rows=1 width=422)
+                                     ->  Sort  (cost=422.06..422.06 rows=1 width=422)
+                                           Sort Key: r.resolved_at DESC, r.id DESC
+                                           ->  Seq Scan on data_issues r  (cost=0.00..422.05 rows=1 width=422)
+                                                 Filter: ((resolved_at IS NOT NULL) AND (issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b_1.issue_key))
+                 ->  Index Only Scan using uq_data_issues_open_by_key on data_issues o  (cost=0.28..8.30 rows=1 width=87)
+                       Index Cond: ((issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b_1.issue_key))
+   CTE superseded
+     ->  Update on data_issues d  (cost=0.27..118.64 rows=4 width=46)
+           ->  Index Scan using ix_data_issues_open on data_issues d  (cost=0.27..118.64 rows=4 width=46)
+                 Index Cond: (issue_type = 'unlinked_player_with_games'::text)
+                 Filter: ((resolved_at IS NULL) AND (issue_key IS NULL))
+   CTE resolved
+     ->  Update on data_issues d_1  (cost=0.28..417.23 rows=1 width=102)
+           ->  Nested Loop Anti Join  (cost=0.28..417.23 rows=1 width=102)
+                 Join Filter: (w.issue_key = d_1.issue_key)
+                 ->  Index Scan using uq_data_issues_open_by_key on data_issues d_1  (cost=0.28..8.30 rows=1 width=93)
+                       Index Cond: ((issue_type = 'unlinked_player_with_games'::text) AND (issue_key >= 'draftguru-person:'::text) AND (issue_key < 'draftguru-person;'::text))
+                       Filter: ((resolved_at IS NULL) AND starts_with(issue_key, 'draftguru-person:'::text))
+                 ->  CTE Scan on desired w  (cost=0.00..0.02 rows=1 width=88)
+                 SubPlan 8
+                   ->  Seq Scan on draft_persons p  (cost=1.18..408.89 rows=45 width=32)
+                         Filter: ((source_id = $9) AND (('draftguru-person:'::text || player_url) = d_1.issue_key))
+                         InitPlan 7 (returns $9)
+                           ->  Seq Scan on sources sources_1  (cost=0.00..1.18 rows=1 width=2)
+                                 Filter: (key = 'draftguru'::text)
+   CTE upserted
+     ->  Insert on data_issues  (cost=0.00..0.03 rows=1 width=228)
+           Conflict Resolution: UPDATE
+           Conflict Arbiter Indexes: uq_data_issues_open_by_key
+           Conflict Filter: ((data_issues.entity_type IS DISTINCT FROM excluded.entity_type) OR (data_issues.entity_id IS DISTINCT FROM excluded.entity_id) OR (data_issues.description IS DISTINCT FROM excluded.description) OR (data_issues.details IS DISTINCT FROM excluded.details))
+           ->  CTE Scan on desired w_1  (cost=0.00..0.03 rows=1 width=228)
+   InitPlan 11 (returns $15)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: inserted
+   InitPlan 12 (returns $16)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on upserted upserted_1  (cost=0.00..0.02 rows=1 width=0)
+                 Filter: (NOT inserted)
+   InitPlan 13 (returns $17)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8)
+           ->  CTE Scan on resolved  (cost=0.00..0.02 rows=1 width=0)
+   InitPlan 14 (returns $18)
+     ->  Aggregate  (cost=0.09..0.10 rows=1 width=8)
+           ->  CTE Scan on superseded  (cost=0.00..0.08 rows=4 width=0)
+ Settings: work_mem = '32MB', enable_hashjoin = 'off', enable_mergejoin = 'off'
+(70 rows)
+
+=== M (materialized), nested loops forced, EXPLAIN ANALYZE
+                                                                                                                                                                                                                          QUERY PLAN                                                                                                                                                                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=991.07..991.09 rows=1 width=16) (actual time=992.461..992.473 rows=1 loops=1)
+   Buffers: shared hit=1346556 dirtied=373 written=373
+   CTE backlog
+     ->  Index Scan using ix_draft_persons_backlog on draft_persons dp  (cost=1.46..16.46 rows=1 width=142) (actual time=0.073..108.149 rows=3519 loops=1)
+           Filter: (source_id = $1)
+           Buffers: shared hit=10948
+           InitPlan 2 (returns $1)
+             ->  Seq Scan on sources  (cost=0.00..1.18 rows=1 width=2) (actual time=0.008..0.010 rows=1 loops=1)
+                   Filter: (key = 'draftguru'::text)
+                   Rows Removed by Filter: 13
+                   Buffers: shared hit=1
+           SubPlan 1
+             ->  Aggregate  (cost=8.32..8.33 rows=1 width=32) (actual time=0.026..0.026 rows=1 loops=3519)
+                   Buffers: shared hit=10809
+                   ->  Sort  (cost=8.31..8.32 rows=1 width=16) (actual time=0.012..0.012 rows=1 loops=3519)
+                         Sort Key: k.draft_year, k.draft_kind, k.pick_number, k.id
+                         Sort Method: quicksort  Memory: 25kB
+                         Buffers: shared hit=10809
+                         ->  Index Scan using ix_draft_picks_person on draft_picks k  (cost=0.28..8.30 rows=1 width=16) (actual time=0.005..0.006 rows=1 loops=3519)
+                               Index Cond: (draft_person_id = dp.id)
+                               Buffers: shared hit=10809
+   CTE accepted
+     ->  Nested Loop Anti Join  (cost=0.28..438.43 rows=1 width=32) (actual time=813.010..813.013 rows=0 loops=1)
+           Buffers: shared hit=1302414
+           ->  CTE Scan on backlog b  (cost=0.00..422.11 rows=1 width=32) (actual time=813.010..813.011 rows=0 loops=1)
+                 Filter: (SubPlan 4)
+                 Rows Removed by Filter: 3519
+                 Buffers: shared hit=1302414
+                 SubPlan 4
+                   ->  Subquery Scan on latest  (cost=422.06..422.09 rows=1 width=0) (actual time=0.197..0.197 rows=0 loops=3519)
+                         Filter: ((latest.resolution IS NOT NULL) AND (NOT starts_with(latest.resolution, 'linked to player '::text)) AND (latest.resolution <> ALL ('{"no longer reported as having played a senior game","no longer carried by the DraftGuru source","superseded by keyed tracking (AFLDB-ISSUE-416)"}'::text[])) AND (btrim(latest.resolution) <> ''::text) AND ((latest.details -> 'reported_games'::text) = to_jsonb(b.reported_games)))
+                         Buffers: shared hit=1291473
+                         ->  Limit  (cost=422.06..422.06 rows=1 width=422) (actual time=0.197..0.197 rows=0 loops=3519)
+                               Buffers: shared hit=1291473
+                               ->  Sort  (cost=422.06..422.06 rows=1 width=422) (actual time=0.196..0.196 rows=0 loops=3519)
+                                     Sort Key: r.resolved_at DESC, r.id DESC
+                                     Sort Method: quicksort  Memory: 25kB
+                                     Buffers: shared hit=1291473
+                                     ->  Seq Scan on data_issues r  (cost=0.00..422.05 rows=1 width=422) (actual time=0.191..0.191 rows=0 loops=3519)
+                                           Filter: ((resolved_at IS NOT NULL) AND (issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b.issue_key))
+                                           Rows Removed by Filter: 70
+                                           Buffers: shared hit=1291473
+           ->  Index Only Scan using uq_data_issues_open_by_key on data_issues o  (cost=0.28..8.30 rows=1 width=87) (never executed)
+                 Index Cond: ((issue_type = 'unlinked_player_with_games'::text) AND (issue_key = b.issue_key))
+                 Heap Fetches: 0
+   CTE desired
+     ->  Nested Loop Anti Join  (cost=0.00..0.08 rows=1 width=100) (actual time=813.112..855.512 rows=3519 loops=1)
+           Join Filter: (a.issue_key = b_1.issue_key)
+           Buffers: shared hit=1302421
+           ->  CTE Scan on backlog b_1  (cost=0.00..0.02 rows=1 width=140) (actual time=0.075..1.973 rows=3519 loops=1)
+                 Buffers: shared hit=7
+           ->  CTE Scan on accepted a  (cost=0.00..0.02 rows=1 width=32) (actual time=0.231..0.231 rows=0 loops=3519)
+                 Buffers: shared hit=1302414
+   CTE superseded
+     ->  Update on data_issues d  (cost=0.27..118.64 rows=4 width=46) (actual time=1.297..1.297 rows=0 loops=1)
+           Buffers: shared hit=734
+           ->  Index Scan using ix_data_issues_open on data_issues d  (cost=0.27..118.64 rows=4 width=46) (actual time=1.295..1.296 rows=0 loops=1)
+                 Index Cond: (issue_type = 'unlinked_player_with_games'::text)
+                 Filter: ((resolved_at IS NULL) AND (issue_key IS NULL))
+                 Buffers: shared hit=734
+   CTE resolved
+     ->  Update on data_issues d_1  (cost=0.28..417.23 rows=1 width=102) (actual time=1.442..1.444 rows=0 loops=1)
+           Buffers: shared hit=445
+           ->  Nested Loop Anti Join  (cost=0.28..417.23 rows=1 width=102) (actual time=1.440..1.442 rows=0 loops=1)
+                 Join Filter: (w.issue_key = d_1.issue_key)
+                 Buffers: shared hit=445
+                 ->  Index Scan using uq_data_issues_open_by_key on data_issues d_1  (cost=0.28..8.30 rows=1 width=93) (actual time=1.440..1.440 rows=0 loops=1)
+                       Index Cond: ((issue_type = 'unlinked_player_with_games'::text) AND (issue_key >= 'draftguru-person:'::text) AND (issue_key < 'draftguru-person;'::text))
+                       Filter: ((resolved_at IS NULL) AND starts_with(issue_key, 'draftguru-person:'::text))
+                       Buffers: shared hit=445
+                 ->  CTE Scan on desired w  (cost=0.00..0.02 rows=1 width=88) (never executed)
+                 SubPlan 9
+                   ->  Seq Scan on draft_persons p  (cost=1.18..408.89 rows=45 width=32) (never executed)
+                         Filter: ((source_id = $10) AND (('draftguru-person:'::text || player_url) = d_1.issue_key))
+                         InitPlan 8 (returns $10)
+                           ->  Seq Scan on sources sources_1  (cost=0.00..1.18 rows=1 width=2) (never executed)
+                                 Filter: (key = 'draftguru'::text)
+   CTE upserted
+     ->  Insert on data_issues  (cost=0.00..0.03 rows=1 width=228) (actual time=813.230..981.998 rows=3519 loops=1)
+           Conflict Resolution: UPDATE
+           Conflict Arbiter Indexes: uq_data_issues_open_by_key
+           Conflict Filter: ((data_issues.entity_type IS DISTINCT FROM excluded.entity_type) OR (data_issues.entity_id IS DISTINCT FROM excluded.entity_id) OR (data_issues.description IS DISTINCT FROM excluded.description) OR (data_issues.details IS DISTINCT FROM excluded.details))
+           Tuples Inserted: 3519
+           Conflicting Tuples: 0
+           Buffers: shared hit=1345377 dirtied=373 written=373
+           ->  CTE Scan on desired w_1  (cost=0.00..0.03 rows=1 width=228) (actual time=813.123..870.234 rows=3519 loops=1)
+                 Buffers: shared hit=1305940
+   InitPlan 12 (returns $16)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=989.259..989.260 rows=1 loops=1)
+           Buffers: shared hit=1345377 dirtied=373 written=373
+           ->  CTE Scan on upserted  (cost=0.00..0.02 rows=1 width=0) (actual time=813.233..987.859 rows=3519 loops=1)
+                 Filter: inserted
+                 Buffers: shared hit=1345377 dirtied=373 written=373
+   InitPlan 13 (returns $17)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=0.450..0.450 rows=1 loops=1)
+           ->  CTE Scan on upserted upserted_1  (cost=0.00..0.02 rows=1 width=0) (actual time=0.448..0.448 rows=0 loops=1)
+                 Filter: (NOT inserted)
+                 Rows Removed by Filter: 3519
+   InitPlan 14 (returns $18)
+     ->  Aggregate  (cost=0.02..0.03 rows=1 width=8) (actual time=1.445..1.445 rows=1 loops=1)
+           Buffers: shared hit=445
+           ->  CTE Scan on resolved  (cost=0.00..0.02 rows=1 width=0) (actual time=1.443..1.443 rows=0 loops=1)
+                 Buffers: shared hit=445
+   InitPlan 15 (returns $19)
+     ->  Aggregate  (cost=0.09..0.10 rows=1 width=8) (actual time=1.299..1.300 rows=1 loops=1)
+           Buffers: shared hit=734
+           ->  CTE Scan on superseded  (cost=0.00..0.08 rows=4 width=0) (actual time=1.297..1.298 rows=0 loops=1)
+                 Buffers: shared hit=734
+ Settings: work_mem = '32MB', enable_hashjoin = 'off', enable_mergejoin = 'off'
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.984 ms
+ Execution Time: 992.968 ms
+(113 rows)
+
+ROLLBACK

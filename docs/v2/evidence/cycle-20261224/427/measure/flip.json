@@ -1,0 +1,1249 @@
+{
+ "step": 500,
+ "levels": [
+  {
+   "k": 0,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.08,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.09,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 1,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.08,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.09,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 2,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.08,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.09,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 3,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 4,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 5,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 6,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 7,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 8,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 9,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 10,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 11,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 12,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 13,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 14,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 15,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 16,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 17,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 18,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 19,
+   "pages": 751,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3281.21,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3281.22,
+    "lookupCost": 803.85,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 20,
+   "pages": 754,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3288.42,
+    "lookupCost": 807.05,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3288.43,
+    "lookupCost": 807.05,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 21,
+   "pages": 772,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3307.7,
+    "lookupCost": 826.33,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3307.71,
+    "lookupCost": 826.33,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 22,
+   "pages": 791,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3328.03,
+    "lookupCost": 846.66,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3328.04,
+    "lookupCost": 846.66,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 23,
+   "pages": 809,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3697.75,
+    "lookupCost": 865.92,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3697.75,
+    "lookupCost": 865.92,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 24,
+   "pages": 828,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3718.08,
+    "lookupCost": 886.26,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3718.09,
+    "lookupCost": 886.26,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 25,
+   "pages": 846,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3737.36,
+    "lookupCost": 905.53,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3737.36,
+    "lookupCost": 905.53,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 26,
+   "pages": 865,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3759.44,
+    "lookupCost": 925.87,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3759.45,
+    "lookupCost": 925.87,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 27,
+   "pages": 883,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3778.7,
+    "lookupCost": 945.13,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3778.71,
+    "lookupCost": 945.13,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 28,
+   "pages": 902,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 3795.04,
+    "lookupCost": 965.47,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 3795.04,
+    "lookupCost": 965.47,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 29,
+   "pages": 920,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4164.77,
+    "lookupCost": 984.74,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4164.77,
+    "lookupCost": 984.74,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 30,
+   "pages": 939,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4185.1,
+    "lookupCost": 1005.08,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4185.11,
+    "lookupCost": 1005.08,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 31,
+   "pages": 957,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4204.36,
+    "lookupCost": 1024.34,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4204.37,
+    "lookupCost": 1024.34,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 32,
+   "pages": 976,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4226.45,
+    "lookupCost": 1044.67,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4226.45,
+    "lookupCost": 1044.67,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 33,
+   "pages": 994,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4245.72,
+    "lookupCost": 1063.94,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4245.73,
+    "lookupCost": 1063.94,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 34,
+   "pages": 1013,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4267.17,
+    "lookupCost": 1084.28,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4267.17,
+    "lookupCost": 1084.28,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 35,
+   "pages": 1031,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4636.9,
+    "lookupCost": 1103.56,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4636.9,
+    "lookupCost": 1103.56,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 36,
+   "pages": 1050,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4657.23,
+    "lookupCost": 1123.89,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4657.24,
+    "lookupCost": 1123.89,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 37,
+   "pages": 1069,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4677.57,
+    "lookupCost": 1144.22,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4677.57,
+    "lookupCost": 1144.22,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 38,
+   "pages": 1087,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4698.58,
+    "lookupCost": 1163.48,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4698.58,
+    "lookupCost": 1163.48,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 39,
+   "pages": 1106,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4718.91,
+    "lookupCost": 1183.82,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4718.92,
+    "lookupCost": 1183.82,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 40,
+   "pages": 1124,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 4738.19,
+    "lookupCost": 1203.1,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 4738.19,
+    "lookupCost": 1203.1,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 41,
+   "pages": 1143,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5109.54,
+    "lookupCost": 1223.43,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5109.54,
+    "lookupCost": 1223.43,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 42,
+   "pages": 1161,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5128.8,
+    "lookupCost": 1242.69,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5128.8,
+    "lookupCost": 1242.69,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 43,
+   "pages": 1180,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5149.13,
+    "lookupCost": 1263.03,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5149.14,
+    "lookupCost": 1263.03,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 44,
+   "pages": 1198,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5170.16,
+    "lookupCost": 1282.3,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5170.16,
+    "lookupCost": 1282.3,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 45,
+   "pages": 1217,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5190.49,
+    "lookupCost": 1302.63,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5190.5,
+    "lookupCost": 1302.63,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 46,
+   "pages": 1235,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5209.76,
+    "lookupCost": 1321.89,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5209.77,
+    "lookupCost": 1321.89,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 47,
+   "pages": 1254,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5576.56,
+    "lookupCost": 1342.24,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5576.56,
+    "lookupCost": 1342.24,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 48,
+   "pages": 1272,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Hash Join(Right Anti)",
+    "totalCost": 5595.82,
+    "lookupCost": 1361.51,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5595.82,
+    "lookupCost": 1361.51,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  },
+  {
+   "k": 49,
+   "pages": 1291,
+   "reltuples": 3523,
+   "relpages": 751,
+   "O": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5616.34,
+    "lookupCost": 1381.84,
+    "lookupCte": [
+     "desired"
+    ],
+    "materialize": false
+   },
+   "M": {
+    "desired": "Nested Loop(Anti)",
+    "totalCost": 5616.36,
+    "lookupCost": 1381.84,
+    "lookupCte": [
+     "accepted"
+    ],
+    "materialize": false
+   }
+  }
+ ],
+ "flipped": {
+  "k": 49,
+  "pages": 1291,
+  "reltuples": 3523,
+  "relpages": 751,
+  "O": {
+   "desired": "Nested Loop(Anti)",
+   "totalCost": 5616.34,
+   "lookupCost": 1381.84,
+   "lookupCte": [
+    "desired"
+   ],
+   "materialize": false
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "totalCost": 5616.36,
+   "lookupCost": 1381.84,
+   "lookupCte": [
+    "accepted"
+   ],
+   "materialize": false
+  }
+ },
+ "executedM": {
+  "executionMs": 5773.088,
+  "planningMs": 1.169,
+  "desired": "Nested Loop(Anti)",
+  "totalCost": 5616.36,
+  "lookupCost": 1381.84,
+  "lookupCte": [
+   "accepted"
+  ],
+  "materialize": false,
+  "acceptedLoops": 1,
+  "lookupLoops": [
+   3519
+  ]
+ },
+ "executedO": {
+  "completed": false,
+  "error": "canceling statement due to statement timeout",
+  "afterMs": 300002
+ }
+}
