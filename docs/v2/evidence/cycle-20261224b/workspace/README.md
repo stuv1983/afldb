@@ -16,6 +16,7 @@ contents and hashes of private material stay in the private records named below;
 | Branch | Exactly as given; refused if it exists locally, on `origin`, or in another letter case |
 | Dependencies | `main`'s lockfile compared with the installed tree; a mismatch is refused before anything is created |
 | Partial failure | Undoes only this run's steps, without force, and reports anything it could not undo |
+| Removal | Refused for uncommitted, untracked, ignored or hidden (`skip-worktree`, `assume-unchanged`) content, an unfinished Git operation, or, on Windows, a directory in use |
 
 Two old causes of failure were found: the sibling-only path rule, and a check that the common Git directory was the checkout's
 own. The second blocked every run from `D:\dev\afldb-main`, whatever the path.
@@ -24,8 +25,12 @@ own. The second blocked every run from `D:\dev\afldb-main`, whatever the path.
 creation of `20261224b\bootstrap-proof` with the cycle's `_deps` succeeded (exit 0); a repeat was refused (exit 1); `--remove` succeeded
 (exit 0). Worktree count 15 before and after, branch gone, and both dependency trees kept the same entry counts (24,712 and 24,758).
 
-**Not covered:** a killed process undoes nothing. `preflight -- --mode merge` still requires the primary checkout, so it fails from
-`D:\dev\afldb-main`; not changed here.
+**After review round 1** (1 MED, 6 LOW, all fixed): a worktree in use was half-removed and its dependency link re-created; the tool now
+tests for that first and never links again in an unregistered directory. The other fixes are the hidden edits and unfinished operations above, a
+missing native package for this platform, validation of sibling names, and `preflight -- --mode merge`, which now accepts `main` in a
+linked checkout. The create and remove run was repeated with a second disposable worktree (exit 0).
+
+**Not covered:** a killed process undoes nothing.
 
 ## 2. Documentation review (PR #136)
 
@@ -58,9 +63,9 @@ commits that are not patch-equivalent to `main` touch only paths that `main` has
 and 58 equal except for line endings. The Git status of the clone equals the live one (401 entries without `.codex/`).
 
 **Transition.** Rehearsed forward and back in that clone, with synthetic `.codex/` files; not performed. A plain `git switch main` refuses because
-of untracked files, and loses nothing. The working plan commits the tree to a local recovery branch first. `.codex/` is untracked, not ignored
+of untracked files, and loses nothing. The plan commits the tree to a local recovery branch first. `.codex/` is untracked, not ignored
 and not in `main`, so the switch left it alone. One hazard: Git silently overwrites ignored files that `main` tracks. There are 67; all equal
-`main`'s versions now.
+`main`'s versions now. The plan recomputes that list with a check script just before the switch.
 
 **Obstacles:**
 
@@ -80,21 +85,24 @@ secret scan found one hit, the public no-reply trailer address. The worktree sta
 
 | Worktree (HEAD in `main`) | Kept by, besides 5 `.codex/` files | Recommendation |
 |---|---|---|
-| `afldb-issue-388` | 71 ignored ISSUE-388 evidence files not in `main`, 476 agent returns, and an open terminal | Archive the evidence and returns, then keep only for `.codex/` |
-| `afldb-i379` | 111 browser artefacts, including the restore lists of branches deleted on 7-8 December, 8 ISSUE-392 logs, 7 returns | Same |
+| `afldb-issue-388` | 71 ignored ISSUE-388 evidence files not in `main`, 476 agent returns, and an open terminal | Evidence and returns now archived; kept for `.codex/` and the open terminal |
+| `afldb-i379` | 111 browser artefacts, including the restore lists of branches deleted on 7-8 December, 8 ISSUE-392 logs, 7 returns | Now archived; kept solely for `.codex/` |
 | `afldb-rem-20261114` | Nothing after this archive | Now kept solely for `.codex/` |
+
+The evidence of the first two (576 and 126 files) was copied to `D:\afldb-retained\protected-worktrees-evidence-20261224b\`, without `.codex/`,
+dependencies and build output. The secret scan found nothing, all 704 manifest entries verify, and both worktree statuses are unchanged.
 
 Removing any of the three needs an owner decision on its `.codex/` files.
 
 ## 5. Local branches (2.2)
 
-25 branches existed before this cycle, besides `main`. Nothing was deleted. Nine branches were in no bundle and not in `main`; they are now in
+25 branches existed before this cycle, besides `main`. The coordinator deleted the first two below after this review; 23 remain. Nine branches were in no bundle and not in `main`; they are now in
 `D:\afldb-retained\primary-consolidation-20261224b\unbundled-local-branches.bundle`, restored and compared (9 of 9).
 
 | Branch | State against `main` | Recommendation |
 |---|---|---|
-| `claude/release-17822b29-prep-20261123` | Merged | Delete with `-d` |
-| `claude/successor-packet-d4-20261201` | Merged | Delete with `-d` |
+| `claude/release-17822b29-prep-20261123` | Merged (`90528ed1`) | Deleted with a plain `git branch -d`, after an ancestry check |
+| `claude/successor-packet-d4-20261201` | Merged (`585a606d`) | Deleted the same way |
 | `claude/successor-packet-dated-20261202` | Merged; still on `origin`; named by ISSUE-351 records | Keep until ISSUE-351 closes |
 | `claude/issue-350-early-opening` | Merged; on `origin` | Keep: ISSUE-350 recovery |
 | `claude/issue-350-opening`, `claude/issue-388-p6`, `claude/remediation-20261114` | Merged; checked out | Keep with their worktrees |
@@ -110,13 +118,4 @@ Removing any of the three needs an owner decision on its `.codex/` files.
 
 ## 6. Validation
 
-Revision `ed9165f8`; later commits on the branch change only this file.
-
-| Run | Host | Result | Exit |
-|---|---|---|---|
-| `tests/workflow-preflight.test.ts` | Windows, Node 26.13.1 | 170 passed, 0 failed, 3 skipped | 0 |
-| `tests/workflow-preflight.test.ts` | streamanator, Node 22.23.2 | 173 passed, 0 failed, 0 skipped | 0 |
-| `npm run test:unit` | streamanator, Node 22.23.2 | 14,993 passed, 0 failed, 23 skipped | 0 |
-| `test:preflight`, `typecheck`, `lint:gate` | streamanator, Node 22.23.2 | clean | 0 each |
-
-The 23 skips: 22 are listed in `docs/testing.md` section 9; the other is the `fitzroy-acquisition` ladder witness, which was not staged.
+Pending for the final code revision.

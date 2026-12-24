@@ -95,7 +95,7 @@ The figures above were re-checked and hold, except for these points. Detail:
 - **Shared dependencies.** The primary repository's `node_modules` did not match `main`'s lockfile: `@axe-core/playwright` was
   missing. The file count and the `vitest` check could not show that.
 - **Retained worktrees.** `.codex/` is not the only reason to keep `afldb-issue-388` and `afldb-i379`. Both also hold ignored evidence
-  that is neither in `main` nor in the archive of this cleanup.
+  that is neither in `main` nor in the archive of this cleanup. It was archived separately in that cycle.
 - **Junctions.** With Git 2.56 for Windows, neither `git worktree remove` nor `git clean -xdf` deleted through a junction in a test.
   `worktree remove` left the directory behind instead. Detaching first remains correct.
 - **B21.** The three remote branches were deleted later the same day, after a new check.
