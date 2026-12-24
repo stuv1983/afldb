@@ -1,26 +1,26 @@
 #!/bin/bash
-# c24 stream H — PREPARED, NOT INSTALLED (owner approval required; see
-# docs/v2/evidence/cycle-20261224/reboot/PROPOSED-HOST-CHANGE.md). Install as /usr/local/sbin/streamanator-maintenance-gate
+# AFLDB-ISSUE-428 — PREPARED, NOT INSTALLED (attended owner installation; packet:
+# docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md). Install as /usr/local/sbin/streamanator-maintenance-gate
 # (root:root 0755) on the DEV host streamanator only.
 #
-# The ExecCondition= of the host's two owner-made maintenance units:
-#   apt-auto-reboot-if-required.service  -> streamanator-maintenance-gate reboot
-#   apt-auto-upgrade.service             -> streamanator-maintenance-gate upgrade
-# Exit 0 lets the unit run; exit 1 skips it cleanly (systemd.service(5): ExecCondition exit 1-254 skips the remaining
-# commands and does not fail the unit); exit 255 is a usage error (the unit fails, visibly).
+# Decides whether a maintenance job may run now. It never reboots, upgrades or writes anything itself.
+#   reboot    ExecCondition of apt-auto-reboot-if-required.service (the 03:00 window)
+#   upgrade   ExecCondition of apt-auto-upgrade.service (the 48-hourly dist-upgrade), and needrestart's question
+#             "may afldb and PostgreSQL be restarted now?" (needrestart-streamanator.conf)
+#   security  ExecCondition of apt-daily-upgrade.service (unattended-upgrades). Only live work skips it, never a hold.
+# Exit 0 = run, 1 = skip (systemd.service(5): the unit is skipped, not failed), 255 = usage, 254 = the gate itself broke.
 #
-# It never reboots, upgrades or writes anything itself. It skips the unit when:
-#   - an operator maintenance hold is active: /run/streamanator-maintenance/hold, one line
-#       until=<epoch seconds> reason=<text>
-#     Only `until=` decides validity; any text after it is shown, sanitised and truncated, never required. The hold is
-#     honoured only while `until` is in the future, at most 24 h after the file was last written, at most 24 h from the
-#     gate's own clock, and only if the file was not written in the future. So no single write can hold for more than
-#     24 h, whatever modification time it carries; every renewal is a new, logged decision. /run is tmpfs: holds end at
-#     boot.
-#   - an AFLDB release operation is in progress (deploy/release.mjs build.lock / links.lock in the DEV release root),
-#     unless the lock is older than 6 h or has a modification time in the future (reported, not obeyed);
-#   - reboot only: no reboot is required, or a package manager is running.
-# The hold file is parsed, never sourced or executed.
+# What defers a job:
+#   - a maintenance hold: /run/streamanator-maintenance/hold, one line `until=<epoch seconds> reason=<text>`. Only `until=`
+#     decides; the rest is shown sanitised. It must be a regular file, in the future, at most 24 h after the file was
+#     written and at most 24 h from the gate's own clock, and not written in the future. /run is tmpfs: it ends at boot.
+#   - live work: a release lock (deploy/release.mjs build.lock / links.lock) whose holder still runs, or a running restore,
+#     dump, release or database tool. A lock older than 6 h or a process older than 12 h is reported, not obeyed.
+#   - state that cannot be read (UNKNOWN).
+#   - reboot only: nothing pending, a running package manager, or an interrupted dpkg (a half-configured kernel may not boot).
+# Deferral is time-limited in total, not only per hold: once the reboot has been pending 72 h (upgrade: once the last
+# completed dist-upgrade is 120 h old), a hold or unreadable state no longer defers. Live work and an interrupted dpkg do.
+# The hold and lock files are parsed, never sourced or executed.
 set -u
 export LC_ALL=C # the same parsing under systemd and in an operator's shell, whatever their locale
 mode="${1:-}"
@@ -28,30 +28,62 @@ root="${STREAMANATOR_MG_TEST_ROOT:-}" # tests only: a fake filesystem root
 hold="$root/run/streamanator-maintenance/hold"
 flag="$root/var/run/reboot-required"
 releases="$root/home/arm/afldb-releases"
+upgrade_log="$root/var/log/apt-auto-upgrade.log"
 max_hold_s=86400
 stale_lock_s=21600
+stuck_work_s=43200
+reboot_cap_s=259200
+upgrade_cap_s=432000
 skew_s=60
 say() { echo "streamanator-maintenance-gate($mode): $*"; }
 iso() { date -d "@$1" -Iseconds; }
 mtime() { local t; t="$(stat -c %Y "$1" 2>/dev/null)" && [[ "$t" =~ ^[0-9]+$ ]] && echo "$t"; }
 case "$mode" in
-  reboot|upgrade) ;;
-  *) echo "usage: streamanator-maintenance-gate reboot|upgrade" >&2; exit 255 ;;
+  reboot|upgrade|security) ;;
+  *) echo "usage: streamanator-maintenance-gate reboot|upgrade|security" >&2; exit 255 ;;
 esac
+# An unexpected shell error exits 1 by itself, which systemd would read as an ordinary skip: only finish() may decide.
+decided=''
+trap '[[ -n "$decided" ]] || { say "ERROR: the gate ended without a decision"; exit 254; }' EXIT
+finish() { decided=1; exit "$1"; }
 now="$(date +%s)"
+uncertain=0
+unknown() { say "UNKNOWN: $*"; uncertain=1; }
+
+# How long the job has been owed. The flag is rewritten in place by every later package, which moves its modification time
+# but not its birth time, so the earlier of the two is used.
+owed_since=''
+past_cap=0
+if [[ "$mode" == reboot && -e "$flag" ]]; then
+  if owed_since="$(mtime "$flag")"; then
+    birth="$(stat -c %W "$flag" 2>/dev/null)"
+    [[ "$birth" =~ ^[1-9][0-9]*$ ]] && (( birth < owed_since )) && owed_since="$birth"
+    (( owed_since > now + skew_s )) && owed_since=''
+  fi
+  [[ -n "$owed_since" ]] && (( now - owed_since > reboot_cap_s )) && past_cap=1
+elif [[ "$mode" == upgrade && -r "$upgrade_log" ]]; then
+  done_at="$(grep -a '^===== .* : Completed =====$' "$upgrade_log" | tail -n 1 | cut -d' ' -f2)"
+  [[ -n "$done_at" ]] && owed_since="$(date -d "$done_at" +%s 2>/dev/null)"
+  [[ -n "$owed_since" ]] && (( now - owed_since > upgrade_cap_s )) && past_cap=1
+fi
 pending_note() {
-  if [[ -f "$flag" ]]; then
-    local since; since="$(mtime "$flag")" || return 0
-    say "WARNING reboot pending since $(iso "$since") ($(( (now - since) / 3600 )) h)"
+  [[ "$mode" == reboot && -e "$flag" ]] || return 0
+  if [[ -n "$owed_since" ]]; then
+    say "WARNING reboot pending since $(iso "$owed_since") ($(( (now - owed_since) / 3600 )) h)"
+  else
+    say "UNKNOWN: a reboot is pending but since when could not be read"
   fi
 }
+skip() { say "SKIP: $*"; pending_note; finish 1; }
 
 # 1. The operator's maintenance hold.
-if [[ -e "$hold" || -L "$hold" ]]; then
+if [[ "$mode" != security ]] && [[ -e "$hold" || -L "$hold" ]]; then
   if [[ -L "$hold" || ! -f "$hold" ]]; then
     say "IGNORED hold: $hold is not a regular file"
+  elif ! line="$(head -c 512 "$hold" 2>/dev/null)"; then
+    unknown "the maintenance hold exists but cannot be read"
   else
-    line="$(head -c 512 "$hold" 2>/dev/null | head -n 1)"
+    line="${line%%$'\n'*}"
     if [[ "$line" =~ ^until=([0-9]{9,11})([[:space:]]+(.*))?$ ]]; then
       until="${BASH_REMATCH[1]}"
       reason="${BASH_REMATCH[3]:-}"
@@ -59,19 +91,19 @@ if [[ -e "$hold" || -L "$hold" ]]; then
       reason="${reason//[^[:print:]]/?}"
       (( ${#reason} > 200 )) && reason="${reason:0:200}..."
       if ! written="$(mtime "$hold")"; then
-        say "IGNORED hold: its modification time could not be read"
+        unknown "the maintenance hold's modification time could not be read"
       elif (( written > now + skew_s )); then
         say "IGNORED hold until $(iso "$until"): written in the future ($(iso "$written"))"
       elif (( until > written + max_hold_s )); then
         say "IGNORED hold until $(iso "$until"): more than 24 h after it was written ($(iso "$written"))"
       elif (( until > now + max_hold_s )); then
         say "IGNORED hold until $(iso "$until"): more than 24 h from now"
-      elif (( until > now )); then
-        say "SKIP: maintenance hold until $(iso "$until") (${reason:-no reason given})"
-        [[ "$mode" == reboot ]] && pending_note
-        exit 1
-      else
+      elif (( until <= now )); then
         say "expired hold (until $(iso "$until")) ignored"
+      elif (( past_cap )); then
+        say "WARNING hold until $(iso "$until") overruled: deferred too long already (owed since $(iso "$owed_since"))"
+      else
+        skip "maintenance hold until $(iso "$until") (${reason:-no reason given})"
       fi
     else
       say "IGNORED hold: unrecognised content (expected: until=<epoch seconds> reason=<text>)"
@@ -79,38 +111,82 @@ if [[ -e "$hold" || -L "$hold" ]]; then
   fi
 fi
 
-# 2. An AFLDB release operation in progress.
-for name in build links; do
-  lock="$releases/$name.lock"
-  if [[ -e "$lock" ]] && lock_mtime="$(mtime "$lock")"; then
+# 2. Live work: an AFLDB release operation. A lock whose recorded holder is gone (killed, or lost in a reboot) is a leftover.
+holder_gone() {
+  local text pid start stat
+  text="$(head -c 4096 "$1" 2>/dev/null)" || return 1
+  [[ "$text" =~ \"pid\":([0-9]+) ]] || return 1
+  pid="${BASH_REMATCH[1]}"
+  [[ "$text" =~ \"start\":\"([0-9]+)\" ]] || return 1
+  start="${BASH_REMATCH[1]}"
+  [[ -d "$root/proc" ]] || return 1
+  stat="$(cat "$root/proc/$pid/stat" 2>/dev/null)" || { [[ ! -e "$root/proc/$pid" ]]; return; }
+  read -r -a stat <<<"${stat##*) }"
+  [[ "${stat[19]:-}" != "$start" ]]
+}
+if [[ -d "$releases" && -r "$releases" && -x "$releases" ]]; then
+  for name in build links; do
+    lock="$releases/$name.lock"
+    [[ -e "$lock" ]] || continue
+    if ! lock_mtime="$(mtime "$lock")"; then
+      [[ -e "$lock" ]] && unknown "$lock exists but its age could not be read"
+      continue
+    fi
     age=$(( now - lock_mtime ))
-    if (( age > stale_lock_s )); then
+    if holder_gone "$lock"; then
+      say "WARNING $lock was left by a process that no longer runs: not obeyed (the next release command clears it)"
+    elif (( age > stale_lock_s )); then
       say "WARNING $lock is $(( age / 3600 )) h old: treated as a crashed tool's leftover, not obeyed"
     elif (( age < -skew_s )); then
       say "WARNING $lock has a modification time in the future ($(iso "$lock_mtime")): not obeyed"
     else
-      say "SKIP: AFLDB release operation in progress ($lock)"
-      [[ "$mode" == reboot ]] && pending_note
-      exit 1
+      skip "AFLDB release operation in progress ($lock)"
     fi
-  fi
-done
-
-# 3. reboot only: something to do, and nothing installing packages right now.
-if [[ "$mode" == reboot ]]; then
-  if [[ ! -f "$flag" ]]; then
-    say "SKIP: no reboot required"
-    exit 1
-  fi
-  if pgrep -x apt >/dev/null || pgrep -x apt-get >/dev/null || pgrep -x dpkg >/dev/null \
-    || pgrep -f '(^|/)(unattended-upgrade( |$)|apt\.systemd\.daily)' >/dev/null; then
-    say "SKIP: a package manager is running"
-    pending_note
-    exit 1
-  fi
-  pending_note
-  say "PROCEED: reboot required; no hold, no release operation, no package manager"
+  done
 else
-  say "PROCEED: no hold, no release operation"
+  unknown "the AFLDB release root $releases cannot be read"
 fi
-exit 0
+
+# 3. Live work: restores, dumps, release and database tools, whoever runs them.
+if procs="$(ps -eo pid=,etimes=,comm=,args= 2>/dev/null)" && [[ -n "$procs" ]]; then
+  tool_re='^([^ ]*/)?node .*(deploy/release\.mjs (build|adopt|promote|rollback)|tools/(db|rebuild|migration)/)'
+  while read -r pid elapsed comm args; do
+    case "$comm" in
+      pg_restore|pg_dump|pg_dumpall|pg_basebackup) what="$comm" ;;
+      *) [[ "$args" =~ $tool_re ]] || continue; what="AFLDB tool ${BASH_REMATCH[2]}" ;;
+    esac
+    if [[ "$elapsed" =~ ^[0-9]+$ ]] && (( elapsed > stuck_work_s )); then
+      say "WARNING $what (pid $pid) has run for $(( elapsed / 3600 )) h: treated as stuck, not obeyed"
+    else
+      skip "$what is running (pid $pid)"
+    fi
+  done <<<"$procs"
+else
+  unknown "the process list cannot be read"
+fi
+
+# 4. reboot only: something to do, nothing installing packages, and a package database a reboot is safe with.
+if [[ "$mode" == reboot ]]; then
+  [[ -e "$flag" ]] || skip "no reboot required"
+  for probe in '-x apt' '-x apt-get' '-x dpkg' '-f (^|/)(unattended-upgrade( |$)|apt\.systemd\.daily)'; do
+    pgrep "${probe%% *}" "${probe#* }" >/dev/null 2>&1; rc=$?
+    (( rc == 0 )) && skip "a package manager is running"
+    (( rc > 1 )) && { unknown "pgrep failed (exit $rc): a running package manager cannot be ruled out"; break; }
+  done
+  audit="$(dpkg --admindir="$root/var/lib/dpkg" --audit 2>&1)"; rc=$?
+  if (( rc != 0 )) || [[ -n "$audit" ]] || compgen -G "$root/var/lib/dpkg/updates/[0-9]*" >/dev/null; then
+    skip "interrupted or inconsistent package state (dpkg --audit); repair it first: sudo dpkg --configure -a"
+  fi
+fi
+
+if (( uncertain )) && [[ "$mode" != security ]]; then
+  (( past_cap )) || skip "state above could not be read"
+  say "WARNING unreadable state overruled: deferred too long already (owed since $(iso "$owed_since"))"
+fi
+pending_note
+case "$mode" in
+  reboot) say "PROCEED: reboot required; no hold, no release operation, no package manager" ;;
+  upgrade) say "PROCEED: no hold, no release operation" ;;
+  security) say "PROCEED: no live work" ;;
+esac
+finish 0

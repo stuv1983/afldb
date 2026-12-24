@@ -1,0 +1,22 @@
+# AFLDB-ISSUE-428 — PREPARED, NOT INSTALLED (attended owner installation: docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md).
+# DEV host streamanator only. Install as /etc/systemd/system/streamanator-maintenance-check.service (root:root 0644).
+[Unit]
+Description=DEV host maintenance check (overdue, failed or interrupted maintenance raises an alarm)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=arm
+Group=arm
+# The existing alarm route of the settle and disk checks; its credential stays in arm's own 0600 file.
+Environment=AFLDB_ALARM_CMD=/home/arm/afldb-ops/alarm-email.sh
+ExecStart=/usr/local/sbin/streamanator-maintenance-check
+# 1 = findings, all delivered. 3, 4 and 5 (not delivered, or no record) leave the unit failed: systemctl --failed.
+SuccessExitStatus=1
+TimeoutStartSec=300
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/arm/afldb-ops/state
