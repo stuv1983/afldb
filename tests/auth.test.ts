@@ -2382,6 +2382,69 @@ describe('denial reaches the HTTP layer (AFLDB-ISSUE-166)', () => {
 });
 
 /**
+ * AFLDB-ISSUE-430. The gate sent `/seasons/2027/fixtures?club=richmond` to
+ * `/beta?from=%2Fseasons%2F2027%2Ffixtures`: only the pathname was carried, so
+ * an admitted visitor lost every filter. What `from` may hold is
+ * src/lib/return-path.ts (tests/beta-verify.test.ts); this is the door itself.
+ */
+describe('the beta gate carries the requested URL to /beta (AFLDB-ISSUE-430)', () => {
+  const saved = { ...process.env };
+  beforeEach(() => {
+    process.env.AFLDB_BETA_GATE = 'on';
+    process.env.AFLDB_SESSION_SECRET = 'issue430-test-secret-0123456789abcdef01234567';
+    process.env.AFLDB_BASE_URL = 'https://site.example.test';
+    delete process.env.AFLDB_BETA_EPOCH;
+  });
+  afterEach(() => {
+    process.env = { ...saved };
+  });
+
+  async function gate(path: string) {
+    const { NextRequest } = await import('next/server');
+    const { middleware } = await import('@/middleware');
+    const res = await middleware(new NextRequest(`http://127.0.0.1:3100${path}`));
+    const location = new URL(res.headers.get('location')!);
+    return { res, location, from: location.searchParams.get('from') };
+  }
+
+  it.each([
+    ['a fixture filter', '/seasons/2027/fixtures?club=richmond'],
+    ['several parameters', '/match-search?club=richmond&season=2024&page=2'],
+    ['a repeated key', '/advanced-search?club=richmond&club=carlton'],
+    ['a + and an encoded +, & and =', '/search?q=most+goals&x=a%2Bb%26c%3Dd'],
+    ['a percent-encoded non-ASCII value', '/search?q=caf%C3%A9'],
+    ['a query on the home page', '/?club=richmond'],
+    ['an ordinary page', '/players/12-some-player'],
+  ])('keeps %s, encoded exactly once', async (_label, path) => {
+    const { res, location, from } = await gate(path);
+    expect(res.status).toBe(307);
+    expect(`${location.origin}${location.pathname}`).toBe('https://site.example.test/beta');
+    expect([...location.searchParams.keys()]).toEqual(['from']);
+    expect(from).toBe(path);
+  });
+
+  it('sends the bare home page to a bare /beta', async () => {
+    expect((await gate('/')).location.search).toBe('');
+  });
+
+  it('leaves out framework and credential parameters, and keeps the rest', async () => {
+    const { from, location } = await gate('/seasons/2027/fixtures?_rsc=1abc2&club=richmond&token=SECRETVALUE');
+    expect(from).toBe('/seasons/2027/fixtures?club=richmond');
+    expect(location.href).not.toContain('SECRETVALUE');
+    expect(location.href).not.toContain('_rsc');
+  });
+
+  it('gives up an oversized query before it gives up the page', async () => {
+    expect((await gate(`/search?q=${'x'.repeat(4000)}`)).from).toBe('/search');
+  });
+
+  it('forbids every cache to keep the redirect for a URL', async () => {
+    const { res } = await gate('/seasons/2027/fixtures?club=richmond');
+    expect(res.headers.get('cache-control')).toBe('private, no-store');
+  });
+});
+
+/**
  * AFLDB-ISSUE-362 SEC-2. The beta gate runs on the edge with no database, so a
  * signed admin claim used to pass it for its whole 12 h TTL with no epoch: a
  * revoked, deactivated or password-reset admin cookie kept public access and

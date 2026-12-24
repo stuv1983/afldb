@@ -62,6 +62,7 @@ export function BetaGateForm({ from }: { from: string }) {
             placeholder="you@example.com"
             required
           />
+          <input type="hidden" name="from" value={from} />
           <button className="btn btn-secondary" type="submit" disabled={emailPending}>
             {emailPending ? 'Sending…' : 'Send me a link'}
           </button>
