@@ -3,7 +3,7 @@
 # could production reboot, or be upgraded or restarted by its own maintenance, before this sitting ends? CAND-M 3439bb3f's frozen
 # `release.mjs host-gate` (row 8) sees only apt-daily-upgrade.timer, a running apt, a pending reboot and the needrestart hold; this row
 # adds logind's scheduled shutdown, unattended-upgrades' Automatic-Reboot, every reboot or upgrade timer and an overdue kernel.
-# PRODUCTION, as arm, READ-ONLY: it runs hostname, date, uname, busctl get-property, apt-config dump, systemctl show and list-timers, and
+# PRODUCTION, as arm, READ-ONLY: it runs hostname, id, date, uname, busctl get-property, apt-config dump, systemctl show and list-timers, and
 # pgrep, and reads world-readable files. It changes no file, setting, service or package, uses no sudo and no password, and never runs
 # apt, needrestart, unattended-upgrade or shutdown.
 # Rows (RUNBOOK section 4): 0r at the sitting start, before row 1; 7r directly before row 8 (P4), with the token 0r printed. It carries no
@@ -191,7 +191,7 @@ rb_main() {
   if ! { [ "$mode" = start ] && [ $# = 2 ]; } && ! { [ "$mode" = promote ] && [ $# = 3 ] && [[ $tok =~ $tre ]]; } || [[ ! $end =~ $dre ]]; then
     echo "STOP usage: r1-reboot-check.sh start <END YYYY-MM-DDTHH:MM> | promote <END> <TOKEN printed by start>; nothing was read"; return 2; fi
   [ -z "${RB_ROOT:-}" ] || pre='FIXTURE '
-  [ "$(hostname)" = afldb-prod ] || { echo "STOP this host is not afldb-prod; nothing was read"; return 2; }
+  { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; return 2; }   # the packet's common guard line
   z=$(TZ=Australia/Melbourne date +%Z); now=$(date +%s)
   { [ "$z" = AEDT ] || [ "$z" = AEST ]; } && [[ $now =~ ^[0-9]{10}$ ]] && e=$(TZ=Australia/Melbourne date -d "${end/T/ }" +%s 2> /dev/null) && [[ $e =~ ^[0-9]{10}$ ]] \
     || { echo "STOP this host cannot read '$end' in Australia/Melbourne; nothing was read"; return 2; }
@@ -209,4 +209,4 @@ rb_main() {
   if [ "$RB_D" != 0 ]; then echo "${pre}REBOOT RESULT DECISION: $RB_D item(s)"; return 3; fi
   echo "${pre}REBOOT RESULT PASS"
 }
-if [ "${R1_LIB_ONLY:-}" != 1 ]; then rb_main "$@"; exit $?; fi
+if [ "${R1_LIB_ONLY:-}" != 1 ]; then rb_main "$@" < /dev/null; exit $?; fi
