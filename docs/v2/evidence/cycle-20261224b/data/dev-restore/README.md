@@ -53,6 +53,8 @@ Source: a fresh read-only dump of shared DEV (07:11:23Z, SHA-256 `56868899…20b
 | `unswap` | the replaced database back, its fingerprint equal | same |
 | Wrong dump digest; swap with a session connected | refused, exit 2 | same |
 | Rollback of a complete ISSUE-419 writer run with decisions made on the page | 9 fingerprint lines differed before, none after | [`../419/results/verify.txt`](../419/results/verify.txt) |
+| After review: the restore as the ISSUE-409 packet gives it, from the dump and `facts.txt` of its own `capture` | fingerprint equal (308 lines, nothing adapted); 2026 coach rows 436 → 0 | [`../409/results/packet-rehearsal.txt`](../409/results/packet-rehearsal.txt) |
+| Existing facts file; wrong owner DSN; second rename failing; reversal failing too (the printed command brings `afldb_dev` back) | refused or stopped, exit 2 | [`../409/results/negatives.txt`](../409/results/negatives.txt) |
 
 The first attempt reported 8 differing lines. They were sort-order differences between the two locales in this tool's own fingerprint, not data; every
 sort is now `COLLATE "C"`. Restore plus grants took under 40 s on the stand-in. `systemctl` steps were not rehearsed.

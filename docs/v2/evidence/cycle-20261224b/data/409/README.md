@@ -51,6 +51,14 @@ A restore of that dump, in a private cluster on `127.0.0.1:55931`, database rena
 
 Transcripts: [`results/standin-pass1.txt`](results/standin-pass1.txt), [`results/standin-pass2.txt`](results/standin-pass2.txt).
 
+**After review (24 Dec, 09:44Z to 09:59Z).** The final scripts, at the commit the packet pins, were run through the packet's own command blocks, extracted from its text:
+a new read-only dump of DEV (fingerprint equal before and after it), a stand-in from it, then every block to the end, the last-resort restore included
+([`results/packet-rehearsal.txt`](results/packet-rehearsal.txt)). The plan reported the same new-rows digest; the restore undid the 436 rows and its 308-line fingerprint
+equals the one `capture` took; the old plan was then refused. New refusals, all observed ([`results/negatives.txt`](results/negatives.txt)): `plan`, `approve` and `apply` with
+another new-rows digest; an altered rollback or restore script; a fingerprint file overwritten; an owner DSN naming another database; a swap whose second rename fails, with
+and without a failing reversal. A connection lost during the rollback's COMMIT (simulated) is reported as unknown, exit 3. The two passes above and the
+fault scenarios used the scripts before the review changes. Not rehearsed: `sudo` and `systemctl` lines.
+
 **Pages.** A copy of the build DEV serves (`035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, Classic) was served on loopback against the stand-in, at 1280 and 390:
 every request 200, no horizontal overflow, 0 console errors, 0 off-host requests ([`results/pages.txt`](results/pages.txt), `screenshots/`).
 

@@ -1,3 +1,4 @@
+NOTICE:  database "afldb_v2_i426_test" does not exist, skipping
 CHECK PASS count, empty type exit=0
     database afldb_v2_i426_test read_only on ledger 120_data_issue_adjudications.sql
     players 13365 with_legacy_player_id 0
@@ -18,7 +19,7 @@ CHECK PASS count, 3 open and 3 resolved exit=0
 CHECK PASS export exit=0
 CHECK PASS verify: resolved decisions stop the promotion exit=3
     VERIFY-OK internal_open 3 internal_resolved 3 of_which_reopened 1 version_1 1
-    RESOLVED DECISIONS EXIST (3): no promotion until every row of decisions.tsv has an owner disposition
+    RESOLVED DECISIONS EXIST (3): no promotion until `check` passes with the owner's disposition sheet
 CHECK PASS counts exact
 CHECK PASS the reason survives byte for byte (tab, newline, quotes)
 CHECK PASS an override of the same player is carried beside the decision
@@ -33,6 +34,39 @@ CHECK PASS verify after a file and its sum were altered exit=2
 CHECK PASS verify with a world-readable file exit=2
     STOP: modes must be 700 (directory) and 600 (files)
 CHECK PASS the backup role cannot delete
+CHECK PASS a sheet inside the export directory exit=2
+    STOP: the sheet must be outside the export directory
+CHECK PASS sheet for the 3 decisions exit=0
+    SHEET-OK 3 decision(s) to dispose of
+CHECK PASS sheet over an existing one exit=2
+    STOP: $W/hostev/426/dispositions/sheet.tsv exists: dispositions are never overwritten
+CHECK PASS check with the sheet still empty exit=2
+    issue 2473: disposition must be kept, changed or closed, with a reference
+    issue 2475: disposition must be kept, changed or closed, with a reference
+    issue 2476: disposition must be kept, changed or closed, with a reference
+    STOP: the dispositions are not complete for this export
+    STOP: the dispositions are not complete for this export
+CHECK PASS check with one line left empty exit=2
+    issue 2476: disposition must be kept, changed or closed, with a reference
+    STOP: the dispositions are not complete for this export
+    STOP: the dispositions are not complete for this export
+CHECK PASS check with every line filled in exit=0
+    DISPOSITIONS-OK 3 of 3 decision(s): kept 1, changed 1, closed 1
+CHECK PASS verify after the dispositions: still verified, exit 3 is final exit=3
+    VERIFY-OK internal_open 3 internal_resolved 3 of_which_reopened 1 version_1 1
+    RESOLVED DECISIONS EXIST (3): no promotion until `check` passes with the owner's disposition sheet
+CHECK PASS second export, before the freeze exit=0
+CHECK PASS verify the second export exit=3
+CHECK PASS the same sheet carries over to the second export exit=0
+    DISPOSITIONS-OK 3 of 3 decision(s): kept 1, changed 1, closed 1
+CHECK PASS third export after a new and a changed decision exit=0
+CHECK PASS the old sheet no longer passes: one new, one changed exit=2
+    no line for decision 2471; add: 2471<TAB>071f73269e7bfad4ce9e7084a5bfd2879a406448dbdac23d915d1bc72d2462cb<TAB>disposition<TAB>reference
+    decision 2473 is not the one disposed of (it changed); its hash is now bc6ebd57f6a97fd2376b3751fb4782c8f33e723dc501e7197e6edf6efed9d46d
+    STOP: the dispositions are not complete for this export
+    STOP: the dispositions are not complete for this export
+CHECK PASS a sheet of other issues exit=2
+    STOP: the dispositions are not complete for this export
 CHECK PASS verify after a decision changed in the database exit=2
     STOP: issues.jsonl differs from the database now: something changed since the export. Export again and find out what wrote
 CHECK PASS verify again once it is put back exit=3
@@ -40,4 +74,6 @@ CHECK PASS the tool changed no data_issues row
 CHECK PASS verify after the rows are gone reports it (the export itself is intact) exit=2
     STOP: counts.txt differs from the database now: something changed since the export. Export again and find out what wrote
 CHECK PASS export intact after the rows are gone: 3 decisions, 6 records
-RUN-DONE 426 2026-12-24T07:35:26Z
+CHECK PASS check still passes on the intact export exit=0
+    DISPOSITIONS-OK 3 of 3 decision(s): kept 1, changed 1, closed 1
+RUN-DONE 426 2026-12-24T09:59:31Z

@@ -1,6 +1,7 @@
 # AFLDB-ISSUE-409: approval packet for the shared DEV correction
 
-**Prepared and rehearsed; NOT approved and NOT run.** It writes to `afldb_dev` only: 436 `match_coaches` rows (season 2026) and 1 `import_batches` row, in
+**Prepared and rehearsed; NOT approved and NOT run.** The command blocks below were run in order, taken from this text, on a private copy
+([`results/packet-rehearsal.txt`](results/packet-rehearsal.txt)); the sudo and systemctl lines were not. It writes to `afldb_dev` only: 436 `match_coaches` rows (season 2026) and 1 `import_batches` row, in
 one transaction. No existing row changes. Production is not involved (it has had these rows since 4 Nov 2026).
 
 ## Approval sentence
@@ -74,6 +75,9 @@ bash $S/409/scripts/i409-dev.sh stop-verify
 
 `capture` takes the fingerprint before and after the dump and refuses if they differ, because then something wrote to DEV in between (the Brownlow settle runs
 every 5 minutes). Set a new `I409_BDIR` (and `B` to the same path) and run it again. The timers need not be stopped for this.
+
+`stop-verify` may print "server does not shut down" after a minute (seen in the rehearsal). It concerns the private verification cluster only and finishes by itself;
+`ss -ltn | grep 55990` then prints nothing.
 
 ## STOP rules
 

@@ -1,0 +1,15 @@
+CHECK PASS approve, another new-rows digest (exit 6): STOP: the plan's new-rows digest is not the approved 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808: do not approve or apply it
+CHECK PASS apply, another new-rows digest (exit 6): STOP: the plan's new-rows digest is not the approved 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808: do not approve or apply it
+CHECK PASS rollback with an altered i409-rollback.py (exit 3): STOP: i409-rollback.py is not the pinned file
+CHECK PASS capture with an altered dev-restore.sh (exit 3): STOP: dev-restore.sh is not the pinned file
+CHECK PASS rollback, connection lost during COMMIT (simulated) (exit 3): ROLLBACK OUTCOME UNKNOWN (OperationalError during COMMIT): it may or may not have been committed. Run `state` before anything else.
+CHECK PASS state afterwards answers (exit 0): VERDICT-OK present
+CHECK PASS facts over an existing file (exit 2): STOP: $W/backup-standin/facts.txt exists: a fingerprint is never overwritten
+CHECK PASS the first fingerprint is unchanged
+CHECK PASS candidate, owner DSN names another database (exit 2): STOP: AFLDB_OWNER_DATABASE_URL does not name afldb_dev: nothing was created
+CHECK PASS no database was created
+CHECK PASS swap, second rename fails (exit 2): STOP: second rename failed: the first was reversed, nothing changed
+CHECK PASS names unchanged
+CHECK PASS swap, second rename and the reversal fail (exit 2): STOP: second rename failed AND the first was not reversed: there may be NO afldb_dev now. Keep the app stopped and run as superuser: ALTER DATABASE afldb_dev_replaced_20261224t000001 RENAME 
+CHECK PASS the printed command brings afldb_dev back: ALTER DATABASE afldb_dev_replaced_20261224t000001 RENAME TO afldb_dev
+RUN-DONE negatives 2026-12-24T09:57:25Z
