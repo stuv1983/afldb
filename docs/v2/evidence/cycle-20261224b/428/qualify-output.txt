@@ -1,0 +1,135 @@
+== 1. installer lifecycle in a fake root
+PASS  preflight (0)
+PASS  preflight STOP inside the maintenance hours (10)
+PASS  preflight STOP with a scheduled reboot (10)
+PASS  preflight STOP during a restore (10)
+PASS  preflight STOP while a job runs (10)
+PASS  preflight STOP on drift (10)
+PASS  every STOP changed nothing (c4f72b71ce2b8758c47064d78806a85041348c86a120d504f16fa2c93acd69dd)
+PASS  verify before installation (10)
+PASS  install (0)
+ok    source files match SHA256SUMS
+ok    host is streamanator
+ok    running as root
+ok    absent: /usr/local/sbin/streamanator-maintenance-gate
+ok    absent: /usr/local/sbin/streamanator-maintenance-check
+ok    absent: /etc/tmpfiles.d/streamanator-maintenance.conf
+ok    absent: /etc/systemd/system/apt-auto-reboot-if-required.service.d/50-maintenance-gate.conf
+ok    absent: /etc/systemd/system/apt-auto-upgrade.service.d/50-maintenance-gate.conf
+ok    absent: /etc/systemd/system/apt-daily-upgrade.service.d/50-maintenance-gate.conf
+ok    absent: /etc/needrestart/conf.d/50-streamanator-maintenance.conf
+ok    absent: /etc/systemd/system/streamanator-maintenance-check.service
+ok    absent: /etc/systemd/system/streamanator-maintenance-check.timer
+ok    absent: /etc/apt/apt.conf.d/52-streamanator-no-auto-reboot
+ok    unchanged since qualification: /etc/systemd/system/apt-auto-reboot-if-required.service
+ok    unchanged since qualification: /etc/systemd/system/apt-auto-reboot-if-required.timer
+ok    unchanged since qualification: /etc/systemd/system/apt-auto-upgrade.service
+ok    unchanged since qualification: /etc/systemd/system/apt-auto-upgrade.timer
+ok    unchanged since qualification: /usr/local/sbin/apt-auto-upgrade.sh
+ok    unchanged since qualification: /usr/lib/systemd/system/apt-daily-upgrade.service
+ok    unchanged since qualification: /etc/apt/apt.conf.d/50unattended-upgrades
+ok    apt-auto-reboot-if-required.service is not running
+ok    apt-auto-upgrade.service is not running
+ok    apt-daily-upgrade.service is not running
+streamanator-maintenance-gate(security): PROCEED: no live work
+ok    no deploy, restore or database tool running
+ok    no shutdown is scheduled
+ok    outside 02:30-07:30 host time
+ok    alarm route present
+preflight: GO
+before-state saved in /mnt/ssd/afldb-cycle-20261224b/428/q2/root/var/backups/streamanator-maintenance-20261224T071640Z (this change replaces no existing file)
+installed /usr/local/sbin/streamanator-maintenance-gate
+installed /usr/local/sbin/streamanator-maintenance-check
+installed /etc/tmpfiles.d/streamanator-maintenance.conf
+installed /etc/systemd/system/apt-auto-reboot-if-required.service.d/50-maintenance-gate.conf
+installed /etc/systemd/system/apt-auto-upgrade.service.d/50-maintenance-gate.conf
+installed /etc/systemd/system/apt-daily-upgrade.service.d/50-maintenance-gate.conf
+installed /etc/needrestart/conf.d/50-streamanator-maintenance.conf
+installed /etc/systemd/system/streamanator-maintenance-check.service
+installed /etc/systemd/system/streamanator-maintenance-check.timer
+installed /etc/apt/apt.conf.d/52-streamanator-no-auto-reboot
+install: DONE. Now run: /mnt/ssd/afldb-cycle-20261224b/428/src/deploy/host-policy/dev-streamanator-install.sh verify
+PASS  verify (0)
+ok    /usr/local/sbin/streamanator-maintenance-gate
+ok    /usr/local/sbin/streamanator-maintenance-check
+ok    /etc/tmpfiles.d/streamanator-maintenance.conf
+ok    /etc/systemd/system/apt-auto-reboot-if-required.service.d/50-maintenance-gate.conf
+ok    /etc/systemd/system/apt-auto-upgrade.service.d/50-maintenance-gate.conf
+ok    /etc/systemd/system/apt-daily-upgrade.service.d/50-maintenance-gate.conf
+ok    /etc/needrestart/conf.d/50-streamanator-maintenance.conf
+ok    /etc/systemd/system/streamanator-maintenance-check.service
+ok    /etc/systemd/system/streamanator-maintenance-check.timer
+ok    /etc/apt/apt.conf.d/52-streamanator-no-auto-reboot
+ok    Automatic-Reboot "false"
+ok    apt-auto-reboot-if-required.service is gated (reboot)
+ok    apt-auto-reboot-if-required.timer still active
+ok    apt-auto-upgrade.service is gated (upgrade)
+ok    apt-auto-upgrade.timer still active
+ok    apt-daily-upgrade.service is gated (security)
+ok    apt-daily-upgrade.timer still active
+ok    streamanator-maintenance-check.timer active
+streamanator-maintenance-gate(reboot): SKIP: no reboot required
+ok    the gate decides (exit 1)
+streamanator-maintenance-gate(upgrade): SKIP: maintenance hold until 2026-12-24T18:26:40+11:00 (install check)
+ok    a hold defers the dist-upgrade
+verify: PASS
+PASS  install again is a no-op (0)
+PASS  verify STOP when the gate is missing (10)
+PASS  install repairs it (0)
+== 2. unit files
+PASS  systemd-analyze verify, exit code (0)
+PASS  systemd-analyze verify, complaints about these units (0)
+Normalized form: *-*-* *:27:00
+    Next elapse: Thu 2026-12-24 18:27:00 AEDT
+Normalized form: *-*-* 03:00:00
+    Next elapse: Fri 2026-12-25 03:00:00 AEDT
+== 3. rollback
+PASS  rollback STOP on an edited file (10)
+PASS  install STOP on an edited file (10)
+PASS  rollback (0)
+rollback: removing
+removed /etc/apt/apt.conf.d/52-streamanator-no-auto-reboot
+removed /etc/systemd/system/streamanator-maintenance-check.timer
+removed /etc/systemd/system/streamanator-maintenance-check.service
+removed /etc/needrestart/conf.d/50-streamanator-maintenance.conf
+removed /etc/systemd/system/apt-daily-upgrade.service.d/50-maintenance-gate.conf
+removed /etc/systemd/system/apt-auto-upgrade.service.d/50-maintenance-gate.conf
+removed /etc/systemd/system/apt-auto-reboot-if-required.service.d/50-maintenance-gate.conf
+removed /etc/tmpfiles.d/streamanator-maintenance.conf
+removed /usr/local/sbin/streamanator-maintenance-check
+removed /usr/local/sbin/streamanator-maintenance-gate
+ok    Automatic-Reboot "true" again
+rollback: DONE. The host behaves as before the installation.
+PASS  rollback restored the exact before-state (c4f72b71ce2b8758c47064d78806a85041348c86a120d504f16fa2c93acd69dd)
+PASS  rollback again is a no-op (0)
+PASS  reboot, shutdown and apt were never called (0)
+systemctl/tmpfiles writes attempted (stubbed):
+     11 systemctl daemon-reload
+      1 systemctl disable --now streamanator-maintenance-check.timer
+      3 systemctl enable --now streamanator-maintenance-check.timer
+      3 systemd-tmpfiles --create /etc/tmpfiles.d/streamanator-maintenance.conf
+== 4. the real systemd: the drop-ins' ExecCondition strings in arm's own user manager (/bin/echo only)
+PASS  reboot, gate exit 0 (success)
+PASS  reboot, gate exit 1 (exec-condition)
+PASS  reboot, gate exit missing (exit-code)
+PASS  upgrade, gate exit 1 (exec-condition)
+PASS  upgrade, gate exit 254 (exit-code)
+PASS  security, gate exit 0 (success)
+PASS  security, gate exit 1 (exec-condition)
+PASS  security, gate exit missing (success)
+== 5. the live host, read-only (real ps, dpkg, systemctl; state in the workdir; the alarm command is a file)
+streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+      exit 1
+streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+      exit 1
+streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+      exit 1
+DEV host maintenance OK on streamanator at 2026-12-24T07:16:43Z
+
+Gate decisions now (reboot window 03:00 daily):
+streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+What to do: docs/dev-host-maintenance.md section 5
+      exit 0
+== TOTAL: 29 passed, 0 failed

@@ -67,6 +67,8 @@ Limits:
 
 - Work that starts after a job has started is not protected. The DEV deploy preflight refuses inside 120 min of one.
 - Any other long job (a test run, an isolated cluster, `psql -f`, an owner backup running past 03:00) needs a hold.
+- A skipped dist-upgrade is not retried before the next 48-hourly run. To catch up sooner, run
+  `sudo systemctl start apt-auto-upgrade.service` in a window you own.
 - The check cannot report that the host is down or that it is itself switched off.
 - **The release host gate does not read the hold, deliberately (reconsidered in c24b, kept).** With a reboot pending, a promote
   within 120 min before 03:00 is refused even under a hold. A hold can be overruled by the 72 h limit or removed meanwhile, and
