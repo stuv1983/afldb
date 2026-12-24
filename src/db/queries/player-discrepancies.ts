@@ -2,6 +2,7 @@ import 'server-only';
 
 import postgres from 'postgres';
 
+import { authSql } from '@/db/authClient';
 import { sql } from '@/db/client';
 import { recordDataEdit } from '@/db/queries/audit-log';
 import { resolvePlayerIdentity } from '@/db/queries/player-identity';
@@ -89,9 +90,19 @@ export {
  *
  * Reads run on the public client, and app read is fail-closed (a table is readable by afldb_app only
  * through an explicit grant_app_read()): `data_issues`, `draft_persons`, `draft_picks` and
- * `player_birth_evidence` are app-readable through migrations 039 and 056; `player_link_resolutions`
- * (read here including its `note`) only through migration 119; and the AFLDB-ISSUE-421 ledger
- * `data_issue_adjudications` (the decision history the page shows) through migration 120 itself.
+ * `player_birth_evidence` are app-readable through migrations 039 and 056, and the AFLDB-ISSUE-421
+ * ledger `data_issue_adjudications` (the decision history the page shows) through migration 120 itself.
+ *
+ * CURATOR LINKING DECISIONS ARE NOT READ ON THE PUBLIC CLIENT (AFLDB-ISSUE-425). The page needs the
+ * latest `player_link_resolutions` decision per DraftGuru pick, and for a confirmed-unlinked identity
+ * its administrator id and note. Those are read on the AUTH pool (`afldb_auth`, SELECT since
+ * migration 056, the role the player-links review already reads them with: `listConfirmedUnlinked`),
+ * first, and handed to the public-client query as constant-shaped parameters (pick ids only). So the
+ * page works whether or not `afldb_app` can read `player_link_resolutions`: under migration 119's
+ * table grant, and after a later migration revokes it. The two snapshots are separate; a decision
+ * recorded between them shows on the next render (display only: every mutation re-checks its own
+ * preconditions under row locks). Nothing here reads `data_overrides`.
+ *
  * Writes run as `afldb_import` on a short-lived connection, exactly like `confirmUnlinked`.
  */
 
@@ -306,6 +317,58 @@ const ACCEPTANCE_SQL_PREDICATE = (alias: string) => `
   AND NOT starts_with(${alias}.resolution, '${WRITER_LINK_RESOLUTION_PREFIX}')
   AND ${alias}.resolution NOT IN (${WRITER_FIXED_RESOLUTIONS.map((s) => `'${s.replace(/'/g, "''")}'`).join(', ')})`;
 
+/* ------------------------------------------------------------------ *
+ * Curator linking decisions, read on the auth pool (AFLDB-ISSUE-425)
+ * ------------------------------------------------------------------ */
+
+/** What the decision reads need: `unsafe` with parameters (the auth pool, or a test's own connection). */
+export type LinkDecisionExecutor = Pick<postgres.Sql, 'unsafe'>;
+
+/**
+ * SQL: the LATEST linking decision of every DraftGuru pick (`target_table = 'draft_picks'`), newest by
+ * `created_at` then `id`, the ordering the player-links review uses. `extra` names further columns of
+ * `player_link_resolutions` to carry; constant text from this module only, never input.
+ */
+const LATEST_PICK_DECISION_SQL = (extra: string) => `
+  SELECT DISTINCT ON (r.target_id) r.target_id, r.action, r.created_at${extra}
+    FROM player_link_resolutions r
+   WHERE r.target_table = 'draft_picks'
+   ORDER BY r.target_id, r.created_at DESC, r.id DESC`;
+
+/**
+ * The DraftGuru picks whose latest linking decision is "confirmed unlinked", as decimal pick ids. Reads
+ * only `target_table`, `target_id`, `action`, `created_at` and `id`: no note and no administrator.
+ */
+export async function readConfirmedUnlinkedPickIds(executor: LinkDecisionExecutor = authSql): Promise<string[]> {
+  const rows = await executor.unsafe<{ pickId: string }[]>(`
+    SELECT latest.target_id::text AS "pickId"
+      FROM (${LATEST_PICK_DECISION_SQL('')}) latest
+     WHERE latest.action = 'confirmed_unlinked'
+     ORDER BY latest.target_id`);
+  return rows.map((r) => r.pickId);
+}
+
+type ConfirmedUnlinkedPickDecision = { pickId: string; decidedAtPrecise: string; decidedBy: number | null; note: string | null };
+
+/** The same picks with the decision's time (microseconds, UTC), administrator id and note, for the page's identity view. */
+async function readConfirmedUnlinkedPickDecisions(executor: LinkDecisionExecutor): Promise<ConfirmedUnlinkedPickDecision[]> {
+  return executor.unsafe<ConfirmedUnlinkedPickDecision[]>(`
+    SELECT latest.target_id::text AS "pickId",
+           to_char(latest.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "decidedAtPrecise",
+           latest.admin_user_id AS "decidedBy", latest.note
+      FROM (${LATEST_PICK_DECISION_SQL(', r.admin_user_id, r.note')}) latest
+     WHERE latest.action = 'confirmed_unlinked'
+     ORDER BY latest.target_id`);
+}
+
+/** A list of decimal ids as one constant-shaped text parameter, for `string_to_array($n::text, ',')::bigint[]`. */
+function idListParam(ids: readonly string[]): string {
+  for (const id of ids) {
+    if (!/^[1-9]\d{0,18}$/.test(id)) throw new Error(`not a positive decimal id: ${JSON.stringify(id)}`);
+  }
+  return ids.join(',');
+}
+
 /**
  * The backlog people (the writer's population: `draft_persons.is_matching_backlog`), each with its
  * issue state. One snapshot (repeatable read, read only) for counts and page.
@@ -313,11 +376,14 @@ const ACCEPTANCE_SQL_PREDICATE = (alias: string) => `
 export async function listBacklogDiscrepancies(
   input: { filter: BacklogStatusFilter; after: number | null; pageSize?: number },
   executor: postgres.Sql = sql,
+  decisions: LinkDecisionExecutor = authSql,
 ): Promise<BacklogDiscrepancyPage> {
   if (!(BACKLOG_STATUS_FILTERS as readonly string[]).includes(input.filter)) {
     throw new Error(`unknown backlog status filter: ${String(input.filter)}`);
   }
   const pageSize = input.pageSize ?? DISCREPANCY_PAGE_SIZE;
+  // AFLDB-ISSUE-425: the confirmed-unlinked picks come from the auth pool, before the public-client snapshot.
+  const confirmedUnlinkedPicks = idListParam(await readConfirmedUnlinkedPickIds(decisions));
   // Constant SQL: the predicate text is built from module constants only, never from input.
   const statusCase = `
     CASE WHEN o.id IS NOT NULL THEN 'open'
@@ -410,17 +476,14 @@ export async function listBacklogDiscrepancies(
                                                            'pickNumber', k.pick_number)
                                         ORDER BY k.draft_year, k.draft_kind, k.pick_number NULLS LAST, k.id)
                          FROM draft_picks k WHERE k.draft_person_id = c.id), '[]'::jsonb) AS picks,
-             EXISTS (SELECT 1 FROM (
-                       SELECT DISTINCT ON (r.target_id) r.action
-                         FROM player_link_resolutions r JOIN draft_picks k ON k.id = r.target_id
-                        WHERE r.target_table = 'draft_picks' AND k.draft_person_id = c.id
-                        ORDER BY r.target_id, r.created_at DESC, r.id DESC) latest
-                      WHERE latest.action = 'confirmed_unlinked') AS "confirmedUnlinked"
+             EXISTS (SELECT 1 FROM draft_picks k
+                      WHERE k.draft_person_id = c.id
+                        AND k.id = ANY(string_to_array($4::text, ',')::bigint[])) AS "confirmedUnlinked"
         FROM classified c
        WHERE c.status = ANY(string_to_array($1::text, ','))
          AND ($2::int IS NULL OR c.id > $2::int)
        ORDER BY c.id
-       LIMIT $3`, [statuses.join(','), input.after, pageSize + 1]);
+       LIMIT $3`, [statuses.join(','), input.after, pageSize + 1, confirmedUnlinkedPicks]);
 
     const counts: Record<BacklogStatus, number> = { open: 0, accepted: 0, reopen_pending: 0, not_recorded: 0 };
     for (const row of countRows) counts[row.status] = Number(row.n);
@@ -500,33 +563,49 @@ export type ConfirmedUnlinkedIdentityRow = {
 export async function listConfirmedUnlinkedIdentities(
   executor: postgres.Sql = sql,
   limit = DISCREPANCY_PAGE_SIZE,
+  decisions: LinkDecisionExecutor = authSql,
 ): Promise<{ rows: ConfirmedUnlinkedIdentityRow[]; total: number }> {
+  // AFLDB-ISSUE-425: the decisions (with administrator id and note) come from the auth pool, first; the public
+  // client only maps their pick ids to people and reads each person's issue state.
+  const decided = await readConfirmedUnlinkedPickDecisions(decisions);
+  const byPick = new Map(decided.map((d) => [d.pickId, d]));
   return executor.begin(async (tx) => {
     await tx.unsafe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
-    const decided = `
-      WITH latest AS (
-        SELECT DISTINCT ON (r.target_id) r.target_id, r.action, r.created_at, r.admin_user_id, r.note
-          FROM player_link_resolutions r
-         WHERE r.target_table = 'draft_picks'
-         ORDER BY r.target_id, r.created_at DESC, r.id DESC
-      ),
-      people AS (
-        SELECT DISTINCT ON (p.id) p.id, p.player_url, p.display_name_raw, p.reported_games, p.is_matching_backlog,
-               l.created_at, l.admin_user_id, l.note
-          FROM latest l
-          JOIN draft_picks k ON k.id = l.target_id
-          JOIN draft_persons p ON p.id = k.draft_person_id
-         WHERE l.action = 'confirmed_unlinked'
-           AND p.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
-         ORDER BY p.id, l.created_at DESC
-      )`;
-    const [total] = await tx.unsafe<{ n: number }[]>(`${decided} SELECT count(*)::int AS n FROM people`);
-    const rows = await tx.unsafe<ConfirmedUnlinkedIdentityRow[]>(`
-      ${decided}
-      SELECT p.id AS "draftPersonId", p.player_url AS "playerUrl", p.display_name_raw AS "displayName",
-             p.reported_games AS "reportedGames", p.is_matching_backlog AS "isMatchingBacklog",
-             to_char(p.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "decidedAt",
-             p.admin_user_id AS "decidedBy", p.note,
+    const picks = await tx.unsafe<{
+      pickId: string; draftPersonId: number; playerUrl: string; displayName: string;
+      reportedGames: number | null; isMatchingBacklog: boolean;
+    }[]>(`
+      SELECT k.id::text AS "pickId", p.id AS "draftPersonId", p.player_url AS "playerUrl",
+             p.display_name_raw AS "displayName", p.reported_games AS "reportedGames",
+             p.is_matching_backlog AS "isMatchingBacklog"
+        FROM draft_picks k
+        JOIN draft_persons p ON p.id = k.draft_person_id
+       WHERE k.id = ANY(string_to_array($1::text, ',')::bigint[])
+         AND p.source_id = (SELECT id FROM sources WHERE key = 'draftguru')`, [idListParam([...byPick.keys()])]);
+
+    // One row per person: its most recent confirmed-unlinked decision (ties: the lower pick id, deterministically).
+    type Person = (typeof picks)[number] & ConfirmedUnlinkedPickDecision;
+    const people = new Map<number, Person>();
+    for (const pick of picks) {
+      const decision = byPick.get(pick.pickId);
+      if (!decision) continue;
+      const candidate: Person = { ...pick, ...decision };
+      const held = people.get(pick.draftPersonId);
+      if (!held || candidate.decidedAtPrecise > held.decidedAtPrecise
+        || (candidate.decidedAtPrecise === held.decidedAtPrecise && BigInt(candidate.pickId) < BigInt(held.pickId))) {
+        people.set(pick.draftPersonId, candidate);
+      }
+    }
+    // Newest decision first, then person id (the previous single-query ordering).
+    const chosen = [...people.values()]
+      .sort((a, b) => (a.decidedAtPrecise < b.decidedAtPrecise ? 1 : a.decidedAtPrecise > b.decidedAtPrecise ? -1
+        : a.draftPersonId - b.draftPersonId))
+      .slice(0, Math.max(0, limit));
+
+    const state = chosen.length === 0 ? [] : await tx.unsafe<{
+      draftPersonId: number; openIssueId: string | null; latestResolution: string | null;
+    }[]>(`
+      SELECT p.id AS "draftPersonId",
              (SELECT o.id::text FROM data_issues o
                WHERE o.issue_type = '${BACKLOG_ISSUE_TYPE}' AND o.resolved_at IS NULL
                  AND o.issue_key = '${BACKLOG_ISSUE_KEY_PREFIX}' || p.player_url) AS "openIssueId",
@@ -534,10 +613,25 @@ export async function listConfirmedUnlinkedIdentities(
                WHERE r.issue_type = '${BACKLOG_ISSUE_TYPE}' AND r.resolved_at IS NOT NULL
                  AND r.issue_key = '${BACKLOG_ISSUE_KEY_PREFIX}' || p.player_url
                ORDER BY r.resolved_at DESC, r.id DESC LIMIT 1) AS "latestResolution"
-        FROM people p
-       ORDER BY p.created_at DESC, p.id
-       LIMIT $1`, [limit]);
-    return { rows, total: Number(total?.n ?? 0) };
+        FROM draft_persons p
+       WHERE p.id = ANY(string_to_array($1::text, ',')::bigint[])`,
+    [idListParam(chosen.map((p) => String(p.draftPersonId)))]);
+    const stateByPerson = new Map(state.map((s) => [Number(s.draftPersonId), s]));
+
+    const rows: ConfirmedUnlinkedIdentityRow[] = chosen.map((p) => ({
+      draftPersonId: p.draftPersonId,
+      playerUrl: p.playerUrl,
+      displayName: p.displayName,
+      reportedGames: p.reportedGames,
+      isMatchingBacklog: p.isMatchingBacklog,
+      // The same second-precision UTC text as before (to_char without fractions truncates).
+      decidedAt: `${p.decidedAtPrecise.slice(0, 19)}Z`,
+      decidedBy: p.decidedBy,
+      note: p.note,
+      openIssueId: stateByPerson.get(p.draftPersonId)?.openIssueId ?? null,
+      latestResolution: stateByPerson.get(p.draftPersonId)?.latestResolution ?? null,
+    }));
+    return { rows, total: people.size };
   });
 }
 
