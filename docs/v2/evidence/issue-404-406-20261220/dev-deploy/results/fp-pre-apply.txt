@@ -1,9 +1,9 @@
-auth_users|5|6850f049b7717b224b7d13e59868a676
+auth_users|5|REDACTED (ISSUE-362)
 player_link_resolutions|53|6a5136278ea76c3f1eca9ba476156471
 data_overrides|122|096ad73620e4fcc9bddf7800d84c8563
-auth_sessions|150|e8dc32a32dbf45c8387f2dbfbdf5b956
+auth_sessions|150|REDACTED (ISSUE-362)
 hall_of_fame|343|9e92e4d48e8a0de78f2b2892879c5c2c
-admin_invites|2|c3d6e0ae45b882755dd302b906620355
+admin_invites|2|REDACTED (ISSUE-362)
 data_edits|8|29e9fba8447233813a9eaae32957b3c1
 coaches|386|1912ec8cb1e97033cfdb6c35da4befe7
 players|13365|d7cbc7a5943e1b6a95645a3e728ccffe

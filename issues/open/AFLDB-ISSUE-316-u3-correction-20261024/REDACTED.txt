@@ -1,0 +1,95 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1, B2; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+The replaced address is the production repair actor (auth_users id 1); id and role are kept. In the two production
+logs the sha256 of public.auth_audit_log is replaced too, with its row count kept; the other relations' digests are
+not authentication data and are unchanged. These packages were executed or superseded in October 2026: with
+binding.json, checks.sql and validate.cjs changed they no longer match their MANIFEST.json, so run.cjs refuses them.
+That is intended; they must not be run again.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  browser-inspection.json: 17
+  metadata-repair-v2/ACTOR-EVIDENCE.json: 7, 9
+  metadata-repair-v2/README.md: 20
+  metadata-repair-v2/binding.json: 5
+  metadata-repair-v2/checks.sql: 9
+  metadata-repair-v2/validate.cjs: 21
+  metadata-repair-v3/ACTOR-EVIDENCE.json: 7, 9
+  metadata-repair-v3/README.md: 20
+  metadata-repair-v3/binding.json: 5
+  metadata-repair-v3/checks.sql: 9
+  metadata-repair-v3/validate.cjs: 21
+  metadata-repair-v4-validation-2dLUSk/PG-SERVER.log: 89, 415, 924, 1251, 1919, 2061
+  metadata-repair-v4/ACTOR-EVIDENCE.json: 7, 9
+  metadata-repair-v4/README.md: 19
+  metadata-repair-v4/binding.json: 5
+  metadata-repair-v4/checks.sql: 9
+  metadata-repair-v4/validate.cjs: 24
+  metadata-repair-v5-validation-7z6NcG/PG-SERVER.log: 140, 516, 1086, 1463, 2324, 2526, 2739, 2941, 3238, 3451, 3653, 3855, 4057, 4270, 4472, 4674, 4889, 5115, 5330, 5545, 5760, 5975, 6188, 6391
+  metadata-repair-v5/ACTOR-EVIDENCE.json: 7, 9
+  metadata-repair-v5/binding.json: 5
+  metadata-repair-v5/checks.sql: 9
+  metadata-repair-v5/execution/stdout.log: 8, 25
+  metadata-repair-v5/execution/submitted.sql: 2, 120, 358
+  metadata-repair-v5/prerequisite-20261024T212647Z/prerequisite.stdout.log: 8
+  metadata-repair-v5/prerequisite-20261024T212647Z/submitted.sql: 2, 120
+  metadata-repair-v5/validate.cjs: 26
+
+Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
+files above. A check against them now reports those files as changed; that is by design, and this note is the
+explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
+  issues/open/AFLDB-ISSUE-316-activation-separation-20261025/IGNORED-U3-ADMISSION.json (4)
+  issues/open/AFLDB-ISSUE-316-activation-separation-20261025/U3-ADMISSION-MANIFEST.json (4)
+  issues/open/AFLDB-ISSUE-316-activation-separation-20261025/U3-HASH-AUDIT.json (26)
+  issues/open/AFLDB-ISSUE-316-activation-separation-20261025/U3-MATERIALISATION-VERIFICATION.json (26)
+  issues/open/AFLDB-ISSUE-316-readiness-prep-20261025/P-SOURCE-HASHES.json (26)
+  SESSION-FILES.metadata-repair-v4-validation.json (2)
+  SHA256SUMS (18)
+  SHA256SUMS.before-metadata-repair-v2 (1)
+  SHA256SUMS.before-metadata-repair-v3 (9)
+  SHA256SUMS.before-metadata-repair-v4 (13)
+  SHA256SUMS.before-metadata-review (1)
+  metadata-repair-v2/ACTOR-EVIDENCE.json (1)
+  metadata-repair-v2/MANIFEST.json (8)
+  metadata-repair-v3/ACTOR-EVIDENCE.json (1)
+  metadata-repair-v3/MANIFEST.json (8)
+  metadata-repair-v3/PG-TRANSPORT.attempt1.json (6)
+  metadata-repair-v3/PG-TRANSPORT.attempt2.json (6)
+  metadata-repair-v3/PG-TRANSPORT.attempt3.json (7)
+  metadata-repair-v3/PG-TRANSPORT.attempt4.json (7)
+  metadata-repair-v3/PG-TRANSPORT.json (7)
+  metadata-repair-v4-production-20261024T200631Z/HASH-VERIFICATION.json (9)
+  metadata-repair-v4-production-20261024T200631Z/MANIFEST.json (8)
+  metadata-repair-v4-validation-2dLUSk/PG-TRANSPORT.json (3)
+  metadata-repair-v4-validation-2dLUSk/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v4-validation-preparation-20261024T195111Z/CANDIDATE-BEFORE.manifest.json (7)
+  metadata-repair-v4-validation-preparation-20261024T195111Z/CANDIDATE-FINAL.manifest.json (8)
+  metadata-repair-v4-validation-preparation-20261024T195111Z/PARENT-SHA256SUMS.before (16)
+  metadata-repair-v4-validation-preparation-20261024T195111Z/TRANSFER-PLANNED.json (3)
+  metadata-repair-v4-validation-rsfO5W/PG-TRANSPORT.json (3)
+  metadata-repair-v4/ACTOR-EVIDENCE.json (1)
+  metadata-repair-v4/MANIFEST.json (8)
+  metadata-repair-v4/PG-TRANSPORT.json (6)
+  metadata-repair-v4/VALIDATION-EVIDENCE.json (4)
+  metadata-repair-v5-validation-2RK1Lx/PG-TRANSPORT.json (3)
+  metadata-repair-v5-validation-2RK1Lx/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v5-validation-7z6NcG/PG-TRANSPORT.json (3)
+  metadata-repair-v5-validation-7z6NcG/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v5-validation-GFhNS5/PG-TRANSPORT.json (3)
+  metadata-repair-v5-validation-GFhNS5/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v5-validation-HgahMt/PG-TRANSPORT.json (3)
+  metadata-repair-v5-validation-HgahMt/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v5-validation-NABjAE/PG-TRANSPORT.json (3)
+  metadata-repair-v5-validation-NABjAE/TRANSFER-INVENTORY.json (3)
+  metadata-repair-v5/ACTOR-EVIDENCE.json (1)
+  metadata-repair-v5/MANIFEST.json (7)
+  metadata-repair-v5/V5-DELTA.json (11)
+  metadata-repair-v5/VALIDATION-EVIDENCE.json (4)
+  metadata-repair-v5/execution/EVIDENCE-HASHES.json (2)
+  metadata-repair-v5/prerequisite-20261024T212647Z/EVIDENCE-HASHES.json (2)

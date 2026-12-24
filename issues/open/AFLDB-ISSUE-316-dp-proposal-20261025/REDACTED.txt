@@ -1,0 +1,26 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B2; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+Line 1155 is a list of addresses in a copy of tests/db-promotion-check.test.ts. All five that the evidence check
+reports are replaced (one personal webmail address and four fixture addresses at non-reserved domains): the check
+judges a changed line whole, so the line cannot be changed for one of them only. The copy no longer runs as a test.
+The original test in tests/ is tier B4 and is not changed.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  restatements/state-B/tests/db-promotion-check.test.ts.txt: 1155
+  restatements/state-C/tests/db-promotion-check.test.ts.txt: 1155
+  validation/restatement-repair/original/state-B/tests/db-promotion-check.test.ts.txt: 1155
+  validation/restatement-repair/original/state-C/tests/db-promotion-check.test.ts.txt: 1155
+
+Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
+files above. A check against them now reports those files as changed; that is by design, and this note is the
+explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
+  CHANGED-FILES.json (4)
+  SHA256SUMS (4)
+  readiness/APPROVED-PACKAGE.sha256 (4)

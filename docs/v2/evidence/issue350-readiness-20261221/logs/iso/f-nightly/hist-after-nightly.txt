@@ -2,7 +2,7 @@ seasons_le_2026|130|3474235afba2ba3f070685f9c6f42c72
 clubs_normalised|24|7e2356de680ad4702e7e85374b754e08
 club_organizations_normalised|21|843d70c96935bfd368edf82a0931aab5
 identity_history_le_2026|2730|336d099c7db71d790502016a65ace6fe
-auth_users|5|7f808a67c8e30b8ff673f8cb7c4e2964
+auth_users|5|REDACTED (ISSUE-362)
 brownlow_season_votes|16303|81af9fbb121a9cbd7cc6e6e19cef078d
 club_seasons|1642|2d65aa5cf795b88f31df8fa773c83610
 coaches|386|66cda777f2af5986e3e00326728c73e7

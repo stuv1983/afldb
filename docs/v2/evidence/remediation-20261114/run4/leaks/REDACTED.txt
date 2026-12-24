@@ -1,0 +1,36 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+In raw/fp-*snap*.tsv both 8-hex prefixes of every auth_users row are replaced; the last column (same / CHANGED) is
+kept and is what the attribution used. Rebuild-base (*rb*) files hold 0 or 1 synthetic account and are not changed.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  raw/.fpa.greensnap: 1
+  raw/.fpa.redsnap: 1
+  raw/.fpa.snapdg: 1
+  raw/.fpa.snapgreen: 1
+  raw/.fpa.snapgreen2: 1
+  raw/.fpa.snapgreen3: 1
+  raw/.fpa.snapred: 1
+  raw/.fpa.snapred2: 1
+  raw/.fpb.greensnap: 1
+  raw/.fpb.redsnap: 1
+  raw/.fpb.snapdg: 1
+  raw/.fpb.snapgreen: 1
+  raw/.fpb.snapgreen2: 1
+  raw/.fpb.snapgreen3: 1
+  raw/.fpb.snapred: 1
+  raw/.fpb.snapred2: 1
+
+Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
+files above. A check against them now reports those files as changed; that is by design, and this note is the
+explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
+  SHA256SUMS (16)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (16)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (16)
