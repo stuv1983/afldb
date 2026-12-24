@@ -407,7 +407,7 @@ describe('fail closed: identity, ownership, atomicity', () => {
     expect(outcome.status).toBe('applied');
     expect(heldCodes(outcome)).toEqual([[GF, 'foreign_owned_collision']]);
     const kept = await rows();
-    expect(kept.map((r) => [r.sourceKey, r.roundCode]).sort()).toEqual([['afl_api', '1'], ['afl_api', '2'], ['manual_admin_edit', 'GF']]);
+    expect(kept.map((r) => [r.sourceKey, r.roundCode]).sort()).toEqual([['afl_api', '2'], ['afl_api', '3'], ['manual_admin_edit', 'GF']]);
     // A complete, current feed that lists only the provider's row changes nothing: the stored row is an administrator's.
     expect(heldCodes(await settleFeed(records()))).toEqual([[GF, 'foreign_owned_collision']]);
     expect(await rows()).toEqual(kept);
@@ -598,6 +598,7 @@ describe('one colliding fixture never stops the season (AFLDB-ISSUE-433)', () =>
   const NEW2 = 'CD_MV2FX0062';
   const later = (c: Json) => { c.utcStartTime = '2026-05-14T09:30:00.000+0000'; };
   const reissue = (mutate: (c: Json) => void = () => {}, id = NEW) => preMatch(round1, id, mutate);
+  /** `n` is the PROVIDER round; 2026 has an Opening Round, so AFLDB stores it as round n + 1. */
   const inRound = (n: number) => (c: Json) => { c.round = clone(feed2026.find((m) => m.round?.roundNumber === n)!.round); };
   /** Every feed below also carries an unrelated change: R2 gets another date. */
   const r2Moved = () => preMatch(round2, R2, (c) => { c.utcStartTime = '2026-05-15T09:30:00.000+0000'; });
@@ -695,7 +696,7 @@ describe('one colliding fixture never stops the season (AFLDB-ISSUE-433)', () =>
     await settleFeed(records(), { ageHours: 5 });
     await settleFeed([...records(), reissue((c) => { inRound(6)(c); later(c); })], { ageHours: 4 });
     const at6 = (await byId(NEW))!;
-    expect(at6.roundCode).toBe('6');
+    expect(at6.roundCode).toBe('7');
     const held = await settleFeed(feed(preMatch(round1, R1), reissue(later)), { ageHours: 3 });
     expect(heldCodes(held)).toEqual([[NEW, 'fixture_identity_collision']]);
     expect(held.held[0].stored).toBe(true);
@@ -703,7 +704,7 @@ describe('one colliding fixture never stops the season (AFLDB-ISSUE-433)', () =>
     await unrelatedWritten();
     const moved = await settleFeed(feed(reissue(later)));
     expect(moved.held).toEqual([]);
-    expect((await byId(NEW))!.roundCode).toBe('1');
+    expect((await byId(NEW))!.roundCode).toBe('2');
     expect((await byId(NEW))!.fixtureKey).toBe(at6.fixtureKey);
   });
 
@@ -727,7 +728,7 @@ describe('one colliding fixture never stops the season (AFLDB-ISSUE-433)', () =>
     await settleFeed([...records(), reissue((c) => { inRound(5)(c); later(c); })], { ageHours: 5 });
     const o = await settleFeed(feed(preMatch(round1, R1, inRound(5)), reissue(later)));
     expect([o.held, o.clashes]).toEqual([[], []]);
-    expect([(await byId(R1))!.roundCode, (await byId(NEW))!.roundCode]).toEqual(['5', '1']);
+    expect([(await byId(R1))!.roundCode, (await byId(NEW))!.roundCode]).toEqual(['6', '2']);
   });
 
   it('T5 the new game is first seen CONCLUDED: nothing is held and the new id is not stored', async () => {
@@ -824,7 +825,7 @@ describe('one colliding fixture never stops the season (AFLDB-ISSUE-433)', () =>
     const lines = await heldLines();
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatchObject({ severity: 'warning' });
-    expect(lines[0].message).toMatch(new RegExp(`held back Round 1, .* provider match ${NEW}\\. .*still lists it.*not in the fixture list\\.$`));
+    expect(lines[0].message).toMatch(new RegExp(`held back Round 2, .* provider match ${NEW}\\. .*still lists it.*not in the fixture list\\.$`));
     await settleFeed(records(), { ageHours: 3 });
     expect(await heldLines()).toEqual([]);
   });
