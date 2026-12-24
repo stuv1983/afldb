@@ -41,6 +41,9 @@
 #     there are no bytes to compare) are checked to exist and to name CAND-M in full with the right verbs. What each script prints on a refusal (P1/P2/P3/P3b
 #     and rollback links) is NOT printed text: it is rehearse-d4.sh sections A2, E, P3b and H2. PREV_MERGE (9b4931dd, an ancestor of T) stays the fixture's
 #     "previous merge" for the stale-tag cases: it is real history, which CAND-M's T descends from.
+# WORKSTATION PATH (C8 r4, review rev-351): the section 0 block runs as printed, so it reads `git -C /d/dev/afldb archive <SREV4>`. That path must exist, be a
+#   Git repository this user may read, and HOLD THE SREV4 COMMIT OBJECT. Its branch, HEAD and working tree do not matter here (section 0a runs on a fixture
+#   clone), so moving that checkout to main changes nothing, once the merge is fetched there. On a host without the path this check cannot pass.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}

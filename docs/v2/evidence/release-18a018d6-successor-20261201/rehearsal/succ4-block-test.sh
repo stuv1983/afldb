@@ -13,7 +13,7 @@
 # reports 'HARNESS-MK <path> <device:inode>' on stderr. It changes no block text and no command's result.
 # The D4 directory holds the manifest plus 14 members (15 entries; CAND5 re-pin 8 Dec 2026 added r1-m119-migrate.sh; D4 amended 2 Dec 2026
 # was 13 and 14, before that 11 and 12): a verified run prints fourteen ': OK' lines.
-# C8 r3 (24 Dec 2026, B22): r1-reboot-check.sh is the fifteenth member (16 entries): every count of a verified manifest is one more (15 OK lines, sixteen x,
+# C8 r3 (24 Dec 2026, B22; C8 r4 changes its bytes, not the count): r1-reboot-check.sh is the fifteenth member (16 entries): every count of a verified manifest is one more (15 OK lines, sixteen x,
 # v9 14, v8 a 17th entry). The lines above and the CAND-M note below give the earlier counts as history.
 # CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): NO executable change was needed or made. The re-pin changes the bytes and the manifest of the
 # 14 members, not their number (the staged directory is still the manifest plus 14 members, 15 entries; the block still compares SN4 with fifteen x,

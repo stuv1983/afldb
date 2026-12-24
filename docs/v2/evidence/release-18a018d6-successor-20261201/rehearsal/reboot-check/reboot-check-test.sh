@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# reboot-check-test.sh (C8 r3, 24 Dec 2026, cycle c24b stream 351, B22): isolated simulation of r1-reboot-check.sh. LINUX (streamanator), as arm; no
+# reboot-check-test.sh (C8 r4, 24 Dec 2026, cycle c24b stream 351, B22): isolated simulation of r1-reboot-check.sh. LINUX (streamanator), as arm; no
 # production, no sudo, no network; nothing outside a private temporary directory is written.
 # Usage: bash reboot-check-test.sh <the r1-reboot-check.sh under test>
 # Every probe is a PATH-first stub that prints a fixture file and exits with a fixture code; every file is under RB_ROOT. The clock is fixed at
 # the DEV capture's (2026-12-24 18:07:25 AEDT) by a `date` stub that passes everything but `date +%s` to the real date. The base fixture "prod" is
 # MODELLED on the 14 and 22 Nov 2026 production records (production was not contacted): stock timers, both holds installed. dev-20261224/ is REAL DEV output of 24 Dec.
+# C8 r4 (review rev-351): stubs can also write to stderr with exit 0, permissions are real (chmod, as arm, never root), and section [7] runs the REAL
+# apt-config, systemctl, busctl and pgrep into their genuine failures (a private apt configuration tree; a bus address that does not exist).
 # Each case names the exact last line, the exit code and a line that must be printed. The script runs as the operator runs it: `bash -s -- <args> < script`.
 set -uo pipefail; export LC_ALL=C
 SUT=$(realpath "${1:?r1-reboot-check.sh}"); HERE=$(cd "$(dirname "$0")" && pwd); DEV=$HERE/dev-20261224
-W=$(mktemp -d) || exit 2; trap 'rm -rf "$W"' EXIT
+W=$(mktemp -d) || exit 2; trap 'chmod -R u+rwX "$W"; rm -rf "$W"' EXIT; [ "$(id -u)" != 0 ] || { echo "STOP: not as root (permissions would mean nothing)"; exit 2; }
 NOW=1798096045; END=2026-12-24T22:00; NP=0; NF=0
 h32() { printf "$1%.0s" $(seq 1 32); }
 TOK=$(h32 a)-$(h32 b)-$(h32 c)
@@ -18,15 +20,17 @@ T_() { echo "{\"next\":$1,\"left\":0,\"last\":0,\"passed\":0,\"unit\":\"$2.timer
 at() { echo "$(TZ=Australia/Melbourne date -d "$1" +%s)000000"; }
 timers() { local IFS=,; echo "[$*]" > "$F/timers.json"; }
 unit() { printf '%s\n' LoadState=loaded "ActiveState=${3:-inactive}" "ExecStart={ path=x ; argv[]=$2 ; ignore_errors=no }" > "$F/unit/$1.service"; }
+inv() { printf '%s\n' LoadState=loaded "ActiveState=${3:-active}" ${2:+"InvocationID=$(h32 "$2")"} > "$F/unit/$1.service"; }
 base() { # a fresh fixture: the state the RUNBOOK expects when the owner has rebooted in an owned window beforehand
-  F=$W/f; rm -rf "$F"; mkdir -p "$F"/{unit,bin,root/{run,boot,etc/{cron.d,needrestart/conf.d,kernel/postinst.d},proc/sys/kernel/random}}
+  F=$W/f; [ ! -e "$F" ] || chmod -R u+rwX "$F"; rm -rf "$F"; mkdir -p "$F"/{unit,bin,root/{run,boot,etc/{cron.{d,hourly,daily,weekly,monthly},needrestart/conf.d,kernel/postinst.d},proc/{1,sys/kernel/random}}}
+  echo systemd > "$F/root/proc/1/comm"; printf '#!/bin/sh\n# this comment says upgrade and reboot\ntest -x /usr/sbin/logrotate && /usr/sbin/logrotate /etc/logrotate.conf\n' > "$F/root/etc/cron.daily/logrotate"
   echo afldb-prod > "$F/hostname"; echo '(st) "" 18446744073709551615' > "$F/busctl"; echo 6.8.0-150-generic > "$F/uname"
-  touch "$F/root/boot/vmlinuz-6.8.0-137-generic" "$F/root/boot/vmlinuz-6.8.0-150-generic" "$F/root/etc/kernel/postinst.d/unattended-upgrades"
+  touch "$F/root/boot/vmlinuz-6.8.0-137-generic" "$F/root/boot/vmlinuz-6.8.0-150-generic" "$F/root/etc/kernel/postinst.d/unattended-upgrades"; chmod +x "$F/root/etc/kernel/postinst.d/unattended-upgrades"
   printf '%s\n' 'APT::Architecture "amd64";' 'APT::Periodic::Unattended-Upgrade "1";' 'Unattended-Upgrade::Package-Blacklist "";' 'Unattended-Upgrade::Package-Blacklist:: "postgresql-16";' \
     'Unattended-Upgrade::Package-Blacklist:: "postgresql-client-16";' 'Unattended-Upgrade::Package-Blacklist:: "postgresql-common";' 'Unattended-Upgrade::Package-Blacklist:: "postgresql-client-common";' > "$F/apt"
   printf '%s\n' '# hold' '$nrconf{override_rc}->{qr(^afldb\.service$)} = 0;' '$nrconf{override_rc}->{qr(^postgresql(@.+)?\.service$)} = 0;' > "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"
   cp "$DEV/crontab.txt" "$F/root/etc/crontab"; echo '30 3 * * 0 root test -e /run/systemd/system || /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron' > "$F/root/etc/cron.d/e2scrub_all"
-  echo aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa > "$F/root/proc/sys/kernel/random/boot_id"; h32 b > "$F/inv-afldb.service"; h32 c > "$F/inv-postgresql@16-main.service"
+  echo aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa > "$F/root/proc/sys/kernel/random/boot_id"; inv afldb b; inv postgresql@16-main c
   unit apt-daily '/usr/lib/apt/apt.systemd.daily update'; unit apt-daily-upgrade '/usr/lib/apt/apt.systemd.daily install'; unit logrotate '/usr/sbin/logrotate /etc/logrotate.conf'
   unit afldb-settle-afl-api '/home/arm/projects/afldb/deploy/afldb-settle-afl-api.sh'; unit update-notifier-motd '/usr/lib/ubuntu-release-upgrader/release-upgrade-motd'
   TU=$(T_ "$(at '2026-12-25 06:41')" apt-daily-upgrade); TD=$(T_ "$(at '2026-12-24 19:10')" apt-daily); TL=$(T_ "$(at '2026-12-25 00:00')" logrotate)
@@ -36,28 +40,33 @@ base() { # a fresh fixture: the state the RUNBOOK expects when the owner has reb
 stubs() {
   local b=$F/bin c
   printf '#!/bin/bash\ncat %q/hostname\n' "$F" > "$b/hostname"
-  printf '#!/bin/bash\ncat %q/uname\n' "$F" > "$b/uname"
+  printf '#!/bin/bash\n[ ! -e %q/uname.err ] || cat %q/uname.err >&2; cat %q/uname\n' "$F" "$F" "$F" > "$b/uname"
   printf '#!/bin/bash\n[ "$*" = +%%s ] && { echo %s; exit 0; }\nexec /usr/bin/date "$@"\n' "$NOW" > "$b/date"
-  for c in busctl apt-config; do printf '#!/bin/bash\ncat %q/%s; exit $(cat %q/%s.rc 2>/dev/null || echo 0)\n' "$F" "${c/apt-config/apt}" "$F" "$c" > "$b/$c"; done
+  for c in busctl apt-config; do printf '#!/bin/bash\n[ ! -e %q/%s.err ] || cat %q/%s.err >&2\ncat %q/%s; exit $(cat %q/%s.rc 2>/dev/null || echo 0)\n' "$F" "$c" "$F" "$c" "$F" "${c/apt-config/apt}" "$F" "$c" > "$b/$c"; done
   cat > "$b/systemctl" <<S
 #!/bin/bash
 F=$F
+[ ! -e "\$F/\$1.err" ] || cat "\$F/\$1.err" >&2
 case "\$1" in
   list-timers) cat "\$F/timers.json"; exit \$(cat "\$F/timers.rc" 2>/dev/null || echo 0);;
   show) case "\$*" in
-      *InvocationID*) cat "\$F/inv-\$2" 2>/dev/null; exit 0;;
       *) if [ -f "\$F/unit/\$2" ]; then U=\$2; while [ \$# -gt 0 ]; do [ "\$1" = -p ] && grep "^\$2=" "\$F/unit/\$U"; shift; done; else printf 'LoadState=not-found\nActiveState=inactive\n'; fi; exit \$(cat "\$F/show.rc" 2>/dev/null || echo 0);; esac;;
   *) echo "FORBIDDEN systemctl \$*" >> "\$F/forbidden"; exit 1;;
 esac
 S
-  printf '#!/bin/bash\n[ -e %q/pgrep.rc ] && exit $(cat %q/pgrep.rc)\ngrep -qxF -- "$3" %q/pgrep && exit 0; exit 1\n' "$F" "$F" "$F" > "$b/pgrep"
+  printf '#!/bin/bash\n[ ! -e %q/pgrep.err ] || cat %q/pgrep.err >&2\n[ -e %q/pgrep.rc ] && exit $(cat %q/pgrep.rc)\ngrep -qxF -- "$3" %q/pgrep && exit 0; exit 1\n' "$F" "$F" "$F" "$F" "$F" > "$b/pgrep"
   for c in apt apt-get dpkg shutdown reboot needrestart sudo unattended-upgrade; do printf '#!/bin/bash\necho "FORBIDDEN %s $*" >> %q/forbidden\n' "$c" "$F" > "$b/$c"; done
+  local x; for x in ${REAL:-}; do case $x in   # the real tool, driven into a real failure
+      apt-config) printf '#!/bin/bash\nAPT_CONFIG=%q exec /usr/bin/apt-config "$@"\n' "$W/apt.conf" > "$b/$x";;
+      systemctl|busctl) printf '#!/bin/bash\nDBUS_SYSTEM_BUS_ADDRESS=unix:path=/nonexistent exec /usr/bin/%s "$@"\n' "$x" > "$b/$x";;
+      show-name) sed -i 's#^case "$1" in#[ "$1" != show ] || [ "$2" != afldb.service ] || exec /usr/bin/systemctl show "bad name.service" "${@:3}"\n&#' "$b/systemctl";;
+      pgrep) printf '#!/bin/bash\nexec /usr/bin/pgrep -Z "$@"\n' > "$b/$x";; esac; done
   chmod +x "$b"/*
 }
-run() { stubs; local x; for x in ${NOBIN:-}; do printf '#!/bin/bash\nexit 127\n' > "$F/bin/$x"; done
-  B0=$(cd "$F" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum)
+run() { stubs; local x; for x in ${NOBIN:-}; do printf '#!/bin/bash\nexit 127\n' > "$F/bin/$x"; chmod +x "$F/bin/$x"; done
+  B0=$(cd "$F" && find . -type f 2>/dev/null | sort | xargs -d '\n' sha256sum 2>&1 | sha256sum)
   OUT=$(env -i HOME="$W" PATH="$F/bin:/usr/bin:/bin" RB_ROOT="$F/root" bash --noprofile --norc -s -- "$@" < "$SUT" 2>&1); RC=$?
-  B1=$(cd "$F" && find . -type f | sort | xargs -d '\n' sha256sum | sha256sum); }
+  B1=$(cd "$F" && find . -type f 2>/dev/null | sort | xargs -d '\n' sha256sum 2>&1 | sha256sum); }
 chk() { # NAME RC LAST-LINE(regex) MUST-PRINT(fixed) [ARGS]
   local n=$1 rc=$2 last=$3 must=$4 l; shift 4; [ $# -gt 0 ] || set -- start "$END"
   run "$@"; l=$(tail -n 1 <<< "$OUT")
@@ -67,7 +76,7 @@ chk() { # NAME RC LAST-LINE(regex) MUST-PRINT(fixed) [ARGS]
 P='FIXTURE REBOOT RESULT PASS'; S='FIXTURE REBOOT RESULT STOP: [0-9]+ item\(s\), and [0-9]+ for decision'; S1='FIXTURE REBOOT RESULT STOP: 1 item\(s\), and 0 for decision'; D1='FIXTURE REBOOT RESULT DECISION: 1 item\(s\)'
 
 echo "[1] PASS"
-base; chk 'clean host, start' 0 "$P" 'PASS no reboot, upgrade or restart timer is due before'
+base; chk 'clean host, start' 0 "$P" 'PASS no timer known to reboot, upgrade or restart is due before'
 base; chk 'clean host, promote, same token' 0 "$P" 'PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r' promote "$END" "$TOK"
 base; echo 'Unattended-Upgrade::Automatic-Reboot "false";' >> "$F/apt"; chk 'Automatic-Reboot "false"' 0 "$P" 'Automatic-Reboot is "false"'
 base; printf '@reboot root /usr/local/bin/x\n# 0 3 * * * root reboot\n' > "$F/root/etc/cron.d/x"; chk 'cron: an @reboot entry and a comment are not findings' 0 "$P" 'hold no reboot, upgrade or restart line'
@@ -86,8 +95,19 @@ base; unit bounce '/usr/bin/systemctl try-restart afldb.service'; timers "$TU" "
 base; unit apt-daily-upgrade x activating; chk 'apt-daily-upgrade.service running' 1 "$S1" 'apt-daily-upgrade.service is running now (activating)'
 for p in apt apt-get dpkg '(^|/)(unattended-upgrade( |$)|apt\.systemd\.daily)'; do base; echo "$p" > "$F/pgrep"; chk "process running: $p" 1 "$S1" 'a package manager is running now'; done
 base; echo bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb > "$F/root/proc/sys/kernel/random/boot_id"; chk 'promote: the host rebooted since 0r' 1 "$S1" 'the host rebooted, or afldb or PostgreSQL restarted' promote "$END" "$TOK"
-base; h32 d > "$F/inv-afldb.service"; chk 'promote: afldb restarted since 0r' 1 "$S1" 'the host rebooted, or afldb or PostgreSQL restarted' promote "$END" "$TOK"
-base; h32 d > "$F/inv-postgresql@16-main.service"; chk 'promote: PostgreSQL restarted since 0r' 1 "$S1" 'the host rebooted, or afldb or PostgreSQL restarted' promote "$END" "$TOK"
+base; inv afldb d; chk 'promote: afldb restarted since 0r' 1 "$S1" 'the host rebooted, or afldb or PostgreSQL restarted' promote "$END" "$TOK"
+base; inv postgresql@16-main d; chk 'promote: PostgreSQL restarted since 0r' 1 "$S1" 'the host rebooted, or afldb or PostgreSQL restarted' promote "$END" "$TOK"
+
+E=$W/f/root/etc
+base; echo '30 21 * * * root /sbin/shutdown -r now' > "$E/cron.d/y"; chk 'cron reboot at 21:30, inside the window (M-2)' 1 "$S1" 'cron.d/y holds a reboot, upgrade or restart line'
+base; echo '0 4 * * 0 root /sbin/shutdown -r now' > "$E/cron.d/y"; chk 'cron reboot on Sunday: its time is not evaluated, so STOP' 1 "$S1" 'its time is not evaluated'
+base; echo '30 21 * * * root /sbin/reboot' >> "$E/crontab"; chk '/etc/crontab reboot line' 1 "$S1" 'etc/crontab holds a reboot'
+base; echo '1 5 cron.daily /sbin/halt' > "$E/anacrontab"; chk 'anacrontab halt line' 1 "$S1" 'etc/anacrontab holds a reboot'
+for d in hourly daily weekly monthly; do base; printf '#!/bin/sh\n/sbin/reboot\n' > "$E/cron.$d/z"; chk "cron.$d script that reboots (L-2)" 1 "$S1" "cron.$d/z holds a reboot"; done
+base; unit nightly-reboot /sbin/reboot activating; timers "$TU" "$(T_ null nightly-reboot)"; chk 'a reboot unit running now, so its timer has no next run (L-3)' 1 "$S1" 'nightly-reboot.service (reboot) is running now (activating)'
+base; unit nightly '/usr/bin/apt-get -y dist-upgrade' activating; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" nightly)"; chk 'an upgrade unit running now, next run after the horizon' 1 "$S1" 'nightly.service (upgrade) is running now'
+base; unit nightly-reboot /sbin/reboot; timers "$TU" "$(T_ null nightly-reboot)"; chk 'a reboot timer that is off and not running never fires' 0 "$P" 'PASS no timer known'
+base; unit weekly /usr/local/sbin/weekly.sh; timers "$TU" "$(T_ "$(at '2026-12-24 21:00')" weekly)"; chk 'a due timer under a neutral name is listed for the operator (L-4)' 0 "$P" 'could what it runs reboot, upgrade or restart anything?): weekly.timer'
 
 echo "[3] STOP: unknown (a missing file, unit or tool is never a PASS)"
 base; rm -r "$F/root/run"; chk '/run missing' 1 "$S1" 'UNKNOWN reboot-required'
@@ -101,8 +121,7 @@ base; NOBIN=apt-config chk 'apt-config missing' 1 "$S1" 'UNKNOWN apt configurati
 base; echo 'Unattended-Upgrade::Automatic-Reboot "maybe";' >> "$F/apt"; chk 'Automatic-Reboot unknown value' 1 "$S1" "with value 'maybe'"
 base; printf 'Unattended-Upgrade::Automatic-Reboot "false";\nUnattended-Upgrade::Automatic-Reboot "true";\n' >> "$F/apt"; chk 'Automatic-Reboot twice' 1 "$S1" 'Automatic-Reboot has 2 line(s)'
 base; rm -r "$F/root/etc/needrestart"; chk 'needrestart directory missing' 1 "$S1" 'UNKNOWN needrestart'
-base; chmod 0 "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"; stubs; OUT=$(env -i HOME="$W" PATH="$F/bin:/usr/bin:/bin" RB_ROOT="$F/root" bash -s -- start "$END" < "$SUT" 2>&1); RC=$?; chmod 644 "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"
-if [ $RC = 1 ] && grep -q '^UNKNOWN needrestart: .*50-afldb-hold.conf is not readable' <<< "$OUT"; then NP=$((NP+1)); echo "RBT PASS needrestart file unreadable: exit 1"; else NF=$((NF+1)); echo "RBT FAIL needrestart file unreadable: $RC $OUT"; fi
+base; chmod 0 "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"; chk 'needrestart file unreadable' 1 "$S1" '50-afldb-hold.conf is not readable'
 base; rm "$F/unit/apt-daily-upgrade.service"; chk 'apt-daily-upgrade.service not found' 1 "$S1" 'UNKNOWN apt-daily-upgrade.service: systemctl show exit 0'
 base; echo 1 > "$F/show.rc"; chk 'systemctl show fails' 1 "$S" 'UNKNOWN apt-daily.service: systemctl show exit 1'
 base; echo 2 > "$F/pgrep.rc"; chk 'pgrep error' 1 "$S" 'UNKNOWN pgrep -x apt: exit 2'
@@ -121,7 +140,38 @@ base; rm "$F/root/etc/crontab"; chk '/etc/crontab missing' 1 "$S1" 'UNKNOWN syst
 base; : > "$F/uname"; chk 'uname empty' 1 "$S1" "UNKNOWN kernel: uname -r answers ''"
 base; rm "$F"/root/boot/*; chk 'no kernel image listed' 1 "$S1" 'UNKNOWN kernel: no '
 base; rm "$F/root/proc/sys/kernel/random/boot_id"; chk 'boot id unreadable' 1 "$S1" 'UNKNOWN boot id'
-base; rm "$F/inv-afldb.service"; chk 'afldb has no invocation' 1 "$S1" 'UNKNOWN afldb.service: no InvocationID'
+base; inv afldb ''; chk 'afldb has no invocation' 1 "$S1" 'UNKNOWN afldb.service: no InvocationID'
+
+echo "[3b] STOP: unknown although the tool exits 0, or the shell would skip it silently (review M-1, L-1 and the same class elsewhere)"
+W1='Warning: something could not be read'
+base; echo "$W1" > "$F/apt-config.err"; chk 'apt-config: full dump, exit 0, a warning' 1 "$S1" "exit 0, stderr '$W1"
+base; echo "$W1" > "$F/busctl.err"; chk 'busctl: good answer, exit 0, a warning' 1 "$S1" 'UNKNOWN scheduled shutdown: busctl exit 0, stderr'
+base; echo "$W1" > "$F/list-timers.err"; chk 'list-timers: good list, exit 0, a warning' 1 "$S1" 'UNKNOWN timers: systemctl list-timers exit 0, stderr'
+base; echo "$W1" > "$F/show.err"; chk 'systemctl show: good answers, exit 0, a warning' 1 "$S" 'UNKNOWN apt-daily.service: systemctl show exit 0, stderr'
+base; echo "$W1" > "$F/pgrep.err"; chk 'pgrep: no match with a warning' 1 "$S" 'UNKNOWN pgrep -x apt: exit 1, stderr'
+base; echo "$W1" > "$F/uname.err"; chk 'uname: good answer with a warning' 1 "$S1" 'UNKNOWN kernel: uname -r answers'
+base; rm "$F/root/proc/1/comm"; chk 'processes of root hidden from arm' 1 "$S1" 'pgrep cannot see root'
+base; chmod 0 "$F/root/proc/1"; chk '/proc/1 not searchable (hidepid)' 1 "$S1" 'pgrep cannot see root'
+base; chmod 444 "$F/root/run"; chk '/run readable but not searchable' 1 "$S1" 'root/run is not a searchable directory'
+base; mkdir -p "$F/root/run/systemd/shutdown"; touch "$F/root/run/systemd/shutdown/scheduled"; chmod 444 "$F/root/run/systemd/shutdown"; chk 'shutdown schedule directory not searchable' 1 "$S1" 'shutdown is not searchable'
+base; chmod 444 "$E/kernel/postinst.d"; chk 'kernel hook directory not searchable' 1 "$S1" 'postinst.d is not a searchable directory'
+for m in 444 311 0; do base; echo '30 21 * * * root /sbin/reboot' > "$E/cron.d/y"; chmod $m "$E/cron.d"; chk "cron.d mode $m (L-1)" 1 "$S1" 'cron.d is not a readable, searchable directory'; done
+base; ln -s /nonexistent "$E/cron.d/dangling"; chk 'cron.d dangling link (L-1)' 1 "$S1" 'cron.d/dangling is not a readable file'
+base; mkdir "$E/cron.d/sub"; chk 'cron.d entry that is not a file' 1 "$S1" 'cron.d/sub is not a readable file'
+base; echo x > "$E/cron.d/y"; chmod 0 "$E/cron.d/y"; chk 'cron.d file unreadable' 1 "$S1" 'cron.d/y is not a readable file'
+base; chmod 0 "$E/cron.hourly"; chk 'cron.hourly unreadable' 1 "$S1" 'cron.hourly is not a readable, searchable directory'
+base; printf '#!/bin/sh\n/sbin/reboot\n' > "$E/cron.daily/z"; chmod 0 "$E/cron.daily/z"; chk 'cron.daily script unreadable' 1 "$S1" 'cron.daily/z is not a readable file'
+base; printf 'a\0b\n1 1 * * * root /sbin/reboot\n' > "$E/cron.d/y"; chk 'a NUL byte does not hide a cron line' 1 "$S1" 'cron.d/y'
+base; rmdir "$E"/cron.{hourly,weekly,monthly}; chk 'an absent cron.hourly is not a finding' 0 "$P" 'cron.hourly to cron.monthly hold no'
+for m in 444 311; do base; chmod $m "$E/needrestart/conf.d"; chk "needrestart directory mode $m" 1 "$S1" 'conf.d is not a readable, searchable directory'; done
+base; ln -s /nonexistent "$E/needrestart/conf.d/90-x.conf"; chk 'needrestart dangling link' 1 "$S1" '90-x.conf is not readable, or not a file'
+base; chmod 311 "$F/root/boot"; chk '/boot not listable' 1 "$S1" 'UNKNOWN kernel: no '
+base; inv mystery '' active; mv "$F/unit/mystery.service" "$F/unit/mystery.timer"; timers "$TU" "$(T_ null mystery null)"; chk 'an active timer with no next run that names no unit' 1 "$S1" 'mystery.timer has no next run and the state'
+base; ln -s vmlinuz-6.8.0-151-generic "$F/root/boot/vmlinuz-6.8.0-151-generic"; chk 'a kernel image that cannot be followed' 1 "$S1" 'points at nothing readable'
+base; inv afldb b inactive; chk 'afldb stopped: systemd still answers its last InvocationID' 1 "$S1" 'UNKNOWN afldb.service: not active' promote "$END" "$TOK"
+base; inv postgresql@16-main c failed; chk 'PostgreSQL failed, InvocationID kept' 1 "$S1" 'UNKNOWN postgresql@16-main.service: not active'
+base; rm "$F/unit/afldb-settle-afl-api.service"; unit 'a\x2db' /bin/x; timers "$TU" "$(T_ "$(at '2026-12-24 21:00')" 'a\\x2db')"; chk 'an escaped unit name is asked for by its real name' 0 "$P" 'PASS no timer known'
+for t in grep sed sort tail head tr cut; do base; NOBIN=$t chk "$t missing" 1 "$S1" 'UNKNOWN text tools:'; done
 
 echo "[4] DECISION"
 base; echo linux-image-6.8.0-151-generic > "$F/root/run/reboot-required.pkgs"; touch "$F/root/run/reboot-required"; chk 'reboot pending, nothing will take it' 3 "$D1" 'packages: linux-image-6.8.0-151-generic'
@@ -133,7 +183,8 @@ base; sed -i '/postgresql-16/d' "$F/apt"; chk 'PostgreSQL blacklist gone' 3 "$D1
 base; rm "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"; chk 'needrestart hold gone' 3 "$D1" 'hold missing for: afldb postgresql'
 base; sed -i 's/^\$nr/# $nr/' "$F/root/etc/needrestart/conf.d/50-afldb-hold.conf"; chk 'needrestart hold commented out' 3 "$D1" 'hold missing for: afldb postgresql'
 base; unit x-reboot /bin/x; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" x-reboot)"; chk 'a reboot timer after the horizon, nothing pending' 3 "$D1" 'is not a stock production timer'
-base; echo '0 4 * * 0 root /sbin/shutdown -r now' > "$F/root/etc/cron.d/y"; chk 'cron reboot line' 3 "$D1" 'holds a reboot, upgrade or restart line'
+base; unit x '/bin/x'; rm "$F/unit/x.service"; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" x)"; chk 'a timer after the horizon whose unit cannot be read' 3 "$D1" 'x.timer: what it runs cannot be read'
+base; echo '$nrconf{override_rc}->{qr(^afldb\.service$)} = 1;' > "$F/root/etc/needrestart/conf.d/90-x.conf"; chk 'a later needrestart file undoes the hold (I-1)' 3 "$D1" 'hold missing for: afldb '
 base; rm "$F/root/etc/kernel/postinst.d/unattended-upgrades"; chk 'nothing writes reboot-required' 3 "$D1" 'its absence proves nothing'
 
 echo "[5] usage and identity: exit 2, nothing read"
@@ -144,8 +195,8 @@ base; echo streamanator > "$F/hostname"; stubs; OUT=$(env -i HOME="$W" PATH="$F/
 if [ $RC = 2 ] && [ "$OUT" = 'STOP not afldb-prod as arm: refused' ]; then NP=$((NP+1)); echo "RBT PASS wrong host: exit 2"; else NF=$((NF+1)); echo "RBT FAIL wrong host: $RC $OUT"; fi
 base; stubs; printf '#!/bin/sh\necho root\n' > "$F/bin/id"; chmod +x "$F/bin/id"; OUT=$(env -i HOME="$W" PATH="$F/bin:/usr/bin:/bin" RB_ROOT="$F/root" bash -s -- start "$END" < "$SUT" 2>&1); RC=$?
 if [ $RC = 2 ] && [ "$OUT" = 'STOP not afldb-prod as arm: refused' ]; then NP=$((NP+1)); echo "RBT PASS wrong user: exit 2"; else NF=$((NF+1)); echo "RBT FAIL wrong user: $RC $OUT"; fi
-n=$(wc -l < "$SUT"); bad=0; for k in 40 90 150 200 $((n - 1)); do OUT=$(base; stubs; head -n $k "$SUT" | env -i HOME="$W" PATH="$F/bin:/usr/bin:/bin" RB_ROOT="$F/root" bash -s -- start "$END" 2>&1); grep -q 'RESULT' <<< "$OUT" && bad=1; done
-if [ $bad = 0 ]; then NP=$((NP+1)); echo "RBT PASS a script cut short in transit (5 lengths) prints no RESULT line"; else NF=$((NF+1)); echo "RBT FAIL a truncated script printed a RESULT line"; fi
+n=$(wc -l < "$SUT"); bad=0; for k in 45 90 150 200 250 $((n - 1)); do OUT=$(base; stubs; head -n $k "$SUT" | env -i HOME="$W" PATH="$F/bin:/usr/bin:/bin" RB_ROOT="$F/root" bash -s -- start "$END" 2>&1); grep -q 'RESULT' <<< "$OUT" && bad=1; done
+if [ $bad = 0 ]; then NP=$((NP+1)); echo "RBT PASS a script cut short in transit (6 lengths) prints no RESULT line"; else NF=$((NF+1)); echo "RBT FAIL a truncated script printed a RESULT line"; fi
 
 echo "[6] real DEV output (24 Dec 2026 capture)"
 dev() { base; cp "$DEV/timers.json" "$F/timers.json"; cp "$DEV/busctl.txt" "$F/busctl"; cp "$DEV/apt-config.txt" "$F/apt"; cp "$DEV/uname.txt" "$F/uname"; cp "$DEV/crontab.txt" "$F/root/etc/crontab"
@@ -155,6 +206,24 @@ dev() { base; cp "$DEV/timers.json" "$F/timers.json"; cp "$DEV/busctl.txt" "$F/b
 dev; chk 'DEV as captured, 22:00 end' 3 'FIXTURE REBOOT RESULT DECISION: 5 item\(s\)' 'apt-auto-reboot-if-required.timer (reboot) is not a stock production timer; next 2026-12-25 03:00 AEDT'
 dev; chk 'DEV as captured, window past 03:00' 1 "$S" 'apt-auto-reboot-if-required.timer (reboot) is due 2026-12-25 03:00 AEDT' start 2026-12-25T04:00
 dev; touch "$F/root/run/reboot-required"; echo "(st) \"reboot\" $(at '2026-12-25 03:00')" > "$F/busctl"; chk 'DEV as it stood on 23 Dec after 06:53 (pending and scheduled; rebuilt from the c24 record)' 1 "$S" "logind has a 'reboot' scheduled at 2026-12-25 03:00 AEDT"
+
+echo "[7] the real tools' own failures"
+A=$W/parts; printf 'Dir::Etc::parts "%s";\n' "$A" > "$W/apt.conf"; export REAL
+apt_() { [ ! -e "$A" ] || chmod -R u+rwX "$A"; rm -rf "$A"; base; mkdir "$A"; grep -v '^APT::Architecture' "$F/apt" > "$A/50u"; echo 'Unattended-Upgrade::Automatic-Reboot "true";' > "$A/60local"; REAL=apt-config; }
+apt_; rm "$A/60local"; chk 'real apt-config, nothing set' 0 "$P" 'Automatic-Reboot is not set'
+apt_; chk 'real apt-config, readable drop-in' 3 "$D1" 'reboots the host by itself'
+apt_; touch "$F/root/run/reboot-required"; chk 'the same, reboot pending' 1 "$S" 'the host will reboot itself'
+apt_; chmod 0 "$A/60local"; chk 'real apt-config, drop-in mode 000 (M-1)' 1 "$S1" 'W: Unable to read'
+apt_; chmod 0 "$A/60local"; touch "$F/root/run/reboot-required"; chk 'the same, reboot pending (M-1)' 1 "$S" 'W: Unable to read'
+for m in 0 444 311; do apt_; chmod $m "$A"; chk "real apt-config, directory mode $m" 1 "$S1" 'W: Unable to read'; done
+apt_; rm -r "$A"; chk 'real apt-config, directory missing' 1 "$S1" 'W: Unable to read'
+apt_; ln -sf /nonexistent "$A/60local"; chk 'real apt-config, dangling link' 1 "$S1" 'N: Ignoring'
+apt_; echo 'Unattended-Upgrade::Automatic-Reboot "true"' > "$A/60local"; chk 'real apt-config, syntax error' 1 "$S1" 'E: Syntax error'
+base; REAL=busctl chk 'real busctl without a bus' 1 "$S1" 'busctl exit 1, stderr'
+base; REAL=systemctl chk 'real systemctl without a bus' 1 "$S" 'UNKNOWN timers: systemctl list-timers exit 1, stderr'
+base; REAL=show-name chk 'real systemctl show, exit 0 with a message on stderr' 1 "$S1" 'UNKNOWN afldb.service: not active, or systemctl show exit 0, stderr'
+base; REAL=pgrep chk 'real pgrep, usage error' 1 "$S" 'UNKNOWN pgrep -x apt: exit 2, stderr'
+REAL=
 
 echo "REBOOT CHECK TEST RESULT $([ $NF = 0 ] && echo PASS || echo FAIL): $NP passed, $NF failed"
 [ $NF = 0 ]
