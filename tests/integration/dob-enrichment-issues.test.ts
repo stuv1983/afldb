@@ -1462,8 +1462,8 @@ print(json.dumps(out, sort_keys=True))
           let waiting = false;
           for (let i = 0; i < 300 && !waiting && child.exitCode === null; i += 1) {
             const [w] = await sql<{ n: number }[]>`
-              SELECT count(*)::int AS n FROM pg_stat_activity
-               WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE '%FROM data_issues%'`;
+              SELECT count(*)::int AS n FROM pg_locks l JOIN pg_stat_activity a USING (pid)
+               WHERE NOT l.granted AND a.datname = current_database() AND a.usename = 'afldb_import'`;
             waiting = w.n > 0;
             if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
           }
