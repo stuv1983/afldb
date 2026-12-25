@@ -1595,6 +1595,12 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
     expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved']]);
     expect(await byId(R1)).toEqual(old);
     expect(await byId(NEW)).toMatchObject({ status: 'scheduled', roundCode: '2' });
+    // Nor in the round to which the feed moves it.
+    const moved = [...records().filter((r) => r.providerId !== R1), on('2026-05-20')(preMatch(round1, NEW)), unmapped(inRound(6, R1)), on('2026-06-20')(inRound(6, NEW2))];
+    const next = await settleFeed(moved, { ageHours: 6 });
+    expect(heldCodes(next)).toEqual([[R1, 'venue_unresolved']]);
+    expect(await byId(R1)).toEqual(old);
+    expect(await byId(NEW2)).toMatchObject({ status: 'scheduled', roundCode: '7' });
   });
 
   it('a cancelled stored game that returns wins over an unstored held game of the same clubs: it is on a page, once', async () => {
