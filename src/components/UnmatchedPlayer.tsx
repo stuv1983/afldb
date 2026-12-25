@@ -83,6 +83,7 @@ export function UnmatchedPlayer({
             required
             maxLength={120}
             placeholder="Who is this player?"
+            aria-label="Who is this player?"
             style={{ fontSize: '0.85rem' }}
           />
           <input
@@ -90,13 +91,14 @@ export function UnmatchedPlayer({
             name="note"
             maxLength={1000}
             placeholder="Source or note (optional)"
+            aria-label="Source or note (optional)"
             style={{ fontSize: '0.85rem' }}
           />
           <button type="submit" disabled={pending} style={{ fontSize: '0.85rem' }}>
             Send
           </button>
           {state.status === 'error' && state.message && (
-            <span className="muted" style={{ flexBasis: '100%', fontSize: '0.8rem' }}>
+            <span className="muted" role="alert" style={{ flexBasis: '100%', fontSize: '0.8rem' }}>
               {state.message}
             </span>
           )}

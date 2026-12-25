@@ -71,7 +71,7 @@ function ExpectedState({ account }: { account: LifecycleAccount }) {
 function Result({ state }: { state: LifecycleState }) {
   if (!state.error && !state.message) return null;
   return (
-    <p className="notice" role={state.error ? 'alert' : undefined} style={{ margin: '0.5rem 0 0' }}>
+    <p className="notice" role={state.error ? 'alert' : 'status'} style={{ margin: '0.5rem 0 0' }}>
       {state.error ?? state.message}
       {(state.code === 'stale' || state.code === 'conflict') && (
         <>

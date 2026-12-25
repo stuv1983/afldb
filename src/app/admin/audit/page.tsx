@@ -114,7 +114,7 @@ export default async function AuditPage(
             {index > 0 ? ' · ' : ''}
             {view.tab === tab
               ? <strong aria-current="page">{TAB_LABELS[tab]}</strong>
-              : <Link href={tabHref(tab)}>{TAB_LABELS[tab]}</Link>}
+              : <Link href={tabHref(tab)} style={{ textDecoration: 'underline' }}>{TAB_LABELS[tab]}</Link>}
           </span>
         ))}
       </nav>

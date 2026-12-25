@@ -83,7 +83,7 @@ export default async function FixturesIndexPage() {
                 <th scope="col" className="num">TBC (date/time/venue)</th>
                 <th scope="col" className="num">Cancelled</th>
                 <th scope="col">Diagnostics</th>
-                <th scope="col"></th>
+                <th scope="col" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>

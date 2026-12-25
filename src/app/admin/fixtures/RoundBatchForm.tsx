@@ -229,7 +229,7 @@ export function RoundBatchForm({
               <th scope="col">Venue</th>
               <th scope="col">Notes</th>
               {outcomes.length > 0 && <th scope="col">Result</th>}
-              <th scope="col"></th>
+              <th scope="col" aria-label="Actions" />
             </tr>
           </thead>
           <tbody>

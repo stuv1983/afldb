@@ -47,7 +47,7 @@ export default async function PrivacyPage() {
         <h2>Cookies</h2>
         {/* AFLDB-ISSUE-389: the table scrolls inside .table-wrap, never the page, and its
             prose cells wrap (td.wide), so the cookie descriptions read without sideways scrolling. */}
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Cookies this site sets">
           <table>
             <thead>
               <tr>

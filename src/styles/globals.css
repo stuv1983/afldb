@@ -1421,13 +1421,13 @@ label {
 }
 .draft-tab { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; }
 .draft-tab .count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); }
-.draft-tab.is-empty { opacity: 0.6; }
+.draft-tab.is-empty { color: var(--text-faint); } /* still a link: a 0.6 fade was 2.48:1 (ISSUE-406 G4f) */
 .draft-tab[aria-current='page'] {
   color: var(--bg);
   background: var(--accent);
   border-color: var(--accent);
 }
-.draft-tab[aria-current='page'] .count { color: inherit; opacity: 0.85; }
+.draft-tab[aria-current='page'] .count { color: inherit; } /* no fade: 0.85 was 4.45:1 in light (ISSUE-406 G4a) */
 .draft-tab-feature { border-style: dashed; font-weight: 600; }
 .draft-tab-feature[aria-current='page'] { border-style: solid; }
 .draft-view-note { font-size: 0.8125rem; max-width: var(--measure); margin: 0 0 1rem; }

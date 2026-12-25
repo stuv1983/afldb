@@ -79,7 +79,7 @@ export function AflApiIngestionControls({
 
       <div aria-live="polite">
         {feedback.error && <p className="notice" role="alert">{feedback.error}</p>}
-        {feedback.message && <p className="notice">{feedback.message}</p>}
+        {feedback.message && <p className="notice" role="status">{feedback.message}</p>}
       </div>
 
       <div className="table-wrap">

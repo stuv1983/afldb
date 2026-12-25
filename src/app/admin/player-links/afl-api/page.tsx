@@ -55,10 +55,10 @@ export default async function AflApiPlayerLinksPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Provider</th>
-                  <th>State</th>
-                  <th>Pending rows</th>
-                  <th>Seasons</th>
+                  <th scope="col">Provider</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Pending rows</th>
+                  <th scope="col">Seasons</th>
                 </tr>
               </thead>
               <tbody>

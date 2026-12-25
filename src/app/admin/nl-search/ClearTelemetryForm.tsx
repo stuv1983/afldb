@@ -108,10 +108,8 @@ export function ClearTelemetryForm() {
               <button
                 type="submit"
                 disabled={isPending || !phraseMatches}
+                className="btn btn-danger"
                 style={{
-                  background: 'var(--color-warn)',
-                  color: '#fff',
-                  border: 'none',
                   fontSize: '0.8rem',
                   padding: '0.3rem 0.6rem',
                 }}

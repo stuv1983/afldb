@@ -107,7 +107,7 @@ export default async function AflApiProviderDetailPage(
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>Match</th><th>Season</th><th>Canonical match</th></tr>
+              <tr><th scope="col">Match</th><th scope="col">Season</th><th scope="col">Canonical match</th></tr>
             </thead>
             <tbody>
               {evidence.matches.map((m) => (
@@ -136,7 +136,7 @@ export default async function AflApiProviderDetailPage(
             </p>
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Match</th><th>Candidate player</th><th>Agreeing stats</th></tr></thead>
+                <thead><tr><th scope="col">Match</th><th scope="col">Candidate player</th><th scope="col">Agreeing stats</th></tr></thead>
                 <tbody>
                   {evidence.classification.matches.map((hit) => (
                     <tr key={`${hit.providerMatchId}-${hit.canonicalPlayerId}`}>
@@ -215,7 +215,7 @@ export default async function AflApiProviderDetailPage(
           <h2>Adjudication history</h2>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>When</th><th>Action</th><th>Player</th><th>Admin</th><th>Note</th></tr></thead>
+              <thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Player</th><th scope="col">Admin</th><th scope="col">Note</th></tr></thead>
               <tbody>
                 {history.map((h) => (
                   <tr key={h.id}>

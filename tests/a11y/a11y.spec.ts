@@ -46,6 +46,11 @@ const ROUTES: Route[] = [
   { name: 'club', path: `/clubs/${CLUB}` },
   { name: 'records-table', from: '/records', link: 'main a[href^="/records/"]' },
   { name: 'admin-login', path: '/admin/login' },
+  // Cycle 26 Dec 2026: pages whose violations the ten above could not show (ISSUE-406 G4).
+  { name: 'draft-year', path: '/draft/1990' },
+  { name: 'brownlow-year', path: `/brownlow/${SEASON}` },
+  { name: 'after-the-siren', path: '/records/after-the-siren' },
+  { name: 'privacy', path: '/privacy' },
 ];
 
 const THEMES = ['light', 'dark'] as const;

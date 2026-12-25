@@ -65,7 +65,7 @@ export function CreatePlayerForm() {
       </p>
 
       {state.message && (
-        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--bg-raised)', borderRadius: '6px', marginBottom: '1rem' }}>
+        <div role="status" style={{ padding: '0.5rem 0.75rem', background: 'var(--bg-raised)', borderRadius: '6px', marginBottom: '1rem' }}>
           <p style={{ margin: 0, color: 'var(--accent)', fontWeight: 600, fontSize: '0.9rem' }}>
             ✓ {state.message}{' '}
             {state.createdId && (
@@ -78,13 +78,13 @@ export function CreatePlayerForm() {
       )}
 
       {state.warning && (
-        <div className="badge badge-warn" style={{ marginBottom: '1rem' }}>
+        <div role="alert" className="badge badge-warn" style={{ marginBottom: '1rem' }}>
           {state.warning}
         </div>
       )}
 
       {state.error && (
-        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--bg-raised)', borderRadius: '6px', marginBottom: '1rem' }}>
+        <div role="alert" style={{ padding: '0.5rem 0.75rem', background: 'var(--bg-raised)', borderRadius: '6px', marginBottom: '1rem' }}>
           <p style={{ margin: 0, color: 'var(--color-warn)', fontSize: '0.9rem' }}>
             ⚠ {state.error}
           </p>

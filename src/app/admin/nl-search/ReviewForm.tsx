@@ -85,7 +85,7 @@ export function ReviewForm({
         </div>
       </form>
 
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {state.error && <p className="notice" role="alert">{state.error}</p>}
     </>
   );

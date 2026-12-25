@@ -567,8 +567,9 @@ tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, 
 ## 11. Accessibility scan (`tests/a11y`, axe-core)
 
 A separate Playwright config, `playwright.a11y.config.ts` (`npm run test:a11y`), runs `tests/a11y/a11y.spec.ts`: axe-core
-(`@axe-core/playwright`, devDependency) over 10 representative routes (home, search, players, a player profile, a season,
-its fixtures, a match, a club, a records table, `/admin/login`), light and dark, at 1440x900 and 390x844 (40 pages).
+(`@axe-core/playwright`, devDependency) over 14 representative routes (home, search, players, a player profile, a season,
+its fixtures, a match, a club, a records table, `/admin/login`, a draft year, a Brownlow year, the after-the-siren records, `/privacy`), light and dark, at 1440x900
+and 390x844 (56 pages).
 WCAG 2.0-2.2 A/AA violations fail a page at any impact; best-practice results are written to the evidence JSON and do
 not fail it. No rule is disabled and nothing is excluded. Its `testDir` is outside `tests/e2e`, so the E2E lanes never
 pick it up. The same config's `long-page-firefox` project runs `tests/a11y/long-page.spec.ts` (1 test): a club page of

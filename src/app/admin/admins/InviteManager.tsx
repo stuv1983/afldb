@@ -78,7 +78,7 @@ export function InviteManager({
         </p>
       )}
       {createState.error && <p className="notice" role="alert">{createState.error}</p>}
-      {revokeState.message && <p className="notice">{revokeState.message}</p>}
+      {revokeState.message && <p className="notice" role="status">{revokeState.message}</p>}
       {revokeState.error && <p className="notice" role="alert">{revokeState.error}</p>}
 
       {invites.length === 0 ? (
@@ -95,7 +95,7 @@ export function InviteManager({
                 { key: 'invitedBy', label: 'Invited by', sortType: 'text' },
                 { key: 'expires', label: 'Expires', sortType: 'text', className: 'nowrap' },
                 { key: 'state', label: 'State', sortType: 'text' },
-                { key: 'actions', label: '', sortType: 'none' },
+                { key: 'actions', label: <span className="visually-hidden">Actions</span>, sortType: 'none' },
               ]}
               items={invites.map((invite) => {
                 const expired = !invite.usedAt && !invite.revokedAt

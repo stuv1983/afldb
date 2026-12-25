@@ -418,6 +418,9 @@ export function SearchBox({
                 padding: '0.6rem 0.9rem',
                 cursor: 'pointer',
                 background: active === i ? 'var(--bg-hover)' : 'transparent',
+                // The fill alone is about 1.3:1; this is the only mark of the option the arrow keys chose (ISSUE-406 G2)
+                outline: active === i ? '2px solid var(--focus)' : undefined,
+                outlineOffset: '-2px',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'baseline',

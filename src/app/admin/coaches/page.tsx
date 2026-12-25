@@ -77,7 +77,7 @@ export default async function CoachesAdminPage(
       {canEdit && <CreatePanel />}
 
       <form method="GET" action="/admin/coaches" className="section" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-        <input type="search" name="q" defaultValue={q} placeholder="Search by name…" style={{ minWidth: '240px' }} />
+        <input type="search" name="q" defaultValue={q} placeholder="Search by name…" aria-label="Search coaches by name" style={{ minWidth: '240px' }} />
         <button type="submit" className="button">Search</button>
         {q && <Link href={hrefWith({ q: undefined })}>Clear</Link>}
       </form>

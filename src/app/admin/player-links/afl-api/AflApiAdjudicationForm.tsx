@@ -81,9 +81,9 @@ export function AflApiAdjudicationForm({
   return (
     <div style={{ display: 'grid', gap: '1rem' }}>
       {done && (
-        <p style={{ margin: 0, fontWeight: 600, color: 'var(--accent)' }}>✓ {done}</p>
+        <p role="status" style={{ margin: 0, fontWeight: 600, color: 'var(--accent)' }}>✓ {done}</p>
       )}
-      {done && warning && <p className="badge badge-warn">{warning}</p>}
+      {done && warning && <p role="alert" className="badge badge-warn">{warning}</p>}
 
       {canLink && (
         <form action={linkAction} style={{ display: 'grid', gap: '0.6rem' }}>
@@ -134,7 +134,7 @@ export function AflApiAdjudicationForm({
             )}
           </div>
 
-          {linkState.error && <p className="badge badge-warn">{linkState.error}</p>}
+          {linkState.error && <p role="alert" className="badge badge-warn">{linkState.error}</p>}
 
           <button
             type="submit" className="button"
@@ -150,7 +150,7 @@ export function AflApiAdjudicationForm({
           <input type="hidden" name="providerId" value={providerId} />
           <input type="hidden" name="fingerprint" value={revokeFingerprint ?? ''} />
           <RevokeNote />
-          {revokeState.error && <p className="badge badge-warn">{revokeState.error}</p>}
+          {revokeState.error && <p role="alert" className="badge badge-warn">{revokeState.error}</p>}
           <button type="submit" className="btn btn-secondary" disabled={revokePending}>
             Revoke this link
           </button>

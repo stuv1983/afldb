@@ -103,7 +103,7 @@ export default async function SeasonListOverviewPage(
                   {isFirstSeason ? `Change vs ${season - 1} appearances (non-authoritative)` : `Change vs ${season - 1} list`}
                 </th>
                 <th scope="col">Captain</th>
-                <th scope="col"></th>
+                <th scope="col" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>

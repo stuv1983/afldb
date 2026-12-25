@@ -156,7 +156,7 @@ export default async function BrownlowYearPage({
             { key: 'player', label: 'Player', sortType: 'text' },
             { key: 'votes', label: 'Votes', sortType: 'number', className: 'num' },
             { key: 'games', label: 'Games', sortType: 'number', className: 'num' },
-            { key: 'status', label: '', sortType: 'text' },
+            { key: 'status', label: <span className="visually-hidden">Status</span>, sortType: 'text' },
           ]}
           items={rows.map((row) => ({
             id: String(row.playerId),

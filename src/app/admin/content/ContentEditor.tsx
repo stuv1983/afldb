@@ -179,7 +179,7 @@ export function ContentEditor({
       <input type="hidden" name="footer" value={JSON.stringify(footer)} />
       <input type="hidden" name="pageIntros" value={JSON.stringify(pageIntros)} />
 
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {/* pre-wrap: a failed publish's message carries the shell that repairs
           it, over several lines. */}
       {state.error && <p className="notice notice-pre" role="alert">{state.error}</p>}

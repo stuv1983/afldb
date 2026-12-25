@@ -29,6 +29,9 @@ const EFFECT_LABEL: Record<AfterSirenOccurrence['kickEffect'], string | null> = 
   none: null,
 };
 
+/** The name sits on its own line above the note's links: 24 px keeps them apart (SC 2.5.8, ISSUE-406 G4b). */
+const NAME_TARGET = { display: 'inline-block', lineHeight: '24px' } as const;
+
 function OccurrenceNote({ occurrence }: { occurrence: AfterSirenOccurrence }) {
   const effect = EFFECT_LABEL[occurrence.kickEffect];
   return (
@@ -99,7 +102,7 @@ export default async function AfterSirenRecordsPage() {
                 element: (
                   <tr key={r.playerId}>
                     <td className="wide">
-                      <Link href={playerPath(r.slug, r.playerId)}>{r.displayName}</Link>
+                      <Link href={playerPath(r.slug, r.playerId)} style={NAME_TARGET}>{r.displayName}</Link>
                       <OccurrenceNote occurrence={r.firstAttempt} />
                       {r.lastAttempt.matchId !== r.firstAttempt.matchId
                         && <OccurrenceNote occurrence={r.lastAttempt} />}
@@ -139,7 +142,7 @@ export default async function AfterSirenRecordsPage() {
                 element: (
                   <tr key={r.playerId}>
                     <td className="wide">
-                      <Link href={playerPath(r.slug, r.playerId)}>{r.displayName}</Link>
+                      <Link href={playerPath(r.slug, r.playerId)} style={NAME_TARGET}>{r.displayName}</Link>
                       {r.firstGoal && <OccurrenceNote occurrence={r.firstGoal} />}
                       {r.lastGoal && r.lastGoal.matchId !== r.firstGoal?.matchId
                         && <OccurrenceNote occurrence={r.lastGoal} />}

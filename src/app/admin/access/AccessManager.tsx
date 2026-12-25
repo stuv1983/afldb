@@ -133,9 +133,9 @@ export function AccessManager({
           set in <Link href="/admin/settings">Site settings</Link>.
         </p>
 
-        {approveState.message && <p className="notice">{approveState.message}</p>}
+        {approveState.message && <p className="notice" role="status">{approveState.message}</p>}
         {approveState.error && <p className="notice" role="alert">{approveState.error}</p>}
-        {denyState.message && <p className="notice">{denyState.message}</p>}
+        {denyState.message && <p className="notice" role="status">{denyState.message}</p>}
         {denyState.error && <p className="notice" role="alert">{denyState.error}</p>}
 
         {requests.length === 0 ? (
@@ -152,7 +152,7 @@ export function AccessManager({
                 { key: 'name', label: 'Name', sortType: 'text' },
                 { key: 'said', label: 'What they said', sortType: 'text' },
                 { key: 'requested', label: 'Requested', sortType: 'text', className: 'nowrap' },
-                { key: 'actions', label: '', sortType: 'none' },
+                { key: 'actions', label: <span className="visually-hidden">Actions</span>, sortType: 'none' },
               ]}
               items={requests.map((request) => ({
                 id: String(request.id),
@@ -251,9 +251,9 @@ export function AccessManager({
           </p>
         )}
         {createState.error && <p className="notice" role="alert">{createState.error}</p>}
-        {revokeCodeState.message && <p className="notice">{revokeCodeState.message}</p>}
+        {revokeCodeState.message && <p className="notice" role="status">{revokeCodeState.message}</p>}
         {revokeCodeState.error && <p className="notice" role="alert">{revokeCodeState.error}</p>}
-        {deleteCodeState.message && <p className="notice">{deleteCodeState.message}</p>}
+        {deleteCodeState.message && <p className="notice" role="status">{deleteCodeState.message}</p>}
         {deleteCodeState.error && <p className="notice" role="alert">{deleteCodeState.error}</p>}
 
         <CollapsibleTable title="Existing codes">
@@ -267,7 +267,7 @@ export function AccessManager({
                 { key: 'used', label: 'Used', sortType: 'number', className: 'num' },
                 { key: 'expires', label: 'Expires', sortType: 'text', className: 'nowrap' },
                 { key: 'state', label: 'State', sortType: 'text' },
-                { key: 'actions', label: '', sortType: 'none' },
+                { key: 'actions', label: <span className="visually-hidden">Actions</span>, sortType: 'none' },
               ]}
               items={codes.map((code) => {
                 const spent = code.maxUses !== null && code.useCount >= code.maxUses;
@@ -345,9 +345,9 @@ export function AccessManager({
           </button>
         </form>
 
-        {addEmailState.message && <p className="notice">{addEmailState.message}</p>}
+        {addEmailState.message && <p className="notice" role="status">{addEmailState.message}</p>}
         {addEmailState.error && <p className="notice" role="alert">{addEmailState.error}</p>}
-        {revokeEmailState.message && <p className="notice">{revokeEmailState.message}</p>}
+        {revokeEmailState.message && <p className="notice" role="status">{revokeEmailState.message}</p>}
         {revokeEmailState.error && <p className="notice" role="alert">{revokeEmailState.error}</p>}
 
         <CollapsibleTable title="Allowed addresses">
@@ -360,7 +360,7 @@ export function AccessManager({
                 { key: 'email', label: 'Email', sortType: 'text' },
                 { key: 'note', label: 'Note', sortType: 'text' },
                 { key: 'state', label: 'State', sortType: 'text' },
-                { key: 'actions', label: '', sortType: 'none' },
+                { key: 'actions', label: <span className="visually-hidden">Actions</span>, sortType: 'none' },
               ]}
               items={emails.map((entry) => ({
                 id: String(entry.id),

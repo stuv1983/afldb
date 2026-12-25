@@ -212,7 +212,7 @@ export default async function GridSolverPage({
               <table>
                 <thead>
                   <tr>
-                    <th scope="col" />
+                    <th scope="col" aria-label="Row and column criteria" />
                     {state.cols.map((axis, c) => (
                       <th scope="col" key={c}>{describeAxis(axis, lookups)}</th>
                     ))}

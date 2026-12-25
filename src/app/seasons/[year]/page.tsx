@@ -312,7 +312,7 @@ export default async function SeasonPage({
                 columns={[
                   { key: 'player', label: 'Player', sortType: 'text' },
                   { key: 'votes', label: 'Votes', sortType: 'number', className: 'num' },
-                  { key: 'status', label: '', sortType: 'text', sortable: false },
+                  { key: 'status', label: <span className="visually-hidden">Status</span>, sortType: 'text', sortable: false },
                 ]}
                 items={brownlow.map((p) => ({
                   id: p.id,

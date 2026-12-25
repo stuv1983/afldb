@@ -186,9 +186,9 @@ export function ResolveControls({
   if (done) {
     return (
       <div style={{ padding: '0.75rem', background: 'var(--bg-subtle)', borderRadius: '6px', marginTop: '0.5rem' }}>
-        <p style={{ margin: 0, fontWeight: 600, color: 'var(--accent)' }}>✓ {done}</p>
+        <p role="status" style={{ margin: 0, fontWeight: 600, color: 'var(--accent)' }}>✓ {done}</p>
         {warning && (
-          <p className="badge badge-warn" style={{ margin: '0.5rem 0 0' }}>{warning}</p>
+          <p role="alert" className="badge badge-warn" style={{ margin: '0.5rem 0 0' }}>{warning}</p>
         )}
       </div>
     );
@@ -337,7 +337,7 @@ export function ResolveControls({
                 {approvePending ? 'Approving…' : `Approve match: ${match.playerName}`}
               </button>
               {approveState.error && (
-                <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{approveState.error}</span>
+                <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{approveState.error}</span>
               )}
             </form>
           )}
@@ -419,7 +419,7 @@ export function ResolveControls({
             {linkPending ? 'Linking…' : 'Link player'}
           </button>
           {linkState.error && (
-            <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{linkState.error}</span>
+            <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{linkState.error}</span>
           )}
         </form>
       )}
@@ -526,7 +526,7 @@ export function ResolveControls({
             {createPending ? 'Creating & linking…' : 'Create player & link record'}
           </button>
           {createState.error && (
-            <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{createState.error}</span>
+            <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{createState.error}</span>
           )}
         </form>
       )}
@@ -552,7 +552,7 @@ export function ResolveControls({
             {confirmPending ? 'Saving…' : 'Confirm not an AFL/VFL player'}
           </button>
           {confirmState.error && (
-            <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{confirmState.error}</span>
+            <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{confirmState.error}</span>
           )}
         </form>
       )}

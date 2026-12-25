@@ -89,7 +89,7 @@ export default async function BrownlowSeasonPage({
                   <th scope="col" className="num">Accounted</th>
                   <th scope="col" className="num">Draft</th>
                   <th scope="col" className="num">Line-ups short</th>
-                  <th scope="col" />
+                  <th scope="col" aria-label="Actions" />
                 </tr>
               </thead>
               <tbody>

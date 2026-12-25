@@ -86,10 +86,10 @@ function GroupForm({
         <button type="submit" disabled={pending}>Save</button>
       </div>
 
-      {state.error && <span className="muted" style={{ fontSize: '0.85rem' }}>{state.error}</span>}
-      {state.message && <span style={{ fontSize: '0.85rem' }}>{state.message}</span>}
+      {state.error && <span role="alert" className="muted" style={{ fontSize: '0.85rem' }}>{state.error}</span>}
+      {state.message && <span role="status" style={{ fontSize: '0.85rem' }}>{state.message}</span>}
       {state.warning && (
-        <span className="badge badge-warn" style={{ justifySelf: 'start' }}>
+        <span role="alert" className="badge badge-warn" style={{ justifySelf: 'start' }}>
           {state.warning}
         </span>
       )}

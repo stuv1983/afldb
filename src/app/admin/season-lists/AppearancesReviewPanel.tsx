@@ -90,7 +90,7 @@ export function AppearancesReviewPanel({
               <th scope="col"><span className="visually-hidden">Select</span></th>
               <th scope="col">Player</th>
               <th scope="col" className="num">{season - 1} games</th>
-              <th scope="col"></th>
+              <th scope="col" aria-label="Actions" />
             </tr>
           </thead>
           <tbody>
