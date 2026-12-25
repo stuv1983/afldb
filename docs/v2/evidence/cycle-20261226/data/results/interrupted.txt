@@ -1,0 +1,34 @@
+live {"ledger":4,"edits":1,"activity":0,"accepted":4,"openDob":1,"openBacklog":3513,"disputed":1,"issues":"c0dca4","players":"ca8978"}
+INJECT issue rows deleted, as a rebuild leaves them
+  PASS INJECT birth-date stage: killed while afldb_import waited in "INSERT INTO data_i ue  (entity_type, entity_id, i "; signal SIGKILL; database state unchanged | {"ledger":4,"edits":1,"activity":0,"accepted":0,"openDob":0,"openBacklog":0,"disputed":0,"issues":"219e95","players":"b22b6a"}
+  import_batches rows left 'running' by the kill: 1
+  PASS EXEC birth-date stage: run again, rc 0 | dob_conflict (afltables_club_list): filed 2, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 2 player(s) {"ledger":4,"edits":1,"activity":0,"accepted":0,"openDob":2,"openBacklog":0,"disputed":2,"issues":"0bc911","players":"36e56c"}
+  PASS INJECT DraftGuru importer: killed while afldb_import waited in "-- tool -rebuild | Parameter-free reconciliation o"; signal SIGKILL; database state unchanged | {"ledger":4,"edits":1,"activity":0,"accepted":0,"openDob":2,"openBacklog":0,"disputed":2,"issues":"0bc911","players":"36e56c"}
+  import_batches rows left 'running' by the kill: 1
+  PASS EXEC DraftGuru importer: run again, rc 0 | backlog issues: resolved                   0; backlog issues: superseded                 0 {"ledger":4,"edits":1,"activity":0,"accepted":0,"openDob":2,"openBacklog":3516,"disputed":2,"issues":"dd0a15","players":"36e56c"}
+  PASS INJECT replay CLI --apply: killed while afldb_import waited in "
+    UPDATE player  p
+       SET dob_di puted = EX"; signal SIGKILL; database state unchanged | {"ledger":4,"edits":1,"activity":0,"accepted":0,"openDob":2,"openBacklog":3516,"disputed":2,"issues":"dd0a15","players":"36e56c"}
+  import_batches rows left 'running' by the kill: 0
+  PASS EXEC replay CLI --apply: run again, rc 0 | data_issue adjudications (APPLIED): 4 subject(s); applied 4, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_ {"ledger":4,"edits":1,"activity":0,"accepted":4,"openDob":1,"openBacklog":3513,"disputed":1,"issues":"289b8c","players":"ca8978"}
+  PASS EXEC replay CLI --apply a second time changes nothing: run again, rc 0 | data_issue adjudications (APPLIED): 4 subject(s); applied 0, already_applied 4, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_ {"ledger":4,"edits":1,"activity":0,"accepted":4,"openDob":1,"openBacklog":3513,"disputed":1,"issues":"289b8c","players":"ca8978"}
+  PASS EXEC birth-date stage after the replay files nothing: run again, rc 0 | dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s) {"ledger":4,"edits":1,"activity":0,"accepted":4,"openDob":1,"openBacklog":3513,"disputed":1,"issues":"289b8c","players":"ca8978"}
+  PASS EXEC DraftGuru importer after the replay files nothing: run again, rc 0 | backlog issues: resolved                   0; backlog issues: superseded                 0 {"ledger":4,"edits":1,"activity":0,"accepted":4,"openDob":1,"openBacklog":3513,"disputed":1,"issues":"289b8c","players":"ca8978"}
+D-KILL checks passed=9 failed=0
+
+### the answer to COMMIT is lost
+== before 1235b3feda21990f17892a98f11b810b39867998
+INJECT session in its COMMIT wait: true
+told the administrator: {"ok":false,"error":"The acceptance could not be recorded: write CONNECTION_CLOSED 127.0.0.1:55920"}
+stored state: {"stored":true,"ledger":1}
+submitted again: {"ok":false,"error":"This issue is already resolved. Nothing was changed."}
+COMMIT-DEFECT the message says it could not be recorded, and it is recorded
+rc=0
+== after b843b0245e50088bf73b9313414988bb5c27611f
+INJECT session in its COMMIT wait: true
+told the administrator: {"ok":false,"error":"The database connection was lost, so it is not known whether the decision was recorded. Reload this page and look at the issue before you do anything else."}
+stored state: {"stored":true,"ledger":1}
+submitted again: {"ok":false,"error":"This issue is already resolved. Nothing was changed."}
+COMMIT-OK the message is true
+rc=0
+COMMIT-DONE

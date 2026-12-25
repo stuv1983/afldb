@@ -1,0 +1,82 @@
+ui-copy rc=0 3s 2026-12-25T22:06:26Z
+{"status":"ok","database":"ok","latencyMs":1}
+ui rc=0 104s 2026-12-25T22:08:12Z
+
+## access
+  PASS EXEC anonymous is sent to the login | 307
+  PASS EXEC a plain administrator is not shown the page | /admin
+
+## dob: acceptance by A, reopen by B, attribution and history
+  PASS EXEC accept
+  PASS issue resolved, ledger names A, activity names A | {"open":0,"accepted":1,"openId":null,"ledger":[["accepted",1]],"player":["1997-03-06",false],"edits":1,"activity":[["data_issue.accepted",1]]}
+  PASS stored date unchanged, flag cleared, one data edit
+  PASS EXEC reopen by B
+  PASS one open row again, ledger accepted by A then reopened by B | {"open":1,"accepted":1,"openId":"3524","ledger":[["accepted",1],["reopened",2]],"player":["1997-03-06",true],"edits":2,"activity":[["data_issue.accepted",1],["data_issue.reopened",2]]}
+  PASS stored date unchanged, flag set again
+  PASS EXEC the page shows both decisions with their reasons
+
+## backlog: acceptance by A, reopen by B, attribution and history
+  PASS EXEC accept
+  PASS issue resolved, ledger names A, activity names A | {"open":0,"accepted":1,"openId":null,"ledger":[["accepted",1]],"player":null,"edits":0,"activity":[["data_issue.accepted",1]]}
+  PASS EXEC reopen by B
+  PASS one open row again, ledger accepted by A then reopened by B | {"open":1,"accepted":1,"openId":"3525","ledger":[["accepted",1],["reopened",2]],"player":null,"edits":0,"activity":[["data_issue.accepted",1],["data_issue.reopened",2]]}
+  PASS EXEC the page shows both decisions with their reasons
+
+## duplicate prevention: one form submitted twice, a stale second page, direct duplicate rows
+  PASS EXEC double submit records one decision | alert: This issue is already resolved. Nothing was changed. [["accepted",1]]
+  PASS EXEC the stale second page is refused | alert: This issue is already resolved. Nothing was changed.
+  PASS EXEC the database refuses a second root decision | 23505 uq_data_issue_adjudications_first
+  PASS EXEC the database refuses a second open row for one key | 23505 uq_data_issues_open_by_key
+  PASS EXEC the database refuses a edit of a ledger row | P0001 data_issue_adjudications is append-only (AFLDB-ISSUE-421): record a ne
+
+## dob: two administrators decide at the same moment
+  PASS EXEC accept/accept: one recorded, the other refused | done || alert: This issue is already resolved. Nothing was changed.
+  PASS EXEC reopen/reopen: one recorded, the other refused, one open row | alert: This acceptance has already been reopened. Nothing was changed. || done
+
+## backlog: two administrators decide at the same moment
+  PASS EXEC accept/accept: one recorded, the other refused | alert: This issue is already resolved. Nothing was changed. || done
+  PASS EXEC reopen/reopen: one recorded, the other refused, one open row | alert: This acceptance has already been reopened. Nothing was changed. || done
+
+## birth date: the stored date is corrected in the data editor while the page is open
+  PASS EXEC the data editor saved the new stored date | Save
+  PASS EXEC the acceptance on the old evidence is refused, nothing changed | alert: The evidence changed since this page was loaded. Reload it, review the current evidence and decide again. Nothing was changed.
+  PASS EXEC accepted after a reload
+  PASS EXEC the real birth-date run on the unchanged source files nothing again | dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s) ["1997-04-15",false]
+
+## incorrect identity: a second profile for the player, no profile, a person linked after the page was loaded
+  PASS INJECT a second profile row: refused, nothing recorded | alert: That player holds more than one AFL Tables profile identity. Refusing to choose one; reconcile the identity before recording a selection against them. Nothing was changed.
+  PASS INJECT the profile row unlinked after the page was loaded: refused, nothing recorded | alert: This player has no durable identity (no AFL Tables profile and no administrator token), so an acceptance could not be carried across a rebuild and promotion. Attach the identity first. Nothing was changed.
+  PASS INJECT the person linked after the page was loaded: refused, nothing recorded | alert: This person is no longer an unlinked backlog person; the next import resolves the issue. Nothing was changed.
+
+## interrupted: the database session is terminated in the middle of the transaction (after the ledger row was inserted)
+  INJECT the decision's afldb_import session is waiting in " INSERT INTO data_edits (table_name, row"
+  PASS INJECT dob pg_terminate_backend=true: the page reports it and nothing was recorded | alert: The acceptance could not be recorded: write CONNECTION_CLOSED 127.0.0.1:55920
+  PASS EXEC dob the same decision then succeeds
+  INJECT the decision's afldb_import session is waiting in " UPDATE data_issues SET resolved_at = no"
+  PASS INJECT backlog pg_terminate_backend=true: the page reports it and nothing was recorded | alert: The acceptance could not be recorded: write CONNECTION_CLOSED 127.0.0.1:55920
+  PASS EXEC backlog the same decision then succeeds
+
+## interrupted: the application worker is killed (SIGKILL) in the middle of the transaction
+  INJECT the decision's afldb_import session is waiting in " INSERT INTO data_edits (table_name, row"
+  PASS EXEC the supervisor replaced the worker
+  PASS INJECT dob SIGKILL: nothing was recorded
+  PASS EXEC dob the same decision then succeeds
+  INJECT the decision's afldb_import session is waiting in " UPDATE data_issues SET resolved_at = no"
+  PASS EXEC the supervisor replaced the worker
+  PASS INJECT backlog SIGKILL: nothing was recorded
+  PASS EXEC backlog the same decision then succeeds
+
+## interrupted: the worker is killed after COMMIT, before the activity-log row
+  INJECT the decision's afldb_auth session is waiting in " INSERT INTO auth_audit_log (actor_user_"
+  PASS INJECT the decision stands and names A; only the activity row is missing | {"ledger":[["accepted",1]],"activity":[]}
+  PASS EXEC a second attempt is not offered: the page shows it accepted
+
+## end state
+  PASS no duplicate open issue, no wrong flag, every fingerprint correct | {"dup":0,"flags":0,"fp":0}
+
+D-UI checks passed=43 failed=0
+[afldb] worker 1062093 (id 1) exited (SIGKILL); restarting in 1000ms
+[afldb] worker 1064068 (id 1) exited (SIGKILL); restarting in 2000ms
+[afldb] worker 1064381 (id 1) exited (SIGKILL); restarting in 4000ms
+stopped
+UI-DONE

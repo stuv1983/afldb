@@ -1,0 +1,103 @@
+== e2e live 2026-12-25T21:23:33Z head 1235b3feda21990f17892a98f11b810b39867998
+live-copy rc=0
+live-moved rc=0
+MOVED-OK the acceptance holds on an unchanged source
+live-accept rc=0
+live {"ledger":8,"ledgerMd5":"f1289d91","accepted":7,"open":3517,"duplicateKeys":0,"duplicateDob":0,"disputed":0,"edits":3,"activity":0}
+   dob     accepted disputed=false
+   dob     accepted disputed=false
+   backlog accepted
+   backlog accepted
+   backlog accepted
+   backlog accepted
+   backlog accepted+reopened,open
+live-reimport-dg rc=0
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+live-reimport-dob rc=0
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 0 player(s)
+live-reimported {"ledger":8,"ledgerMd5":"f1289d91","accepted":7,"open":3517,"duplicateKeys":0,"duplicateDob":0,"disputed":0,"edits":3,"activity":0}
+   dob     accepted disputed=false
+   dob     accepted disputed=false
+   backlog accepted
+   backlog accepted
+   backlog accepted
+   backlog accepted
+   backlog accepted+reopened,open
+== e2e live done 2026-12-25T21:24:38Z
+== e2e rebuild 2026-12-25T21:25:34Z head 1235b3feda21990f17892a98f11b810b39867998
+rb2-create rc=0
+rb2-run rc=0
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+== e2e rebuild done 2026-12-25T22:28:22Z
+== e2e promote 2026-12-25T22:28:24Z head 1235b3feda21990f17892a98f11b810b39867998
+dump-live rc=0
+dump-rebuilt rc=0
+plan rc=0
+cand-create rc=0
+direct reinstatement lines 24
+ledger lines 1
+cand-truncate rc=0
+cand-interrupt rc=0
+ledger rows before 0
+waiting sessions 1
+W/e2e/interrupt.sh: line 6: 1167023 Killed                  ( eval "$L1" )
+INJECT pg_restore killed, status 137
+ledger rows after the kill 0
+cand-reinstate rc=0
+ledger reinstated a second time rc=1 (must fail) duplicate key value violates unique constraint "data_issue_adjudications_pkey"
+cand-resync rc=0
+cand-privileges rc=0
+cand-overrides rc=0
+cand-before-replay {"ledger":8,"ledgerMd5":"f1289d91","accepted":0,"open":3523,"duplicateKeys":0,"duplicateDob":0,"disputed":2,"edits":0,"activity":0}
+   dob     open disputed=true
+   dob     open disputed=true
+   backlog open
+   backlog open
+   backlog open
+   backlog open
+   backlog open
+replay-wrong-database rc=1
+replay failed (nothing committed): connected to afldb_v2_c1226dcand_test, not the expected afldb_prod; nothing was read or written
+replay-dry rc=0
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+replay-apply rc=0
+data_issue adjudications (APPLIED): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-replayed {"ledger":8,"ledgerMd5":"f1289d91","accepted":6,"open":3517,"duplicateKeys":0,"duplicateDob":0,"disputed":0,"edits":0,"activity":0}
+   dob     accepted(replayed) disputed=false
+   dob     accepted(replayed) disputed=false
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog open
+replay-again rc=0
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-replayed-twice {"ledger":8,"ledgerMd5":"f1289d91","accepted":6,"open":3517,"duplicateKeys":0,"duplicateDob":0,"disputed":0,"edits":0,"activity":0}
+   dob     accepted(replayed) disputed=false
+   dob     accepted(replayed) disputed=false
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog open
+cand-reimport-dg rc=0
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+cand-reimport-dob rc=0
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 0 player(s)
+cand-reimported {"ledger":8,"ledgerMd5":"f1289d91","accepted":6,"open":3517,"duplicateKeys":0,"duplicateDob":0,"disputed":0,"edits":0,"activity":0}
+   dob     accepted(replayed) disputed=false
+   dob     accepted(replayed) disputed=false
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog accepted(replayed)
+   backlog open
+replay-after-import rc=0
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+== e2e promote done 2026-12-25T22:31:26Z
