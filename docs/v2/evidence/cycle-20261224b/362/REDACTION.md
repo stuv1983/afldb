@@ -4,6 +4,11 @@
 approval does not cover (table "What is left"), and git history, the production candidate `3439bb3f` and existing clones hold all of them
 ([HISTORY-REMEDIATION.md](HISTORY-REMEDIATION.md)).
 
+**Later change (26 Dec 2026).** The owner approved lines 87 and 277 of the 01-hof transcript; they are redacted, so the totals are now 479
+lines, and B5 residue is 41 files and 62 lines. The three lint reports were examined and hold no confirmed sensitive value: the address
+called personal below is an invented example. See
+[cycle-20261226/362/REDACTION.md](../../cycle-20261226/362/REDACTION.md). The rest of this record is as written on 24 Dec 2026.
+
 ## Result
 
 | | Files | Lines |

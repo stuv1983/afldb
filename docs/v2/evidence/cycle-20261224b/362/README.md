@@ -11,6 +11,9 @@ Owner instruction of 24 Dec 2026 (b), section 3. No file here contains a digest,
 | D-362-5 admin verification | [ADMIN-VERIFICATION.md](ADMIN-VERIFICATION.md) | guidance for the owner; nothing tested, changed or rotated |
 | Commit identity | [ADMIN-VERIFICATION.md](ADMIN-VERIFICATION.md), last section | set for this repository by the coordinator |
 
+Lines 87 and 277 of the 01-hof transcript were redacted on 26 Dec 2026 with the same tools; `targets.json` and `residue.json` here include
+them ([record](../../cycle-20261226/362/REDACTION.md)). The numbers below are those of 24 Dec 2026.
+
 ## Reviewer commands (run at the repository root)
 
 `BASE` is the commit the change was made on: on the branch, `git merge-base origin/main HEAD`; after the merge, check out the merge commit and
