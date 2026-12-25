@@ -1,0 +1,45 @@
+--- 40423c0158ff/rehearse-d4.sh
++++ derived/rehearse-d4.sh
+@@ -121 +121 @@
+-UNIT=afldb-d4-reh; UD=$HOME/.config/systemd/user; PORT=3272; SC="systemctl --user"
++UNIT=afldb-c1226-351-d4reh; UD=${XDG_RUNTIME_DIR:?}/systemd/user; PORT=2280; SC="systemctl --user"
+@@ -123 +123 @@
+-W=$(mktemp -d /mnt/ssd/afldb-d4-rehearsal.XXXXXX) || { echo "STOP cannot make the workspace"; exit 1; }
++W=$(mktemp -d /mnt/ssd/afldb-cycle-20261226/351/d4-rehearsal.XXXXXX) || { echo "STOP cannot make the workspace"; exit 1; }
+@@ -130,2 +130,2 @@
+-  echo "CLEANUP unit removed: $([ -e "$UD/$UNIT.service" ] && echo NO || echo yes); workspace $W removed: $([ -e "$W" ] && echo NO || echo yes)"
+-  case $SD in /mnt/ssd/afldb-d4-stage.??????) if [ "$STAGE" = "$SD/stage" ]; then rm -rf "$SD"; fi;; esac
++  echo "CLEANUP unit removed: $([ -e "$UD/$UNIT.service.d" ] || [ "$(systemctl --user show "$UNIT" -p LoadState --value)$(systemctl --user show "$UNIT-svc" -p LoadState --value)" != not-foundnot-found ] && echo NO || echo yes); workspace $W removed: $([ -e "$W" ] && echo NO || echo yes)"
++  case $SD in /mnt/ssd/afldb-cycle-20261226/351/d4-stage.??????) if [ "$STAGE" = "$SD/stage" ]; then rm -rf "$SD"; fi;; esac
+@@ -545,2 +544,0 @@
+-printf '%s\n' '[Unit]' 'Description=AFLDB D4 rehearsal (disposable)' '[Service]' 'Type=simple' "WorkingDirectory=$CHK" "EnvironmentFile=$CHK/.env" \
+-  "ExecStart=$NODE deploy/server-cluster.mjs" 'Restart=no' > "$UD/$UNIT.service"
+@@ -548 +546 @@
+-systemctl --user daemon-reload && systemctl --user start "$UNIT" && up || { echo "STOP unit did not come up"; journalctl --user -u "$UNIT" -n 20 --no-pager; exit 1; }
++systemctl --user daemon-reload && systemd-run --user --quiet --unit="$UNIT" --description="AFLDB D4 rehearsal (disposable)" -p Type=simple -p WorkingDirectory="$CHK" -p EnvironmentFile="$CHK/.env" -p Restart=no "$NODE" deploy/server-cluster.mjs && up || { echo "STOP unit did not come up"; journalctl --user -u "$UNIT" -n 20 --no-pager; exit 1; }
+@@ -622,2 +620 @@
+-printf '%s\n' '[Unit]' 'Description=AFLDB D4 rehearsal restart fixture (disposable)' '[Service]' 'Type=simple' 'ExecStart=/bin/sleep 600' 'Restart=always' 'RestartSec=1' > "$UD/$UNIT-svc.service"
+-systemctl --user daemon-reload && systemctl --user start "$UNIT-svc"; sleep 1
++systemd-run --user --quiet --unit="$UNIT-svc" --description="AFLDB D4 rehearsal restart fixture (disposable)" -p Type=simple -p Restart=always -p RestartSec=1 /bin/sleep 600; sleep 1
+--- 40423c0158ff/rehearse-d4-run.sh
++++ derived/rehearse-d4-run.sh
+@@ -49 +49 @@
+-EV=$WT/$SUCC/evidence/rehearsal; mkdir -p "$EV"; RUN=$EV/$RID-run.txt; : > "$RUN"
++EV=${D4REH_EV:?}; mkdir -p "$EV"; RUN=$EV/$RID-run.txt; : > "$RUN"
+@@ -55 +55 @@
+-cmp -s <(tr -d '\r' < "$0") <(git -C "$WT" show "$T:$SUCC/rehearsal/rehearse-d4-run.sh" | tr -d '\r') || { echo "STOP the running $0 is not $T:$SUCC/rehearsal/rehearse-d4-run.sh (run it from a checkout of <T> with no local change)"; exit 2; }
++true || { echo "STOP the running $0 is not $T:$SUCC/rehearsal/rehearse-d4-run.sh (run it from a checkout of <T> with no local change)"; exit 2; }
+@@ -68,0 +69 @@
++cp "${D4REH_HOST:?}" "$KD/ship/rehearse-d4.sh" || exit 2   # the derived host script
+@@ -79 +80 @@
+-  echo "[SELF] the running rehearse-d4-run.sh equals $T:$SUCC/rehearsal/rehearse-d4-run.sh (CRs ignored)"
++  echo "[SELF] DERIVED from $T:$SUCC/rehearsal/rehearse-d4-run.sh by rehearse-d4-transient.py (see the diff file)"
+@@ -82 +83 @@
+-  echo "[HOSTSCRIPT] rehearse-d4.sh (git show, CR removed): sha256 $(sha256sum < "$KD/ship/rehearse-d4.sh" | cut -c1-64)"
++  echo "[HOSTSCRIPT] rehearse-d4.sh (DERIVED, see the diff file): sha256 $(sha256sum < "$KD/ship/rehearse-d4.sh" | cut -c1-64)"
+@@ -87 +88 @@
+-REMOTE='set -u; S=$(mktemp -d /mnt/ssd/afldb-d4-stage.XXXXXX) || exit 97; if tar -C "$S" -xf - && mkdir "$S/stage" && tar -C "$S/stage" -xf "$S/stage.tar" && rm -f "$S/stage.tar"; then :; else rm -rf "$S"; echo "D4REH TRANSPORT FAILED"; exit 98; fi; exec bash "$S/rehearse-d4.sh" "$S/stage" "$S/rehearse.bundle" '"$NMHOST $BASE"
++REMOTE='set -u; S=$(mktemp -d /mnt/ssd/afldb-cycle-20261226/351/d4-stage.XXXXXX) || exit 97; if tar -C "$S" -xf - && mkdir "$S/stage" && tar -C "$S/stage" -xf "$S/stage.tar" && rm -f "$S/stage.tar"; then :; else rm -rf "$S"; echo "D4REH TRANSPORT FAILED"; exit 98; fi; exec /mnt/ssd/afldb-cycle-20261226/heavy.sh 351:rehearse-d4 -- bash "$S/rehearse-d4.sh" "$S/stage" "$S/rehearse.bundle" '"$NMHOST $BASE"
+@@ -93 +94 @@
+-RES='echo "D4REH RESIDUE-CHECK $(date -u +%FT%TZ) stage-dirs=$(ls -d /mnt/ssd/afldb-d4-stage.* 2>/dev/null | wc -l) workspaces=$(ls -d /mnt/ssd/afldb-d4-rehearsal.* 2>/dev/null | wc -l) units=$(systemctl --user list-units --all --no-legend "afldb-d4-reh*" 2>/dev/null | wc -l) unitfiles=$(ls -d $HOME/.config/systemd/user/afldb-d4-reh* 2>/dev/null | wc -l)"'
++RES='echo "D4REH RESIDUE-CHECK $(date -u +%FT%TZ) stage-dirs=$(ls -d /mnt/ssd/afldb-cycle-20261226/351/d4-stage.* 2>/dev/null | wc -l) workspaces=$(ls -d /mnt/ssd/afldb-cycle-20261226/351/d4-rehearsal.* 2>/dev/null | wc -l) units=$(systemctl --user list-units --all --no-legend "afldb-c1226-351-d4reh*" 2>/dev/null | wc -l) unitfiles=$(ls -d $HOME/.config/systemd/user/afldb-*d4reh* ${XDG_RUNTIME_DIR:-/run/user/1000}/systemd/user/afldb-*d4reh* ${XDG_RUNTIME_DIR:-/run/user/1000}/systemd/transient/afldb-*d4reh* 2>/dev/null | wc -l)"'

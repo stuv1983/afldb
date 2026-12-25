@@ -39,6 +39,9 @@ The five databases are `afldb_prod_auth_recovery`, `afldb_prod_candidate_2026092
 
 ## 2. Per-database record (read-only; the owner runs it on production at the sitting, before any drop)
 
+**Update, 26 December 2026: executed on a disposable PostgreSQL 16, not on production: 10 of 10 checks passed ([record](../cycle-20261226/351/REHEARSALS.md), section 5).** Expect an empty `stats_reset`,
+and so a HOLD, for any database whose statistics were never reset. The paragraph below is as written on 5 December.
+
 **Status of this SQL: inspected, never executed.** It has been read statically (here and in review against PostgreSQL 16) but
 has not been run on production, DEV or any other server, so its output shape is unconfirmed until the sitting.
 

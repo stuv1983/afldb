@@ -1,0 +1,43 @@
+# r1-reboot-check.sh (SREV4 bytes) on streamanator, read-only; only hostname stubbed to pass the host guard; tokens removed
+6f4f1e2316a168c8b59055da2f66f4117d7c430b4df942f8aba3169d71ffbc40  -
+== R1 REBOOT CHECK start 2026-12-26 08:04 AEDT; window end 2026-12-26 11:04 AEDT; horizon 2026-12-26 11:34 AEDT; read-only
+PASS no reboot is pending (/run/reboot-required absent; a kernel hook that writes it is installed)
+PASS logind has no shutdown or reboot scheduled
+RECORD Unattended-Upgrade::Automatic-Reboot "true"; Unattended-Upgrade::Automatic-Reboot-Time "03:00"; 
+DECISION unattended-upgrades Automatic-Reboot is on (it was not set on 14 Nov 2026): the next upgrade that needs a reboot reboots the host by itself
+RECORD APT::Periodic::Unattended-Upgrade "1" (1 = security updates install daily)
+DECISION not held out of unattended upgrades: postgresql-16 postgresql-common (held on 22 Nov 2026): an unattended PostgreSQL update restarts the database, and afldb with it
+DECISION needrestart hold missing for: afldb postgresql (present on 22 Nov 2026): any package upgrade may restart it and activate whatever release 'current' names
+PASS no package upgrade is running
+DECISION apt-auto-reboot-if-required.timer (reboot) is not a stock production timer; next 2026-12-27 03:00 AEDT, after the horizon: explain it before going on
+RECORD the next unattended upgrade is 2026-12-27 06:48 AEDT
+DECISION apt-auto-upgrade.timer (upgrade) is not a stock production timer; next 2026-12-28 03:16 AEDT, after the horizon: explain it before going on
+RECORD other timers due before the horizon (read each: could what it runs reboot, upgrade or restart anything?): afldb-settle-afl-api-brownlow.timer man-db.timer sysstat-collect.timer fwupd-refresh.timer mdmonitor-oneshot.timer motd-news.timer
+PASS no timer known to reboot, upgrade or restart is due before 2026-12-26 11:34 AEDT
+PASS /etc/crontab, anacrontab, cron.d and cron.hourly to cron.monthly hold no reboot, upgrade or restart line
+PASS the running kernel 6.8.0-163-generic is the newest installed
+OWNER (arm cannot read these): in the admin session 'sudo crontab -l -u root; sudo ls /var/spool/cron/crontabs; sudo atq' (and 'sudo crontab -l -u <user>' for each user listed) must show nothing that reboots, upgrades or restarts before the horizon; and no provider maintenance notice may cover the window
+REBOOT TOKEN <removed>
+REBOOT RESULT DECISION: 5 item(s)
+start exit 3
+== R1 REBOOT CHECK promote 2026-12-26 08:04 AEDT; window end 2026-12-26 11:04 AEDT; horizon 2026-12-26 11:34 AEDT; read-only
+PASS no reboot is pending (/run/reboot-required absent; a kernel hook that writes it is installed)
+PASS logind has no shutdown or reboot scheduled
+RECORD Unattended-Upgrade::Automatic-Reboot "true"; Unattended-Upgrade::Automatic-Reboot-Time "03:00"; 
+DECISION unattended-upgrades Automatic-Reboot is on (it was not set on 14 Nov 2026): the next upgrade that needs a reboot reboots the host by itself
+RECORD APT::Periodic::Unattended-Upgrade "1" (1 = security updates install daily)
+DECISION not held out of unattended upgrades: postgresql-16 postgresql-common (held on 22 Nov 2026): an unattended PostgreSQL update restarts the database, and afldb with it
+DECISION needrestart hold missing for: afldb postgresql (present on 22 Nov 2026): any package upgrade may restart it and activate whatever release 'current' names
+PASS no package upgrade is running
+DECISION apt-auto-reboot-if-required.timer (reboot) is not a stock production timer; next 2026-12-27 03:00 AEDT, after the horizon: explain it before going on
+RECORD the next unattended upgrade is 2026-12-27 06:48 AEDT
+DECISION apt-auto-upgrade.timer (upgrade) is not a stock production timer; next 2026-12-28 03:16 AEDT, after the horizon: explain it before going on
+RECORD other timers due before the horizon (read each: could what it runs reboot, upgrade or restart anything?): afldb-settle-afl-api-brownlow.timer man-db.timer sysstat-collect.timer fwupd-refresh.timer mdmonitor-oneshot.timer motd-news.timer
+PASS no timer known to reboot, upgrade or restart is due before 2026-12-26 11:34 AEDT
+PASS /etc/crontab, anacrontab, cron.d and cron.hourly to cron.monthly hold no reboot, upgrade or restart line
+PASS the running kernel 6.8.0-163-generic is the newest installed
+PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r
+OWNER (arm cannot read these): in the admin session 'sudo crontab -l -u root; sudo ls /var/spool/cron/crontabs; sudo atq' (and 'sudo crontab -l -u <user>' for each user listed) must show nothing that reboots, upgrades or restarts before the horizon; and no provider maintenance notice may cover the window
+REBOOT TOKEN <removed>
+REBOOT RESULT DECISION: 5 item(s)
+promote exit 3

@@ -1,0 +1,30 @@
+query sha256 677376d7bc7250b3, 17 lines, from the document
+PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.
+                datname                 |  oid  |  owner   |  bytes  | connections | sessions | xact_commit | stats_reset | dattablespace |  last_file_write_base  | datallowconn 
+----------------------------------------+-------+----------+---------+-------------+----------+-------------+-------------+---------------+------------------------+--------------
+ afldb_prod                             | 16389 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:44+11 | t
+ afldb_prod_auth_recovery               | 16384 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:41+11 | t
+ afldb_prod_candidate_20260926-213225   | 16385 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:42+11 | t
+ afldb_prod_candidate_20260927-142540   | 16386 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:42+11 | t
+ afldb_prod_pre_rebuild_20260907-234124 | 16387 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:43+11 | t
+ afldb_prod_pre_rebuild_20260928-101642 | 16388 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:44+11 | t
+ afldb_restore_test                     | 16390 | postgres | 7594511 |           0 |        0 |           0 |             |          1663 | 2026-12-26 07:57:44+11 | t
+(7 rows)
+
+ oid  |  spcname   | location 
+------+------------+----------
+ 1663 | pg_default | 
+ 1664 | pg_global  | 
+(2 rows)
+PASS the printed query runs (exit 0)
+PASS it lists afldb_prod, afldb_restore_test and the five, and no other name
+PASS afldbXprod_other is not matched by the literal prefix
+PASS last_file_write_base is filled for all seven
+PASS only pg_default and pg_global are listed
+PASS the query itself opens no session in the five
+PASS stats_reset is NULL when statistics were never reset, which section 2 makes a HOLD
+PASS one read-only session in a database is then counted
+PASS a database in another tablespace: last_file_write_base NULL, and the tablespace is listed (HOLD)
+PASS after the five are dropped by exact name, the section 4 filter lists only afldb_prod and afldb_restore_test
+R7 SQL REHEARSAL PASS 10/10
+CLEANUP workspace removed; no server left

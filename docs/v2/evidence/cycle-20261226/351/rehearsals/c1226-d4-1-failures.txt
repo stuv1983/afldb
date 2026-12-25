@@ -1,0 +1,105 @@
+# Extract of the first rehearse-d4 run since C8 (c1226-d4-1, T 1c25fde4): the head, one full example of each cause, every failed case and the verdict. The 3 MB transcript is not committed.
+== rehearse-d4-run c1226-d4-1 2026-12-25T20:46:31Z workstation Office; worktree D:/dev/afldb-worktrees/20261226/351
+[T] 1c25fde404781447db4f9238a20201dbb4194625   git get-tar-commit-id of the stage tar: 1c25fde404781447db4f9238a20201dbb4194625
+[SELF] DERIVED from 1c25fde404781447db4f9238a20201dbb4194625:docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/rehearse-d4-run.sh by rehearse-d4-transient.py (see the diff file)
+[STAGE] git archive of docs/v2/evidence/release-18a018d6-successor-20261201 and docs/v2/evidence/release-17822b29-20261124/rehearsal only: 33515520 bytes, sha256 eeec62560d1afbfe233dcde941aed711b9aa071b019d448d74fcd24e4a9b1cab
+[BUNDLE] refs: main=1c25fde4 d4-cand=3439bb3f d4-cand5=24a21815 d4-pcand=a21eeb05 d4-dev5=0fed73d1 d4-supc=18a018d6 d4-merge1=dbbfc524 d4-old=17822b29 d4-serve=7d92042f d4-tested=69538980 d4-prev=c8d4202a : 428152353 bytes, sha256 900661795a818263693f264f56fd8683a10c1e935a2131c50954f80c7d629832
+[HOSTSCRIPT] rehearse-d4.sh (DERIVED, see the diff file): sha256 0b4db554040adbd9c0f0baca091ee55596cf4f34c01b2fad42ce9f63e9201832
+[PIN] workstation: r1-browser.cjs: OK r1-m119-migrate.sh: OK r1-next-morning.sh: OK r1-p1-precheck.sh: OK r1-p2-ff.sh: OK r1-p3-build.sh: OK r1-p3b-build-check.sh: OK r1-p4-gate-promote.sh: OK r1-p5-accept.sh: OK r1-p6-observe.sh: OK r1-rawhead.sh: OK r1-ready.sh: OK r1-reboot-check.sh: OK r1-rollba
+[BASE] main = BASE = <T> 1c25fde404781447db4f9238a20201dbb4194625 (descends from CAND-M 3439bb3f3c5ebb369deb05b47315a0f8be7c8310; SHA256SUMS at BASE = the staged manifest, sha256 f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be)
+[NM] /mnt/ssd/afldb-verify-20261108T002136Z/node_modules (its package-lock.json must hash to 984b4422 = CAND5 24a21815's and production's lock after P2; CAND-M's lock is b00efd0c; the host checks both with node)
+== D4 REHEARSAL 2026-12-25T20:48:48Z host=streamanator user=arm workspace=/mnt/ssd/afldb-cycle-20261226/351/d4-rehearsal.Bg6f0s stage=/mnt/ssd/afldb-cycle-20261226/351/d4-stage.N7Jwnw/stage
+-- 0. the packet pin and the node_modules pin
+r1-browser.cjs: OK
+...
+REH PASS control: the manifest against a directory holding the UNMUTATED copy passes sha256sum -c --strict
+    r1-p4-gate-promote.sh: FAILED
+    sha256sum: WARNING: 1 computed checksum did NOT match
+REH FAIL the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other thirteen members OK): a fixture-dated packet cannot pass the printed section 0 pin
+...
+    | == R1 READY 2026-12-25T20:54:54Z CK=/mnt/ssd/afldb-cycle-20261226/351/d4-rehearsal.Bg6f0s/cks HEAD=39005a4ea8531266569857c537bcd700e652a16c scripts=/mnt/ssd/afldb-cycle-20261226/351/d4-stage.N7Jwnw/stage/docs/v2/evidence/release-18a018d6-successor-20261201/scripts (no host is contacted)
+    | READY packet PASS staged scripts verify; manifest f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be = SHA256SUMS at SREV4 39005a4ea853
+    | PENDING sitting-date: SITTING_DATE is PENDING in P1, P2, P3, r1-rawhead.sh and r1-m119-migrate.sh (owner input; new bytes, a new SREV4 and a new review)
+    | PENDING window: CUTOFF_LOCAL='PENDING' RESTART_BY_LOCAL='PENDING' in r1-p4-gate-promote.sh (owner input)
+    | READY type-check PASS TC_EVIDENCE names CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+    | PENDING approval: no approval can be checked without a sitting date and window (docs/v2/evidence/release-18a018d6-successor-20261201/APPROVAL-<SITTING_DATE>.md at CK HEAD)
+    | PENDING endpoint: docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT is absent at CK HEAD: G0 answers qualification=none (owner qualification act, QUALIFY-OFFHOST.md)
+    | PENDING g0-date: cannot read the G0 date rule at CK HEAD (g0-core.sh / afldb-verify-call.sh changed shape): review by hand
+    | READY next-morning PASS no unclosed next-morning marker under /mnt/ssd/afldb-cycle-20261226/351/d4-rehearsal.Bg6f0s/rhome
+    |   STOP CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 is not an ancestor of 39005a4ea8531266569857c537bcd700e652a16c; nothing was changed
+    | PENDING refs: CAND..HEAD 39005a4ea853 is not exactly the pinned exclusion A 120_data_issue_adjudications.sql (above): no migration may merge to main between C8 and row N without a new reviewed revision
+    | READY RESULT STOP: 6 input(s) pending (sitting-date window approval endpoint g0-date refs): do not run row 1 or any later row; nothing was contacted or changed
+REH FAIL r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes; PENDING literals: five PENDING inputs): packet and next-morning PASS, type-check PASS, READY RESULT STOP, exit 1; no network
+    | STOP usage: r1-ready.sh <CK> <SREV4 40 hex> <manifest digest 64 hex>
+...
+REH FAIL the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other thirteen members OK): a fixture-dated packet cannot pass the printed section 0 pin
+REH FAIL r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes; PENDING literals: five PENDING inputs): packet and next-morning PASS, type-check PASS, READY RESULT STOP, exit 1; no network
+REH FAIL R2-001: an older re-pin's SREV4 and digest (as copied from a stale approval) with the new bytes staged: PENDING packet, STOP
+REH FAIL R2-001: the staged digest with an older re-pin's SREV4: PENDING packet (SREV4's manifest differs), STOP
+REH FAIL R2-001: an SREV4 that is not in the clone: PENDING packet, STOP
+REH FAIL R2-001: a staged member altered after the section 0 block: PENDING packet (does not verify), STOP
+REH FAIL R2-002: an unclosed next-morning marker from an earlier cycle under HOME: PENDING next-morning, STOP
+REH FAIL fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, the CANONICAL section 6 statement 10:30-12:30 naming the verify packet's sha256 as the whole file, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, eight READY ... PASS lines, 'READY approval PASS ... is exactly one complete statement and nothing else', 'READY endpoint PASS pin present:'
+REH FAIL fixture restored: READY RESULT PASS again
+REH FAIL NEGATIVE CONTROL part 2: r1-ready.sh STOPs on that partially filled template: exit 1, READY RESULT STOP naming approval alone (before row 1), a 'PENDING approval: ... placeholder' line, no network
+REH FAIL approval statement naming the NEXT day 2026-12-27 as its date: PENDING approval date(2026-12-27, not the sitting date 2026-12-26), STOP
+REH FAIL approval whose start (11:30) is not BEFORE the cutoff time 11:30: PENDING approval start(...), STOP
+REH FAIL approval whose start (11:45) is AFTER the cutoff time: PENDING approval start(...), STOP
+REH FAIL approval whose end (11:34) is before the restart deadline 11:35: PENDING approval end(...), STOP
+REH FAIL approval whose start (13:00) is after its end (12:30): PENDING approval start/end(...), STOP
+REH FAIL approval whose end (24:61) is not a real time: PENDING approval start/end(...), STOP
+REH FAIL approval whose cutoff (11:45) is not CUTOFF_LOCAL: PENDING approval cutoff(...), STOP
+REH FAIL approval whose restart deadline (11:36) is not RESTART_BY_LOCAL: PENDING approval restart-deadline(...), STOP
+REH FAIL approval naming the superseded CAND 18a018d6: PENDING approval CAND(...), STOP
+REH FAIL approval naming the superseded CAND a21eeb05 (CAND5 re-pin): PENDING approval CAND(...), STOP
+REH FAIL approval naming the superseded CAND5 24a21815 (CAND-M re-pin): PENDING approval CAND(...), STOP
+REH FAIL approval naming another SREV4 (PREP = <T>): PENDING approval SREV4(...), STOP
+REH FAIL approval naming an older re-pin's manifest digest (the old 'does not name the manifest digest' case): PENDING approval manifest(...), STOP
+REH FAIL approval naming another sha256 as the verify packet: PENDING approval verify-packet(...), STOP
+REH FAIL the canonical completed statement followed by 'Decision: declined.' (no word of the old surrounding-prose list): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP before row 1
+REH FAIL unrelated prose ('Prepared at home after reading the packet.', no word of the old list) before the canonical completed statement: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP before row 1
+REH FAIL the canonical statement under a '# Owner statement' heading (RUNBOOK section 6 prints no heading, so none is permitted): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL the canonical statement indented, with blank lines and trailing blanks and a tab around it (surrounding whitespace only): READY RESULT PASS, exit 0
+REH FAIL the canonical statement as one line with no final newline: READY RESULT PASS, exit 0
+REH FAIL the canonical statement with CRLF line ends: READY RESULT PASS, exit 0
+REH FAIL the canonical statement inside a bare backtick fence: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL the canonical statement with backticks round CAND (the old printed form; backticks are no longer removed): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL the canonical statement followed by three NUL bytes: PENDING approval '3 byte(s) other than printable ASCII, tab, CR and LF', STOP
+REH FAIL the canonical statement saved with a UTF-8 byte-order mark: PENDING approval '3 byte(s) other than printable ASCII, tab, CR and LF' (its own message), STOP
+REH FAIL the canonical statement with one non-breaking space: PENDING approval '2 byte(s) other than printable ASCII, tab, CR and LF', STOP
+REH FAIL the approval committed as a symlink whose target is the statement: PENDING approval 'is not a regular file', STOP
+REH FAIL 'i APPROVE the attended release ...' with BASHOPTS=nocasematch exported by the caller: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP (nocasematch is unset by r1-ready.sh)
+REH FAIL the canonical statement with BASHOPTS=nocasematch in the caller's environment: READY RESULT PASS, exit 0
+REH FAIL approval holding TWO complete statements: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else' (2 times), STOP
+REH FAIL approval in the OLD scattered style (fields as a list, no 'I approve the attended release'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval with every field on its own line: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval plus a conflicting sentence AFTER it ('Correction: the cutoff is 11:45.'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval preceded by a conflicting sentence ('Earlier draft: the restart deadline is 11:50.'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval file with PENDING anywhere in it (the statement itself is right): PENDING approval '<...> placeholder or PENDING', STOP
+REH FAIL approval with a reworded sentence ('inside the access hold'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval with a reworded sentence ('G0 by the owner path'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval missing its last line ('Production release only; R6, the reboot and the 383/384 data steps are not approved.'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL CAND5: the a21eeb05-era sentence (no 'including migration 119_draftguru_gate_app_read.sql', the old last line) with every field right: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL the canonical statement wrapped in quotation marks (the old RUNBOOK printed form): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval under a 'DRAFT - NOT APPROVED' banner: PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval under the run-24 fixture banner ('FIXTURE-NOT-APPROVED ... no owner statement exists'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval plus a widening sentence ('R6 and the reboot may follow.'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval plus a condition ('Only if Astra passes the packet.'): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL approval under a heading with a negating contraction (don't): PENDING approval 'is not exactly one RUNBOOK section 6 statement and nothing else', STOP
+REH FAIL OWNER-PROCEDURE holding two different P_VERIFY values: PENDING approval 'the reviewed verify-packet pin ... is absent, not one value', STOP
+REH FAIL OWNER-PROCEDURE's one P_VERIFY is not the sha256 of the verify packet at CK HEAD (the approval names the packet's sha256): PENDING approval 'the reviewed verify-packet pin', STOP
+REH FAIL no OWNER-PROCEDURE.md at CK HEAD: PENDING approval 'the reviewed verify-packet pin (... CK HEAD: ) is absent', STOP
+REH FAIL the verify packet absent at CK HEAD: PENDING approval 'docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/SHA256SUMS is absent at CK HEAD', STOP
+REH FAIL no APPROVAL file at CK HEAD: PENDING approval 'is not committed at CK HEAD', STOP
+REH FAIL the approval restored: READY RESULT PASS again (none of the negatives left poison behind)
+counts in the run file: 478 REH PASS, 60 REH FAIL, 0 REH SKIPPED; host cleanup lines 1/1; residue line 1
+...
+
+D4 REHEARSAL SKIPPED: 0 (a skip is neither a pass nor a failure; each carries its reason above)
+D4 REHEARSAL RESULT FAIL: 478 passed, 60 failed (2026-12-25T20:55:41Z)
+== ssh 1 exit 1
+D4REH RESIDUE-CHECK 2026-12-25T20:55:47Z stage-dirs=0 workspaces=0 units=0 unitfiles=0
+secret scan of c1226-d4-1-run.txt: 0 match(es) for private key blocks, DSNs, password= assignments, SECRET= values or crypt hashes
+[host verdict] D4 REHEARSAL RESULT FAIL: 478 passed, 60 failed (2026-12-25T20:55:41Z)
+counts in the run file: 478 REH PASS, 60 REH FAIL, 0 REH SKIPPED; host cleanup lines 1/1; residue line 1
+D4 REHEARSAL DRIVER RESULT FAIL (ssh exit 1; host verdicts 1; pass=478 fail=60 skipped=0; cleanup 1/1; residue 1; secret matches 0)

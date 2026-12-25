@@ -1,5 +1,7 @@
 # The message for the owner to send to Astra (OD-6)
 
+**SUPERSEDED on 26 December 2026. Do not send this one; send [the new message](../../cycle-20261226/351/ASTRA-HANDOFF-MESSAGE.md).** The rest is kept as a record.
+
 **Not sent.** Send it only after this branch is merged to `main` with a merge commit, because the revisions below must be reachable on GitHub. Copy everything between the lines.
 
 ---
