@@ -37,5 +37,10 @@ positioned, and `.table-wrap` did not contain it. `.table-wrap` gets `position: 
 after-the-siren tables and has the G4b fault: its player names there become 24 px high targets too. Viewports 390 and 1440; the
 same two tables; the name line is about 3 px taller. Reference: G4b.
 
+**Amendment G6 (declared before its code was drafted; found by the retail Firefox colour pass on Stats Desk).** The text boxes and
+selects of Stats Desk's own forms (`.ds-p5-form`: `/match-search` and the two pickers of `/players/compare`) keep a 1 px edge
+of 1.46:1 in light and 1.74 to 1.97:1 in dark (SC 1.4.11 asks 3:1). They take the edge Stats Desk's other fields already have (D2c): the
+line is darker in light and lighter in dark; size and position unchanged. Viewports 390 and 1440, light and dark, those two pages.
+
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.
