@@ -1,0 +1,40 @@
+TEST T50-kh-empty-candidate-g0-production-refused PASS exit=1 | 
+TEST T51-kh-enrolled-candidate-version PASS exit=3 | 
+TEST T52-kh-enrolled-candidate-g0 PASS exit=3 | 
+TEST T53-kh-streamanator-key-in-default-file PASS exit=1 | 
+TEST T54-kh-streamanator-line-in-dedicated-file PASS exit=1 | 
+TEST T55-kh-candidate-production-not-enrolled PASS exit=1 | 
+TEST T56-kh-pinned-g0-pass PASS exit=0 | OWNER VERDICT G0 PASS transport=production-stub ssh=stub-ssh date=2026-12-02 invocation=ac229ffbe1a9298df45305d3a9a443a4 dump=afldb_prod-20261202-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 dispatch=scheduled g0a-nonce=5~
+TEST T57-kh-pinned-version-pass PASS exit=0 | OWNER VERDICT VERSION PASS transport=production-stub host=afldb-prod role=prod nonce=88c30312edb95f56d1929b9aafa9f4d8 access-epoch=none qualification=pinned qual-sha256=6b122bb76aa93f08f42ae2ae5968276dfd65ce685ba42097e80eafb14de4efac~OWNER VERDICT VERSION PASS transport=production-stub host=offhost-q role=offhost nonce=2b5ae90d5388b79ddda962404d92c187 qualification=pinned qual-sha256=6b122bb76aa93f08f42ae2ae5968276dfd65ce685ba42097e80eafb14de4efac~
+TEST T58-kh-pinned-g0-production-not-enrolled PASS exit=1 | OWNER VERDICT G0 STOP transport=production-stub ssh=stub-ssh date=2026-12-02 step=G0a nonce=4f3780693403c836af9d235ec326e141 reason="0 RESULT lines (need exactly 1; ssh exit 255)" qualification=pinned qual-sha256=6b122bb76aa93f08f42ae2ae5968276dfd65ce685ba4209~
+TEST T59-kh-pinned-not-enrolled-default-has-it PASS exit=1 | OWNER VERDICT G0 STOP transport=production-stub ssh=stub-ssh date=2026-12-02 step=G0b g0a-nonce=1ea7cf1d77b55ffe99e9733a47bf325f dump=afldb_prod-20261202-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 offhost=offhost-q reas~
+TEST T60-no-option-header-unchanged PASS exit=3 | 
+TEST T61-kh-rehearsal-empty-refused PASS exit=1 | 
+TEST T62-kh-rehearsal-enrolled-g0-candidate PASS exit=3 | 
+TEST T63-kh-crlf-enrolled-candidate-g0 PASS exit=3 | 
+TEST T64-header-wrapper-packet-g0 PASS exit=1 | OWNER VERDICT G0 STOP transport=production-stub ssh=stub-ssh date=2026-12-02 step=G0b g0a-nonce=9a989ff7f18f7a2c6e848acd93e1bfa8 dump=afldb_prod-20261202-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 offhost=none offhost-i~
+TEST T65-header-wrapper-packet-version PASS exit=3 | 
+TEST T66-packet-file-changed-stop PASS exit=2 | 
+TEST T67-packet-sums-missing-stop PASS exit=2 | 
+TEST T68-packet-restored PASS exit=1 | OWNER VERDICT G0 STOP transport=production-stub ssh=stub-ssh date=2026-12-02 step=G0b g0a-nonce=e390188a606713377f71b0e42d4067f3 dump=afldb_prod-20261202-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 offhost=none offhost-i~
+TEST T69-regenerated-packet-new-digest PASS exit=1 | OWNER VERDICT G0 STOP transport=production-stub ssh=stub-ssh date=2026-12-02 step=G0b g0a-nonce=23f29346158d43ef9cd16d9a4da775a4 dump=afldb_prod-20261202-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 offhost=none offhost-i~
+TEST T70-candidate-non-sitting-aedt PASS exit=3 | 
+TEST T71-candidate-winter-aest PASS exit=3 | 
+TEST T72-candidate-winter-endpoint-an-hour-early PASS exit=1 | 
+TEST T73-candidate-april-change-day PASS exit=3 | 
+TEST T74-candidate-day-before-april-change PASS exit=3 | 
+TEST T75-candidate-october-change-day PASS exit=3 | 
+TEST T76-candidate-day-before-october-change PASS exit=3 | 
+TEST T77-release-g0-non-sitting-date-refused PASS exit=2 | 
+TEST T78-release-g0-winter-date-refused PASS exit=2 | 
+TEST T79-release-g0-next-morning-still-passes PASS exit=0 | OWNER VERDICT G0 PASS transport=production-stub ssh=stub-ssh date=2026-12-03 invocation=1697f6bdd78b25ef94911ad97653f39d dump=afldb_prod-20261203-022003.dump sha256=5f2b9d0c3e4a1b6c7d8e9f00112233445566778899aabbccddeeff0011223344 dispatch=scheduled g0a-nonce=e~
+TEST T80-candidate-not-a-real-date PASS exit=2 | 
+TEST T81-candidate-after-zone-checked-years PASS exit=2 | 
+TEST T82-candidate-before-zone-checked-years PASS exit=2 | 
+TEST T83-candidate-ignores-pin-on-non-sitting-date PASS exit=3 | 
+TEST T84-rehearsal-candidate-fixture-offset PASS exit=3 | 
+TEST T85-rehearsal-keeps-fixture-offset-not-rule PASS exit=1 | 
+TEST T86-candidate-non-sitting-possession-only PASS exit=1 | 
+TEST T87-candidate-non-sitting-no-dispatch PASS exit=1 | 
+[HARNESS] wrapper temp files left in its TMPDIR after the tests: 0
+QBS LOCAL RESULT PASS (89 tests)

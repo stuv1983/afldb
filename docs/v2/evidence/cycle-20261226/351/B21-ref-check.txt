@@ -1,0 +1,28 @@
+B21 ref check 2026-12-25T20:45:29Z; origin/main 95ccc05fbddc3808ac53b57fd98c41618629be9e; origin branches 19
+PASS the migration delta CAND..95ccc05fbddc is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+r1_excluded exit 0
+11 refs (CAND, PREP and 9 refs/remotes/origin/* not merged into CAND): one blob per migration name, one name per number, every name NNN_description.sql
+r1_refscan exit 0
+-- migrations numbered 121 or above, per origin branch:
+-- end: 0
+-- branches:
+origin/claude/c1226-429 c2544195fd25bf0df4fe245c42f6c90165260203
+origin/claude/c1226-433 21be4c3f7681a99b68fa84d7b03a37e6793acecb
+origin/claude/c1226-436 269c3afa9f97bd63579dc92e9f2a3b3cac39e03c
+origin/claude/c24b-431 47634bba36a9d109f1fa67e44c242739940bca79
+origin/claude/completion-20261210b 2cd6b7b946ea464a20abeafdecaebe8cac991eb7
+origin/claude/completion-20261210c 33b10db94fc1ad1db125a70e8f4f7360ea3db684
+origin/claude/issue-350-early-opening 70a0b150fb08054ff21e9f034adca7b406e8ada6
+origin/claude/issue-350-opening e440dad5e1f84b209b8df211026a1991d3fc7c5c
+origin/claude/issue-385-386 5a6ab855f1378ae6d9b3314650df8c284f8ec5bd
+origin/claude/on-414 2aa0635e18b8a87fc93ce7ead2e220ccf2242cb0
+origin/claude/records-i336-packet-r2-20261109 12aa6e29d51099eb6d3fbc901bbe488c5dbd7ab3
+origin/claude/records-pr12-merged-20261205 b1840ae8b720de5b5e444180e272b5d0bd90549e
+origin/claude/successor-packet-dated-20261202 c3823de1d1d8173502a68e80ea60e9f3266a1b6b
+origin/claude/workspace-cleanup-20261224 53605687a3f5785e6ebca05d5956eb3e60d5a6dd
+origin/dev 26775e8d229b28ae44dbd68d900f71dfba43c33d
+origin/fwab/next-16 81840c1667985102d95ede7015623605f9d0a901
+origin/main 95ccc05fbddc3808ac53b57fd98c41618629be9e
+origin/sonnet/issue-224-s9-unblock 3de4eef9de878bef166ec9befdd45963463c1042
+origin/v2/rebuild d3286d92c5f4b8701aba20eb1c6b694c42261620
+B21 RESULT PASS

@@ -157,6 +157,10 @@ od pause; st 'R4-M1: the second pause holds' "$PAU"
 odset active inactive enabled "$NXT"; touch "$OD/stopfails"; od pause; st 'the stop failed: still running, not paused' "$RUNN"
 od pause; st 'R4-M1: still running after the second pause (RUNBOOK 4c step 3: STOP, no third pause)' "$RUNN"
 tr -d '\r' < "$RBK" | grep -qF 'after that second pause: STOP. Do not pause a third time.' && ok 'R4-M1: the RUNBOOK prints that limit' || no 'R4-M1: the RUNBOOK does not print the limit'
+rbk() { tr -d '\r' < "$RBK" | tr '\n' ' ' | tr -s ' ' | grep -qF -- "$1"; }   # the RUNBOOK's words, whatever the line wrapping
+rbk 'two pauses at most in each run of steps 1 to 3, and **steps 1 to 3 may be run again once in a sitting, for any reason**' && ok 'R5-L1: the RUNBOOK prints how the limits combine' || no 'R5-L1: the RUNBOOK does not print how the limits combine'
+rbk 'An update that was running at the pause is not a known cause here:' && ! rbk 'or an update that was running at the pause and installed' && ok 'R5-L2: at rows 0r and 7r an update running at the pause is not a known cause' || no 'R5-L2: the RUNBOOK still offers that cause'
+rbk 'at or before row 8, with nothing promoted | as soon as' && rbk 'after row 8 promoted, or at rows 9 to 15, where the owner keeps' && ok 'R5-L3: a STOP at row 8 is in the table, promoted or not' || no 'R5-L3: a STOP at row 8 is in no table row'
 odset inactive failed enabled ''; od restart; st 'R4-L2: closing after a failed update: the timer is active, the update failed' 'OD16 STOP timer=active service=failed enabled=enabled'
 echo inactive > "$OD/s"; st 'R4-L2: the second look, after a good hourly run' "$RUNN"
 odset inactive inactive enabled ''; od restart; st 'R4-L4: restarted, the missed check still delayed' "$RUNN"; echo activating > "$OD/s"; st 'R4-L4: it starts after RUNNING was printed' "$WAI"

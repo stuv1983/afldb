@@ -1,0 +1,13 @@
+# d4p4 inputs, 1f0d044f (last passed run candm-p4-1, 22 of 22) against 1c25fde404781447db4f9238a20201dbb4194625. Git comparison only; no container was started.
+## use-lease block sha256 (first 16) per leased script: old, new
+r1-p2-ff.sh 44216fe9338bb435 44216fe9338bb435
+r1-p3-build.sh 44216fe9338bb435 44216fe9338bb435
+r1-p4-gate-promote.sh 44216fe9338bb435 44216fe9338bb435
+r1-p5-accept.sh 44216fe9338bb435 44216fe9338bb435
+r1-m119-migrate.sh 44216fe9338bb435 44216fe9338bb435
+## files d4p4 sends that changed (git diff --name-only)
+docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh
+docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
+docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-reboot-check.sh
+## manifest entries: 15

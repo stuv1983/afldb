@@ -1,5 +1,7 @@
 # ISSUE-351 production release readiness, 24 December 2026 (cycle c24b, stream 351)
 
+**Superseded for planning by [the 26 December document](../../cycle-20261226/351/RELEASE-READINESS.md); kept as a record.**
+
 **NOT READY. NOT APPROVED. No sitting date exists.** Supersedes, for planning, [the c24 document](../../cycle-20261224/351/RELEASE-READINESS.md), which stays as a record.
 Production was not contacted. CAND-M `3439bb3f` is frozen and unchanged.
 

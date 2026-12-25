@@ -100,6 +100,9 @@ The independent internal review RR (not Astra) found the core sound and one real
 
 ## 5. Re-dating procedure (the dated C8 revision; nothing here is done yet)
 
+**Corrected on 26 December 2026** ([record](../../cycle-20261226/351/RELEASE-READINESS.md), section 3, rows 1 to 4): `g0date` in step 6 is superseded, `rehearse-d4` needs no
+special authorisation, and the "reinstall" in step 4 changes no installed file.
+
 The C8 logic is complete and testable now; only the date-dependent literals remain. Dating is a **new revision** and needs, in order:
 
 1. **Owner inputs (OD-2 / D-R3):** the sitting date D, window start and end, `CUTOFF_LOCAL` and `RESTART_BY_LOCAL`, meeting the §2 shape

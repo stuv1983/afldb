@@ -183,6 +183,8 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 
 ## 5. The new packet's own pins
 
+**Tested commit, 26 Dec 2026 (cycle c1226):** `40423c0158ff07724b4137e9dfc5c61bf131c45c` (RUNBOOK §4c limits; `reboot-check-test.sh` and `rehearse-d4.sh`). `SREV4`, the manifest and every pin below are unchanged. Results: [REHEARSALS](../cycle-20261226/351/REHEARSALS.md).
+
 **C8 r4 (24 Dec 2026, this revision; precondition B22; internal review rev-351; UNDATED):** `SREV4` = `f60ee471d1fabd71cad41a65f4c558b7566b8de3` and the `scripts/SHA256SUMS` digest `f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be` (15 members, 16 entries). Only `r1-reboot-check.sh` changes against C8 r3; the other fourteen are byte-identical to C8 r2. [C8-r4.diff](../cycle-20261224b/351/C8-r4.diff) = `git diff b924365b f60ee471 -- scripts/`. Every other pin is unchanged.
 
 **C8 r3 (superseded by C8 r4 above, never used; 24 Dec 2026; precondition B22):** `SREV4` = `ee9aa209c6e84650cae541267fd7e7c107b26ce4`, manifest `0eacb74a434fc43cb966f7b825b0fa1df32390927f19e3df082a61d21a6ddf03`: a failed read could pass and a cron reboot was not a STOP. Supersedes C8 r2 `b924365b…` / `004d0814…`, which stays intact.
