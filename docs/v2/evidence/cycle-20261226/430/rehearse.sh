@@ -42,7 +42,8 @@ fields() { since | node -e '
   const f = {}; const walk = (o, p) => { for (const [k, v] of Object.entries(o)) { const q = p ? p + ">" + k : k; if (v && typeof v === "object" && !Array.isArray(v)) walk(v, q); else if (/zqmark|club(=|%3D|%253D|%22%3A)(richmond|carlton)/i.test(JSON.stringify(v))) f[q] = (f[q] || 0) + 1; } };
   require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean).forEach((l) => walk(JSON.parse(l), ""));
   console.log(Object.entries(f).sort().map(([k, n]) => k + " " + n).join(", ") || "none");'; }
-traffic() { ( cd "$REPO" && node "$E/traffic.mjs" "http://127.0.0.1:$PROXY" "$W/code" ) > "$W/logs/traffic-$1.txt" 2>&1; local rc=$?; grep -E '^(FAIL|INFO|TOTAL)' "$W/logs/traffic-$1.txt"; expect "gate journeys, $1" 0 "$rc"; }
+# After an outage Caddy sends nothing to the application until its next health check (30 s).
+traffic() { for _ in $(seq 80); do [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")" == 200 ]] && break; sleep 0.5; done; mark; ( cd "$REPO" && node "$E/traffic.mjs" "http://127.0.0.1:$PROXY" "$W/code" ) > "$W/logs/traffic-$1.txt" 2>&1; local rc=$?; grep -E '^(FAIL|INFO|TOTAL)' "$W/logs/traffic-$1.txt"; expect "gate journeys, $1" 0 "$rc"; }
 down() { # <label> <yes|no: does the error record on stderr (the journal) hold the query>
   mark; local code; code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/search?q=zqmarkdown")"; sleep 1
   expect "application down, $1: Caddy answers 502 or 503" yes "$([[ "$code" == 50[23] ]] && echo yes || echo "$code")"
@@ -56,7 +57,7 @@ design() {
   trap 'stop_caddy; "$W/app.sh" stop' EXIT
   if [[ "${2:-}" == both ]]; then
     start_caddy current; down "current configuration" yes
-    "$W/app.sh" start "$d"; mark; traffic "$d-current"
+    "$W/app.sh" start "$d"; traffic "$d-current"
     echo "INFO current: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
     expect "current configuration logs query values" yes "$( (( $(hits) > 0 )) && echo yes || echo no)"
     echo '{"apps": {"http": {"servers": {"srv0": {"routes": 5}}}}}' > "$C/broken.json"
@@ -65,7 +66,7 @@ design() {
     expect "reload to the proposed configuration" 0 "$(reload "$C/new.iso.json")"
     "$W/app.sh" stop; "$W/app.sh" start "$d" # the code-attempt limiter lives in the process
   else start_caddy new; "$W/app.sh" start "$d"; fi
-  mark; traffic "$d-proposed"
+  traffic "$d-proposed"
   echo "INFO proposed: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
   expect "proposed configuration logs no query value" 0 "$(hits)"
   expect "  and still logs path, method and status" yes "$(since | grep -c '"method":"GET".*"uri":"/seasons/2027/fixtures".*"status":' | grep -qv '^0$' && echo yes || echo no)"
