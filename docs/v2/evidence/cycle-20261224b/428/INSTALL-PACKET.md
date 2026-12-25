@@ -2,7 +2,8 @@
 
 **Status: PREPARED, NOT INSTALLED. Attended by the owner; DEV host only.** The owner approved Option A as the policy on
 24 Dec 2026 and kept the installation separately attended. Policy and limits: `docs/dev-host-maintenance.md`. Qualification:
-`README.md` beside this file.
+`README.md` beside this file; repeated 26 Dec 2026 with the same pins, no host drift, and the behaviour after a reboot:
+`docs/v2/evidence/cycle-20261226/428/README.md`.
 
 - **Changes:** ten new files. No existing file is replaced, no service is restarted, nothing reboots.
 - **Time:** about 10 minutes, outside 02:30-07:30 host time, with no deploy, restore or sitting running.
@@ -116,6 +117,15 @@ grep -c 'Shutdown msg' /var/log/unattended-upgrades/unattended-upgrades.log   # 
 ```
 
 Expected: a `PROCEED` or `SKIP` line for every run, and at the first pending reboot one 03:00 reboot after `PROCEED`.
+
+After that first reboot, once (root shell, from the copy of section 2):
+
+```bash
+cd /root/afldb-428/deploy/host-policy && bash dev-streamanator-install.sh verify; echo "exit $?"   # "verify: PASS", exit 0
+systemctl --failed --no-pager; cat /home/arm/afldb-ops/state/maintenance-status                    # no apt or maintenance unit; OK
+```
+
+It proves the hold directory, the gates and the timers came back by themselves. A hold does not survive a reboot, by design.
 
 ## 5. Reversal
 
