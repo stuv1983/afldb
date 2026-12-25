@@ -35,6 +35,13 @@ def material(kind, item, a, s):
     if sum(va[b] / max(vs[b], 0.1) >= 2 for b in bs) >= len(bs) - 1 and median([va[b] - vs[b] for b in bs]) >= 100: return True
     return len(tmo[(kind, item, a)]) >= 2 and not tmo[(kind, item, s)]
 
+blocks_touched = defaultdict(list)
+for e in ev:
+    if e["ev"] == "explain":
+        for i in e["items"]: blocks_touched[(i["id"], e["arm"])].append(sum((s.get("hit") or 0) + (s.get("read") or 0) for s in i["statements"]))
+def corroborated(item, a, s):
+    return bool(blocks_touched[(item, a)] and blocks_touched[(item, s)]) and median(blocks_touched[(item, a)]) >= 2 * median(blocks_touched[(item, s)])
+
 for kind in ("warm", "cold"):
     print(f"\n## {kind}: median (min-max) of per-block values, ms\n")
     print("| item | " + " | ".join(arms) + " |\n|---|" + "---|" * len(arms))
@@ -51,6 +58,13 @@ for a in arms:
         if a == s: continue
         hit = [f"{k}:{i}" for k in ("warm", "cold") for i in items if material(k, i, a, s)]
         if hit: print(f"- {s} materially better than {a}: {', '.join(hit)}")
+        ok = [h for h in hit if h.startswith("warm") or corroborated(h.split(":")[1], a, s)]
+        if hit: print(f"  - after A6 (warm, or cold and corroborated by blocks touched): {', '.join(ok) or 'none'}")
+print("\n## Blocks touched (hit + read) per item, EXPLAIN, median (min-max)\n")
+print("| item | " + " | ".join(arms) + " |\n|---|" + "---|" * len(arms))
+for i in items:
+    m = [median(blocks_touched[(i, a)]) for a in arms if blocks_touched[(i, a)]]
+    if m and max(m) >= 1.5 * max(min(m), 1): print(f"| {i} | " + " | ".join(rng(blocks_touched[(i, a)]) for a in arms) + " |")
 print("\n## Restore, step, settle, validation\n")
 for a in sorted({e["arm"] for e in ev if e["ev"] == "restore"}):
     r = [e for e in ev if e["ev"] == "restore" and e["arm"] == a]

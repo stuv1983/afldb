@@ -114,3 +114,8 @@ arms had run, and I had seen their numbers:
 - **A5** Added after blocks T1 (partly) and P2 had been read: one **exploratory** rebuild, W1, with autovacuum off throughout, arms TA0, TA and TC. In
   T1 autovacuum had already processed almost every table when the rebuild ended, so T shows how often the copy race is lost here,
   not how bad losing it is. W1 shows that worst case. It does not enter the decision rule.
+- **A6** Added after reading T1, P2 and P3 (P4 to P8 and T2 to T5 not yet run). Cold passes show timeouts and multi-second values in every kind of
+  arm, on items that take milliseconds warm: the disk queue of other jobs, not the database state. The registered rule is still
+  applied and reported literally. Beside it, a cold-only difference is reported as **corroborated** only if the item's `EXPLAIN` also
+  differs: at least twice the blocks touched (hit + read) in the worse arm, median over blocks. If the two readings give different
+  conclusions, both are stated.
