@@ -19,7 +19,8 @@ process.env.PGCTLTIMEOUT ??= '900'; // a shutdown checkpoint can wait minutes fo
 const PIN = process.env.B436_PIN ?? '';
 const [exp, blockRaw, input] = process.argv.slice(2);
 const OUT = join(W, 'out'); mkdirSync(OUT, { recursive: true });
-const log = join(OUT, `${exp}-${exp === 'check-p' ? 0 : blockRaw}.jsonl`);
+const logOf = (b: string) => join(OUT, `${exp}-${b}.jsonl`);
+let log = logOf(exp === 'check-p' ? '0' : blockRaw);
 const emit = (e: Record<string, unknown>) => { const line = JSON.stringify({ at: new Date().toISOString(), load: Math.round(loadavg()[0] * 10) / 10, ...e }); appendFileSync(log, `${line}\n`); console.log(line.slice(0, 300)); };
 const heavy = () => { try { return readdirSync('/mnt/ssd/afldb-cycle-20261226/queue').length; } catch { return -1; } };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -239,10 +240,17 @@ async function recover(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  if (exp !== 'check-p') await recover();
-  if (exp === 'p') await blockP(Number(blockRaw), input);
-  else if (exp === 't') await blockT(Number(blockRaw), input);
-  else if (exp === 'check-p') {
+  if (exp === 'p' || exp === 't') {
+    // $W/groups.json, e.g. {"p2": [2, 3, 4]}: consecutive blocks under one heavy slot
+    const groups = existsSync(join(W, 'groups.json')) ? JSON.parse(readFileSync(join(W, 'groups.json'), 'utf8')) as Record<string, number[]> : {};
+    let failed = false;
+    for (const b of groups[`${exp}${blockRaw}`] ?? [Number(blockRaw)]) {
+      log = logOf(String(b));
+      try { await recover(); await (exp === 'p' ? blockP(b, input) : blockT(b, input.replace(/child-\d+/, `child-${b}`))); }
+      catch (e) { failed = true; emit({ ev: 'error', error: String(e).slice(0, 2000) }); }
+    }
+    if (failed) process.exit(1);
+  } else if (exp === 'check-p') {
     const db = 'afldb_v2_436check_test';
     const r = await restore(db, blockRaw); console.log('restore rc', r.rc, 'tolerated', r.toleratedErrors);
     console.log(JSON.stringify(runPass(db, 'check', 1)));
