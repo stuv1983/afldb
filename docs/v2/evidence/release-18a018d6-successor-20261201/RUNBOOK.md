@@ -464,8 +464,8 @@ sudo systemctl start droplet-agent-update.timer
    leave `dpkg` half configured. If it is still WAIT when the time left no longer allows the sitting, go to step 5 and end the sitting.
    * **`OD16 RUNNING` here, with or without a WAIT before it: do step 2 once more, then this step again.** The usual cause is harmless: the update was running, installed a new version,
      and the package's own install script started the timer again (public source, `after_install.sh`).
-   * **Still `OD16 RUNNING` after that second pause: STOP. Do not pause a third time in this run of steps 1 to 3.** One update brings the agent up to date, so something else is
-     starting the timer, or the stop does not work. The sitting ends; run steps 5 and 6 as usual.
+   * **Still `OD16 RUNNING` after that second pause: STOP. Do not pause a third time.** One update brings the agent up to date, so something else is starting the timer, or the stop
+     does not work. The sitting ends; run steps 5 and 6 as usual.
    * **How the limits combine:** two pauses at most in each run of steps 1 to 3, and **steps 1 to 3 may be run again once in a sitting, for any reason**: a reboot, a deferral, or
      the timer running again at row 0r or 7r. If they would be needed a third time, the sitting ends.
    * **Only after `OD16 PAUSED`,** run row 0r.
