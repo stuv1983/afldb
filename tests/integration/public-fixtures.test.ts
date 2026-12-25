@@ -352,6 +352,14 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
     await identityResult('other-clubs', { round: 9, home: b, away: f, provider: 7 });
     // The return meeting of 'moved', still to come.
     await identityFixture('return', { round: 20, home: b, away: a, provider: 8, date: `${IDENTITY_SEASON}-08-01` });
+    // Two meetings with one home side, one result without an id on the first one's round and date: they may have been exchanged.
+    await identityFixture('twin-first', { round: 13, home: b, away: d, provider: 11 });
+    await identityFixture('twin-second', { round: 21, home: b, away: d, provider: 12, date: `${IDENTITY_SEASON}-08-02` });
+    await identityResult('twin', { round: 13, home: b, away: d, provider: null });
+    // The ordinary return meeting has the other home side, which tells the two apart.
+    await identityFixture('home-leg', { round: 14, home: d, away: f, provider: 13 });
+    await identityFixture('away-leg', { round: 22, home: f, away: d, provider: 14, date: `${IDENTITY_SEASON}-08-03` });
+    await identityResult('home-leg', { round: 14, home: d, away: f, provider: null });
     digestBefore = await writeDigest();
   });
 
@@ -366,6 +374,10 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
     contradicted: { state: 'scheduled', resultHref: null },
     'other-clubs': { state: 'result-recorded' },
     return: { state: 'scheduled', resultHref: null },
+    'twin-first': { state: 'scheduled', statusText: 'Scheduled', resultHref: null },
+    'twin-second': { state: 'scheduled', resultHref: null },
+    'home-leg': { state: 'played', resultHref: `/matches/${ids['home-leg']}` },
+    'away-leg': { state: 'scheduled', resultHref: null },
   });
 
   it('the season reader binds by id across rounds and leaves conflicts and re-identified rows unlinked', async () => {
@@ -388,8 +400,9 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
       const upcoming = selectClubUpcoming(rows, club, `${IDENTITY_SEASON}-04-01`).map((f) => f.key);
       const [a, b, c, d, e, f] = clubs;
       const still: Record<number, string[]> = {
-        [a]: ['contradicted', 'return'], [b]: ['return'], [c]: ['no-id', 'contradicted'], [d]: ['no-id'],
-        [e]: ['superseded', 'postponed-twin'], [f]: ['superseded', 'postponed-twin'] };
+        [a]: ['contradicted', 'return'], [b]: ['return', 'twin-first', 'twin-second'], [c]: ['no-id', 'contradicted'],
+        [d]: ['no-id', 'twin-first', 'twin-second', 'away-leg'],
+        [e]: ['superseded', 'postponed-twin'], [f]: ['superseded', 'postponed-twin', 'away-leg'] };
       expect([...upcoming].sort()).toEqual(still[club].map((name) => `${MARKER}-id-${name}`).sort());
       // AFLDB-ISSUE-438: once the April date has passed, the same games are all still in the panel, split by date.
       const after = `${IDENTITY_SEASON}-04-20`;
