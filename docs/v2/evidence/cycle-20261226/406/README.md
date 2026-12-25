@@ -99,9 +99,11 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 
 ## 4. Checked, not defects
 
-- Retail Firefox walks counted some stops as "covered". Regions taller than the screen show their top edge and ring. Links under
-  Stats Desk's pinned column were read before the page's own scroll had run: with a 20 ms or 100 ms wait after each key none is
-  covered, and the one caught with no wait was clear when read again after 1.2 s.
+- Retail Firefox walks counted some stops as "covered". Regions taller than the screen show their top edge and ring. Linked names under
+  the pinned column of the three designs were read before the page's own scroll had run: 100 ms after each key none is covered, and
+  each one caught with no wait was clear when read again after 1.2 s (`tools/pin-settle.cjs`; four pages, both directions).
+  After the walk ran past the end of the page, headless Firefox came back in without `:focus-visible`, so ring and reveal were both
+  off (seen on `/coaches/[slug]`). That is likely an effect of having no browser toolbar, not proven; the walk now stops there.
 - Recorded only, no WCAG A/AA failure: a heading level skipped (h1 to h3) on `/draft`, `/records` and two admin pages; tables named by the heading or
   region around them rather than a caption; some tables without row headers; two pagination landmarks with one name in admin; the
   draft table marks no column as sorted by default. Browser-drawn checkboxes, radios and file buttons were not measured.
