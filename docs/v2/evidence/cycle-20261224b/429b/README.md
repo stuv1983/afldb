@@ -42,6 +42,8 @@ flagged whenever a result of the same clubs shares its round or date. Undoing an
 
 ## What this cannot do
 
+> **Superseded in part.** `../../cycle-20261226/429/README.md` replaces the first and last limits below (26 December 2026).
+
 - **A result with no provider id, on the fixture's own round and own date, is linked.** If two meetings swapped both round and
   date and AFLDB has only the old fixture rows, nothing stored tells the two games apart. The generated tests exclude this case.
 - A provider id is trusted. If the provider gave one game's id to another game, the link would be wrong.

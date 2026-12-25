@@ -1,0 +1,254 @@
+{
+ "matches": 17056,
+ "seasons": 130,
+ "resultsWithProviderId": 0,
+ "as recorded; fixture provider id, result provider id": {
+  "before": {
+   "total": {
+    "RIGHT": 17056
+   },
+   "since2000": {
+    "RIGHT": 5329
+   }
+  },
+  "after": {
+   "total": {
+    "RIGHT": 17056
+   },
+   "since2000": {
+    "RIGHT": 5329
+   }
+  }
+ },
+ "as recorded; fixture provider id, result no id": {
+  "before": {
+   "total": {
+    "RIGHT": 17040,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5327,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "RIGHT": 16700,
+    "meetings_not_distinguished": 340,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5319,
+    "several_candidates": 2,
+    "meetings_not_distinguished": 8
+   }
+  },
+  "after: newly unlinked by season": {
+   "1898": 24,
+   "1899": 24,
+   "1900": 24,
+   "1901": 24,
+   "1902": 24,
+   "1903": 24,
+   "1904": 24,
+   "1905": 24,
+   "1906": 24,
+   "1907": 24,
+   "1916": 24,
+   "1917": 30,
+   "1943": 8,
+   "1987": 2,
+   "1988": 20,
+   "1989": 8,
+   "2023": 4,
+   "2024": 2,
+   "2026": 2
+  }
+ },
+ "as recorded; fixture no id, result provider id": {
+  "before": {
+   "total": {
+    "RIGHT": 17040,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5327,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "RIGHT": 16700,
+    "meetings_not_distinguished": 340,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5319,
+    "several_candidates": 2,
+    "meetings_not_distinguished": 8
+   }
+  },
+  "after: newly unlinked by season": {
+   "1898": 24,
+   "1899": 24,
+   "1900": 24,
+   "1901": 24,
+   "1902": 24,
+   "1903": 24,
+   "1904": 24,
+   "1905": 24,
+   "1906": 24,
+   "1907": 24,
+   "1916": 24,
+   "1917": 30,
+   "1943": 8,
+   "1987": 2,
+   "1988": 20,
+   "1989": 8,
+   "2023": 4,
+   "2024": 2,
+   "2026": 2
+  }
+ },
+ "as recorded; fixture no id, result no id": {
+  "before": {
+   "total": {
+    "RIGHT": 17040,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5327,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "RIGHT": 16700,
+    "meetings_not_distinguished": 340,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "RIGHT": 5319,
+    "several_candidates": 2,
+    "meetings_not_distinguished": 8
+   }
+  },
+  "after: newly unlinked by season": {
+   "1898": 24,
+   "1899": 24,
+   "1900": 24,
+   "1901": 24,
+   "1902": 24,
+   "1903": 24,
+   "1904": 24,
+   "1905": 24,
+   "1906": 24,
+   "1907": 24,
+   "1916": 24,
+   "1917": 30,
+   "1943": 8,
+   "1987": 2,
+   "1988": 20,
+   "1989": 8,
+   "2023": 4,
+   "2024": 2,
+   "2026": 2
+  }
+ },
+ "two meetings exchanged, fixtures stale; fixture provider id, result provider id": {
+  "before": {
+   "total": {
+    "RIGHT": 17056
+   },
+   "since2000": {
+    "RIGHT": 5329
+   }
+  },
+  "after": {
+   "total": {
+    "RIGHT": 17056
+   },
+   "since2000": {
+    "RIGHT": 5329
+   }
+  }
+ },
+ "two meetings exchanged, fixtures stale; fixture provider id, result no id": {
+  "before": {
+   "total": {
+    "WRONG": 11820,
+    "RIGHT": 5220,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "WRONG": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "meetings_not_distinguished": 12114,
+    "RIGHT": 4926,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "meetings_not_distinguished": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  }
+ },
+ "two meetings exchanged, fixtures stale; fixture no id, result provider id": {
+  "before": {
+   "total": {
+    "WRONG": 11820,
+    "RIGHT": 5220,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "WRONG": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "meetings_not_distinguished": 12114,
+    "RIGHT": 4926,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "meetings_not_distinguished": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  }
+ },
+ "two meetings exchanged, fixtures stale; fixture no id, result no id": {
+  "before": {
+   "total": {
+    "WRONG": 11820,
+    "RIGHT": 5220,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "WRONG": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  },
+  "after": {
+   "total": {
+    "meetings_not_distinguished": 12114,
+    "RIGHT": 4926,
+    "several_candidates": 16
+   },
+   "since2000": {
+    "meetings_not_distinguished": 2664,
+    "RIGHT": 2663,
+    "several_candidates": 2
+   }
+  }
+ }
+}
