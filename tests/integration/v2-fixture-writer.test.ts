@@ -108,9 +108,9 @@ type SettleOptions = {
   ageHours?: number; gaps?: string[]; ack?: string[]; mode?: 'apply' | 'dry-run'; season?: number; manifest?: string;
   acknowledge?: Parameters<typeof settleAflApiFixtureStage>[1]['acknowledge'];
 };
-const settleFeed = (feed: Json[], o: SettleOptions = {}) =>
+const settleFeed = (feed: Json[], o: SettleOptions = {}, using: AflApiFixtureContractContext = ctx) =>
   settleAflApiFixtureStage(db, {
-    stage: stageAflApiFixtureFeed(feed, ctx, { season: o.season ?? SEASON, acknowledgedUnobservedStatuses: parseAcknowledgedUnobservedStatuses(o.ack ?? []) }),
+    stage: stageAflApiFixtureFeed(feed, using, { season: o.season ?? SEASON, acknowledgedUnobservedStatuses: parseAcknowledgedUnobservedStatuses(o.ack ?? []) }),
     mode: o.mode ?? 'apply', provenance: { ...provenance, manifestSha256: o.manifest ?? provenance.manifestSha256 }, now: NOW,
     acknowledge: o.acknowledge,
     feed: { acquiredAt: hoursAgo(o.ageHours ?? 1), gaps: (o.gaps ?? []).map((reason) => ({ reason, detail: 'test' })) },
@@ -288,12 +288,13 @@ describe('promotion: create, replay, reschedule (AFLDB-ISSUE-229)', () => {
 describe('lifecycle: postponed, cancelled, abandoned, completed, reinstated', () => {
   const withStatus = (id: string, status: string) => records().map((r) => (r.providerId === id ? { ...r, status } : r));
 
-  it('refuses an unacknowledged unobserved status and changes nothing (D-229-3)', async () => {
+  it('an unacknowledged unobserved status holds its own row and changes nothing (D-229-3, AFLDB-ISSUE-433 L-14)', async () => {
     await settle(stageOf(records()));
     const before = await rows();
     const outcome = await settle(stageOf(withStatus(R1, 'POSTPONED')));
-    expect(outcome.status).toBe('refused');
-    expect(outcome.refusals[0].detail).toContain('status_unsupported');
+    expect(outcome.status).toBe('no_changes');
+    expect(heldCodes(outcome)).toEqual([[R1, 'status_unknown']]);
+    expect(needsAttention(outcome)).toBe(true);
     expect(await rows()).toEqual(before);
   });
 
@@ -392,17 +393,12 @@ describe('re-identification (AFLDB-ISSUE-429): a superseded row is reported, nev
 });
 
 describe('fail closed: identity, ownership, atomicity', () => {
-  it('refuses an unresolved club and an unresolved venue, writing nothing', async () => {
+  it('refuses an unresolved club, writing nothing', async () => {
     const unknownClub: AflApiFixtureContractContext = {
       registry, identities: { ...identities, teams: new Map([...identities.teams].map(([id, t]) => [id, { ...t, hist: `${t.hist}-missing` }])) },
     };
     const a = await settleAflApiFixtureStage(db, { stage: stageAflApiFixtureFeed(records(), unknownClub, { season: SEASON }), mode: 'apply', provenance });
     expect(new Set(a.refusals.map((r) => r.code))).toEqual(new Set(['club_unresolved']));
-    const unknownVenue: AflApiFixtureContractContext = {
-      registry, identities: { ...identities, venues: new Map([...identities.venues].map(([id, v]) => [id, { ...v, legacyName: `${MARKER}-nowhere` }])) },
-    };
-    const b = await settleAflApiFixtureStage(db, { stage: stageAflApiFixtureFeed(records(), unknownVenue, { season: SEASON }), mode: 'apply', provenance });
-    expect(new Set(b.refusals.map((r) => r.code))).toEqual(new Set(['venue_unresolved']));
     expect(await rows()).toHaveLength(0);
     expect(await batchCount()).toBe(0);
   });
@@ -466,9 +462,10 @@ describe('fail closed: identity, ownership, atomicity', () => {
   });
 
   it('is all-or-nothing for a feed fault: one record outside the contract means no record is written', async () => {
-    const mixed = [...records(), preMatch(round1, 'CD_MV2FX0102', (c) => { c.venue.providerId = 'CD_V_UNKNOWN'; })];
+    const mixed = [...records(), preMatch(round1, 'CD_MV2FX0102', (c) => { c.home.team.providerId = 'CD_T_UNKNOWN'; })];
     const outcome = await settle(stageOf(mixed));
     expect(outcome.status).toBe('refused');
+    expect(outcome.refusals.map((r) => [r.code, r.detail.includes('team_unmapped')])).toEqual([['stage_refused', true]]);
     expect(await rows()).toHaveLength(0);
     expect(await batchCount()).toBe(0);
   });
@@ -1432,6 +1429,273 @@ describe('an operator accepts reversed home and away clubs for one game (AFLDB-I
       expect(await run({ ageHours: age })).toMatchObject({ status: 'no_changes', held: [], clashes: [] });
     }
   }, 180_000);
+});
+
+describe('an unknown venue or status holds one fixture, not the season (AFLDB-ISSUE-433 L-14)', () => {
+  const NEW = 'CD_MV2FX0061';
+  const NEW2 = 'CD_MV2FX0062';
+  const VENUE = 'CD_V_UNKNOWN';
+  const unmapped = (r: Json): Json => ({ ...r, venue: { ...r.venue, providerId: VENUE, name: 'New Park' } });
+  const inStatus = (status: string) => (r: Json): Json => ({ ...r, status });
+  const on = (date: string) => (r: Json): Json => ({ ...r, utcStartTime: `${date}T09:30:00.000+0000` });
+  /** R1 changed by `change` (and moved to 14 May), R2 moved to 15 May, the Grand Final as it was, and more games. */
+  const mixed = (change: (r: Json) => Json, ...more: Json[]): Json[] => [
+    ...records().map((r) => (r.providerId === R1 ? change(on('2026-05-14')(r)) : r.providerId === R2 ? on('2026-05-15')(r) : r)), ...more,
+  ];
+  const inRound = (n: number, id: string, base = round1): Json => preMatch(base, id, (c) => { c.round = clone(feed2026.find((m) => m.round?.roundNumber === n)!.round); });
+  /** The same identities once the venue is mapped. */
+  const mapped: AflApiFixtureContractContext = {
+    registry, identities: { ...identities, venues: new Map([...identities.venues, [VENUE, { ...[...identities.venues.values()][0], legacyName: VENUE_LEGACY }]]) },
+  };
+  const others = async () => (await rows()).filter((r) => r.sourceRecordId !== R1);
+  const batch = async (id: string) => (await owner<{ status: string; read: number; rejected: number; v: Json }[]>`
+    SELECT status::text, records_read::int AS read, records_rejected::int AS rejected, validation_result AS v FROM import_batches WHERE id = ${id}`)[0];
+  /** Row count and content hash of every public table that a fixture settle must never touch. */
+  async function untouchedTables(): Promise<Record<string, string>> {
+    const tables = await owner<{ name: string }[]>`
+      SELECT c.relname AS name FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname NOT IN ('fixtures', 'import_batches') ORDER BY 1`;
+    expect(tables.map((t) => t.name)).toEqual(expect.arrayContaining(['matches', 'player_match_stats', 'data_issues', 'venues', 'clubs']));
+    const out: Record<string, string> = {};
+    for (const { name } of tables) {
+      const [d] = await owner<{ d: string }[]>`SELECT count(*) || ':' || coalesce(sum(hashtextextended(t::text, 0)), 0) AS d FROM ${owner(name)} t`;
+      out[name] = d.d;
+    }
+    return out;
+  }
+
+  it.each<[string, (r: Json) => Json, string, RegExp, string[]?, AflApiFixtureContractContext?]>([
+    ['a provider venue that is not mapped', unmapped, 'venue_unresolved', /"CD_V_UNKNOWN" \("New Park"\) is not mapped.*afl-api-identities\.json/, [], mapped],
+    ['a status that needs an operator', inStatus('POSTPONED'), 'status_unknown', /"POSTPONED".*--acknowledge-unobserved-status POSTPONED\.$/, ['POSTPONED']],
+    ['a status never seen', inStatus('TIME_TBC'), 'status_unknown', /"TIME_TBC" is not known and is never guessed/],
+  ])('%s: its stored fixture stands, the rest settles, and it is reported until it is resolved', async (_, change, code, why, ack, using) => {
+    const { readFixtureDiagnostics } = await import('@/db/queries/admin-fixtures');
+    const { getSeasonFixtures } = await import('@/db/queries/fixtures');
+    const warnings = async () => (await readFixtureDiagnostics(SEASON)).filter((d) => d.code === 'provider_update_held').map((d) => d.message);
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    const tables = await untouchedTables();
+    const feed = mixed(change, inRound(6, NEW));
+
+    const dry = await settleFeed(feed, { ageHours: 8, mode: 'dry-run' });
+    expect(await rows()).toHaveLength(3);
+    const o = await settleFeed(feed, { ageHours: 8 });
+    expect({ ...dry, status: 'applied', batchId: o.batchId }).toEqual(o);
+    expect(o.status, JSON.stringify(o.refusals)).toBe('applied');
+    expect(needsAttention(o)).toBe(true);
+    expect(heldCodes(o)).toEqual([[R1, code]]);
+    expect(o.held[0]).toMatchObject({ stored: true, isNew: true });
+    expect(o.held[0].fixture).toMatch(/^Round 2, v2-fx-it Club \d+ v v2-fx-it Club \d+ /);
+    expect(o.held[0].reasons[0].detail).toMatch(why);
+    expect(o.unmentionedOwnedRows, 'a held game is listed, not gone').toEqual([]);
+    expect(await byId(R1), 'the stored fixture is untouched').toEqual(old);
+    expect((await byId(R2))!.matchDate).toBe('2026-05-15');
+    expect(await byId(NEW)).toMatchObject({ status: 'scheduled', roundCode: '7' });
+
+    // The import record says that it is incomplete, and keeps the value as sent.
+    expect(await batch(o.batchId!)).toMatchObject({ status: 'completed', read: 4, rejected: 1, v: { fixtureReview: { held: [{ providerId: R1, stored: true }] } } });
+    expect(await warnings()).toEqual([expect.stringMatching(/The stored fixture is unchanged and may be out of date\.$/)]);
+    expect((await warnings())[0]).toMatch(why.source.endsWith('$') ? new RegExp(why.source.slice(0, -1)) : why);
+    // Public pages: the stored fixture as before, and no word of the hold.
+    expect(JSON.stringify(await getSeasonFixtures(SEASON))).not.toMatch(/CD_V_UNKNOWN|New Park|TIME_TBC|acknowledge/);
+    expect(await untouchedTables(), 'no result, statistic, issue or reference row changes').toEqual(tables);
+
+    // The same snapshot again: no write, still reported, no longer new.
+    const [stored, batches] = [await rows(), await batchCount()];
+    const again = await settleFeed(feed, { ageHours: 8 });
+    expect(again).toMatchObject({ status: 'no_changes', batchId: null, held: [{ providerId: R1, isNew: false }] });
+    expect(needsAttention(again)).toBe(true);
+    expect([await rows(), await batchCount()]).toEqual([stored, batches]);
+
+    // Recovery on the same snapshot, once the value is mapped or acknowledged; without either, once the provider lists a known one.
+    const recovered = ack === undefined ? await settleFeed(mixed((r) => r, inRound(6, NEW)), { ageHours: 7 })
+      : await settleFeed(feed, { ageHours: 8, ack }, using);
+    expect([recovered.status, recovered.held]).toEqual(['applied', []]);
+    expect(await others()).toEqual(stored.filter((r) => r.sourceRecordId !== R1));
+    const now = (await byId(R1))!;
+    expect([now.fixtureKey, now.status, now.matchDate]).toEqual([old.fixtureKey, 'scheduled', ack?.length === 1 ? null : '2026-05-14']);
+    expect(await warnings()).toEqual([]);
+    expect(await untouchedTables()).toEqual(tables);
+  }, 240_000);
+
+  it('a mapped venue that this database does not hold is held the same way, and settles once the row exists', async () => {
+    const nowhere: AflApiFixtureContractContext = {
+      registry, identities: { ...mapped.identities, venues: new Map([...mapped.identities.venues, [VENUE, { ...mapped.identities.venues.get(VENUE)!, legacyName: `${MARKER}-nowhere` }]]) },
+    };
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    const o = await settleFeed(mixed(unmapped), { ageHours: 8 }, nowhere);
+    expect(o.status, JSON.stringify(o.refusals)).toBe('applied');
+    expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved']]);
+    expect(o.held[0].reasons[0].detail).toMatch(/venues\.legacy_name has no row for "v2-fx-it-nowhere" \(provider venue "CD_V_UNKNOWN"\)/);
+    expect(await byId(R1)).toEqual(old);
+    expect((await owner<{ n: number }[]>`SELECT count(*)::int AS n FROM venues WHERE legacy_name = ${`${MARKER}-nowhere`}`)[0].n, 'no venue is created').toBe(0);
+    expect((await settleFeed(mixed(unmapped), { ageHours: 8 }, mapped)).held).toEqual([]);
+    expect((await byId(R1))!.matchDate).toBe('2026-05-14');
+  });
+
+  it('a game first seen with an unknown value is not stored, and is created once the value is known', async () => {
+    const first = await settleFeed([...records(), unmapped(inRound(6, NEW)), inStatus('TIME_TBC')(inRound(7, NEW2))], { ageHours: 9 });
+    expect(first.status).toBe('applied');
+    expect(first.held.map((h) => [h.providerId, h.stored])).toEqual([[NEW, false], [NEW2, false]]);
+    expect((await rows()).map((r) => r.sourceRecordId)).toEqual([R1, R2, GF]);
+    const next = await settleFeed([...records(), inRound(6, NEW), inRound(7, NEW2)], { ageHours: 8 });
+    expect(next.actions.filter((a) => a.kind === 'created').map((a) => a.providerId)).toEqual([NEW, NEW2]);
+    expect(next.held).toEqual([]);
+  });
+
+  it('a held game keeps its place: a new id for the same game waits, whatever the feed order', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    for (const change of [unmapped, inStatus('POSTPONED'), inStatus('CANCELLED')]) {
+      for (const order of [(x: Json[]) => x, (x: Json[]) => [...x].reverse()]) {
+        const o = await settleFeed(order(mixed(change, preMatch(round1, NEW, (c) => { c.utcStartTime = '2026-05-20T09:30:00.000+0000'; }))), { ageHours: 8, mode: 'dry-run' });
+        expect(o.status, JSON.stringify(o.refusals)).toBe('dry_run');
+        expect(heldCodes(o).map(([id]) => id)).toEqual([R1, NEW]);
+        expect(heldCodes(o)[1]).toEqual([NEW, 'fixture_identity_collision']);
+        expect(o.clashes).toEqual([]);
+      }
+    }
+    expect(await byId(R1)).toEqual(old);
+  });
+
+  it('an unstored held game still counts in its round: a new game that shares a club waits, a stored one keeps its updates', async () => {
+    // R1 is not stored. The feed puts it in round 2 at an unknown venue, and NEW in the same round with one of its clubs.
+    const shared = preMatch(round2, NEW, (c) => { c.round = clone(round1.round); c.home = clone(round1.home); delete c.home.score; });
+    const o = await settleFeed(mixed(unmapped, shared), { ageHours: 9 });
+    expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved'], [NEW, 'club_already_scheduled']]);
+    expect(o.held[1].reasons.map((r) => r.detail)).toEqual([expect.stringMatching(/This feed also puts afl_api:CD_MV2FX0001 in round 2 with one of these clubs.*unknown venue/)]);
+    expect((await rows()).map((r) => r.sourceRecordId)).toEqual([R2, GF]);
+    // Stored first, NEW holds the place itself: it is updated, and the unknown game waits for its own reason only.
+    await settleFeed([...records().filter((r) => r.providerId !== R1), shared], { ageHours: 8 });
+    const later = await settleFeed(mixed(unmapped, on('2026-05-21')(shared)), { ageHours: 7 });
+    expect(heldCodes(later)).toEqual([[R1, 'venue_unresolved']]);
+    expect((await byId(NEW))!.matchDate).toBe('2026-05-21');
+  });
+
+  it('a held game that the feed moves to another round keeps both places until it is resolved', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    const moved = unmapped(inRound(6, R1));
+    const rest = records().filter((r) => r.providerId !== R1);
+    // NEW wants the stored place, NEW2 the new one; neither may double-book a club.
+    const o = await settleFeed([...rest, moved, on('2026-05-20')(preMatch(round1, NEW)), on('2026-06-20')(inRound(6, NEW2))], { ageHours: 8 });
+    expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved'], [NEW, 'fixture_identity_collision'], [NEW2, 'fixture_identity_collision']]);
+    expect(o.held[0].fixture).toMatch(/^Round 7, /);
+    expect(await byId(R1)).toEqual(old);
+  });
+
+  it('a cancelled stored game with an unknown value shows no game, so it does not keep the real one out', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    await settleFeed(records().map((r) => (r.providerId === R1 ? inStatus('CANCELLED')(r) : r)), { ageHours: 8, ack: ['CANCELLED'] });
+    const old = (await byId(R1))!;
+    expect(old.status).toBe('cancelled');
+    const o = await settleFeed(mixed(unmapped, on('2026-05-20')(preMatch(round1, NEW))), { ageHours: 7 });
+    expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved']]);
+    expect(await byId(R1)).toEqual(old);
+    expect(await byId(NEW)).toMatchObject({ status: 'scheduled', roundCode: '2' });
+  });
+
+  it('a stored game that already has a result: neither the fixture nor the result changes', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    await owner`
+      INSERT INTO matches (match_key, season, round_code, round_number, round_type, is_final, match_date, venue_raw, home_club_id, away_club_id,
+                           home_score, away_score, result, winner_club_id, margin, attendance_status, source_id, source_record_id)
+      VALUES (${`${MARKER}-l14`}, ${SEASON}, ${old.roundCode}, ${Number(old.roundCode)}, 'home_and_away', false, ${old.matchDate!}, ${`${MARKER} Venue`},
+              ${old.homeClubId!}, ${old.awayClubId!}, 80, 70, 'home_win'::match_result, ${old.homeClubId!}, 10, 'not_collected'::coverage_status,
+              (SELECT id FROM sources WHERE key = 'afl_api'), ${R1})`;
+    try {
+      const { readSeasonFixtures } = await import('@/db/queries/admin-fixtures');
+      const state = async () => (await readSeasonFixtures(SEASON)).filter((f) => f.fixtureKey === old.fixtureKey).map((f) => f.playedState);
+      const [tables, played] = [await untouchedTables(), await state()];
+      expect(played).toEqual(['played']);
+      for (const change of [unmapped, inStatus('FULL_TIME')]) {
+        const o = await settleFeed(mixed(change), { ageHours: 8 });
+        expect(o.held.map((h) => h.providerId)).toEqual([R1]);
+        expect(await byId(R1)).toEqual(old);
+      }
+      expect([await untouchedTables(), await state()]).toEqual([tables, played]);
+    } finally {
+      await owner`DELETE FROM matches WHERE match_key = ${`${MARKER}-l14`}`;
+    }
+  }, 120_000);
+
+  it('another unknown value on a held game is reported as new', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const news = async (status: string, ageHours: number) => (await settleFeed(mixed(inStatus(status)), { ageHours })).held.map((h) => h.isNew);
+    expect(await news('POSTPONED', 8)).toEqual([true]);
+    expect(await news('POSTPONED', 7)).toEqual([false]);
+    expect(await news('CANCELLED', 6)).toEqual([true]);
+  });
+
+  it('its clubs still count: other clubs are reported, a reversal cannot be accepted, and three changed ids refuse the season', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const before = await rows();
+    const swapped = (r: Json): Json => ({ ...r, home: r.away, away: r.home });
+    const o = await settleFeed(mixed((r) => unmapped(swapped(r))), { ageHours: 8, mode: 'dry-run' });
+    expect(heldCodes(o)).toEqual([[R1, 'venue_unresolved', 'club_identity_changed']]);
+    expect(JSON.stringify(o.held)).not.toContain('--accept-reversed-sides');
+    const forced = await settleFeed(mixed((r) => unmapped(swapped(r))), {
+      ageHours: 8, acknowledge: { reversedSides: { providerId: R1, feed: provenance.manifestSha256.slice(0, 12) } },
+    });
+    expect(forced.refusals.map((r) => r.code)).toEqual(['reversed_sides_not_accepted']);
+    expect(forced.refusals[0].detail).toMatch(/a venue or a status that AFLDB does not know/);
+    // All three stored ids now name other clubs, each also with an unknown value.
+    const free = feed2026.filter((m) => m.round?.roundNumber === 1 && m.providerId !== round1.providerId).slice(0, 3);
+    const renumbered = [R1, R2, GF].map((id, i) => (i === 0 ? inStatus('TIME_TBC') : unmapped)(preMatch(free[i], id)));
+    const mass = await settleFeed(renumbered, { ageHours: 8 });
+    expect(mass.refusals.map((r) => r.code)).toEqual(['mass_club_change']);
+    expect(await rows()).toEqual(before);
+  });
+
+  it('a record with any second fault still refuses the season', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const [before, batches] = [await rows(), await batchCount()];
+    for (const second of [
+      (r: Json) => ({ ...r, away: { ...r.away, team: { ...r.away.team, providerId: 'CD_T_UNKNOWN' } } }),
+      (r: Json) => ({ ...r, compSeason: { ...r.compSeason, providerId: 'CD_S2025014' } }),
+      (r: Json) => ({ ...r, round: { ...r.round, name: '' } }),
+      (r: Json) => ({ ...r, away: r.home }),
+    ]) {
+      for (const change of [unmapped, inStatus('TIME_TBC')]) {
+        const o = await settleFeed(mixed((r) => second(change(r))), { ageHours: 8 });
+        expect(o.status).toBe('refused');
+        expect(new Set(o.refusals.map((r) => r.code))).toEqual(new Set(['stage_refused']));
+        expect([await rows(), await batchCount()]).toEqual([before, batches]);
+      }
+    }
+  });
+
+  it('the 2027 season: up to a quarter of the games are held; one more refuses it, and nothing is written', async () => {
+    const base = (): Json[] => clone(feed2027).map((m) => ({ ...m, providerId: `${PREFIX}27${String(m.providerId).slice(-5)}` }));
+    const withUnknown = (n: number) => base().map((m, i) => (i < n ? (i % 2 === 0 ? unmapped(m) : inStatus('TIME_TBC')(m)) : on('2027-07-01')(m)));
+    expect((await settleFeed(base(), { season: 2027, ageHours: 9 })).status).toBe('applied');
+    const before = await rows();
+    const refused = await settleFeed(withUnknown(55), { season: 2027, ageHours: 8 });
+    expect(refused.refusals.map((r) => r.code)).toEqual(['mass_unknown_values']);
+    expect(refused.refusals[0].detail).toMatch(/^55 of the 218 games .*status "TIME_TBC": 27, venue "CD_V_UNKNOWN": 28/);
+    expect(await rows()).toEqual(before);
+    const held = withUnknown(54);
+    const ids = held.slice(0, 54).map((m) => m.providerId);
+    const o = await settleFeed(held, { season: 2027, ageHours: 7 });
+    expect(o.status, JSON.stringify(o.refusals)).toBe('applied');
+    expect(o.held.filter((h) => h.reasons.some((r) => /_unresolved|_unknown/.test(r.code))).map((h) => h.providerId).sort()).toEqual([...ids].sort());
+    expect((await rows()).filter((r) => ids.includes(r.sourceRecordId))).toEqual(before.filter((r) => ids.includes(r.sourceRecordId)));
+  }, 60_000);
+
+  it('a reissue at an unknown venue still explains the id it replaced, so it is no mass disappearance', async () => {
+    const base = (): Json[] => clone(feed2027).map((m) => ({ ...m, providerId: `${PREFIX}27${String(m.providerId).slice(-5)}` }));
+    await settleFeed(base(), { season: 2027, ageHours: 9 });
+    const before = await rows();
+    // 50 games come back under new ids at an unknown venue, and 10 are truly gone: 60 of 218 ids are missing.
+    const next = base().slice(0, 208).map((m, i) => (i < 50 ? unmapped({ ...m, providerId: `${m.providerId}9` }) : m));
+    const o = await settleFeed(next, { season: 2027, ageHours: 8 });
+    expect(o.status, JSON.stringify(o.refusals)).not.toBe('refused');
+    expect(o.unmentionedOwnedRows).toHaveLength(60);
+    expect(o.held).toHaveLength(50);
+    expect(await rows()).toEqual(before);
+  }, 60_000);
 });
 
 describe('the admin contract refuses provider-owned rows (D-229-6)', () => {

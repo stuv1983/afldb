@@ -33,7 +33,9 @@ import {
 import { parseAflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
 import { AFL_API_RESCHEDULED_PREMATCH_LABEL, hasAflApiRescheduledLabel } from '../packages/acquisition/src/fixture-contract';
 
-import { feedNotProved, needsAttention, unexplainedGone } from '../src/lib/acquisition/afl-api-fixture-writer';
+import {
+  describeIsolated, feedNotProved, feedRefusals, isolatedRecords, massUnknownValues, needsAttention, unexplainedGone,
+} from '../src/lib/acquisition/afl-api-fixture-writer';
 import {
   EXIT_NEEDS_REVIEW, describeOutcome, parseFixtureScheduleArgs, runFixtureScheduleCli, stageFixtureSnapshot,
 } from '../tools/current-season/settle-afl-api-fixture-schedule';
@@ -530,6 +532,95 @@ describe('evaluateAflApiFixtureLifecycle and stageAflApiFixtureFeed (AFLDB-ISSUE
   });
 });
 
+describe('one unknown venue or status is isolated, never mapped (AFLDB-ISSUE-433 L-14)', () => {
+  const ALL = parseAcknowledgedUnobservedStatuses(['POSTPONED', 'CANCELLED', 'ABANDONED']);
+  const stageOne = (record: unknown, ack = new Set<string>() as ReadonlySet<string>) =>
+    stageAflApiFixtureFeed([record], ctx, { season: 2026, acknowledgedUnobservedStatuses: ack });
+  const unknownVenue = (more: Parameters<typeof mutated>[1] = () => {}) => mutated(scheduled, (r) => { r.venue.providerId = 'CD_V9999'; r.venue.name = 'New Park'; more(r); });
+  const unknownStatus = (more: Parameters<typeof mutated>[1] = () => {}) => mutated(scheduled, (r) => { r.status = 'TIME_TBC'; more(r); });
+
+  it('keeps the refusal and adds what was read of the game', () => {
+    const venue = stageOne(unknownVenue());
+    expect(venue.refused).toMatchObject([{ providerId: 'CD_M20260142901', refusals: [{ code: 'venue_unresolved' }] }]);
+    expect(isolatedRecords(venue)).toEqual([{
+      providerId: 'CD_M20260142901', providerStatus: 'SCHEDULED', cause: 'venue', venueProviderId: 'CD_V9999', venueName: 'New Park',
+      round: expect.objectContaining({ roundCode: 'GF' }), matchDate: '2026-09-26',
+      homeClubHist: 'Fremantle', homePlaceholderLabel: null, awayClubHist: 'Brisbane Lions', awayPlaceholderLabel: null,
+    }]);
+    expect(isolatedRecords(stageOne(unknownStatus()))).toMatchObject([{ cause: 'status', providerStatus: 'TIME_TBC', matchDate: null }]);
+    for (const stage of [venue, stageOne(unknownStatus())]) {
+      expect([stage.scheduled, stage.transitions, stage.completed, stage.deferred]).toEqual([[], [], [], []]);
+      expect(feedRefusals(stage, undefined)).toEqual([]);
+    }
+  });
+
+  it.each<[string, Parameters<typeof mutated>[1]]>([
+    ['no provider id', (r) => { delete r.providerId; }],
+    ['another season', (r) => { r.compSeason.providerId = 'CD_S2025014'; }],
+    ['an unmapped club', (r) => { r.home.team.providerId = 'CD_T_NONE'; }],
+    ['one club on both sides', (r) => { r.away.team = r.home.team; }],
+    ['an unreadable round', (r) => { delete r.round; }],
+  ])('%s as well refuses the season', (_, more) => {
+    for (const record of [unknownVenue(more), unknownStatus(more)]) {
+      const stage = stageOne(record);
+      expect(isolatedRecords(stage)).toEqual([]);
+      expect(feedRefusals(stage, undefined).map((r) => r.code)).toContain('stage_refused');
+    }
+  });
+
+  it.each<[string, unknown]>([
+    ['a missing venue', mutated(scheduled, (r) => { delete r.venue; })],
+    ['an unknown venue without a time zone', unknownVenue((r) => { delete r.venue.timezone; })],
+    ['an unknown venue and no start', unknownVenue((r) => { delete r.utcStartTime; })],
+    ['an unknown venue and a score', unknownVenue((r) => { r.home.score = { totalScore: 1 }; })],
+    ['a declared placeholder venue on a confirmed game', mutated(scheduled, (r) => { r.venue.providerId = 'CD_V2385'; })],
+    ['a missing status', mutated(scheduled, (r) => { delete r.status; })],
+    ['a blank status', mutated(scheduled, (r) => { r.status = '  '; })],
+  ])('%s is a malformed record, not an unknown value', (_, record) => {
+    const stage = stageOne(record);
+    expect(isolatedRecords(stage)).toEqual([]);
+    expect(feedRefusals(stage, undefined).map((r) => r.code)).toContain('stage_refused');
+  });
+
+  it('a concluded game is untouched by an unknown venue, and one listed twice still refuses', () => {
+    const concluded = mutated(seasonFeed.find((m) => m.status === 'CONCLUDED')!, (r) => { r.venue.providerId = 'CD_V9999'; });
+    expect(stageOne(concluded).completed).toHaveLength(1);
+    const twice = stageAflApiFixtureFeed([scheduled, unknownVenue()], ctx, { season: 2026 });
+    expect(feedRefusals(twice, undefined).map((r) => r.code)).toContain('feed_untrustworthy');
+  });
+
+  it('a game with a declared label for a side is isolated too; acknowledging its status does not refuse the season', () => {
+    const label = [...ctx.identities.placeholderTeams!][0];
+    const record = mutated(scheduled, (r) => { r.status = 'POSTPONED'; r.home.team = { providerId: label[0], name: label[1].rawName }; });
+    expect(isolatedRecords(stageOne(record))).toMatchObject([{ cause: 'status', homeClubHist: null, homePlaceholderLabel: label[1].rawName }]);
+    const [acknowledged] = isolatedRecords(stageOne(record, ALL));
+    expect(acknowledged.cause).toBe('undecided_side');
+    expect(describeIsolated(acknowledged).detail).toMatch(/a side of this game is not decided/);
+    const renamed = mutated(record, (r) => { r.home.team.name = 'Another label'; });
+    expect(isolatedRecords(stageOne(renamed))).toEqual([]);
+  });
+
+  it('reports the value as sent, on one line and bounded, with the way out', () => {
+    const [record] = isolatedRecords(stageOne(unknownVenue((r) => { r.venue.name = `Park\nREVIEW \u202e${'x'.repeat(200)}`; })));
+    const { code, detail } = describeIsolated(record);
+    expect(code).toBe('venue_unresolved');
+    expect(detail).toMatch(/^Provider venue "CD_V9999" \("Park\\nREVIEW \\u202ex+\.\.\."\) is not mapped\. Add it to data\/reference\/afl-api-identities\.json/);
+    expect(detail).toMatch(/^[\x20-\x7e]{1,400}$/);
+    const status = (s: string) => describeIsolated(isolatedRecords(stageOne(mutated(scheduled, (r) => { r.status = s; })))[0]).detail;
+    expect(status('CANCELLED')).toMatch(/--acknowledge-unobserved-status CANCELLED\.$/);
+    expect(status('cancelled')).toMatch(/^Provider status "cancelled" is not known and is never guessed\./);
+    expect(status('constructor')).not.toMatch(/acknowledge/);
+  });
+
+  it('refuses the season at ten unknown games that are more than a quarter of those still to be played', () => {
+    const many = (n: number) => Array.from({ length: n }, () => isolatedRecords(stageOne(unknownStatus()))[0]);
+    expect(massUnknownValues(many(9), 0)).toBeNull();
+    expect(massUnknownValues(many(10), 30), 'exactly a quarter').toBeNull();
+    expect(massUnknownValues(many(10), 29)).toMatch(/^10 of the 39 games .*status "TIME_TBC": 10/);
+    expect(massUnknownValues([], 0)).toBeNull();
+  });
+});
+
 describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation (offline)', () => {
   function snapshotRoot(mutate?: (dir: string) => void): string {
     const projectRoot = mkdtempSync(join(tmpdir(), 'v2-fx-cli-'));
@@ -555,6 +646,37 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
     expect(outcome).toBeNull();
     expect(stage.scheduled).toHaveLength(1);
     expect(lines.join('\n')).toContain('Observed statuses: CONCLUDED=217, SCHEDULED=1');
+  });
+
+  it('--validate-only never calls an incomplete or refused snapshot verified (AFLDB-ISSUE-433 L-14)', async () => {
+    const run = async (edit: (r: { venue: { providerId: string }; home: { team: { providerId: string } } }) => void) => {
+      const lines: string[] = [];
+      const projectRoot = snapshotRoot((dir) => {
+        const feed = JSON.parse(readFileSync(join(dir, '00-season-matches.json'), 'utf8'));
+        edit(feed.matches.find((m: { status: string }) => m.status === 'SCHEDULED'));
+        const bytes = JSON.stringify(feed);
+        writeFileSync(join(dir, '00-season-matches.json'), bytes);
+        const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+        manifest.files[0].sha256 = createHash('sha256').update(bytes).digest('hex');
+        writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest));
+      });
+      const result = await runFixtureScheduleCli(['--label', 'snap-1', '--validate-only'], { projectRoot, log: (l) => lines.push(l) })
+        .then((r) => r.needsReview, (error: Error) => error.message);
+      return { result, text: lines.join('\n') };
+    };
+    const good = await run(() => {});
+    expect(good.result).toBe(false);
+    expect(good.text).toContain('fixture contract verified');
+    const unknown = await run((r) => { r.venue.providerId = 'CD_V9999'; });
+    expect(unknown.result).toBe(true);
+    expect(unknown.text).toMatch(/0 refused, 1 with an unknown venue or status/);
+    expect(unknown.text).toMatch(/UNKNOWN VALUE CD_M20260142901 venue_unresolved: Provider venue "CD_V9999"/);
+    expect(unknown.text).toMatch(/NEEDS REVIEW: a settle would hold back 1 fixture\(s\)/);
+    expect(unknown.text).not.toContain('verified');
+    const refused = await run((r) => { r.home.team.providerId = 'CD_T_NONE'; });
+    expect(refused.result).toMatch(/would be refused/);
+    expect(refused.text).toMatch(/REFUSED CD_M20260142901 \[SCHEDULED\] team_unmapped/);
+    expect(refused.text).not.toContain('verified');
   });
 
   it('refuses a snapshot whose bytes changed after acquisition', async () => {

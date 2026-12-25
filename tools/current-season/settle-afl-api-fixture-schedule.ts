@@ -288,7 +288,8 @@ export async function runFixtureScheduleCli(
   for (const gap of feed.gaps) log(`  SEASON FEED ${gap.reason}: ${gap.detail}`);
   if (args.mode === 'validate-only') {
     const refusals = feedRefusals(stage, feed);
-    for (const r of refusals) log(`  REFUSED ${r.providerId ?? '(no id)'} ${r.code}: ${r.detail}`);
+    // The records outside the contract are listed above.
+    for (const r of refusals) if (r.code !== 'stage_refused') log(`  REFUSED ${r.code}: ${r.detail}`);
     if (refusals.length > 0) throw new Error('--validate-only: a settle of this snapshot would be refused. No connection opened.');
     const unknown = isolatedRecords(stage).length;
     log(unknown === 0 ? '--validate-only: manifest, season feed and fixture contract verified. No connection opened.'
