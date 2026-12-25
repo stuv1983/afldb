@@ -32,6 +32,7 @@ import {
 } from '@/lib/fixtures/played';
 
 import { clean, closest, findAll, parseHtml, textOf, type HNode } from './site-design-parity/html';
+import { expectTableMarks } from './site-design-parity/table-marks';
 
 // ---- module mocks for the route render --------------------------------------------------------------------------
 
@@ -1234,7 +1235,9 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       for (const anchor of anchors) {
         const [wrapper] = findAll(root, (n) => n.attrs.id === anchor);
         expect((wrapper.attrs.class ?? '').split(/\s+/), anchor).toContain('ds-fx-anchored');
-        // The shape the rule's :has() names: every body row has the date first and Home third.
+        // The shape the rule's mark names: every body row has the date first and Home third.
+        const [marked] = findAll(wrapper, (n) => n.tag === 'table');
+        expect(marked.attrs['data-ds-date-home'], anchor).toBe('3');
         for (const tr of findAll(wrapper, (n) => 'data-ds-row' in n.attrs)) {
           const cols = tr.children.filter((c): c is HNode => typeof c !== 'string').map((c) => c.attrs['data-ds-col']);
           expect(cols[0], anchor).toBe('date');
@@ -1243,8 +1246,8 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       }
       const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
-      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > `
-        + '[data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3))';
+      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table`
+        + '[data-ds-date-home][data-ds-date-home][data-ds-date-home][data-ds-date-home="3"]:not(tr td)';
       const breakpoint = design === 'stats-desk' ? '1599.98px' : '999.98px';
       const start = css.indexOf(`@media (max-width: ${breakpoint}) {\n  ${table} tbody tr > [data-ds-col="date"],`);
       expect(start, 'the L-4 media block').toBeGreaterThan(-1);
@@ -1748,6 +1751,23 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
       expect(css).toContain(`${prefix} .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
         + 'td[data-ds-col="date"]:nth-child(1) {\n  white-space: nowrap;\n}');
+    });
+  }
+
+  // AFLDB-ISSUE-435: the pinned Home cell of these tables follows the marks on the <table>, no longer a `:has()` on the rows.
+  for (const design of ['footy-record', 'stats-desk', 'club-archive'] as const) {
+    it(`${design}: the fixtures page and the club panel carry the marks their rows call for`, async () => {
+      mockState.rows = edgeCaseSeason();
+      mockState.recordedOn = '2026-11-01';
+      mockState.season = { year: 2027, league: 'AFL' };
+      const rounds = await renderFixturesPage(design);
+      expect(expectTableMarks(rounds), 'round tables').toBeGreaterThan(0);
+      for (const table of findAll(rounds, (n) => n.tag === 'table')) expect(table.attrs['data-ds-date-home']).toBe('3');
+      // The panel names the opponent, not a home side, so no date/home rule ever matched it.
+      for (const panel of [await renderPanel(design), await renderPanel(design, () => d4115(), '2027-04-05')]) {
+        expect(expectTableMarks(panel)).toBe(1);
+        expect(findAll(panel, (n) => 'data-ds-date-home' in n.attrs)).toEqual([]);
+      }
     });
   }
 

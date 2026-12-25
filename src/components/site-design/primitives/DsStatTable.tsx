@@ -8,6 +8,7 @@ import {
   DS_TABLE_CLASSES,
   dsAlign,
   dsGroupRuns,
+  dsTableMarks,
   type DsColumn,
   type DsRowKey,
 } from './table-model';
@@ -172,6 +173,7 @@ export function DsStatTable<Row>({
               ? `${DS_TABLE_CLASSES.table} ${DS_TABLE_CLASSES.pinnedTable}`
               : DS_TABLE_CLASSES.table
           }
+          {...dsTableMarks(columns, (index) => (pinFirstColumn && index === 0) || columns[index].rowHeader === true)}
         >
           <thead>
             {twoRows ? (

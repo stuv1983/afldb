@@ -16,6 +16,7 @@ import { isLoopbackUrl } from './tests/e2e/support/lane';
  *   AFLDB_A11Y_EVIDENCE_DIR    where the spec writes one JSON result per route x theme x viewport (optional).
  *   AFLDB_A11Y_SEASON          the season the season, fixtures and match routes use (default 2025).
  *   AFLDB_A11Y_CLUB            the club slug for the club route (default footscray).
+ *   AFLDB_A11Y_LONG_CLUB       the club slug of the Firefox long-page check (default carlton).
  *
  * The design under test is whatever the build serves (`AFLDB_SITE_DESIGN` is a build input); the spec records it
  * from the page. Run it once per design build to cover all four designs.
@@ -57,9 +58,11 @@ export default defineConfig({
     proxy,
   },
   projects: [
-    { name: 'a11y-desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'a11y-desktop', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     // Chromium at the 390 px phone width the ISSUE-406 measurements use (the fixed tab bar is shown at 640 px and below).
-    { name: 'a11y-mobile', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
+    { name: 'a11y-mobile', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
+    // The longest public page opens in Firefox (AFLDB-ISSUE-435); needs `npx playwright install firefox`.
+    { name: 'long-page-firefox', testMatch: 'long-page.spec.ts', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
   ],
   webServer: process.env.AFLDB_E2E_BASE_URL ? undefined : {
     command: 'node .next/standalone/server.js',

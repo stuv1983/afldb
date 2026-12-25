@@ -8,6 +8,7 @@ import { DsBodyCell, DsCaptioned, DsHeadCell } from '@/components/site-design/pr
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import {
   DS_TABLE_CLASSES,
+  dsTableMarks,
   type DsColumn,
   type DsRowKey,
 } from '@/components/site-design/primitives/table-model';
@@ -41,7 +42,7 @@ export function P4Table<Row>({
       <div className="ds-table-block">
         <DsCaptioned caption={caption}>
           <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-            <table className={DS_TABLE_CLASSES.table}>
+            <table className={DS_TABLE_CLASSES.table} {...dsTableMarks(columns)}>
               <thead>
                 <tr>
                   {columns.map((column) => <DsHeadCell key={column.key} column={column} />)}

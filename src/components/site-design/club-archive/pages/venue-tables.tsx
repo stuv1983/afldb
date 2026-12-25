@@ -7,7 +7,7 @@ import { ClubLink } from '@/components/site-design/club-archive/pages/club-link'
 import { HookedTable, Score } from '@/components/site-design/club-archive/pages/p3-parts';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
-import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import { DS_LEADING_ROW_HEADER, type DsColumn } from '@/components/site-design/primitives/table-model';
 import type { VenueClubRecordRow, VenueMatchBrief, VenueRecords } from '@/db/queries/venues';
 import { clubPath, formatAttendance, formatDate, formatNumber, formatPercentage, formatRoundShort, matchPath } from '@/lib/format';
 
@@ -26,6 +26,7 @@ export function FirstLatestTable({ venueName, first, latest }: { venueName: stri
     <div data-ds-table="venue-first-latest">
       <PlainTable
         ariaLabel="First and most recent match"
+        marks={DS_LEADING_ROW_HEADER}
         caption={`First and most recent recorded match at ${venueName}`}
         head={(
           <tr>
@@ -99,6 +100,7 @@ export function RecordBoard({ records, venueName }: { records: VenueRecords; ven
     <div data-ds-table="venue-records">
       <PlainTable
         ariaLabel="Venue records"
+        marks={DS_LEADING_ROW_HEADER}
         caption={`${venueName} record board`}
         head={(
           <tr>

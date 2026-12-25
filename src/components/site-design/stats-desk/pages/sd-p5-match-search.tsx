@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Pagination } from '@/components/Pagination';
 import type { MatchSearchDesignProps } from '@/components/site-design/pages/types-p5';
+import { DS_LEADING_ROW_HEADER } from '@/components/site-design/primitives/table-model';
 import { SdEmpty } from '@/components/site-design/stats-desk/pages/sd-p4-parts';
 import { P5Block, P5Section, P5Table, P5TextTd, P5Th } from '@/components/site-design/stats-desk/pages/sd-p5-parts';
 import {
@@ -181,6 +182,7 @@ export function MatchSearchOutcome({
               <P5Table
                 tableName="results"
                 ariaLabel="Match search results"
+                marks={{ ...DS_LEADING_ROW_HEADER, 'data-ds-date-home': '4' }}
                 stats={false}
                 head={(
                   <>

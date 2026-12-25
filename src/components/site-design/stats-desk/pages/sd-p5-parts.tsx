@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
+import { DS_LEADING_ROW_HEADER, type DsTableMarks } from '@/components/site-design/primitives/table-model';
 
 /**
  * A titled, collapsible section (the same native `<details>` and `h2` as Classic's `CollapsibleTable`) wrapped in a
@@ -86,6 +87,7 @@ export function P5Table({
   ariaLabel,
   caption,
   head,
+  marks = DS_LEADING_ROW_HEADER,
   stats = true,
   children,
 }: {
@@ -93,6 +95,8 @@ export function P5Table({
   ariaLabel: string;
   caption?: ReactNode;
   head: ReactNode;
+  /** What the rows hold, for the CSS; the default is a row header in the first column. */
+  marks?: DsTableMarks;
   stats?: boolean;
   children: ReactNode;
 }) {
@@ -100,7 +104,7 @@ export function P5Table({
     <div className="ds-table-block" data-ds-table={tableName}>
       <DsCaptioned caption={caption}>
         <div className="ds-table-scroll" role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-          <table className="ds-table">
+          <table className="ds-table" {...marks}>
             <thead>
               <tr>{head}</tr>
             </thead>

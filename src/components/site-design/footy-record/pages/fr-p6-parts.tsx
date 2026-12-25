@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
+import { dsTableMarks } from '@/components/site-design/primitives/table-model';
 
 /**
  * The P6 parts for the AFLW presentations (AFLDB-ISSUE-388 P6). They stay import-light and AFLW-pure on purpose: no query
@@ -69,7 +70,10 @@ export function FrP6Table<Row>({
           aria-label={ariaLabel}
           data-ds-scroll=""
         >
-          <table className={pin > 0 ? 'ds-table ds-pinned-table' : 'ds-table'}>
+          <table
+            className={pin > 0 ? 'ds-table ds-pinned-table' : 'ds-table'}
+            {...dsTableMarks(columns, (index) => index === headerAt)}
+          >
             <thead>
               <tr>
                 {columns.map((column, index) => (

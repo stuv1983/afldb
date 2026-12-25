@@ -6,8 +6,10 @@ import { DsBodyCell, DsCaptioned, DsHeadCell } from '@/components/site-design/pr
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import {
   DS_TABLE_CLASSES,
+  dsTableMarks,
   type DsColumn,
   type DsRowKey,
+  type DsTableMarks,
 } from '@/components/site-design/primitives/table-model';
 
 /** A catalogue line: Courier Prime, upper case, brown. Says what kind of record the page is. */
@@ -54,11 +56,14 @@ export function CaSection({
 export function PlainTable({
   ariaLabel,
   caption,
+  marks,
   head,
   children,
 }: {
   ariaLabel: string;
   caption?: ReactNode;
+  /** Needed when the rows hold a row header (`DS_LEADING_ROW_HEADER`). */
+  marks?: DsTableMarks;
   head: ReactNode;
   children: ReactNode;
 }) {
@@ -66,7 +71,7 @@ export function PlainTable({
     <div className="ds-table-block">
       <DsCaptioned caption={caption}>
         <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-          <table className={DS_TABLE_CLASSES.table}>
+          <table className={DS_TABLE_CLASSES.table} {...marks}>
             <thead>{head}</thead>
             <tbody>{children}</tbody>
           </table>
@@ -106,7 +111,7 @@ export function CaStatTable<Row>({
     <div className="ds-table-block">
       <DsCaptioned caption={caption}>
         <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-          <table className={DS_TABLE_CLASSES.table}>
+          <table className={DS_TABLE_CLASSES.table} {...dsTableMarks(columns)}>
             <thead>{head}</thead>
             <tbody>
               {rows.flatMap((row, index) => {

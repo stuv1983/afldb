@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { Pagination } from '@/components/Pagination';
 import { TableFilters } from '@/components/TableFilters';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
+import { dsTableMarks } from '@/components/site-design/primitives/table-model';
 import { P5Table, P5Th } from '@/components/site-design/stats-desk/pages/sd-p5-parts';
 import type {
   AflwClubDesignProps,
@@ -97,6 +98,7 @@ export function P6Table<Row>({
       ariaLabel={ariaLabel}
       caption={caption}
       stats={glyphKey}
+      marks={dsTableMarks(columns.map((c) => ({ key: c.key, kind: c.kind, rowHeader: c.head })))}
       head={<>{columns.map((column) => <P5Th key={column.key} end={column.end || column.kind === 'stat'}>{headLabel(column)}</P5Th>)}</>}
     >
       {rows.map((row, index) => {
