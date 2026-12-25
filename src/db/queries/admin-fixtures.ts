@@ -2347,7 +2347,8 @@ export function classifyFixtureDiagnostics(input: {
       + ' Nothing is linked.';
   };
   const isUncertain = (reason: PlayedReason) => (
-    reason === 'uncertain_other_meeting' || reason === 'possible_replacement' || reason === 'date_not_confirmed');
+    reason === 'uncertain_other_meeting' || reason === 'possible_replacement' || reason === 'date_not_confirmed'
+    || reason === 'meetings_not_distinguished');
   const pushIdentity = (uncertain: boolean, severity: FixtureDiagnosticSeverity, code: string) => {
     for (const f of input.fixtures) {
       if (f.playedReason && f.playedReason !== 'several_candidates' && isUncertain(f.playedReason) === uncertain) {
