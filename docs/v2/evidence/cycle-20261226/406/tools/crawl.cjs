@@ -16,7 +16,7 @@ const match = (pathname) => rx.filter((r) => r.re.test(pathname)).sort((a, z) =>
   if (!st) await ctx.addCookies([{ name: 'afldb_consent', value: 'declined', url: base }]);
   await ctx.route('**/api/health-event', (r) => r.abort());
   const page = await ctx.newPage(); const found = {}; const all = {}; const bad = [];
-  const queue = [...pats.filter((p) => !p.includes('[') && (ADMIN || !p.startsWith('/admin'))), '/search?q=Marcus%20Bontempelli', '/players?q=smith']; const seen = new Set(queue); let n = 0;
+  const queue = [...pats.filter((p) => !p.includes('[') && (ADMIN || !p.startsWith('/admin'))), '/search?q=Marcus%20Bontempelli', '/players?q=smith', ...flag('--seeds', '').split(',').filter(Boolean)]; const seen = new Set(queue); let n = 0;
   const visits = {};
   while (queue.length && n < Number(flag('--max', '400'))) {
     const r = queue.shift(); const pat = match(r.split('?')[0]); if ((visits[pat] = (visits[pat] || 0) + 1) > 4) continue; n += 1;

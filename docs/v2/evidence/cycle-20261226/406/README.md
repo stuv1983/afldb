@@ -15,7 +15,17 @@ Owner instruction 26 Dec 2026, section 9. Base `95ccc05f`. Isolated production b
 | Change | What renders differently | Target viewports | Screens and states | Reference |
 |---|---|---|---|---|
 | **G3a** "Yes, delete match" (`/admin/data-editor`) and "Yes, clear search telemetry" (`/admin/nl-search`) use the existing `btn btn-danger` filled style | Both set white text on `var(--color-warn)`, which no stylesheet defines, so the fill is dropped and white text falls on the page's paper. They become the filled red button `globals.css` already describes for this second click. Font size and padding unchanged | 390, 1440 | The confirmation step open, light and dark (synthetic admin; the final button is never pressed) | `.btn.btn-danger` |
-| **G3b** three texts with a fixed fallback colour (`crimson`, `#b91c1c`, `#666`) take the theme's `--loss` or `--text-muted` | The upload error on `/admin/content`, the fixture lifecycle warning, and a small label on `/admin/player-links` follow light and dark | 390, 1440 | Those texts, light and dark | Other `--loss` and `.muted` text |
+| **G3b** two texts with a fixed fallback colour (`crimson`, `#666`) take the theme's `--loss` or `--text-muted` | The upload error on `/admin/content` and the "Clear" link beside the search on `/admin/player-links` follow light and dark | 390, 1440 | Those texts, light and dark | Other `--loss` and `.muted` text |
+
+**Amendment G4 (declared before any of its code was drafted; found by the wider axe and semantics sweep of 101 pages on the base build).**
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **G4a** the count in the current draft category tab loses its 0.85 opacity | The small number is slightly lighter on the gold tab in light: 4.45:1 becomes 5.38:1 | 390, 1440 | `/draft/2025`, light and dark | The tab's own label, same colour |
+| **G4b** `/records/after-the-siren` player names in the two player tables become 24 px high targets | The name line is about 6 px taller; the row grows by the same | 390, 1440 | The "Most attempts" and "Most goals" tables | SC 2.5.8 (24 px) |
+| **G4c** the other-ledger link on `/admin/audit` is underlined | An underline under one link | 390, 1440 | The ledger switch, both tabs | `a:hover` |
+| **G4d** heading cells of action columns stop being sort buttons | The arrow over a column of buttons, which sorted nothing and had no name, is gone | 390, 1440 | `/admin/access`, `/admin/admins` invites | Other columns that do not sort |
+| **G4e** `/privacy` and `/admin/operations` tables that scroll sideways and hold no control take focus | Nothing at rest; a focus ring when reached by Tab | 390, 1440 | Those tables, focused | ISSUE-406 C5 |
 
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.
