@@ -49,3 +49,60 @@ would otherwise overflow. Viewports 320 and 390 (one long name wraps); 1440 unch
 
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.
+
+## 1. What was used, and what was not
+
+| Product | Version, where | Used for |
+|---|---|---|
+| **Retail Firefox (Mozilla's own release)** | 162.0.2, Windows 11, `Windows NT 10.0; Win64; rv:162.0`. Unpacked, not installed (this workstation has no installed Firefox): `firefox.exe` Authenticode Valid, Mozilla Corporation, SHA-256 `7ed19f3f8f3a35b52e849b16db172f15a2bae0b858cff7511db2143b0bf3122e`. Driven headless over WebDriver BiDi (`tools/retail-firefox-shim.cjs`) through an SSH tunnel to the isolated builds | 390 px and 1440 px: focus walk, colours, field and focus edges, zoom, sticky header, sideways tables, consent banner, menus, dialogs, sort, search suggestions, reduced motion |
+| Chromium | 151.0.7922.34, Linux (Playwright) | Accessibility-tree and axe-core sweep of every route found, interaction, 640/320 px reflow, forced colours |
+| Playwright Firefox | 153.0, Linux | The lane's `long-page-firefox` project only |
+| NVDA, Safari | **Not present** on the workstation or the host; not installed | **Not run.** No result here is a screen-reader, Safari, iPhone or Android result |
+
+**Every check here is automated. This is not a manual certification of WCAG conformance.** The two checks a person still has to do
+(NVDA with Firefox; Safari on a real iPhone or Mac) are unchanged: `docs/v2/evidence/cycle-20261224b/406/README.md` section 4.2.
+
+Zoom is the layout that 200 % and 400 % page zoom give a 1280 px window (640 px at ratio 2, 320 px at ratio 4); the browser's zoom
+command was not driven. Reduced motion is Firefox's own preference; forced colours is Chromium's emulation, not a Windows contrast
+theme.
+
+## 2. Coverage
+
+Routes come from a crawl of the site's own links (`tools/crawl.cjs`), not from guesses: 45 public and 56 admin pages. Last cycle's two
+404 addresses were guesses; the pages are `/records/most-games` (not `/records/games`) and `/awards/coleman` (not
+`/awards/coleman-medal`), and their sort headings were driven. Admin pages use the Classic shell in every design, so the full admin
+sweep ran on Classic.
+
+Not reached, so **not checked**: AFLW player, club, match and season pages (the rebuilt base has no AFLW data), `/beta*` (gate off),
+`/search/qualifying-matches`, `/admin/invite/[token]`, `/admin/submissions/[id]`, `/admin/operations/awards/[id]`,
+`/admin/fixtures/[season]/[fixtureKey]`.
+
+## 3. Defects found and fixed
+
+| Id | Defect (measured on the base build unless said) | Criterion | After |
+|---|---|---|---|
+| G1 | `/admin/player-links` "Resolve" dialog (`aria-modal`): focus stayed on the button behind it; 40 of 40 Tab stops and 10 of 10 Shift+Tab stops were outside; focus was not given back | 2.4.3, 4.1.2 | Focus on Close; 0 outside; Escape closes and focus returns (Chromium and retail Firefox, 390 and 1440) |
+| G2 | The suggestion chosen with the arrow keys was shown by a fill of about 1.3:1 only | 1.4.11 | 2 px outline, 4.60:1 light, 7.65:1 dark |
+| G3a | "Yes, delete match" and "Yes, clear search telemetry": white on paper in light, 1.17:1 | 1.4.3 | 5.44:1 light, 6.54:1 dark |
+| G3b | "Clear" link on `/admin/player-links` 4.49:1 light, 3.45:1 dark; upload error in a fixed `crimson` | 1.4.3 | Link 5.50 and 8.16:1; the error takes `--loss` (not displayed in a run; source-tested) |
+| G4a | Count in the current draft tab 4.44:1 light | 1.4.3 | 5.45:1 |
+| G4b | After-the-siren player names 18 px high just above linked notes (Classic, Stats Desk) | 2.5.8 | 24 px |
+| G4c | The other-ledger link on `/admin/audit` told from its text by colour alone | 1.4.1 | Underlined |
+| G4d | Action and status columns were unnamed sort buttons (`/admin/access`, invites, `/brownlow/[year]`) | 4.1.2 | Action columns are plain named headings; the Brownlow status sort has a name |
+| G4e | Tables that scroll sideways and hold no control could not be reached by keyboard in Chromium (`/privacy`, 12 admin pages at 390 px) | 2.1.1 | Named, focusable regions |
+| G4f | Empty draft category tabs 2.49:1 light, 3.54:1 dark (their "0": 2.46, 2.66) | 1.4.3 | 5.38 and 5.53:1 |
+| G5 | **Made by this branch's G4d, found before review:** `/brownlow/[year]` 441 px wide at 320 px | 1.4.10 | 320 px |
+| G6 | Stats Desk `/match-search` fields and `/players/compare` pickers: edge 1.46:1 light, 1.74 to 1.97:1 dark | 1.4.11 | See section 5 |
+| G7 | `/admin/operations/coleman` 377 px and `/awards` 344 px wide at 320 px | 1.4.10 | See section 5 |
+| names | `/admin/content` file inputs unnamed and four fields sharing one id; empty header cells, placeholder-only search fields, header cells without `scope` in admin | 4.1.2, 1.3.1, 3.3.2 | Named, unique, scoped |
+| status | Admin form results (saved, failed) had no status or alert role | 4.1.3 | `role="status"` or `role="alert"`; the one-time password text itself is not announced |
+
+## 4. Checked, not defects
+
+- Retail Firefox walks counted some stops as "covered". Regions taller than the screen show their top edge and ring. Links under
+  Stats Desk's pinned column were read before the page's own scroll had run: with a 20 ms or 100 ms wait after each key none is
+  covered, and the one caught with no wait was clear when read again after 1.2 s.
+- Recorded only, no WCAG A/AA failure: a heading level skipped (h1 to h3) on `/draft`, `/records` and two admin pages; tables named by the heading or
+  region around them rather than a caption; some tables without row headers; two pagination landmarks with one name in admin; the
+  draft table marks no column as sorted by default. Browser-drawn checkboxes, radios and file buttons were not measured.
+- Stats Desk, Footy Record and Club Archive have client-side sort headings only on some tables; the rest are not sortable by design.
