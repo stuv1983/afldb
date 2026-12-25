@@ -26,7 +26,7 @@ Owner instruction 26 Dec 2026, section 9. Base `95ccc05f`. Isolated production b
 | **G4c** the other-ledger link on `/admin/audit` is underlined | An underline under one link | 390, 1440 | The ledger switch, both tabs | `a:hover` |
 | **G4d** heading cells of action columns stop being sort buttons | The arrow over a column of buttons, which sorted nothing and had no name, is gone | 390, 1440 | `/admin/access`, `/admin/admins` invites | Other columns that do not sort |
 | **G4f** draft category tabs with no selections lose their 0.6 opacity and take `--text-faint` | They are links, and their text measures 2.48:1. It becomes at least 4.5:1; the "0" count still says the category is empty | 390, 1440 | `/draft/1990`, light and dark | The other tabs' counts |
-| **G4e** `/privacy` and `/admin/operations` tables that scroll sideways and hold no control take focus | Nothing at rest; a focus ring when reached by Tab | 390, 1440 | Those tables, focused | ISSUE-406 C5 |
+| **G4e** tables in a sideways scroller that hold no control take focus: `/privacy`, `/players/compare`, `/aflw/players/*`, two coach tables, the club comparison by decade, and the admin detail, operations and health pages (amended before their code was drafted: the 390 px admin sweep found 12 pages) | Nothing at rest; a focus ring when reached by Tab. One more Tab stop per table | 390, 1440 | Those tables, focused | ISSUE-406 C5 (owner accepted) |
 
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.

@@ -25,7 +25,9 @@ case "${1:?}" in
     rm -rf .next site-design.build.json
     export AFLDB_SITE_DESIGN=$design AFLDB_BASE_URL=http://127.0.0.1:3830 AFLDB_STATEMENT_TIMEOUT_MS=30000
     echo "build $ws $design $tag start $(date -Is) head $(git rev-parse --short HEAD)"
-    $H 406:build-$ws-$design-$tag -- bash -c "cd $A/$ws/src && $IRB run $DB -- npm run build > $A/logs/build-$ws-$design-$tag.log 2>&1"; rc=$?
+    # AFLDB_406_IN_SLOT=1: the caller already holds a heavy slot (build-all.sh)
+    [ "${AFLDB_406_IN_SLOT:-}" = 1 ] && H=env || H="$H 406:build-$ws-$design-$tag --"
+    $H bash -c "cd $A/$ws/src && $IRB run $DB -- npm run build > $A/logs/build-$ws-$design-$tag.log 2>&1"; rc=$?
     echo "build $ws $design $tag end $(date -Is) rc=$rc $(tr -d '\n ' < site-design.build.json 2>/dev/null)"
     [ $rc = 0 ] || { tail -30 $A/logs/build-$ws-$design-$tag.log; exit 1; }
     mkdir -p "$out"; cp -a .next/standalone "$out/standalone"; cp site-design.build.json .next/BUILD_ID "$out/"
