@@ -36,7 +36,7 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
 
 ## 3. Pull requests
 
-The merged head is the merge's second parent; it is the reviewed head except for #146. "MWF" is MERGE-WITH-FIXES. Reviews are internal; none is Astra's.
+The merged head is the merge's second parent; it is the reviewed head except for #146, #151 and #152, which were merged with commits added after their review. "MWF" is MERGE-WITH-FIXES. Reviews are internal; none is Astra's.
 
 | PR | Issue and scope | Merged head | Merge | Review |
 |---|---|---|---|---|
@@ -355,7 +355,7 @@ local branches and bundles are kept.
 - **Cleaned up so far (25 December):**
   - 18 worktrees of this cycle removed. `432` and `records` remain.
   - 16 merged branches of this cycle deleted locally and on `origin`, after a check that `main` contains them.
-  - On `origin` only `claude/c24b-431` remains from this cycle. **It must never be merged.** Local only: `claude/c24b-431`, `claude/c24b-432-schema` (never pushed before ISSUE-351 row N) and
-    `claude/c24b-records`.
+  - On `origin` only `claude/c24b-431` remains from this cycle (`47634bba`). The local branch of that name (`17da2939`) contains it. **Neither may ever be merged.**
+  - Local only: `claude/c24b-432-schema` (not to be pushed before ISSUE-351 row N closes) and `claude/c24b-records`.
   - The cycle's folder on the DEV host was archived privately and deleted. The deployment workspace stays until the check after the reboot.
 - **TODO-CLEANUP:** the final cleanup lines.
