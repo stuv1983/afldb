@@ -42,5 +42,10 @@ selects of Stats Desk's own forms (`.ds-p5-form`: `/match-search` and the two pi
 of 1.46:1 in light and 1.74 to 1.97:1 in dark (SC 1.4.11 asks 3:1). They take the edge Stats Desk's other fields already have (D2c): the
 line is darker in light and lighter in dark; size and position unchanged. Viewports 390 and 1440, light and dark, those two pages.
 
+**Amendment G7 (declared before its code was drafted; found by the 320 px admin sweep, present on the base build).** On
+`/admin/operations/coleman` and `/admin/operations/awards` a long table or workflow name in the "Before you submit" list runs past
+the page at 320 px, so the page scrolls sideways (377 and 344 px; SC 1.4.10). Values in `.audit-kv` lists break only where they
+would otherwise overflow. Viewports 320 and 390 (one long name wraps); 1440 unchanged. Reference: `td.audit-wrap`, the same rule.
+
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.
