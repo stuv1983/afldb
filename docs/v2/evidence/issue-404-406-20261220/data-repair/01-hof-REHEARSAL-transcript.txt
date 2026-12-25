@@ -84,7 +84,7 @@ DO
 
         what         | rows |               md5                
 ---------------------+------+----------------------------------
- auth_sessions (all) |  150 | c5449886b84e970c8c690c81082a6061
+ auth_sessions (all) |  150 | REDACTED (ISSUE-362) equal in the runs before and after the apply (lines 87 and 277)
 (1 row)
 
                    what                    | coaches | match_coaches 
@@ -274,7 +274,7 @@ DO
 
         what         | rows |               md5                
 ---------------------+------+----------------------------------
- auth_sessions (all) |  150 | c5449886b84e970c8c690c81082a6061
+ auth_sessions (all) |  150 | REDACTED (ISSUE-362) equal in the runs before and after the apply (lines 87 and 277)
 (1 row)
 
                    what                    | coaches | match_coaches 

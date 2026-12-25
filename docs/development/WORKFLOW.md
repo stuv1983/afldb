@@ -220,6 +220,28 @@ malformed; exit 2). A decrease passes with a warning to tighten the baseline (`n
 --update`, in a reviewed commit that only lowers counts). The baseline never expands. Other
 preflight modes, `deploy/release.mjs` and `deploy/sync-dev.ps1` do not run it.
 
+### Commit identity
+
+The repository is public, and every commit publishes its author and committer address. Use your GitHub no-reply address
+(GitHub, Settings, Emails), set for this repository only: `git config --local user.email <no-reply address>`.
+`npm run identity:check` (AFLDB-ISSUE-362, `tools/dev/commit-identity.mjs`) reports a personal or machine-made address
+without printing it, and never writes git configuration.
+
+| Where | Identity git would use now | Commits not on the recorded `origin/main` |
+|---|---|---|
+| `preflight --mode implementation` and `--mode merge` | FAIL | FAIL |
+| `merge:ready` | WARN (a merge follows, not a commit) | FAIL |
+| pre-commit hook, if installed (`npm run hooks:install`) | commit refused, but not for `git merge` or with `--no-verify` | not checked |
+
+An address in the author or committer name counts too. Published history never fails. Accepted: `<name>@users.noreply.github.com`, GitHub's own merge address,
+`noreply@anthropic.com`, and reserved test domains. The check cannot tell whether a no-reply address is the right
+account. `Co-Authored-By:` trailers are message text, which `evidence:check` covers.
+
+To repair commits that were **never pushed**, first correct the identity. Then, for the last commit:
+`git commit --amend --reset-author --no-edit`. For a branch without merges:
+`git rebase --exec 'git commit --amend --reset-author --no-edit' origin/main`. A cherry-pick keeps the old author and
+needs the same step. If the commits were pushed, the address is already public: stop and ask the owner.
+
 ---
 
 # 6. Command Ownership

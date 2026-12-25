@@ -5,7 +5,7 @@
    "B5": "tier B5, not approved: DEV account, session and invite digests",
    "S0": "digest of one account made by a test on an isolated rebuild; no real account",
    "fixture": "fixture address (not personal) further down the four dp-proposal test copies",
-   "lint": "personal and fixture addresses in two one-line lint reports and one packed lint report (exception, owner decision)"
+   "lint": "fixture addresses quoted from a test, in two one-line lint reports and one packed lint report; checked 26 Dec 2026, no confirmed sensitive value (cycle-20261226/362/REDACTION.md)"
  },
  "residue": [
   {"path":"CHANGELOG.md","kind":"address","class":"B4","lines":2},
@@ -21,7 +21,6 @@
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/logs/06-fp.log","kind":"digest","class":"B5","lines":1},
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/out/fp-post.txt","kind":"digest","class":"B5","lines":1},
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/out/fp-pre.txt","kind":"digest","class":"B5","lines":1},
-  {"path":"docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/VALIDATION.md","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/fp-afterimport.txt","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/fp-post.txt","kind":"digest","class":"B5","lines":4},

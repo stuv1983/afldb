@@ -10,6 +10,7 @@ import {
   findMigrationConflicts,
   type MigrationFinding,
 } from '../db/migration-safety';
+import { commitIdentityFindings } from './commit-identity.mjs';
 import { evidenceGateFindings } from './evidence-check.mjs';
 import { lintGateFindings } from './lint-gate';
 
@@ -46,6 +47,7 @@ It runs the lint ratchet gate (npm run lint:gate; ESLint, a minute or two): a ra
 existing errors, not clean lint. An increase in any file's error count, a new file with errors, or a gate
 that cannot reach a verdict makes the result BLOCKED.
 It runs the sensitive-evidence check (ISSUE-362) over every commit in main..HEAD; a new finding is BLOCKED.
+It checks the author and committer address of every commit in origin/main..HEAD; a personal one is BLOCKED.
 It ends with Merge readiness: READY or BLOCKED.`);
 }
 
@@ -247,6 +249,10 @@ export function runMergeReadiness(argv: readonly string[], cwd = process.cwd()):
     // AFLDB-ISSUE-362: no new authentication digest, e-mail, credential or private address in the branch's
     // commits (each commit, so a value added and later removed still blocks: it would stay in history).
     for (const finding of evidenceGateFindings(root)) report.add(finding.status, finding.label, finding.details);
+
+    // AFLDB-ISSUE-362: no commit that is not yet on origin/main may publish a personal address as author or
+    // committer. The current identity is only a WARN here: this command is followed by a merge, not a commit.
+    for (const finding of commitIdentityFindings(root, { effective: 'WARN' })) report.add(finding.status, finding.label, finding.details);
 
     let record: ReadinessRecord | undefined;
     const runbook = locateRunbook(root, options);
