@@ -3,8 +3,7 @@
 Cycle under the owner's two instructions of 24 December 2026. **Production was not contacted.** CAND-M `3439bb3f` (the ISSUE-351 release
 candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the stream returns and reviews, checked against the merged repository.
 
-**Status: DRAFT.** Two facts are still to come, each marked in its section: **TODO-REBOOT**, the DEV check after the reboot of 25 December 16:00Z (section 7), and
-**TODO-CLEANUP**, the final cleanup lines (section 13).
+**Status: final,** 25 December 2026. The records PR that carries this report is the last of the cycle.
 
 ## 1. Summary
 
@@ -15,7 +14,7 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
   Astra's review are outstanding, so no sitting date exists.
 - **ISSUE-362:** the approved evidence is redacted forward: 148 files, 477 lines. Published history is unchanged.
 - **DEV runs `a654b383`** since 25 December 10:56Z, after two deployments (`0658beff` on 24 December). Every after-check that could run passed, and the keyboard walk found no covered focus in either deployment. **On DEV is not verified on DEV:**
-  section 7 lists what was not checked there. **The check after the reboot is owed.** Nothing of this cycle is on production.
+  section 7 lists what was not checked there. **The check after the automatic reboot passed.** Nothing of this cycle is on production.
 - **ISSUE-429 and ISSUE-430** are fixed, merged and on DEV. They stay open for what DEV could not show without a sign-in, a real beta code or suitable fixtures. ISSUE-429 has limits the owner should know, one of which touches the
   owner's "must not be hidden" rule (section 6).
 - **ISSUE-406:** every reproduced defect is fixed. The Safari and NVDA checks are **not done**, so it stays open.
@@ -241,8 +240,26 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 
 **DEV now serves `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`.** The previous release, `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, is the rollback. Migration ledger 120. Classic is the only live design.
 
-**TODO-REBOOT: the check after the reboot is owed.** The host reboots itself on 25 December at 16:00Z. The check, now of `a654b383`, is set to start at 16:12Z, before the settle at 18:13Z. It is read-only and prepared, and
-has not run.
+### After the automatic reboot, 25 December: passed
+
+The host rebooted itself; it was up again at 16:01:15Z. The read-only check ran from 16:12:27Z to 16:13:15Z.
+
+| Check | Result |
+|---|---|
+| AFLDB service and PostgreSQL | active, 0 restarts since the boot |
+| Release, four workers, health | `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2` on all four; status and database ok |
+| Both releases, serving and rollback | VERIFY PASS |
+| Migration ledger; database collation | 120; unchanged |
+| Content fingerprints; staff accounts; sign-in and beta tables | identical; identical; row counts equal |
+| Design | Classic |
+| ISSUE-430 gate probe; ISSUE-438 panel of the 18 current clubs | 7 / 0; 18 of 18 |
+
+- **The scheduled task did not do this check.** It failed on the workstation before it contacted DEV, because its local log folder did not exist. The coordinator then ran the same script by hand.
+- **The script exited 1.** Its last step is the deployment-window gate, which refused because a package upgrade was due in 3 minutes. That is not a health result; every health check passed.
+- **After that upgrade** (16:16Z, success) a second look at 16:20Z found the service not restarted, health ok, the same release and no reboot required.
+- **No rollback was needed.** The owner had authorised one if the check failed (section 9).
+- **Known warning, still open:** the host has no needrestart hold for AFLDB and PostgreSQL (OD-H1), so an unattended upgrade can restart them.
+- The next scheduled settle (18:13Z) came after this check and is not covered by it.
 
 ### First deployment, 24 December: `0658beff`
 
@@ -307,8 +324,8 @@ effect: the deployment ran the same evening. Running a second consolidated valid
 | ISSUE-406 keyboard walk, 390 and 1440 px (Classic) | Chromium 151: 849 steps; Firefox 153: 960. None fully or partly covered, 0 errors. One Firefox note, below |
 | DEV smoke | 175 / 0 / 3, exit 0 |
 
-**The Firefox note:** on `/players` at 390 px one focused element was partly past the screen edge, not covered. The first deployment had the same note, for the tall table region (by design). The second
-summary does not name the element.
+**The Firefox note:** on `/players` at 390 px the table region "Career totals. Brownlow votes" was partly past the screen edge when focused, not covered. It is by design; the first deployment had
+the same note.
 
 ### Not checked on DEV
 
@@ -378,6 +395,8 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | 437 | "go ahead and build the ISSUE-437 fix" (25 December) | building only; running it against DEV or production data is separate |
 | 435 | "fix the ISSUE-435 Firefox freeze next" (25 December) | |
 | Second DEV deployment | "approve a second DEV deployment once ISSUE-435 merges" (25 December) | once ISSUE-435 merged; "if it misses tonight's cut-off, deploy tomorrow morning instead" (did not come into effect). Done |
+| Rollback after the reboot | "if the restart check fails, roll DEV back to the previous version" (25 December) | not triggered: the check passed |
+| Merge of the records | "merge the records once the 3 am restart check passes" (25 December) | condition met at 16:20Z, 25 December |
 
 **Open:**
 
@@ -430,10 +449,10 @@ local branches and bundles are kept.
 
 - Two merged local branches were deleted (`claude/release-17822b29-prep-20261123`, `claude/successor-packet-d4-20261201`).
 - `.codex/` was added to the local `.git/info/exclude` with the owner's approval; every copy was left in place.
-- **Cleaned up so far (25 December):**
-  - 18 worktrees of this cycle removed. `432` and `records` remain.
-  - 16 merged branches of this cycle deleted locally and on `origin`, after a check that `main` contains them.
-  - On `origin` only `claude/c24b-431` remains from this cycle (`47634bba`). The local branch of that name (`17da2939`) contains it. **Neither may ever be merged.**
-  - Local only: `claude/c24b-432-schema` (not to be pushed before ISSUE-351 row N closes) and `claude/c24b-records`.
-  - The cycle's folder on the DEV host was archived privately and deleted. The deployment workspace stays until the check after the reboot.
-- **TODO-CLEANUP:** the final cleanup lines.
+- **Final cleanup (25 December):**
+  - **Worktrees:** all of this cycle are removed except `records`. It and the shared dependency folder are to be removed after this merge.
+  - **Branches:** the cycle's merged branches were deleted locally and on `origin`, after a check that `main` contains them. Three remain: `claude/c24b-records`, which carries this report, and two kept on purpose:
+    - `claude/c24b-431`, on `origin` (`47634bba`) and local (`17da2939`, which contains it). **Neither may ever be merged.**
+    - `claude/c24b-432-schema`, local only, with a verified private bundle; not to be pushed before ISSUE-351 row N closes.
+  - **DEV host:** the validation folder and both deployment workspaces were removed after their evidence was archived privately. The cycle's three DEV backups are kept. Two folders from the previous cycle were
+    left alone. No process of this cycle remains.
