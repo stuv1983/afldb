@@ -79,7 +79,8 @@ export const SPEC: Record<P3RouteId, RouteSpec> = {
         id: (c) => `votes-${c.anchor}`, headers: ['Player', 'Club', 'Votes'], inRound: true, key: { id: 0 },
         cols: { Votes: ['brownlowVotes', 'brownlow'] },
       },
-      { id: 'brownlow', headers: ['Player', 'Votes', ''], key: { id: 0 }, cols: { Votes: ['brownlowVotes', 'brownlow'] } },
+      // RECORDED SUPERSESSION (AFLDB-ISSUE-406 G4d, 26 Dec 2026): the third heading was empty; it now has the hidden name "Status".
+      { id: 'brownlow', headers: ['Player', 'Votes', 'Status'], key: { id: 0 }, cols: { Votes: ['brownlowVotes', 'brownlow'] } },
       { id: 'goalkickers', headers: ['Player', 'Club', 'Goals'], key: { id: 0 }, cols: { Goals: ['goals', 'stat'] } },
       ...TOP.map((stat): TableSpec => ({
         id: `top-${stat.toLowerCase()}`, headers: ['Player', 'Club', stat], key: { id: 0 }, cols: { [stat]: ['value', 'stat'] },
