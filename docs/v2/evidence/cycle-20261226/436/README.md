@@ -97,4 +97,8 @@ Production hardware (2 vCPU / 4 GB, its disk) is not reproduced: pinning to 2 CP
 
 ## 2. Amendments after registration
 
-None yet.
+Both made before the first measured block, from code reading and a validity run that recorded row counts only:
+
+- **A1** Arm TE is a copy of the rebuilt template with `ANALYZE` but without the bridge import. The import writes three tables, and
+  those writes would themselves wake autovacuum in the copy.
+- **A2** TD is built from the same rebuild as the other T arms: a raw copy is taken first, then the template is left to settle.

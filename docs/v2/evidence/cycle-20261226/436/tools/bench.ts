@@ -18,7 +18,7 @@ const TOOLS = join(process.cwd(), 'docs/v2/evidence/cycle-20261226/436/tools');
 const PIN = process.env.B436_PIN ?? '';
 const [exp, blockRaw, input] = process.argv.slice(2);
 const OUT = join(W, 'out'); mkdirSync(OUT, { recursive: true });
-const log = join(OUT, `${exp}-${blockRaw}.jsonl`);
+const log = join(OUT, `${exp}-${exp === 'check-p' ? 0 : blockRaw}.jsonl`);
 const emit = (e: Record<string, unknown>) => { const line = JSON.stringify({ at: new Date().toISOString(), load: Math.round(loadavg()[0] * 10) / 10, ...e }); appendFileSync(log, `${line}\n`); console.log(line.slice(0, 300)); };
 const heavy = () => { try { return readdirSync('/mnt/ssd/afldb-cycle-20261226/queue').length; } catch { return -1; } };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -115,7 +115,7 @@ function startServer(): void {
 }
 function runPass(db: string, mode: 'time' | 'explain' | 'check', seed: number): unknown {
   const file = join(OUT, `.pass-${exp}-${process.pid}.json`);
-  const r = ir('run', db, '--', 'node', '--conditions=react-server', '--import', 'tsx', join(TOOLS, 'pass.ts'), mode, String(seed), file);
+  const r = ir('run', db, '--', 'node', '--require', join(TOOLS, 'stub.cjs'), '--import', 'tsx', join(TOOLS, 'pass.ts'), mode, String(seed), file);
   must(r, `pass ${mode} on ${db}`);
   const v = JSON.parse(readFileSync(file, 'utf8')); rmSync(file); return v;
 }

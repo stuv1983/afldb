@@ -94,7 +94,7 @@ export async function buildWorkload(sql: Sql): Promise<Item[]> {
     { id: 'advanced_search', run: () => runAdvancedSearch(
       { filters: [{ field: 'games', min: 100 }, { field: 'goals', min: 200 }], clubSlugs: [], sort: 'goals', page: 1, pageSize: 50 }) },
     { id: 'admin.matches', run: () => searchAdminMatches({ query: 'melb' }) },
-    { id: 'admin.coaches', run: () => listCoachesForAdmin({} as never) },
+    { id: 'admin.coaches', run: () => listCoachesForAdmin({ page: 1, pageSize: 50 }) },
     { id: 'admin.unresolved_links', run: () => listUnresolvedLinks() },
     { id: 'admin.accounts', run: () => listAdminAccounts(authSql as never, { id: 1, role: 'super_admin' }) },
     { id: 'nl.context', run: () => buildNlParseContext() },
