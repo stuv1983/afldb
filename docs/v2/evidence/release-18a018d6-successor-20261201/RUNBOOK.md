@@ -289,7 +289,7 @@ evidence: [evidence/repin-candm-20261222/README.md](evidence/repin-candm-2026122
 | 5b | **Wrapper candidate ledger** (after 5a passes, before P3; same runner session as 5w) | `prod-stage.sh ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate` (read-only) | `LEDGER CHECK PASS want candidate: live 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef …` and `LEDGER_OK want=candidate`: the live ledger equals CAND's tree, names included, so every later GAP-029 preflight from CAND passes its ledger check. Anything else: STOP (the database is at 119 whatever follows; row 8 refuses to promote unless the 119 state holds) |
 | 6 | **P3** build CAND | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3-build.sh" \| $S bash -s -- <HOLD_ID>` | `LEASE ACTIVE …`, `PASS the build's site design resolves to classic (source db): the Classic bundle will be baked`, `P3 build finished`, `LOG …` (it checks HEAD = CAND and a clean checkout under the lease, then **CAND-M:** runs `resolve-site-design.ts --check` in the checkout and STOPs unless it prints exactly `{"design":"classic","source":"db"}`, then builds with the type-check evidence above; `release.mjs build` takes no design option) |
 | 7 | **P3b** | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3b-build-check.sh" \| MSYS_NO_PATHCONV=1 $S bash -s -- <LOG>` | `P3b RESULT BUILD PASS 3439bb3f3c5e-…`; **CAND-M:** it also requires `release.json` `siteDesign` classic/db, `migrationHead` `119_draftguru_gate_app_read.sql` and `migrationLedger` status ok, 119 rows, pending exactly `119_draftguru_gate_app_read.sql` |
-| 7r | **Reboot pre-check, before the promote** (C8 r4, B22; directly before row 8, repeated if row 8 does not start within 15 minutes) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-reboot-check.sh" \| $S bash -s -- promote <END> <TOKEN>` | `<TOKEN>` = the `REBOOT TOKEN` value row 0r printed. `PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r`, then `REBOOT RESULT PASS`, or `REBOOT RESULT DECISION` whose `DECISION` lines are exactly the ones the owner decided at row 0r. **First the owner repeats `od16-state` in a second `[ADM-ROOT]` session, never in the hold's terminal (§4c): it must print `OD16 PAUSED`** (this row names the timer only when its next run is before the horizon, so late in the window its silence proves nothing). Then read `RECORD other timers due before the horizon` again: a timer not accounted for at row 0r is a STOP, and so is `droplet-agent-update.timer` (§4c: one repeat at most). A new DECISION line, STOP, exit 2 or no RESULT line: do not promote (§4b) |
+| 7r | **Reboot pre-check, before the promote** (C8 r4, B22; directly before row 8, repeated if row 8 does not start within 15 minutes) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-reboot-check.sh" \| $S bash -s -- promote <END> <TOKEN>` | `<TOKEN>` = the `REBOOT TOKEN` value row 0r printed. `PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r`, then `REBOOT RESULT PASS`, or `REBOOT RESULT DECISION` whose `DECISION` lines are exactly the ones the owner decided at row 0r. **First the owner repeats `od16-state` in a second `[ADM-ROOT]` session, never in the hold's terminal (§4c): it must print `OD16 PAUSED`** (this row names the timer only when its next run is before the horizon, so late in the window its silence proves nothing). Then read `RECORD other timers due before the horizon` again: a timer not accounted for at row 0r is a STOP, and so is `droplet-agent-update.timer` (§4c step 3: one repeat in a sitting at most). A new DECISION line, STOP, exit 2 or no RESULT line: do not promote (§4b) |
 | 8 | **P4** host gate + promote (owner present) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p4-gate-promote.sh" \| $S bash -s -- <NEW_ID> <HOLD_ID>` | `PASS sitting date …`, `LEASE ACTIVE …`, both `… ENFORCED …` lines exactly once, `P4 RESULT PROMOTED`. Before the checkout check and the lease it requires today's Australia/Melbourne date to be the date of `CUTOFF_LOCAL` (Astra r1, R2-008), so a leftover unpromoted build is never promoted on another day. Undated (this revision) it STOPs first: `STOP promotion cutoff PENDING`. CAND5: after the lease and before the cutoff check and the host gate it reads the database state read-only as `afldb_backup` and STOPs unless it is the 119 state: `STOP the database is not in the 119 state (RUNBOOK row 5a has not passed): do not promote; production unchanged` |
 | 9 | **Restart** (owner) | §A `adm-use-restart` with `HOLD_ID`, by `RESTART_BY_LOCAL` | `PHASE4 USE DONE hold-id=<HOLD_ID> command-exit=0` |
 | 10 | **P5** acceptance, then `release` in the hold session | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p5-accept.sh" \| $S bash -s -- <NEW_ID> <INV> <HOLD_ID>` | `LEASE ACTIVE …`, `TOOLS BOUND …`, `P5 RESULT ACCEPT PASS (1-5)`; `PHASE4 HOLD DRAINED`, `RELEASED`. P5 runs `release.mjs`, `post-install-check.sh` and `revalidate-season.ts` only from a private `git archive` of CAND taken from the checkout's object database and checked against seven sha256 pins, never from the working tree; check 5 (service active, `NRestarts=0`) is a rollback trigger |
@@ -464,8 +464,10 @@ sudo systemctl start droplet-agent-update.timer
    leave `dpkg` half configured. If it is still WAIT when the time left no longer allows the sitting, go to step 5 and end the sitting.
    * **`OD16 RUNNING` here, with or without a WAIT before it: do step 2 once more, then this step again.** The usual cause is harmless: the update was running, installed a new version,
      and the package's own install script started the timer again (public source, `after_install.sh`).
-   * **Still `OD16 RUNNING` after that second pause: STOP. Do not pause a third time.** One update brings the agent up to date, so something else is starting the timer, or the stop
-     does not work. The sitting ends; run steps 5 and 6 as usual.
+   * **Still `OD16 RUNNING` after that second pause: STOP. Do not pause a third time in this run of steps 1 to 3.** One update brings the agent up to date, so something else is
+     starting the timer, or the stop does not work. The sitting ends; run steps 5 and 6 as usual.
+   * **How the limits combine:** two pauses at most in each run of steps 1 to 3, and **steps 1 to 3 may be run again once in a sitting, for any reason**: a reboot, a deferral, or
+     the timer running again at row 0r or 7r. If they would be needed a third time, the sitting ends.
    * **Only after `OD16 PAUSED`,** run row 0r.
 4. **Before every run of row 7r:** `od16-state` must print `OD16 PAUSED` again.
 5. **Start it again (row Z):** run `od16-restart`.
@@ -485,22 +487,23 @@ repairing it. If the pause was already made, still run steps 5 and 6.
 | The sitting ends because | Start the timer |
 |---|---|
 | all rows passed | after row 15 |
-| a STOP, an unapproved DECISION, a refusal, a missed cutoff or an owner abort, before row 8 | as soon as no row is running and the decision to stop is made |
+| a STOP, an unapproved DECISION, a refusal, a missed cutoff or an owner abort, at or before row 8, with nothing promoted | as soon as no row is running and the decision to stop is made |
 | a rollback (row R) | after R2 and its S9 check have finished, not between R1 and R2: a missed check may start within minutes and install a package |
 | a rollback that does not complete (R1, R2 or its S9 check fails) | when the owner has decided what happens next and no row is running; not while a repeat of R1 or R2 is still intended |
-| a STOP or failure at rows 9 to 15 where the owner keeps the new release, or defers the decision | when that decision is made and no row is running. A deferral does not keep the timer stopped: start it, and pause it again (steps 1 to 3) if rows resume inside the window |
+| a STOP or failure after row 8 promoted, or at rows 9 to 15, where the owner keeps the new release, or defers the decision | when that decision is made and no row is running. A deferral does not keep the timer stopped: start it, and pause it again (steps 1 to 3; step 3's limit) if rows resume inside the window |
 | the admin session or the network is lost | open a new admin session (`adm-vars` first) and run them. If the host cannot be reached, the sitting record stays open until they are done |
 | the host rebooted | see below |
 
 **After a reboot.** The timer is stopped, not disabled, so a reboot starts it again, and a missed check usually runs within about 15
 minutes.
 * **If the sitting ends there,** that is safe: the timer is back as it was. Run step 6 only, to confirm.
-* **If the sitting goes on** (§4b "Recovery"), the pause is gone. Do steps 1 to 3 again **without delay**, inside the window, before anything else, including before rows 9 and 10 when the reboot
+* **If the sitting goes on** (§4b "Recovery"), the pause is gone. Do steps 1 to 3 again (step 3's limit) **without delay**, inside the window, before anything else, including before rows 9 and 10 when the reboot
   came after row 8; then row Z at the end as usual.
 
 **If row 0r or 7r names the timer during a sitting, or `od16-state` prints RUNNING before row 7r:** STOP. The pause was missed or something started the timer. If the cause is known (a
-reboot, a missed step, or an update that was running at the pause and installed a new version), do steps 1 to 3 again and repeat the whole row; row 7r's token shows whether the host
-rebooted or `afldb` or PostgreSQL restarted meanwhile. **This repeat is allowed once in a sitting.** If the cause is not known, or it happens a second time, the sitting ends.
+reboot or a missed step), do steps 1 to 3 again and repeat the whole row; row 7r's token shows whether the host rebooted or `afldb` or PostgreSQL restarted meanwhile. **This is the
+one repeat that step 3 allows in a sitting.** If the cause is not known, or the repeat is already used, the sitting ends. **An update that was running at the pause is not a known cause
+here:** step 3 ended in `OD16 PAUSED`, which means no update was running.
 
 **A forgotten restart is not reported by any script.** `r1-reboot-check.sh` lists only timers that are due, so a stopped timer looks the same as a quiet one. Only `od16-state`
 shows it, as `OD16 PAUSED` where RUNNING is expected. The effect would be that the agent stops updating itself until the next reboot.
@@ -590,7 +593,9 @@ shows it, as `OD16 PAUSED` where RUNNING is expected. The effect would be that t
    **undated**: it implements and rehearses the bracket, the exact exclusion pin and row 0's `refs` input
    ([C8 change record](../cycle-20261224/351/C8-CHANGE-RECORD.md), [rehearsal](../cycle-20261224/351/README.md)). Still owed before §6:
    (a) the dated C8 revision by the re-dating procedure in the change record (the seven literals, the G0 wrapper rule, a new
-   `SREV4`, manifest and `P_VERIFY`); (b) the harnesses not run in this cycle (rehearse-d4, d4p4, g0date) rerun at that revision;
+   `SREV4`, manifest and `P_VERIFY`); (b) the harnesses not run in this cycle (rehearse-d4, d4p4, g0date) rerun at that revision.
+   **26 Dec 2026: `g0date` cannot run at any revision that has the 4 Dec verify packet, dated or not.** Its driver and its fixture builder expect the 2 Dec form of `g0-core.sh`:18 and
+   stop there. `../qualify-before-sitting-20261204/`'s `qbs-wrapper-test.sh`, `qbs-redate-export-test.sh` and `zone-rule-check.sh` (no containers) and `qbs-run.sh` (docker) are owed in its place;
    (c) **no migration numbered 121 or above, and no change to 120 or any earlier migration, merged to `main` between C8 and row N**
    (row 0's `refs` input and row 5a's delta pin STOP otherwise, and only a new reviewed revision clears that); (d) Astra's review (C10)
    of the dated C8 revision. An internal review is never Astra's approval.
