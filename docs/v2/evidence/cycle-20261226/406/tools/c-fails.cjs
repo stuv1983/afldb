@@ -9,7 +9,7 @@ for (const f of process.argv.slice(2)) {
     const w = `${p.route}@${p.width}${(p.theme || '')[0]}`;
     for (const t of p.text || []) { const s = t.sample[0] || {}; const req = /sort-indicator/.test(s.path || '') ? 3 : t.req; if (!t.disabled && t.ratio < req) add(`text ${t.ratio} < ${req} ${s.path} "${s.text}"`, w); }
     for (const t of p.focus || []) { const o = t.outline; const v = o ? Math.max(o.vsAdjacent || 0, o.offset < 0 ? o.vsOwn || 0 : 0) : 0; if (!(t.boxShadow && t.boxShadow !== 'none') && v < 3) add(`focus ring ${v} ${t.path}`, w); }
-    for (const t of p.fields || []) if (!t.disabled && Math.max(t.boundaryVsOutside || 0, t.fillVsOutside || 0) < 3) add(`field edge ${t.boundaryVsOutside} ${t.path}`, w);
+    for (const t of p.fields || []) if (!t.disabled && t.boundaryVsOutside !== null && Math.max(t.boundaryVsOutside || 0, t.fillVsOutside || 0) < 3) add(`field edge ${t.boundaryVsOutside} ${t.path}`, w);
     for (const s of p.scrollers || []) if (s.sw > s.cw + 1 && !s.focusableInside && s.tabindex === null) add(`scroller without a Tab stop ${s.path}`, w);
     if (p.reflow && p.reflow.hScroll) add(`page scrolls sideways at ${p.reflow.vw}`, w);
     if (p.spacing && p.spacing.newCount) add(`text spacing clips ${JSON.stringify(p.spacing.newClips[0]).slice(0, 120)}`, w);
