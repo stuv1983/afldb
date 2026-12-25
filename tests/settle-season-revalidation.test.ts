@@ -1260,6 +1260,27 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     }
   });
 
+  // AFLDB-ISSUE-430: next.config.ts rewrites /seasons/<yyyy>/fixtures?club=<slug>, and Next returns a rewritten query to
+  // its client in this header, without a `?`. Measured on Caddy 2.11.9 (docs/v2/evidence/cycle-20261226/430/).
+  it.each(CADDYFILES)('%s keeps the rewritten query header out of the log', (path) => {
+    const snippet = read(path).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '';
+    expect(snippet).toMatch(/^\t\t\tresp_headers>X-Nextjs-Rewritten-Query delete$/m);
+  });
+
+  // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile. The owner applies this patch to it instead, so the patch must
+  // carry the same rules and change nothing but logging.
+  it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and removes only the unfiltered format', () => {
+    const lines = read('deploy/host-policy/dev-caddy-log-filter.patch').split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
+    const noComments = (text: string) => text.replace(/^\s*#.*\n/gm, '');
+    const added = noComments(lines.filter((l) => l.startsWith('+')).map((l) => `${l.slice(1)}\n`).join(''));
+    const snippet = noComments(read('deploy/Caddyfile').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0]);
+    expect(added).toBe(`${snippet}\n{\n\tlog {\n\t\timport afldb_log_format\n\t}\n}\n\n\t\timport afldb_log_format\n`);
+    expect(lines.filter((l) => l.startsWith('-')).map((l) => l.slice(1).trim())).toEqual([
+      'format json',
+      '# Do not log query strings: Advanced Search URLs are user input.',
+    ]);
+  });
+
   // AFLDB-ISSUE-357 O-1. Behaviour is proven against a real Caddy (2.11.4 and 2.11.9) in
   // docs/v2/evidence/remediation-20261114/run2/caddy357/; this keeps the source from regressing.
   describe('path-shape deny keeps non-canonical ISR paths out of Next (AFLDB-ISSUE-357)', () => {

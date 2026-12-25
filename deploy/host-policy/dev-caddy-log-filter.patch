@@ -1,0 +1,55 @@
+--- a/Caddyfile
++++ b/Caddyfile
+@@ -8,6 +8,42 @@
+ # The production configuration is set out in docs/production-cutover.md
+ # and must not be applied until the readiness gate passes.
+ 
++# The access log records the whole request URI, the Referer and the response headers. This filter drops every query string
++# and the invite token from them. Same rules as (afldb_log_format) in the repository's deploy/Caddyfile, where each is explained
++# (AFLDB-ISSUE-362, AFLDB-ISSUE-430). The global log uses it too: with the application down, Caddy writes the request to stderr.
++(afldb_log_format) {
++	format filter {
++		wrap json
++		fields {
++			request>uri multi_regexp {
++				regexp "^/admin/invite/[^/?#]+" "/admin/invite/REDACTED"
++				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
++				regexp "\?.*$" ""
++			}
++			request>headers>Referer regexp "^(https?://[^/?#]+).*$" "${1}/"
++			resp_headers>Location multi_regexp {
++				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
++				regexp "\?.*$" ""
++			}
++			resp_headers>Refresh multi_regexp {
++				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
++				regexp "\?.*$" ""
++			}
++			resp_headers>X-Action-Redirect multi_regexp {
++				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
++				regexp "\?.*$" ""
++			}
++			resp_headers>X-Nextjs-Rewritten-Query delete
++		}
++	}
++}
++
++{
++	log {
++		import afldb_log_format
++	}
++}
++
+ :8090 {
+ 	# Next.js listens on loopback only; the proxy is the sole public face.
+ 	# PostgreSQL is never exposed.
+@@ -43,8 +79,7 @@
+ 			roll_size 20MiB
+ 			roll_keep 5
+ 		}
+-		format json
+-		# Do not log query strings: Advanced Search URLs are user input.
++		import afldb_log_format
+ 		level INFO
+ 	}
+ }

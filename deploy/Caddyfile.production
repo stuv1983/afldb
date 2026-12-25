@@ -91,6 +91,9 @@
 				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
 				regexp "\?.*$" ""
 			}
+			# A client navigation to a rewritten route (`/seasons/<yyyy>/fixtures?club=<slug>`) gets its query back
+			# in this header, with no `?` to cut at (AFLDB-ISSUE-430).
+			resp_headers>X-Nextjs-Rewritten-Query delete
 		}
 	}
 }

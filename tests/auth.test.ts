@@ -2413,6 +2413,10 @@ describe('the beta gate carries the requested URL to /beta (AFLDB-ISSUE-430)', (
     ['a repeated key', '/advanced-search?club=richmond&club=carlton'],
     ['a + and an encoded +, & and =', '/search?q=most+goals&x=a%2Bb%26c%3Dd'],
     ['a percent-encoded non-ASCII value', '/search?q=caf%C3%A9'],
+    ['an encoded # and ?', '/search?q=no%231%3F&page=3'],
+    ['an encoded space, slash and emoji', '/search?q=a%20b%2Fc%F0%9F%8F%89'],
+    ['a search for a URL', '/search?q=//evil.example/a'],
+    ['an empty value and a bare name', '/venues/mcg/matches?season=&all'],
     ['a query on the home page', '/?club=richmond'],
     ['an ordinary page', '/players/12-some-player'],
   ])('keeps %s, encoded exactly once', async (_label, path) => {
