@@ -32,6 +32,7 @@ import {
 } from '@/lib/fixtures/played';
 
 import { clean, closest, findAll, parseHtml, textOf, type HNode } from './site-design-parity/html';
+import { expectTableMarks } from './site-design-parity/table-marks';
 
 // ---- module mocks for the route render --------------------------------------------------------------------------
 
@@ -1750,6 +1751,17 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
       expect(css).toContain(`${prefix} .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
         + 'td[data-ds-col="date"]:nth-child(1) {\n  white-space: nowrap;\n}');
+    });
+  }
+
+  // AFLDB-ISSUE-435: the pinned Home cell of these tables follows the marks on the <table>, no longer a `:has()` on the rows.
+  for (const design of ['footy-record', 'stats-desk', 'club-archive'] as const) {
+    it(`${design}: the fixtures page and the club panel carry the marks their rows call for`, async () => {
+      expect(expectTableMarks(await renderFixturesPage(design)), 'round tables').toBeGreaterThan(0);
+      for (const panel of [await renderPanel(design), await renderPanel(design, () => d4115(), '2027-04-05')]) {
+        expect(expectTableMarks(panel)).toBe(1);
+        expect(findAll(panel, (n) => n.tag === 'table')[0].attrs['data-ds-date-home']).toBe('3');
+      }
     });
   }
 

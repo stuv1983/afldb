@@ -25,8 +25,8 @@ function marksFromRows(table: HNode): { rowHeader?: string; dateHome?: string; p
  * Every design table with rows says on its `<table>` exactly what its rows hold: the design CSS pins and narrows cells by
  * these marks, so a table written without them would lose its pinned name. Returns the number of tables checked.
  */
-export function expectTableMarks(html: string): number {
-  const tables = findAll(parseHtml(html), (n) => n.tag === 'table' && hasClass(n, 'ds-table'))
+export function expectTableMarks(page: string | HNode): number {
+  const tables = findAll(typeof page === 'string' ? parseHtml(page) : page, (n) => n.tag === 'table' && hasClass(n, 'ds-table'))
     .filter((t) => findAll(t, (n) => n.tag === 'td').length > 0);
   for (const table of tables) {
     const region = closest(table, (n) => 'aria-label' in n.attrs)?.attrs['aria-label'] ?? 'table';
