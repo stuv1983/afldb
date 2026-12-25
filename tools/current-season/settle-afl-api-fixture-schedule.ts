@@ -20,7 +20,8 @@
  *   npx tsx tools/current-season/settle-afl-api-fixture-schedule.ts \
  *     --label <fixtures-only-snapshot> (--validate-only | --dry-run | --apply) \
  *     [--acknowledge-unobserved-status POSTPONED,CANCELLED,ABANDONED] \
- *     [--acknowledge-mass-disappearance <number>:<feed>] [--acknowledge-mass-club-change <number>:<feed>]
+ *     [--acknowledge-mass-disappearance <number>:<feed>] [--acknowledge-mass-club-change <number>:<feed>] \
+ *     [--accept-reversed-sides <provider match id>:<feed>]
  *
  * Exit status (AFLDB-ISSUE-433): 0 settled; 1 refused or failed, nothing written; 3 settled, but at least one fixture
  * was HELD back, or was written beside a stored fixture it clashes with, and a person must look (`REVIEW` lines, and the
@@ -37,6 +38,10 @@
  *
  * The two `--acknowledge-mass-` flags let one run past the refusal of that name (AFLDB-ISSUE-433). The refusal prints the
  * exact value: the number it found, and the first 12 digits of the manifest sha256. Any other number or feed refuses.
+ *
+ * `--accept-reversed-sides` lets one run rewrite ONE stored fixture whose home and away clubs the provider has reversed
+ * (AFLDB-ISSUE-437). The `REVIEW HELD` line of that fixture prints the exact value. Anything that is not exactly that
+ * reversal in exactly that feed refuses the run. Use it once per run; a second game needs a second run.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -54,6 +59,7 @@ import { postgresExecutor } from '@afldb/db';
 
 import { parseAflApiIdentities } from '../../src/lib/acquisition/afl-api-bundle';
 import {
+  ACCEPT_REVERSED_SIDES_FLAG,
   FEED_PREFIX_LENGTH,
   needsAttention,
   settleAflApiFixtureStage,
@@ -95,6 +101,7 @@ export type FixtureScheduleCliArgs = {
 
 const VALUE_FLAGS = new Set([
   '--label', '--acknowledge-unobserved-status', '--acknowledge-mass-disappearance', '--acknowledge-mass-club-change',
+  ACCEPT_REVERSED_SIDES_FLAG,
 ]);
 const KNOWN_FLAGS = new Set([...VALUE_FLAGS, '--apply', '--dry-run', '--validate-only']);
 
@@ -103,6 +110,18 @@ function parseMassAcknowledgement(flag: string, value: string | undefined): AflA
   const match = new RegExp(`^([1-9][0-9]*):([0-9a-f]{${FEED_PREFIX_LENGTH}})$`).exec(value);
   if (match === null) throw new Error(`${flag} needs <number>:<first ${FEED_PREFIX_LENGTH} hex digits of the manifest sha256>, exactly as the refusal printed it.`);
   return { count: Number(match[1]), feed: match[2] };
+}
+
+function parseAcceptedReversal(argv: readonly string[], value: string | undefined): AflApiFixtureAcknowledgements['reversedSides'] {
+  if (value === undefined) return undefined;
+  if (argv.filter((arg) => arg === ACCEPT_REVERSED_SIDES_FLAG).length > 1) {
+    throw new Error(`${ACCEPT_REVERSED_SIDES_FLAG} accepts one game per run; it was given more than once.`);
+  }
+  const match = new RegExp(`^(CD_M\\d+):([0-9a-f]{${FEED_PREFIX_LENGTH}})$`).exec(value);
+  if (match === null) {
+    throw new Error(`${ACCEPT_REVERSED_SIDES_FLAG} needs <one provider match id>:<first ${FEED_PREFIX_LENGTH} hex digits of the manifest sha256>, exactly as the REVIEW HELD line printed it.`);
+  }
+  return { providerId: match[1], feed: match[2] };
 }
 
 export function parseFixtureScheduleArgs(argv: readonly string[]): FixtureScheduleCliArgs {
@@ -122,11 +141,13 @@ export function parseFixtureScheduleArgs(argv: readonly string[]): FixtureSchedu
   const ack = valueOf('--acknowledge-unobserved-status');
   const massDisappearance = parseMassAcknowledgement('--acknowledge-mass-disappearance', valueOf('--acknowledge-mass-disappearance'));
   const massClubChange = parseMassAcknowledgement('--acknowledge-mass-club-change', valueOf('--acknowledge-mass-club-change'));
+  const reversedSides = parseAcceptedReversal(argv, valueOf(ACCEPT_REVERSED_SIDES_FLAG));
+  if (reversedSides && modes[0] === '--validate-only') throw new Error(`${ACCEPT_REVERSED_SIDES_FLAG} needs --dry-run or --apply; --validate-only reads no stored fixture.`);
   return {
     label,
     mode: modes[0].slice(2) as FixtureScheduleCliArgs['mode'],
     acknowledged: parseAcknowledgedUnobservedStatuses(ack === undefined ? [] : ack.split(',').map((s) => s.trim())),
-    acknowledge: { ...(massDisappearance && { massDisappearance }), ...(massClubChange && { massClubChange }) },
+    acknowledge: { ...(massDisappearance && { massDisappearance }), ...(massClubChange && { massClubChange }), ...(reversedSides && { reversedSides }) },
   };
 }
 
@@ -193,6 +214,11 @@ export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
     if (a.kind === 'unchanged' || a.kind === 'completed_retained') continue;
     const changed = Object.entries(a.changes).map(([c, [b, x]]) => `${c}: ${String(b)} -> ${String(x)}`).join('; ');
     lines.push(`  ${a.kind.toUpperCase()} ${a.providerId}${changed ? ` (${changed})` : ''}`);
+  }
+  const swap = outcome.acceptedReversal;
+  if (swap) {
+    lines.push(swap.result === 'updated' ? `ACCEPTED REVERSED SIDES ${swap.providerId}: ${swap.before} -> ${swap.after}`
+      : `REVERSED SIDES NOT APPLIED ${swap.providerId}: another rule holds this fixture (see REVIEW HELD). It stays ${swap.before}`);
   }
   if (outcome.unmentionedOwnedRows.length > 0) {
     lines.push(`Not in this feed, left untouched (no absence sweep, D-229-8): ${outcome.unmentionedOwnedRows.join(', ')}`);

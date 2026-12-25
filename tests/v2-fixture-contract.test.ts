@@ -620,6 +620,7 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
     expect(unexplainedGone([at(1)], [at(1), at(1)]), 'the other meeting of the same clubs is no reissue').toBe(1);
     expect(unexplainedGone([at(1), at(1)], [at(1), at(1), at(2)]), 'one reissue explains one game').toBe(1);
     expect(unexplainedGone([at(1), at(2)], [at(1), at(2), at(3)]), 'reissued twice').toBe(0);
+    expect(unexplainedGone([at(2), at(1)], [at(3), at(2), at(1)]), 'reissued twice, read in the other order (L-19)').toBe(0);
     expect(unexplainedGone([at(1), at(2)], [at(1), at(2)]), 'reissued, then lost: one game').toBe(1);
     expect(unexplainedGone([at(1), at(1, null, 2)], [at(1), at(2, 1, 3), at(2, null, 2)]), 'other clubs, or no clubs').toBe(2);
   });
@@ -641,6 +642,28 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
       expect(() => parse('--acknowledge-mass-disappearance', bad), bad).toThrow(/needs <number>/);
     }
     expect(() => parse('--acknowledge-mass-disappearance')).toThrow(/needs a value/);
+  });
+
+  it('parses one accepted reversal only as the exact id and feed that the held row printed (AFLDB-ISSUE-437)', () => {
+    const flag = '--accept-reversed-sides';
+    const parse = (...more: string[]) => parseFixtureScheduleArgs(['--label', 's', '--dry-run', ...more]).acknowledge;
+    expect(parse(flag, 'CD_M20270140101:0123456789ab')).toEqual({ reversedSides: { providerId: 'CD_M20270140101', feed: '0123456789ab' } });
+    for (const bad of ['CD_M20270140101', 'CD_M20270140101:', ':0123456789ab', 'all:0123456789ab', '2027:0123456789ab', 'CD_M1,CD_M2:0123456789ab',
+      'CD_M1:0123456789a', 'CD_M1:0123456789abc', 'CD_M1:0123456789AB', ' CD_M1:0123456789ab', 'CD_M*:0123456789ab', 'CD_M1:0123456789ab\n']) {
+      expect(() => parse(flag, bad), bad).toThrow(/needs <one provider match id>/);
+    }
+    expect(() => parse(flag)).toThrow(/needs a value/);
+    expect(() => parse(flag, 'CD_M1:0123456789ab', flag, 'CD_M2:0123456789ab')).toThrow(/one game per run/);
+    expect(() => parse(flag, 'CD_M1:0123456789ab', flag, 'CD_M1:0123456789ab')).toThrow(/one game per run/);
+    expect(() => parseFixtureScheduleArgs(['--label', 's', '--validate-only', flag, 'CD_M1:0123456789ab'])).toThrow(/reads no stored fixture/);
+  });
+
+  it('prints what an accepted reversal changes, or that another rule held it (AFLDB-ISSUE-437)', () => {
+    const base = { status: 'dry_run', refusals: [], actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: null } as const;
+    const reversal = { providerId: 'CD_M1', before: 'Round 1, A v B (2026-05-14)', after: 'Round 1, B v A (2026-05-15)', changes: {} } as const;
+    expect(describeOutcome({ ...base, acceptedReversal: { ...reversal, result: 'updated' } }).join('\n'))
+      .toContain('ACCEPTED REVERSED SIDES CD_M1: Round 1, A v B (2026-05-14) -> Round 1, B v A (2026-05-15)');
+    expect(describeOutcome({ ...base, acceptedReversal: { ...reversal, result: 'held' } }).join('\n')).toMatch(/REVERSED SIDES NOT APPLIED CD_M1: .*It stays Round 1, A v B/);
   });
 
   it('the Brownlow vote chain never reaches this settle or the fixtures table (AFLDB-ISSUE-433)', () => {
