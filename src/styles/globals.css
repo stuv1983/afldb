@@ -430,6 +430,7 @@ main { min-height: 72vh; padding: clamp(1.5rem, 3vw, 2.25rem) 0 3.5rem; }
    body must never scroll horizontally. */
 .table-wrap {
   overflow-x: auto;
+  position: relative; /* contains .visually-hidden headings, or they widen the page (ISSUE-406 G5) */
   border-top: 1px solid var(--border-strong);
   border-bottom: 1px solid var(--border-strong);
   -webkit-overflow-scrolling: touch;

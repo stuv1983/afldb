@@ -5187,6 +5187,21 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const [selector, d] of Object.entries(rules)) expect(d.opacity, selector).toBeUndefined();
   });
 
+  it('ISSUE-406 (cycle 26 Dec 2026, G4b, SC 2.5.8): after-the-siren player names above linked notes are 24 px targets', () => {
+    const page = sdRead('src/app/records/after-the-siren/page.tsx');
+    expect(page).toMatch(/NAME_TARGET = \{ display: 'inline-block', lineHeight: '24px' \}/);
+    expect(page.match(/<Link href=\{playerPath\(r\.slug, r\.playerId\)\} style=\{NAME_TARGET\}>/g)).toHaveLength(2);
+    const desk = /\[data-ds-page="records-after-siren"\] \.ds-table th\[scope="row"\] > a \{([^}]*)\}/.exec(sdRead('src/styles/designs/stats-desk.css'))?.[1] ?? '';
+    expect(desk).toMatch(/display: inline-block;\s*line-height: 24px;/);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G5, SC 1.4.10): the table scroller contains the hidden headings it holds', () => {
+    const rule = (selector: string) => new RegExp(`^${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'm').exec(sdRead('src/styles/globals.css'))?.[1] ?? '';
+    expect(rule('.visually-hidden')).toMatch(/position:\s*absolute/);
+    expect(rule('.table-wrap')).toMatch(/overflow-x:\s*auto/);
+    expect(rule('.table-wrap')).toMatch(/position:\s*relative/);
+  });
+
   it('ISSUE-406 (cycle 26 Dec 2026, G4e, SC 2.1.1): a table in a sideways scroller that holds no control is itself a named Tab stop', () => {
     // Not wide enough to scroll at 320 px, or repeated once per audit entry.
     const narrow = new Set(['src/components/CoachCareerRecord.tsx', 'src/components/CoachHeadToHead.tsx', 'src/app/admin/audit/ValueDiff.tsx']);

@@ -126,6 +126,12 @@ for (const route of ROUTES) {
       for (const v of advice) {
         testInfo.annotations.push({ type: 'axe best-practice', description: `${v.id} (${v.impact}, ${v.nodes.length})` });
       }
+      // SC 1.4.10: at 320 CSS px (a 1280 px window at 400 %) a wide table scrolls inside itself, never the page.
+      if (testInfo.project.name === 'a11y-mobile' && theme === 'light') {
+        await page.setViewportSize({ width: 320, height: 640 });
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect.soft(pageWidth, `page width at 320 px on ${path} (${design})`).toBeLessThanOrEqual(320);
+      }
       expect(wcag.map(summary), `WCAG A/AA violations on ${path} (${design}, ${theme})`).toEqual([]);
     });
   }

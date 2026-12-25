@@ -2261,6 +2261,12 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   white-space: normal;
 }
 
+/* ISSUE-406 G4b: a player's name sits just above the note's links; 24 px keeps the targets apart (SC 2.5.8). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="records-after-siren"] .ds-table th[scope="row"] > a {
+  display: inline-block;
+  line-height: 24px;
+}
+
 /* V-SD-01: a family's members read as one comma-separated run, as in Classic, not one member per line. */
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-p4-notes.ds-p4-members {
   display: block;
