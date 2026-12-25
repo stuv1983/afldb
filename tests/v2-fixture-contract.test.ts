@@ -570,6 +570,7 @@ describe('one unknown venue or status is isolated, never mapped (AFLDB-ISSUE-433
 
   it.each<[string, unknown]>([
     ['a missing venue', mutated(scheduled, (r) => { delete r.venue; })],
+    ['a venue without an id', mutated(scheduled, (r) => { delete r.venue.providerId; })],
     ['an unknown venue without a time zone', unknownVenue((r) => { delete r.venue.timezone; })],
     ['an unknown venue and no start', unknownVenue((r) => { delete r.utcStartTime; })],
     ['an unknown venue and a score', unknownVenue((r) => { r.home.score = { totalScore: 1 }; })],
