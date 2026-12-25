@@ -1790,8 +1790,9 @@ operator, or by the attended window tool `afl-api-fixture-window.ts`. No systemd
 | 3 | Settled, but incomplete: a fixture was held back, or was written beside a stored fixture it clashes with | Read the `REVIEW` lines (each says whether the hold is new), or the season's diagnostics in Admin > Fixtures |
 
 A clash on one fixture does not stop the season, and neither does one unknown venue or status (below). A held row keeps its
-stored fixture unchanged and is reported on every run until it is resolved. When the provider reissues a fixture under a new id, the new row is written only if the feed is proved complete,
-was acquired within 48 hours, and no longer lists the old id. Both fixtures are then kept.
+stored fixture unchanged and is reported on every run until it is resolved. When the provider reissues a fixture under a new
+id, the new row is written only if the feed is proved complete, was acquired within 48 hours, and no longer lists the old id.
+Both fixtures are then kept.
 
 **One game with an unknown venue or status (AFLDB-ISSUE-433, L-14).** The game is held back and the rest of the season settles
 (exit 3). The `REVIEW HELD` line, the import batch and Admin > Fixtures name the provider match id, the value exactly as the

@@ -1535,11 +1535,12 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
   });
 
   it('a game first seen with an unknown value is not stored, and is created once the value is known', async () => {
-    const first = await settleFeed([...records(), unmapped(inRound(6, NEW)), inStatus('TIME_TBC')(inRound(7, NEW2))], { ageHours: 9 });
+    const more = [on('2026-06-04')(inRound(6, NEW)), on('2026-06-11')(inRound(7, NEW2))];
+    const first = await settleFeed([...records(), unmapped(more[0]), inStatus('TIME_TBC')(more[1])], { ageHours: 9 });
     expect(first.status).toBe('applied');
     expect(first.held.map((h) => [h.providerId, h.stored])).toEqual([[NEW, false], [NEW2, false]]);
     expect((await rows()).map((r) => r.sourceRecordId)).toEqual([R1, R2, GF]);
-    const next = await settleFeed([...records(), inRound(6, NEW), inRound(7, NEW2)], { ageHours: 8 });
+    const next = await settleFeed([...records(), ...more], { ageHours: 8 });
     expect(next.actions.filter((a) => a.kind === 'created').map((a) => a.providerId)).toEqual([NEW, NEW2]);
     expect(next.held).toEqual([]);
   });
