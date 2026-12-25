@@ -49,6 +49,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { aflApiSnapshotManifestSha256, validateAflApiReconciliationReport } from '@afldb/acquisition';
 import {
   linkAflApiProvider,
+  listAflApiUnresolvedProviders,
+  readAflApiProviderEvidence,
   revokeAflApiLink,
   type LinkAflApiProviderInput,
   type LinkAflApiProviderResult,
@@ -59,6 +61,7 @@ import {
 import {
   parseAflApiIdentities, type AflApiIdentities,
 } from '@/lib/acquisition/afl-api-bundle';
+import { C7_ERROR_COUNTERS, classifyC7, readC7Facts } from '@/lib/acquisition/afl-api-c7-observation';
 import { classifyCandidate } from '@/lib/acquisition/settle-report';
 import {
   buildAflApiSettleBundle,
@@ -386,6 +389,8 @@ const CASE_IDS = {
   // (`issue235LifecycleSource()`), so cleanup() owns its match and spine rows exactly as it owns
   // every other case's.
   issue235Lifecycle: `${NS}Z235`,
+  // AFLDB-ISSUE-332 (C6/C7): the debutant night under the nightly's own --require-complete-source.
+  issue332Debutant: `${NS}Z332`,
   // AFLDB-ISSUE-255: an unused emergency's player-stats placeholder beside the played rows.
   nonParticipant: `${NS}N255`,
   // AFLDB-ISSUE-257 (§17.8/F-S9-03): a Match Sheet correction over an afl_api-owned stat row.
@@ -471,6 +476,8 @@ const CASE_DATES: Readonly<Record<string, string>> = {
   [CASE_IDS.nonParticipant]: '2026-06-02',
   // AFLDB-ISSUE-257: the June Wednesday after it (AEST), used by no other case.
   [CASE_IDS.matchSheetAuthority]: '2026-06-03',
+  // AFLDB-ISSUE-332: the June Tuesday after V2-GAP-027's Monday (AEST), used by no other case.
+  [CASE_IDS.issue332Debutant]: '2026-06-09',
   // V2-GAP-027: the June Monday after it (AEST), used by no other case.
   [CASE_IDS.reportOut]: '2026-06-08',
   // I244-F001 H&A cases: deliberately the LATEST dates in the suite (every
@@ -4580,8 +4587,8 @@ const I235_LIFECYCLE_PROVIDER = s6ProviderId(1);
  * into the ISSUE-235 namespace at every quoted occurrence (the roster and both stat entries),
  * so the settle's `unresolved_identity` candidate names an S6 provider.
  */
-function issue235LifecycleSource(): AflApiSettleUnitSource {
-  const text = JSON.stringify(unitSourceFor(CASE_IDS.issue235Lifecycle));
+function issue235LifecycleSource(providerMatchId: string = CASE_IDS.issue235Lifecycle): AflApiSettleUnitSource {
+  const text = JSON.stringify(unitSourceFor(providerMatchId));
   const quoted = `"${UNBRIDGED_PROVIDER_PLAYER_ID}"`;
   if (!text.includes(quoted)) {
     throw new Error(`The fixture no longer names ${UNBRIDGED_PROVIDER_PLAYER_ID}; the ISSUE-235 lifecycle cannot rename it.`);
@@ -4828,6 +4835,76 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     expect(errorOf(stillRefused)).not.toContain('staging.afl_api_player_match');
     expect(await s6StateSnapshot(sql, refs, { providerIds: [provider], playerIds: [chosen.id] }))
       .toEqual(beforeRewrittenRefusal);
+  }, 300_000);
+
+  /**
+   * AFLDB-ISSUE-332, C6 (D-316-5) and C7. CHARACTERISATION of the shipped behaviour, not an endorsement:
+   * the scheduled settle runs --require-complete-source, whose refusal rolls back the very
+   * `unresolved_identity` candidate the adjudication page lists and `linkAflApiProvider()` requires (T5).
+   * So under the scheduled command alone a debutant can never be linked. If the owner approves keeping
+   * the refusal's evidence, the "refused night" half of this case is what must change.
+   */
+  it('ISSUE-332 C6/C7 — a debutant night refused by require-complete-source leaves nothing to adjudicate; after one evidence-retaining run and a link, the strict run settles and C7 is measured met', async () => {
+    const provider = I235_LIFECYCLE_PROVIDER;
+    const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
+    const matchId = CASE_IDS.issue332Debutant;
+    const night = (requireCompleteSource: boolean) => {
+      const bundle = buildBundle([issue235LifecycleSource(matchId)], registry, identities);
+      return runSettleAflApi(sql, {
+        bundle: {
+          ...bundle,
+          snapshotLabel: `issue332-integration-${matchId}`,
+          seasonFeed: {
+            ...bundle.seasonFeed, providerMatchIds: [matchId], statusCounts: { CONCLUDED: 1 }, numEntries: 1,
+            complete: true, gaps: [],
+          },
+        },
+        registry, apply: true, autoApply: true, requireCompleteSource, inProgressSeasons: [SEASON],
+      });
+    };
+    const [{ since }] = await sql<{ since: string }[]>`SELECT clock_timestamp()::text AS since`;
+    const observe = async () => classifyC7(await readC7Facts(sql, {
+      season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null,
+    }));
+
+    // Two scheduled nights: the player is already registered with a stable identity, and it makes no difference.
+    for (const nightNo of [1, 2]) {
+      const refused = await night(true);
+      expect(refused.halt, `night ${nightNo}`).toBeNull();
+      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused.sourceCompleteness?.status).toBe('incomplete');
+      expect(await i235Candidates(refs, provider)).toEqual([]);
+      expect(await readAflApiProviderEvidence(provider)).toBeNull(); // the page has nothing to show
+      expect((await listAflApiUnresolvedProviders()).map((p) => p.providerId)).not.toContain(provider);
+      expect((await observe()).verdict).toBe('NO_BATCH');
+    }
+    // Even a submission carrying the exact fingerprint of "no evidence" is refused, with no write.
+    const noEvidence = adjudicationFingerprint({
+      providerId: provider, existing: null, pendingCandidates: [], latestAdjudicationId: null,
+      chosenPlayerId: 0, chosenPlayerExistingRows: [],
+    });
+    expect(await link(provider, debutant.id, noEvidence)).toMatchObject({ ok: false, code: 'T5_no_evidence' });
+    expect(await i235AflApiRows(refs, { providerId: provider, playerId: debutant.id })).toEqual([]);
+
+    // The one existing way to retain the evidence: a run without the completeness flag.
+    const partial = await night(false);
+    expect(partial.applied).toBe(true);
+    expect(partial.counters.unresolvedIdentityPlayer).toBe(1);
+    expect((await observe()).verdict).toBe('FAILED_PROCESSING');
+    const form = await renderS6Form(provider);
+    expect(form.evidence?.state).toBe('U1');
+    expect(await link(provider, debutant.id, form.linkFingerprint)).toEqual({ ok: true });
+
+    // The next scheduled night resumes, and the observer reads a REAL retained batch as met.
+    const resumed = await night(true);
+    expect(resumed.applied).toBe(true);
+    expect(resumed.sourceCompleteness?.status).toBe('complete');
+    expect(resumed.counters.unresolvedIdentityPlayer).toBe(0);
+    const report = await observe();
+    expect(report.reasons.join('; ')).toContain('1 of 1 CONCLUDED');
+    expect(report.verdict).toBe('MEASURED_CRITERIA_MET');
+    const facts = await readC7Facts(sql, { season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null });
+    expect(Object.keys(facts.batches[0].counters ?? {})).toEqual(expect.arrayContaining([...C7_ERROR_COUNTERS]));
   }, 300_000);
 
   it('I2 (D8 audit shape) — the linked and revoked audit rows store evidence and previous_state as jsonb OBJECTS, not JSON text', async () => {

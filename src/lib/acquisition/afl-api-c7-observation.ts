@@ -19,7 +19,7 @@
  *                          feed's CONCLUDED count exist, or concluded matches lack period scores or
  *                          both sides' player statistics, with clean runs.
  *   FAILED_PROCESSING      a settle batch is not completed, a run counter shows a refusal or failure
- *                          (unresolved identity, build failure, apply failure or refusal, rejection,
+ *                          (unresolved identity or venue, build failure, apply failure or refusal,
  *                          collision, disagreement), derived data did not recompute, AFL Tables
  *                          batches appeared after the cutover, the unit failed, or the counts
  *                          contradict each other.
@@ -29,6 +29,8 @@
  *                          host-side: all are returned in `notMeasured`.
  */
 import type postgres from 'postgres';
+
+import type { AflApiSettleCounters } from './settle-afl-api';
 
 /** The provider's own status string for a finished match (kept verbatim in `seasonFeedStatusCounts`). */
 export const C7_CONCLUDED_STATUS = 'CONCLUDED';
@@ -99,21 +101,24 @@ export type C7Report = {
   notMeasured: string[];
 };
 
-/** Counters that must be zero on the newest completed batch for a clean run. */
+/**
+ * Counters that must be zero on the newest completed batch for a clean run. Bound by type to what the
+ * AFL API settle writes: `num()` reads an absent key as 0, so a name the settle never writes would
+ * pass for ever (AFLDB-ISSUE-332: three AFL Tables names did).
+ */
 export const C7_ERROR_COUNTERS = [
   'unresolvedIdentityPlayer',
   'unresolvedIdentityClub',
-  'unresolvedIdentityVenue',
   'unresolvedIdentityMatch',
   'buildFailures',
   'canonicalApplyFailures',
   'canonicalApplyRefusals',
-  'snapshotRejections',
-  'snapshotUnkeyedRejections',
+  'venueUnmapped',
+  'venueProviderUnmapped',
   'foreignOwnedCollision',
   'sourceDisagreement',
   'manualAuthorityRefusals',
-] as const;
+] as const satisfies readonly (keyof AflApiSettleCounters)[];
 
 const num = (source: Record<string, unknown> | null, key: string): number => {
   const value = source?.[key];
