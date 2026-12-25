@@ -3795,6 +3795,16 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   white-space: normal;
 }
 
+/* AFLDB-ISSUE-438: on a phone the label of a date ("No result yet", "Rescheduled") stands under it, so the pinned cell leaves
+   at least 120px of the table beside it (the ISSUE-394 rule). Its own line, not a permitted break: this design's tables are
+   as wide as their unbroken text (`min-width: max-content`), so a permitted break is never used. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table td[data-ds-col="date"] > [data-fx-schedule-tag] {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
 /* AFLDB-ISSUE-411 (owner decision A, 23 Dec 2026 evening): the club filter on /seasons/[year]/fixtures, a plain GET form
    (the shared FixtureClubFilter, Classic's filter-grid / filter-actions / btn inside) above the round index, and its
    status line. Scoped to ds-fx-filter only. */
