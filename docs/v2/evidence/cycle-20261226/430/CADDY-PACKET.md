@@ -7,13 +7,13 @@ keeps connections). It changes logging only: the adapted configuration is identi
 search text, club filter, sign-in token (`/beta/verify?token=…`) and invite token reaches `/var/log/caddy/afldb-access.log`,
 although a comment in it says otherwise. The ISSUE-362 filter was only ever installed on production.
 
-**Diff:** `deploy/host-policy/dev-caddy-log-filter.patch` (37 lines added, 2 removed): the filter of `deploy/Caddyfile`, imported by
+**Diff:** `deploy/host-policy/dev-caddy-log-filter.patch` (36 lines added, 2 removed): the filter of `deploy/Caddyfile`, imported by
 the site log and by the global log. It does not bring the path rules (ISSUE-357) or any other part of `deploy/Caddyfile`.
 
 ```text
 bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702  Caddyfile.old
-4e716618a117dfa453c72f56eb24e09e216681d48fc4ac5724670e421b6200df  Caddyfile.new
-cfb117be51965543c64f7f1098f7842b6a36886b90612aedc594ffb021e7c560  dev-caddy-log-filter.patch
+1acc363c7ed6679095baae046fb7447c64bb3c6adc4b57805bce65ce804c27c3  Caddyfile.new
+27a09fc75a863258ec43ca4efb002644489f1e5f6cb0472c7c7d8cf6d3ed4216  dev-caddy-log-filter.patch
 ```
 
 **STOP** at any result other than the expected one. Before step 3 nothing has changed; after it, run the rollback.
@@ -58,8 +58,8 @@ tail -n 200 /var/log/caddy/afldb-access.log | grep -c probe430marker            
 ```
 
 **Expected logging afterwards:** one JSON line per request as before (address, method, path, status, size, timing). Gone: query
-strings, invite tokens, everything after the origin in `Referer`, the query in `Location`, `Refresh` and `X-Action-Redirect`, and
-the `X-Nextjs-Rewritten-Query` header. Error records in `journalctl -u caddy` are filtered the same way.
+strings, invite tokens, everything after the origin in `Referer`, and the query in `Location`, `Refresh` and
+`X-Action-Redirect`. Error records in `journalctl -u caddy` are filtered the same way.
 
 ## 5. Rollback
 

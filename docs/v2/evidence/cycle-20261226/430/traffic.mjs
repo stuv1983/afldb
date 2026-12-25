@@ -70,25 +70,25 @@ for (const [name, path] of [
 }
 await browser.close();
 
-// Gate, then return, then page, for each legitimate address.
-for (const [path, want = path] of [
+// Gate, then return, then page, for each legitimate address. Compared as decoded pairs in order: the gate may write a space as + and `flag` as `flag=`.
+for (const [path, want = path, answer = 200] of [
   [FIX], ['/match-search?season=2024&club=richmond&club=carlton&page=2&x=zqmark'], ['/players?q=zqmark&page=3&sort=games&dir=asc'],
   ['/search?q=zqmark%26a%2Bb%23c+d%20e%3D%3F'], ['/search?q=zqmark%20caf%C3%A9%20%F0%9F%8F%89'], ['/search?q=zqmark%25%2520'],
-  ['/advanced-search?club=richmond&club=carlton&empty=&flag&x=zqmark'], ['/search?q=zqmark//evil.example/a'], ['/search?q=zqmark%0D%0AX-Test%3A%201'],
+  ['/match-search?club=richmond&club=carlton&empty=&flag&x=zqmark'], ['/advanced-search?club=richmond&x=zqmark', undefined, 308] /* retired route, redirects to /players */, ['/search?q=zqmark//evil.example/a'], ['/search?q=zqmark%0D%0AX-Test%3A%201'],
   ['/search?q=zqmark;push', '/search?q=zqmark%3Bpush'], ['/players?q=zqmark&token=zqmarkSECRET&page=2', '/players?q=zqmark&page=2'],
   [`/search?q=zqmark${'x'.repeat(1900)}`], [`/search?q=zqmark${'x'.repeat(3000)}`, '/search'],
 ]) {
   const name = path.slice(0, 70);
   const gate = await raw(path); const at = new URL(gate.h.location ?? 'x:none', BASE);
-  check(`gate ${name}`, gate.status === 307 && at.origin === BASE && at.pathname === '/beta' && at.searchParams.get('from') === want && [...at.searchParams.keys()].length === 1 && gate.h['cache-control'] === 'private, no-store',
+  check(`gate ${name}`, gate.status === 307 && at.origin === BASE && at.pathname === '/beta' && decoded(at.searchParams.get('from') ?? '/none') === decoded(want) && [...at.searchParams.keys()].length === 1 && gate.h['cache-control'] === 'private, no-store',
     `${gate.status} ${gate.h.location}`);
   const back = await raw(at.pathname + at.search, { cookie });
-  check('  return', back.status === 307 && rel(back.h.location) === want, `${back.status} ${back.h.location}`);
+  check('  return', back.status === 307 && !rel(back.h.location).startsWith('OFF-SITE') && decoded(back.h.location) === decoded(want), `${back.status} ${back.h.location}`);
   const page = await raw(want, { cookie });
-  eq('  page', page.status, 200);
+  eq('  page', page.status, answer);
 }
 // Hostile request paths: whatever answers, nothing may point off the site or split a header.
-for (const path of ['//evil.example/zqmark', '///evil.example', '/\\evil.example', '/%5Cevil.example', '/%2F%2Fevil.example', '/x/..//evil.example', '/x/%2e%2e//evil.example',
+for (const path of ['//evil.example/a', '///evil.example', '/\\evil.example', '/%5Cevil.example', '/%2F%2Fevil.example', '/x/..//evil.example', '/x/%2e%2e//evil.example',
   '/a%0d%0aLocation:%20https://evil.example', '/%E2%80%A8', '/%zz', '/beta?from=//evil.example', '/beta/?from=//evil.example']) {
   for (const headers of [{}, { cookie }]) {
     const r = await raw(path, headers);

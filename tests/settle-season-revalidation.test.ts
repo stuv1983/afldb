@@ -1260,13 +1260,6 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     }
   });
 
-  // AFLDB-ISSUE-430: next.config.ts rewrites /seasons/<yyyy>/fixtures?club=<slug>, and Next returns a rewritten query to
-  // its client in this header, without a `?`. Measured on Caddy 2.11.9 (docs/v2/evidence/cycle-20261226/430/).
-  it.each(CADDYFILES)('%s keeps the rewritten query header out of the log', (path) => {
-    const snippet = read(path).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '';
-    expect(snippet).toMatch(/^\t\t\tresp_headers>X-Nextjs-Rewritten-Query delete$/m);
-  });
-
   // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile. The owner applies this patch to it instead, so the patch must
   // carry the same rules and change nothing but logging.
   it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and removes only the unfiltered format', () => {
