@@ -1596,6 +1596,19 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
     expect(await byId(NEW)).toMatchObject({ status: 'scheduled', roundCode: '2' });
   });
 
+  it('a cancelled stored game that returns wins over an unstored held game of the same clubs: it is on a page, once', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    await settleFeed(records().map((r) => (r.providerId === R1 ? inStatus('CANCELLED')(r) : r)), { ageHours: 8, ack: ['CANCELLED'] });
+    for (const date of ['2026-05-14', '2026-05-20']) {
+      const feed = mixed((r) => r, unmapped(on(date)(preMatch(round1, NEW))));
+      for (const order of [feed, [...feed].reverse()]) {
+        const o = await settleFeed(order, { ageHours: 7, mode: 'dry-run' });
+        expect(heldCodes(o), date).toEqual([[NEW, 'venue_unresolved']]);
+        expect(o.actions.find((a) => a.providerId === R1)!.kind).toBe('reinstated');
+      }
+    }
+  });
+
   it('a stored game that already has a result: neither the fixture nor the result changes', async () => {
     await settleFeed(records(), { ageHours: 9 });
     const old = (await byId(R1))!;
@@ -1675,6 +1688,11 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
     const refused = await settleFeed(withUnknown(55), { season: 2027, ageHours: 8 });
     expect(refused.refusals.map((r) => r.code)).toEqual(['mass_unknown_values']);
     expect(refused.refusals[0].detail).toMatch(/^55 of the 218 games .*status "TIME_TBC": 27, venue "CD_V_UNKNOWN": 28/);
+    expect(await rows()).toEqual(before);
+    // The same rule when the feed is fine but this database lacks the venues.
+    const nowhere = { registry, identities: { ...identities, venues: new Map([...identities.venues].map(([id, v]) => [id, { ...v, legacyName: `${MARKER}-nowhere` }])) } };
+    const missing = await settleFeed(base(), { season: 2027, ageHours: 8 }, nowhere);
+    expect(missing.refusals.map((r) => r.code)).toEqual(['mass_unknown_values']);
     expect(await rows()).toEqual(before);
     const held = withUnknown(54);
     const ids = held.slice(0, 54).map((m) => m.providerId);
