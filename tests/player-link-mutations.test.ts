@@ -64,6 +64,7 @@ import {
 } from '@/app/admin/player-links/discrepancies/actions';
 import {
   ACCEPTANCE_BUSY,
+  ACCEPTANCE_UNKNOWN,
   ACCEPTANCE_LOCK_TIMEOUT,
   ACCEPTANCE_PREFIX,
   ACCEPTANCE_STATEMENT_TIMEOUT,
@@ -4720,6 +4721,17 @@ print(json.dumps(cases, sort_keys=True, default=list))
     installImportClient(other.tx);
     expect(await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 }))
       .toEqual({ ok: false, error: 'The acceptance could not be recorded: duplicate key value' });
+    // Cycle 26 Dec: a lost connection may have lost only the COMMIT's answer, so the outcome is reported as unknown.
+    for (const code of ['CONNECTION_CLOSED', 'CONNECTION_ENDED', 'CONNECTION_DESTROYED', '57P01', '08006']) {
+      const lost = failing(code, 'connection lost');
+      installImportClient(lost.tx);
+      expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }), code)
+        .toEqual({ ok: false, error: ACCEPTANCE_UNKNOWN });
+    }
+    const refused = failing('CONNECT_TIMEOUT', 'write CONNECT_TIMEOUT');
+    installImportClient(refused.tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }))
+      .toEqual({ ok: false, error: 'The acceptance could not be recorded: write CONNECT_TIMEOUT' });
   });
 
   const form = (fields: Record<string, string>) => {

@@ -183,6 +183,10 @@ export const ACCEPTANCE_LOCK_TIMEOUT = '5s';
 export const ACCEPTANCE_STATEMENT_TIMEOUT = '30s';
 export const ACCEPTANCE_BUSY =
   'Another process (usually an import or the birth-date stage) is updating this record right now. Nothing was changed; try again in a minute.';
+/** The connection died before the server confirmed the COMMIT: the decision may be stored, so never say that it is not. */
+export const ACCEPTANCE_UNKNOWN =
+  'The database connection was lost, so it is not known whether the decision was recorded. '
+  + 'Reload this page and look at the issue before you do anything else.';
 
 /* ------------------------------------------------------------------ *
  * Read model: source-reported games for unlinked DraftGuru people
@@ -1304,6 +1308,9 @@ async function withImportTransaction<T extends { ok: boolean }>(
     // (review RE round 2, R2-I2): a clean, retryable refusal. The transaction rolled back before this runs.
     const code = (error as { code?: unknown } | null)?.code;
     if (code === '55P03' || code === '57014' || code === '40P01') return { ok: false, error: ACCEPTANCE_BUSY };
+    // postgres.js: CONNECTION_CLOSED / _ENDED / _DESTROYED; PostgreSQL: 57P01-57P03, class 08. (CONNECT_TIMEOUT and a
+    // refused connection happen before anything is sent and keep the generic wording.)
+    if (typeof code === 'string' && /^(CONNECTION_|57P0[123]$|08)/.test(code)) return { ok: false, error: ACCEPTANCE_UNKNOWN };
     const message = error instanceof Error ? error.message : String(error);
     return { ok: false, error: `The ${verb} could not be recorded: ${message}` };
   } finally {
