@@ -102,3 +102,12 @@ Both made before the first measured block, from code reading and a validity run 
 - **A1** Arm TE is a copy of the rebuilt template with `ANALYZE` but without the bridge import. The import writes three tables, and
   those writes would themselves wake autovacuum in the copy.
 - **A2** TD is built from the same rebuild as the other T arms: a raw copy is taken first, then the template is left to settle.
+
+Made after block P1 had stopped on a harness fault (a shutdown checkpoint waited more than 60 s for the shared SSD). Two of its four
+arms had run, and I had seen their numbers:
+
+- **A3** The other jobs of this cycle saturate the SSD. In P1 a restore took 116 s (6 s on the idle host on 25 December), and validation
+  tests that write timed out waiting for the disk, in the vacuumed arm too. From now on `fsync` is **on** for restores,
+  rebuilds, the maintenance step and the wait for autovacuum, and **off** while queries and validation files are timed. Arms,
+  metrics, thresholds and N are unchanged.
+- **A4** The partial block P1 is excluded and kept in `results/aborted/`. Block P8 replaces it, so N stays 7.

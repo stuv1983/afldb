@@ -15,6 +15,7 @@ import postgres from 'postgres';
 
 const W = process.env.W!; const ROOT = process.env.AFLDB_V2_PG_ROOT!; const PORT = Number(process.env.AFLDB_V2_PG_PORT);
 const TOOLS = join(process.cwd(), 'docs/v2/evidence/cycle-20261226/436/tools');
+process.env.PGCTLTIMEOUT ??= '900'; // a shutdown checkpoint can wait minutes for the shared SSD
 const PIN = process.env.B436_PIN ?? '';
 const [exp, blockRaw, input] = process.argv.slice(2);
 const OUT = join(W, 'out'); mkdirSync(OUT, { recursive: true });
@@ -44,6 +45,11 @@ async function autovacuum(on: boolean): Promise<void> {
     await s.unsafe(`ALTER SYSTEM SET autovacuum = ${on ? 'on' : 'off'}`); await s`SELECT pg_reload_conf()`;
     if (!on) for (;;) { const [r] = await s`SELECT count(*)::int AS n FROM pg_stat_activity WHERE backend_type IN ('autovacuum worker', 'autovacuum launcher')`; if (r.n === 0) break; await sleep(500); }
   });
+}
+/** A3: off only while queries and the validation files are timed, so that other jobs' disk queue does not decide a result. */
+async function fsync(on: boolean): Promise<void> {
+  await su('postgres', async (s) => { await s.unsafe(`ALTER SYSTEM SET fsync = ${on ? 'on' : 'off'}`); await s`SELECT pg_reload_conf()`; });
+  await sleep(1000);
 }
 /** Poll until no user table is over an autovacuum/autoanalyze threshold and no worker is active, twice in a row. */
 async function settle(db: string, capSec: number): Promise<Record<string, unknown>> {
@@ -131,12 +137,14 @@ function suite(db: string, files: string[]): Record<string, unknown> {
 }
 async function measure(block: number, arm: string, db: string, files: string[]): Promise<void> {
   const seed = block * 1000 + arm.charCodeAt(arm.length - 1);
+  await fsync(false);
   restartCold();
   emit({ ev: 'pass', block, arm, pass: 'cold', heavy: heavy(), items: runPass(db, 'time', seed) });
   for (let i = 1; i <= 5; i++) emit({ ev: 'pass', block, arm, pass: `warm${i}`, heavy: heavy(), items: runPass(db, 'time', seed + i * 100) });
   emit({ ev: 'explain', block, arm, items: runPass(db, 'explain', seed) });
   emit({ ev: 'state', block, arm, ...(await state(db)) });
   emit({ ev: 'suite', block, arm, ...suite(db, files) });
+  await fsync(true);
 }
 /** The runbook's restore command, credentials in the environment only. Two extension-owner messages are the tolerated errors. */
 async function restore(db: string, dump: string): Promise<Record<string, unknown>> {
@@ -220,7 +228,18 @@ async function blockT(block: number, bridge: string): Promise<void> {
   await autovacuum(true);
 }
 
+/** After a failed block: start the cluster if it is down and drop that block's databases. This cluster holds nothing else. */
+async function recover(): Promise<void> {
+  while (ir('list').code !== 0) { if (ir('status').code !== 0) startServer(); else await sleep(5000); }
+  await fsync(true);
+  for (const line of ir('list').out.split('\n')) {
+    const [name, mark] = line.split('\t');
+    if (mark === 'marked' && /^afldb_v2_(rb_)?436/.test(name)) { emit({ ev: 'leftover', name }); drop(name); }
+  }
+}
+
 async function main(): Promise<void> {
+  if (exp !== 'check-p') await recover();
   if (exp === 'p') await blockP(Number(blockRaw), input);
   else if (exp === 't') await blockT(Number(blockRaw), input);
   else if (exp === 'check-p') {
