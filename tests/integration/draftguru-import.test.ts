@@ -562,8 +562,9 @@ describe.skipIf(!canRun)(
       expect(seen?.issue).toEqual({ open: 0, resolution: `linked to player ${player.id} by an administrator` });
     }, 120_000);
 
-    // Cycle 26 Dec: two real sessions. The administrator's transaction has accepted and not yet committed when the real
-    // importer reaches its backlog statement; the importer must wait for it and must not file the issue again.
+    // Cycle 26 Dec: two real sessions. The administrator's transaction has accepted and not yet committed when the
+    // importer's backlog step runs as the --link-only path runs it (no person row locked: nobody's link changed); it must
+    // wait for the decision and must not file the issue again.
     it('does not refile a discrepancy accepted while the importer was running', async () => {
       const [issue] = await sql<{ id: string; key: string; games: number }[]>`
         SELECT d.id::text AS id, d.issue_key AS key, p.reported_games AS games
@@ -589,7 +590,13 @@ describe.skipIf(!canRun)(
           return result;
         });
         await Promise.race([isDecided, decision]);
-        const child = spawn(python, ['tools/rebuild/draftguru/import_draftguru.py', '--quiet'], { cwd: root,
+        const step = [
+          'import os, sys; sys.path[:0] = ["tools/rebuild/draftguru", "tools/migration"]',
+          'import import_draftguru as m, psycopg',
+          'c = psycopg.connect(os.environ["AFLDB_IMPORT_DATABASE_URL"])',
+          'print(m.sync_backlog_issues(c.cursor())["opened"]); c.commit(); c.close()',
+        ].join('\n');
+        const child = spawn(python, ['-c', step], { cwd: root,
           env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
         let output = '';
         child.stdout.on('data', (chunk) => { output += String(chunk); });
@@ -597,7 +604,7 @@ describe.skipIf(!canRun)(
         const exit = new Promise<number | null>((resolve) => { child.on('close', resolve); });
         try {
           let waiting = false;
-          for (let i = 0; i < 1000 && !waiting && child.exitCode === null; i += 1) {
+          for (let i = 0; i < 300 && !waiting && child.exitCode === null; i += 1) {
             const [w] = await sql<{ n: number }[]>`
               SELECT count(*)::int AS n FROM pg_locks l JOIN pg_stat_activity a USING (pid)
                WHERE NOT l.granted AND a.datname = current_database() AND a.usename = 'afldb_import'`;
@@ -611,6 +618,7 @@ describe.skipIf(!canRun)(
         }
         expect(await decision).toMatchObject({ ok: true });
         expect(await exit, output).toBe(0);
+        expect(output.trim()).toBe('0');
         const open = await sql<{ id: string }[]>`
           SELECT id::text AS id FROM data_issues
            WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${issue.key} AND resolved_at IS NULL`;

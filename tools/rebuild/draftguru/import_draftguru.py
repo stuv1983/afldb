@@ -259,8 +259,9 @@ def sync_backlog_issues(cur) -> dict[str, int]:
     """Make the open unlinked_player_with_games issues agree with the matching backlog. Idempotent.
 
     The open issues are locked first: an administrator's acceptance holds the same row lock until it commits, so one made
-    while this import runs is waited for HERE and is then visible to the statement, whose snapshot starts after the
-    wait. Without it the statement still saw the issue open, waited inside its own INSERT and filed it again.
+    while this import runs is waited for HERE and is then visible to the statement, whose snapshot starts after the wait.
+    Without it the --link-only path (which locks only the persons whose link changes) still saw the issue open, waited
+    inside its own INSERT and filed the accepted discrepancy again. The full reload waits earlier, on the person row.
     """
     cur.execute(BACKLOG_ISSUES_LOCK_SQL)
     cur.execute(backlog_issues_sql())
