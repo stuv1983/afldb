@@ -4381,6 +4381,34 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       expect(text, legacy).toContain("AND resolved_at IS NOT NULL\n                  AND NOT coalesce(details ? 'reopened', false)");
     }
     expect(dob).toContain('return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))');
+    // Cycle 26 Dec: the open rows are locked before the resolutions are read, so an acceptance that commits while the
+    // stage runs is never missed (the real race is in tests/integration/dob-enrichment-issues.test.ts).
+    const reconcile = dob.slice(dob.indexOf('def reconcile_disagreement_issues'), dob.indexOf('touched = set(fresh)'));
+    expect(reconcile.indexOf('FOR UPDATE')).toBeGreaterThan(-1);
+    expect(reconcile.indexOf('FOR UPDATE')).toBeLessThan(reconcile.indexOf('resolved_at IS NOT NULL'));
+  });
+
+  it('an acceptance settles its assertions for the date it kept; another resolution, for the detection date', () => {
+    const script = String.raw`
+import json, sys
+sys.path.insert(0, "tools/migration")
+import enrich_birth_dates_afltables as m
+row = {"disputed_by": {m.PASS_KEY: [{"external_id": "p", "asserted": "1990-02-02", "existing_at_detection": "1990-01-01"}, "x"],
+                       "register": [{"external_id": "q", "asserted": "1990-03-03", "existing_at_detection": "1990-01-01"}]}}
+print(json.dumps({
+  "no_acceptance": sorted(m.adjudicated_fingerprints(row)),
+  "same_date": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": "1990-01-01"}})),
+  "moved": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": "1990-01-05"}})),
+  "null_kept": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": None}})),
+  "acceptance_without_date": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"reason": "r"}})),
+  "empty": [sorted(m.adjudicated_fingerprints(d)) for d in (None, {}, [], {"disputed_by": None})],
+}))
+`;
+    const run = spawnSync(resolveTestPython(process.cwd()), ['-c', script], { cwd: process.cwd(), encoding: 'utf8' });
+    expect(run.status, run.stderr).toBe(0);
+    const at = (kept: string) => [['p', '1990-02-02', kept]];
+    expect(JSON.parse(run.stdout)).toEqual({ no_acceptance: at('1990-01-01'), same_date: at('1990-01-01'), moved: at('1990-01-05'),
+      null_kept: at('None'), acceptance_without_date: at('1990-01-01'), empty: [[], [], [], []] });
   });
 
   // AFLDB-ISSUE-426: the register pass's dob_internal_conflict evidence and adjudication rule, evaluated in the real

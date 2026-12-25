@@ -173,6 +173,24 @@ def _fingerprint(a: dict) -> tuple:
     return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))
 
 
+def adjudicated_fingerprints(details: dict | None) -> set[tuple]:
+    """The assertions of this pass that one RESOLVED dob_conflict row settles.
+
+    An acceptance settles "keep this stored date against this assertion": it holds for the date it kept
+    (``details.acceptance.stored_dob``, the date the replay compares too), which differs from the date at first detection
+    when the stored date was corrected while the issue was open. A resolution without one holds for the detection date.
+    """
+    details = details if isinstance(details, dict) else {}
+    acceptance = details.get("acceptance")
+    out = set()
+    for a in (details.get("disputed_by") or {}).get(PASS_KEY) or []:
+        if isinstance(a, dict):
+            if isinstance(acceptance, dict) and "stored_dob" in acceptance:
+                a = {**a, "existing_at_detection": acceptance["stored_dob"]}
+            out.add(_fingerprint(a))
+    return out
+
+
 def _payload(details: dict | None, disputed_by: dict) -> dict:
     payload = dict(details or {})
     payload["version"] = 2
@@ -200,6 +218,14 @@ def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str
     the whole snapshot, so its key is re-derived for every player each run; nothing outside ``disputed_by.<PASS_KEY>``
     is ever changed.
     """
+    # The open rows are locked BEFORE the resolutions are read (as in enrich_birth_dates.py): an acceptance holds the same
+    # row lock until it commits, so one made while this stage runs is either waited for and then read below, or waits for
+    # this stage. Read the other way round, it was missed and its assertion was filed again.
+    cur.execute("""SELECT id, entity_id, details FROM data_issues
+                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NULL
+                    ORDER BY id FOR UPDATE""", (ISSUE_TYPE,))
+    open_rows = {entity_id: (issue_id, details or {}) for issue_id, entity_id, details in cur.fetchall()}
+
     # AFLDB-ISSUE-419/421: a resolved row an administrator REOPENED (``details.reopened``, the audited reversal) is no
     # longer an adjudication; its assertions are open again in the row the reopen filed.
     cur.execute("""SELECT entity_id, details FROM data_issues
@@ -207,14 +233,7 @@ def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str
                       AND NOT coalesce(details ? 'reopened', false)""", (ISSUE_TYPE,))
     adjudicated: dict[int, set[tuple]] = defaultdict(set)
     for entity_id, details in cur.fetchall():
-        for a in ((details or {}).get("disputed_by") or {}).get(PASS_KEY) or []:
-            if isinstance(a, dict):
-                adjudicated[entity_id].add(_fingerprint(a))
-
-    cur.execute("""SELECT id, entity_id, details FROM data_issues
-                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NULL
-                    ORDER BY id FOR UPDATE""", (ISSUE_TYPE,))
-    open_rows = {entity_id: (issue_id, details or {}) for issue_id, entity_id, details in cur.fetchall()}
+        adjudicated[entity_id] |= adjudicated_fingerprints(details)
 
     touched = set(fresh) | {pid for pid, (_i, d) in open_rows.items() if (d.get("disputed_by") or {}).get(PASS_KEY)}
     if not touched:

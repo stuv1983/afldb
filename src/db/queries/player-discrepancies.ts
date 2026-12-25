@@ -53,8 +53,9 @@ export {
  *    and the evidence is left exactly as the writer stored it, so an unchanged re-import files
  *    nothing and a changed `reported_games` opens a new issue (rule 5).
  *  - The birth-date writer never refiles an assertion whose fingerprint (profile path, asserted
- *    date, date held at detection) appears in a RESOLVED row for the player, whatever the
- *    resolution text. Keeping `details.disputed_by` untouched is what makes the acceptance an
+ *    date, stored date) appears in a RESOLVED row for the player, whatever the resolution text. The
+ *    stored date is the one an acceptance kept (`details.acceptance.stored_dob`), else the one held
+ *    at detection. Keeping `details.disputed_by` untouched is what makes the acceptance an
  *    adjudication of exactly the assertions shown; a new date, a new page or a move of the stored
  *    date is a new fingerprint and is filed again.
  *

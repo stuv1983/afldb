@@ -246,6 +246,9 @@ BACKLOG_ISSUES_SQL_PATH = TOOL_DIR / "backlog_issues.sql"
 BACKLOG_ISSUE_TYPE = "unlinked_player_with_games"
 # The one table and issue type the statement writes; the link-only contract pins it beside link_only_write_set().
 BACKLOG_ISSUE_WRITE = {"table": "data_issues", "issue_type": BACKLOG_ISSUE_TYPE}
+BACKLOG_ISSUES_LOCK_SQL = f"""SELECT id FROM data_issues
+ WHERE issue_type = '{BACKLOG_ISSUE_TYPE}' AND resolved_at IS NULL
+ ORDER BY id FOR UPDATE"""
 
 
 def backlog_issues_sql() -> str:
@@ -253,7 +256,13 @@ def backlog_issues_sql() -> str:
 
 
 def sync_backlog_issues(cur) -> dict[str, int]:
-    """Make the open unlinked_player_with_games issues agree with the matching backlog. Idempotent."""
+    """Make the open unlinked_player_with_games issues agree with the matching backlog. Idempotent.
+
+    The open issues are locked first: an administrator's acceptance holds the same row lock until it commits, so one made
+    while this import runs is waited for HERE and is then visible to the statement, whose snapshot starts after the
+    wait. Without it the statement still saw the issue open, waited inside its own INSERT and filed it again.
+    """
+    cur.execute(BACKLOG_ISSUES_LOCK_SQL)
     cur.execute(backlog_issues_sql())
     opened, refreshed, resolved, superseded = cur.fetchone()
     return {"opened": opened, "refreshed": refreshed, "resolved": resolved, "superseded": superseded}
