@@ -1793,9 +1793,37 @@ One fixture never stops the season. A held row keeps its stored fixture unchange
 resolved. When the provider reissues a fixture under a new id, the new row is written only if the feed is proved complete,
 was acquired within 48 hours, and no longer lists the old id. Both fixtures are then kept.
 
-Some holds last all season: for example, a game played before its fixture was confirmed, or a provider id whose home and
-away clubs were reversed (the stored clubs are never rewritten, and there is no control in the app to correct them). Exit 3
-then returns on every run, so look for `New in this run`.
+Some holds last all season: for example, a game played before its fixture was confirmed. Exit 3 then returns on every run,
+so look for `New in this run`.
+
+**Home and away reversed by the provider (AFLDB-ISSUE-437).** When the provider swaps the two clubs on one existing id, the
+settle holds that fixture on every run (`club_identity_changed`, "now names the clubs on other sides"). Its sides, date, time,
+venue and status then go out of date, a later cancellation included. An operator can accept the swap for that one game:
+
+1. Check the provider's own published fixture. It must show the swap. If it does not, stop: the feed may be wrong.
+2. Acquire a fresh snapshot, then run the settle with `--label <snapshot> --dry-run`. The `REVIEW HELD` line of the game
+   prints the flag with its exact value: `--accept-reversed-sides <provider match id>:<feed>`. `<feed>` is the first 12 digits
+   of the snapshot's manifest sha256. Admin > Fixtures shows the same value once that snapshot has been settled.
+3. Run the same dry run again with that flag. Read the `ACCEPTED REVERSED SIDES` line (the game before and after). Under
+   `Actions`, the line of the same id lists every column that changes. It starts with `SIDES_REVERSED`, or with `CONFIRMED`,
+   `REINSTATED`, `POSTPONED` or `CANCELLED` when the feed also changes that. The other lines are ordinary updates.
+4. Run it with `--apply` and the same flag, on the same snapshot, within 48 hours of its acquisition.
+5. Settle later snapshots without the flag. They update the game as usual.
+
+One run accepts one game. For a second game, repeat the steps; the same snapshot can be used. If the provider later swaps the
+clubs back, the game is held again and needs its own acceptance. An older snapshot cannot undo an acceptance.
+
+The run is refused as `reversed_sides_not_accepted` (exit 1, nothing written, for any game) when the value names another feed;
+when the feed is incomplete or older than 48 hours; when the id is not stored or not in the feed; when the feed does not name
+exactly the same two clubs reversed; when the feed would turn a confirmed game back into an unconfirmed one; when the stored
+fixture is void; when the feed lists the game as under way or played; or when AFLDB holds a result that is or could be that
+game (the same id, or the same clubs in its round or on its date).
+In all these cases the stored fixture stays as it is.
+
+If the reversed game would take a place in a round that another fixture holds, it is held like any other (exit 3,
+`REVERSED SIDES NOT APPLIED`) and the rest of the season is settled. The import batch records the accepted id and feed, and the
+old and new values (`validation_result.acknowledged` and `validation_result.acceptedReversal`). It does not record who ran the
+tool. No result or statistic is ever changed.
 
 The window tool `afl-api-fixture-window.ts` is for the first load of a season. It treats any non-zero exit as HALT, so one
 held row in its dry run stops it before the apply, and nothing is written. Run a normal update with the settle directly.

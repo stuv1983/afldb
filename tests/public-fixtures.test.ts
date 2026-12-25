@@ -22,9 +22,9 @@ import {
   POSTPONED_MARKER, RESCHEDULED_MARKER, rescheduleEvidence, scheduledStatusReason, transitionReason,
 } from '@/lib/acquisition/afl-api-fixture-writer';
 import {
-  CLUB_PANEL_LIMIT, DATE_TBC, LOCAL_TIME, TIME_TBC, VENUE_TBC,
-  clubUpcomingPanel, fixtureState, fixturesPath, isUpcomingState, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
-  roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
+  CHECK_DATE, CLUB_PANEL_LIMIT, CLUB_PANEL_PAST_LIMIT, DATE_TBC, LOCAL_TIME, NO_RESULT_YET, TIME_TBC, VENUE_TBC,
+  aflToday, clubPanelCountText, clubUpcomingPanel, fixtureState, fixturesPath, isUpcomingState, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
+  roundAnchor, selectClubPastUndecided, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
 } from '@/lib/fixtures/public';
 
 import {
@@ -676,8 +676,9 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(r.old).toMatchObject({ state: 'unplayed', matchId: null, reason: 'date_not_confirmed' });
     expect(r.old.view.statusText).toBe('Postponed');
     expect(r.new).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
-    // Its date has passed, so the club's panel drops it at once; the two-day rule changes its status word after that.
+    // Its date has passed, so it is no longer upcoming; the club's panel keeps it, marked (AFLDB-ISSUE-438).
     expect(selectClubUpcoming([r.new.publicRow], LIONS, '2027-05-11')).toEqual([]);
+    expect(selectClubPastUndecided([r.new.publicRow], LIONS, '2027-05-11').map((f) => f.scheduleTag)).toEqual([NO_RESULT_YET]);
   });
 
   it('a same-day result proves nothing when the stored dates can be out of date (rev-429 M-1)', () => {
@@ -769,6 +770,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(r).toMatchObject({ state: 'unplayed', reason: null });
     expect(r.view).toMatchObject({ state: 'unresolved', statusText: 'No linked result', resultHref: null });
     expect(selectClubUpcoming([r.publicRow], LIONS, '2027-04-04')).toEqual([]);
+    expect(selectClubPastUndecided([r.publicRow], LIONS, '2027-04-04')).toHaveLength(1);
     expect(read([{ ...f, status: 'cancelled' }], [], '2027-04-04').a.view.state).toBe('cancelled');
   });
 });
@@ -917,6 +919,8 @@ describe('AFLDB-ISSUE-429: generated seasons with stale data never hide or misat
           expect(view.resultHref ?? '', where).not.toMatch(/^\/matches\//);
           expect(selectClubUpcoming([publicRow], fact.homeClubId!, TODAY).length, where)
             .toBe(fact.matchDate === null || fact.matchDate >= TODAY ? 1 : 0);
+          // AFLDB-ISSUE-438: no unplayed game leaves its club's panel because its stored date is out of date.
+          expect(clubUpcomingPanel([publicRow], fact.homeClubId!, TODAY).fixtures, where).toHaveLength(1);
           if (near.length > 0) {
             risky += 1;
             expect(binding.reason, `${where}: flagged for review`).not.toBeNull();
@@ -1003,6 +1007,96 @@ describe('fixture model: the club panel', () => {
     // Owner decision A: the panel links the club's complete season (the fixture page filtered to the club) and every club's.
     expect(panel.seasons).toEqual([{ season: 2027, href: '/seasons/2027/fixtures', clubHref: '/seasons/2027/fixtures?club=carlton' }]);
     expect(clubUpcomingPanel(rows, 99, today).total).toBe(0);
+  });
+});
+
+describe('fixture model: a past date with no result stays in the club panel (AFLDB-ISSUE-438)', () => {
+  const stale = (over: Partial<PublicFixtureRow> = {}) => row({ matchDate: '2027-04-01', fixtureKey: 'stale', ...over });
+  /** The row as the reader hands it over on `day`: `overdue` is the shared evidence rule, not a value of this test. */
+  const on = (day: string, r: PublicFixtureRow = stale()): PublicFixtureRow => ({
+    ...r,
+    identity: fixtureIdentityEvidence([{ ...r, providerMatchId: null }], [], day).get(r.fixtureKey) ?? null,
+  });
+
+  it('on its day it is upcoming; from the day after it reads "No result yet", and "Check date" once the season page says "No linked result"', () => {
+    const seen = ['2027-04-01', '2027-04-02', '2027-04-03', '2027-04-04', '2027-12-31'].map((day) => {
+      const panel = clubUpcomingPanel([on(day)], 1, day);
+      return [day, panel.total, panel.past.total, ...panel.fixtures.map((f) => `${f.dateTextLong} ${f.scheduleTag} / ${f.statusText}`)];
+    });
+    expect(seen).toEqual([
+      ['2027-04-01', 1, 0, 'Thu 1 Apr 2027 null / Scheduled'],
+      ['2027-04-02', 0, 1, 'Thu 1 Apr 2027 No result yet / Scheduled'],
+      ['2027-04-03', 0, 1, 'Thu 1 Apr 2027 No result yet / Scheduled'],
+      ['2027-04-04', 0, 1, 'Thu 1 Apr 2027 Check date / No linked result'],
+      ['2027-12-31', 0, 1, 'Thu 1 Apr 2027 Check date / No linked result'],
+    ]);
+    // The end point: the season's year. An old season leaves nothing behind.
+    expect(clubUpcomingPanel([on('2028-01-01')], 1, '2028-01-01')).toMatchObject({ fixtures: [], total: 0, past: { total: 0, listed: 0 } });
+  });
+
+  it('only an undecided game stays; an uncertain one is undecided and is worded like any other', () => {
+    const day = '2027-04-10';
+    const linked = { byId: 'none', byIdMatchId: null, candidate: null, relatedMatchId: 9, overdue: true } as const;
+    const listed = (over: Partial<PublicFixtureRow>) => clubUpcomingPanel([stale(over)], 1, day).fixtures.map((f) => f.scheduleTag);
+    expect(listed({ identity: { ...linked, uncertain: 'uncertain_other_meeting' } })).toEqual([CHECK_DATE]);
+    expect(listed({ identity: { ...linked, uncertain: 'possible_replacement' } })).toEqual([CHECK_DATE]);
+    expect(listed({ identity: { ...linked, uncertain: 'uncertain_other_meeting', overdue: false } })).toEqual([NO_RESULT_YET]);
+    expect(listed({ rescheduled: true })).toEqual([NO_RESULT_YET]);
+    expect(listed({ confirmation: 'unconfirmed' })).toEqual([NO_RESULT_YET]);
+    expect(listed({ exactCount: 1, exactMatchId: 5 }), 'played').toEqual([]);
+    expect(listed({ exactCount: 2, exactMatchId: 5 }), 'result recorded').toEqual([]);
+    expect(listed({ status: 'cancelled' })).toEqual([]);
+    expect(listed({ status: 'cancelled', abandoned: true })).toEqual([]);
+    expect(listed({ postponed: true }), 'postponed with a past date, as before').toEqual([]);
+    expect(listed({ postponed: true, matchDate: null, matchTime: null })).toEqual(['Postponed']);
+    expect(listed({ homeClubId: 3, awayClubId: 4 }), 'other clubs').toEqual([]);
+  });
+
+  it('the label turns with the season page\'s own status, at every hour, and a late Perth game is never told to check its date', () => {
+    // 8:10 pm in Perth on 1 April is 11:10 pm in Melbourne; it ends after midnight there. Both clocks come from one instant.
+    const perth = stale({ matchTime: '20:10', venueName: 'Perth Stadium', venueState: 'WA' });
+    const seen: string[] = [];
+    for (let at = Date.parse('2027-04-01T00:00:00Z'); at < Date.parse('2027-04-06T00:00:00Z'); at += 3_600_000) {
+      const now = new Date(at);
+      const read = on(now.toISOString().slice(0, 10), perth);
+      const [shown] = clubUpcomingPanel([read], 1, aflToday(now)).fixtures;
+      const season = groupFixtureRounds([read])[0].fixtures[0].statusText;
+      expect(shown.scheduleTag === CHECK_DATE, now.toISOString()).toBe(season === 'No linked result');
+      const line = `${shown.scheduleTag} / ${season}`;
+      if (!seen.at(-1)?.endsWith(line)) seen.push(`${now.toISOString().slice(0, 13)} ${line}`);
+    }
+    expect(seen).toEqual([
+      '2027-04-01T00 null / Scheduled',
+      '2027-04-01T13 No result yet / Scheduled', // midnight in Melbourne, 9 pm in Perth: still being played
+      '2027-04-04T00 Check date / No linked result',
+    ]);
+  });
+
+  it('past dates come last, have their own limit and never take an upcoming fixture\'s place or its count', () => {
+    seq = 0;
+    const past = Array.from({ length: 5 }, (_, i) => row({ matchDate: `2027-04-0${i + 1}`, fixtureKey: `past-${i + 1}` }));
+    const next = Array.from({ length: 9 }, (_, i) => row({ matchDate: `2027-05-0${i + 1}`, fixtureKey: `next-${i + 1}` }));
+    const undated = row({ matchDate: null, matchTime: null, fixtureKey: 'undated' });
+    const panelOf = (rows: PublicFixtureRow[]) => clubUpcomingPanel(rows, 1, '2027-04-20');
+    const full = panelOf([...past, undated, ...next]);
+    expect(full.fixtures.map((f) => f.key)).toEqual([
+      ...next.slice(0, CLUB_PANEL_LIMIT).map((f) => f.fixtureKey), ...past.slice(-CLUB_PANEL_PAST_LIMIT).map((f) => f.fixtureKey)]);
+    expect(clubPanelCountText(full)).toBe('Next 6 of 10 fixtures · 5 past dates with no linked result, latest 3 listed');
+    expect(panelOf([past[0], undated, next[0]]).fixtures.map((f) => f.key)).toEqual(['next-1', 'undated', 'past-1']);
+    expect(clubPanelCountText(panelOf([past[0], next[0]]))).toBe('1 fixture · 1 past date with no linked result');
+    // Alone it still has a panel, with the season's links, and nothing in the count calls it upcoming.
+    const alone = panelOf(past.slice(0, 2));
+    expect(clubPanelCountText(alone)).toBe('2 past dates with no linked result');
+    expect(alone.seasons.map((s) => s.season)).toEqual([2027]);
+    expect(clubPanelCountText(panelOf(next))).toBe('Next 6 of 9 fixtures');
+  });
+
+  it('"today" is the date in Melbourne, across daylight saving and the new year', () => {
+    expect(aflToday(new Date('2027-04-01T12:59:00Z'))).toBe('2027-04-01');
+    expect(aflToday(new Date('2027-04-01T13:00:00Z')), 'AEDT').toBe('2027-04-02');
+    expect(aflToday(new Date('2027-07-01T13:59:00Z'))).toBe('2027-07-01');
+    expect(aflToday(new Date('2027-07-01T14:00:00Z')), 'AEST').toBe('2027-07-02');
+    expect(aflToday(new Date('2027-12-31T13:00:00Z'))).toBe('2028-01-01');
   });
 });
 
@@ -1569,7 +1663,7 @@ describe('/seasons: a fixture season with no season summary is linked in every d
 });
 
 describe('club page upcoming-fixtures panel: Classic and the three designs print the same rows', () => {
-  async function renderPanel(design: string, build?: () => PublicFixtureRow[]): Promise<HNode> {
+  async function renderPanel(design: string, build?: () => PublicFixtureRow[], today = '2027-03-01'): Promise<HNode> {
     seq = 0;
     const rows = build ? build() : [
       row({ matchDate: '2027-03-19', homeClubId: 5, homeClubSlug: 'sydney', homeClubName: 'Sydney', awayClubId: 1,
@@ -1577,7 +1671,7 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       row({ matchDate: '2027-03-12', venueState: 'VIC' }),
       row({ matchDate: null, matchTime: null, venueSlug: null, venueName: null, confirmation: 'unconfirmed' }),
     ];
-    const panel = clubUpcomingPanel(rows, 1, '2027-03-01');
+    const panel = clubUpcomingPanel(rows, 1, today);
     const props = { panel, clubName: 'Carlton' };
     const modules = {
       classic: async () => (await import('@/components/ClubUpcomingFixtures')).ClubUpcomingFixtures,
@@ -1630,6 +1724,19 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
     });
   }
 
+  for (const design of ['classic', ...DESIGNS] as const) {
+    it(`${design}: a past date with no result is marked in words, after the upcoming games (AFLDB-ISSUE-438)`, async () => {
+      const overdue = { byId: 'none', byIdMatchId: null, candidate: null, uncertain: null, relatedMatchId: null, overdue: true } as const;
+      const root = await renderPanel(design, () => d4115().map((r) => (r.matchDate === '2027-03-20' ? { ...r, identity: overdue } : r)), '2027-04-05');
+      const { order, cells } = design === 'classic' ? classicCells(root, 'club-upcoming') : designCells(root, 'club-upcoming-fixtures');
+      expect(order).toEqual(['fx-002', 'fx-003', 'fx-001']);
+      expect(cells['fx-003'].date).toBe('Sat 20 Mar 2027 · Check date');
+      expect(cells['fx-001'].date).toBe('Sat 3 Apr 2027 · No result yet');
+      expect(cells['fx-002'].date).toBe(`${DATE_TBC} · Postponed`);
+      expect(clean(textOf(root))).toContain('1 fixture · 2 past dates with no linked result');
+    });
+  }
+
   // Cycle 23 Dec 2026, measured at 390 px on production builds: the ISSUE-394 phone rule wraps a pinned first cell
   // between words, so the panel's date stood on four lines in Stats Desk and Club Archive. The panel carries a
   // `ds-fx-panel` hook and each design keeps the date on one line inside it.
@@ -1643,6 +1750,28 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
       expect(css).toContain(`${prefix} .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
         + 'td[data-ds-col="date"]:nth-child(1) {\n  white-space: nowrap;\n}');
+    });
+  }
+
+  // AFLDB-ISSUE-438: with a label the cell may break before it (never inside the date or the label), or the pinned column
+  // covers most of a phone's table. Measured at 390 and 320 px on production builds of the three designs that pin it.
+  for (const design of ['footy-record', 'stats-desk', 'club-archive'] as const) {
+    it(`${design}: a labelled date in the panel keeps its label off its line on a phone`, async () => {
+      const hook = findAll(await renderPanel(design, () => d4115(), '2027-04-05'), (n) => (n.attrs.class ?? '').split(/\s+/).includes('ds-fx-panel'));
+      expect(hook, 'the rule needs its hook in the markup').toHaveLength(1);
+      expect(findAll(hook[0], (n) => n.tag === 'td' && n.attrs['data-ds-col'] === 'date').length).toBe(3);
+      const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
+      if (design === 'footy-record') {
+        // Its tables are as wide as their unbroken text, so a permitted break is never used: the label gets its own line.
+        expect(css).toContain('  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] .ds-fx-panel '
+          + '[data-ds-scroll] .ds-table td[data-ds-col="date"] > [data-fx-schedule-tag] {\n    display: block;\n    white-space: nowrap;\n  }');
+        expect(findAll(hook[0], (n) => n.attrs['data-fx-schedule-tag'] !== undefined).length, 'the mark is in the panel').toBeGreaterThan(0);
+        return;
+      }
+      const labelled = `.site-design.ds-root.ds-${design}[data-site-design="${design}"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
+        + 'td[data-ds-col="date"]:nth-child(1):has([data-fx-schedule-tag])';
+      expect(css).toContain(`${labelled} {\n  white-space: normal;\n}`);
+      expect(css).toContain(`${labelled} > * {\n  white-space: nowrap;\n}`);
     });
   }
 });

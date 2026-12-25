@@ -126,7 +126,8 @@ export type FixtureView = {
   state: FixtureState;
   statusText: string;
   /**
-   * "Postponed" or "Rescheduled" for a fixture in that state, else null. Lists with no status column (the club panel)
+   * "Postponed" or "Rescheduled" for a fixture in that state, else null; the club panel puts "No result yet" or "Check date" on
+   * a game whose stored date has passed (AFLDB-ISSUE-438). Lists with no status column (the club panel)
    * print it beside the date so the indicator is never lost.
    */
   scheduleTag: string | null;
@@ -464,23 +465,22 @@ export type ClubUpcomingFixture = FixtureView & {
   homeOrAway: 'Home' | 'Away';
 };
 
-/**
- * A club's upcoming fixtures: the rows naming the club in an upcoming state ({@link isUpcomingState}: scheduled,
- * unconfirmed, postponed or rescheduled) and not played (by the
- * same §18 resolution), dated today or later, or undated in the current season or a later one. Ordered by date and
- * time, undated last (by season, then round). `todayUtc` is the caller's `YYYY-MM-DD`; a UTC date is used so a
- * fixture is never dropped before its venue-local day has ended anywhere in Australia (UTC is behind every
- * Australian zone), at the cost of keeping it until the next UTC day.
- */
-export function selectClubUpcoming(
-  rows: readonly PublicFixtureRow[], clubId: number, todayUtc: string,
+/** The calendar date in Melbourne (`YYYY-MM-DD`): the AFL's own day, by which the club panel calls a stored date past. */
+export function aflToday(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)!.value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+/** The club's rows that pass `keep`, in panel order, as the panel prints them. */
+function clubFixtures(
+  rows: readonly PublicFixtureRow[], clubId: number, keep: (row: PublicFixtureRow) => boolean,
 ): ClubUpcomingFixture[] {
-  const todayYear = Number(todayUtc.slice(0, 4));
   const kept = rows
     .map((row, index) => ({ row, index }))
-    .filter(({ row }) => row.homeClubId === clubId || row.awayClubId === clubId)
-    .filter(({ row }) => isUpcomingState(fixtureState(row).state))
-    .filter(({ row }) => (row.matchDate === null ? row.season >= todayYear : row.matchDate >= todayUtc));
+    .filter(({ row }) => (row.homeClubId === clubId || row.awayClubId === clubId) && keep(row));
   kept.sort((x, y) => {
     const a = x.row;
     const b = y.row;
@@ -498,27 +498,79 @@ export function selectClubUpcoming(
   });
 }
 
-/** The most rows the club panel lists; the rest are one link away on the season fixture page. */
+/**
+ * A club's upcoming fixtures: the rows naming the club in an upcoming state ({@link isUpcomingState}: scheduled,
+ * unconfirmed, postponed or rescheduled) and not played (by the same §18 resolution), dated today or later, or undated in
+ * the current season or a later one. Ordered by date and time, undated last (by season, then round). `today` is the
+ * caller's `YYYY-MM-DD` ({@link aflToday}).
+ */
+export function selectClubUpcoming(
+  rows: readonly PublicFixtureRow[], clubId: number, today: string,
+): ClubUpcomingFixture[] {
+  const year = Number(today.slice(0, 4));
+  return clubFixtures(rows, clubId, (row) => (
+    isUpcomingState(fixtureState(row).state) && (row.matchDate === null ? row.season >= year : row.matchDate >= today)));
+}
+
+/** The words beside a stored date that has passed with no result (AFLDB-ISSUE-438): first this, while one may be on its way... */
+export const NO_RESULT_YET = 'No result yet';
+/** ...then this, once the season page reads "No linked result" (owner, 25 Dec 2026). */
+export const CHECK_DATE = 'Check date';
+
+/**
+ * A club's undecided games whose stored date has passed (AFLDB-ISSUE-438): either the result is not recorded yet or the
+ * stored date is out of date, and nothing stored says which. They stay in the panel from the day after the stored date
+ * until a result is linked, the date changes or the season's year ends, so an old season leaves none. The mark is
+ * {@link NO_RESULT_YET}, and {@link CHECK_DATE} once the state is `unresolved`: the season page's own state, from the same
+ * `overdue` evidence on its UTC clock, so the two cannot place a game in different stages. Only leaving the upcoming list
+ * goes by `today`. A game an operator sees as uncertain is one of them, with the same words: the reason is not public. Played,
+ * result-recorded, cancelled and postponed fixtures are never here. "Rescheduled" gives way to the mark, because the
+ * date it vouched for has passed.
+ */
+export function selectClubPastUndecided(
+  rows: readonly PublicFixtureRow[], clubId: number, today: string,
+): ClubUpcomingFixture[] {
+  return clubFixtures(rows, clubId, (row) => {
+    const { state } = fixtureState(row);
+    return row.matchDate !== null && row.matchDate < today && row.season === Number(today.slice(0, 4))
+      && !row.postponed && (state === 'unresolved' || isUpcomingState(state));
+  }).map((fixture) => ({ ...fixture, scheduleTag: fixture.state === 'unresolved' ? CHECK_DATE : NO_RESULT_YET }));
+}
+
+/** The most upcoming rows the club panel lists; the rest are one link away on the season fixture page. */
 export const CLUB_PANEL_LIMIT = 6;
+/** The most past-dated rows, the latest dates. A limit of their own, so they never take an upcoming fixture's place. */
+export const CLUB_PANEL_PAST_LIMIT = 3;
 
 /** The club panel's data, as the club page hands it to Classic and every design. */
 export type ClubUpcomingPanel = {
+  /** The upcoming fixtures, then the past-dated undecided ones (AFLDB-ISSUE-438). */
   fixtures: ClubUpcomingFixture[];
+  /** Every upcoming fixture, listed or not. */
   total: number;
+  /** The past-dated undecided fixtures: how many there are, and how many are listed. */
+  past: { total: number; listed: number };
   /**
-   * Each season the upcoming fixtures belong to, with its fixture page (`href`) and that page filtered to this club
+   * Each season the listed fixtures belong to, with its fixture page (`href`) and that page filtered to this club
    * (`clubHref`, owner decision A: the panel links the club's complete season fixture).
    */
   seasons: { season: number; href: string; clubHref: string | null }[];
 };
 
-export function clubUpcomingPanel(rows: readonly PublicFixtureRow[], clubId: number, todayUtc: string): ClubUpcomingPanel {
-  const all = selectClubUpcoming(rows, clubId, todayUtc);
+export function clubUpcomingPanel(rows: readonly PublicFixtureRow[], clubId: number, today: string): ClubUpcomingPanel {
+  const all = selectClubUpcoming(rows, clubId, today);
+  const past = selectClubPastUndecided(rows, clubId, today);
+  const pastListed = past.slice(-CLUB_PANEL_PAST_LIMIT);
   const own = rows.find((r) => r.homeClubId === clubId || r.awayClubId === clubId);
   const clubSlug = own === undefined ? null : own.homeClubId === clubId ? own.homeClubSlug : own.awayClubSlug;
-  const seasons = [...new Set(all.map((f) => f.season))].sort((a, b) => a - b)
+  const seasons = [...new Set([...all, ...past].map((f) => f.season))].sort((a, b) => a - b)
     .map((season) => ({ season, href: fixturesPath(season), clubHref: clubSlug === null ? null : fixturesPath(season, clubSlug) }));
-  return { fixtures: all.slice(0, CLUB_PANEL_LIMIT), total: all.length, seasons };
+  return {
+    fixtures: [...all.slice(0, CLUB_PANEL_LIMIT), ...pastListed],
+    total: all.length,
+    past: { total: past.length, listed: pastListed.length },
+    seasons,
+  };
 }
 
 /** The display name of a side: the club's name, or the provider's label verbatim. */
@@ -532,9 +584,16 @@ export function formatRecordedDate(value: string | null): string | null {
   return parts ? `${parts.d} ${MONTHS[parts.m - 1]} ${parts.y}` : null;
 }
 
-/** The club panel's count line: "3 fixtures", or "Next 6 of 23 fixtures" when the list is capped. */
+/**
+ * The club panel's count line: "3 fixtures", or "Next 6 of 23 fixtures" when the list is capped. Past-dated games are
+ * counted apart and never as upcoming: "3 fixtures · 1 past date with no linked result" (AFLDB-ISSUE-438).
+ */
 export function clubPanelCountText(panel: ClubUpcomingPanel): string {
-  return panel.total > panel.fixtures.length
-    ? `Next ${panel.fixtures.length} of ${panel.total} fixtures`
-    : fixtureCountText(panel.total);
+  const { total, past } = panel;
+  const listed = panel.fixtures.length - past.listed;
+  const upcoming = total > listed ? `Next ${listed} of ${total} fixtures` : fixtureCountText(total);
+  if (past.total === 0) return upcoming;
+  const dates = `${past.total} past ${past.total === 1 ? 'date' : 'dates'} with no linked result`;
+  const checks = past.total > past.listed ? `${dates}, latest ${past.listed} listed` : dates;
+  return total === 0 ? checks : `${upcoming} · ${checks}`;
 }
