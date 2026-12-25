@@ -90,7 +90,7 @@ export function AflApiSettleUnitsPanel({
       ) : units === null ? (
         <p className="muted">Unit status is not available.</p>
       ) : (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="AFL API scheduled settles">
           <table>
             <thead>
               <tr>

@@ -128,7 +128,7 @@ export default async function AfterTheSirenDetailPage(
 
       <section className="section">
         <h2>The kick</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="The kick">
           <table>
             <tbody>
               <tr>

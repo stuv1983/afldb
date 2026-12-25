@@ -149,7 +149,7 @@ export default async function AflwPlayerPage({
     node: (
       <section className="section">
         <CollapsibleTable title="Career totals">
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Career totals">
             <table>
               <caption>
                 Every AFLW season records the same statistics, so nothing in this
@@ -201,7 +201,7 @@ export default async function AflwPlayerPage({
           title="Playing record"
           note={`${player.seasonsPlayed} seasons · ${player.clubsPlayed} clubs`}
         >
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Playing record">
             <table>
               <thead>
                 <tr>

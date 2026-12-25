@@ -297,7 +297,7 @@ export default async function PlayerDiscrepanciesPage(
         {confirmed.rows.length === 0 ? (
           <div className="empty"><p>No confirmed-unlinked DraftGuru identities.</p></div>
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Confirmed-unlinked identities">
             <table>
               <thead>
                 <tr>

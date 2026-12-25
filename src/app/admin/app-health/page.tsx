@@ -121,7 +121,7 @@ export default async function AppHealthPage({
 
       <section className="section">
         <h2>Overview</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Events by type">
           <table>
             <thead>
               <tr>
@@ -160,7 +160,7 @@ export default async function AppHealthPage({
             A hydration rate that changes between builds is a far stronger signal than another
             hypothesis — bisect from there rather than re-investigating from scratch.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Events by build">
             <table>
               <thead>
                 <tr>
@@ -186,7 +186,7 @@ export default async function AppHealthPage({
       {recent.length > 0 && (
         <section className="section">
           <CollapsibleTable title={`Recent events (${recent.length})`}>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Recent events">
               <table>
                 <thead>
                   <tr>

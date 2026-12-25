@@ -85,7 +85,7 @@ export function ColemanPublicationsTable({ publications }: { publications: reado
     );
   }
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Published Coleman results">
       <table>
         <caption className="visually-hidden">Current Coleman publications, newest season first</caption>
         <thead>
@@ -178,7 +178,7 @@ export function ColemanComparisonResult({ comparison }: { comparison: ColemanCom
           {derivation.winners.length === 0 && (
             <p className="muted">No winner: the top total is below the contract&apos;s minimum, which is a reported outcome, not an error.</p>
           )}
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Derived winners">
             <table>
               <thead>
                 <tr>
@@ -203,7 +203,7 @@ export function ColemanComparisonResult({ comparison }: { comparison: ColemanCom
             </table>
           </div>
           <h4>Leaderboard (top {derivation.leaderboardTop.length} of {derivation.leaderboardSize})</h4>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Derived leaderboard">
             <table>
               <thead>
                 <tr>

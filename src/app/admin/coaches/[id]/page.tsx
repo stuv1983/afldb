@@ -75,7 +75,7 @@ export default async function CoachAdminDetailPage(
 
       <section className="section">
         <h2>Identity &amp; provenance</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Identity and provenance">
           <table>
             <tbody>
               <tr>

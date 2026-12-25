@@ -102,7 +102,7 @@ export default async function FirstKickGoalDetailPage(
 
       <section className="section">
         <h2>Recorded detail</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Recorded detail">
           <table>
             <tbody>
               <tr>

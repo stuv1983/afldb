@@ -159,7 +159,7 @@ export function BrownlowStagingView({ staging }: { staging: BrownlowStagingEvide
       {mapping.state === 'derived' && (
         <details>
           <summary>Inspect the {mapping.entries.length} mapped teams</summary>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Club mapping">
             <table>
               <thead>
                 <tr>
@@ -187,7 +187,7 @@ export function BrownlowStagingView({ staging }: { staging: BrownlowStagingEvide
         </details>
       )}
       {mapping.state === 'refused' && (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Club mapping findings">
           <table>
             <thead>
               <tr>
@@ -278,7 +278,7 @@ export function BrownlowReportView({
 
       <section className="section" id="brownlow-comparisons" aria-labelledby="brownlow-comparisons-heading">
         <h2 id="brownlow-comparisons-heading">Comparisons</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Comparisons">
           <table>
             <thead>
               <tr>
@@ -320,7 +320,7 @@ export function BrownlowReportView({
         ) : (
           <details>
             <summary>Inspect {report.findings.length} diagnostic findings</summary>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Findings">
               <table>
                 <thead>
                   <tr>
@@ -364,7 +364,7 @@ export function BrownlowReportView({
         {report.rawVotes.topVoteGetters.length === 0 ? (
           <p className="muted">No vote totals could be formed.</p>
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Raw vote totals">
             <table>
               <thead>
                 <tr>

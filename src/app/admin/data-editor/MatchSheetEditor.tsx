@@ -157,7 +157,7 @@ function DurableDecisionsPanel({
             // V-257-01: below 640px the rows read as cards (the shared `.responsive-table`
             // toggle), so "Return to source" never sits in a sideways-scrolling table.
             <div className="responsive-table">
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Durable Match Sheet decisions">
                 <table>
                   <thead>
                     <tr>

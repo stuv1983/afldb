@@ -248,7 +248,7 @@ export function ProposalHistoryView({ history }: { history: ProposalHistory }) {
       {history.decisions.length === 0 ? (
         <p className="muted">No decisions recorded.</p>
       ) : (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Decisions">
           <table>
             <thead>
               <tr>

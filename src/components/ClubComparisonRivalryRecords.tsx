@@ -185,7 +185,7 @@ export function ClubComparisonRivalryRecords({
         {decades.length === 0 ? (
           <p className="empty">There is no meeting to break down by decade.</p>
         ) : (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Rivalry by decade">
             <table>
               <caption>{aName} versus {bName}, decade by decade</caption>
               <thead>

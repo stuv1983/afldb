@@ -104,7 +104,7 @@ export default async function AflApiProviderDetailPage(
 
       <section className="section">
         <h2>Per observed match</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Per observed match">
           <table>
             <thead>
               <tr><th scope="col">Match</th><th scope="col">Season</th><th scope="col">Canonical match</th></tr>
@@ -134,7 +134,7 @@ export default async function AflApiProviderDetailPage(
               Disposition: <strong>{evidence.classification.disposition}</strong>
               {evidence.classification.reason && <> — {evidence.classification.reason}</>}
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Bridge-rule recomputation">
               <table>
                 <thead><tr><th scope="col">Match</th><th scope="col">Candidate player</th><th scope="col">Agreeing stats</th></tr></thead>
                 <tbody>
@@ -213,7 +213,7 @@ export default async function AflApiProviderDetailPage(
       {history.length > 0 && (
         <section className="section">
           <h2>Adjudication history</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Adjudication history">
             <table>
               <thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Player</th><th scope="col">Admin</th><th scope="col">Note</th></tr></thead>
               <tbody>

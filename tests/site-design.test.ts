@@ -5187,6 +5187,23 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const [selector, d] of Object.entries(rules)) expect(d.opacity, selector).toBeUndefined();
   });
 
+  it('ISSUE-406 (cycle 26 Dec 2026, G4e, SC 2.1.1): a table in a sideways scroller that holds no control is itself a named Tab stop', () => {
+    // Not wide enough to scroll at 320 px, or repeated once per audit entry.
+    const narrow = new Set(['src/components/CoachCareerRecord.tsx', 'src/components/CoachHeadToHead.tsx', 'src/app/admin/audit/ValueDiff.tsx']);
+    const wrap = '<div className="table-wrap">';
+    const missing: string[] = [];
+    for (const file of [...sdListFiles('src/app'), ...sdListFiles('src/components').filter((f) => !f.includes('/site-design/'))].filter((f) => f.endsWith('.tsx') && !narrow.has(f))) {
+      const source = sdRead(file);
+      for (let at = source.indexOf(wrap); at >= 0; at = source.indexOf(wrap, at + 1)) {
+        const table = source.slice(at + wrap.length, source.indexOf('</table>', at));
+        if (table.includes('className="table-wrap"') || !table.includes('<table')) continue;
+        // a component (a link, a form control, a sortable table) may take focus itself; only a table with none is certain not to
+        if (!/<(?:a|button|input|select|textarea|summary|[A-Z]\w*)\b/.test(table.replace(/<Fragment\b/g, ''))) missing.push(`${file}:${source.slice(0, at).split('\n').length}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('ISSUE-406 (cycle 26 Dec 2026, G2): the suggestion chosen with the arrow keys has a --focus outline, not a fill alone, in the search box and the player picker', () => {
     for (const file of ['src/components/SearchBox.tsx', 'src/components/PlayerPicker.tsx']) {
       expect(sdRead(file), file).toMatch(/outline: (?:active === i|i === active) \? '2px solid var\(--focus\)' : undefined,\s+outlineOffset: '-2px',/);
