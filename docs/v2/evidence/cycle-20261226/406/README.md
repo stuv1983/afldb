@@ -33,5 +33,9 @@ Owner instruction 26 Dec 2026, section 9. Base `95ccc05f`. Isolated production b
 positioned, and `.table-wrap` did not contain it. `.table-wrap` gets `position: relative`. Target viewports 320, 390 and 1440;
 `/brownlow/2025` returns to the base build's width; nothing else is meant to look different. Reference: the base build.
 
+**Amendment G4b-SD (declared before its code was drafted; found by the Stats Desk sweep).** Stats Desk draws its own
+after-the-siren tables and has the G4b fault: its player names there become 24 px high targets too. Viewports 390 and 1440; the
+same two tables; the name line is about 3 px taller. Reference: G4b.
+
 Not rendered, so no visual declaration is needed: `role="alert"` / `role="status"` on form results that lack them, `scope="col"` on
 header cells that lack it.
