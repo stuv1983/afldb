@@ -15,23 +15,23 @@ commit.
 
 ## [Unreleased]
 
-### Long club pages no longer freeze Firefox in the three designs that are not live (ISSUE-435) (25 December 2026; PR #152, merge `a654b383`; not on DEV or production)
+### Long club pages no longer freeze Firefox in the three designs that are not live (ISSUE-435) (25 December 2026; PR #152, merge `a654b383`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
 
 - Footy Record, Stats Desk and Club Archive load a long club page in Firefox in about 2 to 6 seconds instead of more than a minute. Classic never had the fault.
 - The look is unchanged, except for tables with headings and no rows in Stats Desk and Club Archive (the goal leaders and ladder of a season with no matches), where two or three heading cells are styled differently.
 - `npm run test:a11y` now also needs Playwright's Firefox.
 
-### An operator can accept a home and away swap for one fixture (ISSUE-437) (25 December 2026; PR #151, merge `2b943150`; not on DEV or production)
+### An operator can accept a home and away swap for one fixture (ISSUE-437) (25 December 2026; PR #151, merge `2b943150`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
 
 - The AFL API fixture settle has `--accept-reversed-sides <provider match id>:<feed>`. It updates one stored fixture whose home and away clubs the provider swapped, from one complete snapshot not older than 48 hours, and records the old and new values. Before, the game was held for the rest of the season.
 - It refuses a game that has, or could have, a result. The import batch does not record who ran the tool.
 
-### A club page keeps an unplayed game whose date has passed (ISSUE-438) (25 December 2026; PR #150, merge `c2b07b70`; not on DEV or production)
+### A club page keeps an unplayed game whose date has passed (ISSUE-438) (25 December 2026; PR #150, merge `c2b07b70`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
 
 - The upcoming panel lists such a game after the upcoming ones, marked "No result yet" and from the third day "Check date", until a result is linked, the date changes or the season's year ends. At most three are listed.
 - Known limitations: the club page is cached for up to 24 hours, so either label can still show after the result is stored. Until ISSUE-432 a withdrawn or replaced game can read "Check date".
 
-### One faulty fixture no longer stops the season's fixture settle (ISSUE-433) (25 December 2026; PR #149, merge `e79a660d`; not on DEV or production)
+### One faulty fixture no longer stops the season's fixture settle (ISSUE-433) (25 December 2026; PR #149, merge `e79a660d`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
 
 - The AFL API fixture settle holds back a fixture that clashes with a stored one, settles the rest, exits 3 and lists the fixture in Admin > Fixtures. Before, one clash refused the whole season.
 - A game reissued under a new provider id is stored beside the old one only when a complete feed, acquired within 48 hours, no longer lists the old id. No stored fixture is deleted, cancelled or overwritten.
