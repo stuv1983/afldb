@@ -1149,13 +1149,13 @@ describe('an operator accepts reversed home and away clubs for one game (AFLDB-I
   const others = async (id = R1) => (await rows()).filter((r) => r.sourceRecordId !== id);
   const batchOf = async (id: string) => (await owner<{ v: Json }[]>`SELECT validation_result AS v FROM import_batches WHERE id = ${id}`)[0].v;
   const clubsOf = (r: Json) => [r.home, r.away].map((s) => clubIds[teamIds.indexOf(s.team.providerId)]);
-  async function withResult(facts: { round: string; date: string; providerId?: string; other?: boolean }, body: () => Promise<void>): Promise<void> {
+  async function withResult(facts: { round: string; date: string; providerId?: string; season?: number }, body: () => Promise<void>): Promise<void> {
     const [home, away] = clubsOf(round1);
     const type = facts.round === 'GF' ? 'grand_final' : 'home_and_away';
     await owner`
       INSERT INTO matches (match_key, season, round_code, round_number, round_type, is_final, match_date, venue_raw, home_club_id, away_club_id,
                            home_score, away_score, result, winner_club_id, margin, attendance_status, source_id, source_record_id)
-      VALUES (${`${MARKER}-437`}, ${SEASON}, ${facts.round}, ${facts.round === 'GF' ? null : Number(facts.round)}, ${type}::round_type, ${facts.round === 'GF'},
+      VALUES (${`${MARKER}-437`}, ${facts.season ?? SEASON}, ${facts.round}, ${facts.round === 'GF' ? null : Number(facts.round)}, ${type}::round_type, ${facts.round === 'GF'},
               ${facts.date}, ${`${MARKER} Venue`}, ${home}, ${away}, 80, 70, 'home_win'::match_result, ${home}, 10, 'not_collected'::coverage_status,
               ${facts.providerId === undefined ? null : owner`(SELECT id FROM sources WHERE key = 'afl_api')`}, ${facts.providerId ?? null})`;
     try { await body(); } finally { await owner`DELETE FROM matches WHERE match_key = ${`${MARKER}-437`}`; }
@@ -1311,6 +1311,30 @@ describe('an operator accepts reversed home and away clubs for one game (AFLDB-I
     await withResult({ round: '20', date: '2026-08-01' }, async () => {
       expect((await accept(reversedFeed(), R1, { ageHours: 8 })).status).toBe('applied');
     });
+  });
+
+  it('a reversed game that also moves round is checked in its stored and its new round, in its own season only (rev-437 L-1)', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const stored = await rows();
+    const own = (await byId(R1))!;
+    const next = clone(feed2026.find((m) => m.round?.roundNumber === 6)!.round);
+    const moved = () => withR1((r) => ({ ...at('2026-06-14')(swapped(r)), round: next }));
+    const newRound = stageOf(moved()).scheduled.find((p) => p.identity.sourceRecordId === R1)!.round.roundCode;
+    expect(newRound).not.toBe(own.roundCode);
+    // The result is on neither the stored nor the new date, so only its round can stop the acceptance.
+    for (const round of [own.roundCode, newRound]) {
+      await withResult({ round, date: '2026-08-01' }, async () => {
+        const o = await accept(moved(), R1, { ageHours: 8 });
+        expect(codes(o), `a result in round ${round}`).toEqual(['reversed_sides_not_accepted']);
+        expect(o.refusals[0].detail).toMatch(/holds a result/);
+        expect(await rows()).toEqual(stored);
+      });
+    }
+    // The same clubs in the same round of another season are another game.
+    await withResult({ round: newRound, date: '2025-08-01', season: SEASON - 1 }, async () => {
+      expect((await accept(moved(), R1, { ageHours: 8 })).status).toBe('applied');
+    });
+    expect(await byId(R1)).toMatchObject({ roundCode: newRound, matchDate: '2026-06-14', homeClubId: own.awayClubId, awayClubId: own.homeClubId });
   });
 
   it('accepts a reversed postponement and a reversed cancellation with their own lifecycle rules', async () => {
