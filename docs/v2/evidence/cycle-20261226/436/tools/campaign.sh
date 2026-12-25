@@ -6,6 +6,7 @@ for b in "$@"; do
   case $b in
     p*) useP; export B436_PIN=10,11; $W/../heavy.sh 436:$b -- node --import tsx $T/bench.ts p $n $DUMP ;;
     t*) useT; unset B436_PIN; $W/../heavy.sh 436:$b -- node --import tsx $T/bench.ts t $n $W/bridge/child-$n.json ;;
+    w*) useT; unset B436_PIN; $W/../heavy.sh 436:$b -- node --import tsx $T/bench.ts w $n $W/bridge/child-$n.json ;;
   esac > $W/out/$b.console 2>&1
   echo "$(date -u +%FT%TZ) $b rc=$?" >> $W/out/campaign.log
 done

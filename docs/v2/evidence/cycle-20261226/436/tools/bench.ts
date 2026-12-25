@@ -239,14 +239,40 @@ async function recover(): Promise<void> {
   }
 }
 
+/** Exploratory, outside the decision rule: a rebuild that autovacuum never touched, the worst case of the copy race. */
+async function blockW(block: number, bridge: string): Promise<void> {
+  const rb = `afldb_v2_rb_436w${block}_test`; const db = (x: string) => `afldb_v2_436w${block}${x}_test`;
+  const PY = process.env.AFLDB_PYTHON!; const order = shuffled(['TA0', 'TA', 'TC'], block);
+  emit({ ev: 'block', block, exp: 'w', order, heavy: heavy() });
+  await autovacuum(false);
+  must(ir('create-db', rb), 'create rb');
+  const rebuild = ir('run', rb, '--', 'node', 'node_modules/tsx/dist/cli.mjs', 'tools/db/rebuild-test.ts', '--target', 'isolated', '--acknowledge-destroy', rb);
+  must(rebuild, 'rebuild');
+  emit({ ev: 'rebuild', block, ms: rebuild.ms, passed: /AFLDB-FINAL-VALIDATION PASSED: \d+ checks/.exec(rebuild.out)?.[0] ?? null });
+  emit({ ev: 'state', block, arm: 'template-at-end', ...(await state(rb)) });
+  copy(db('raw'), rb);
+  if (!existsSync(bridge)) must(ir('run', rb, '--', PY, 'tools/rebuild/draftguru/export_person_bridge.py', '--resolve-against', 'isolated',
+    '--parent', 'data/reference/draftguru-person-bridge-20260918-v3.json', '--out', bridge), 'bridge export');
+  drop(rb);
+  must(ir('run', db('raw'), '--', PY, 'tools/rebuild/draftguru/import_draftguru.py', '--label', 'annual-html-20260826', '--bridge', bridge), 'bridge import');
+  for (const arm of order) {
+    const name = db(arm.toLowerCase());
+    copy(name, db('raw'));
+    if (arm !== 'TA0') emit({ ev: 'step', block, arm, ...(await step(name, arm === 'TC' ? 'VACUUM (ANALYZE)' : 'ANALYZE')) });
+    await measure(block, arm, name, T_SUITE); drop(name);
+  }
+  drop(db('raw'));
+  await autovacuum(true);
+}
+
 async function main(): Promise<void> {
-  if (exp === 'p' || exp === 't') {
+  if (exp === 'p' || exp === 't' || exp === 'w') {
     // $W/groups.json, e.g. {"p2": [2, 3, 4]}: consecutive blocks under one heavy slot
     const groups = existsSync(join(W, 'groups.json')) ? JSON.parse(readFileSync(join(W, 'groups.json'), 'utf8')) as Record<string, number[]> : {};
     let failed = false;
     for (const b of groups[`${exp}${blockRaw}`] ?? [Number(blockRaw)]) {
       log = logOf(String(b));
-      try { await recover(); await (exp === 'p' ? blockP(b, input) : blockT(b, input.replace(/child-\d+/, `child-${b}`))); }
+      try { await recover(); const bridge = input.replace(/child-\d+/, `child-${b}`); await (exp === 'p' ? blockP(b, input) : exp === 't' ? blockT(b, bridge) : blockW(b, bridge)); }
       catch (e) { failed = true; emit({ ev: 'error', error: String(e).slice(0, 2000) }); }
     }
     if (failed) process.exit(1);

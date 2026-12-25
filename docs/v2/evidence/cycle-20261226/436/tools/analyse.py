@@ -5,8 +5,7 @@ from statistics import median
 
 out, exp = sys.argv[1], sys.argv[2]
 ev = [json.loads(l) for f in sorted(glob.glob(f"{out}/{exp}-*.jsonl")) for l in open(f)]
-base = {"p": "PA", "t": "TA"}[exp]
-arms = {"p": ["PA", "PB", "PC", "PD"], "t": ["TA0", "TA", "TC", "TD"]}[exp]
+arms = {"p": ["PA", "PB", "PC", "PD"], "t": ["TA0", "TA", "TC", "TD"], "w": ["TA0", "TA", "TC"]}[exp]
 f = lambda v: f"{v:,.0f}" if abs(v) >= 100 else f"{v:.1f}"
 rng = lambda v: f"{f(median(v))} ({f(min(v))}-{f(max(v))})" if v else "-"
 

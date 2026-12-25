@@ -111,3 +111,6 @@ arms had run, and I had seen their numbers:
   rebuilds, the maintenance step and the wait for autovacuum, and **off** while queries and validation files are timed. Arms,
   metrics, thresholds and N are unchanged.
 - **A4** The partial block P1 is excluded and kept in `results/aborted/`. Block P8 replaces it, so N stays 7.
+- **A5** Added after blocks T1 (partly) and P2 had been read: one **exploratory** rebuild, W1, with autovacuum off throughout, arms TA0, TA and TC. In
+  T1 autovacuum had already processed almost every table when the rebuild ended, so T shows how often the copy race is lost here,
+  not how bad losing it is. W1 shows that worst case. It does not enter the decision rule.
