@@ -50,6 +50,7 @@ import {
   type SeedCounts,
 } from './test-preflight-core';
 import { resolveTestPython } from '../../tests/python-interpreter';
+import { commitIdentityStep } from './commit-identity.mjs';
 import { evidenceGateStep } from './evidence-check.mjs';
 import { rehearsalSourceProblem } from './brownlow-2025-rehearsal-pin';
 
@@ -429,6 +430,11 @@ async function main(): Promise<void> {
   }
   // AFLDB-ISSUE-362: implementation and merge; a new sensitive-evidence finding is a FAIL.
   for (const finding of evidenceGateStep(options.mode, PROJECT_ROOT)) {
+    report.add(finding.status, finding.label, finding.details);
+  }
+  // AFLDB-ISSUE-362: implementation and merge; a personal commit address, configured now or in a commit that is not
+  // on origin/main, is a FAIL.
+  for (const finding of commitIdentityStep(options.mode, PROJECT_ROOT)) {
     report.add(finding.status, finding.label, finding.details);
   }
 

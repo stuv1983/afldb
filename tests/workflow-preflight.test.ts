@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { computeChecksumRepresentations } from '../tools/db/migration-checksum';
 import {
@@ -84,6 +84,7 @@ import { QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mj
 import { ACTOR_EMAIL, EVIDENCE_PATH, EXPECTED_ROOKIES } from '../tools/v2/rebuild-tier-p';
 import { dependencyDifferences, runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
+import * as identity from '../tools/dev/commit-identity.mjs';
 import * as evidence from '../tools/dev/evidence-check.mjs';
 import * as rollbackFp from '../tools/v2/rollback-fingerprint';
 import * as visualFp from '../tools/v2/visual-db-fingerprint.mjs';
@@ -2369,5 +2370,167 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
     expect(evidence.isSensitiveTable('public.auth_users')).toBe(true);
     expect(evidence.isSensitiveTable('beta_login_tokens')).toBe(true);
     expect(evidence.isSensitiveTable('players')).toBe(false);
+  });
+});
+
+/*
+ * AFLDB-ISSUE-362: the commit-identity gate. Synthetic addresses only, joined at runtime.
+ */
+describe('AFLDB-ISSUE-362 commit identity', () => {
+  const at = (local: string, domain: string) => [local, domain].join('@');
+  const noreply = at('123+owner', 'users.noreply.github.com');
+  const personal = at('some.person', 'personal-mail.net');
+  const identityEnv = ['GIT_AUTHOR_EMAIL', 'GIT_COMMITTER_EMAIL', 'GIT_AUTHOR_NAME', 'GIT_COMMITTER_NAME'];
+  beforeEach(() => { for (const name of identityEnv) vi.stubEnv(name, undefined); });
+  afterEach(() => { vi.unstubAllEnvs(); });
+
+  /** A feature worktree on a pushed main; every commit of `emails` is [author, committer]. */
+  function feature(...emails: [string, string][]) {
+    const fixture = makeRepository();
+    addFeature(fixture.main, fixture.target);
+    commitReadyFeature(fixture.target);
+    for (const [author, committer] of emails) {
+      vi.stubEnv('GIT_AUTHOR_EMAIL', author);
+      vi.stubEnv('GIT_COMMITTER_EMAIL', committer);
+      git(fixture.target, 'commit', '--allow-empty', '-m', 'more');
+      vi.stubEnv('GIT_AUTHOR_EMAIL', undefined);
+      vi.stubEnv('GIT_COMMITTER_EMAIL', undefined);
+    }
+    return fixture;
+  }
+  const cli = (cwd: string, ...args: string[]) => {
+    const lines: string[] = [];
+    const status = identity.runCommitIdentity(args, { cwd, log: (line: string) => lines.push(line) });
+    return { status, out: lines.join('\n') };
+  };
+
+  it('accepts no-reply and reserved addresses, refuses mailboxes, machine addresses and none', () => {
+    for (const ok of [noreply, at('owner', 'users.noreply.github.com'), at('41898282+github-actions[bot]', 'users.noreply.github.com'),
+      at('noreply', 'github.com'), at('noreply', 'anthropic.com'), at('NoReply', 'GitHub.com'), at('t', 'example.test'), at('t', 'example.com')]) {
+      expect(identity.identityProblem(ok), ok).toBeNull();
+    }
+    for (const bad of [personal, at('noreply', 'personal-mail.net'), at('owner', 'github.com'), at('owner', 'users.noreply.github.com.evil.net'),
+      at('owner', 'myexample.com'), at(at('a', 'b.net'), 'users.noreply.github.com')]) {
+      expect(identity.identityProblem(bad), bad).toMatch(/mailbox/);
+    }
+    for (const made of [at('arm', 'devhost'), at('arm', 'devhost.(none)'), at('arm', 'devhost.localdomain'), at('arm', 'localhost')]) {
+      expect(identity.identityProblem(made), made).toMatch(/machine name/);
+    }
+    expect(identity.identityProblem('')).toBe('no address');
+  });
+
+  it('merge:ready is BLOCKED by a refused author or committer, and never prints the address', () => {
+    const fixture = feature([noreply, at('noreply', 'github.com')], [personal, noreply], [noreply, personal]);
+    const run = tool(fixture.target, readinessCli, '--issue', '145');
+    expect(run.status).toBe(1);
+    expect(run.stdout).toContain('FAIL commit identity (ISSUE-362): 2 of 4 commit(s) in refs/remotes/origin/main..HEAD');
+    const listed = run.stdout.split('\n').filter((line) => /^ {5}[0-9a-f]{12} (author|committer):/.test(line));
+    expect(listed.map((line) => line.trim().split(' ')[1])).toEqual(['committer:', 'author:']);
+    expect(run.stdout + run.stderr).not.toContain('some.person');
+    expect(run.stdout + run.stderr).not.toContain('personal-mail');
+  });
+
+  it('refuses an address in the author or committer name, in a commit and in the current identity', () => {
+    const { target } = feature([noreply, noreply]);
+    vi.stubEnv('GIT_COMMITTER_NAME', personal);
+    git(target, 'commit', '--allow-empty', '-m', 'address as name');
+    const now = cli(target, '--effective');
+    vi.stubEnv('GIT_COMMITTER_NAME', undefined);
+    const range = cli(target, '--range', 'origin/main..HEAD');
+    for (const run of [now, range]) {
+      expect(run.status).toBe(1);
+      expect(run.out).toContain('committer: the name holds an address');
+      expect(run.out).not.toContain('author: ');
+      expect(run.out).not.toContain('personal-mail');
+    }
+    expect(range.out).toContain('1 of 3 commit(s)');
+    expect(identity.personProblem('A @ B', noreply)).toBeNull();
+    expect(identity.personProblem(noreply, noreply)).toBeNull();
+  });
+
+  it('judges the commit that a push would send, not a local replacement of it', () => {
+    const { target } = feature([personal, noreply]);
+    const bad = git(target, 'rev-parse', 'HEAD');
+    const clean = git(target, 'commit-tree', `${bad}^{tree}`, '-p', `${bad}~1`, '-m', 'clean copy');
+    git(target, 'replace', bad, clean);
+    expect(git(target, 'log', '-1', '--format=%ae', bad)).not.toBe(personal);
+    expect(cli(target, '--range', 'origin/main..HEAD')).toMatchObject({ status: 1, out: expect.stringContaining('1 of 2 commit(s)') });
+  });
+
+  it('merge:ready stays READY for clean commits, with a WARN when the current identity is refused', () => {
+    const fixture = feature([noreply, at('noreply', 'github.com')]);
+    git(fixture.target, 'config', 'user.email', personal);
+    const run = tool(fixture.target, readinessCli, '--issue', '145');
+    expect(run.status, run.stdout).toBe(0);
+    expect(run.stdout).toContain('PASS commit identity (ISSUE-362): 2 commit(s)');
+    expect(run.stdout).toContain('WARN commit identity (ISSUE-362): a new commit here would publish a refused address');
+    expect(run.stdout).not.toContain('personal-mail');
+  });
+
+  it('does not judge a commit that is already on origin/main, merged into the branch or not', () => {
+    const fixture = feature();
+    vi.stubEnv('GIT_AUTHOR_EMAIL', personal);
+    git(fixture.main, 'commit', '--allow-empty', '-m', 'published');
+    git(fixture.main, 'push', '-q', 'origin', 'main');
+    vi.stubEnv('GIT_AUTHOR_EMAIL', undefined);
+    git(fixture.target, 'merge', '-q', '--no-ff', '-m', 'take main', 'main');
+    expect(identity.commitIdentityFindings(fixture.target).map((f) => f.status)).toEqual(['PASS', 'PASS']);
+    // The same commit is refused while it is not yet published.
+    expect(cli(fixture.target, '--range', 'main~1..main')).toMatchObject({ status: 1 });
+  });
+
+  it('the preflight step is a FAIL for the current identity, from configuration or environment, in commit modes only', () => {
+    const { target } = feature();
+    const statuses = () => identity.commitIdentityStep('implementation', target).map((f) => f.status);
+    expect(statuses()).toEqual(['PASS', 'PASS']);
+    vi.stubEnv('GIT_COMMITTER_EMAIL', personal);
+    expect(statuses()).toEqual(['FAIL', 'PASS']);
+    vi.stubEnv('GIT_COMMITTER_EMAIL', undefined);
+    git(target, 'config', 'user.email', personal);
+    const before = readFileSync(join(target, '..', 'main', '.git', 'config'), 'utf8');
+    const [finding] = identity.commitIdentityStep('merge', target);
+    expect(finding).toMatchObject({ status: 'FAIL', details: expect.arrayContaining([expect.stringMatching(/^author: /), expect.stringMatching(/^committer: /)]) });
+    expect(JSON.stringify(finding)).not.toContain('personal-mail');
+    expect(readFileSync(join(target, '..', 'main', '.git', 'config'), 'utf8')).toBe(before);
+    for (const mode of ['read-only', 'deploy', 'rebuild', 'promotion', 'test']) expect(identity.commitIdentityStep(mode, target)).toEqual([]);
+    const source = readFileSync(join(__dirname, '..', 'tools', 'dev', 'preflight.ts'), 'utf8').replace(/\r\n/g, '\n');
+    expect(source).toMatch(/for \(const finding of commitIdentityStep\(options\.mode, PROJECT_ROOT\)\) \{\s*report\.add\(finding\.status, finding\.label, finding\.details\)/);
+  });
+
+  it('fails closed when git gives no identity or the range cannot be read, without quoting git', () => {
+    const { target } = feature();
+    childProcess.gitOverride = (args) => (args[0] === 'var' ? { status: 128, stdout: '', stderr: `unable to auto-detect (got '${personal}')` } : undefined);
+    const run = cli(target, '--effective');
+    expect(run).toMatchObject({ status: 1 });
+    expect(run.out).toContain('author: no address');
+    expect(run.out).not.toContain('personal-mail');
+    childProcess.gitOverride = undefined;
+    git(target, 'update-ref', '-d', 'refs/remotes/origin/main');
+    expect(identity.commitIdentityFindings(target)[1]).toMatchObject({ status: 'FAIL', label: expect.stringContaining('could not check') });
+    expect(cli(target).status).toBe(2);
+    expect(cli(target, '--range', '--all').status).toBe(2);
+    expect(cli(target, '--nonsense').status).toBe(2);
+  });
+
+  it('the pre-commit hook refuses the commit, also for --author, and runs the evidence check after it', () => {
+    const hook = readFileSync(join(__dirname, '..', '.githooks', 'pre-commit'), 'utf8').replace(/\r\n/g, '\n');
+    expect(hook).toMatch(/commit-identity\.mjs" --effective \|\| exit 1\nexec node "\$root\/tools\/dev\/evidence-check\.mjs" --staged/);
+    const { target } = feature();
+    mkdirSync(join(target, 'tools', 'dev'), { recursive: true });
+    for (const file of ['commit-identity.mjs', 'evidence-check.mjs', 'evidence-check-allowlist.json', 'evidence-check-baseline.json']) {
+      writeFileSync(join(target, 'tools', 'dev', file), readFileSync(join(__dirname, '..', 'tools', 'dev', file)));
+    }
+    const hooks = join(target, '..', 'hooks');
+    mkdirSync(hooks);
+    writeFileSync(join(hooks, 'pre-commit'), hook, { mode: 0o755 });
+    const commit = (...args: string[]) => spawnSync('git', ['-c', `core.hooksPath=${hooks.replace(/\\/g, '/')}`, 'commit', '--allow-empty', '-m', 'x', ...args],
+      { cwd: target, encoding: 'utf8', windowsHide: true });
+    const refused = commit(`--author=Some Person <${personal}>`);
+    expect(refused.status).not.toBe(0);
+    expect(refused.stdout + refused.stderr).toContain('author: a mailbox address');
+    expect(refused.stdout + refused.stderr).not.toContain('personal-mail');
+    const accepted = commit();
+    expect(accepted.status, accepted.stderr).toBe(0);
+    expect(accepted.stdout + accepted.stderr).toContain('Evidence check: PASS');
   });
 });

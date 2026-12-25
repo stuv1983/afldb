@@ -44,6 +44,7 @@
     "preflight": "tsx tools/dev/preflight.ts",
     "worktree:bootstrap": "tsx tools/dev/bootstrap-worktree.ts",
     "merge:ready": "tsx tools/dev/merge-readiness.ts",
+    "identity:check": "node tools/dev/commit-identity.mjs",
     "evidence:check": "node tools/dev/evidence-check.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
     "current-season:update": "tsx tools/v2/retired-entry.ts current-season:update",

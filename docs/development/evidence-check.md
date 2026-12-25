@@ -43,7 +43,9 @@ finding or a refusal is a `FAIL`/BLOCKED line in their report. The gates also re
 - a **policy change** (the baseline, the allowlist or the checker itself) in `base...HEAD`: see below;
 - **commits whose author or committer address** is outside the allowlist and the reserved/noreply domains, as
   a `WARN` with a count (never the address). Commit metadata is published with the branch; it is not file
-  content, so no redaction of files removes it (AFLDB-ISSUE-362, REMEDIATION-OPTIONS).
+  content, so no redaction of files removes it (AFLDB-ISSUE-362, REMEDIATION-OPTIONS). The gates also run the
+  stricter `npm run identity:check`, which FAILS on such a commit when it is not on `origin/main`
+  ([WORKFLOW.md, Commit identity](WORKFLOW.md#commit-identity)).
 
 ### What is scanned, and what is not
 
@@ -161,7 +163,7 @@ afterwards (with the redaction's owner approval as the reference) so stale pins 
 
 ## Hooks (optional)
 
-`.githooks/pre-commit` runs the staged check and `.githooks/commit-msg` checks the message. Enable them with
+`.githooks/pre-commit` refuses a personal commit identity, then runs the staged check, and `.githooks/commit-msg` checks the message. Enable them with
 
 ```bash
 npm run hooks:install        # git config core.hooksPath .githooks   (repository config, never global)
