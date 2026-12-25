@@ -2478,7 +2478,8 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   width: 100%;
   min-height: 36px;
   padding: 0 10px;
-  border: 1px solid var(--border-strong);
+  /* the 3:1 edge of the other Stats Desk fields (D2c); was --border-strong, 1.46:1 light (ISSUE-406 G6) */
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 45%));
   border-radius: var(--radius);
   background: var(--bg-raised);
   color: var(--text);
