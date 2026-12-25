@@ -5200,6 +5200,10 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(fields).toMatch(/border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) var\(--ds-field-edge-mix, 45%\)\);/);
   });
 
+  it('ISSUE-406 (cycle 26 Dec 2026, G7, SC 1.4.10): long names in an admin key/value list wrap instead of widening the page', () => {
+    expect(sdRead('src/styles/globals.css')).toMatch(/^\.audit-kv dd \{ overflow-wrap: anywhere; \}/m);
+  });
+
   it('ISSUE-406 (cycle 26 Dec 2026, G5, SC 1.4.10): the table scroller contains the hidden headings it holds', () => {
     const rule = (selector: string) => new RegExp(`^${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'm').exec(sdRead('src/styles/globals.css'))?.[1] ?? '';
     expect(rule('.visually-hidden')).toMatch(/position:\s*absolute/);

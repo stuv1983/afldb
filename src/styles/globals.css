@@ -699,6 +699,7 @@ td.audit-wrap code, td.audit-payload code { font-size: 0.75rem; }
   row-gap: 0.1rem;
   font-size: 0.8125rem;
 }
+.audit-kv dd { overflow-wrap: anywhere; } /* a long table name widened the page at 320 px (ISSUE-406 G7) */
 /* One data_edits field change: the field on its own line, then before → after. */
 .audit-change {
   display: grid;
