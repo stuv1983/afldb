@@ -15,6 +15,72 @@ commit.
 
 ## [Unreleased]
 
+### Long club pages no longer freeze Firefox in the three designs that are not live (ISSUE-435) (25 December 2026; PR #152, merge `a654b383`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
+
+- Footy Record, Stats Desk and Club Archive load a long club page in Firefox in about 2 to 6 seconds instead of more than a minute. Classic never had the fault.
+- The look is unchanged, except for tables with headings and no rows in Stats Desk and Club Archive (the goal leaders and ladder of a season with no matches), where two or three heading cells are styled differently.
+- `npm run test:a11y` now also needs Playwright's Firefox.
+
+### An operator can accept a home and away swap for one fixture (ISSUE-437) (25 December 2026; PR #151, merge `2b943150`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
+
+- The AFL API fixture settle has `--accept-reversed-sides <provider match id>:<feed>`. It updates one stored fixture whose home and away clubs the provider swapped, from one complete snapshot not older than 48 hours, and records the old and new values. Before, the game was held for the rest of the season.
+- It refuses a game that has, or could have, a result. The import batch does not record who ran the tool.
+
+### A club page keeps an unplayed game whose date has passed (ISSUE-438) (25 December 2026; PR #150, merge `c2b07b70`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
+
+- The upcoming panel lists such a game after the upcoming ones, marked "No result yet" and from the third day "Check date", until a result is linked, the date changes or the season's year ends. At most three are listed.
+- Known limitations: the club page is cached for up to 24 hours, so either label can still show after the result is stored. Until ISSUE-432 a withdrawn or replaced game can read "Check date".
+
+### One faulty fixture no longer stops the season's fixture settle (ISSUE-433) (25 December 2026; PR #149, merge `e79a660d`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
+
+- The AFL API fixture settle holds back a fixture that clashes with a stored one, settles the rest, exits 3 and lists the fixture in Admin > Fixtures. Before, one clash refused the whole season.
+- A game reissued under a new provider id is stored beside the old one only when a complete feed, acquired within 48 hours, no longer lists the old id. No stored fixture is deleted, cancelled or overwritten.
+- The settle refuses a snapshot dated in the future, a feed that has lost more than a quarter of the stored games (at least 10), and three or more provider ids that now name other clubs. An operator can acknowledge either of the last two for one run and one feed.
+- Known limitations: a record with an unmapped venue or an unacknowledged status still refuses the season. A home and away reversal on one id is held until an operator accepts it (ISSUE-437). A reissued game is listed twice until ISSUE-432.
+
+### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
+
+- After entering the beta by access code or e-mailed link, a visitor lands on the URL they first asked for, filters and search text included. An already-admitted visitor following a `/beta?from=…` link goes there too.
+- Return targets are limited to this site's public pages; known credential parameter names are not carried; the gate's redirect is never cached. The sign-in e-mail leaves out a very long destination.
+- The Caddy log format strips the query from the `X-Action-Redirect` response header. Repository files only: each host needs the change installed.
+
+### Fixtures link to their result by provider match id (ISSUE-429) (24 December 2026; PRs #142 and #145, merges `8724467f` and `8f786b06`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
+
+- Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture on the season page with its own status and warns administrators.
+- A fixture more than two whole days past its date with no linked result reads "No linked result".
+- Known limitations: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432). A game whose stored date is out of date and already past leaves that panel the day after the date, although it may be unplayed; this is older behaviour, it stays on the season page, and ISSUE-438 changes it. A result is linked by round, date and clubs when the result or an administrator's fixture has no provider id, so two games between the same clubs can then be confused.
+
+### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
+
+- Season pages: on a phone, an opened panel's table scrolls inside its own frame instead of sliding the whole page.
+- Sortable tables: the resting sort arrow is easier to see, at least 3:1 in light and dark in every design.
+- Staff pages: date fields and the AFL API note fields have a field edge of at least 3:1; one-line staff and sign-in fields are at least 24 px high; disabled fields look disabled; `/admin/content` fits a phone screen.
+- Footy Record (not live): the section bar's keyboard focus ring is drawn inside the bar, so all four sides are visible.
+
+### Birth-date conflicts are counted and preserved before a promotion (ISSUE-426, ISSUE-419) (24 December 2026; PR #144, merge `89dc1ca0`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
+
+- `promotion-check --phase pre-cutover` warns when `dob_internal_conflict` rows would be removed, and the promotion runbook requires their verified export first, with a comparison of the two exports.
+- `/admin/player-links/discrepancies` no longer scrolls sideways at phone widths.
+
+### Approved evidence redacted; ISSUE-408 verify step prints no fingerprints (ISSUE-362, ISSUE-408) (24 December 2026; PRs #143 and #146, merges `3a40d882` and `514c301d`; records and tooling only)
+
+- Security: production-derived authentication digests, personal addresses and low-entropy DEV digests are redacted from the approved evidence files, two checksum reports and three DEV digest lines included. The superseded checksum is documented, not regenerated. Published history is not rewritten.
+- The ISSUE-408 production verify step prints counts and EQUAL or DIFFER only.
+
+### DEV host maintenance policy completed (ISSUE-428) (24 December 2026; PR #137, merge `18ecc91b`; prepared, not installed; no application change)
+
+- The prepared streamanator policy protects running restores, dumps, deploys and database tools, limits deferral in total, waits for an interrupted dpkg, keeps `afldb` and PostgreSQL up during a hold, and alarms on overdue or failed maintenance. One attended installer with preflight, verify and rollback.
+
+### Release packet and backup documentation (ISSUE-351, ISSUE-352) (24 December 2026; PRs #138 and #140, merges `66efb1f6` and `6bd4f474`; not run on production)
+
+- Read-only production reboot pre-check before the sitting and before the promote (C8 r4), and the pause and restart of the `droplet-agent-update` timer in the runbook.
+- Backup documentation: `--no-owner` takes effect at `pg_restore`, not in the custom-format dump.
+
+### Worktree bootstrap supports the cycle layout (24 December 2026; PR #139, merge `20564bd0`; tooling only)
+
+- `npm run worktree:bootstrap` creates `afldb-worktrees/<cycle>/<workstream>` and runs from a linked checkout on `main`. `--link-deps` links `node_modules` only when the installed tree matches `main`'s lockfile. A failed run undoes only what it created. `--remove` removes a finished worktree without force, refuses while it is in use or holds unsaved work, and detaches the dependency link first.
+- `preflight -- --mode merge` accepts `main` in a linked checkout.
+
 ### Local worktree convention (24 December 2026; documentation only)
 
 - New `docs/development/WORKTREES.md`: where temporary worktrees go and the checks before one is removed. The workstation went from 35 registered worktrees to 7 ([record](docs/v2/evidence/workspace-cleanup-20261224/README.md)).

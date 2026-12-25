@@ -52,7 +52,7 @@ hold `auth_users` digests of the same 4 Nov production snapshot, inside the same
 
 | Files | Lines | Why the inventory missed them |
 |---|---:|---|
-| `leaks/raw/fp-*snap*.tsv` (8) | 220 | 8-digit prefixes; the checker has no rule for them |
+| `leaks/raw/fp-*snap*.tsv` (8) | 220 | shortened values; the checker has no rule for them |
 | `fixup/raw/m2snap/vitest.log` | 2 | full digests with no table name on the line |
 | `shared/raw/dev/mech-b4-siren/` (4: `digest.0.tsv`, `digest.cumulative.diff`, `digest.last.tsv`, `run.log`) | 6 | wrongly classed, see below |
 
@@ -67,7 +67,7 @@ The first version of this record said the tree had been searched and was clean. 
 
 ## What is left
 
-`redaction/residue.mjs` takes every removed value from `5ef8bff7`, the last commit that held them all, and searches every tracked file for it, for its 7- and 8-digit prefixes, and
+`redaction/residue.mjs` takes every removed value from `5ef8bff7`, the last commit that held them all, and searches every tracked file for it, for its shortened forms, and
 for the addresses. Anything not declared in `redaction/residue.json` fails. At this revision it searched 22,680 files for 45 digest values and 7 addresses.
 
 | Class | Files | Lines | Why it stays |

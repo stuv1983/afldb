@@ -76,7 +76,8 @@ Rejected alternatives (evidence in the README): a `systemd-inhibit` block lock (
 Limits:
 
 - Work that starts after a job has started is not protected. The DEV deploy preflight refuses inside 120 min of one.
-- Any other long job (a test run or cluster not started by `tools/v2/isolated-pg.ts`, `psql -f`, an owner backup running past 03:00) needs a hold.
+- Any other long job (a test run or cluster not run under `isolated-pg.ts run`, `psql -f`, an owner backup running past 03:00) needs a hold.
+  `isolated-pg.ts start` returns at once and leaves only a `postgres` process, which does not count as live work.
 - When the time a reboot became pending, or the last dist-upgrade, cannot be read, the total limit for holds cannot be judged:
   each hold still ends within 24 h, and the check alarms daily.
 - A skipped dist-upgrade is not retried before the next 48-hourly run. To catch up sooner, run

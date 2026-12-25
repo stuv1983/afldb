@@ -1789,7 +1789,9 @@ operator, or by the attended window tool `afl-api-fixture-window.ts`. No systemd
 | 1 | Refused or failed; nothing was written | Read the `REFUSED` lines. Usually: acquire a fresh snapshot. For `mass_disappearance` or `mass_club_change`, see below |
 | 3 | Settled, but a fixture was held back, or was written beside a stored fixture it clashes with | Read the `REVIEW` lines (each says whether the hold is new), or the season's diagnostics in Admin > Fixtures |
 
-One fixture never stops the season. A held row keeps its stored fixture unchanged and is reported on every run until it is
+A clash on one fixture does not stop the season. One record still does (exit 1) when its provider venue is not mapped or its
+provider status was never seen before: map the venue and release, or, once you know what the status means, pass
+`--acknowledge-unobserved-status`. A held row keeps its stored fixture unchanged and is reported on every run until it is
 resolved. When the provider reissues a fixture under a new id, the new row is written only if the feed is proved complete,
 was acquired within 48 hours, and no longer lists the old id. Both fixtures are then kept.
 
