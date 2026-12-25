@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import { DsCaptioned, dsCellContent } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
-import { dsAlign, type DsAlign } from '@/components/site-design/primitives/table-model';
+import { dsAlign, dsTableMarks, type DsAlign } from '@/components/site-design/primitives/table-model';
 
 import type { FrLedgerColumn } from './fr-p4-parts';
 
@@ -57,7 +57,10 @@ export function FrP5Table<Row>({
           aria-label={ariaLabel}
           data-ds-scroll=""
         >
-          <table className={pin > 0 ? 'ds-table ds-pinned-table' : 'ds-table'}>
+          <table
+            className={pin > 0 ? 'ds-table ds-pinned-table' : 'ds-table'}
+            {...dsTableMarks(columns, (index) => index < pin || columns[index].rowHeader === true)}
+          >
             <thead>
               <tr>
                 {head ?? columns.map((column, index) => (

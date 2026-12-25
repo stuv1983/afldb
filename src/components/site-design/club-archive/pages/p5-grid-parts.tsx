@@ -7,7 +7,7 @@ import { P4Table } from '@/components/site-design/club-archive/pages/p4-parts';
 import { statCol, textCol } from '@/components/site-design/club-archive/pages/p5-parts';
 import { EmptyState } from '@/components/site-design/club-archive/pages/p3-parts';
 import type { GridSolverDesignProps } from '@/components/site-design/pages/types-p5';
-import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import { DS_LEADING_ROW_HEADER, type DsColumn } from '@/components/site-design/primitives/table-model';
 import type { GridCellRow } from '@/db/queries/grid-solver';
 import { formatNumber, formatSpan, playerPath } from '@/lib/format';
 import { Pagination } from '@/components/Pagination';
@@ -61,6 +61,7 @@ export function GridBoard({ state, boardToken, rowLabels, colLabels, cells, open
     <div data-ds-table="board">
       <PlainTable
         ariaLabel="The board"
+        marks={DS_LEADING_ROW_HEADER}
         head={(
           <tr>
             <th scope="col" />

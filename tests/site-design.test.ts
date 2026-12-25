@@ -3837,6 +3837,61 @@ function hasArguments(css: string): string[] {
   return out;
 }
 
+describe('no design rule asks every table about its rows with :has() (AFLDB-ISSUE-435)', () => {
+  // Such rules held Firefox for 65 to 89 s on a club page of 2,000 rows (measured). Inferred from that: it re-tests them as it parses
+  // rows, reading the whole table each time.
+  // The mark on the <table> (`dsTableMarks`) says the same. Allowed: a rule limited to one named table, and the one listed
+  // rule, limited to the short tables with no `data-ds-table` (captains, honours), which cost nothing measurable there.
+  const ALLOWED = new Set(['.ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child)']);
+  const offenders = (css: string): string[] => sdSelectors(css).flatMap(({ selector }) => (
+    [...selector.matchAll(/\.ds-(?:pinned-)?table(?![\w-])[^\s>]*?(?:\[[^\]]*\]|:not\((?:[^()]|\([^()]*\))*\)|:has\((?:[^()]|\([^()]*\))*\))+/g)]
+      .map((m) => m[0])
+      .filter((compound) => compound.includes(':has(') && !ALLOWED.has(compound)
+        && !/\[data-ds-table[~|^$*]?="[^"]+"\] /.test(selector.slice(0, selector.indexOf(compound))))
+  ));
+
+  it.each(SD_DESIGNS)('%s', (design) => {
+    expect(offenders(sdCss(design))).toEqual([]);
+  });
+
+  // Club Hub's premiership players on Stats Desk lost a pinned heading when a mark weighed less than the `:has()` it replaced.
+  it.each(SD_DESIGNS)('%s: a mark weighs what the :has() it replaced weighed', (design) => {
+    const weights: Record<string, [number, number, number]> = {
+      '[data-ds-row-header][data-ds-row-header~="N"]:not(tr td)': sdSpecificity('table:has(tbody th[scope="row"]:nth-child(1))'),
+      ':not([data-ds-row-header]):not(tr td)': sdSpecificity('table:not(:has(tbody th[scope="row"]))'),
+      '[data-ds-date-home][data-ds-date-home][data-ds-date-home]:not(tr td)':
+        sdSpecificity('table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])'),
+      '[data-ds-date-home][data-ds-date-home][data-ds-date-home][data-ds-date-home="N"]:not(tr td)':
+        sdSpecificity('table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3))'),
+    };
+    const used = new Set<string>();
+    for (const { selector } of sdSelectors(sdCss(design))) {
+      if (!/data-ds-(?:row-header|date-home)/.test(selector)) continue;
+      const [, mark] = /table((?:\[data-ds-(?:row-header|date-home)[^\]]*\]|:not\(\[data-ds-row-header\]\)|:not\(tr td\))+)/.exec(selector) ?? [];
+      const form = (mark ?? selector).replace(/="\d"/, '="N"');
+      expect(Object.keys(weights), selector).toContain(form);
+      expect(sdSpecificity(`table${mark}`), mark).toEqual(weights[form]);
+      used.add(form);
+    }
+    expect([...used].sort()).toEqual(Object.keys(weights).sort());
+  });
+
+  it('the checker finds the rules that froze Firefox, and spares a named table and a mark', () => {
+    const rule = (table: string) => `${sdPrefix('stats-desk')} .ds-page[data-ds-page] ${table} tr > * { left: 0; }`;
+    for (const bad of [
+      '[data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])',
+      '.ds-table:not(:has(tbody th[scope="row"]))',
+      '.ds-table:not(:has([data-ds-pin]))',
+      '.ds-pinned-table:has(tbody th[scope="row"]:nth-child(2))',
+    ]) expect(offenders(rule(bad)), bad).toHaveLength(1);
+    for (const good of [
+      '.ds-table[data-ds-date-home]',
+      '.ds-table:not([data-ds-row-header])',
+      '[data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2))',
+    ]) expect(offenders(rule(good)), good).toEqual([]);
+  });
+});
+
 describe('P6 stylesheet scoping (R22-388-12)', () => {
   for (const [design, banner] of Object.entries(P6_BANNERS)) {
     it(`${design}: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix`, () => {

@@ -25,9 +25,13 @@
  *   - mass_disappearance: many stored games gone that nothing in the feed can have replaced (`MASS_DISAPPEARANCE`);
  *   - mass_club_change: several provider ids now name other clubs (`MASS_CLUB_CHANGE`), so ids may have been renumbered;
  *   - acknowledgement_mismatch: the operator acknowledged another number or another feed than this one;
+ *   - reversed_sides_not_accepted: the operator accepted reversed sides for a game that this feed does not show reversed;
  *   - club_unresolved, venue_unresolved: this database lacks declared reference rows.
  * The two `mass_` refusals can be acknowledged for one run, by exact number and feed. That run is then settled by the
  * ordinary rules, every row in question stays as stored, and the batch records the acknowledgement.
+ * Home and away reversed by the provider on one id hold the row, because the stored clubs are never rewritten. The one
+ * exception (AFLDB-ISSUE-437): an operator accepts the swap for one named id and one named feed. That row then takes all
+ * its fields from the feed under every other rule, and the batch records the old and new values.
  * A new row that collides with a stored AFL API row is written only when the stored row is proved gone: the feed is
  * complete (`assessAflApiSeasonEnumeration`) and current (`acquired_at`), and does not list it. Both rows are then kept
  * and reported (`clashes`). Otherwise the new row is held. No stored row is ever deleted, cancelled or overwritten.
@@ -85,12 +89,13 @@ export type AflApiFixtureWriterRefusalCode =
   | 'feed_from_future'
   | 'mass_disappearance'
   | 'mass_club_change'
-  | 'acknowledgement_mismatch';
+  | 'acknowledgement_mismatch'
+  | 'reversed_sides_not_accepted';
 
 /** The faults that refuse the whole season; every other code holds its own row only (AFLDB-ISSUE-433). */
 export const SEASON_WIDE: ReadonlySet<AflApiFixtureWriterRefusalCode> = new Set<AflApiFixtureWriterRefusalCode>([
   'stage_refused', 'club_unresolved', 'venue_unresolved', 'feed_untrustworthy', 'feed_superseded', 'feed_from_future',
-  'mass_disappearance', 'mass_club_change', 'acknowledgement_mismatch',
+  'mass_disappearance', 'mass_club_change', 'acknowledgement_mismatch', 'reversed_sides_not_accepted',
 ]);
 
 /** What the caller can prove about the feed. Without it nothing counts as "no longer listed". */
@@ -125,7 +130,10 @@ export type AflApiFixtureAcknowledgement = { count: number; feed: string };
 export type AflApiFixtureAcknowledgements = {
   massDisappearance?: AflApiFixtureAcknowledgement;
   massClubChange?: AflApiFixtureAcknowledgement;
+  /** The one game whose reversed home and away clubs this run accepts (AFLDB-ISSUE-437). */
+  reversedSides?: { providerId: string; feed: string };
 };
+export const ACCEPT_REVERSED_SIDES_FLAG = '--accept-reversed-sides';
 export const FEED_PREFIX_LENGTH = 12;
 
 /** A provider row this run did not write; `stored` says whether a fixture (left untouched) exists for it. */
@@ -155,12 +163,23 @@ export type AflApiFixtureWriterRefusal = { providerId: string | null; code: AflA
 
 export type AflApiFixtureActionKind =
   | 'created' | 'rescheduled' | 'reinstated' | 'postponed' | 'cancelled' | 'abandoned'
-  | 'confirmed' | 'unchanged' | 'completed_retained';
+  | 'confirmed' | 'sides_reversed' | 'unchanged' | 'completed_retained';
 
 export type AflApiFixtureAction = {
   providerId: string;
   kind: AflApiFixtureActionKind;
   /** Column -> [before, after] for every column the action changes. */
+  changes: Readonly<Record<string, readonly [unknown, unknown]>>;
+};
+
+export type AflApiAcceptedReversal = {
+  providerId: string;
+  /** `held`: another rule holds the row, so its stored fixture is unchanged. */
+  result: 'updated' | 'held';
+  /** The fixture in words, as stored before this run and as it stands after it. */
+  before: string;
+  after: string;
+  /** Column -> [before, after]; empty when held. */
   changes: Readonly<Record<string, readonly [unknown, unknown]>>;
 };
 
@@ -177,6 +196,8 @@ export type AflApiFixtureSettleOutcome = {
   possiblyReidentified: readonly { providerId: string; nowHeldAs: readonly string[] }[];
   held: readonly AflApiFixtureHeldRow[];
   clashes: readonly AflApiFixtureClash[];
+  /** What became of the reversal this run accepted (AFLDB-ISSUE-437); absent when it accepted none or was refused. */
+  acceptedReversal?: AflApiAcceptedReversal;
   /** Set when a batch was opened: for fixture changes, or only to record the review state (then status is `no_changes`). */
   batchId: string | null;
 };
@@ -515,14 +536,57 @@ export async function settleAflApiFixtureStage(
         }
       };
 
+      const feedPrefix = input.provenance.manifestSha256.slice(0, FEED_PREFIX_LENGTH);
+      /**
+       * Why this run may not accept reversed sides for `providerId`, or null when it may: this exact feed, proved complete
+       * and current, names the two stored clubs of a live AFL API fixture on exactly the other sides, and no result could be
+       * that game. Judged under the season lock, before anything is planned.
+       */
+      const reversalRefusal = async ({ providerId, feed }: { providerId: string; feed: string }): Promise<string | null> => {
+        if (feed !== feedPrefix) return `it names feed ${feed}; this feed is ${feedPrefix}.`;
+        if (unproved !== null) return `this feed does not prove what the provider lists now: ${unproved}. Acquire a fresh snapshot.`;
+        const own = owned.get(providerId);
+        if (own === undefined) return `season ${stage.season} has no AFL API fixture with this id.`;
+        const p = observedScheduled.find((x) => x.identity.sourceRecordId === providerId);
+        const observed = p ?? observedTransitions.find((x) => x.providerId === providerId);
+        if (observed === undefined) {
+          return mentioned.has(providerId) ? 'this feed lists the game as under way or played, so its fixture stays as stored.' : 'this feed does not list it.';
+        }
+        if (own.status === 'void') return 'its stored fixture is void.';
+        const home = clubByHist.get(observed.homeClubHist ?? '');
+        const away = clubByHist.get(observed.awayClubHist ?? '');
+        if (own.homeClubId === null || own.awayClubId === null || home === undefined || away === undefined) return 'a side is not decided, so the clubs are not reversed.';
+        if (own.homeClubId === home && own.awayClubId === away) return 'its stored fixture already has the home and away clubs of this feed. Nothing to accept.';
+        if (own.homeClubId !== away || own.awayClubId !== home) return 'this feed names another club, not the same two clubs reversed.';
+        if (own.confirmation === 'confirmed' && p?.confirmation === 'unconfirmed') return 'this feed lists it as unconfirmed, and a confirmed fixture never goes back.';
+        const [played] = await tx.query<{ n: number }>(
+          `SELECT count(*)::int AS n FROM matches
+            WHERE (source_id = $2 AND source_record_id = $3)
+               OR (season = $1::smallint AND (round_code = ANY($4::text[]) OR match_date = ANY($7::date[]))
+                   AND ((home_club_id = $5 AND away_club_id = $6) OR (home_club_id = $6 AND away_club_id = $5)))`,
+          [stage.season, source.id, providerId, [own.roundCode, p?.round.roundCode ?? own.roundCode], home, away,
+            [own.matchDate, p?.matchDate ?? null].filter((d) => d !== null)],
+        );
+        return played.n > 0 ? 'AFLDB holds a result that is or could be this game, so its fixture stays as stored.' : null;
+      };
+      const wanted = input.acknowledge?.reversedSides;
+      const notAccepted = wanted === undefined ? null : await reversalRefusal(wanted);
+      if (wanted !== undefined && notAccepted !== null) {
+        refuse(null, 'reversed_sides_not_accepted', `${ACCEPT_REVERSED_SIDES_FLAG} ${wanted.providerId}: ${notAccepted}`);
+      }
+      const accepted = wanted !== undefined && notAccepted === null ? wanted.providerId : null;
+
       /** The ids whose stored clubs are no longer all named: another game, not the same one with its sides reversed. */
       const otherClubs: string[] = [];
       /** A held club is never rewritten, so a row whose sides or clubs changed is held as stored. */
       const holdClubChange = (id: string, status: string, own: FixtureState, clubs: readonly [number | null, number | null]): void => {
         const different = [own.homeClubId, own.awayClubId].some((c) => c !== null && !clubs.includes(c));
         if (different) otherClubs.push(id);
+        const reversed = own.status !== 'void' && own.homeClubId !== null && own.awayClubId !== null && own.homeClubId === clubs[1] && own.awayClubId === clubs[0];
         refuse(id, 'club_identity_changed', `The provider (${status}) ${different ? 'now names other clubs for this id'
-          : 'now names the clubs on other sides'}; the stored home and away clubs are never rewritten, so nothing of this row is updated.`);
+          : 'now names the clubs on other sides'}; the stored home and away clubs are never rewritten, so nothing of this row is updated.`
+          + (reversed ? ` If the provider's own fixture confirms the swap, settle a fresh snapshot with ${ACCEPT_REVERSED_SIDES_FLAG} ${id}:<feed>, for this one game. `
+            + (unproved === null ? `For this snapshot: ${ACCEPT_REVERSED_SIDES_FLAG} ${id}:${feedPrefix}.` : 'This snapshot cannot be used for that.') : ''));
       };
 
       function planScheduled(p: AflApiFixtureProjection): void {
@@ -547,7 +611,7 @@ export async function settleAflApiFixtureStage(
         // A side that already holds a club never changes to another club or back to a label, confirmed or not; only a side
         // still holding a label (club NULL) may be resolved to a club.
         const sideChanged = (held: number | null, observed: number | null): boolean => held !== null && held !== observed;
-        if (own !== null && (sideChanged(own.homeClubId, clubs[0]) || sideChanged(own.awayClubId, clubs[1]))) {
+        if (own !== null && id !== accepted && (sideChanged(own.homeClubId, clubs[0]) || sideChanged(own.awayClubId, clubs[1]))) {
           holdClubChange(id, p.providerStatus, own, clubs);
           return;
         }
@@ -565,7 +629,8 @@ export async function settleAflApiFixtureStage(
         };
         const kind: AflApiFixtureActionKind = own === null ? 'created'
           : own.status === 'cancelled' ? 'reinstated'
-            : own.confirmation === 'unconfirmed' && p.confirmation === 'confirmed' ? 'confirmed' : 'rescheduled';
+            : own.confirmation === 'unconfirmed' && p.confirmation === 'confirmed' ? 'confirmed'
+              : id === accepted ? 'sides_reversed' : 'rescheduled';
         plan(id, kind, own, after);
       }
 
@@ -578,7 +643,7 @@ export async function settleAflApiFixtureStage(
         }
         const clubs = clubsOf(t.providerId, t.homeClubHist, t.awayClubHist);
         if (clubs === null) return;
-        if (own.homeClubId !== clubs[0] || own.awayClubId !== clubs[1]) {
+        if (t.providerId !== accepted && (own.homeClubId !== clubs[0] || own.awayClubId !== clubs[1])) {
           holdClubChange(t.providerId, t.providerStatus, own, clubs);
           return;
         }
@@ -586,9 +651,10 @@ export async function settleAflApiFixtureStage(
           refuse(t.providerId, 'void_row_reobserved', `Provider match ${t.providerId} is held as void.`);
           return;
         }
+        const sides = { homeClubId: clubs[0], awayClubId: clubs[1] };
         const after: FixtureState = t.kind === 'postponed'
-          ? { ...own, matchDate: null, matchTime: null, status: 'scheduled', statusReason: transitionReason(t) }
-          : { ...own, status: 'cancelled', statusReason: transitionReason(t) };
+          ? { ...own, ...sides, matchDate: null, matchTime: null, status: 'scheduled', statusReason: transitionReason(t) }
+          : { ...own, ...sides, status: 'cancelled', statusReason: transitionReason(t) };
         plan(t.providerId, t.kind, own, after);
       }
 
@@ -718,7 +784,6 @@ export async function settleAflApiFixtureStage(
           .map((r) => ({ homeClubId: clubByHist.get(r.homeClubHist ?? ''), awayClubId: clubByHist.get(r.awayClubHist ?? ''), createdAt: Infinity })),
       ]);
       const games = storedLive.length - (goneRows.length - gone);
-      const feedPrefix = input.provenance.manifestSha256.slice(0, FEED_PREFIX_LENGTH);
       /** One `mass_` rule: refuse, unless this run acknowledges exactly this number for exactly this feed. */
       const massRule = (
         code: 'mass_disappearance' | 'mass_club_change', flag: string, applies: boolean, count: number,
@@ -785,6 +850,11 @@ export async function settleAflApiFixtureStage(
         }
       }
 
+      const acceptedOwn = accepted === null ? undefined : owned.get(accepted);
+      const acceptedReversal: AflApiAcceptedReversal | undefined = acceptedOwn === undefined ? undefined : {
+        providerId: acceptedOwn.sourceRecordId, result: holds.has(acceptedOwn.sourceRecordId) ? 'held' : 'updated',
+        before: describeRow(acceptedOwn), after: describeRow(final.get(acceptedOwn)!), changes: differences(acceptedOwn, final.get(acceptedOwn)!),
+      };
       const review = {
         season: stage.season, acquiredAt, feedNotProved: unproved,
         held: held.map(({ providerId, fixture, stored, reasons }) => ({ providerId, fixture, stored, reasons })),
@@ -850,14 +920,15 @@ export async function settleAflApiFixtureStage(
           WHERE id = $1::bigint AND status = 'running' RETURNING id::text AS id`,
         [batch.id, counts.created, counts.updated, JSON.stringify({
           statusCounts: stage.statusCounts, actions: actions.map((x) => x.kind), fixtureReview: review,
-          ...(acknowledged === null ? {} : { acknowledged }),
+          ...(acknowledged === null ? {} : { acknowledged }), ...(acceptedReversal === undefined ? {} : { acceptedReversal }),
         }), held.length],
       );
       if (closed.length !== 1) throw new Error(`Cannot finalise import batch ${batch.id}.`);
 
       box.outcome = {
         status: planned.length === 0 ? 'no_changes' : input.mode === 'apply' ? 'applied' : 'dry_run',
-        refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, held, clashes, batchId: input.mode === 'apply' ? batch.id : null,
+        refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, held, clashes, ...(acceptedReversal && { acceptedReversal }),
+        batchId: input.mode === 'apply' ? batch.id : null,
       };
       if (input.mode === 'dry-run') throw new DryRunRollback();
     });
