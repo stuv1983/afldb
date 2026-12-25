@@ -15,12 +15,28 @@ commit.
 
 ## [Unreleased]
 
+### Long club pages no longer freeze Firefox in the three designs that are not live (ISSUE-435) (25 December 2026; PR #152, merge `a654b383`; not on DEV or production)
+
+- Footy Record, Stats Desk and Club Archive load a long club page in Firefox in about 2 to 6 seconds instead of more than a minute. Classic never had the fault.
+- The look is unchanged, except for tables with headings and no rows in Stats Desk and Club Archive (the goal leaders and ladder of a season with no matches), where two or three heading cells are styled differently.
+- `npm run test:a11y` now also needs Playwright's Firefox.
+
+### An operator can accept a home and away swap for one fixture (ISSUE-437) (25 December 2026; PR #151, merge `2b943150`; not on DEV or production)
+
+- The AFL API fixture settle has `--accept-reversed-sides <provider match id>:<feed>`. It updates one stored fixture whose home and away clubs the provider swapped, from one complete snapshot not older than 48 hours, and records the old and new values. Before, the game was held for the rest of the season.
+- It refuses a game that has, or could have, a result. The import batch does not record who ran the tool.
+
+### A club page keeps an unplayed game whose date has passed (ISSUE-438) (25 December 2026; PR #150, merge `c2b07b70`; not on DEV or production)
+
+- The upcoming panel lists such a game after the upcoming ones, marked "No result yet" and from the third day "Check date", until a result is linked, the date changes or the season's year ends. At most three are listed.
+- Known limitations: the club page is cached for up to 24 hours, so either label can still show after the result is stored. Until ISSUE-432 a withdrawn or replaced game can read "Check date".
+
 ### One faulty fixture no longer stops the season's fixture settle (ISSUE-433) (25 December 2026; PR #149, merge `e79a660d`; not on DEV or production)
 
 - The AFL API fixture settle holds back a fixture that clashes with a stored one, settles the rest, exits 3 and lists the fixture in Admin > Fixtures. Before, one clash refused the whole season.
 - A game reissued under a new provider id is stored beside the old one only when a complete feed, acquired within 48 hours, no longer lists the old id. No stored fixture is deleted, cancelled or overwritten.
 - The settle refuses a snapshot dated in the future, a feed that has lost more than a quarter of the stored games (at least 10), and three or more provider ids that now name other clubs. An operator can acknowledge either of the last two for one run and one feed.
-- Known limitations: a record with an unmapped venue or an unacknowledged status still refuses the season. A home and away reversal on one id is held and not updated (ISSUE-437). A reissued game is listed twice until ISSUE-432.
+- Known limitations: a record with an unmapped venue or an unacknowledged status still refuses the season. A home and away reversal on one id is held until an operator accepts it (ISSUE-437). A reissued game is listed twice until ISSUE-432.
 
 ### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 
@@ -32,7 +48,7 @@ commit.
 
 - Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture on the season page with its own status and warns administrators.
 - A fixture more than two whole days past its date with no linked result reads "No linked result".
-- Known limitations: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432). A game whose stored date is out of date and already past leaves that panel the day after the date, although it may be unplayed; this is older behaviour, and it stays on the season page. A result is linked by round, date and clubs when the result or an administrator's fixture has no provider id, so two games between the same clubs can then be confused.
+- Known limitations: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432). A game whose stored date is out of date and already past leaves that panel the day after the date, although it may be unplayed; this is older behaviour, it stays on the season page, and ISSUE-438 changes it. A result is linked by round, date and clubs when the result or an administrator's fixture has no provider id, so two games between the same clubs can then be confused.
 
 ### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 

@@ -3,11 +3,13 @@
 Cycle under the owner's two instructions of 24 December 2026. **Production was not contacted.** CAND-M `3439bb3f` (the ISSUE-351 release
 candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the stream returns and reviews, checked against the merged repository.
 
-**Status: DRAFT.** Two things are outstanding: the DEV check after the reboot of 25 December 16:00Z (section 7) and the cleanup record (section 13).
+**Status: DRAFT.** Two facts are still to come, each marked in its section: **TODO-REBOOT**, the DEV check after the reboot of 25 December 16:00Z (section 7), and
+**TODO-CLEANUP**, the final cleanup lines (section 13).
 
 ## 1. Summary
 
-- **Thirteen PRs** (#137 to #149), each independently reviewed and merged as a merge commit. Twelve were merged at the reviewed head. #146 was reviewed at
+- **Sixteen PRs** (#137 to #152), each independently reviewed and merged as a merge commit. Thirteen were merged at the reviewed head. #151 and #152 gained commits after the
+  review that change no behaviour (tests, comments, documents and, for #151, a merge of `main`). #146 was reviewed at
   `111841e4`; its two wording-only fixes, in `d68c38a3`, were checked by the coordinator and merged there. No migration merged; `main` ends at 120.
 - **ISSUE-351 is still NOT READY.** The reboot pre-check (B22) and the branch clean-up (B21) are done in preparation. The endpoint purchase, OD-12 and
   Astra's review are outstanding, so no sitting date exists.
@@ -17,16 +19,17 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
   owner's "must not be hidden" rule (section 6).
 - **ISSUE-406:** every reproduced defect is fixed. The Safari and NVDA checks are **not done**, so it stays open.
 - **ISSUE-409, 419, 426, 428** are prepared and rehearsed. Each now waits for an owner decision or an attended owner run.
-- **New:** 430, 431, 432, 435, 436, 437, 438 (open); 433 and 434 (resolved). Open issues: 19 to 26.
-- **ISSUE-433** was merged (#149) after the deployment. It is on `main`, **not on DEV**.
+- **New:** 430, 431, 432, 436 (open); 433, 434, 435, 437, 438 (resolved). Open issues: 19 to 23.
+- **ISSUE-433, 435, 437 and 438** were merged (#149 to #152) after the deployment. They are on `main`, **not on DEV**, and no further DEV deployment is authorised in this cycle.
+- **There has been no consolidated validation of `a654b383`.** The consolidated run covered `0658beff` only; #149 to #152 each had their own checks.
 - **Primary repository consolidation:** planned and rehearsed, **not performed** (section 12).
-- **Consolidated validation of candidate `0658beff`: PASS.** No defect introduced by this release and no deployment blocker was found (section 4).
+- **Consolidated validation of `0658beff`: PASS.** No defect introduced by this release and no deployment blocker was found (section 4).
 
 ## 2. Revisions
 
 | | Start | End |
 |---|---|---|
-| `origin/main` | `5ef8bff7` (PR #136) | `e79a660d` (PR #149), before the records PR; deployed and validated: `0658beff` (PR #148) |
+| `origin/main` | `5ef8bff7` (PR #136) | `a654b383` (PR #152), before the records PR; deployed and validated: `0658beff` (PR #148) |
 | DEV release | `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA` (rollback `1dd263245056-vjr5_HaCN44E-TEZNYNLH`) | `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-` (rollback `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`) |
 | DEV migration ledger | 120 | 120 (no migration merged) |
 | CAND-M | `3439bb3f` | `3439bb3f` |
@@ -50,6 +53,9 @@ The merged head is the merge's second parent; it is the reviewed head except for
 | #147 | 434, test placeholder | `06646b62` | `75b49c0b` | MERGE |
 | #148 | 406, accessibility; register updates 332, 357, 384 | `179045b9` | `0658beff` | round 1 MWF (2 MED, 5 LOW); round 2 MERGE |
 | #149 | 433, one faulty fixture no longer stops the settle; merged after the deployment | `ae0692f7` | `e79a660d` | round 1 DO NOT MERGE (3 MED, fixed); round 2 MERGE (5 LOW: L-16 to L-19 recorded, L-20 fixed in the records PR) |
+| #150 | 438, past-dated games stay in the club panel | `4e462a16` | `c2b07b70` | APPROVE (1 LOW, records wording) |
+| #151 | 437, accept a home and away swap | `1f50e43e` (reviewed: `fd37d93e`) | `2b943150` | APPROVE (2 LOW, closed by a test and wording) |
+| #152 | 435, Firefox freeze in the designs that are not live | `11d4459e` (reviewed: `7fff79be`) | `a654b383` | APPROVE (3 LOW, closed with tests, comments and documents) |
 
 ## 4. Validation totals and exit codes
 
@@ -90,6 +96,12 @@ Failed runs are included; smaller failed attempts during development are listed 
 | | DB-free, second run | `57687410` | 15,144 / 0 / 25 | 0 |
 | | DB-free | `d86fd65b` | 15,152 / 0 / 25 | 0 |
 | | four fixture integration files; repeated by the reviewer | `ae0692f7` | 154 / 0 / 0 | 0 |
+| #150 | DB-free; two integration files | `4e462a16` | 15,164 / 0 / 25; 61 / 0 / 0 | 0 |
+| | browser, four designs, 1440, 390 and 320 px | `4e462a16` | pass, after three failed runs on Footy Record's phone layout, then fixed | 0 |
+| #151 | DB-free; four fixture integration files | `1f50e43e` | 15,166 / 0 / 25; 175 / 0 / 0 | 0 |
+| #152 | DB-free; one integration file | `11d4459e` | 15,179 / 0 / 25; 17 / 0 / 0 | 0 |
+| | axe with the new Firefox check, four designs | `8ee5db27` (same CSS as the head) | 41 / 0 each | 0 |
+| | seeded browser suite, Classic only (reviewer) | `7fff79be` | 189 / 0 / 3 | 0 |
 
 **Failed attempts during development, each followed by a pass:** #137, `deploy-release` 127 / 1 and `qualify.sh` 27 / 1 on uncommitted trees; #141, the first
 gate-on build (exit 1, a statement timeout on a database that had not been analysed) and the first browser run (exit 1, a wait for network idle); #145,
@@ -136,7 +148,8 @@ Finished 25 December 2026, 05:14 AEDT. "By design" means documented in `docs/tes
   menu button). Some runs were repeated: Classic missed 1 of 1,586 table scrolls (that page then passed 64 of 64 with a longer wait), Stats Desk missed 12 under load (none in the complete
   rerun), and three contrast runs hit a 60 s page limit (ISSUE-435) and passed with 240 s.
 
-**Not covered by V:** #149, merged later. Its merged tree is identical to `ae0692f7`, validated in the table above.
+**Not covered by V:** #149 to #152, merged later. **There has been no consolidated run at `a654b383`.** Each PR had its own checks, in the table above, and each merged tree is identical to
+its PR's head. After #152 only one integration file was run; the fixture integration files last ran at `1f50e43e`, and the seeded browser suite ran on Classic only.
 
 **Not run by V:** a DEV deployment or smoke; any contact with production or a shared database; Stats Desk timing at `035bc2ad`; sort arrows on `/records/games` and
 `/awards/coleman-medal` (the probe's addresses return 404); ISSUE-430 with the gate on in the other three designs.
@@ -159,34 +172,36 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 | 429 | provider match id first; uncertain fixtures stay on the season page with an admin warning ([rules and limits](429b/README.md)) | not seen on DEV: a played fixture linked by id, the postponed and rescheduled labels, the admin badge; limits in section 6 |
 | 430 | filters survive the beta gate ([record](430/README.md)) | DEV probe passed; the landing after a real beta code is the owner's check; Caddy log filter on each host |
 | 431 | not shipped, replaced by 432; branch `claude/c24b-431` must never be merged | closes with 432 |
-| 432 | finished and reviewed on a local, unpushed branch only (`350b49ef`, provisional migration 121). DB-free 15,247 / 0 / 25 and integration 235 / 0 at `30912fd5`; `350b49ef` adds one test. The owner accepted the risk and the labels and approved the migration on 25 December. Not applied to any shared database | held until ISSUE-351 row N closes; then number check, push, merge and DEV in a later release; production after a full promotion rehearsal, in its own release |
-| 433 | **resolved, merge-scoped** (#149): one faulty fixture no longer stops the season. On `main`, not on DEV or production. LOW follow-ups L-14 and L-16 to L-19 are recorded in the ledger entry | |
+| 432 | finished and reviewed on a local, unpushed branch only (`350b49ef`, provisional migration 121). DB-free 15,247 / 0 / 25 and integration 235 / 0 at `30912fd5`; `350b49ef` adds one test. The owner accepted the risk and the labels and approved the migration on 25 December. Not applied to any shared database | held until ISSUE-351 row N closes; then number check, a new trial merge with two code changes for ISSUE-437 (one without a git conflict), push, merge and DEV in a later release; production after a full promotion rehearsal, in its own release |
+| 433 | **resolved, merge-scoped** (#149): one faulty fixture no longer stops the season. On `main`, not on DEV or production. LOW follow-ups L-14 and L-16 to L-18 are recorded in the ledger entry; #151 closed L-19 | |
 | 434 | **resolved** (#147) | |
-| 435 | Firefox freezes on long club pages. Carlton at 390 px, light: Footy Record 79.0 s (97.3 s at `035bc2ad`), Stats Desk 89.2 s, Classic (live) 1.6 s; Richmond similar. Not timed: Club Archive, and Stats Desk at `035bc2ad` | cause not investigated; blocks activating those designs |
+| 435 | **resolved, merge-scoped** (#152): Footy Record, Stats Desk and Club Archive froze Firefox on long club pages; Carlton at 390 px took 65 to 89 s and now takes 2 to 6 s ([record](435/README.md)). Table headings without rows look slightly different in two designs; Footy Record's squad page still takes 3.6 s. Safari not checked | |
 | 436 | a test base copied before its first `VACUUM` made three tests time out (reproduced; the original copy's state is inferred). By reading only, not measured: the promotion runbook has no `VACUUM` or `ANALYZE` between restore and serving | document fixes and a decision |
-| 437 | a home and away reversal on one id leaves the stored fixture out of date | to be closed before production first settles 2027 fixtures |
-| 438 | a club's upcoming panel drops an unplayed game the day after its stored date. The owner approved keeping it with a "check date" label. Written on a local branch (`6f24cb28`): "No result yet" for the season page's two days of grace, then "Check date" | not merged; database and browser checks and review owed |
+| 437 | **resolved, merge-scoped** (#151): an operator can accept a home and away swap for one game. Never run on DEV or production | |
+| 438 | **resolved, merge-scoped** (#150): an unplayed game with a past date stays in the club's panel, marked "No result yet", then "Check date" | |
 | 332, 357, 384, 425 | records brought up to date | unchanged |
 
 ## 6. Fixture limits the owner should know
 
 **ISSUE-429, merged:**
 
-1. **L-6: a genuine unplayed game can leave the club's upcoming panel.** If its stored date is out of date and already past, it drops out the day after that
-   date. **This touches the owner's rule** that such a fixture "must not be hidden ... because of stale scheduling information". The behaviour is older than this
-   cycle, the game stays on the season page, and from the third day it reads "No linked result" and administrators are warned. **The owner has decided** (25 December)
-   to keep such games in the panel with a "check date" label. That is ISSUE-438, not merged and not on DEV. Its first label, for the season page's two days of grace, reads "No result yet"; this is the coordinator's
-   refinement of the decision.
+1. **L-6: a genuine unplayed game can leave the club's upcoming panel** the day after its stored date, even when that date is out of date. **This touches the owner's rule** that such a
+   fixture "must not be hidden ... because of stale scheduling information". The game stays on the season page. **The owner decided** (25 December) to keep such games in the panel. That is
+   ISSUE-438, on `main` (#150). **DEV and production still have the old behaviour.**
 2. **L-7 and limit 2: a result can be linked to the wrong one of two games between the same clubs** when the result has no provider id, or when an administrator's
    fixture has none and the provider fixture that owns the result is not held. Nothing stored tells the two games apart. Results from the AFL API settle carry the id.
 3. A postponed game reissued under a new id is listed twice in the club's upcoming panel until ISSUE-432.
 
+**ISSUE-438, on `main`, not on DEV:** the club page is cached for up to 24 hours, so "No result yet" or "Check date" can still show **after the result is stored**. A late game in Perth can read
+"No result yet" while it is still on. Until ISSUE-432, a withdrawn or replaced game can read "Check date" until the year ends.
+
 **ISSUE-433, on `main`, not on DEV:**
 
-4. When the provider reverses home and away on one id, that game's sides, date, time, venue and status stay as stored, and even a later cancellation is not shown. Only SQL can correct
-   it. Tracked as ISSUE-437, **to be closed before production first settles 2027 fixtures**.
+4. When the provider reverses home and away on one id, that game's sides, date, time, venue and status stay as stored until an operator accepts the swap (ISSUE-437, #151). No scheduled job
+   runs this settle, so a person must notice it. The import batch does not record who ran the tool. **A release must carry #149 and #151 before production first settles 2027 fixtures.**
 5. **L-14, by design:** one record with an unmapped venue or an unacknowledged status still refuses the whole season. Recovery exists: map the venue and release, or use
    the acknowledge flag.
+6. A run exactly at the 25 % limit that also cancels a game makes a repeat of the same snapshot refuse as `mass_disappearance`. It fails safe and names the flag.
 
 ## 7. DEV deployment and rollback
 
@@ -205,7 +220,7 @@ that one automatic reboot, about 20 hours away, and the deployment ran once.
 **Different libraries.** Validation (section 4) ran on libc 2.39-0ubuntu8.13. The build and the deployment ran on 2.39-0ubuntu8.14. The release that was already serving, the database and
 the native modules were checked on 8.14 before the execute; the full validation was not repeated on it.
 
-**OWED: the check after the reboot.** After 16:10Z and before the settle at 18:13Z on 25 December. It is read-only and prepared, and has not run.
+**TODO-REBOOT: the check after the reboot is owed.** After 16:10Z and before the settle at 18:13Z on 25 December. It is read-only and prepared, and has not run.
 
 | After-check on DEV | Result |
 |---|---|
@@ -231,7 +246,7 @@ The arrow figures differ from V's 3.57:1 because DEV stores the dense theme, whi
 - postponed and rescheduled labels, and a played fixture linked by provider id: DEV has three fixtures, all 2027 (one scheduled, one cancelled, one void);
 - Safari and NVDA;
 - sort arrows on `/records/games` and `/awards/coleman-medal` (the probe's addresses return 404);
-- ISSUE-433, merged after the deployment.
+- ISSUE-433, 435, 437 and 438 (#149 to #152), merged after the deployment. No further DEV deployment is authorised in this cycle.
 
 **Existing DEV data, not caused by this release:** `/seasons/2027` returns 404 (no such season row), and the 2025 season page shows no match or club count.
 
@@ -282,7 +297,9 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | 431 | "allow admins to void replaced fixtures, as recommended" | later: "Do not ship an irreversible void action that cannot satisfy these requirements." |
 | 432 | "I approve development of a permanent administrative mechanism for explicitly associating superseded or postponed fixtures with their replacement fixture." | "Do not apply additional migrations to shared DEV or production without separate approval." |
 | 432, risk, labels and migration | "accept the ISSUE-432 risk and labels, and approve migration 121" (25 December) | Risk: a wrong decision takes a genuine game off the club's upcoming panel, also a dated one if the feed wrongly leaves it out. It stays on the season page. An administrator can reverse it at any time, but there is no time limit, no scheduled job restores the game, and a later settle may not restore it. If a later feed drops the game again, the decision applies again without asking. Labels: "Replaced", with a link, and "No longer scheduled". The branch stays unpushed until ISSUE-351 row N closes |
-| 438 (429, L-6) | "keep past-dated games in the upcoming panel, as recommended" (25 December) | with a "check date" label; after this cycle's DEV deployment. The label "No result yet" for the first two days is the coordinator's wording |
+| 438 (429, L-6) | "keep past-dated games in the upcoming panel, as recommended" (25 December) | with a "check date" label; after this cycle's DEV deployment. The label "No result yet" for the first two days is the coordinator's wording; the owner has been told |
+| 437 | "go ahead and build the ISSUE-437 fix" (25 December) | building only; running it against DEV or production data is separate |
+| 435 | "fix the ISSUE-435 Firefox freeze next" (25 December) | |
 
 **Open:**
 
@@ -300,10 +317,10 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 ## 10. Open issues by severity
 
 - **High (1):** 367
-- **Medium (12):** 332, 351, 352, 357, 376, 419, 428, 429, 430, 432, 435, 437
-- **Low (13):** 362, 383, 384, 405, 406, 408, 409, 414, 425, 426, 431, 436, 438
+- **Medium (10):** 332, 351, 352, 357, 376, 419, 428, 429, 430, 432
+- **Low (12):** 362, 383, 384, 405, 406, 408, 409, 414, 425, 426, 431, 436
 
-Total 26. Resolved in the cycle: 433 (merge-scoped) and 434.
+Total 23. Resolved in the cycle: 433, 435, 437 and 438 (merge-scoped, not on DEV) and 434.
 
 ## 11. Privacy
 
@@ -335,4 +352,10 @@ local branches and bundles are kept.
 
 - Two merged local branches were deleted (`claude/release-17822b29-prep-20261123`, `claude/successor-packet-d4-20261201`).
 - `.codex/` was added to the local `.git/info/exclude` with the owner's approval; every copy was left in place.
-- **TODO-CLEANUP:** what the cleanup removed and what remains: worktrees, merged branches (local and remote), host workspaces, running processes.
+- **Cleaned up so far (25 December):**
+  - 18 worktrees of this cycle removed. `432` and `records` remain.
+  - 16 merged branches of this cycle deleted locally and on `origin`, after a check that `main` contains them.
+  - On `origin` only `claude/c24b-431` remains from this cycle. **It must never be merged.** Local only: `claude/c24b-431`, `claude/c24b-432-schema` (never pushed before ISSUE-351 row N) and
+    `claude/c24b-records`.
+  - The cycle's folder on the DEV host was archived privately and deleted. The deployment workspace stays until the check after the reboot.
+- **TODO-CLEANUP:** the final cleanup lines.
