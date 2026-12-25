@@ -1,0 +1,53 @@
+# ISSUE-430: beta gate return address, checked without a real beta code (26 Dec 2026, c1226)
+
+Isolated only: gate-**on** production builds of the application at `95ccc05f`, a private database copy, one synthetic code, and a
+private Caddy 2.11.9 on loopback. The live Caddy was read, never reloaded or contacted. No real credential was used.
+
+## Result
+
+| Question | Answer |
+|---|---|
+| Is the requested address kept through the gate? | Yes: club filter, search text, paging and sorting, repeated, empty and valueless parameters, `%26 %2B %23 %25`, accents and emoji |
+| Can it send a visitor off the site? | Not in any case tried: absolute, protocol-relative, backslash, encoded and double-encoded, control characters, nested `from`, over-long |
+| Does the application log it? | No query value and no code in the application's output |
+| Does DEV's proxy log it? | **Yes.** DEV's live Caddyfile has no log filter. A logging-only patch is prepared: [CADDY-PACKET.md](CADDY-PACKET.md) |
+
+Expected differences: a space may come back as `+`, `flag` as `flag=`, `;` as `%3B`; `token` parameters are dropped; an address over the
+length limit returns to its path without the query.
+
+## Runs (streamanator, Node 22.23.2)
+
+`traffic.mjs` makes 98 checks per run (browser journeys with and without JavaScript, gate / return / page for 14 addresses, hostile
+paths and targets). `rehearse.sh` drives it through the private Caddy and then reads the log.
+
+| Run ([output](rehearse-output.txt), [the 98 checks](traffic-output.txt)) | Rehearsal | Journeys | Exit |
+|---|---|---|---|
+| `rehearse.sh config`: patch, hashes, adapt, validate, unchanged outside logging, reverse patch | 10 passed, 0 failed | | 0 |
+| `design classic both` | 19 passed, 0 failed | 98 / 0 current, 98 / 0 proposed | 0 |
+| `design footy-record`, `stats-desk`, `club-archive` | 4 passed, 0 failed each | 98 / 0 each, proposed | 0 each |
+
+Log lines holding a query value, Classic, same journeys:
+
+| DEV configuration | Lines | Holding a query value | Fields |
+|---|---|---|---|
+| current | 333 | 258 | `Referer` 206, `uri` 62, `Location` 33, `X-Action-Redirect` 4 |
+| proposed | 328 | 0 | none |
+
+With the application down, Caddy's error record (the journal on DEV) holds the query under the current configuration and not under the
+proposed one. A broken configuration is refused while the running one keeps serving; the rollback reload works.
+
+## Corrections made on the way
+
+- **A rule added and withdrawn.** Commit `9642c3c3` made both repository Caddyfiles drop `X-Nextjs-Rewritten-Query`, on a reading of Next's
+  source. Measured: for the `by-club` rewrite Next 16.3.1 sends that header **empty**, on redirects and on completed responses. There was no
+  leak, so `1e047e6b` returned both files to the base.
+- **Earlier Classic runs failed** (17 / 2, then 16 / 3). The causes were in the scripts: Caddy withholds traffic for up to 30 s after an
+  outage; the checks compared raw strings where the gate re-encodes; the marker stood in a hostile *path*, which is logged on purpose.
+  `/advanced-search` is a retired route and answers 308.
+
+## Not covered
+
+- The landing on DEV itself with a real code (owner).
+- Production's proxy: not contacted.
+- The log files DEV has already written (packet, section 6).
+- The path of a request is still logged. Only queries and invite tokens are removed.

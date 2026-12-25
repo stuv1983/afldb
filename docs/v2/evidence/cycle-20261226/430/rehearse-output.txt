@@ -1,0 +1,73 @@
+Checkout 1e047e6b (rehearsal scripts), application builds 95ccc05f, Caddy v2.11.9
+
+rehearse.sh config
+PASS  live file is the pinned one (bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702)
+PASS  patch applies without fuzz (0)
+PASS  patched file is the pinned one (1acc363c7ed6679095baae046fb7447c64bb3c6adc4b57805bce65ce804c27c3)
+PASS  caddy adapt, current (0)
+PASS  caddy validate, current (0)
+PASS  caddy adapt, new (0)
+PASS  caddy validate, new (0)
+PASS  routes, proxy and headers (identical outside logging)
+PASS  caddy fmt: nothing to change (0)
+PASS  reverse patch restores the live bytes (bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702)
+== TOTAL config: 10 passed, 0 failed
+exit 0
+
+rehearse.sh design classic
+PASS  application down, current configuration: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (yes)
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, classic-current (0)
+INFO current: log lines 333, holding a query value 258, in: request>headers>Referer 206, request>uri 62, resp_headers>Location 33, resp_headers>X-Action-Redirect 4
+PASS  current configuration logs query values (yes)
+PASS  a broken configuration is refused (1)
+PASS    and the running one still serves (200)
+PASS  reload to the proposed configuration (0)
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, classic-proposed (0)
+INFO proposed: log lines 328, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+PASS  application log lines holding a query value or the code (0)
+PASS  application down, proposed configuration: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (no)
+PASS  rollback reload (0)
+PASS  application down, rolled back: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (yes)
+== TOTAL design classic: 19 passed, 0 failed
+
+rehearse.sh design footy-record
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, footy-record-proposed (0)
+INFO proposed: log lines 332, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design footy-record: 4 passed, 0 failed
+
+rehearse.sh design stats-desk
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, stats-desk-proposed (0)
+INFO proposed: log lines 359, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design stats-desk: 4 passed, 0 failed
+
+rehearse.sh design club-archive
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, club-archive-proposed (0)
+INFO proposed: log lines 444, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design club-archive: 4 passed, 0 failed

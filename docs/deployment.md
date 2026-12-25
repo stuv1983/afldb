@@ -1620,7 +1620,9 @@ DEV needs no Caddy step. Its live `/etc/caddy/Caddyfile` (sha256
 the route already reaches the application: no install, no reload. Do **not**
 install the repository `deploy/Caddyfile` on DEV for this route; it also
 carries the ISSUE-357 path-shape layer and the ISSUE-362 log filter, which
-DEV does not run. See
+DEV does not run. So DEV's access log holds query strings and link tokens; a
+logging-only patch is prepared, not installed (AFLDB-ISSUE-430,
+`docs/v2/evidence/cycle-20261226/430/CADDY-PACKET.md`). For the route, see
 `docs/v2/evidence/cycle-20261223/411/DEV-CADDY-STEP.md`.
 
 Production:

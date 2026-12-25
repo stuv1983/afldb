@@ -1,0 +1,100 @@
+PASS browser, club filter: at the gate
+PASS browser, club filter: landing after a wrong then the right code
+PASS browser, club filter: the club is selected
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+PASS browser: no off-site request
+PASS browser, search with encoded & + # = ?, a space and an emoji: landing
+PASS   no off-site request
+PASS browser, pagination and sorting: landing
+PASS   no off-site request
+PASS browser, repeated parameters: landing
+PASS   no off-site request
+PASS browser, hostile target: lands home
+PASS   no off-site request
+PASS browser without JavaScript: landing
+PASS gate /seasons/2027/fixtures?club=richmond
+PASS   return
+PASS   page
+PASS gate /match-search?season=2024&club=richmond&club=carlton&page=2&x=zqmark
+PASS   return
+PASS   page
+PASS gate /players?q=zqmark&page=3&sort=games&dir=asc
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark%26a%2Bb%23c+d%20e%3D%3F
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark%20caf%C3%A9%20%F0%9F%8F%89
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark%25%2520
+PASS   return
+PASS   page
+PASS gate /match-search?club=richmond&club=carlton&empty=&flag&x=zqmark
+PASS   return
+PASS   page
+PASS gate /advanced-search?club=richmond&x=zqmark
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark//evil.example/a
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark%0D%0AX-Test%3A%201
+PASS   return
+PASS   page
+PASS gate /search?q=zqmark;push
+PASS   return
+PASS   page
+PASS gate /players?q=zqmark&token=zqmarkSECRET&page=2
+PASS   return
+PASS   page
+PASS gate /search?q=zqmarkxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS   return
+PASS   page
+PASS gate /search?q=zqmarkxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS   return
+PASS   page
+PASS hostile path //evil.example/a anonymous (308)
+PASS hostile path //evil.example/a admitted (308)
+PASS hostile path ///evil.example anonymous (308)
+PASS hostile path ///evil.example admitted (308)
+PASS hostile path /\evil.example anonymous (307)
+PASS hostile path /\evil.example admitted (404)
+PASS hostile path /%5Cevil.example anonymous (307)
+PASS hostile path /%5Cevil.example admitted (404)
+PASS hostile path /%2F%2Fevil.example anonymous (307)
+PASS hostile path /%2F%2Fevil.example admitted (404)
+PASS hostile path /x/..//evil.example anonymous (308)
+PASS hostile path /x/..//evil.example admitted (308)
+PASS hostile path /x/%2e%2e//evil.example anonymous (308)
+PASS hostile path /x/%2e%2e//evil.example admitted (308)
+PASS hostile path /a%0d%0aLocation:%20https://evil.example anonymous (308)
+PASS hostile path /a%0d%0aLocation:%20https://evil.example admitted (308)
+PASS hostile path /%E2%80%A8 anonymous (307)
+PASS hostile path /%E2%80%A8 admitted (404)
+PASS hostile path /%zz anonymous (400)
+PASS hostile path /%zz admitted (400)
+PASS hostile path /beta?from=//evil.example anonymous (200)
+PASS hostile path /beta?from=//evil.example admitted (307)
+PASS hostile path /beta/?from=//evil.example anonymous (308)
+PASS hostile path /beta/?from=//evil.example admitted (308)
+PASS hostile target "//evil.example/a" goes home
+PASS hostile target "/\\evil.example" goes home
+PASS hostile target "\\\\evil.example" goes home
+PASS hostile target "/%2Fevil.example" goes home
+PASS hostile target "/%5Cevil.example" goes home
+PASS hostile target "%2F%2Fevil.example" goes home
+PASS hostile target "/%252Fevil.example" goes home
+PASS hostile target "/x/..//evil.example" goes home
+PASS hostile target "https://evil.example/" goes home
+PASS hostile target "https:evil.example" goes home
+PASS hostile target "javascript:alert(1)" goes home
+PASS hostile target "/a\r\nLocation: https://evil.example" goes home
+PASS hostile target "/a%0d%0aLocation:x" goes home
+PASS hostile target "/\t/evil.example" goes home
+PASS hostile target "/beta?from=/beta?from=//evil.example" goes home
+PASS hostile target "/beta/verify?token=zqmark" goes home
+PASS hostile target "/admin/login" goes home
+PASS hostile target "/api/health" goes home
+PASS hostile target "/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx goes home
+TOTAL pass 98 fail 0
