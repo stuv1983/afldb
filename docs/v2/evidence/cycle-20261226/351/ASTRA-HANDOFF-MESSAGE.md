@@ -1,0 +1,47 @@
+# The message for the owner to send to Astra (OD-6)
+
+**Not sent.** Written 26 December 2026; replaces the 24 December message, which was never sent. Send it only after this branch is merged to `main` with a merge commit, because the revisions below must be reachable on GitHub. Copy everything between the lines.
+
+---
+
+Subject: AFLDB production release review (C10, part 1)
+
+Hi Astra,
+
+Could you please review the AFLDB production release packet? This is part 1. Nothing has been released, and I have not approved a release.
+
+Start with this one document, which lists everything else:
+
+- Repository: https://github.com/stuv1983/afldb.git
+- Revision: e9ec4009aba82acdcc4e197e69ba517d880181e6
+- File: docs/v2/evidence/cycle-20261226/351/ASTRA-C10-PACKET.md
+- SHA-256: 365e16abaca581720457e4738129a8b86c890b63eb60c3d044d1b522f41fd269
+- File list, ASTRA-FILES.tsv, SHA-256: 27f537434cb1914fca43e7a28262409bb17039059b8e91a798e564e1bb67572a
+
+What is under review:
+
+- Release candidate: 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (frozen)
+- Release scripts: f60ee471d1fabd71cad41a65f4c558b7566b8de3
+- Script manifest SHA-256: f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be
+
+Please look hardest at these three things:
+
+1. Migration step 5a now moves two Git refs on the production server while it runs, then puts them back. This is a new kind of production write.
+2. The new reboot check must never pass when it could not read something.
+3. Rollback after migration 119 has been applied: the old release then runs on a newer database.
+
+One test harness was out of date and failed when it was run again; its correction is in the packet, section 4. Please check that it is a fair correction.
+
+Your PASS of 4 December on the backup gate's verify packet (at 7918ef7b) still covers it; its files have not changed.
+
+Two things do not exist yet, so please do not treat them as reviewed: the dated version of the scripts, and the proof that the off-site backup machine qualifies. Two container rehearsals are also still to be repeated. All of these will come as part 2.
+
+All other reviews so far were internal. They are not a substitute for yours, and I am not presenting them as your approval.
+
+For each of sections 2.1 to 2.8, please reply with PASS, PASS WITH CONDITIONS or FAIL, any findings with severity and file and line, and the script revision you reviewed. If you can, tell me roughly how long you need
+for part 1, and later for part 2, because the release date depends on it.
+
+Thanks,
+Stu
+
+---
