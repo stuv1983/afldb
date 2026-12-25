@@ -572,8 +572,9 @@ its fixtures, a match, a club, a records table, `/admin/login`), light and dark,
 WCAG 2.0-2.2 A/AA violations fail a page at any impact; best-practice results are written to the evidence JSON and do
 not fail it. No rule is disabled and nothing is excluded. Its `testDir` is outside `tests/e2e`, so the E2E lanes never
 pick it up. The same config's `long-page-firefox` project runs `tests/a11y/long-page.spec.ts` (1 test): a club page of
-over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-435: 72 to 89 s before, 2 to 4 s after). It
-needs a populated database and `npx playwright install firefox`.
+over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-435: 65 to 89 s before, 2 to 6 s after). It
+needs a populated database and `npx playwright install firefox`. A badly overloaded host can fail it falsely: the whole test
+takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
 
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts

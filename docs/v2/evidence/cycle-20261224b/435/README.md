@@ -3,13 +3,15 @@
 Production builds on the DEV test host, each on its own disposable database (a populated rehearsal copy without AFLW data, plus
 218 synthetic 2026 fixtures); Playwright Firefox 153. No shared database, stored design or service was touched. Production was
 not contacted. The study ran on `e79a660d` (before) and `35f4b5b2` (after). Main then gained ISSUE-437 and 438; it was merged and the
-key checks were repeated on main `2b943150` against the merged branch `8ee5db27`. Commits after that touch only tests and this record.
+key checks were repeated on main `2b943150` against the merged branch `8ee5db27`. Commits after that change only tests, code
+comments and documentation; the built CSS stayed byte-identical.
 
 ## Cause
 
 The three designs asked every table about its rows, for example
-`.ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])`. Firefox re-tests such a rule for the rows it
-adds while it parses, and the time grows faster than the number of rows. Classic has no such rule and never froze.
+`.ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"])`. The measurements below show
+that these rules are the cause, and that the time grows faster than the number of rows. How it happens inside Firefox (it re-tests such a
+rule for the rows it adds while it parses) is inferred. Classic has no such rule and never froze.
 
 - **Where the time goes** (Firefox profiler, Footy Record, Carlton, 390 px): 86% in the HTML parser's tree operations (about 65 s),
   style computation about 9%, layout 0.8%, script 0.5%, paint 0.2%.
@@ -74,6 +76,13 @@ together, some of them for Classic's shared answer tables; no one of them alone 
 
 ## The look
 
+**One visible difference: tables with a heading and no rows, in Stats Desk and Club Archive.** The marks come from the columns, so an
+empty table carries them too; the old rules read the rows, so on an empty table they found no row header. On `/seasons/2027` (no matches
+yet) the goal leaders and the ladder are such tables: 2 or 3 heading cells are styled differently at 320, 390 and 1440 px. In the ladder
+"Pos" is no longer the pinned heading; "Club" is, as it is once the table has rows. The text is the same, and Footy Record is not affected.
+This is kept on purpose. The independent review found it: `/seasons/2027` was not among the pages compared below, and the marks test skips
+tables without rows.
+
 - **Computed style and position of every element,** old build against new, in Chromium: 170 pages per design (home, clubs, seasons,
   fixtures, players, matches, records, awards, draft, coaches, venues, search), 390 and 1440 px light, the same with the row-hover rules
   forced on, and 320 and 768 px dark. Large tables were sampled past row 120. Equal, except the home page (it shows random matches) and
@@ -99,8 +108,9 @@ together, some of them for Classic's shared answer tables; no one of them alone 
 ## Regression checks
 
 - `tests/site-design.test.ts`: no design rule may ask all tables about their rows with `:has()`; each mark keeps its weight.
-- `tests/site-design-parity.test.ts`: every table of every fixture route carries marks that agree with its rows (this also covers AFLW,
+- `tests/site-design-parity.test.ts`: every table with rows, on every fixture route, carries marks that agree with them (this also covers AFLW,
   the grid solver and the qualifying-matches page, which the measured pages do not).
-- `tests/a11y/long-page.spec.ts`: the Carlton page must load in Firefox within 30 s.
+- `tests/a11y/long-page.spec.ts`: the Carlton page must load in Firefox within 30 s. The whole test takes 3.7 to 5.4 s normally and 25 to 29 s
+  with 48 busy loops on the 24-core host (reviewer's figures), so a badly overloaded host could fail it falsely.
 - With the old stylesheets the first check fails for all three designs; on the old build the browser check fails at 30 s (it passes on
   the new one).

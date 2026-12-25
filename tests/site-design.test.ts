@@ -3838,7 +3838,8 @@ function hasArguments(css: string): string[] {
 }
 
 describe('no design rule asks every table about its rows with :has() (AFLDB-ISSUE-435)', () => {
-  // Firefox re-tests such a rule for each row it parses and reads the whole table each time: 72 to 89 s on a club page of 2,000 rows.
+  // Such rules held Firefox for 65 to 89 s on a club page of 2,000 rows (measured). Inferred from that: it re-tests them as it parses
+  // rows, reading the whole table each time.
   // The mark on the <table> (`dsTableMarks`) says the same. Allowed: a rule limited to one named table, and the one listed
   // rule, limited to the short tables with no `data-ds-table` (captains, honours), which cost nothing measurable there.
   const ALLOWED = new Set(['.ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child)']);

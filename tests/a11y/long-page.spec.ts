@@ -1,10 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * The longest public page stays usable in Firefox (AFLDB-ISSUE-435). A design rule that asks a table about its rows with
- * `:has(tbody ...)` makes Firefox re-read the whole table for each row it parses: a club page of 2,000 rows took 72 to
- * 89 s, against 2 to 4 s without such rules. The limit is far from both, so host load does not decide the result. The
- * structural half of the check is in tests/site-design.test.ts.
+ * The longest public page stays usable in Firefox (AFLDB-ISSUE-435). With design rules that ask a table about its rows
+ * with `:has(tbody ...)`, a club page of 2,000 rows took 65 to 89 s at 390 px, against 2 to 6 s without them. That Firefox
+ * re-reads the whole table as it parses rows is inferred from the measurements.
+ *
+ * Host load can decide the result. The whole test normally takes 3.7 to 5.4 s; with 48 busy loops on a 24-core host it
+ * passed, but in 25 to 29 s, near the 30 s navigation limit. On an overloaded host a failure may be false: run it again
+ * on a quiet one. The structural half of the check, which no load affects, is in tests/site-design.test.ts.
  */
 const CLUB = process.env.AFLDB_A11Y_LONG_CLUB ?? 'carlton';
 const LOAD_LIMIT_MS = 30_000;

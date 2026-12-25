@@ -100,9 +100,10 @@ export function dsAlign<Row>(column: DsColumn<Row>): DsAlign {
  * What the design CSS needs to know about a table's columns, said once on the `<table>` (AFLDB-ISSUE-435):
  * - `data-ds-row-header`: the 1-based positions of the row header columns (space separated), absent when there is none;
  * - `data-ds-date-home`: the 1-based position of the `home` column of a match list that opens with its `date`.
- * The CSS used to ask the table's body with `:has(tbody ...)`. Firefox re-tests such a selector for every row it parses,
- * and each test reads the whole table, so a club page of 2,000 rows froze it for over a minute. Never key a `:has()` on
- * something every body row or cell carries: mark the table instead (tests/site-design.test.ts holds the rule).
+ * The CSS used to ask the table's body with `:has(tbody ...)`, and a club page of 2,000 rows froze Firefox for over a
+ * minute. Measured: those selectors are the cause. Inferred: Firefox re-tests them as it parses rows, reading the whole
+ * table each time. Never key a `:has()` on something every body row or cell carries: mark the table instead
+ * (tests/site-design.test.ts holds the rule). The marks come from the columns, so a table with no rows carries them too.
  */
 export type DsTableMarks = { 'data-ds-row-header'?: string; 'data-ds-date-home'?: string };
 

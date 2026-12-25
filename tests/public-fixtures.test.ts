@@ -1757,6 +1757,9 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
   // AFLDB-ISSUE-435: the pinned Home cell of these tables follows the marks on the <table>, no longer a `:has()` on the rows.
   for (const design of ['footy-record', 'stats-desk', 'club-archive'] as const) {
     it(`${design}: the fixtures page and the club panel carry the marks their rows call for`, async () => {
+      mockState.rows = edgeCaseSeason();
+      mockState.recordedOn = '2026-11-01';
+      mockState.season = { year: 2027, league: 'AFL' };
       const rounds = await renderFixturesPage(design);
       expect(expectTableMarks(rounds), 'round tables').toBeGreaterThan(0);
       for (const table of findAll(rounds, (n) => n.tag === 'table')) expect(table.attrs['data-ds-date-home']).toBe('3');
