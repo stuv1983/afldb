@@ -97,6 +97,8 @@
 #      extracted and run with the real release.mjs of CAND on sandbox roots (H2): the restart instruction BEFORE ROLLBACK LEDGER CHECK FAIL (exit 3) for a target without
 #      migrationHead and for a missing --ledger-head, PASS and the D-R5 line on the accepted-ahead path. node_modules is the 17822b29 rehearsals' tree (lock 984b4422,
 #      production's lock after P2); CAND-M's lock is b00efd0c with the same 553 package entries apart from the root engines (checked with node in section B).
+#  15. c1226 (26 Dec 2026): the fixture-manifest test counts the fifteenth member (r1-reboot-check.sh, C8 r3/r4); section R's fixture clones descend from BASE and hold its real
+#      migrations, because row 0 input 8 (refs, C8 r1) needs CAND as an ancestor, and three refs cases are new. Found by the first run since C8: 478 passed, 60 failed.
 set -uo pipefail; export LC_ALL=C
 STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}; BASE=${4:?BASE (the tested commit T, 40 hex)}
 [[ $BASE =~ ^[0-9a-f]{40}$ ]] || { echo "STOP BASE (argument 4) must be a 40-hex commit id"; exit 2; }
@@ -1066,8 +1068,8 @@ mut_hash_differs() { [ -n "$WANT" ] && [ "$WANT" != "$GOT" ] && [ "$WANT" = "$(s
 t "the fixture copy's sha256 differs from the manifest entry for r1-p4-gate-promote.sh (the entry exists and equals the shipped P4)" mut_hash_differs
 t "control: the manifest against a directory holding the UNMUTATED copy passes sha256sum -c --strict" bash -c "cd '$MCTL' && sha256sum -c --strict SHA256SUMS > /dev/null"
 MOUT=$(cd "$MUT" && sha256sum -c --strict SHA256SUMS 2>&1); MRC=$?; printf '%s\n' "$MOUT" | grep -v ': OK$' | sed 's/^/    /'
-mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 13 ]; }
-t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other thirteen members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
+mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 14 ]; }
+t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other fourteen members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
 t "the manifest file itself is unchanged in that directory (the printed digest alone would NOT catch the mutation; the -c step does)" bash -c "[ \"\$(sha256sum < '$MUT/SHA256SUMS' | cut -c1-64)\" = \"\$(sha256sum < '$S/SHA256SUMS' | cut -c1-64)\" ]"
 mut_literals() { local a b; a=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$CUTOFF_LOCAL" ) 2>&1 ); b=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$RESTART_BY_LOCAL" 'restart deadline' ) 2>&1 )
   echo "  fixture copy: cutoff $a restart-by $b"; [ "$a" = "$CEXP" ] && [[ $b =~ ^[0-9]{10}$ ]] && [ "$b" -gt "$a" ]; }
@@ -1315,7 +1317,11 @@ ckg() { git -C "$1" add -A && git -C "$1" -c user.name=d4-rehearsal -c user.emai
 PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128; R8X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 # The bundle carries no packet commit, so a fixture owner clone CKS holds (1) an OLDER re-pin's manifest, SREVO, then (2) exactly the
 # staged bytes, SREVS. r1-ready.sh (re-pin r2, R2-001) must bind its SREV4 and digest arguments to the staged directory.
-CKS=$W/cks; git init -q "$CKS"; mkdir -p "$CKS/$PK/scripts"; sed 's/^[0-9a-f]/0/' "$S/SHA256SUMS" > "$CKS/$PK/scripts/SHA256SUMS"; ckg "$CKS" 'FIXTURE an older re-pin'
+# C8 (row 0 input 8, refs; added c1226): CK's HEAD must descend from CAND and differ from it in src/db/migrations by exactly migration 120. A fixture clone
+# therefore starts at BASE (= <T>) with borrowed objects and BASE's REAL src/db/migrations; the rest of BASE's tree is left out.
+ckbase() { git init -q "$1" && printf '%s\n' "$W/origin.git/objects" > "$1/.git/objects/info/alternates" && git -C "$1" update-ref HEAD "$BASE" \
+  && git -C "$1" read-tree --prefix=src/db/migrations/ "$BASE:src/db/migrations" && git -C "$1" checkout-index -a || { echo "STOP fixture clone $1"; exit 1; }; }
+CKS=$W/cks; ckbase "$CKS"; mkdir -p "$CKS/$PK/scripts"; sed 's/^[0-9a-f]/0/' "$S/SHA256SUMS" > "$CKS/$PK/scripts/SHA256SUMS"; ckg "$CKS" 'FIXTURE an older re-pin'
 SREVO=$(git -C "$CKS" rev-parse HEAD); OLDMAN=$(sha256sum < "$CKS/$PK/scripts/SHA256SUMS" | cut -c1-64)
 cp -a "$S"/. "$CKS/$PK/scripts"/; ckg "$CKS" 'FIXTURE the staged scripts'; SREVS=$(git -C "$CKS" rev-parse HEAD); MANS=$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)
 # DATED PACKET: what r1-ready.sh reports on the SHIPPED bytes depends on the shipped literals. PENDING: sitting-date and window are PENDING inputs (five pending).
@@ -1331,7 +1337,7 @@ rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && 
   && grep -q '^READY next-morning PASS ' <<< "$RDO" && grep -q "$RDSD_RE" <<< "$RDO" && grep -q "$RDWIN_RE" <<< "$RDO" \
   && { [ $DATED = 0 ] || { ! grep -q '^PENDING sitting-date' <<< "$RDO" && ! grep -q '^PENDING window' <<< "$RDO"; }; } \
   && grep -qx "READY type-check PASS TC_EVIDENCE names CAND $CAND" <<< "$RDO" && grep -q '^PENDING approval: ' <<< "$RDO" && grep -q '^PENDING endpoint: ' <<< "$RDO" && grep -q '^PENDING g0-date: ' <<< "$RDO" \
-  && grep -qF "READY RESULT STOP: $RD5" <<< "$RDO" && nonet; }
+  && grep -q '^READY refs PASS the migration delta CAND\.\.' <<< "$RDO" && grep -qF "READY RESULT STOP: $RD5" <<< "$RDO" && nonet; }
 t "r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes; $([ $DATED = 1 ] && echo "DATED $SL: sitting-date, window and type-check PASS, three PENDING inputs approval endpoint g0-date" || echo 'PENDING literals: five PENDING inputs')): packet and next-morning PASS, type-check PASS, READY RESULT STOP, exit 1; no network" rd_shipped
 rd_args() { rdy "$S/r1-ready.sh" "$CKS" abc "$MANS"; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
 t "r1-ready.sh with a malformed SREV4: exit 2" rd_args
@@ -1355,7 +1361,7 @@ sed -i -e "s|^CUTOFF_LOCAL='[^']*'.*\$|CUTOFF_LOCAL='$SDX 11:30'   # FIXTURE-NOT
 fx_diff() { local f n=0; for f in r1-p1-precheck.sh r1-p2-ff.sh r1-p3-build.sh r1-rawhead.sh r1-m119-migrate.sh r1-p4-gate-promote.sh; do n=$((n + $(diff "$S/$f" "$FX/$f" | grep -c '^>'))); done
   [ "$n" = 7 ] && [ "$(diff -r "$S" "$FX" | grep '^>' | grep -vc 'FIXTURE-NOT-APPROVED')" = 0 ]; }
 t "the fixture copy differs from the shipped scripts only by seven FIXTURE-NOT-APPROVED literal lines (five SITTING_DATE, CUTOFF_LOCAL, RESTART_BY_LOCAL)" fx_diff
-git init -q "$CKX"; mkdir -p "$CKX/$PK/scripts" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
+ckbase "$CKX"; mkdir -p "$CKX/$PK/scripts" "$CKX/$R9X/offhost" "$CKX/$R7X/verify/bundle"
 echo 'FIXTURE-NOT-APPROVED qualified endpoint' > "$CKX/$R9X/offhost/QUALIFIED-ENDPOINT"
 echo 'FIXTURE-NOT-APPROVED verify packet manifest (any content: the fixture statement names its sha256)' > "$CKX/$R7X/verify/SHA256SUMS"
 mkdir -p "$CKX/$R8X"; PVF=$(sha256sum < "$CKX/$R7X/verify/SHA256SUMS" | cut -c1-64)   # review A1-002: the reviewed pin, as OWNER-PROCEDURE carries it (twice)
@@ -1385,14 +1391,14 @@ fxsync() { # the fixture's own manifest regenerated, its bytes committed to CKX 
   && cp -a "$FX"/. "$CKX/$PK/scripts"/ && ckg "$CKX" 'FIXTURE scripts' && SREVX=$(git -C "$CKX" rev-parse HEAD) && MANX=$(sha256sum < "$FX/SHA256SUMS" | cut -c1-64) && apprv; }
 fxsync; PVX=$(pvof)
 rd_fx() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = "$1" ] && grep -q -- "$2" <<< "$RDO" && nonet; }
-rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 8 ] \
+rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 9 ] && grep -q '^READY refs PASS the migration delta CAND\.\.' <<< "$RDO" \
   && grep -q "^READY approval PASS $PK/APPROVAL-$SDX.md is exactly one complete statement and nothing else: CAND, $SDX 10:30-12:30, cutoff $SDX 11:30, restart by $SDX 11:35, SREV4 ${SREVX:0:12}, manifest ${MANX:0:12}, verify packet ${PVX:0:12} " <<< "$RDO" \
   && grep -q '^READY endpoint PASS pin present: ' <<< "$RDO"; }
 canon_file() { # the committed approval is byte-for-byte the RUNBOOK template with only its eight placeholders filled: no other line or text
   local f; f=$(git -C "$CKX" show "HEAD:$PK/APPROVAL-$SDX.md"); [ "$f" = "$(stmt)" ] && [ "$(grep -c . <<< "$f")" = 4 ] && ! grep -q '[<>`#"]' <<< "$f" \
     && [ "$(diff <(printf '%s\n' "$TPL") <(printf '%s\n' "$f") | grep -c '^>')" = 3 ] && [ "$(tail -n 1 <<< "$f")" = "$(tail -n 1 <<< "$TPL")" ]; }   # lines 1-3 carry the placeholders
 t "the canonical completed DEV statement: APPROVAL-$SDX.md at CKX HEAD is exactly the staged RUNBOOK section 6 template block with its placeholders filled (four lines, no heading, quotation mark, backtick or placeholder)" canon_file
-t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, the CANONICAL section 6 statement 10:30-12:30 naming the verify packet's sha256 as the whole file, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, eight READY ... PASS lines, 'READY approval PASS ... is exactly one complete statement and nothing else', 'READY endpoint PASS pin present:'" rd_fx_pass
+t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, the CANONICAL section 6 statement 10:30-12:30 naming the verify packet's sha256 as the whole file, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, nine READY ... PASS lines (C8: refs is the ninth), 'READY approval PASS ... is exactly one complete statement and nothing else', 'READY endpoint PASS pin present:'" rd_fx_pass
 sed -i "s|^RESTART_BY_LOCAL='$SDX 11:35'|RESTART_BY_LOCAL='$SDX 12:01'|" "$FX/r1-p4-gate-promote.sh"; fxsync
 t "fixture with the restart deadline 31 minutes after the cutoff: PENDING window, STOP" rd_fx 1 '^PENDING window: '
 sed -i "s|^RESTART_BY_LOCAL='$SDX 12:01'|RESTART_BY_LOCAL='$SDX 11:35'|" "$FX/r1-p4-gate-promote.sh"
@@ -1403,6 +1409,15 @@ sed -i "s|^TC_EVIDENCE='[^']*'|TC_EVIDENCE='PENDING'|" "$FX/r1-p3-build.sh"; fxs
 t "fixture with TC_EVIDENCE PENDING: PENDING type-check, STOP" rd_fx 1 '^PENDING type-check: '
 cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"; fxsync
 t "fixture restored: READY RESULT PASS again" rd_fx_pass
+# C8 row 0 input 8, both refusals through the real r1-ready.sh (c1226): every other input passes, so refs alone is pending.
+rd_refs() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = 1 ] && grep -qF -- "$1" <<< "$RDO" && grep -q '^READY RESULT STOP: 1 input(s) pending (refs): do not run row 1' <<< "$RDO" && nonet; }
+echo '-- FIXTURE' > "$CKX/src/db/migrations/121_fixture.sql"; fxsync
+t "C8: a migration 121 on main (CK HEAD): PENDING refs, STOP" rd_refs 'is not exactly the one excluded migration'
+rm "$CKX/src/db/migrations/121_fixture.sql"; echo '-- FIXTURE other bytes' >> "$CKX/src/db/migrations/120_data_issue_adjudications.sql"; ckg "$CKX" 'FIXTURE colliding branch'
+git -C "$CKX" update-ref refs/remotes/origin/fixture-collides HEAD; git -C "$CKX" checkout -q "$BASE" -- src/db/migrations; fxsync
+t "C8: another branch on origin with different bytes under the name of migration 120: PENDING refs, STOP" rd_refs 'duplicate-name 120_data_issue_adjudications.sql has different contents'
+git -C "$CKX" update-ref -d refs/remotes/origin/fixture-collides
+t "C8: that branch gone: READY RESULT PASS again" rd_fx_pass
 # Astra r1 MED 3: the approval row. Every negative leaves every OTHER input passing, so exactly one input (approval) is pending.
 rd_ap() { # FRAGMENT: exit 1; READY RESULT STOP names approval alone; its one PENDING line carries FRAGMENT; no READY approval PASS; no network
   local ln; rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; ln=$(grep '^PENDING approval: ' <<< "$RDO")
