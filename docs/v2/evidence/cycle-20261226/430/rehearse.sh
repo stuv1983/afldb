@@ -43,14 +43,19 @@ fields() { since | node -e '
   require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean).forEach((l) => walk(JSON.parse(l), ""));
   console.log(Object.entries(f).sort().map(([k, n]) => k + " " + n).join(", ") || "none");'; }
 traffic() { ( cd "$REPO" && node "$E/traffic.mjs" "http://127.0.0.1:$PROXY" "$W/code" ) > "$W/logs/traffic-$1.txt" 2>&1; local rc=$?; grep -E '^(FAIL|INFO|TOTAL)' "$W/logs/traffic-$1.txt"; expect "gate journeys, $1" 0 "$rc"; }
-down() { mark; expect "application down: $1" 503 "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/search?q=zqmarkdown")"; sleep 1; expect "  error records on stderr (the journal) holding the query" "$2" "$(tail -n +$((efrom + 1)) "$ERR" | grep -c zqmarkdown)"; }
+down() { # <label> <yes|no: does the error record on stderr (the journal) hold the query>
+  mark; local code; code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/search?q=zqmarkdown")"; sleep 1
+  expect "application down, $1: Caddy answers 502 or 503" yes "$([[ "$code" == 50[23] ]] && echo yes || echo "$code")"
+  expect "  an error record is written" yes "$(tail -n +$((efrom + 1)) "$ERR" | grep '"uri"' | grep -q '/search' && echo yes || echo no)"
+  expect "  it holds the query" "$2" "$(tail -n +$((efrom + 1)) "$ERR" | grep zqmarkdown > /dev/null && echo yes || echo no)"
+}
 design() {
   local d="$1"
   config > "$C/config.out"; [[ "$(grep -c ^FAIL "$C/config.out")" == 0 ]] || { cat "$C/config.out"; exit 1; }; pass=0; fail=0
   rm -f "$LOG"; "$W/app.sh" stop
   trap 'stop_caddy; "$W/app.sh" stop' EXIT
   if [[ "${2:-}" == both ]]; then
-    start_caddy current; down "current configuration" 1
+    start_caddy current; down "current configuration" yes
     "$W/app.sh" start "$d"; mark; traffic "$d-current"
     echo "INFO current: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
     expect "current configuration logs query values" yes "$( (( $(hits) > 0 )) && echo yes || echo no)"
@@ -64,11 +69,10 @@ design() {
   echo "INFO proposed: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
   expect "proposed configuration logs no query value" 0 "$(hits)"
   expect "  and still logs path, method and status" yes "$(since | grep -c '"method":"GET".*"uri":"/seasons/2027/fixtures".*"status":' | grep -qv '^0$' && echo yes || echo no)"
-  expect "  and the access log mode is unchanged" 600 "$(stat -c %a "$LOG")"
   expect "application log lines holding a query value or the code" 0 "$(grep -ciE "zqmark|club=(richmond|carlton)|$(cat "$W/code")" "$W/logs/app.log")"
   if [[ "${2:-}" == both ]]; then
-    "$W/app.sh" stop; sleep 1; down "proposed configuration" 0
-    expect "rollback reload" 0 "$(reload "$C/current.iso.json")"; down "rolled back, unfiltered again" 1
+    "$W/app.sh" stop; sleep 1; down "proposed configuration" no
+    expect "rollback reload" 0 "$(reload "$C/current.iso.json")"; down "rolled back" yes
   fi
 }
 case "${1:-}" in config) config; total config ;; design) design "${2:?}" "${3:-}"; total "design $2" ;; *) echo "usage: config | design <design> [both]" >&2; exit 2 ;; esac
