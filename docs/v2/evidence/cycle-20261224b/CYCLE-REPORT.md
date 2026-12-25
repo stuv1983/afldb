@@ -14,7 +14,7 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
 - **ISSUE-351 is still NOT READY.** The reboot pre-check (B22) and the branch clean-up (B21) are done in preparation. The endpoint purchase, OD-12 and
   Astra's review are outstanding, so no sitting date exists.
 - **ISSUE-362:** the approved evidence is redacted forward: 148 files, 477 lines. Published history is unchanged.
-- **DEV runs `a654b383`** since 25 December 10:56Z, after two deployments (`0658beff` on 24 December). Every after-check that could run passed. **On DEV is not verified on DEV:**
+- **DEV runs `a654b383`** since 25 December 10:56Z, after two deployments (`0658beff` on 24 December). Every after-check that could run passed, and the keyboard walk found no covered focus in either deployment. **On DEV is not verified on DEV:**
   section 7 lists what was not checked there. **The check after the reboot is owed.** Nothing of this cycle is on production.
 - **ISSUE-429 and ISSUE-430** are fixed, merged and on DEV. They stay open for what DEV could not show without a sign-in, a real beta code or suitable fixtures. ISSUE-429 has limits the owner should know, one of which touches the
   owner's "must not be hidden" rule (section 6).
@@ -184,7 +184,7 @@ Finished 25 December 2026, 05:14 AEDT. "By design" means documented in `docs/tes
 - the survival E2E and a second rebuild, Coleman on a schema-only base, ISSUE-265 Phase B and od5; the dedicated Brownlow suites, the Gridley profile, match-lock, receipts and lifecycle. By an import trace, the
   only changed file that the Coleman, Phase B, od5 and rebuild entry files load is `fixture-lifecycle.ts`, and none of them uses its changed function. The Gridley corpus did run inside tier P;
 - the seeded integration list (tier P runs the same files on a fuller base);
-- ISSUE-430 with the gate on, the season panels, the sort arrows, `/admin/content` and the discrepancies page;
+- ISSUE-430 with the gate on, the search and tab-out probes, the season panels, the sort arrows, `/admin/content` and the discrepancies page;
 - the seeded browser E2E in the other three designs;
 - the new settle options against a live feed; any shared database or production.
 
@@ -241,7 +241,7 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 
 **DEV now serves `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`.** The previous release, `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, is the rollback. Migration ledger 120. Classic is the only live design.
 
-**TODO-REBOOT: the check after the reboot is owed.** The host reboots itself on 25 December at 16:00Z. The check, now of `a654b383`, runs after 16:12Z and before the settle at 18:13Z. It is read-only and prepared, and
+**TODO-REBOOT: the check after the reboot is owed.** The host reboots itself on 25 December at 16:00Z. The check, now of `a654b383`, is set to start at 16:12Z, before the settle at 18:13Z. It is read-only and prepared, and
 has not run.
 
 ### First deployment, 24 December: `0658beff`
@@ -280,7 +280,8 @@ The arrow figures differ from V's 3.57:1 because DEV stores the dense theme, whi
 
 ### Second deployment, 25 December: `a654b383`
 
-The owner approved it: "approve a second DEV deployment once ISSUE-435 merges". It followed the second consolidated validation.
+The owner approved it: "approve a second DEV deployment once ISSUE-435 merges". The owner added: "if it misses tonight's cut-off, deploy tomorrow morning instead". That did not come into
+effect: the deployment ran the same evening. Running a second consolidated validation first was the coordinator's plan, not a condition of the owner.
 
 | | |
 |---|---|
@@ -303,8 +304,11 @@ The owner approved it: "approve a second DEV deployment once ISSUE-435 merges". 
 | ISSUE-438, panel of the 18 current clubs | 18 of 18 show what the stored fixtures call for; no past-dated game exists |
 | ISSUE-433 and 437, settle tool | `--validate-only` on a retained snapshot, exit 0, no database connection |
 | Club pages, all 18 clubs, 390 and 320 px, Firefox and Chromium | 76 of 76 loads, no sideways page scroll (Classic) |
-| ISSUE-406 keyboard walk, Chromium and Firefox | completed, 0 errors |
+| ISSUE-406 keyboard walk, 390 and 1440 px (Classic) | Chromium 151: 849 steps; Firefox 153: 960. None fully or partly covered, 0 errors. One Firefox note, below |
 | DEV smoke | 175 / 0 / 3, exit 0 |
+
+**The Firefox note:** on `/players` at 390 px one focused element was partly past the screen edge, not covered. The first deployment had the same note, for the tall table region (by design). The second
+summary does not name the element.
 
 ### Not checked on DEV
 
@@ -373,7 +377,7 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | 438 (429, L-6) | "keep past-dated games in the upcoming panel, as recommended" (25 December) | with a "check date" label; after this cycle's DEV deployment. The label "No result yet" for the first two days is the coordinator's wording; the owner has been told |
 | 437 | "go ahead and build the ISSUE-437 fix" (25 December) | building only; running it against DEV or production data is separate |
 | 435 | "fix the ISSUE-435 Firefox freeze next" (25 December) | |
-| Second DEV deployment | "approve a second DEV deployment once ISSUE-435 merges" (25 December) | one deployment, after a consolidated validation; done |
+| Second DEV deployment | "approve a second DEV deployment once ISSUE-435 merges" (25 December) | once ISSUE-435 merged; "if it misses tonight's cut-off, deploy tomorrow morning instead" (did not come into effect). Done |
 
 **Open:**
 
