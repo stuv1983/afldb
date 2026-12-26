@@ -194,6 +194,17 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
       .toEqual([[g, null, true], [h, null, true], [i, india, false]]);
     expect(await identityOf(g)).toBeNull();
     expect(await identityOf(h)).toBeNull();
+
+    // For an unregistered player the evidence is checked before anyone is registered.
+    await drafted(12, 'Kilo');
+    const k = await unresolved(12, 'Kilo');
+    const ck = await confirmation(k);
+    expect(ck.group).toBe('register');
+    await seedS6PendingEvidence(sql, refs, { providerId: k, match: 91, givenName: 'Kilo', surname: SURNAME });
+    expect(await confirm([ck])).toMatchObject({
+      ok: true, results: [{ registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/evidence changed/) }],
+    });
+    expect(await playersNamed('Kilo')).toEqual([]);
   }, 120_000);
 
   it('a registration whose link fails leaves a registered player that is then offered as a plain link', async () => {
