@@ -2482,9 +2482,10 @@ describe('AFLDB-ISSUE-362 commit identity', () => {
   it('the preflight step is a FAIL for the current identity, from configuration or environment, in commit modes only', () => {
     const { target } = feature();
     const statuses = () => identity.commitIdentityStep('implementation', target).map((f) => f.status);
-    expect(statuses()).toEqual(['PASS', 'PASS']);
+    // The WARN: this fixture's git runs no hooks.
+    expect(statuses()).toEqual(['PASS', 'PASS', 'WARN']);
     vi.stubEnv('GIT_COMMITTER_EMAIL', personal);
-    expect(statuses()).toEqual(['FAIL', 'PASS']);
+    expect(statuses()).toEqual(['FAIL', 'PASS', 'WARN']);
     vi.stubEnv('GIT_COMMITTER_EMAIL', undefined);
     git(target, 'config', 'user.email', personal);
     const before = readFileSync(join(target, '..', 'main', '.git', 'config'), 'utf8');
@@ -2532,5 +2533,129 @@ describe('AFLDB-ISSUE-362 commit identity', () => {
     const accepted = commit();
     expect(accepted.status, accepted.stderr).toBe(0);
     expect(accepted.stdout + accepted.stderr).toContain('Evidence check: PASS');
+  });
+
+  it('refuses an address in a trailer, in a tagger and in the tag that a merge embeds, and names no address', () => {
+    const person = (name: string, address: string) => `${name} <${address}> 1700000000 +0000`;
+    const commit = (extra: string, message: string) => `tree 0\nauthor ${person('A', noreply)}\ncommitter ${person('A', noreply)}\n${extra}\n${message}\n`;
+    expect(identity.objectProblems(commit('', `fix\n\nCo-Authored-By: B <${at('noreply', 'anthropic.com')}>`))).toEqual([]);
+    for (const [raw, role] of [
+      [commit('', `fix\n\nCo-authored-by: B <${personal}>`), 'message, Co-authored-by'],
+      [commit('', `fix\r\n\r\nSigned-off-by: B <${personal}>\r`), 'message, Signed-off-by'],
+      [commit(`mergetag object 0\n type commit\n tag v1\n tagger ${person('B', personal)}\n \n note\n`, 'merge v1'), 'embedded tag, tagger'],
+      [`object 0\ntype commit\ntag v1\ntagger ${person('B', personal)}\n\nnote\n`, 'tagger'],
+    ]) expect(identity.objectProblems(raw)).toEqual([`${role}: a mailbox address, not a no-reply address`]);
+    expect(identity.objectProblems('tree 0\n\nno people\n')).toEqual(['author: no address', 'committer: no address']);
+  });
+
+  describe('the hooks, run by git', () => {
+    /** A feature worktree whose git runs the repository's own hooks, and a push from it. */
+    function hooked(...emails: [string, string][]) {
+      const fixture = feature(...emails);
+      for (const [from, names] of [['tools/dev', ['commit-identity.mjs', 'evidence-check.mjs', 'evidence-check-allowlist.json', 'evidence-check-baseline.json']],
+        ['.githooks', ['pre-commit', 'commit-msg', 'pre-merge-commit', 'pre-push']]] as const) {
+        mkdirSync(join(fixture.target, from), { recursive: true });
+        for (const name of names) {
+          writeFileSync(join(fixture.target, from, name), readFileSync(join(__dirname, '..', from, name), 'utf8').replace(/\r\n/g, '\n'), { mode: 0o755 });
+        }
+      }
+      const run = (...args: string[]) => {
+        const r = spawnSync('git', ['-c', 'core.hooksPath=.githooks', ...args], { cwd: fixture.target, encoding: 'utf8', windowsHide: true });
+        const out = r.stdout + r.stderr;
+        if (args[0] === 'push' || args[0] === 'merge') expect(out).not.toContain('personal-mail'); // `git commit` itself shows the author
+        return { ok: r.status === 0, out };
+      };
+      return { ...fixture, run };
+    }
+    const as = (address: string, act: () => void) => {
+      vi.stubEnv('GIT_AUTHOR_EMAIL', address);
+      vi.stubEnv('GIT_COMMITTER_EMAIL', address);
+      act();
+      vi.stubEnv('GIT_AUTHOR_EMAIL', undefined);
+      vi.stubEnv('GIT_COMMITTER_EMAIL', undefined);
+    };
+
+    it('a push is refused however the commit was made: --no-verify, cherry-pick, rebase, amend, a trailer', () => {
+      const { target, run } = hooked();
+      const good = git(target, 'rev-parse', 'HEAD');
+      const refuses = (what: string, make: () => void) => {
+        git(target, 'checkout', '-q', '-B', 'attempt', good);
+        make();
+        const push = run('push', 'origin', 'HEAD:refs/heads/attempt');
+        expect(push.ok, what).toBe(false);
+        expect(push.out, what).toMatch(/FAIL commit identity \(ISSUE-362\): 1 of \d+ commit\(s\) in this push/);
+      };
+      let bad = '';
+      refuses('--no-verify', () => {
+        as(personal, () => { expect(run('commit', '--no-verify', '--allow-empty', '-m', 'x').ok).toBe(true); });
+        bad = git(target, 'rev-parse', 'HEAD');
+      });
+      refuses('cherry-pick keeps the author', () => { expect(run('cherry-pick', '--allow-empty', bad).ok).toBe(true); });
+      refuses('rebase keeps the author', () => {
+        git(target, 'commit', '-q', '--allow-empty', '-m', 'new base');
+        const base = git(target, 'rev-parse', 'HEAD');
+        git(target, 'checkout', '-q', '-B', 'attempt', bad);
+        expect(run('rebase', '--onto', base, good).ok).toBe(true);
+        expect(git(target, 'rev-parse', 'HEAD~1')).toBe(base);
+      });
+      refuses('amend keeps the author', () => {
+        git(target, 'reset', '-q', '--hard', bad);
+        expect(run('commit', '--no-verify', '--amend', '--allow-empty', '-m', 'amended').ok).toBe(true);
+      });
+      refuses('trailer', () => { git(target, 'commit', '-q', '--allow-empty', '-m', 'x', '-m', `Co-Authored-By: B <${personal}>`); });
+      git(target, 'checkout', '-q', '-B', 'attempt', good);
+      const clean = run('push', 'origin', 'HEAD:refs/heads/attempt');
+      expect(clean.ok, clean.out).toBe(true);
+      expect(clean.out).toContain('PASS commit identity (ISSUE-362)');
+    });
+
+    it('every ref of a push is judged: another branch, an annotated tag; a deletion and published commits are not', () => {
+      const { target, run } = hooked();
+      git(target, 'tag', '-a', 'good', '-m', 'note');
+      as(personal, () => {
+        git(target, 'tag', '-a', 'bad', '-m', 'note');
+        git(target, 'commit', '-q', '--allow-empty', '-m', 'personal');
+      });
+      git(target, 'branch', 'other');
+      git(target, 'reset', '-q', '--hard', 'HEAD~1');
+      expect(run('push', 'origin', 'HEAD:refs/heads/a', 'good').ok).toBe(true);
+      const tagged = run('push', 'origin', 'bad');
+      expect(tagged).toMatchObject({ ok: false, out: expect.stringContaining('tagger: a mailbox address') });
+      expect(run('push', 'origin', 'HEAD:refs/heads/b', 'other').ok).toBe(false);
+      // By address instead of by name, the refs recorded for origin still say what is published.
+      const url = git(target, 'remote', 'get-url', 'origin');
+      expect(run('push', url, 'other').ok).toBe(false);
+      expect(run('push', url, 'HEAD:refs/heads/c').ok).toBe(true);
+      // Once a commit is public, new work on top of it is judged alone.
+      git(target, 'push', '-q', 'origin', 'other');
+      git(target, 'checkout', '-q', 'other');
+      git(target, 'commit', '-q', '--allow-empty', '-m', 'on top');
+      const onTop = run('push', 'origin', 'other');
+      expect(onTop.ok, onTop.out).toBe(true);
+      expect(onTop.out).toContain('1 commit(s) in this push');
+      expect(run('push', 'origin', ':other').ok).toBe(true);
+    });
+
+    it('a merge commit is refused before it exists', () => {
+      const { target, run } = hooked();
+      git(target, 'checkout', '-q', '-b', 'side', 'HEAD~1');
+      git(target, 'commit', '-q', '--allow-empty', '-m', 'side');
+      const before = git(target, 'rev-parse', 'HEAD');
+      as(personal, () => { expect(run('merge', '--no-ff', '-m', 'merge', '@{-1}')).toMatchObject({ ok: false, out: expect.stringContaining('committer: a mailbox address') }); });
+      expect(git(target, 'rev-parse', 'HEAD')).toBe(before);
+    });
+
+    it('preflight says whether git runs the hooks, and a push that cannot be judged is refused', () => {
+      const { target } = hooked();
+      const last = () => identity.commitIdentityStep('implementation', target).at(-1);
+      expect(last()).toMatchObject({ status: 'WARN', label: expect.stringContaining('pre-commit, pre-merge-commit, pre-push') });
+      git(target, 'config', 'core.hooksPath', '.githooks');
+      expect(last()).toMatchObject({ status: 'PASS' });
+      for (const stdin of ['garbage\n', `refs/heads/x ${'1'.repeat(40)} refs/heads/x ${'0'.repeat(40)}\n`]) {
+        const lines: string[] = [];
+        expect(identity.runCommitIdentity(['--pre-push', 'origin'], { cwd: target, log: (l: string) => lines.push(l), stdin: () => stdin })).toBe(2);
+        expect(lines.join('\n')).toContain('could not check');
+      }
+    });
   });
 });
