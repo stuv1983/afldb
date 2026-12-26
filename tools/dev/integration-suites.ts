@@ -22,7 +22,7 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { checkDedicatedTargets, DEDICATED_PROFILES, readVitestJsonReport, type VitestJsonReport } from './dedicated-suite-core';
 import {
   crossProfileProblems, deselectPattern, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems, overallResult,
-  PROBE_PREFIX, profileFiles, type DataClass, type Outcome, type ProfileVerdict, type SuiteManifest, type SuiteProfile,
+  PROBE_PREFIX, profileFiles, type DataClass, type Outcome, type ProfileSource, type ProfileVerdict, type SuiteManifest, type SuiteProfile,
 } from './integration-suites-core';
 
 const me = 'integration-suites';
@@ -226,9 +226,9 @@ function profileEnv(id: string, attempt: string, bridge: string): Record<string,
   return env;
 }
 
-type Context = { options: Options; manifest: SuiteManifest; manifestSha: string; head: string; dirty: boolean; out: string; dbs: Databases; base: string; overlay: string; bridge: string; baseId: string };
+type Context = { options: Options; manifest: SuiteManifest; manifestSha: string; head: string; dirty: boolean; out: string; dbs: Databases; base: string; overlay: string; bridge: string; baseIds: Partial<Record<ProfileSource, string>> };
 /** The database identity a stored result depends on; profiles on a freshly migrated database depend on none. */
-const baseIdOf = (ctx: Context, profile: SuiteProfile) => (profile.source === 'base' || profile.source === 'overlay' ? ctx.baseId : 'none');
+const baseIdOf = (ctx: Context, profile: SuiteProfile) => ctx.baseIds[profile.source] ?? 'none';
 type Record_ = { profile: string; outcome: Outcome; reason?: string; head: string; manifestSha: string; baseId: string; dirty: boolean; database: string; startedAt: string; endedAt: string; exit: number | null; report?: string; reportSha256?: string; verdict?: ProfileVerdict };
 
 async function step(ctx: { attempt: string }, db: string, argv: string[], env: NodeJS.ProcessEnv): Promise<void> {
@@ -422,7 +422,7 @@ async function main(argv: string[]): Promise<number> {
   const unlock = lock(out);
   try {
     const dbs = new Databases(out, join(out, 'databases.log'));
-    let base = options.base ?? ''; let overlay = options.overlay ?? ''; let bridge = options.bridge ?? ''; let baseId = 'none'; let provenance = 'not used';
+    let base = options.base ?? ''; let overlay = options.overlay ?? ''; let bridge = options.bridge ?? ''; const baseIds: Context['baseIds'] = {}; let provenance = 'not used';
     if (needs('base') || needs('overlay') || options.prepare) {
       dbs.list();
       if (options.trustBase) {
@@ -439,16 +439,15 @@ async function main(argv: string[]): Promise<number> {
         if (dbs.probe(base, 'seeded') !== stamp.baseOid || dbs.probe(overlay, 'tier-p') !== stamp.overlayOid) refuse(`'${base}' or '${overlay}' is not the database that was prepared`);
       }
       const listed = dbs.list();
-      const ids: string[] = [];
-      for (const [name, data, used] of [[base, 'seeded', needs('base')], [overlay, 'tier-p', needs('overlay')]] as const) {
+      for (const [name, data, source] of [[base, 'seeded', 'base'], [overlay, 'tier-p', 'overlay']] as const) {
+        if (!needs(source)) continue;
         if (listed.get(name) !== 'marked') refuse(`'${name}' is not a marked isolated database in this cluster`);
-        ids.push(`${name}:${dbs.probe(name, data)}`);
-        if (used) preflight(name, data, join(out, `preflight-${data}.log`), needsSources);
+        baseIds[source] = `${name}:${dbs.probe(name, data)}`;
+        preflight(name, data, join(out, `preflight-${data}.log`), needsSources);
       }
-      baseId = ids.join('+');
     }
 
-    const ctx: Context = { options, manifest, manifestSha: sha256(manifestText), head, dirty, out, dbs, base, overlay, bridge, baseId };
+    const ctx: Context = { options, manifest, manifestSha: sha256(manifestText), head, dirty, out, dbs, base, overlay, bridge, baseIds };
     say(`revision ${head}${dirty ? ' (MODIFIED tree)' : ''}; ${selected.length} of ${manifest.profiles.length} profiles; base ${provenance}; reports in ${out}`);
     const records: Record<string, Record_> = {};
     const resumed: string[] = [];
@@ -497,7 +496,7 @@ function summarise(ctx: Context, records: Record<string, Record_>, resumed: stri
   let left: string[] = [];
   try { left = [...ctx.dbs.list().keys()].filter((n) => n.startsWith('afldb_v2_pf_')); } catch { /* no cluster (Phase B alone needs none) */ }
   if (left.length) console.log(`NOTE     per-file databases left in the cluster by a stopped run: ${left.join(', ')}`);
-  writeJson(join(ctx.out, 'summary.json'), { headline, exit, head: ctx.head, dirty: ctx.dirty, manifestSha256: ctx.manifestSha, base: provenance, baseId: ctx.baseId,
+  writeJson(join(ctx.out, 'summary.json'), { headline, exit, head: ctx.head, dirty: ctx.dirty, manifestSha256: ctx.manifestSha, base: provenance, baseIds: ctx.baseIds,
     totals: { passed: total('passed'), failed: total('failed'), skipped: total('skipped') }, resumed, crossProfileProblems: cross, optionalNotRun: manifest.optional, profiles: records });
   console.log(`\nTotals over the profiles that ran: ${total('passed')} passed, ${total('failed')} failed, ${total('skipped')} skipped`);
   console.log(`Revision ${ctx.head}${ctx.dirty ? ' WITH LOCAL CHANGES' : ''}; base ${provenance}`);
