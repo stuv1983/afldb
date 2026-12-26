@@ -120,6 +120,7 @@ All on streamanator unless said, four isolated production builds, each `rc=0`. T
 | Full DB-free suite (`npm run test:unit`, Node 22) | 15,190 passed, 0 failed, 25 skipped; 220 files passed, 1 skipped | 0 |
 | `npm run typecheck`; `npm run lint:gate` | clean; clean | 0; 0 |
 | axe and accessibility-tree sweep, Chromium: 45 public pages in four designs, 56 admin pages (Classic), 390 and 1440 px, light and dark (20 sweeps, 944 page checks) | 0 WCAG A/AA violations. Base build: the violations in section 3 | 0 |
+| Axe lane (`playwright.a11y.config.ts`, now with four more routes and a 320 px page-width check), one run per design | Classic 57, Stats Desk 57, Footy Record 57, Club Archive 57 passed; 0 failed, 0 skipped | 0 each |
 | Page width at 640 and 320 px, every page above | 0 pages scroll sideways | 0 |
 | Forced colours (emulated), 390 px | 2,390 Tab stops, all with an outline | 0 |
 | Interaction, Chromium | Sort headings 107 of 107 (Classic), 9 of 9 in each other design; menus and disclosures all open, close on Escape and give focus back; dialogs 3 of 3 public, 5 of 5 with admin | 0 |
