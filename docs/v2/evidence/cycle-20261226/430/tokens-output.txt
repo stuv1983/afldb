@@ -1,0 +1,25 @@
+PASS invite page opens
+PASS invite, mismatched password
+PASS invite, wrong code
+PASS invite, right code: goes to sign-in
+PASS sign-in, wrong password
+PASS sign-in, right password
+PASS used invite
+PASS e-mailed beta link: landing
+PASS used beta link: back to the gate
+PASS /admin/invite/… plain (308)
+PASS /admin/invite/… rsc (308)
+PASS /admin/invite/… x-nextjs-data (308)
+PASS //admin/invite/… plain (308)
+PASS //admin/invite/… rsc (308)
+PASS //admin/invite/… x-nextjs-data (308)
+PASS /admin/%69nvite/… plain (307)
+PASS /admin/%69nvite/… rsc (307)
+PASS /admin/%69nvite/… x-nextjs-data (307)
+PASS /beta/verify/?token=… plain (308)
+PASS /beta/verify/?token=… rsc (308)
+PASS /beta/verify/?token=… x-nextjs-data (308)
+PASS /beta/verify?token=… plain (200)
+PASS /beta/verify?token=… rsc (307)
+PASS /beta/verify?token=… x-nextjs-data (200)
+TOTAL pass 24 fail 0

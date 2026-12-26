@@ -22,18 +22,22 @@ paths and targets). `tokens.mjs` uses the application's own invite, administrato
 rows: right and wrong passwords and codes, used links, odd spellings, and an invite submitted while the application is down. `leaks.mjs`
 then searches every field of Caddy's access and error records for each secret value, plain, percent-encoded or base64. `rehearse.sh` drives both through the private Caddy.
 
-| Run ([output](rehearse-output.txt), [the 98 checks](traffic-output.txt)) | Rehearsal | Journeys | Exit |
-|---|---|---|---|
-| `rehearse.sh config`: patch, hashes, adapt, validate, unchanged outside logging, reverse patch | 10 passed, 0 failed | | 0 |
-| `design classic both` | 19 passed, 0 failed | 98 / 0 current, 98 / 0 proposed | 0 |
-| `design footy-record`, `stats-desk`, `club-archive` | 4 passed, 0 failed each | 98 / 0 each, proposed | 0 each |
+| Run ([output](rehearse-output.txt), [the 98 checks](traffic-output.txt), [the 24 token page checks](tokens-output.txt)) | Rehearsal | Journeys | Token pages | Exit |
+|---|---|---|---|---|
+| `rehearse.sh config`: patch, hashes, adapt, validate, unchanged outside logging, reverse patch | 10 passed, 0 failed | | | 0 |
+| `design classic both` | 31 passed, 0 failed | 98 / 0 current, 98 / 0 proposed | 24 / 0 current, 24 / 0 proposed | 0 |
+| `design footy-record`, `stats-desk`, `club-archive` | 8 passed, 0 failed each | 98 / 0 each, proposed | 24 / 0 each, proposed | 0 each |
+
+Under the proposed configuration no access or error record held a secret value in any design. Under the current one they did. The packet's
+own command blocks were also run in a scratch root, in the right and the wrong order, repeated, with a failing validation and with a
+changed live file: each stopped before changing anything, and the rollback restored the live bytes.
 
 Log lines holding a query value, Classic, same journeys:
 
 | DEV configuration | Lines | Holding a query value | Fields |
 |---|---|---|---|
-| current | 333 | 258 | `Referer` 206, `uri` 62, `Location` 33, `X-Action-Redirect` 4 |
-| proposed | 328 | 0 | none |
+| current | 313 | 258 | `Referer` 206, `uri` 62, `Location` 33, `X-Action-Redirect` 4 |
+| proposed | 333 | 0 | none |
 
 With the application down, Caddy's error record (the journal on DEV) holds the query under the current configuration and not under the
 proposed one. A broken configuration is refused while the running one keeps serving; the rollback reload works.
@@ -45,7 +49,8 @@ proposed one. A broken configuration is refused while the running one keeps serv
   leak, so `1e047e6b` returned both files to the base.
 - **Earlier Classic runs failed** (17 / 2, then 16 / 3). The causes were in the scripts: Caddy withholds traffic for up to 30 s after an
   outage; the checks compared raw strings where the gate re-encodes; the marker stood in a hostile *path*, which is logged on purpose.
-  `/advanced-search` is a retired route and answers 308.
+  `/advanced-search` is a retired route and answers 308. After the token pages were added: 29 / 2, again the script (a check made before
+  Caddy's health check had recovered, and stderr counted from before the reload).
 
 ## Not covered
 
