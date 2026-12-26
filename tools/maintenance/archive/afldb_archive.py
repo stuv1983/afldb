@@ -104,6 +104,10 @@ class ArchiveError(Exception):
         self.code = code
 
 
+class Busy(ArchiveError):
+    """Another operation holds the lock."""
+
+
 def now():
     return int(time.time())
 
@@ -703,7 +707,7 @@ class Archive:
                     break
                 except BlockingIOError:
                     if time.monotonic() >= deadline:
-                        raise ArchiveError(LOCKED, 'another archive operation is running; nothing done') from None
+                        raise Busy(LOCKED, 'another archive operation is running; nothing done') from None
                     time.sleep(0.1)
             yield
         finally:
@@ -1133,6 +1137,18 @@ class Archive:
             self.age(found, STALE_DECRYPT, 'offline decryption test', tested, cfg.max_decrypt_age_days * 24)
         return found
 
+    def contents(self, disk, found):
+        """Space, limits, damaged entries and unusual growth."""
+        cfg = self.cfg
+        self.need_space(disk, [])
+        if disk.used() > 0.8 * cfg.max_total_gib * GIB:
+            found.append((UNUSUAL, f'{disk.used()} bytes stored, over 80 % of max_total_gib'))
+        entries, damaged = disk.entries()
+        found += [(ARCHIVE_DAMAGED, f'{stored}: {why}') for stored, why in damaged]
+        sizes = [entries[n]['source_bytes'] for n in sorted(entries)[-2:]]
+        if len(sizes) == 2 and sizes[1] > 2 * sizes[0]:
+            found.append((UNUSUAL, f'the newest dump has {sizes[1]} bytes, the one before it {sizes[0]}'))
+
     def problems(self):
         """What concerns this destination."""
         cfg, found = self.cfg, []
@@ -1141,14 +1157,8 @@ class Archive:
                 on_disk = disk.pointer(LATEST).get('name')
                 self.age(found, STALE_ARCHIVE, 'verified backup there',
                          stamp_epoch(on_disk) if on_disk and stored_name(cfg, on_disk) else None, cfg.max_archive_age_hours)
-                self.need_space(disk, [])
-                if disk.used() > 0.8 * cfg.max_total_gib * GIB:
-                    found.append((UNUSUAL, f'{disk.used()} bytes stored, over 80 % of max_total_gib'))
-                entries, damaged = disk.entries()
-                found += [(ARCHIVE_DAMAGED, f'{stored}: {why}') for stored, why in damaged]
-                sizes = [entries[n]['source_bytes'] for n in sorted(entries)[-2:]]
-                if len(sizes) == 2 and sizes[1] > 2 * sizes[0]:
-                    found.append((UNUSUAL, f'the newest dump has {sizes[1]} bytes, the one before it {sizes[0]}'))
+                with contextlib.suppress(Busy), self.lock(wait=0):  # a running operation moves files: look again next time
+                    self.contents(disk, found)
         except ArchiveError as e:
             found.append((e.code, str(e)))
         except OSError as e:
@@ -1158,7 +1168,7 @@ class Archive:
         try:
             with self.lock(wait=0):
                 running = False
-        except ArchiveError:
+        except Busy:
             running = True
         for op, limit, code, since in (('run', cfg.max_archive_age_hours, STALE_ARCHIVE, 'newest_epoch'),
                                        ('verify', cfg.max_verify_age_hours, STALE_VERIFY, 'ended'),

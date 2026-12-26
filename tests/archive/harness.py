@@ -646,6 +646,8 @@ class Interrupted(Case):
             self.go(tool.LOCKED, op)
         self.assertEqual(tree(self.root), before)
         self.assertEqual(self.state('attempt-run')['result'], 'running')
+        with mock.patch.object(tool.Archive, 'contents', side_effect=AssertionError('status looked at files that a run is moving')):
+            self.assertNotIn('interrupted', self.go(tool.STALE_VERIFY, 'status'))
         p.kill()
         p.wait(30)
         self.recovered()

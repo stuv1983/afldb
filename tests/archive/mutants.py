@@ -79,6 +79,7 @@ MUTANTS = [
     ('export on the system disk accepted', "if dev == os.stat('/').st_dev or", 'if False and'),
     ('export cap ignored', 'if used + size > self.cfg.max_export_gib * GIB:', 'if False:'),
     ('foreign files in the export removed', "if stored != name and stored.endswith('.gpg') and stored_name(self.cfg, stored) and stored not in present:", 'if stored not in present:'),
+    ('status scans while a run moves files', 'with contextlib.suppress(Busy), self.lock(wait=0):  # a running', 'with contextlib.nullcontext():  # a running'),
     ('no warning about size', 'if len(sizes) == 2 and sizes[1] > 2 * sizes[0]:', 'if False:'),
     ('missing key means plaintext', "        raise ArchiveError(NO_KEY, 'the encryption key file is missing; nothing is written unencrypted')",
      "        cfg.encryption = 'none'\n        return"),
