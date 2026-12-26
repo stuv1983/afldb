@@ -70,7 +70,7 @@ Connect the disk to a USB 3.0 port, without a hub. Wait ten seconds.
 
 ```bash
 # READ-ONLY. 2. What is new. Exactly one line must appear.
-lsblk -dno SERIAL,MODEL,SIZE,TRAN | grep -vFf ~/afldb-disks-before.txt
+lsblk -dno SERIAL,MODEL,SIZE,TRAN | grep -vFf ~/afldb-disks-before.txt | grep 'usb$'
 ls -l /dev/disk/by-id/ | grep usb-
 ```
 
