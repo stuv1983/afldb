@@ -53,6 +53,18 @@ export const PLAYED_REASON_TEXT: Readonly<Record<PlayedReason, string>> = {
   uncertain_other_meeting: 'Uncertain: these clubs also meet in another round. It may be a separate game or this one moved; AFLDB cannot tell.',
 };
 
+/**
+ * The administrator's sentence that names the other meeting of `meetings_not_distinguished`, and what settles it when that
+ * meeting is only an administrator's entry. Voiding is suggested for a mistake alone: AFLDB never decides that it is one.
+ */
+export function otherMeetingText(other: FixtureIdentityFact | MatchIdentityFact): string {
+  const where = `round ${other.roundCode}, ${other.matchDate ?? 'date not known'}`;
+  const id = other.providerMatchId;
+  if (!('fixtureKey' in other)) return `The other meeting is match ${other.id}: ${where}, ${id === null ? 'no provider match id' : `provider match ${id}`}.`;
+  return id !== null ? `The other meeting is the fixture of ${where}, provider match ${id}.`
+    : `The other meeting is an administrator’s fixture of ${where}. If it was entered by mistake, void it: AFLDB then checks this fixture again without it.`;
+}
+
 export type PlayedCandidates = {
   status: FixtureStatus;
   exactCount: number;
@@ -232,6 +244,8 @@ export type FixtureIdentityEvidence = {
   uncertain: 'possible_replacement' | 'uncertain_other_meeting' | null;
   /** The result the `candidate` or `uncertain` evidence is about, for the operator. Never a binding. */
   relatedMatchId: number | null;
+  /** With `meetings_not_distinguished`: the stored row that the result could belong to instead (a fixture before a result). */
+  otherMeeting?: { fixtureKey: string } | { matchId: number };
   /** Scheduled, dated, and more than {@link RESULT_GRACE_DAYS} whole days past with no result bound. */
   overdue: boolean;
 };
@@ -256,7 +270,8 @@ function isOverdue(matchDate: string | null, todayUtc: string): boolean {
  *
  * Nor is a result on the fixture's own date taken while it could be ANOTHER MEETING of the clubs (`meetings_not_distinguished`):
  * the league can exchange the round and date of two meetings while the stored fixtures are out of date. Only two stored facts
- * tell meetings apart: provider match ids, and the home side, which a reschedule does not change. Another fixture or result
+ * tell meetings apart: provider match ids, and the home side, which a reschedule rarely changes (when it does and the stored row is
+ * out of date, a wrong link is still possible: known limit 2 in docs/v2/evidence/cycle-20261226/429). Another fixture or result
  * of the pair (same round type) with the result's own home side, or any other when the result's sides are not this
  * fixture's, therefore stops the link, whether or not that meeting has been played. It does not when ids already prove it
  * is a different game from this one. Round, date and venue are never such proof: a reschedule changes all three.
@@ -336,10 +351,11 @@ export function fixtureIdentityEvidence(
         // another id, is proven to be a different game; an administrator's fixture has no id to prove that with.
         const couldBe = (o: { homeClubId: number | null; awayClubId: number | null }) => (
           !sameSides(m) || (o.homeClubId === m.homeClubId && o.awayClubId === m.awayClubId));
-        const otherMeeting = rivals.some((g) => (
+        const otherFixture = rivals.find((g) => (
           g.roundType === m.roundType && couldBe(g) && (g.status === 'scheduled' || f.status === 'cancelled')
-            && !(f.providerMatchId !== null && results.some((r) => ownsById(g, r)))))
-          || results.some((r) => r.id !== m.id && r.roundType === m.roundType && couldBe(r) && !idsDiffer(f, r));
+            && !(f.providerMatchId !== null && results.some((r) => ownsById(g, r)))));
+        const otherResult = results.find((r) => r.id !== m.id && r.roundType === m.roundType && couldBe(r) && !idsDiffer(f, r));
+        const otherMeeting = otherFixture ? { fixtureKey: otherFixture.fixtureKey } : otherResult ? { matchId: otherResult.id } : null;
         const otherDate = f.matchDate === null || f.matchDate !== m.matchDate;
         evidence.candidate = idsDiffer(f, m) ? 'provider_id_contradicts'
           : rivals.some((g) => ownsById(g, m)) ? 'claimed_by_provider_id'
@@ -348,6 +364,7 @@ export function fixtureIdentityEvidence(
                 : (otherDate && (f.providerMatchId !== null || openRival)) || (!sameSides(m) && openRival) ? 'date_not_confirmed'
                   : otherMeeting ? 'meetings_not_distinguished' : null;
         if (evidence.candidate !== null) { evidence.relatedMatchId = m.id; evidence.overdue = overdue; }
+        if (evidence.candidate === 'meetings_not_distinguished' && otherMeeting !== null) evidence.otherMeeting = otherMeeting;
       }
       continue;
     }

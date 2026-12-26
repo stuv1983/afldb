@@ -18,6 +18,7 @@ import {
 import {
   MATCH_IDENTITY_SELECT,
   PLAYED_REASON_TEXT,
+  otherMeetingText,
   PROVIDER_MATCH_SOURCE_KEY,
   PLAYED_RESOLUTION_LATERAL,
   fixtureIdentityEvidence,
@@ -490,7 +491,9 @@ const FIXTURE_IDENTITY_SELECT = `
 /** One season's provider-match-id evidence (AFLDB-ISSUE-429): two season reads, matched in memory. */
 async function readSeasonIdentity(
   run: { unsafe: (query: string, args: number[]) => PromiseLike<unknown> }, season: number,
-): Promise<{ evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact> }> {
+): Promise<{
+  evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact>; fixtures: Map<string, FixtureIdentityFact>;
+}> {
   const fixtures = await run.unsafe(
     `${FIXTURE_IDENTITY_SELECT} WHERE f.season = $1::smallint AND f.status <> 'void'`, [season],
   ) as FixtureIdentityFact[];
@@ -500,6 +503,7 @@ async function readSeasonIdentity(
   return {
     evidence: fixtureIdentityEvidence(fixtures, matches),
     matches: new Map(matches.map((m) => [m.id, m])),
+    fixtures: new Map(fixtures.map((f) => [f.fixtureKey, f])),
   };
 }
 
@@ -1957,6 +1961,8 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   providerMatchId?: string | null;
   /** The played match the reason is about, for the operator to inspect. NEVER a link this fixture claims. */
   relatedMatch?: MatchIdentityFact | null;
+  /** With `meetings_not_distinguished`: the other meeting that match could be. */
+  otherMeeting?: FixtureIdentityFact | MatchIdentityFact | null;
   /** Scheduled, unplayed and more than two days past its date. */
   overdue?: boolean;
 };
@@ -1976,6 +1982,7 @@ function withPlayedResolution(
   raw: RawSeasonFixtureRow, season: Awaited<ReturnType<typeof readSeasonIdentity>>,
 ): SeasonFixtureRow {
   const identity = season.evidence.get(raw.fixtureKey) ?? null;
+  const other = identity?.otherMeeting;
   const resolution = resolveBinding({
     status: raw.status,
     exactCount: raw.exactCount,
@@ -2040,6 +2047,8 @@ function withPlayedResolution(
     providerMatchId: raw.providerMatchId,
     relatedMatch: resolution.reason !== null && identity !== null && identity.relatedMatchId !== null
       ? season.matches.get(identity.relatedMatchId) ?? null : null,
+    otherMeeting: resolution.reason !== 'meetings_not_distinguished' || other === undefined ? null
+      : ('matchId' in other ? season.matches.get(other.matchId) : season.fixtures.get(other.fixtureKey)) ?? null,
     overdue: identity?.overdue ?? false,
   };
 }
@@ -2344,6 +2353,7 @@ export function classifyFixtureDiagnostics(input: {
     return `${fixtureName(f)}: ${PLAYED_REASON_TEXT[reason]}`
       + (m === null ? '' : ` Compare match ${m.id}: round ${m.roundCode}, ${m.matchDate ?? 'no date'}, `
         + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
+      + (f.otherMeeting ? ` ${otherMeetingText(f.otherMeeting)}` : '')
       + ' Nothing is linked.';
   };
   const isUncertain = (reason: PlayedReason) => (

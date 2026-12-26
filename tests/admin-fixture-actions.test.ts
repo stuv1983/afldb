@@ -1106,14 +1106,27 @@ describe('the diagnostics report and never refuse (§27)', () => {
         { ...base, fixtureKey: 'late', roundCode: '5', roundNumber: 5, relatedMatch: null, overdue: true },
         { ...base, fixtureKey: 'later', roundCode: '6', roundNumber: 6, matchDate: '2027-03-25', relatedMatch: null, overdue: true },
         { ...base, fixtureKey: 'hint', roundCode: '7', roundNumber: 7, matchDate: null, playedReason: 'uncertain_other_meeting' },
-        { ...base, fixtureKey: 'twin', roundCode: '8', roundNumber: 8, playedReason: 'meetings_not_distinguished' },
+        ...[
+          { ...related, id: 502, roundCode: '20', matchDate: null, providerMatchId: null },
+          { ...base, fixtureKey: 'B', roundCode: '20', matchDate: '2027-08-01', providerMatchId: 'CD_M_B', postponed: false, rescheduled: false },
+          { ...base, fixtureKey: 'M', roundCode: '20', matchDate: '2027-08-01', providerMatchId: null, postponed: false, rescheduled: false },
+        ].map((otherMeeting, i) => ({
+          ...base, fixtureKey: `twin${i}`, roundCode: '8', roundNumber: 8, playedReason: 'meetings_not_distinguished' as const, otherMeeting,
+        })),
       ],
       playedWithoutFixture: [], eligibleClubs: clubs, settleReview: null,
     });
     const of = (code: string) => report.filter((d) => d.code === code);
     expect(of('fixture_identity_uncertain')).toMatchObject([
       { severity: 'warning', fixtureKeys: ['old'] }, { severity: 'warning', fixtureKeys: ['hint'] },
-      { severity: 'warning', fixtureKeys: ['twin'] }]);
+      ...['twin0', 'twin1', 'twin2'].map((key) => ({ severity: 'warning', fixtureKeys: [key] }))]);
+    // Both rows to compare are named, and voiding is offered only for an administrator's entry (rev-429 L-2 of 26 Dec 2026).
+    expect(of('fixture_identity_uncertain').slice(2).map((d) => d.message.split(/provider match CD_M_new\. /)[1])).toEqual([
+      'The other meeting is match 502: round 20, date not known, no provider match id. Nothing is linked.',
+      'The other meeting is the fixture of round 20, 2027-08-01, provider match CD_M_B. Nothing is linked.',
+      'The other meeting is an administrator’s fixture of round 20, 2027-08-01. If it was entered by mistake, void it: AFLDB then checks '
+        + 'this fixture again without it. Nothing is linked.',
+    ]);
     expect(of('fixture_identity_uncertain')[0].message).toMatch(
       /^Round 1, Richmond v Carlton \(2027-03-18, provider match CD_M_old\): Uncertain: .*may have replaced.*Compare match 501: round 4, 2027-04-08, provider match CD_M_new\. Nothing is linked\.$/);
     expect(of('fixture_identity_conflict')).toMatchObject([{ severity: 'invalid', fixtureKeys: ['conflict'] }]);

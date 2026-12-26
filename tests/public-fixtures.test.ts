@@ -777,7 +777,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     const playedB = result();
     const first = read([a, b], [playedB], '2027-04-02');
     expect(first.A).toMatchObject(NOT_DISTINGUISHED);
-    expect(first.A.publicRow.identity?.relatedMatchId).toBe(playedB.id);
+    expect(first.A.publicRow.identity).toMatchObject({ relatedMatchId: playedB.id, otherMeeting: { fixtureKey: 'B' } });
     expect(first.A.view).toMatchObject({ state: 'scheduled', resultHref: null });
     expect(upcoming(first)).toEqual(['A', 'B']);
     // Playing the other one adds nothing that tells them apart.
@@ -790,7 +790,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(byId.A).toMatchObject({ state: 'unplayed', matchId: null, reason: 'provider_id_contradicts' });
   });
 
-  it('opposite home sides tell the two meetings apart: current rows link, exchanged rows do not', () => {
+  it('opposite home sides tell the two meetings apart unless they change too: current rows link, exchanged rows do not', () => {
     const [a, b] = [fx('A'), fx('B', { roundCode: '20', matchDate: '2027-08-01', homeClubId: CATS, awayClubId: LIONS })];
     const current = [result(), result({ roundCode: '20', matchDate: '2027-08-01', homeClubId: CATS, awayClubId: LIONS })];
     const right = read([a, b], current, '2027-08-02');
@@ -808,7 +808,7 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     const a = fx('A');
     const m = result();
     const later = result({ roundCode: '20', matchDate: '2027-08-01' });
-    expect(read([a], [m, later]).A).toMatchObject(NOT_DISTINGUISHED);
+    expect(read([a], [m, later]).A).toMatchObject({ ...NOT_DISTINGUISHED, publicRow: { identity: { otherMeeting: { matchId: later.id } } } });
     expect(read([a], [m, { ...later, homeClubId: CATS, awayClubId: LIONS }]).A).toMatchObject({ state: 'played', matchId: m.id });
     const other = { roundCode: '20', matchDate: '2027-08-01' };
     expect(read([a, fx('B', { ...other, providerMatchId: null })], [m]).A).toMatchObject(NOT_DISTINGUISHED);
@@ -929,14 +929,14 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
           expect(via, where).toBe('round_pair');
           const others = [...fixtures.filter((g) => g !== f), ...results.filter((x) => x !== m)];
           expect(others.filter((o) => o.homeClubId === m.homeClubId), where).toEqual([]);
-          const kind = others.length === 0 ? 'only one meeting stored' : 'home side exchanged too';
+          const kind = others.length === 0 ? 'only one meeting stored' : 'a home side changed too';
           wrong.set(kind, (wrong.get(kind) ?? 0) + 1);
         }
       }
     }
     // Before 26 Dec 2026: 313 wrong links in the same states, 174 of them beside another stored meeting with that home side.
     expect({ states, right, wrong: Object.fromEntries(wrong) })
-      .toEqual({ states: 3840, right: 2276, wrong: { 'only one meeting stored': 54, 'home side exchanged too': 46 } });
+      .toEqual({ states: 3840, right: 2276, wrong: { 'only one meeting stored': 54, 'a home side changed too': 46 } });
   });
 
   it('a date more than two whole days past with no result is no longer "Scheduled", with or without other evidence', () => {
@@ -959,7 +959,7 @@ describe('AFLDB-ISSUE-429: generated seasons with stale data never hide or misat
     | 'swapped dates' | 'repeated meetings' | 'stale provider data' | 'changed provider ids' | 'cross-round rescheduling'
     | 'postponed fixtures' | 'conflicting candidates' | 'delayed results and incomplete updates' | 'home and away changes';
   type Row = { fact: FixtureIdentityFact; meeting: Meeting };
-  /** Games still to play that the limit below covers: a meeting AFLDB does not hold, or home sides exchanged as well. */
+  /** Games still to play that the limit below covers: a meeting AFLDB does not hold, or a home side that changed as well. */
   const HIDDEN: Partial<Record<Scenario, number>> = { 'delayed results and incomplete updates': 5, 'home and away changes': 51 };
 
   const TODAY = '2027-06-15';

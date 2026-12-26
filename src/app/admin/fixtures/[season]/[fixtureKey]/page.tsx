@@ -19,6 +19,7 @@ import {
 import { listVenues } from '@/db/queries/venues';
 import { hasCapability } from '@/lib/auth/capabilities';
 import { requireCapability } from '@/lib/auth/session';
+import { otherMeetingText } from '@/lib/fixtures/played';
 import { formatDate, matchPath } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -154,6 +155,7 @@ export default async function FixtureDetailPage(
                           {fixture.relatedMatch.roundCode}, {fixture.relatedMatch.providerMatchId
                             ? `provider match ${fixture.relatedMatch.providerMatchId}` : 'no provider match id'}).</>
                       )}
+                      {fixture.otherMeeting && <> {otherMeetingText(fixture.otherMeeting)}</>}
                     </p>
                   )}
                   {fixture.playedState === 'ambiguous' && (fixture.playedReason ?? 'several_candidates') === 'several_candidates' && (
