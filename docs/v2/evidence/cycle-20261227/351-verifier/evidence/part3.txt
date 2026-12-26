@@ -1,10 +1,10 @@
 == C01-accepted-names-itself-not-independent
-== afldb-gate-accept 2026-12-26T21:00:47Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:21Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -14,21 +14,21 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-INFO pin: wrapper packet $R7/verify tree at --pin-rev 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 57cd2b19ce69128c2f5646e6a91e4c3850bc4dc0, at HEAD 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 57cd2b19ce69128c2f5646e6a91e4c3850bc4dc0
-ACCEPT pin PASS the pin committed at 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 (format=afldb-offhost-risk-acceptance-fixture-v1) hashes to 4b7b711fc00ac00498ad55ae164d0edd7979b0d100e72dea67e0715c9fa0834d = the qual-sh
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+INFO pin: wrapper packet $R7/verify tree at --pin-rev 026f76dc1bca9ac246a6bc0215422acdacd3307a 94be9b2ad6f2a11416c4f79c3c3bee2a87928088, at HEAD 026f76dc1bca9ac246a6bc0215422acdacd3307a 94be9b2ad6f2a11416c4f79c3c3bee2a87928088
+ACCEPT pin PASS the pin committed at 026f76dc1bca9ac246a6bc0215422acdacd3307a (format=afldb-self-hosted-policy-fixture-v1) hashes to cf31cc0cc0d76d1706d87572f8493c7a20310e4f9d0f3c71e2308cabb54ff94c = the qual-sha256 
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-NOT INDEPENDENT: this result rests on the owner's risk acceptance 4b7b711fc00ac00498ad55ae164d0edd7979b0d100e72dea67e0715c9fa0834d for streamanator; QUALIFY-OFFHOST Q1-Q5 are not met
-GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal boot=c3524e4759ab4e0f8050875471b56b12 access-epoch=5d1e0c2b9a8f7e6d5c4b3a2918070605 pin-rev=605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 wrapper-packet=367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 owner-checks-at=2026-11-28T05:21:46Z reverify-at=2026-11-28T05:21:45Z version-at=2026-11-28T05:23:54Z verdict-at=2026-11-28T05:25:16Z confirm-at=2026-11-28T05:39:00Z checked-at=2026-11-28T05:40:00Z clock=test offhost-independence=NOT-ESTABLISHED risk-acceptance=4b7b711fc00ac00498ad55ae164d0edd7979b0d100e72dea67e0715c9fa0834d
+NOT INDEPENDENT: this result rests on the owner's self-hosted policy file cf31cc0cc0d76d1706d87572f8493c7a20310e4f9d0f3c71e2308cabb54ff94c for streamanator; QUALIFY-OFFHOST Q1-Q5 are not met
+GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal boot=c3524e4759ab4e0f8050875471b56b12 access-epoch=5d1e0c2b9a8f7e6d5c4b3a2918070605 pin-rev=026f76dc1bca9ac246a6bc0215422acdacd3307a wrapper-packet=c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 owner-checks-at=2026-11-28T05:21:46Z reverify-at=2026-11-28T05:21:45Z version-at=2026-11-28T05:23:54Z verdict-at=2026-11-28T05:25:16Z confirm-at=2026-11-28T05:39:00Z checked-at=2026-11-28T05:40:00Z clock=test offhost-independence=NOT-ESTABLISHED self-hosted-policy=cf31cc0cc0d76d1706d87572f8493c7a20310e4f9d0f3c71e2308cabb54ff94c
 [exit 0]
 == C02-without-the-flag
-== afldb-gate-accept 2026-12-26T21:00:52Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:27Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -38,19 +38,19 @@ ACCEPT verdict FAIL the G0 PASS does not name the off-host endpoint and qualific
 INFO confirm: not judged (the gate verdict did not pass); its access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605 is compared in (f)
 INFO access: the passing parts agree on epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605; the failed or unjudged parts are not compared
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL revision 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: an export of it has no qualified off-host en
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL revision 026f76dc1bca9ac246a6bc0215422acdacd3307a has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: an export of it has no qualified off-host en
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
 GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict,pin reason="version: release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transport=rehearsal host=streamanato"
 [exit 1]
 == C03-wrong-digest
-== afldb-gate-accept 2026-12-26T21:00:56Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:32Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -60,23 +60,23 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL --risk-acceptance b17d8c78273a34ad1a2a41a3845404b4f4431869455c99c398a0727ef7b947ba is not the acceptance committed at 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 (4b7b711fc00ac00498ad55ae164d0edd7979b0d1
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL --self-hosted-policy b17d8c78273a34ad1a2a41a3845404b4f4431869455c99c398a0727ef7b947ba is not the policy file committed at 026f76dc1bca9ac246a6bc0215422acdacd3307a (cf31cc0cc0d76d1706d87572f8493c7a2031
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: --risk-acceptance b17d8c78273a34ad1a2a41a3845404b4f4431869455c99c398a0727ef7b947ba is not the acceptance committed at 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 (4b7b711fc00ac00498ad55ae164d0edd7979b0d1"
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: --self-hosted-policy b17d8c78273a34ad1a2a41a3845404b4f4431869455c99c398a0727ef7b947ba is not the policy file committed at 026f76dc1bca9ac246a6bc0215422acdacd3307a (cf31cc0cc0d76d1706d87572f8493c7a2031"
 [exit 1]
 == C04-r6-gate-refuses-the-flag
 usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F --wrapper-packet <P_VERIFY> [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]
-refused: --risk-acceptance is for release-g0 only
+refused: --self-hosted-policy is for release-g0 only
 [exit 2]
 == C05-shipped-checker-refuses
-== afldb-gate-accept 2026-12-26T21:01:01Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:38Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -86,9 +86,9 @@ ACCEPT verdict FAIL the G0 PASS does not name the off-host endpoint and qualific
 INFO confirm: not judged (the gate verdict did not pass); its access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605 is compared in (f)
 INFO access: the passing parts agree on epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605; the failed or unjudged parts are not compared
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL revision 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: an export of it has no qualified off-host en
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL revision 026f76dc1bca9ac246a6bc0215422acdacd3307a has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT: an export of it has no qualified off-host en
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
 GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict,pin reason="version: release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transport=rehearsal host=streamanato"
 [exit 1]
@@ -96,34 +96,34 @@ GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict,pin reason="versio
 usage: afldb-gate-accept.sh --gate release-g0|ng-pre --owner-checks F --reverify F --version F --verdict F --verdict-exit N --confirm F --wrapper-packet <P_VERIFY> [--pin-rev <rev>] [--rehearsal [--now <YYYY-MM-DDTHH:MM:SSZ>] [--authority-remote <url> [--authority-ref <ref>] [--authority-record <ref>]]]
 [exit 2]
 == C07-qualified-label-with-acceptance
-== afldb-gate-accept 2026-12-26T21:01:05Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:43Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   a28e0dffcc21007d14d564b99ca0f92c4307a301df9c97dd55a890ed78d0ea92  <scratch>/in/fx-version-post.txt
-   35f94031ce00dfa09dd8dd3f8db92f1adba4a459147c9da320c8977ca3bebd8b  <scratch>/in/fx-g0-pass-post.txt
-   ddcb731d2e947f226072c607dc9ce603f9f35a339cb95eb2617ca417a6ed1924  <scratch>/in/confirm.txt
+   0727338aad174cf21f5b3f5056a3ad516222569ca4a1b6d6eb62db7ff6d8052c  <scratch>/in/fx-version-post.txt
+   2e0c5f00c0e30e5a6415bfdc1380ffb7ae46ee24d7d31c47b1e30632d2a6bc3f  <scratch>/in/fx-g0-pass-post.txt
+   9a0bbca93d093376f17ad95bc19004ef41ede0b3a7176965a1ab001683372fe1  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
 ACCEPT reverify PASS root 2026-11-28T05:21:40Z, --as-arm 2026-11-28T05:21:42Z (arm has no admin group), verify-install 2026-11-28T05:21:45Z, bundle 58fceba650dcd25ede0e55b25bfcb8a8236c3a4fe6ae6ebd94535832bbd506c8, boot c3
-ACCEPT version FAIL release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE-risk-accepted-not-independent qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transp
-ACCEPT verdict FAIL the G0 PASS does not name the off-host endpoint and qualification the version check passed (offhost=none qualification=FIXTURE-risk-accepted-not-independent qual-sha256=none)
+ACCEPT version FAIL release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE-self-hosted-not-independent qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transpor
+ACCEPT verdict FAIL the G0 PASS does not name the off-host endpoint and qualification the version check passed (offhost=none qualification=FIXTURE-self-hosted-not-independent qual-sha256=none)
 INFO confirm: not judged (the gate verdict did not pass); its access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605 is compared in (f)
 INFO access: the passing parts agree on epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605; the failed or unjudged parts are not compared
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL the pin at 605b12cb4e4ddaa41ad80a4c781ac4374c90e2c1 hashes to 4b7b711fc00ac00498ad55ae164d0edd7979b0d100e72dea67e0715c9fa0834d, but the version check named no qualified off-host endpoint to bind it to
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL the pin at 026f76dc1bca9ac246a6bc0215422acdacd3307a hashes to cf31cc0cc0d76d1706d87572f8493c7a20310e4f9d0f3c71e2308cabb54ff94c, but the version check named no qualified off-host endpoint to bind it to
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict,pin reason="version: release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE-risk-accepted-not-independent qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transp"
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=version,verdict,pin reason="version: release-g0 needs exactly one off-host 'OWNER VERDICT VERSION PASS ... role=offhost ... qualification=FIXTURE-self-hosted-not-independent qual-sha256=...'; off-host: OWNER VERDICT VERSION PASS transpor"
 [exit 1]
 == C08-next-morning
-== afldb-gate-accept 2026-12-26T21:01:09Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:48Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   5c74200a6000f6b118e1af5b967863f83a0dfd8f450b598876b526de2a63da2b  <scratch>/in/fx-version-post.txt
-   71935eed333e758251f75f47ae85bec166721a220b8c7a1815dafc585be14ffe  <scratch>/in/fx-g0-pass-post.txt
-   1b6f8c325e13f32cb575a0d447cac83a414254954de2ac20b1f46dbc12b04ed5  <scratch>/in/confirm.txt
+   ce41324bebaa471cce3bc81ed16bfc954079f111c23899a7e070d89fabcf6de9  <scratch>/in/fx-version-post.txt
+   82d1305e4159c02d5c3e67524b73728038af737b687f24f2d23c238e9811d18a  <scratch>/in/fx-g0-pass-post.txt
+   87fe1130862e03c95e51f5ed339b0fe9879dceab8ef00838f6bf15a6a2d61d77  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -133,21 +133,21 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-INFO pin: wrapper packet $R7/verify tree at --pin-rev 48e1c529c5b2002902ceb4b407a712a33f5d44fc 57cd2b19ce69128c2f5646e6a91e4c3850bc4dc0, at HEAD 48e1c529c5b2002902ceb4b407a712a33f5d44fc 57cd2b19ce69128c2f5646e6a91e4c3850bc4dc0
-ACCEPT pin PASS the pin committed at 48e1c529c5b2002902ceb4b407a712a33f5d44fc (format=afldb-offhost-risk-acceptance-fixture-v1) hashes to c89e88333931ca8abbfac36e580ba1a97ac9141000eaf9f6e62e5f24939ea180 = the qual-sh
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+INFO pin: wrapper packet $R7/verify tree at --pin-rev 30b325ec1328ccd48d1fab6b5480f39aec393bb1 94be9b2ad6f2a11416c4f79c3c3bee2a87928088, at HEAD 30b325ec1328ccd48d1fab6b5480f39aec393bb1 94be9b2ad6f2a11416c4f79c3c3bee2a87928088
+ACCEPT pin PASS the pin committed at 30b325ec1328ccd48d1fab6b5480f39aec393bb1 (format=afldb-self-hosted-policy-fixture-v1) hashes to b03202f5d2c9c027c600dd3a014e020a5242d625f432228a8360c5b2612e8cff = the qual-sha256 
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-NOT INDEPENDENT: this result rests on the owner's risk acceptance c89e88333931ca8abbfac36e580ba1a97ac9141000eaf9f6e62e5f24939ea180 for streamanator; QUALIFY-OFFHOST Q1-Q5 are not met
-GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal boot=c3524e4759ab4e0f8050875471b56b12 access-epoch=5d1e0c2b9a8f7e6d5c4b3a2918070605 pin-rev=48e1c529c5b2002902ceb4b407a712a33f5d44fc wrapper-packet=367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 owner-checks-at=2026-11-28T05:21:46Z reverify-at=2026-11-28T05:21:45Z version-at=2026-11-28T05:23:54Z verdict-at=2026-11-28T05:25:16Z confirm-at=2026-11-28T05:39:00Z checked-at=2026-11-28T05:40:00Z clock=test offhost-independence=NOT-ESTABLISHED risk-acceptance=c89e88333931ca8abbfac36e580ba1a97ac9141000eaf9f6e62e5f24939ea180
+NOT INDEPENDENT: this result rests on the owner's self-hosted policy file b03202f5d2c9c027c600dd3a014e020a5242d625f432228a8360c5b2612e8cff for streamanator; QUALIFY-OFFHOST Q1-Q5 are not met
+GATE ACCEPT REHEARSAL RELEASE-G0 GO transport=rehearsal boot=c3524e4759ab4e0f8050875471b56b12 access-epoch=5d1e0c2b9a8f7e6d5c4b3a2918070605 pin-rev=30b325ec1328ccd48d1fab6b5480f39aec393bb1 wrapper-packet=c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 owner-checks-at=2026-11-28T05:21:46Z reverify-at=2026-11-28T05:21:45Z version-at=2026-11-28T05:23:54Z verdict-at=2026-11-28T05:25:16Z confirm-at=2026-11-28T05:39:00Z checked-at=2026-11-28T05:40:00Z clock=test offhost-independence=NOT-ESTABLISHED self-hosted-policy=b03202f5d2c9c027c600dd3a014e020a5242d625f432228a8360c5b2612e8cff
 [exit 0]
 == C09-two-days-after
-== afldb-gate-accept 2026-12-26T21:01:14Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:28:54Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   969c7c3ab9d7d687927facbe314cb77b0e41aa90ccd69ea748e2a0dd2372e96c  <scratch>/in/fx-version-post.txt
-   35e09ce9fdacaa583a416f5c382d821d621f476099173bcac2d2e4f3755aa938  <scratch>/in/fx-g0-pass-post.txt
-   0848f49ef40104c0591671c1f1b746cbd375b400e4023ae478948dd92f8fa11a  <scratch>/in/confirm.txt
+   b78122446ccae1fb40e56c491783fca222bd5268d4865e04bd13738fb0d89f6b  <scratch>/in/fx-version-post.txt
+   0703583c6260d01f018b295b5ac3d80b788463e6c2e3631dcfa04b966ca58aa2  <scratch>/in/fx-g0-pass-post.txt
+   93a80f42a9209f0eb27dd6356cef76d400310a514c6e352092bdcb2173544e76  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -157,19 +157,19 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL the acceptance covers the sitting 2026-11-26 and the next day only; the G0 PASS is for 2026-11-28
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL the policy file covers the sitting 2026-11-26 and the next day only; the G0 PASS is for 2026-11-28
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: the acceptance covers the sitting 2026-11-26 and the next day only; the G0 PASS is for 2026-11-28"
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: the policy file covers the sitting 2026-11-26 and the next day only; the G0 PASS is for 2026-11-28"
 [exit 1]
 == C10-other-format
-== afldb-gate-accept 2026-12-26T21:01:19Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:29:00Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   c83b7a032dc7698a20f2034fe318276b4a43b12b935fc60c3cbd361b583b468d  <scratch>/in/fx-version-post.txt
-   fad3cb8ee17d52db3535bd7e3a218dae70d360253149bdb5253e5d846f02f18c  <scratch>/in/fx-g0-pass-post.txt
-   86ffa7ce2136897ea9f3fbaa5557bb4ec57fb1f48f7a78a052cc1b2c1eb4b35b  <scratch>/in/confirm.txt
+   da3925c565c639c6902010c72498ff7d790ccb7a21c22df37260ad6115feeef2  <scratch>/in/fx-version-post.txt
+   11410a0138d5e5690f17771468a294a0e360cb5f3dfa3c861dd7adb78ee39027  <scratch>/in/fx-g0-pass-post.txt
+   49f808c3389f23b4e2efb4053bf987a03e462b3f3e8c40d2836e5ad963c94089  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -179,19 +179,19 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL the pin at 5428da2ca51915a34fdc32bb6ae2c13053dbed20 has format=afldb-offhost-risk-acceptance-v1; a rehearsal evaluation needs format=afldb-offhost-risk-acceptance-fixture-v1 (a fixture never satisfies
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL the pin at 1c3fbefd95deb89db0df5b05f815b525bdad7382 has format=afldb-self-hosted-policy-v1; a rehearsal evaluation needs format=afldb-self-hosted-policy-fixture-v1 (a fixture never satisfies productio
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: the pin at 5428da2ca51915a34fdc32bb6ae2c13053dbed20 has format=afldb-offhost-risk-acceptance-v1; a rehearsal evaluation needs format=afldb-offhost-risk-acceptance-fixture-v1 (a fixture never satisfies"
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: the pin at 1c3fbefd95deb89db0df5b05f815b525bdad7382 has format=afldb-self-hosted-policy-v1; a rehearsal evaluation needs format=afldb-self-hosted-policy-fixture-v1 (a fixture never satisfies productio"
 [exit 1]
 == C11-both-files
-== afldb-gate-accept 2026-12-26T21:01:24Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:29:05Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -202,18 +202,18 @@ ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
 ACCEPT pin FAIL a qualified endpoint is also committed: exactly one of the two may exist
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
 GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: a qualified endpoint is also committed: exactly one of the two may exist"
 [exit 1]
 == C12-revoked
-== afldb-gate-accept 2026-12-26T21:01:29Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
+== afldb-gate-accept 2026-12-26T21:29:10Z gate=release-g0 transport=rehearsal (read-only; inputs by sha256)
    14e52b2ad67054e84ba72ce69aefef6dac7093c476d48a9d1feb8debf40d897c  <scratch>/in/fx-oc-4.4-bootid.txt
    0148aa15c980b840c5533e6b6f1ec603ac950f5de8548c87fd673fdd5816df88  <scratch>/in/fx-reverify-4.5-bootid.txt
-   1fb859a7576bd978bc668ac17e494adbce9b16762c2d17547fce753b5db25e7a  <scratch>/in/fx-version-post.txt
-   98564ae8c9ac674359e0a49491f592025f4d09ffdd66abed910dce8c45b8dbb5  <scratch>/in/fx-g0-pass-post.txt
-   0c60a65a0139906d3007921f93474fb180e0b752bc990678433589c913f3856c  <scratch>/in/confirm.txt
+   f95504806101a86ad3c0ed579b79268d729efeba71da9de7f978a7826b6c9caf  <scratch>/in/fx-version-post.txt
+   0e9512df72c3d108c27a1a92e7325b7f82427bbe6bdfc7e0e8200f566bd3f803  <scratch>/in/fx-g0-pass-post.txt
+   00387cd0d9e75fe4e648d86a260f38166fdb00018a61d8bd2da59fca8cca6415  <scratch>/in/confirm.txt
 REHEARSAL: these inputs are rehearsal transcripts; whatever the result, it authorises no release and no reboot
 TEST CLOCK: --now 2026-11-28T05:40:00Z stands in for this workstation's clock (rehearsal only)
 ACCEPT owner-checks PASS post-Phase-4 PASS at 2026-11-28T05:21:46Z, boot c3524e4759ab4e0f8050875471b56b12 (B1, B2, B3 PASS; every CHECK line PASS)
@@ -223,9 +223,9 @@ ACCEPT verdict PASS OWNER VERDICT G0 PASS at=2026-11-28T05:25:16Z boot=c3524e475
 ACCEPT confirm PASS production VERSION PASS nonce=23a740e15b1b7ed52e712d32d1f162c5 at=2026-11-28T05:39:00Z, after the verdict, same boot and bundle, 1 min before this check
 ACCEPT access PASS 4.4, 4.5, 4.6, the gate verdict and the confirm call all carry access epoch 5d1e0c2b9a8f7e6d5c4b3a2918070605: no access change was recorded from 4.4 to the confirm
 INFO authority: not checked (rehearsal without --authority-remote)
-ACCEPT pin FAIL revision e133a9abcd5485c2159fb9ea8f376ea7962d8f86 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/RISK-ACCEPTED-ENDPOINT: an export of it has no qualified off-hos
-INFO wrapper: reviewed packet at HEAD 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; 4.6 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; gate call 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; confirm 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362; --wrapper-packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362
-ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet 367e5cd3cd4c9af5f64ed4c9dac91ae4ac6df2e5eb96c98d427953619492e362 = the reviewed packet at HEAD = --wrapper-packet
+ACCEPT pin FAIL revision 6ccc796e9e9d474880dc0d3378906e7e8242e692 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/SELF-HOSTED-ENDPOINT: an export of it has no qualified off-host 
+INFO wrapper: reviewed packet at HEAD c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; 4.6 c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; gate call c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; confirm c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893; --wrapper-packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893
+ACCEPT wrapper PASS 4.6, the gate call and the confirm each ran wrapper packet c616d780a86f589f47c3e477ca2da9cbc063e8f751a287d1cc8fe095f2639893 = the reviewed packet at HEAD = --wrapper-packet
 ACCEPT fresh PASS verdict 2026-11-28T05:25:16Z is 3 min after the older Phase 4 evidence (2026-11-28T05:21:40Z); checked 14 min later at 2026-11-28T05:40:00Z (test clock)
-GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: revision e133a9abcd5485c2159fb9ea8f376ea7962d8f86 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/RISK-ACCEPTED-ENDPOINT: an export of it has no qualified off-hos"
+GATE ACCEPT REHEARSAL RELEASE-G0 NO-GO failed=pin reason="pin: revision 6ccc796e9e9d474880dc0d3378906e7e8242e692 has no docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/SELF-HOSTED-ENDPOINT: an export of it has no qualified off-host "
 [exit 1]

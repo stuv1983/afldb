@@ -3,68 +3,78 @@
 @@ -95,4 +95,8 @@
  DENY_WHY="streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change"
  QPIN_REL=../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
-+# PROPOSAL (27 Dec 2026, never effective without the owner's signed decision): an acceptance of a NON-independent endpoint. It is a
++# PROPOSAL (27 Dec 2026, never effective without the owner's signed decision): a NON-independent endpoint under a self-hosted backup policy. It is a
 +# different file with a different format, names streamanator only, says independent=no, and holds for one sitting date and the next day.
-+RISK_REL=../../review-fixes-r9-20261128/offhost/RISK-ACCEPTED-ENDPOINT; RISK_KIND=risk-accepted-not-independent; Q_RISK=
-+RISK_LAST=2027-01-31   # no acceptance may cover a day after this one (D-R2-OPTIONS section 8)
++SHP_REL=../../review-fixes-r9-20261128/offhost/SELF-HOSTED-ENDPOINT; SHP_KIND=self-hosted-not-independent; Q_SHP=
++SHP_RESTORE_DAYS=35   # the last full restore of a copy from this host may be at most this old on the sitting date
  AEDT=39600   # Australia/Melbourne's daylight-time UTC offset (s), the default before a date is known; g0/candidate-g0 replace it by mel_off <date> (4 Dec 2026)
  # mel_off <YYYY-MM-DD>: Australia/Melbourne's UTC offset (s) at 03:10 local on that date, by the Victorian rule (AEDT +11:00 from the
 @@ -135,5 +139,5 @@
    || { echo "STOP the wrapper packet in $SELF_DIR does not verify against its SHA256SUMS (a changed, missing or extra-edited file): this is not a reviewed wrapper packet; export it again from the reviewed commit"; exit 2; }
  WPK=$(sha256sum < "$SELF_DIR/SHA256SUMS" | cut -c1-64); [[ $WPK =~ ^[0-9a-f]{64}$ ]] || { echo "STOP cannot hash the wrapper packet's SHA256SUMS"; exit 2; }
 -QPIN=$SELF_DIR/$QPIN_REL
-+QPIN=$SELF_DIR/$QPIN_REL; RISK=$SELF_DIR/$RISK_REL
++QPIN=$SELF_DIR/$QPIN_REL; SHP=$SELF_DIR/$SHP_REL
  TMPS=(); trap 'rm -f "${TMPS[@]}"' EXIT
  OPTS=(-o BatchMode=yes -o IdentitiesOnly=yes -o "IdentityFile=$KEY" -o IdentityAgent=none -o StrictHostKeyChecking=yes
-@@ -167,18 +171,38 @@
+@@ -167,18 +171,48 @@
    [[ ${P[address]} =~ ^[A-Za-z0-9.-]{1,253}$ ]] || { Q_WHY="address= is not an address or DNS name"; return 1; }
    [[ ${P[hostkey]} =~ ^SHA256:[A-Za-z0-9+/]{43}$ ]] || { Q_WHY="hostkey= is not a SHA256:<43 base64> fingerprint"; return 1; }
 -  if [[ ${P[host],,} =~ $DENY_RE || ${P[address],,} =~ $DENY_RE ]]; then Q_WHY="refused: $DENY_WHY"; return 1; fi
-+  if [ -z "$Q_RISK" ] && [[ ${P[host],,} =~ $DENY_RE || ${P[address],,} =~ $DENY_RE ]]; then Q_WHY="refused: $DENY_WHY"; return 1; fi
++  if [ -z "$Q_SHP" ] && [[ ${P[host],,} =~ $DENY_RE || ${P[address],,} =~ $DENY_RE ]]; then Q_WHY="refused: $DENY_WHY"; return 1; fi
    if [ "${P[host]}" = "$PROD_NAME" ] || [ "${P[address],,}" = "${PROD_ADDR,,}" ] || [ "${P[address],,}" = "$PROD_ALIAS" ]; then
      Q_WHY="refused: the off-host endpoint must not be production itself"; return 1; fi
  }
 +# the end of the Melbourne day after date $1, in epoch seconds
-+risk_end() { local e; e=$(date -u -d "$1 +2 days" +%F 2> /dev/null) && echo $(( $(date -u -d "$e" +%s) - $(mel_off "$e") )); }
-+risk_terms() { # the keys only an acceptance has; time-boxed by sitting=
++shp_end() { local e; e=$(date -u -d "$1 +2 days" +%F 2> /dev/null) && echo $(( $(date -u -d "$e" +%s) - $(mel_off "$e") )); }
++shp_day() { [[ $1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
++shp_terms() { # the keys only a policy file has; time-boxed by sitting=
 +  local e
-+  [ "${P[independent]}" = no ] || { Q_WHY="a risk acceptance must say independent=no"; return 1; }
-+  [ "${P[host]}" = streamanator ] || { Q_WHY="a risk acceptance is for host=streamanator only; any other endpoint is qualified by QUALIFY-OFFHOST.md"; return 1; }
-+  [ "$TRANSPORT" = rehearsal ] || [ "${P[address]}" = 10.0.40.100 ] || { Q_WHY="a risk acceptance is for address=10.0.40.100 only"; return 1; }
++  [ "${P[independent]}" = no ] || { Q_WHY="a self-hosted policy file must say independent=no"; return 1; }
++  [ "${P[host]}" = streamanator ] || { Q_WHY="a self-hosted policy file is for host=streamanator only; any other endpoint is qualified by QUALIFY-OFFHOST.md"; return 1; }
++  [ "$TRANSPORT" = rehearsal ] || [ "${P[address]}" = 10.0.40.100 ] || { Q_WHY="a self-hosted policy file is for address=10.0.40.100 only"; return 1; }
 +  [[ ${P[sitting]} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && ${P[sitting]} =~ $MEL_YEARS ]] && [ "$(date -u -d "${P[sitting]}" +%F 2> /dev/null)" = "${P[sitting]}" ] \
 +    || { Q_WHY="sitting= is not a date"; return 1; }
-+  [[ ${P[sitting]} < $RISK_LAST ]] || { Q_WHY="sitting= and the day after it must not be later than $RISK_LAST"; return 1; }
++  [[ ${P[policy-option]} =~ ^[234]$ ]] || { Q_WHY="policy-option= must be 2, 3 or 4"; return 1; }
++  [[ ${P[arm-root-equivalent]} =~ ^(yes|no)$ ]] || { Q_WHY="arm-root-equivalent= must be yes or no"; return 1; }
++  [[ ${P[second-disk]} =~ ^[a-z0-9-]{1,40}$ ]] || { Q_WHY="second-disk= must be none or a plain label"; return 1; }
++  if [ "${P[policy-option]}" = 2 ]; then [ "${P[second-disk]}" = none ] || { Q_WHY="policy option 2 has second-disk=none"; return 1; }
++  else [ "${P[second-disk]}" != none ] || { Q_WHY="policy options 3 and 4 need a second physical disk"; return 1; }; fi
++  shp_day "${P[accepted-on]}" && shp_day "${P[policy-expires]}" && shp_day "${P[restore-verified-on]}" || { Q_WHY="accepted-on=, policy-expires= and restore-verified-on= must be dates"; return 1; }
++  [[ ${P[policy-expires]} > $(date -u -d "${P[accepted-on]} +366 days" +%F) ]] && { Q_WHY="policy-expires= is more than a year after accepted-on="; return 1; }
++  [[ $(date -u -d "${P[sitting]} +1 day" +%F) > ${P[policy-expires]} ]] && { Q_WHY="the policy expires on ${P[policy-expires]}, before the day after the sitting"; return 1; }
++  [[ ${P[restore-verified-on]} > ${P[sitting]} || ${P[restore-verified-on]} < $(date -u -d "${P[sitting]} -$SHP_RESTORE_DAYS days" +%F) ]] \
++    && { Q_WHY="restore-verified-on= must be within $SHP_RESTORE_DAYS days before the sitting"; return 1; }
 +  [[ ! ${P[accepted-on]} > ${P[sitting]} ]] || { Q_WHY="accepted-on= is after sitting="; return 1; }
-+  e=$(risk_end "${P[sitting]}") && [[ $e =~ ^[0-9]+$ ]] || { Q_WHY="cannot compute the end of the acceptance"; return 1; }
-+  [ "$(date -u +%s)" -lt "$e" ] || { Q_WHY="the risk acceptance for the sitting of ${P[sitting]} expired at $(iso "$e")"; return 1; }
++  e=$(shp_end "${P[sitting]}") && [[ $e =~ ^[0-9]+$ ]] || { Q_WHY="cannot compute the end of the acceptance"; return 1; }
++  [ "$(date -u +%s)" -lt "$e" ] || { Q_WHY="the self-hosted policy file for the sitting of ${P[sitting]} expired at $(iso "$e")"; return 1; }
 +}
-+risk_date() { [ -z "$Q_RISK" ] || [ "$1" = "${P[sitting]}" ] || [ "$1" = "$(date -u -d "${P[sitting]} +1 day" +%F)" ]; }
++shp_date() { [ -z "$Q_SHP" ] || [ "$1" = "${P[sitting]}" ] || [ "$1" = "$(date -u -d "${P[sitting]} +1 day" +%F)" ]; }
  qual_load() {
 -  local f want k v line rf; P=()
-+  local f want k v line rf on=qualified-on extra=; P=(); Q_RISK=
++  local f want k v line rf on=qualified-on extra=; P=(); Q_SHP=
    Q_KIND=none; Q_SHA=none; Q_WHY=; Q_HOST=; Q_ADDR=; Q_HK=; Q_RECSHA=none; Q_OFF=$AEDT; Q_T=
    if [ "$TRANSPORT" = rehearsal ]; then
      # r10: a rehearsal reads --qualification-fixture, or else the SAME pin location as production (so a rehearsal of the
      # candidate -> record -> pin commit -> export sequence exercises the real location), but accepts only the FIXTURE format there.
 -    if [ -n "$QFIX" ]; then f=$QFIX; else [ -e "$QPIN" ] || [ -L "$QPIN" ] || return 0; f=$QPIN; fi
-+    if [ -n "$QFIX" ]; then f=$QFIX; else [ -e "$QPIN" ] || [ -L "$QPIN" ] || [ -e "$RISK" ] || [ -L "$RISK" ] || return 0; f=$QPIN; fi
++    if [ -n "$QFIX" ]; then f=$QFIX; else [ -e "$QPIN" ] || [ -L "$QPIN" ] || [ -e "$SHP" ] || [ -L "$SHP" ] || return 0; f=$QPIN; fi
      want=afldb-offhost-qualification-fixture-v1
    else
 -    [ -e "$QPIN" ] || [ -L "$QPIN" ] || return 0; f=$QPIN; want=afldb-offhost-qualification-v1
-+    [ -e "$QPIN" ] || [ -L "$QPIN" ] || [ -e "$RISK" ] || [ -L "$RISK" ] || return 0; f=$QPIN; want=afldb-offhost-qualification-v1
++    [ -e "$QPIN" ] || [ -L "$QPIN" ] || [ -e "$SHP" ] || [ -L "$SHP" ] || return 0; f=$QPIN; want=afldb-offhost-qualification-v1
 +  fi
-+  if [ -e "$RISK" ] || [ -L "$RISK" ]; then
-+    if [ -n "$QFIX" ] || [ -e "$QPIN" ] || [ -L "$QPIN" ]; then Q_KIND=refused; Q_WHY="both a qualification and a risk acceptance are present: exactly one may exist"; return 1; fi
-+    Q_RISK=1; f=$RISK; on=accepted-on; extra="independent sitting"; want=afldb-offhost-risk-acceptance-v1
-+    [ "$TRANSPORT" != rehearsal ] || want=afldb-offhost-risk-acceptance-fixture-v1
++  if [ -e "$SHP" ] || [ -L "$SHP" ]; then
++    if [ -n "$QFIX" ] || [ -e "$QPIN" ] || [ -L "$QPIN" ]; then Q_KIND=refused; Q_WHY="both a qualification and a self-hosted policy file are present: exactly one may exist"; return 1; fi
++    Q_SHP=1; f=$SHP; on=accepted-on; extra="independent sitting policy-option policy-expires second-disk arm-root-equivalent restore-verified-on"; want=afldb-self-hosted-policy-v1
++    [ "$TRANSPORT" != rehearsal ] || want=afldb-self-hosted-policy-fixture-v1
    fi
    Q_KIND=refused
-@@ -195,9 +219,10 @@
+@@ -195,9 +229,10 @@
    done < "$f"
    for k in "${!P[@]}"; do
 -    case $k in format|host|address|hostkey|record-file|record-sha256|qualified-on) ;;
 +    case $k in format|host|address|hostkey|record-file|record-sha256|"$on") ;;
-+      independent|sitting) [ -n "$Q_RISK" ] || { Q_WHY="key $k belongs to a risk acceptance, not to a qualification"; return 1; };;
++      independent|sitting|policy-option|policy-expires|second-disk|arm-root-equivalent|restore-verified-on) [ -n "$Q_SHP" ] || { Q_WHY="key $k belongs to a self-hosted policy file, not to a qualification"; return 1; };;
        rehearsal-utc-offset) [ "$TRANSPORT" = rehearsal ] || { Q_WHY="key rehearsal-utc-offset belongs to a fixture, not to a pin"; return 1; };;
        *) Q_WHY="unknown key $k"; return 1;; esac
    done
@@ -72,44 +82,44 @@
 +  for k in format host address hostkey record-file record-sha256 $on $extra; do [ -n "${P[$k]:-}" ] || { Q_WHY="key $k is missing"; return 1; }; done
    [ "$TRANSPORT" != rehearsal ] || [ -n "${P[rehearsal-utc-offset]:-}" ] || { Q_WHY="a fixture needs rehearsal-utc-offset"; return 1; }
    [ "${P[format]}" = "$want" ] || { Q_WHY="format=${P[format]}, need $want ($TRANSPORT transport)"; return 1; }
-@@ -205,5 +230,6 @@
+@@ -205,5 +240,6 @@
    [[ ${P[record-file]} =~ ^records/[A-Za-z0-9_][A-Za-z0-9._-]{0,99}$ ]] || { Q_WHY="record-file= must be records/<plain name>"; return 1; }
    [[ ${P[record-sha256]} =~ ^[0-9a-f]{64}$ ]] || { Q_WHY="record-sha256= is not 64 hex"; return 1; }
 -  [[ ${P[qualified-on]} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { Q_WHY="qualified-on= is not YYYY-MM-DD"; return 1; }
 +  [[ ${P[$on]} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { Q_WHY="$on= is not YYYY-MM-DD"; return 1; }
-+  [ -z "$Q_RISK" ] || risk_terms || return 1
++  [ -z "$Q_SHP" ] || shp_terms || return 1
    [ "$TRANSPORT" != rehearsal ] || [[ ${P[rehearsal-utc-offset]} =~ ^-?[0-9]{1,6}$ ]] || { Q_WHY="rehearsal-utc-offset= is not an integer"; return 1; }
    rf=$(dirname -- "$f")/${P[record-file]}
-@@ -212,4 +238,5 @@
+@@ -212,4 +248,5 @@
    Q_HOST=${P[host]}; Q_ADDR=${P[address]}; Q_HK=${P[hostkey]}; Q_RECSHA=${P[record-sha256]}; Q_T=$QT_PFX$Q_ADDR
    if [ "$TRANSPORT" = rehearsal ]; then Q_KIND=FIXTURE; Q_OFF=${P[rehearsal-utc-offset]}; else Q_KIND=pinned; fi
-+  [ -z "$Q_RISK" ] || { Q_KIND=$RISK_KIND; [ "$TRANSPORT" != rehearsal ] || Q_KIND=FIXTURE-$RISK_KIND; }
++  [ -z "$Q_SHP" ] || { Q_KIND=$SHP_KIND; [ "$TRANSPORT" != rehearsal ] || Q_KIND=FIXTURE-$SHP_KIND; }
    return 0
  }
-@@ -263,4 +290,5 @@
+@@ -263,4 +300,5 @@
    files=$(sed -n 's/^userknownhostsfile //p' <<< "$g" | head -1)
    [ -n "$name" ] && [ -n "$files" ] || { Q_WHY="ssh -G gave no host name or known_hosts file for $Q_T"; return 1; }
-+  [ -n "$Q_RISK" ] ||   # the acceptance names streamanator's key on purpose; it must still be in the owner's known_hosts (below)
++  [ -n "$Q_SHP" ] ||   # the acceptance names streamanator's key on purpose; it must still be in the owner's known_hosts (below)
    # shellcheck disable=SC2086
    # (the real streamanator's names, also in rehearsal, where INFO_NAME is the rehearsal container)
-@@ -396,4 +424,5 @@
+@@ -396,4 +434,5 @@
      if [ "$TRANSPORT" != rehearsal ]; then Q_OFF=$(mel_off "$D") && [[ $Q_OFF =~ ^(36000|39600)$ ]] || { echo "STOP cannot compute the Melbourne UTC offset of $D"; exit 2; }; fi
      if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
-+    risk_date "$D" || verdict G0 STOP "date=$D step=qualification reason=\"the risk acceptance covers the sitting ${P[sitting]} and the next day only, not $D\""
++    shp_date "$D" || verdict G0 STOP "date=$D step=qualification reason=\"the self-hosted policy file covers the sitting ${P[sitting]} and the next day only, not $D\""
      case $Q_KIND in
        none) echo "-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)";;
-@@ -417,5 +446,5 @@
+@@ -417,5 +456,5 @@
      fi
      qual_hostkey || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=$Q_HOST reason=\"$Q_WHY\""
 -    echo "-- G0b: $([ -n "$CAND" ] && echo "UNPINNED CANDIDATE endpoint" || echo "qualified off-host endpoint") $Q_HOST at $Q_ADDR (qualification=$Q_KIND), g0b $D $DUMP $SHA (values from the authenticated G0a RESULT line only)"
-+    echo "-- G0b: $([ -n "$CAND" ] && echo "UNPINNED CANDIDATE endpoint" || { [ -n "$Q_RISK" ] && echo "RISK-ACCEPTED endpoint, NOT independent," || echo "qualified off-host endpoint"; }) $Q_HOST at $Q_ADDR (qualification=$Q_KIND), g0b $D $DUMP $SHA (values from the authenticated G0a RESULT line only)"
++    echo "-- G0b: $([ -n "$CAND" ] && echo "UNPINNED CANDIDATE endpoint" || { [ -n "$Q_SHP" ] && echo "SELF-HOSTED endpoint, NOT independent," || echo "qualified off-host endpoint"; }) $Q_HOST at $Q_ADDR (qualification=$Q_KIND), g0b $D $DUMP $SHA (values from the authenticated G0a RESULT line only)"
      if ! call "$Q_T" G0B "$Q_HOST" g0b "$D" "$DUMP" "$SHA" || ! argfields "date=$D" "dump=$DUMP" "sha256=$SHA"; then
        verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N g0b-nonce=${V[nonce]:-} dump=$DUMP sha256=$SHA offhost=$Q_HOST reason=\"$V_WHY\""; fi
-@@ -425,5 +454,6 @@
+@@ -425,5 +464,6 @@
      FX=; [ "$Q_KIND" != FIXTURE ] || FX="; qualification=FIXTURE: the endpoint's independence is SIMULATED by a rehearsal fixture, which is fixture evidence and never owner evidence"
      [ -z "$CAND" ] || echo "CANDIDATE SCOPE: the unpinned candidate $Q_HOST at $Q_ADDR (host key $Q_HK) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, an invocation of it that RECEIVED $DUMP (sha256 $SHA) at ${V[f.received-at]} and completed at ${V[f.complete-at]} with a per-dump RECEIPT, and a root re-hash at check time. This is evidence for the qualification record (Q7) and nothing else: independence (Q1-Q5) is not established by it, and no gate accepts it"
 -    [ -n "$CAND" ] || echo "G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced $DUMP with sha256 $SHA on production, and that the qualified off-host endpoint $Q_HOST (pin sha256 $Q_SHA, record sha256 $Q_RECSHA) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, a transfer by that dispatch that received and verified these bytes at ${V[f.received-at]} and completed at ${V[f.complete-at]}, and a root re-hash at check time; the pull-log lines linking dispatch, receipt and completion are written by the off-host pull account; the endpoint's independence rests on the owner's qualification record$FX"
-+    [ -z "$Q_RISK" ] || FX="; NOT INDEPENDENT: $Q_HOST is the owner's risk-accepted endpoint (record sha256 $Q_RECSHA, sitting ${P[sitting]} and the next day only). QUALIFY-OFFHOST Q1-Q5 are NOT met: whoever controls that host can alter the copy, its log and its verifier"
-+    [ -n "$CAND" ] || echo "G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced $DUMP with sha256 $SHA on production, and that the $([ -n "$Q_RISK" ] && echo "risk-accepted, not independent" || echo qualified) off-host endpoint $Q_HOST (pin sha256 $Q_SHA, record sha256 $Q_RECSHA) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, a transfer by that dispatch that received and verified these bytes at ${V[f.received-at]} and completed at ${V[f.complete-at]}, and a root re-hash at check time; the pull-log lines linking dispatch, receipt and completion are written by the off-host pull account; the endpoint's independence $([ -n "$Q_RISK" ] && echo "is not established" || echo "rests on the owner's qualification record")$FX"
++    [ -z "$Q_SHP" ] || FX="; NOT INDEPENDENT: $Q_HOST is the owner's self-hosted endpoint (record sha256 $Q_RECSHA, sitting ${P[sitting]} and the next day only; policy option ${P[policy-option]}; on the owner's record, not checked here: second disk ${P[second-disk]}, arm root-equivalent ${P[arm-root-equivalent]}, last full restore ${P[restore-verified-on]}). QUALIFY-OFFHOST Q1-Q5 are NOT met: whoever controls that host can alter the copy, its log and its verifier"
++    [ -n "$CAND" ] || echo "G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced $DUMP with sha256 $SHA on production, and that the $([ -n "$Q_SHP" ] && echo "self-hosted, not independent" || echo qualified) off-host endpoint $Q_HOST (pin sha256 $Q_SHA, record sha256 $Q_RECSHA) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, a transfer by that dispatch that received and verified these bytes at ${V[f.received-at]} and completed at ${V[f.complete-at]}, and a root re-hash at check time; the pull-log lines linking dispatch, receipt and completion are written by the off-host pull account; the endpoint's independence $([ -n "$Q_SHP" ] && echo "is not established" || echo "rests on the owner's qualification record")$FX"
      verdict G0 PASS "date=$D invocation=$INV dump=$DUMP sha256=$SHA dispatch=$DISP g0a-nonce=$A_N g0a-at=$A_AT g0a-boot=$A_BOOT g0a-access-epoch=$A_AE offhost=$Q_HOST g0b-nonce=${V[nonce]} g0b-at=${V[at]} $(evf)";;
    a2)
