@@ -1,5 +1,7 @@
 # AFLDB backups on streamanator with an external disk: assessment, options, recommendation (ISSUE-351, ISSUE-352)
 
+> **Superseded for purchases by [backup-zero](../backup-zero/ARCHITECTURE.md) (27 December 2026): the owner decided to buy nothing and to use existing equipment.** The assessment of requirements and facts below stays valid as a record.
+
 27 December 2026, cycle c1227, stream backup-arch. **Documents only.** Nothing was installed, mounted, bought or changed; production was
 not contacted. No owner decision is recorded here beyond the owner's own statement of direction (27 Dec, section 1): the existing home
 server plus "a new dedicated external USB HDD", no further VPS "if a suitable self-hosted solution is achievable", and "This is NOT

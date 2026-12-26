@@ -153,7 +153,9 @@ must not be deletable by the host it protects.
 
 An external disk on streamanator is assessed in
 [ARCHITECTURE.md](v2/evidence/cycle-20261227/backup/ARCHITECTURE.md) (27 Dec 2026): one disk adds history and a second copy, and does not
-qualify streamanator as the ISSUE-351 release endpoint.
+qualify streamanator as the ISSUE-351 release endpoint. The owner has since decided to
+buy nothing: the current proposal, not installed, uses existing equipment
+([backup-zero](v2/evidence/cycle-20261227/backup-zero/ARCHITECTURE.md)).
 
 **Recommendation: A**, with C as a convenience copy. Retention: 14 local, 30 off-host (newest by name), plus the owner's
 per-operation dumps kept as before. Copies are encrypted at rest by the destination's disk encryption or, for B, by
