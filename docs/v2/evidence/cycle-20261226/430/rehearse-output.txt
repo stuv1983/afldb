@@ -1,0 +1,123 @@
+Checkout 67dcebf1 (rehearsal scripts), application builds 95ccc05f, Caddy v2.11.9
+
+rehearse.sh config
+PASS  live file is the pinned one (bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702)
+PASS  patch applies without fuzz (0)
+PASS  patched file is the pinned one (442ffbeadcd375aa12b2712096f56483e823e5ea8c7707579bfa15b97cefc712)
+PASS  caddy adapt, current (0)
+PASS  caddy validate, current (0)
+PASS  caddy adapt, new (0)
+PASS  caddy validate, new (0)
+PASS  routes, proxy and headers (identical outside logging)
+PASS  caddy fmt: nothing to change (0)
+PASS  reverse patch restores the live bytes (bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702)
+== TOTAL config: 10 passed, 0 failed
+exit 0
+
+rehearse.sh design classic
+PASS  application down, current configuration: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (yes)
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, classic-current (0)
+INFO current: log lines 313, holding a query value 258, in: request>headers>Referer 206, request>uri 62, resp_headers>Location 33, resp_headers>X-Action-Redirect 4
+PASS  current configuration logs query values (yes)
+TOTAL pass 24 fail 0
+PASS  token pages, classic-current (0)
+PASS  current configuration logs secret values (yes)
+PASS  invite submitted with the application down, current (0)
+PASS    the error record names the request (yes)
+PASS    access or error log holds a secret value (yes)
+PASS  a broken configuration is refused (1)
+PASS    and the running one still serves (200)
+PASS  reload to the proposed configuration (0)
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, classic-proposed (0)
+INFO proposed: log lines 333, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+TOTAL pass 24 fail 0
+PASS  token pages, classic-proposed (0)
+INFO token pages: log lines 197
+PASS  proposed configuration logs no secret value (access log) (0)
+PASS    nor on stderr (0)
+PASS  application log lines holding a secret value (0)
+PASS  application log lines holding a query value or the code (0)
+PASS  invite submitted with the application down, proposed (0)
+PASS    the error record names the request (yes)
+PASS    access or error log holds a secret value (no)
+PASS  application down, proposed configuration: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (no)
+PASS  rollback reload (0)
+PASS  application down, rolled back: Caddy answers 502 or 503 (yes)
+PASS    an error record is written (yes)
+PASS    it holds the query (yes)
+== TOTAL design classic: 31 passed, 0 failed
+
+rehearse.sh design footy-record
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, footy-record-proposed (0)
+INFO proposed: log lines 332, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+TOTAL pass 24 fail 0
+PASS  token pages, footy-record-proposed (0)
+INFO token pages: log lines 187
+PASS  proposed configuration logs no secret value (access log) (0)
+PASS    nor on stderr (0)
+PASS  application log lines holding a secret value (0)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design footy-record: 8 passed, 0 failed
+
+rehearse.sh design stats-desk
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, stats-desk-proposed (0)
+INFO proposed: log lines 356, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+TOTAL pass 24 fail 0
+PASS  token pages, stats-desk-proposed (0)
+INFO token pages: log lines 212
+PASS  proposed configuration logs no secret value (access log) (0)
+PASS    nor on stderr (0)
+PASS  application log lines holding a secret value (0)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design stats-desk: 8 passed, 0 failed
+
+rehearse.sh design club-archive
+INFO sign-in response: x-action-redirect /seasons/2027/fixtures?club=richmond;push, x-nextjs-rewritten-query
+TOTAL pass 98 fail 0
+PASS  gate journeys, club-archive-proposed (0)
+INFO proposed: log lines 444, holding a query value 0, in: none
+PASS  proposed configuration logs no query value (0)
+PASS    and still logs path, method and status (yes)
+TOTAL pass 24 fail 0
+PASS  token pages, club-archive-proposed (0)
+INFO token pages: log lines 215
+PASS  proposed configuration logs no secret value (access log) (0)
+PASS    nor on stderr (0)
+PASS  application log lines holding a secret value (0)
+PASS  application log lines holding a query value or the code (0)
+== TOTAL design club-archive: 8 passed, 0 failed
+
+packet blocks in a scratch root
+step 2 before step 1: last line [SCRATCH/b.sh: line 1: cd: SCRATCH/root/afldb-430: No such file or directory]; live bff32c85; stray files 0
+step 1: last line [PREPARED]; live bff32c85; stray files 0
+step 1 again: last line [STOP: SCRATCH/root/afldb-430 already exists]; live bff32c85; stray files 0
+step 3 before step 2: last line [sha256sum: validated: No such file or directory]; live bff32c85; stray files 0
+step 2, validation fails: last line [refused]; live bff32c85; stray files 0
+step 3 after that: last line [sha256sum: validated: No such file or directory]; live bff32c85; stray files 0
+step 2: last line [VALIDATED]; live bff32c85; stray files 0
+step 3: last line [RELOADED]; live 442ffbea; stray files 0
+step 2 after install: last line [Caddyfile.old SCRATCH/caddy/Caddyfile differ: byte 427, line 11]; live 442ffbea; stray files 0
+step 3 again: last line [Caddyfile.old SCRATCH/caddy/Caddyfile differ: byte 427, line 11]; live 442ffbea; stray files 0
+step 1 after install: last line [STOP: SCRATCH/root/afldb-430 already exists]; live 442ffbea; stray files 0
+rollback: last line [ROLLED-BACK]; live bff32c85; stray files 0
+rollback again: last line [ROLLED-BACK]; live bff32c85; stray files 0
+step 1 on a changed live file: last line [sha256sum: WARNING: 2 computed checksums did NOT match]; live 6f271a33; stray files 0
+step 2 after that: last line [sha256sum: WARNING: 2 computed checksums did NOT match]; live 6f271a33; stray files 0

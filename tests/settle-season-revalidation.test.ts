@@ -1260,6 +1260,35 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     }
   });
 
+  // AFLDB-ISSUE-430: these request headers of the Next client router repeat the page address.
+  it.each(CADDYFILES)('%s drops the router headers that repeat the page address', (path) => {
+    const snippet = read(path).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '';
+    for (const header of ['Next-Router-State-Tree', 'Next-Url']) {
+      expect(snippet, header).toMatch(new RegExp(`^\\t\\t\\trequest>headers>${header} delete$`, 'm'));
+    }
+  });
+
+  it('keeps the two Caddyfiles on the same log rules', () => {
+    const [dev, prod] = CADDYFILES.map((p) =>
+      (read(p).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '').replace(/^\s*#.*\n/gm, ''));
+    expect(dev).not.toBe('');
+    expect(dev).toBe(prod);
+  });
+
+  // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile. The owner applies this patch to it instead, so the patch must
+  // carry the same rules and change nothing but logging.
+  it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and removes only the unfiltered format', () => {
+    const lines = read('deploy/host-policy/dev-caddy-log-filter.patch').split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
+    const noComments = (text: string) => text.replace(/^\s*#.*\n/gm, '');
+    const added = noComments(lines.filter((l) => l.startsWith('+')).map((l) => `${l.slice(1)}\n`).join(''));
+    const snippet = noComments(read('deploy/Caddyfile').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0]);
+    expect(added).toBe(`${snippet}\n{\n\tlog {\n\t\timport afldb_log_format\n\t}\n}\n\n\t\timport afldb_log_format\n`);
+    expect(lines.filter((l) => l.startsWith('-')).map((l) => l.slice(1).trim())).toEqual([
+      'format json',
+      '# Do not log query strings: Advanced Search URLs are user input.',
+    ]);
+  });
+
   // AFLDB-ISSUE-357 O-1. Behaviour is proven against a real Caddy (2.11.4 and 2.11.9) in
   // docs/v2/evidence/remediation-20261114/run2/caddy357/; this keeps the source from regressing.
   describe('path-shape deny keeps non-canonical ISR paths out of Next (AFLDB-ISSUE-357)', () => {

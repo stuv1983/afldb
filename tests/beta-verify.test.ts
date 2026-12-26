@@ -539,6 +539,9 @@ describe('safeReturnPath (what a visitor may be returned to)', () => {
     '/search?q=most+goals&x=a%2Bb%26c%3Dd',
     '/search?q=caf%C3%A9%20au%20lait',
     '/search?q=100%25',
+    '/search?q=no%231%3F&page=3',
+    '/search?q=//evil.example/a',
+    '/search?q=a%0D%0ASet-Cookie%3A%20x%3D1',
     '/search?q=https%3A%2F%2Fexample.com%2Fa',
     '/players/12-some-player',
     '/aflw/players/Aasta_O%2527Connor',
@@ -573,6 +576,26 @@ describe('safeReturnPath (what a visitor may be returned to)', () => {
   ])('refuses %j', (raw) => {
     expect(safeReturnPath(raw)).toBe('/');
     expect(returnQuery(raw)).toBe('');
+  });
+
+  it('never leaves the site or splits a header, whatever pieces a target is built from', () => {
+    const pieces = ['/', '//', '\\', '%2f', '%5C', '%252F', '..', '.', '%2e', '@', ':', '?', '#', '&', '=', ';', '%0d%0a', '\r\n', '\t', ' ',
+      'https:', 'evil.example', 'players', 'beta', 'admin', 'from=', 'token=SECRETVALUE', 'é', '\u2028', '\ud800', '%', '%zz'];
+    let seed = 430;
+    const next = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); };
+    let kept = 0;
+    for (let i = 0; i < 20000; i += 1) {
+      const raw = `/${Array.from({ length: 1 + next(7) }, () => pieces[next(pieces.length)]).join('')}`;
+      const target = safeReturnPath(raw);
+      const url = new URL(target, 'https://site.example.test');
+      const where = JSON.stringify({ raw, target });
+      if (url.origin !== 'https://site.example.test' || /^\/\/|^[^?#]*\\|[\r\n\t;]/.test(target)) throw new Error(`unsafe: ${where}`);
+      if (/^\/(?:beta|admin|api|_next)(?:\/|$)/i.test(url.pathname)) throw new Error(`excluded route: ${where}`);
+      if ([...url.searchParams.keys()].some((k) => k === 'token')) throw new Error(`credential kept: ${where}`);
+      if (safeReturnPath(target) !== target) throw new Error(`not stable: ${where}`);
+      if (target !== '/') kept += 1;
+    }
+    expect(kept).toBeGreaterThan(1000);
   });
 
   it.each([

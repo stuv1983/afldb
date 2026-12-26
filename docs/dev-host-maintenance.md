@@ -2,7 +2,8 @@
 
 Status: **policy approved (Option A, owner, 24 Dec 2026); host change prepared and qualified in isolation, NOT installed**
 (ISSUE-428). Installation is separately attended by the owner:
-`docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md`. Investigation evidence:
+`docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md`. Re-checked 26 Dec 2026 after a real reboot, no drift:
+`docs/v2/evidence/cycle-20261226/428/README.md`. Investigation evidence:
 `docs/v2/evidence/cycle-20261224/reboot/README.md`. Production is out of scope here (its patching policy is
 `docs/deployment.md` §3a "Patching and restarts").
 
@@ -19,7 +20,8 @@ file sharing, dashboards). Any reboot or service restart affects all of them.
 | `apt-auto-reboot-if-required.timer` (owner-made) | daily 03:00, no delay | `/sbin/reboot` if `/var/run/reboot-required` exists (11 Dec 03:00) |
 
 So a kernel installed by the 03:16 dist-upgrade is followed by a reboot at the next 03:00, from two independent triggers
-(24 Dec: the unattended-upgrades schedule fired, the owner-made unit's call found a reboot already in progress). Nothing
+(24 and 26 Dec: the unattended-upgrades schedule fired, the owner-made unit's call found a reboot already in progress). A
+security update can do the same without a kernel: libc6, installed 25 Dec 06:42, rebooted the host 26 Dec 03:00. Nothing
 asks whether a release sitting, deploy, restore or long test is running.
 
 A fourth unit, `streamanator-apt-upgrade.service`, runs `apt-get upgrade` only when a person starts it from the host's
@@ -124,6 +126,9 @@ that day's pull miss (cron does not catch up).
 | dist-upgrade never completed or overdue | `tail /var/log/apt-auto-upgrade.log`; `sudo systemctl start apt-auto-upgrade.service` in a window you own (it may restart `afldb`) |
 | unit failed or stuck, timer not active | `journalctl -u <unit> -n 50`; `sudo systemctl enable --now <timer>` |
 | the gate cannot decide | rerun the installer's `verify`; reinstall or roll back |
+
+After any reboot, planned or not, write your hold again if you still need one: `/run` starts empty, and the dist-upgrade runs
+15 minutes after boot and may restart `afldb` and PostgreSQL.
 
 After an unplanned stop in the middle of maintenance the host needs no reset: holds end at boot, a lock left by a killed
 release is recognised as dead, the 48-hourly run starts again 15 min after boot, and the check reports whatever is still
