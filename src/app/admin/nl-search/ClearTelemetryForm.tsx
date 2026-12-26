@@ -1,9 +1,10 @@
 'use client';
 
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect, useId, useState } from 'react';
 
 import { clearTelemetry, type NlClearTelemetryState } from './actions';
 import { NL_TELEMETRY_CLEAR_PHRASE } from './telemetry-clear-phrase';
+import { useConfirmationFocus } from '@/components/admin/use-confirmation-focus';
 import { formatNumber } from '@/lib/format';
 
 const INITIAL: NlClearTelemetryState = {};
@@ -30,6 +31,9 @@ export function ClearTelemetryForm() {
     INITIAL,
   );
 
+  const { openerRef, panelRef } = useConfirmationFocus(isConfirming);
+  const id = useId();
+
   // Collapse back to the initial button once a clear actually commits --
   // state.counts is only ever set on committed success, never on error.
   useEffect(() => {
@@ -50,6 +54,7 @@ export function ClearTelemetryForm() {
     <div style={{ display: 'grid', gap: '0.5rem' }}>
       {!isConfirming ? (
         <button
+          ref={openerRef}
           type="button"
           onClick={() => setIsConfirming(true)}
           className="btn"
@@ -63,7 +68,7 @@ export function ClearTelemetryForm() {
           🗑 Clear search telemetry
         </button>
       ) : (
-        <div style={{
+        <div ref={panelRef} role="group" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} style={{
           border: '1px solid var(--color-warn)',
           borderRadius: '6px',
           padding: '0.75rem 1rem',
@@ -72,10 +77,10 @@ export function ClearTelemetryForm() {
           gap: '0.5rem',
           maxWidth: '34rem',
         }}>
-          <p style={{ margin: 0, fontWeight: 600, color: 'var(--color-warn)', fontSize: '0.85rem' }}>
+          <p id={`${id}-title`} style={{ margin: 0, fontWeight: 600, color: 'var(--color-warn)', fontSize: '0.85rem' }}>
             ⚠ Clear search telemetry
           </p>
-          <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
+          <p id={`${id}-text`} className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
             Permanently deletes disposable <code>nl_search_log</code> rows — ones with no
             admin review and no matching reader feedback, plus any otherwise-unprotected
             ancestor of a row that does. Every review, every piece of reader feedback, and
@@ -131,7 +136,7 @@ export function ClearTelemetryForm() {
       )}
 
       {state.counts && (
-        <p className="notice" style={{ display: 'grid', gap: '0.15rem' }}>
+        <p className="notice" role="status" style={{ display: 'grid', gap: '0.15rem' }}>
           <strong>{state.message}</strong>
           <span className="muted" style={{ fontSize: '0.8rem' }}>
             Retained: {plural(state.counts.retainedReviewRows, 'review')},{' '}

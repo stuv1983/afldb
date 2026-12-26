@@ -72,6 +72,7 @@
     "test:e2e": "playwright test",
     "test:e2e:dev-smoke": "playwright test --config playwright.dev-smoke.config.ts",
     "test:a11y": "playwright test --config playwright.a11y.config.ts",
+    "test:admin-components": "playwright test --config playwright.admin-components.config.ts",
     "e2e:seed": "node --import tsx tests/e2e/support/seed.ts",
     "nl:ui": "playwright test --config playwright.nl-stress.config.ts"
   },

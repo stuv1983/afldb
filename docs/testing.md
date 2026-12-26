@@ -590,3 +590,11 @@ takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
 ```bash
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
 ```
+
+### Admin components on a blank page (`tests/admin-components`)
+
+`npm run test:admin-components` (`playwright.admin-components.config.ts`) renders real admin client components with the
+repository's React and stylesheet, and drives them by keyboard in Chromium and Firefox: where focus goes when a destructive
+confirmation or the player-link dialog opens and closes, and what is announced. It needs the browsers only: no app, build,
+server, database or session. Server actions are stubs, so it says nothing about what an action does. To add a component, render
+it in `page.tsx`.
