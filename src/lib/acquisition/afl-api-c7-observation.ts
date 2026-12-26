@@ -19,8 +19,8 @@
  *                          feed's CONCLUDED count exist, or concluded matches lack period scores or
  *                          both sides' player statistics, with clean runs.
  *   FAILED_PROCESSING      a settle batch is not completed, a run counter shows a refusal or failure
- *                          (unresolved identity, build failure, apply failure or refusal, rejection,
- *                          collision, disagreement), derived data did not recompute, AFL Tables
+ *                          (unresolved player, match or venue, build failure, apply failure or
+ *                          refusal, collision), derived data did not recompute, AFL Tables
  *                          batches appeared after the cutover, the unit failed, or the counts
  *                          contradict each other.
  *   MEASURED_CRITERIA_MET  every measurable criterion held. Criterion 8 (public pages within the
@@ -29,6 +29,8 @@
  *                          host-side: all are returned in `notMeasured`.
  */
 import type postgres from 'postgres';
+
+import type { AflApiSettleCounters } from './settle-afl-api';
 
 /** The provider's own status string for a finished match (kept verbatim in `seasonFeedStatusCounts`). */
 export const C7_CONCLUDED_STATUS = 'CONCLUDED';
@@ -99,21 +101,28 @@ export type C7Report = {
   notMeasured: string[];
 };
 
-/** Counters that must be zero on the newest completed batch for a clean run. */
+/**
+ * Counters that must be zero on the newest completed batch for a clean run. Only counters the AFL API
+ * settle itself increments belong here: `num()` reads an absent key as 0, and a shared `SettleCounters`
+ * key that only the AFL Tables settle increments is stored as 0, so either would pass for ever
+ * (AFLDB-ISSUE-332: five such names did). The type proves only that a key exists;
+ * `tests/afl-api-c7-observation.test.ts` proves that `settle-afl-api.ts` increments it.
+ *
+ * What the AFL API settle does instead: an unmapped club refuses the match (`unresolvedIdentityMatch`),
+ * and a score disagreement can arise only on a match another source owns, which is not counted as an
+ * `afl_api` match, so the concluded count falls short (`INCOMPLETE_ACQUISITION`).
+ */
 export const C7_ERROR_COUNTERS = [
   'unresolvedIdentityPlayer',
-  'unresolvedIdentityClub',
-  'unresolvedIdentityVenue',
   'unresolvedIdentityMatch',
   'buildFailures',
   'canonicalApplyFailures',
   'canonicalApplyRefusals',
-  'snapshotRejections',
-  'snapshotUnkeyedRejections',
+  'venueUnmapped',
+  'venueProviderUnmapped',
   'foreignOwnedCollision',
-  'sourceDisagreement',
   'manualAuthorityRefusals',
-] as const;
+] as const satisfies readonly (keyof AflApiSettleCounters)[];
 
 const num = (source: Record<string, unknown> | null, key: string): number => {
   const value = source?.[key];

@@ -49,6 +49,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { aflApiSnapshotManifestSha256, validateAflApiReconciliationReport } from '@afldb/acquisition';
 import {
   linkAflApiProvider,
+  listAflApiUnresolvedProviders,
+  readAflApiProviderEvidence,
   revokeAflApiLink,
   type LinkAflApiProviderInput,
   type LinkAflApiProviderResult,
@@ -59,6 +61,7 @@ import {
 import {
   parseAflApiIdentities, type AflApiIdentities,
 } from '@/lib/acquisition/afl-api-bundle';
+import { C7_ERROR_COUNTERS, classifyC7, readC7Facts } from '@/lib/acquisition/afl-api-c7-observation';
 import { classifyCandidate } from '@/lib/acquisition/settle-report';
 import {
   buildAflApiSettleBundle,
@@ -386,6 +389,9 @@ const CASE_IDS = {
   // (`issue235LifecycleSource()`), so cleanup() owns its match and spine rows exactly as it owns
   // every other case's.
   issue235Lifecycle: `${NS}Z235`,
+  // AFLDB-ISSUE-332 (C6/C7): the debutant night under the nightly's own --require-complete-source.
+  issue332Debutant: `${NS}Z332`,
+  issue332Clean: `${NS}Y332`,
   // AFLDB-ISSUE-255: an unused emergency's player-stats placeholder beside the played rows.
   nonParticipant: `${NS}N255`,
   // AFLDB-ISSUE-257 (§17.8/F-S9-03): a Match Sheet correction over an afl_api-owned stat row.
@@ -471,6 +477,9 @@ const CASE_DATES: Readonly<Record<string, string>> = {
   [CASE_IDS.nonParticipant]: '2026-06-02',
   // AFLDB-ISSUE-257: the June Wednesday after it (AEST), used by no other case.
   [CASE_IDS.matchSheetAuthority]: '2026-06-03',
+  // AFLDB-ISSUE-332: the June Tuesday and Wednesday after V2-GAP-027's Monday (AEST), used by no other case.
+  [CASE_IDS.issue332Debutant]: '2026-06-09',
+  [CASE_IDS.issue332Clean]: '2026-06-10',
   // V2-GAP-027: the June Monday after it (AEST), used by no other case.
   [CASE_IDS.reportOut]: '2026-06-08',
   // I244-F001 H&A cases: deliberately the LATEST dates in the suite (every
@@ -680,7 +689,7 @@ async function cleanup(): Promise<void> {
   // separate statement to keep in sync.
   const matchKeys = [
     ...allMatchKeys(), KEEPALIVE_MATCH_KEY,
-    haMatchKeyFor(HA_INSERT_ID), haMatchKeyFor(HA_CORRECTION_ID),
+    haMatchKeyFor(HA_INSERT_ID), haMatchKeyFor(HA_CORRECTION_ID), haMatchKeyFor(CASE_IDS.issue332Clean),
     identityCorrectedMatchKey(),
     // I244-F030: the seeded canonical fixtures (exact keys only — never a season-wide delete).
     ...f030SeedKeys(),
@@ -4580,13 +4589,16 @@ const I235_LIFECYCLE_PROVIDER = s6ProviderId(1);
  * into the ISSUE-235 namespace at every quoted occurrence (the roster and both stat entries),
  * so the settle's `unresolved_identity` candidate names an S6 provider.
  */
-function issue235LifecycleSource(): AflApiSettleUnitSource {
-  const text = JSON.stringify(unitSourceFor(CASE_IDS.issue235Lifecycle));
+function issue235LifecycleSource(
+  providerMatchId: string = CASE_IDS.issue235Lifecycle, providerPlayerId: string = I235_LIFECYCLE_PROVIDER,
+  mutate?: Parameters<typeof unitSourceFor>[1],
+): AflApiSettleUnitSource {
+  const text = JSON.stringify(unitSourceFor(providerMatchId, mutate));
   const quoted = `"${UNBRIDGED_PROVIDER_PLAYER_ID}"`;
   if (!text.includes(quoted)) {
     throw new Error(`The fixture no longer names ${UNBRIDGED_PROVIDER_PLAYER_ID}; the ISSUE-235 lifecycle cannot rename it.`);
   }
-  return JSON.parse(text.split(quoted).join(`"${I235_LIFECYCLE_PROVIDER}"`)) as AflApiSettleUnitSource;
+  return JSON.parse(text.split(quoted).join(`"${providerPlayerId}"`)) as AflApiSettleUnitSource;
 }
 
 function errorOf(result: { ok: boolean; error?: string }): string {
@@ -4828,6 +4840,173 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     expect(errorOf(stillRefused)).not.toContain('staging.afl_api_player_match');
     expect(await s6StateSnapshot(sql, refs, { providerIds: [provider], playerIds: [chosen.id] }))
       .toEqual(beforeRewrittenRefusal);
+  }, 300_000);
+
+  /** AFLDB-ISSUE-332: one settle over `sources`, with a complete season feed naming exactly those matches. */
+  function i332Settle(
+    sources: Readonly<Record<string, AflApiSettleUnitSource>>, mode: { autoApply: boolean; requireCompleteSource: boolean },
+  ) {
+    const matchIds = Object.keys(sources);
+    const bundle = buildBundle(Object.values(sources), registry, identities);
+    return runSettleAflApi(sql, {
+      bundle: {
+        ...bundle,
+        snapshotLabel: `issue228-integration-issue332-${matchIds.join('-')}`,
+        seasonFeed: {
+          ...bundle.seasonFeed, providerMatchIds: matchIds, statusCounts: { CONCLUDED: matchIds.length },
+          numEntries: matchIds.length, complete: true, gaps: [],
+        },
+      },
+      registry, apply: true, inProgressSeasons: [SEASON], ...mode,
+    });
+  }
+  /** The scheduled wrapper's own flags. */
+  const I332_SCHEDULED = { autoApply: true, requireCompleteSource: true };
+
+  async function i332Match(matchKey: string): Promise<{ id: number } | undefined> {
+    const [row] = await sql<{ id: number }[]>`SELECT id FROM matches WHERE match_key = ${matchKey}`;
+    return row;
+  }
+
+  /** The match's pending candidates that propose a canonical row, i.e. everything but the identity evidence. */
+  async function i332PendingProposals(matchId: string): Promise<string[]> {
+    const rows = await sql<{ target: string }[]>`
+      SELECT verb || ' ' || target_table AS target FROM promotion_candidates
+       WHERE source_id = ${refs.aflApiSourceId} AND status = 'pending' AND verb <> 'unresolved_identity'
+         AND split_part(external_record_id, '|', 1) = ${matchId}
+       ORDER BY 1`;
+    return rows.map((r) => r.target);
+  }
+
+  /**
+   * AFLDB-ISSUE-332, C6 (D-316-5) and C7. CHARACTERISATION of the shipped behaviour, not an endorsement:
+   * the scheduled settle runs --require-complete-source, whose refusal rolls back the very
+   * `unresolved_identity` candidate the adjudication page lists and `linkAflApiProvider()` requires (T5).
+   * So under the scheduled command alone a debutant can never be linked. If the owner approves keeping
+   * the refusal's evidence, the "refused night" half of this case is what must change.
+   *
+   * Two attended runs of the same snapshot keep that evidence. Review-first (`--apply` alone) writes no
+   * canonical row but leaves pending proposals behind; the automatic path without the completeness flag
+   * leaves none but publishes the match without the debutant's row until the link is settled.
+   */
+  it.each([
+    { recovery: 'review-first (--apply alone)', autoApply: false },
+    { recovery: 'partial (--apply --auto-apply)', autoApply: true },
+  ])('ISSUE-332 C6/C7 — a debutant night refused by require-complete-source leaves nothing to adjudicate; one $recovery run keeps the evidence, and after the link the strict run settles and C7 is measured met', async ({ autoApply }) => {
+    const provider = I235_LIFECYCLE_PROVIDER;
+    const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
+    const matchId = CASE_IDS.issue332Debutant;
+    const night = (mode: { autoApply: boolean; requireCompleteSource: boolean }) =>
+      i332Settle({ [matchId]: issue235LifecycleSource(matchId) }, mode);
+    const [{ since }] = await sql<{ since: string }[]>`SELECT clock_timestamp()::text AS since`;
+    const observe = async () => classifyC7(await readC7Facts(sql, {
+      season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null,
+    }));
+
+    // Two scheduled nights: the player is already registered with a stable identity, and it makes no difference.
+    for (const nightNo of [1, 2]) {
+      const refused = await night(I332_SCHEDULED);
+      expect(refused.halt, `night ${nightNo}`).toBeNull();
+      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused.sourceCompleteness?.status).toBe('incomplete');
+      expect(await i235Candidates(refs, provider)).toEqual([]);
+      expect(await readAflApiProviderEvidence(provider)).toBeNull(); // the page has nothing to show
+      expect((await listAflApiUnresolvedProviders()).map((p) => p.providerId)).not.toContain(provider);
+      expect((await observe()).verdict).toBe('NO_BATCH');
+    }
+    // Even a submission carrying the exact fingerprint of "no evidence" is refused, with no write.
+    const noEvidence = adjudicationFingerprint({
+      providerId: provider, existing: null, pendingCandidates: [], latestAdjudicationId: null,
+      chosenPlayerId: 0, chosenPlayerExistingRows: [],
+    });
+    expect(await link(provider, debutant.id, noEvidence)).toMatchObject({ ok: false, code: 'T5_no_evidence' });
+    expect(await i235AflApiRows(refs, { providerId: provider, playerId: debutant.id })).toEqual([]);
+
+    // The attended run that keeps the evidence.
+    const attended = await night({ autoApply, requireCompleteSource: false });
+    expect(attended.applied).toBe(true);
+    expect(attended.counters.unresolvedIdentityPlayer).toBe(1);
+    expect(await i235Candidates(refs, provider)).toMatchObject([{ verb: 'unresolved_identity', status: 'pending' }]);
+    const proposals = autoApply ? [] : ['new match_period_scores', 'new matches'];
+    expect(await i332PendingProposals(matchId)).toEqual(proposals);
+    if (autoApply) {
+      expect(await i332Match(matchKeyFor(matchId))).toBeDefined(); // published, without the debutant's row
+    } else {
+      expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
+      expect(attended.counters.derivedRecomputeRuns).toBe(0);
+      expect(await i332Match(matchKeyFor(matchId))).toBeUndefined();
+    }
+    expect((await observe()).verdict).toBe('FAILED_PROCESSING');
+    const form = await renderS6Form(provider);
+    expect(form.evidence?.state).toBe('U1');
+    expect(await link(provider, debutant.id, form.linkFingerprint)).toEqual({ ok: true });
+
+    // The next scheduled night resumes, and the observer reads a REAL retained batch as met.
+    const resumed = await night(I332_SCHEDULED);
+    expect(resumed.applied).toBe(true);
+    expect(resumed.sourceCompleteness?.status).toBe('complete');
+    expect(resumed.counters.unresolvedIdentityPlayer).toBe(0);
+    const [debutantRow] = await sql<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM player_match_stats
+       WHERE match_id = ${(await i332Match(matchKeyFor(matchId)))!.id} AND player_id = ${debutant.id}`;
+    expect(debutantRow.n).toBe(1);
+    const report = await observe();
+    expect(report.reasons.join('; ')).toContain('1 of 1 CONCLUDED');
+    expect(report.verdict).toBe('MEASURED_CRITERIA_MET');
+    const facts = await readC7Facts(sql, { season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null });
+    expect(Object.keys(facts.batches[0].counters ?? {})).toEqual(expect.arrayContaining([...C7_ERROR_COUNTERS]));
+    // The review-first proposals outlive the settle that made them moot: nothing closes a pending candidate.
+    expect(await i332PendingProposals(matchId)).toEqual(proposals);
+  }, 300_000);
+
+  it('ISSUE-332 — the refusal covers the snapshot, not the season: a match settled earlier stays, a clean match settles in a strict run without the debutant\'s match, and a review-first run proposes every settled player row', async () => {
+    const provider = I235_LIFECYCLE_PROVIDER;
+    const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
+    const known = await humanLinked(2);
+    const debutantId = CASE_IDS.issue332Debutant;
+    const cleanId = CASE_IDS.issue332Clean;
+    // Another round as well as another date: two finals between the same clubs would trip the
+    // duplicate-fixture guard (I244-F030), which refuses the night whether or not anyone is a debutant.
+    const clean = { [cleanId]: issue235LifecycleSource(cleanId, known.provider, toHomeAndAwayRound) };
+    const both = { ...clean, [debutantId]: issue235LifecycleSource(debutantId) };
+    const cleanMatch = () => i332Match(haMatchKeyFor(cleanId));
+    const debutantMatch = () => i332Match(matchKeyFor(debutantId));
+    const refusedForTheDebutantOnly = async () => {
+      const refused = await i332Settle(both, I332_SCHEDULED);
+      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused.counters).toMatchObject({ unresolvedIdentityPlayer: 1, unresolvedIdentityMatch: 0, buildFailures: 0 });
+    };
+
+    await refusedForTheDebutantOnly();
+    expect(await cleanMatch()).toBeUndefined();
+
+    const cleanOnly = await i332Settle(clean, I332_SCHEDULED);
+    expect(cleanOnly.sourceCompleteness?.status).toBe('complete');
+    expect(cleanOnly.applied).toBe(true);
+    const settled = await cleanMatch();
+    expect(settled).toBeDefined();
+
+    await refusedForTheDebutantOnly();
+    expect(await cleanMatch()).toEqual(settled);
+    expect(await debutantMatch()).toBeUndefined();
+
+    // The review-first run's cost: every player row of the settled, unchanged match differs from the proposal
+    // in `career_game_no` (never sourced, recompute-owned), so each is proposed. A repeat refreshes them.
+    for (const run of [1, 2]) {
+      const attended = await i332Settle(both, { autoApply: false, requireCompleteSource: false });
+      expect(attended.applied, `run ${run}`).toBe(true);
+      expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
+      expect(await i332PendingProposals(cleanId)).toEqual(['corrected player_match_stats', 'corrected player_match_stats']);
+    }
+
+    // The control: with the debutant linked and nothing else changed, the same snapshot settles whole.
+    const form = await renderS6Form(provider);
+    expect(await link(provider, debutant.id, form.linkFingerprint)).toEqual({ ok: true });
+    const whole = await i332Settle(both, I332_SCHEDULED);
+    expect(whole.applied).toBe(true);
+    expect(whole.counters).toMatchObject({ unresolvedIdentityPlayer: 0, unresolvedIdentityMatch: 0 });
+    expect(await cleanMatch()).toEqual(settled);
+    expect(await debutantMatch()).toBeDefined();
   }, 300_000);
 
   it('I2 (D8 audit shape) — the linked and revoked audit rows store evidence and previous_state as jsonb OBJECTS, not JSON text', async () => {
