@@ -64,7 +64,7 @@ tokens_down() { # <design> <label> <yes|no>
   expect "  access or error log holds a secret value" "$3" "$( (( $(leaks "$LOG" "$from" "down-$2-access") + $(leaks "$ERR" "$efrom" "down-$2-error") > 0 )) && echo yes || echo no)"
 }
 design() {
-  local d="$1"
+  local d="$1" since_reload=0
   config > "$C/config.out"; [[ "$(grep -c ^FAIL "$C/config.out")" == 0 ]] || { cat "$C/config.out"; exit 1; }; pass=0; fail=0
   rm -f "$LOG"; "$W/app.sh" stop
   trap 'stop_caddy; "$W/app.sh" stop' EXIT
@@ -77,8 +77,9 @@ design() {
     tokens_down "$d" current yes; "$W/app.sh" start "$d"
     echo '{"apps": {"http": {"servers": {"srv0": {"routes": 5}}}}}' > "$C/broken.json"
     expect "a broken configuration is refused" 1 "$(reload "$C/broken.json")"
-    expect "  and the running one still serves" 200 "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")"
+    ready; expect "  and the running one still serves" 200 "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")"
     expect "reload to the proposed configuration" 0 "$(reload "$C/new.iso.json")"
+    since_reload=$(wc -l < "$ERR")
     "$W/app.sh" stop; "$W/app.sh" start "$d" # the code-attempt limiter lives in the process
   else start_caddy new; "$W/app.sh" start "$d"; fi
   traffic "$d-proposed"
@@ -87,7 +88,7 @@ design() {
   expect "  and still logs path, method and status" yes "$(since | grep -c '"method":"GET".*"uri":"/seasons/2027/fixtures".*"status":' | grep -qv '^0$' && echo yes || echo no)"
   tokens "$d-proposed"; echo "INFO token pages: log lines $(since | wc -l)"
   expect "proposed configuration logs no secret value (access log)" 0 "$(leaks "$LOG" "$from" "$d-proposed")"
-  expect "  nor on stderr" 0 "$(leaks "$ERR" 0 "$d-proposed-error")"
+  expect "  nor on stderr" 0 "$(leaks "$ERR" "$since_reload" "$d-proposed-error")"
   expect "application log lines holding a secret value" 0 "$(node -e 'const f=require("fs"),s=JSON.parse(f.readFileSync(process.argv[1])).secrets;console.log(f.readFileSync(process.argv[2],"utf8").split("\n").filter(l=>s.some(x=>l.includes(x))).length)' "$W/journeys.json" "$W/logs/app.log")"
   expect "application log lines holding a query value or the code" 0 "$(grep -ciE "zqmark|club=(richmond|carlton)|$(cat "$W/code")" "$W/logs/app.log")"
   if [[ "${2:-}" == both ]]; then
