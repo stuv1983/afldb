@@ -2,8 +2,8 @@
 
 Base `main` `95ccc05f`; 23 open issues. Production was not contacted and shared DEV was not written. For issues another stream
 owns ("stream"), the row is the state at the start of the cycle and that stream's own record supersedes it. No issue is
-proposed for closing here. After this review began, `main` moved to `976dfc3d` (PRs #154 to #158: streams 351, 362, 429, 433 and
-406); those rows are the state before the merges, and none of that work is deployed by merging.
+proposed for closing here. After this review began, `main` moved to `1f16c611` (PRs #154 to #161: streams 351, 362, 429, 433,
+406, host, data and 436); those rows are the state before the merges, and none of that work is deployed by merging.
 
 **One thing needs an early owner decision:** the ISSUE-332 debutant routine cannot work as written, and it is due from Round 1 on
 17 Mar 2027. See [332-DEBUTANT-ROUTINE.md](332-DEBUTANT-ROUTINE.md).
@@ -74,7 +74,10 @@ failed, skipped.
 | 425: same, second run | same | 82 / 0 / 2 | **1** |
 | 425: DB-free suite | same | 15,178 / 2 / 25 | **1** |
 | 425: the two failed tests alone | same | 2 / 0 / 0 | 0 |
-| **After review: ISSUE-332**, the same two files, both attended runs and the two limits | `ec7543cf` | 82 / 0 / 1 | 0 |
+| **After review 2: ISSUE-332**, the same two files, the limits case corrected | `a90bc352` | 82 / 0 / 1 | 0 |
+| Control, on purpose: the limits case with the debutant already known | `a90bc352` + that one line | 0 / 1 / 76 | **1**, as intended |
+| **After review 2: typecheck; `afl-api-c7-observation` and `afl-api-ingestion-safety`** | `a90bc352` | 252 / 0 / 0 | 0; 0 |
+| **After review: ISSUE-332**, the same two files, both attended runs and the two limits | `ec7543cf` | 82 / 0 / 1 (its limits case passed for the wrong reason: the duplicate-fixture guard) | 0 |
 | **After review: DB-free suite** | `ec7543cf` | 15,185 / 0 / 25 | 0 |
 | **After review: typecheck; lint gate** | `ec7543cf` | | 0; 0 (338 existing errors, none added) |
 | **Before review: DB-free suite** | `184910a4` | 15,178 / 0 / 25 | 0 |

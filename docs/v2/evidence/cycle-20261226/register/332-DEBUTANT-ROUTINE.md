@@ -43,10 +43,12 @@ C7 observer, once for each of the two attended runs:
 | Link submitted anyway | `T5_no_evidence`, no identity row | Same |
 | The attended run, without `--require-complete-source` | 0 canonical rows, no match; identity candidate kept; observer `FAILED_PROCESSING` | Match settles without the debutant's row; candidate kept; observer `FAILED_PROCESSING` |
 | Link, then the next strict night | Link accepted; night applied, debutant's row present; observer `MEASURED_CRITERIA_MET` | Same |
-| Left behind | 2 pending `new` proposals (`matches`, `match_period_scores`) | No proposals |
+| Left behind, besides the identity candidate, which stays pending | 2 pending `new` proposals (`matches`, `match_period_scores`) | No proposals |
 
 The second case shows the two limits above: with a clean match and a debutant's match together the strict run is refused; the
-clean match alone settles; together again the run is refused and the clean match is still there.
+clean match alone settles; together again the run is refused and the clean match is still there. Each refusal counts one unresolved
+player and no unresolved match, and once the debutant is linked the same snapshot settles whole. The case also shows B1's main
+cost: a settled match with no changed figures and 2 player rows gets 2 pending `corrected` proposals, still 2 after a repeat.
 
 The cases describe today's behaviour; they do not approve it. If option A is chosen, the first two rows must change.
 Run results are in [README.md](README.md#tests).
@@ -55,17 +57,24 @@ Run results are in [README.md](README.md#tests).
 
 How should a refused night leave enough evidence to link the player?
 
-- **B1. An attended review-first run (recommended now).** After a refused night, the operator runs the settle once on that
+- **B1. An attended review-first run (recommended for the first rounds).** After a refused night, the operator runs the settle once on that
   night's snapshot, which is already on the host, with `--apply` only. It publishes nothing. The debutant then appears on the
   adjudication page, the owner links the player, and the next 05:00 run settles. Works on the release production has now; no
   provider request; one run covers every debutant in the snapshot.
   - It amends the rule "never start a manual settle", so it needs the owner's approval.
-  - It leaves pending `new` proposals for each unsettled match, and `corrected` ones for settled matches whose figures changed.
-    Nothing in the application closes a pending proposal. They publish nothing and did not stop the next night or the observer.
+  - **It leaves many pending proposals.** For each unsettled match, 2 `new` ones. For every player row of every match already
+    settled, one `corrected` one, even when nothing changed: this mode proposes the career game number, which the source never
+    supplies, as empty (`settle-afl-api.ts`, `settlePlayerUnit`). That is about 46 per settled match and roughly 400 per full
+    round already settled (an estimate from 23 players a side, not measured on a real round), so thousands by mid-season. A repeat
+    run refreshes them and does not multiply them. Nothing in the application closes them, and every later successful
+    nightly prints a line for each in its log. They change no public data and did not stop the next night or the observer.
+  - A snapshot limited to the debutant's match (`acquire-afl-api.ts --match`) avoids the `corrected` proposals, but it is a
+    provider request outside the timer and needs its own approval.
   - It must be repeated after every refused night with a new debutant.
   - The exact production command has not been written or rehearsed; that is needed before 17 Mar 2027.
-- **B2. An attended partial run** (`--apply --auto-apply`). Same steps, no `new` proposals, but the match is public without the
-  debutant's figures until the link is settled. No reason to prefer it to B1.
+- **B2. An attended partial run** (`--apply --auto-apply`). Same steps, but the match is public without the
+  debutant's figures until the link is settled. It leaves no `new` or `corrected` proposals, so it is the cleaner choice for the
+  database and the worse one for readers of the site.
 - **A. Keep the evidence of a refused night automatically.** After the rollback, a second transaction stores only the unresolved
   players' observations and candidates, as the absence HALT already does (D-231-3). Whole-night refusal (D-316-5) stays, and no
   attended run is needed. Needs code, tests, review and a production release. It also changes the documented contract that a
@@ -75,10 +84,13 @@ How should a refused night leave enough evidence to link the player?
   night for unresolved matches and for matches that fail to build; without it those pass too, and the CLI exits 0. An alert
   must be added first.
 
-**Recommendation: approve B1 now, and decide on A at the round-two review that D-316-5 already sets.** A's gain is one attended
-command saved per refused night. The link is still a person's act and the match still waits for the next 05:00 run, so A
-settles nothing sooner. If round 1 and 2 show that B1 is needed often, build A. (The first version of this page recommended A;
-it had missed B1.)
+**Recommendation: still B1, for rounds 1 and 2, with A decided at the round-two review that D-316-5 already sets.** B1 publishes
+nothing wrong or incomplete, works on the current release, and leaves least behind when it is most likely to be needed: after
+the first night of round 1 no match is settled yet, and by the end of round 2 the leftovers are in the hundreds. It is not a good
+routine for a whole season, because the leftovers grow with every settled round. So if debutants are still refusing nights
+after round 2, build A rather than carry on with B1. A does not settle anything sooner (the link is still a person's act
+and the match still waits for the next 05:00 run); its gain is no attended run and no leftover proposals. (The first version of
+this page recommended A outright; it had missed B1.)
 
 With A, B1 or B2, a refused night in the first round's week still ends with the unit failed, so C7 criterion 1 (every night
 of that week succeeds) is not met as written.
