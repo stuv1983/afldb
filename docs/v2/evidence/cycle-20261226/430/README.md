@@ -18,7 +18,9 @@ length limit returns to its path without the query.
 ## Runs (streamanator, Node 22.23.2)
 
 `traffic.mjs` makes 98 checks per run (browser journeys with and without JavaScript, gate / return / page for 14 addresses, hostile
-paths and targets). `rehearse.sh` drives it through the private Caddy and then reads the log.
+paths and targets). `tokens.mjs` uses the application's own invite, administrator sign-in and e-mailed beta link pages with synthetic
+rows: right and wrong passwords and codes, used links, odd spellings, and an invite submitted while the application is down. `leaks.mjs`
+then searches every field of Caddy's access and error records for each secret value, plain, percent-encoded or base64. `rehearse.sh` drives both through the private Caddy.
 
 | Run ([output](rehearse-output.txt), [the 98 checks](traffic-output.txt)) | Rehearsal | Journeys | Exit |
 |---|---|---|---|
@@ -50,4 +52,6 @@ proposed one. A broken configuration is refused while the running one keeps serv
 - The landing on DEV itself with a real code (owner).
 - Production's proxy: not contacted.
 - The log files DEV has already written (packet, section 6).
-- The path of a request is still logged. Only queries and invite tokens are removed.
+- The path of a request is still logged. The packet's section 4 lists what is removed and what is not:
+  among the rest, text behind an encoded `%3F` in a path and a fragment in `Location` stay.
+- The form that e-mails a sign-in link: not submitted. Outside production that form prints the link to the application's own log by design.

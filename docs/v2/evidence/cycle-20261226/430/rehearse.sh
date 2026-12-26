@@ -58,7 +58,7 @@ tokens() { # <label>
   grep -E '^(FAIL|TOTAL)' "$W/logs/tokens-$1.txt"; expect "token pages, $1" 0 "$rc"
 }
 tokens_down() { # <design> <label> <yes|no>
-  "$W/app.sh" start "$1"; ready; mark
+  "$W/app.sh" stop; "$W/app.sh" start "$1"; ready; mark
   ( cd "$REPO" && node "$E/tokens.mjs" "http://127.0.0.1:$PROXY" "$W/journeys.json" down "$W/app.sh stop" ) > "$W/logs/tokens-down-$2.txt" 2>&1; expect "invite submitted with the application down, $2" 0 "$?"; sleep 1
   expect "  the error record names the request" yes "$(tail -n +$((efrom + 1)) "$ERR" | grep '"method":"POST"' | grep -q '/admin/invite' && echo yes || echo no)"
   expect "  access or error log holds a secret value" "$3" "$( (( $(leaks "$LOG" "$from" "down-$2-access") + $(leaks "$ERR" "$efrom" "down-$2-error") > 0 )) && echo yes || echo no)"
