@@ -21,7 +21,8 @@
  *                 "No provider status maps automatically to `cancelled` or `void`."). So the
  *                 mapping exists but is NEVER automatic: a status applies only when the operator
  *                 names it in `acknowledgedUnobservedStatuses` for that run. Unacknowledged, it
- *                 refuses `status_unsupported` exactly as the contract does.
+ *                 refuses `status_unsupported` exactly as the contract does; the writer then holds
+ *                 back that one fixture (`isolated`, AFLDB-ISSUE-433 L-14).
  *
  * A transition (postponed / cancelled / abandoned) never CREATES a fixture: it may only act on the
  * provider-owned row of the same provider id (the writer refuses `lifecycle_target_missing`), so an
@@ -43,6 +44,7 @@ import {
   evaluateAflApiFixtureProjection,
   type AflApiFixtureCollision,
   type AflApiFixtureContractContext,
+  type AflApiFixtureIsolatedRecord,
   type AflApiFixtureProjection,
   type AflApiFixtureRefusal,
 } from './fixture-contract';
@@ -92,7 +94,10 @@ export type AflApiFixtureLifecycleEvaluation =
   | { ok: true; kind: 'transition'; transition: AflApiFixtureTransition }
   | { ok: true; kind: 'completed'; providerId: string | null; providerStatus: string }
   | { ok: true; kind: 'deferred'; providerId: string | null; providerStatus: string }
-  | { ok: false; providerId: string | null; providerStatus: string | null; refusals: readonly AflApiFixtureLifecycleRefusal[] };
+  | {
+    ok: false; providerId: string | null; providerStatus: string | null; refusals: readonly AflApiFixtureLifecycleRefusal[];
+    isolated?: AflApiFixtureIsolatedRecord;
+  };
 
 function asObject(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -153,7 +158,12 @@ export function evaluateAflApiFixtureLifecycle(
     : null;
   if (transitionKind !== null && acknowledged.has(status)) {
     const identity = transitionIdentity(row, ctx);
-    if (Array.isArray(identity)) return { ok: false, providerId, providerStatus: status, refusals: identity };
+    if (Array.isArray(identity)) {
+      // A declared label for a side is a known game that a transition cannot name; anything else is outside the contract.
+      const result = evaluateAflApiFixtureProjection(record, ctx);
+      const isolated = result.ok || result.isolated === undefined ? undefined : { ...result.isolated, cause: 'undecided_side' as const };
+      return { ok: false, providerId, providerStatus: status, refusals: identity, ...(isolated && { isolated }) };
+    }
     return { ok: true, kind: 'transition', transition: { kind: transitionKind, providerStatus: status, ...identity } };
   }
 
@@ -163,7 +173,7 @@ export function evaluateAflApiFixtureLifecycle(
 
   const result = evaluateAflApiFixtureProjection(record, ctx);
   if (result.ok) return { ok: true, kind: 'scheduled', projection: result.projection };
-  return { ok: false, providerId, providerStatus: status, refusals: result.refusals };
+  return { ok: false, providerId, providerStatus: status, refusals: result.refusals, ...(result.isolated && { isolated: result.isolated }) };
 }
 
 // ---------------------------------------------------------------------------
@@ -174,6 +184,8 @@ export type AflApiFixtureStageRefusal = {
   providerId: string | null;
   providerStatus: string | null;
   refusals: readonly AflApiFixtureLifecycleRefusal[];
+  /** Set when an unknown venue or status is the record's only fault: the writer holds this fixture, not the season. */
+  isolated?: AflApiFixtureIsolatedRecord;
 };
 
 export type AflApiFixtureStage = {
@@ -247,7 +259,10 @@ export function stageAflApiFixtureFeed(
     }
     const evaluation = evaluateAflApiFixtureLifecycle(record, ctx, acknowledged);
     if (!evaluation.ok) {
-      refused.push({ providerId: evaluation.providerId, providerStatus: evaluation.providerStatus, refusals: evaluation.refusals });
+      refused.push({
+        providerId: evaluation.providerId, providerStatus: evaluation.providerStatus, refusals: evaluation.refusals,
+        ...(evaluation.isolated && { isolated: evaluation.isolated }),
+      });
       continue;
     }
     if ((evaluation.kind === 'completed' || evaluation.kind === 'deferred') && row !== null) {

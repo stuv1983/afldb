@@ -27,14 +27,17 @@
  * was HELD back, or was written beside a stored fixture it clashes with, and a person must look (`REVIEW` lines, and the
  * season's fixture diagnostics in Admin). A held row returns 3 on every run until it is resolved; its line says whether
  * the hold is new since the last recorded settle. `--dry-run` returns
- * the same status and prints the same lines as `--apply`.
+ * the same status and prints the same lines as `--apply`. `--validate-only` returns 1 when the snapshot alone would refuse
+ * the season, and 3 when it holds a game with an unknown venue or status; stored fixtures can add more.
  *
  * NOT `settle-afl-api-fixtures.ts`: that tool records match-identity evidence for the Brownlow vote settle, and it never
  * reads or writes `fixtures`.
  *
  * `--acknowledge-unobserved-status` is a per-run operator statement that the named provider
- * strings, never observed before, mean what the lifecycle maps them to. Without it they refuse
- * (D-229-3: nothing maps automatically to cancelled).
+ * strings, never observed before, mean what the lifecycle maps them to. Without it each such game is
+ * held back (D-229-3: nothing maps automatically to cancelled). So is a game with any other unknown
+ * status, or with a provider venue that AFLDB does not map; the rest of the season settles
+ * (AFLDB-ISSUE-433 L-14). Too many such games refuse the season (`mass_unknown_values`).
  *
  * The two `--acknowledge-mass-` flags let one run past the refusal of that name (AFLDB-ISSUE-433). The refusal prints the
  * exact value: the number it found, and the first 12 digits of the manifest sha256. Any other number or feed refuses.
@@ -61,6 +64,9 @@ import { parseAflApiIdentities } from '../../src/lib/acquisition/afl-api-bundle'
 import {
   ACCEPT_REVERSED_SIDES_FLAG,
   FEED_PREFIX_LENGTH,
+  describeIsolated,
+  feedRefusals,
+  isolatedRecords,
   needsAttention,
   settleAflApiFixtureStage,
   type AflApiFixtureAcknowledgement,
@@ -188,10 +194,11 @@ export function stageFixtureSnapshot(projectRoot: string, args: FixtureScheduleC
 }
 
 export function describeStage(stage: AflApiFixtureStage): string[] {
+  const unknown = isolatedRecords(stage).length;
   const lines = [
     `Season ${stage.season} (${stage.compSeasonProviderId}): ${stage.scheduled.length} scheduled, `
       + `${stage.transitions.length} transition(s), ${stage.completed.length} completed, ${stage.deferred.length} deferred, `
-      + `${stage.refused.length} refused.`,
+      + `${stage.refused.length - unknown} refused, ${unknown} with an unknown venue or status.`,
     `Observed statuses: ${Object.entries(stage.statusCounts).sort().map(([s, n]) => `${s}=${n}`).join(', ') || '(none)'}`,
     `Scheduled by confirmation: ${stage.scheduled.filter((p) => p.confirmation === 'confirmed').length} confirmed, `
       + `${stage.scheduled.filter((p) => p.confirmation === 'unconfirmed').length} unconfirmed `
@@ -199,6 +206,11 @@ export function describeStage(stage: AflApiFixtureStage): string[] {
       + `${stage.scheduled.filter((p) => p.venueIsPlaceholder).length} with a placeholder venue).`,
   ];
   for (const r of stage.refused) {
+    if (r.isolated !== undefined) {
+      const { code, detail } = describeIsolated(r.isolated);
+      lines.push(`  UNKNOWN VALUE ${r.isolated.providerId} ${code}: ${detail}`);
+      continue;
+    }
     for (const x of r.refusals) lines.push(`  REFUSED ${r.providerId ?? '(no id)'} [${r.providerStatus ?? '?'}] ${x.code}: ${x.detail}`);
   }
   return lines;
@@ -266,7 +278,7 @@ function refuseUnlessCurrentSeasonEnabled(controls: AflApiIngestionControls): vo
 
 export async function runFixtureScheduleCli(
   argv: readonly string[], deps: FixtureScheduleCliDeps = {},
-): Promise<{ stage: AflApiFixtureStage; outcome: AflApiFixtureSettleOutcome | null }> {
+): Promise<{ stage: AflApiFixtureStage; outcome: AflApiFixtureSettleOutcome | null; needsReview: boolean }> {
   const projectRoot = deps.projectRoot ?? DEFAULT_PROJECT_ROOT;
   const log = deps.log ?? ((line: string) => console.log(line));
   const args = parseFixtureScheduleArgs(argv);
@@ -275,8 +287,14 @@ export async function runFixtureScheduleCli(
   log(feedLine);
   for (const gap of feed.gaps) log(`  SEASON FEED ${gap.reason}: ${gap.detail}`);
   if (args.mode === 'validate-only') {
-    log('--validate-only: manifest, season feed and fixture contract verified. No connection opened.');
-    return { stage, outcome: null };
+    const refusals = feedRefusals(stage, feed);
+    // The records outside the contract are listed above.
+    for (const r of refusals) if (r.code !== 'stage_refused') log(`  REFUSED ${r.code}: ${r.detail}`);
+    if (refusals.length > 0) throw new Error('--validate-only: a settle of this snapshot would be refused. No connection opened.');
+    const unknown = isolatedRecords(stage).length;
+    log(unknown === 0 ? '--validate-only: manifest, season feed and fixture contract verified. No connection opened.'
+      : `--validate-only: NEEDS REVIEW: a settle would hold back ${unknown} fixture(s) with an unknown venue or status. No connection opened. Exit status ${EXIT_NEEDS_REVIEW}.`);
+    return { stage, outcome: null, needsReview: unknown > 0 };
   }
 
   refuseSealedSeasonForSettle(projectRoot, stage.season);
@@ -314,7 +332,7 @@ export async function runFixtureScheduleCli(
       log(`NEEDS REVIEW: ${outcome.held.length} fixture(s) held back (${outcome.held.filter((h) => h.isNew).length} new), ${outcome.clashes.filter((c) => c.isNew).length} new clash(es). `
         + `Every other fixture was settled. Exit status ${EXIT_NEEDS_REVIEW}.`);
     }
-    return { stage, outcome };
+    return { stage, outcome, needsReview: needsAttention(outcome) };
   } finally {
     if (ownsClient) await sql.end({ timeout: 5 });
   }
@@ -325,8 +343,8 @@ const invokedDirectly = process.argv[1] !== undefined
 
 if (invokedDirectly) {
   loadEnv(DEFAULT_PROJECT_ROOT);
-  runFixtureScheduleCli(process.argv.slice(2)).then(({ outcome }) => {
-    if (outcome !== null && needsAttention(outcome)) process.exitCode = EXIT_NEEDS_REVIEW;
+  runFixtureScheduleCli(process.argv.slice(2)).then(({ needsReview }) => {
+    if (needsReview) process.exitCode = EXIT_NEEDS_REVIEW;
   }).catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);

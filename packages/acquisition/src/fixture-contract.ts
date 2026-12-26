@@ -218,9 +218,30 @@ export function hasAflApiRescheduledLabel(record: unknown): boolean {
     && label.trim().toLowerCase() === AFL_API_RESCHEDULED_PREMATCH_LABEL.toLowerCase();
 }
 
+/**
+ * A refused record whose ONLY fault is one value AFLDB does not know: its provider venue or its provider status
+ * (AFLDB-ISSUE-433 L-14). Its id, season, round and both sides are inside the contract, so the writer can hold back this
+ * one fixture. It is never projected, and the unknown value is never mapped to anything.
+ */
+export type AflApiFixtureIsolatedRecord = {
+  providerId: string;
+  providerStatus: string;
+  /** `undecided_side`: an acknowledged status on a game with a provider label for a side, so it cannot be applied. */
+  cause: 'venue' | 'status' | 'undecided_side';
+  venueProviderId: string | null;
+  venueName: string | null;
+  round: CanonicalRound;
+  /** NULL when the date is not proven; always NULL for an unknown status. */
+  matchDate: string | null;
+  homeClubHist: string | null;
+  homePlaceholderLabel: string | null;
+  awayClubHist: string | null;
+  awayPlaceholderLabel: string | null;
+};
+
 export type AflApiFixtureEvaluation =
   | { ok: true; projection: AflApiFixtureProjection }
-  | { ok: false; refusals: readonly AflApiFixtureRefusal[] };
+  | { ok: false; refusals: readonly AflApiFixtureRefusal[]; isolated?: AflApiFixtureIsolatedRecord };
 
 /** The exact observed format (D-229-5 condition 1): no lenient parsing. */
 const OBSERVED_UTC_START = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})\.(\d{3})\+0000$/;
@@ -268,10 +289,114 @@ function timezoneIsValid(timeZone: string): boolean {
   return convertUtcInstantToVenueLocal(new Date(0), timeZone) !== null;
 }
 
+/** The season and translated round of a record; what is missing is added to `refusals`. */
+function readSeasonAndRound(
+  row: Record<string, unknown>, ctx: AflApiFixtureContractContext, refusals: AflApiFixtureRefusal[],
+): { season: number | null; round: CanonicalRound | null } {
+  const season = seasonOf(row, ctx.identities);
+  if (season === null) {
+    refusals.push({ code: 'season_unresolved', detail: 'compSeason.providerId is not declared in afl-api-identities.json seasons.' });
+    return { season, round: null };
+  }
+  const roundRaw = asObject(row.round);
+  const metadata = asObject(row.metadata);
+  const label = metadata !== null && typeof metadata.finals_match_label === 'string' ? metadata.finals_match_label : null;
+  if (
+    roundRaw === null
+    || typeof roundRaw.roundNumber !== 'number'
+    || nonEmptyString(roundRaw.abbreviation) === null
+    || nonEmptyString(roundRaw.name) === null
+  ) {
+    refusals.push({ code: 'round_untranslatable', detail: 'round.roundNumber, round.abbreviation or round.name is missing.' });
+    return { season, round: null };
+  }
+  const observed: ObservedAflRound = {
+    apiRoundNumber: roundRaw.roundNumber,
+    apiAbbreviation: roundRaw.abbreviation as string,
+    apiName: roundRaw.name as string,
+    finalsMatchLabel: label,
+  };
+  try {
+    const translated = translateAflRound(ctx.registry, season, observed);
+    const invariantError = fixtureRoundInvariantError(translated);
+    if (invariantError === null) return { season, round: translated };
+    refusals.push({ code: 'round_untranslatable', detail: invariantError });
+  } catch (error) {
+    if (!(error instanceof AflRoundTranslationError)) throw error;
+    refusals.push({ code: 'round_untranslatable', detail: `${error.code}: ${error.message}` });
+  }
+  return { season, round: null };
+}
+
+type Side = { hist: string; label: null } | { hist: null; label: string } | undefined;
+
+/** Both sides through the declared identities; `labelsAllowed` says whether a declared label may stand for a club. */
+function readSides(
+  row: Record<string, unknown>, ctx: AflApiFixtureContractContext, refusals: AflApiFixtureRefusal[],
+  labelsAllowed: boolean, observedStatus: string,
+): { homeTeamId: string | null; awayTeamId: string | null; homeSide: Side; awaySide: Side } {
+  const home = asObject(row.home);
+  const away = asObject(row.away);
+  const homeTeamId = nonEmptyString(asObject(home?.team)?.providerId);
+  const awayTeamId = nonEmptyString(asObject(away?.team)?.providerId);
+  const sideOf = (teamId: string | null, name: string): Side => {
+    const club = teamId === null ? undefined : ctx.identities.teams.get(teamId);
+    if (club !== undefined) return { hist: club.hist, label: null };
+    const placeholder = teamId === null ? undefined : ctx.identities.placeholderTeams?.get(teamId);
+    if (placeholder !== undefined) {
+      const observedName = nonEmptyString(asObject(asObject(name === 'Home' ? home : away)?.team)?.name);
+      if (labelsAllowed && observedName !== placeholder.rawName) {
+        refusals.push({
+          code: 'team_unmapped',
+          detail: `${name} placeholder team '${teamId}' is declared as '${placeholder.rawName}' but the record names it '${observedName ?? ''}'; a renamed label is never stored under its old name.`,
+        });
+        return undefined;
+      }
+      if (!labelsAllowed) {
+        refusals.push({
+          code: 'placeholder_in_confirmed_fixture',
+          detail: `${name} team '${teamId}' ('${placeholder.rawName}') is a declared placeholder but the record's status '${observedStatus}' is a confirmed fixture status.`,
+        });
+        return undefined;
+      }
+      return { hist: null, label: placeholder.rawName };
+    }
+    refusals.push({ code: 'team_unmapped', detail: `${name} team provider id '${teamId ?? ''}' is not in afl-api-identities.json teams or placeholder_teams.` });
+    return undefined;
+  };
+  const homeSide = sideOf(homeTeamId, 'Home');
+  const awaySide = sideOf(awayTeamId, 'Away');
+  if (homeTeamId !== null && homeTeamId === awayTeamId && homeSide?.hist === null && awaySide?.hist === null) {
+    refusals.push({ code: 'clubs_identical', detail: `Home and away are the same provider team '${homeTeamId}'.` });
+  }
+  if (homeSide?.hist != null && awaySide?.hist != null && homeSide.hist === awaySide.hist) {
+    refusals.push({ code: 'clubs_identical', detail: `Home and away both resolve to club '${homeSide.hist}'.` });
+  }
+  return { homeTeamId, awayTeamId, homeSide, awaySide };
+}
+
+/** The record with an unknown status, when everything needed to place it is inside the contract; else undefined. */
+function isolateUnknownStatus(
+  row: Record<string, unknown>, ctx: AflApiFixtureContractContext, providerId: string | null, status: string,
+): AflApiFixtureIsolatedRecord | undefined {
+  const faults: AflApiFixtureRefusal[] = [];
+  const { round } = readSeasonAndRound(row, ctx, faults);
+  const { homeSide, awaySide } = readSides(row, ctx, faults, true, status);
+  if (faults.length > 0 || providerId === null || status.trim() === '' || round === null
+      || homeSide === undefined || awaySide === undefined) return undefined;
+  const venue = asObject(row.venue);
+  return {
+    providerId, providerStatus: status, cause: 'status',
+    venueProviderId: nonEmptyString(venue?.providerId), venueName: nonEmptyString(venue?.name), round, matchDate: null,
+    homeClubHist: homeSide.hist, homePlaceholderLabel: homeSide.label, awayClubHist: awaySide.hist, awayPlaceholderLabel: awaySide.label,
+  };
+}
+
 /**
  * Evaluates one RAW season-feed match object for fixture projection. Collects every refusal it
  * can see (a status refusal returns alone: the rest of the record is not interpreted for a status
- * that is not projectable). Never throws on a malformed record and never guesses a value.
+ * that is not projectable). Never throws on a malformed record and never guesses a value. When an unknown venue or an
+ * unknown status is the ONLY fault, the refusal also carries `isolated` (AFLDB-ISSUE-433 L-14).
  */
 export function evaluateAflApiFixtureProjection(
   record: unknown, ctx: AflApiFixtureContractContext,
@@ -307,7 +432,8 @@ export function evaluateAflApiFixtureProjection(
       code: 'status_unsupported',
       detail: `Status '${observedStatus}' is unsupported until observed (D-229-1, D-229-3); never mapped to cancelled or void.`,
     });
-    return { ok: false, refusals };
+    const isolated = isolateUnknownStatus(row, ctx, providerId, observedStatus);
+    return { ok: false, refusals, ...(isolated && { isolated }) };
   }
 
   // --- pre-match shape (D-229-2 revised): the score blocks are entirely absent ---
@@ -321,79 +447,11 @@ export function evaluateAflApiFixtureProjection(
   }
 
   // --- season and round ---
-  const season = seasonOf(row, ctx.identities);
-  if (season === null) {
-    refusals.push({ code: 'season_unresolved', detail: 'compSeason.providerId is not declared in afl-api-identities.json seasons.' });
-  }
-  let round: CanonicalRound | null = null;
-  if (season !== null) {
-    const roundRaw = asObject(row.round);
-    const metadata = asObject(row.metadata);
-    const label = metadata !== null && typeof metadata.finals_match_label === 'string' ? metadata.finals_match_label : null;
-    if (
-      roundRaw === null
-      || typeof roundRaw.roundNumber !== 'number'
-      || nonEmptyString(roundRaw.abbreviation) === null
-      || nonEmptyString(roundRaw.name) === null
-    ) {
-      refusals.push({ code: 'round_untranslatable', detail: 'round.roundNumber, round.abbreviation or round.name is missing.' });
-    } else {
-      const observed: ObservedAflRound = {
-        apiRoundNumber: roundRaw.roundNumber,
-        apiAbbreviation: roundRaw.abbreviation as string,
-        apiName: roundRaw.name as string,
-        finalsMatchLabel: label,
-      };
-      try {
-        const translated = translateAflRound(ctx.registry, season, observed);
-        const invariantError = fixtureRoundInvariantError(translated);
-        if (invariantError === null) round = translated;
-        else refusals.push({ code: 'round_untranslatable', detail: invariantError });
-      } catch (error) {
-        if (!(error instanceof AflRoundTranslationError)) throw error;
-        refusals.push({ code: 'round_untranslatable', detail: `${error.code}: ${error.message}` });
-      }
-    }
-  }
+  const { season, round } = readSeasonAndRound(row, ctx, refusals);
 
   // --- clubs ---
   const unconfirmed = statusClass.confirmation === 'unconfirmed';
-  const homeTeamId = nonEmptyString(asObject(home?.team)?.providerId);
-  const awayTeamId = nonEmptyString(asObject(away?.team)?.providerId);
-  type Side = { hist: string; label: null } | { hist: null; label: string } | undefined;
-  const sideOf = (teamId: string | null, name: string): Side => {
-    const club = teamId === null ? undefined : ctx.identities.teams.get(teamId);
-    if (club !== undefined) return { hist: club.hist, label: null };
-    const placeholder = teamId === null ? undefined : ctx.identities.placeholderTeams?.get(teamId);
-    if (placeholder !== undefined) {
-      const observedName = nonEmptyString(asObject(asObject(name === 'Home' ? home : away)?.team)?.name);
-      if (unconfirmed && observedName !== placeholder.rawName) {
-        refusals.push({
-          code: 'team_unmapped',
-          detail: `${name} placeholder team '${teamId}' is declared as '${placeholder.rawName}' but the record names it '${observedName ?? ''}'; a renamed label is never stored under its old name.`,
-        });
-        return undefined;
-      }
-      if (!unconfirmed) {
-        refusals.push({
-          code: 'placeholder_in_confirmed_fixture',
-          detail: `${name} team '${teamId}' ('${placeholder.rawName}') is a declared placeholder but the record's status '${observedStatus}' is a confirmed fixture status.`,
-        });
-        return undefined;
-      }
-      return { hist: null, label: placeholder.rawName };
-    }
-    refusals.push({ code: 'team_unmapped', detail: `${name} team provider id '${teamId ?? ''}' is not in afl-api-identities.json teams or placeholder_teams.` });
-    return undefined;
-  };
-  const homeSide = sideOf(homeTeamId, 'Home');
-  const awaySide = sideOf(awayTeamId, 'Away');
-  if (homeTeamId !== null && homeTeamId === awayTeamId && homeSide?.hist === null && awaySide?.hist === null) {
-    refusals.push({ code: 'clubs_identical', detail: `Home and away are the same provider team '${homeTeamId}'.` });
-  }
-  if (homeSide?.hist != null && awaySide?.hist != null && homeSide.hist === awaySide.hist) {
-    refusals.push({ code: 'clubs_identical', detail: `Home and away both resolve to club '${homeSide.hist}'.` });
-  }
+  const { homeTeamId, awayTeamId, homeSide, awaySide } = readSides(row, ctx, refusals, unconfirmed, observedStatus);
 
   // --- venue (D-229-5 condition 2) ---
   const venue = asObject(row.venue);
@@ -401,6 +459,8 @@ export function evaluateAflApiFixtureProjection(
   const venueIdentity = venueProviderId === null ? undefined : ctx.identities.venues.get(venueProviderId);
   const placeholderVenue = venueProviderId === null ? undefined : ctx.identities.placeholderVenues?.get(venueProviderId);
   let venueIsPlaceholder = false;
+  /** A venue id that is present but declared nowhere; a missing id is a malformed record. */
+  let venueUnknown = false;
   if (venueIdentity === undefined) {
     if (placeholderVenue !== undefined && unconfirmed) {
       venueIsPlaceholder = true;
@@ -410,6 +470,7 @@ export function evaluateAflApiFixtureProjection(
         detail: `Venue '${venueProviderId}' ('${placeholderVenue.rawName}') is a declared placeholder but the record's status '${observedStatus}' is a confirmed fixture status.`,
       });
     } else {
+      venueUnknown = venueProviderId !== null;
       refusals.push({
         code: 'venue_unresolved',
         detail: `Venue provider id '${venueProviderId ?? ''}' is not in afl-api-identities.json venues or placeholder_venues.`,
@@ -454,7 +515,18 @@ export function evaluateAflApiFixtureProjection(
     || venueProviderId === null || (venueIdentity === undefined && !venueIsPlaceholder) || local === null
     || (!venueIsPlaceholder && timeZone === null)
   ) {
-    return { ok: false, refusals };
+    // The unknown venue is the only fault: everything else was read, so this one fixture can be held back.
+    if (!venueUnknown || refusals.length !== 1 || providerId === null || round === null
+        || homeSide === undefined || awaySide === undefined || local === null) return { ok: false, refusals };
+    return {
+      ok: false, refusals,
+      isolated: {
+        providerId, providerStatus: statusClass.observedStatus, cause: 'venue',
+        venueProviderId, venueName: nonEmptyString(venue?.name), round, matchDate: local.matchDate,
+        homeClubHist: homeSide.hist, homePlaceholderLabel: homeSide.label,
+        awayClubHist: awaySide.hist, awayPlaceholderLabel: awaySide.label,
+      },
+    };
   }
   return {
     ok: true,
