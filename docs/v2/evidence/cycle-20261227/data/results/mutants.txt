@@ -1,0 +1,35 @@
+# Negative controls, streamanator, each old file alone. d-mutants.sh at ae0c8917, d-mutants-order.sh at 568b8e38
+== tools/migration/enrich_birth_dates_afltables.py as on origin/main b5fcd051
+vitest exit 1
+       × the stage judges the date stored when it writes, not the date it read when it started 15760ms
+      Tests  1 failed | 38 skipped (39)
+== src/db/queries/player-discrepancies.ts as on origin/main b5fcd051
+vitest exit 1
+       × dob, reset during COMMIT: the decision is stored and the answer says that the outcome is not known 6575ms
+       ✓ dob, close during COMMIT: the decision is stored and the answer says that the outcome is not known  13691ms
+       × backlog, reset during COMMIT: the decision is stored and the answer says that the outcome is not known 7775ms
+       ✓ backlog, close during COMMIT: the decision is stored and the answer says that the outcome is not known  13059ms
+       ✓ dob, reset before COMMIT: nothing is stored, and the same decision then succeeds  6461ms
+       ✓ dob, close before COMMIT: nothing is stored, and the same decision then succeeds  6393ms
+       ✓ backlog, reset before COMMIT: nothing is stored, and the same decision then succeeds  6982ms
+       ✓ backlog, close before COMMIT: nothing is stored, and the same decision then succeeds  8127ms
+       ✓ an ERROR the server answers to COMMIT is a proven rollback: busy, nothing stored  10053ms
+      Tests  2 failed | 7 passed | 23 skipped (32)
+MUT-DONE
+== src/lib/data-issue-adjudication.ts as at ae0c8917
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+vitest exit 1
+     × dob: the latest decision is the highest number, also when the ledger ids gain a digit 2420ms
+     × backlog: the latest decision is the highest number, also when the ledger ids gain a digit 1539ms
+AssertionError: accept, ledger id 11: expected { ok: false, …(1) } to match object { ok: true, adjudicationId: '11' }
+AssertionError: accept, ledger id 101: expected { ok: false, …(1) } to match object { ok: true, adjudicationId: '101' }
+      Tests  2 failed | 32 skipped (34)
+== tools/migration/replay_data_issue_adjudications.ts as at ae0c8917
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+vitest exit 1
+     × dob: the latest decision is the highest number, also when the ledger ids gain a digit 13154ms
+     × backlog: the latest decision is the highest number, also when the ledger ids gain a digit 5474ms
+AssertionError: expected [ [ 999, 'superseded' ] ] to deeply equal [ [ 1000, 'reopened' ] ]
+AssertionError: expected [ [ 9999, 'superseded' ] ] to deeply equal [ [ 10000, 'reopened' ] ]
+      Tests  2 failed | 32 skipped (34)
+MUT2-DONE

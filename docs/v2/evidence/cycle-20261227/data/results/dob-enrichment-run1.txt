@@ -1,0 +1,129 @@
+# dob-enrichment-issues, run 1 at ae0c8917, outside a heavy slot while the disk was about 70 % stalled: 36 passed, 3 failed, exit 1
+isolated-pg: afldb_v2_c1227dtdobenrichmentissues_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261227/data/foc
+
+ ❯ tests/integration/dob-enrichment-issues.test.ts (39 tests | 3 failed) 261898ms
+   ✓ AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips) 297ms
+       ✓ tests 1/2: rerunning is idempotent and the issue identity is stable  6034ms
+       ✓ test 3: two club files retain distinct assertions for one player  4104ms
+       ✓ test 6: an unprocessed file's scope is untouched by a partial run  10955ms
+       ✓ test 7: an authoritative agreement removes the assertion  11217ms
+       ✓ test 8: a present but unmatchable record is retained, not treated as cessation  2421ms
+       ✓ test 9: a record deleted from a processed file is cleaned up  2867ms
+       ✓ test 4: an existing register assertion survives a club-list run untouched  1304ms
+       ✓ test 5: an existing club-list assertion survives a real register run untouched  3705ms
+       ✓ test 24: a fixture-source run cannot touch the real afltables population  5622ms
+       ✓ test 25: an empty asserted population is refused unconditionally (§4 check 1)  4672ms
+       ✓ test 26: an over-threshold drop is refused, then permitted only with --acknowledge-population-drop (§4 check 2)  8450ms
+       ✓ test 27: an equal-or-larger asserted population passes with no false positive (§11.5, recovery direction)  8828ms
+       × test 28: an external_identity_conflict is refiled, never duplicated (D4) 35082ms
+       ✓ test 10: an identical legacy-shape (B) resolved assertion is not refiled  9027ms
+       ✓ test 11: an identical v2 resolved assertion is not refiled  3646ms
+       ✓ test 12: a materially changed assertion (different asserted date) is filed as new  1729ms
+       ✓ test 13: a changed baseline (players.dob moved) is filed as new  1994ms
+       ✓ test 14: suppression is assertion-specific -- a resolved register conflict does not suppress a new club-list one  2267ms
+       ✓ test 15: normalises legacy shapes A and B to v2  1558ms
+       ✓ test 16: merges duplicate unresolved dob_conflict groups losslessly  2185ms
+       ✓ test 17: each precondition aborts the migration, nothing applied  2707ms
+       ✓ test 17b: a duplicate unresolved dob_internal_conflict group aborts the migration  2057ms
+       ✓ test 18: the unique index rejects a second unresolved DOB row per player, but permits resolved history and a coexisting dob_internal_conflict  2147ms
+       ✓ test 19: clears when no unresolved DOB issue remains  3303ms
+       ✓ test 20: stays true when another unresolved DOB issue remains  3475ms
+       ✓ test 21: becomes true when a new unresolved DOB issue appears  1874ms
+       ✓ files, refreshes nothing, preserves other passes, honours adjudication, removes a vanished dispute and never writes a date  717ms
+       ✓ an acceptance survives a stored date corrected while the issue was open, and a stage already running  6205ms
+       ✓ the stage judges the date stored when it writes, not the date it read when it started  4313ms
+       ✓ evidence, fingerprint and cover are defined and stable on NULL stored dates and missing fields 10ms
+       ✓ accepts through the admin path, survives an unchanged re-run, refiles a changed assertion, never writes the date  34032ms
+       ✓ records the conflicting values and their source, applies no date, and keeps NULL as unknown  2066ms
+       ✓ keeps one stable open row across unchanged runs and withdraws it when the conflict clears  8287ms
+       × holds an adjudication while the evidence is unchanged and files the conflict again when it changes 39537ms
+       × a plain resolution holds on its detection evidence; only the latest resolution holds (review RJ LOW-3, LOW-4) 2860ms
+       ✓ a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds  5683ms
+       ✓ test 22: matches the release-gate duplicate-issue invariant 15ms
+       ✓ test 23: leaves no fixture residue 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > ISSUE-092: external_identities population gate > test 28: an external_identity_conflict is refiled, never duplicated (D4)
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/dob-enrichment-issues.test.ts:789:5
+    787|     // profiles: one open row, withdrawn when the conflict clears, res…
+    788|     // history and another source's rows untouched.
+    789|     it('test 28: an external_identity_conflict is refiled, never dupli…
+       |     ^
+    790|       const url = 'players/T/issue090-d4-fixture28.html';
+    791|       const stored = await createFixturePlayer({ dob: '1950-01-01' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > holds an adjudication while the evidence is unchanged and files the conflict again when it changes
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/integration/dob-enrichment-issues.test.ts:2178:5
+    2176|     });
+    2177|
+    2178|     it('holds an adjudication while the evidence is unchanged and file…
+       |     ^
+    2179|       const legacyId = nextLegacyId();
+    2180|       const fp = await createFixturePlayer({ dob: '1950-03-03', legacy…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > holds an adjudication while the evidence is unchanged and files the conflict again when it changes
+PostgresError: update or delete on table "players" violates foreign key constraint "external_identities_player_id_fkey" on table "external_identities"
+ ❯ ErrorResponse ../src/node_modules/postgres/src/connection.js:815:30
+ ❯ handle ../src/node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data ../src/node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError ../src/node_modules/postgres/src/query.js:170:23
+ ❯ new Query ../src/node_modules/postgres/src/query.js:36:24
+ ❯ Module.sql ../src/node_modules/postgres/src/index.js:112:11
+ ❯ cleanupIssue090Fixtures tests/integration/dob-enrichment-issues.test.ts:298:14
+    296|     await sql`DELETE FROM external_identities WHERE player_id = ANY(${…
+    297|     await sql`DELETE FROM data_issues WHERE entity_type = 'player' AND…
+    298|     await sql`DELETE FROM players WHERE id = ANY(${ids})`;
+       |              ^
+    299|   }
+    300|   // §5.4: keep the fixture source's own external_identities populatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > a plain resolution holds on its detection evidence; only the latest resolution holds (review RJ LOW-3, LOW-4)
+Error: register run (file) exited 1
+stdout:
+AFLDB birth-date enrichment
+  target: afldb_import@127.0.0.1:55750/afldb_v2_c1227dtdobenrichmentissues_test
+
+    WARNING: 1 players have conflicting dates within the register
+
+stderr:
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-cycle-20261227/data/foc/tools/migration/enrich_birth_dates.py", line 811, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-cycle-20261227/data/foc/tools/migration/enrich_birth_dates.py", line 655, in main
+    check_population_drop(
+  File "/mnt/ssd/afldb-cycle-20261227/data/foc/tools/migration/common.py", line 179, in check_population_drop
+    raise PopulationDropRefused(
+common.PopulationDropRefused: external_identities (afltables_issue090_fixture/afltables_profile_url): this run would delete 1 of 1 stored rows (100.0%), above the 10% population-drop threshold. Refusing: the supplied source is not proven complete. Re-run with --acknowledge-population-drop only if this drop is genuinely intended.
+
+ ❯ expectSuccess tests/integration/dob-enrichment-issues.test.ts:208:11
+    206| function expectSuccess(result: SpawnSyncReturns<string>, label: string…
+    207|   if (result.status !== 0) {
+    208|     throw new Error(
+       |           ^
+    209|       `${label} exited ${String(result.status)}\nstdout:\n${result.std…
+    210|     );
+ ❯ runWith tests/integration/dob-enrichment-issues.test.ts:2100:9
+ ❯ tests/integration/dob-enrichment-issues.test.ts:2236:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 36 passed (39)
+   Start at  08:10:50
+   Duration  269.10s (transform 857ms, setup 1.92s, import 1.21s, tests 261.90s, environment 0ms)
+

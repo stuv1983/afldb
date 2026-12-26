@@ -15,7 +15,7 @@ prep() { export FU_DEV=$R/dev FU_SERVING=$R/current DR_ENV=$R/dev/.env DR_APP=$R
 UI() { ( . $R/dev.env; export AFLDB_OWNER_DATABASE_URL; NODE_PATH=$SV/node_modules node $W/scripts/d419-ui.cjs "$@" ); echo "ui rc=$?"; }
 FU419=$W/ev/cycle-20261227/data/419/FIRST-USE-DEV.md FU426=$W/ev/cycle-20261226/data/426/FIRST-USE-DEV.md
 case "$1" in
-all) for x in up first-use rollback p426; do echo "### $x $(date -u +%FT%TZ)"; bash "$0" $x; echo "### $x ended rc=$?"; done ;;
+all) R0=0; for x in up first-use rollback p426; do echo "### $x $(date -u +%FT%TZ)"; bash "$0" $x; r=$?; echo "### $x ended rc=$r"; [ $r = 0 ] || { R0=1; [ $x = up ] && break; }; done; exit $R0 ;;
 first-use) prep; sed "s/55931/55751/g; s/3816/3700/g; s/afldb_v2_isolated/c1227d_standin/" $W/ev/cycle-20261224b/data/419/scripts/d419-ui.cjs > $W/scripts/d419-ui.cjs
   play < <(block $FU419 0); D=$(cat $F/dir.txt)
   try() { echo "\$ i419-first-use.sh ${*//$W/W}"; bash $F/i419-first-use.sh "$@" 2>&1 | sed "s#$W#W#g"; echo "exit=${PIPESTATUS[0]}"; }
@@ -46,7 +46,7 @@ up) set -e; install -d -m 700 $R $R/sock $SHIM $F $UD
   bash $EV/cycle-20261224b/data/dev-restore/scripts/dev-restore.sh facts afldb_dev $R/facts-shared-dev.txt
   $BIN/initdb -D $R/pg -U postgres --locale=en_US.UTF-8 -E UTF8 -A scram-sha-256 --pwfile=<(head -c 24 /dev/urandom | base64) > $R/initdb.log
   printf 'local all postgres peer map=op\nhost all all 127.0.0.1/32 scram-sha-256\n' > $R/pg/pg_hba.conf; echo "op $(id -un) postgres" > $R/pg/pg_ident.conf
-  printf "listen_addresses='127.0.0.1'\nport=55751\nunix_socket_directories='$R/sock'\ncluster_name='c1227d_standin'\nshared_buffers=512MB\n" >> $R/pg/postgresql.conf
+  printf "listen_addresses='127.0.0.1'\nport=55751\nunix_socket_directories='$R/sock'\ncluster_name='c1227d_standin'\nshared_buffers=512MB\nfsync=off\nsynchronous_commit=off\nfull_page_writes=off\n" >> $R/pg/postgresql.conf
   $BIN/pg_ctl -D $R/pg -w -l $R/pg.log start > /dev/null; : > $R/dev.env
   for x in owner:AFLDB_OWNER_DATABASE_URL app:DATABASE_URL import:AFLDB_IMPORT_DATABASE_URL backup:AFLDB_BACKUP_DATABASE_URL auth:AFLDB_AUTH_DATABASE_URL; do p=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
     : # OMITTED HERE: one line that created role afldb_${x%%:*} with the random password $p and wrote its connection URL to $R/dev.env. The evidence check refuses text of that shape; no value was in it.
