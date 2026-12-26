@@ -779,6 +779,8 @@ check("7.7b every DraftGuru person is locked before the live decisions are read,
       0 <= conn.index_of("ORDER BY id FOR NO KEY UPDATE") < decision_read < first_data
       and conn.index_of("WITH backlog AS") < conn.index_of("FROM player_link_resolutions r", start=decision_read + 1)
       < completed_idx)
+check("7.7c one DraftGuru import at a time: the import lock is taken first (AFLDB-ISSUE-439)",
+      0 <= conn.index_of("pg_try_advisory_lock") < conn.index_of("ORDER BY id FOR NO KEY UPDATE"))
 
 data_statements = [" ".join(str(p).split()) for k, p, _ in conn.log
                    if k in ("execute", "copy") and is_data_write(str(p))]
