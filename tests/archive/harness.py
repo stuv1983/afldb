@@ -376,6 +376,8 @@ class WrongPlace(Case):
         os.symlink(outside, f'{self.root}/incoming')
         self.before = tree(self.root)
         self.refused(tool.WRONG_DISK, 'run')
+        os.unlink(f'{self.root}/incoming')
+        os.mkdir(f'{self.root}/incoming', 0o700)
         os.rename(self.root, self.root + '-moved')
         os.symlink(self.root + '-moved', self.root)
         self.go(tool.WRONG_DISK, 'run')
@@ -732,6 +734,12 @@ class Damage(Case):
 
     def test_truncated_or_missing_dump(self):
         """[real] shorter than its receipt, or gone"""
+        with open(f'{self.root}/dumps/{self.old}', 'rb') as f:
+            content = f.read()
+        os.truncate(f'{self.root}/dumps/{self.old}', 100)  # not the newest: the nightly run notices its size without reading it
+        self.assertIn(self.old, self.go(tool.ARCHIVE_DAMAGED, 'run'))
+        with open(f'{self.root}/dumps/{self.old}', 'wb') as f:
+            f.write(content)
         os.truncate(f'{self.root}/dumps/{self.new}', 100)
         self.go(tool.ARCHIVE_DAMAGED, 'run')
         self.assertEqual(self.pointer(), self.old)
@@ -817,12 +825,9 @@ class Retention(Case):
 
     def test_no_deletion_after_a_problem(self):
         """[real] a new dump is bad: retention does not run, although old dumps are due"""
-        self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
-        old = self.source('20270118-022500')
-        self.clock -= 2 * 86400
+        old, good = self.source('20270118-022500'), self.source('20270119-022500')
         self.go(0, 'run')
-        self.clock += 2 * 86400
-        good = self.source('20270119-022500')
+        self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
         self.source(f'{TODAY}-022500', sidecar='0' * 64 + f'  afldb_prod-{TODAY}-022500.dump\n')
         self.go(tool.SOURCE_INVALID, 'run')
         self.assertIn(old, self.names('dumps'))

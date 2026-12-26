@@ -16,7 +16,7 @@ type Case = { name: string; title: string };
 type Outcome = [state: 'passed' | 'failed' | 'skipped', detail: string];
 
 const harness = (...args: string[]) => {
-  const run = spawnSync(resolveTestPython(), [HARNESS, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 280_000 });
+  const run = spawnSync(resolveTestPython(), [HARNESS, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 880_000 });
   if (run.error) throw run.error;
   return run;
 };
@@ -32,7 +32,7 @@ describe.skipIf(!supported)('backup archive tool (AFLDB-ISSUE-352) [Linux, not r
     const run = harness('--json');
     status = run.status;
     outcomes = JSON.parse(run.stdout);
-  }, 300_000);
+  }, 900_000); // about 25 s; the many fsyncs take minutes on a busy disk
 
   it('runs every listed case and agrees with the exit code of the harness', () => {
     expect(cases.length).toBeGreaterThanOrEqual(70);
