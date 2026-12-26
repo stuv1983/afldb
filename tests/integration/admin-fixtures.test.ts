@@ -1197,6 +1197,33 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       await admin`DELETE FROM matches WHERE id = ${matchId}`;
     }
   });
+
+  it('two entries with one home side: a result without an id is linked to neither, reported, and writes nothing', async () => {
+    const first = await mustCreate({ season: seasonNow, roundNumber: MARKER_ROUND, matchDate: `${seasonNow}-08-01`, matchTime: '19:20' });
+    const second = await mustCreate({ season: seasonNow, roundNumber: MARKER_ROUND - 2, matchDate: `${seasonNow}-07-18`, matchTime: '19:20' });
+    const matchId = await insertPlayedMatch({ suffix: 'i429-twin', homeClubId: clubA.id, awayClubId: clubB.id });
+    try {
+      const before = [await fixtureRow(first), await fixtureRow(second)];
+      const fixture = (await readFixture(first))!;
+      expect(fixture).toMatchObject({
+        playedState: 'unplayed', playedMatchId: null, playedReason: 'meetings_not_distinguished', relatedMatch: { id: matchId },
+      });
+      expect((await readSeasonFixtures(seasonNow)).find((f) => f.fixtureKey === first)).toEqual(fixture);
+      expect(await readFixture(second)).toMatchObject({ playedState: 'unplayed', playedMatchId: null });
+      const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === 'fixture_identity_uncertain');
+      expect(report).toMatchObject([{ severity: 'warning', fixtureKeys: [first] }]);
+      expect(report[0].message).toContain(`match ${matchId}`);
+      expect([await fixtureRow(first), await fixtureRow(second)]).toEqual(before);
+      // Unlinked, so not locked: the operator who knows the second entry is wrong voids it, and the link follows.
+      expect(await voidFixture({
+        fixtureKey: second, expectedUpdatedAt: await updatedAt(second), adminUserId: actorId, reason: 'Entered in error',
+      })).toMatchObject({ ok: true });
+      expect(await readFixture(first)).toMatchObject({ playedState: 'played', playedMatchId: matchId, playedReason: null });
+    } finally {
+      await clearFixtureState();
+      await admin`DELETE FROM matches WHERE id = ${matchId}`;
+    }
+  });
 });
 
 describe('the read-time played resolution (§18, D-6)', () => {

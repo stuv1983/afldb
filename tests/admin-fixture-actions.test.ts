@@ -1106,12 +1106,14 @@ describe('the diagnostics report and never refuse (§27)', () => {
         { ...base, fixtureKey: 'late', roundCode: '5', roundNumber: 5, relatedMatch: null, overdue: true },
         { ...base, fixtureKey: 'later', roundCode: '6', roundNumber: 6, matchDate: '2027-03-25', relatedMatch: null, overdue: true },
         { ...base, fixtureKey: 'hint', roundCode: '7', roundNumber: 7, matchDate: null, playedReason: 'uncertain_other_meeting' },
+        { ...base, fixtureKey: 'twin', roundCode: '8', roundNumber: 8, playedReason: 'meetings_not_distinguished' },
       ],
       playedWithoutFixture: [], eligibleClubs: clubs, settleReview: null,
     });
     const of = (code: string) => report.filter((d) => d.code === code);
     expect(of('fixture_identity_uncertain')).toMatchObject([
-      { severity: 'warning', fixtureKeys: ['old'] }, { severity: 'warning', fixtureKeys: ['hint'] }]);
+      { severity: 'warning', fixtureKeys: ['old'] }, { severity: 'warning', fixtureKeys: ['hint'] },
+      { severity: 'warning', fixtureKeys: ['twin'] }]);
     expect(of('fixture_identity_uncertain')[0].message).toMatch(
       /^Round 1, Richmond v Carlton \(2027-03-18, provider match CD_M_old\): Uncertain: .*may have replaced.*Compare match 501: round 4, 2027-04-08, provider match CD_M_new\. Nothing is linked\.$/);
     expect(of('fixture_identity_conflict')).toMatchObject([{ severity: 'invalid', fixtureKeys: ['conflict'] }]);
