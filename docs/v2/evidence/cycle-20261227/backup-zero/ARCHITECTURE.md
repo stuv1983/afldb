@@ -31,7 +31,7 @@ No account, permission, encryption or flag on streamanator protects a connected 
 | | A: same device, improved | B: A + a plain copy on another device | C: archive on a separate device, own account, own checks | D: snapshots or protected files | E: a copy on the owner's workstation | **F: pull + C twice + E + key change** |
 |---|---|---|---|---|---|---|
 | Physical arrangement | pull and archive both on the data SSD | data SSD, and USB SSD or array | data SSD (pull); USB SSD or array (archive) | no snapshot facility exists; `chattr` flags only | internal disk of another computer | data SSD, USB SSD, array, workstation |
-| Capacity (needs under 10 GB in 5 years) | ample | ample | ample; the USB SSD is sometimes full | ample | ample | ample |
+| Capacity (needs in 5 years: under 10 GB on each streamanator device, under 40 GB on the workstation) | ample | ample | ample; the USB SSD is sometimes full | ample | ample | ample |
 | Recovery point | 24 h | 24 h | 24 h | 24 h | the last time the workstation was on; alarm after 3 days | 24 h; after a streamanator compromise back to the last copy proved good (monthly test) |
 | Recovery time, database only | minutes to 1 h | same | same, plus decryption from the archive | same | plus decryption and copying, minutes | minutes to 1 h |
 | Administrative separation | none | none | against ordinary accounts only | none | **yes, from streamanator**; same person | yes, from streamanator |
