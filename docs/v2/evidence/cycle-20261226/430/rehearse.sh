@@ -43,12 +43,25 @@ fields() { since | node -e '
   require("fs").readFileSync(0, "utf8").split("\n").filter(Boolean).forEach((l) => walk(JSON.parse(l), ""));
   console.log(Object.entries(f).sort().map(([k, n]) => k + " " + n).join(", ") || "none");'; }
 # After an outage Caddy sends nothing to the application until its next health check (30 s).
-traffic() { for _ in $(seq 80); do [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")" == 200 ]] && break; sleep 0.5; done; mark; ( cd "$REPO" && node "$E/traffic.mjs" "http://127.0.0.1:$PROXY" "$W/code" ) > "$W/logs/traffic-$1.txt" 2>&1; local rc=$?; grep -E '^(FAIL|INFO|TOTAL)' "$W/logs/traffic-$1.txt"; expect "gate journeys, $1" 0 "$rc"; }
+ready() { for _ in $(seq 80); do [[ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")" == 200 ]] && break; sleep 0.5; done; }
+traffic() { ready; mark; ( cd "$REPO" && node "$E/traffic.mjs" "http://127.0.0.1:$PROXY" "$W/code" ) > "$W/logs/traffic-$1.txt" 2>&1; local rc=$?; grep -E '^(FAIL|INFO|TOTAL)' "$W/logs/traffic-$1.txt"; expect "gate journeys, $1" 0 "$rc"; }
 down() { # <label> <yes|no: does the error record on stderr (the journal) hold the query>
   mark; local code; code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/search?q=zqmarkdown")"; sleep 1
   expect "application down, $1: Caddy answers 502 or 503" yes "$([[ "$code" == 50[23] ]] && echo yes || echo "$code")"
   expect "  an error record is written" yes "$(tail -n +$((efrom + 1)) "$ERR" | grep '"uri"' | grep -q '/search' && echo yes || echo no)"
   expect "  it holds the query" "$2" "$(tail -n +$((efrom + 1)) "$ERR" | grep zqmarkdown > /dev/null && echo yes || echo no)"
+}
+# The token pages, then the same log lines and Caddy's stderr searched for every secret value, in any encoding.
+leaks() { node "$E/leaks.mjs" "$1" "$2" "$W/journeys.json" "$W/logs/leaks-$3.txt"; }
+tokens() { # <label>
+  ready; mark; ( cd "$REPO" && node "$E/tokens.mjs" "http://127.0.0.1:$PROXY" "$W/journeys.json" ) > "$W/logs/tokens-$1.txt" 2>&1; local rc=$?
+  grep -E '^(FAIL|TOTAL)' "$W/logs/tokens-$1.txt"; expect "token pages, $1" 0 "$rc"
+}
+tokens_down() { # <design> <label> <yes|no>
+  "$W/app.sh" start "$1"; ready; mark
+  ( cd "$REPO" && node "$E/tokens.mjs" "http://127.0.0.1:$PROXY" "$W/journeys.json" down "$W/app.sh stop" ) > "$W/logs/tokens-down-$2.txt" 2>&1; expect "invite submitted with the application down, $2" 0 "$?"; sleep 1
+  expect "  the error record names the request" yes "$(tail -n +$((efrom + 1)) "$ERR" | grep '"method":"POST"' | grep -q '/admin/invite' && echo yes || echo no)"
+  expect "  access or error log holds a secret value" "$3" "$( (( $(leaks "$LOG" "$from" "down-$2-access") + $(leaks "$ERR" "$efrom" "down-$2-error") > 0 )) && echo yes || echo no)"
 }
 design() {
   local d="$1"
@@ -60,6 +73,8 @@ design() {
     "$W/app.sh" start "$d"; traffic "$d-current"
     echo "INFO current: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
     expect "current configuration logs query values" yes "$( (( $(hits) > 0 )) && echo yes || echo no)"
+    tokens "$d-current"; expect "current configuration logs secret values" yes "$( (( $(leaks "$LOG" "$from" "$d-current") > 0 )) && echo yes || echo no)"
+    tokens_down "$d" current yes; "$W/app.sh" start "$d"
     echo '{"apps": {"http": {"servers": {"srv0": {"routes": 5}}}}}' > "$C/broken.json"
     expect "a broken configuration is refused" 1 "$(reload "$C/broken.json")"
     expect "  and the running one still serves" 200 "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PROXY/beta")"
@@ -70,8 +85,13 @@ design() {
   echo "INFO proposed: log lines $(since | wc -l), holding a query value $(hits), in: $(fields)"
   expect "proposed configuration logs no query value" 0 "$(hits)"
   expect "  and still logs path, method and status" yes "$(since | grep -c '"method":"GET".*"uri":"/seasons/2027/fixtures".*"status":' | grep -qv '^0$' && echo yes || echo no)"
+  tokens "$d-proposed"; echo "INFO token pages: log lines $(since | wc -l)"
+  expect "proposed configuration logs no secret value (access log)" 0 "$(leaks "$LOG" "$from" "$d-proposed")"
+  expect "  nor on stderr" 0 "$(leaks "$ERR" 0 "$d-proposed-error")"
+  expect "application log lines holding a secret value" 0 "$(node -e 'const f=require("fs"),s=JSON.parse(f.readFileSync(process.argv[1])).secrets;console.log(f.readFileSync(process.argv[2],"utf8").split("\n").filter(l=>s.some(x=>l.includes(x))).length)' "$W/journeys.json" "$W/logs/app.log")"
   expect "application log lines holding a query value or the code" 0 "$(grep -ciE "zqmark|club=(richmond|carlton)|$(cat "$W/code")" "$W/logs/app.log")"
   if [[ "${2:-}" == both ]]; then
+    tokens_down "$d" proposed no
     "$W/app.sh" stop; sleep 1; down "proposed configuration" no
     expect "rollback reload" 0 "$(reload "$C/current.iso.json")"; down "rolled back" yes
   fi

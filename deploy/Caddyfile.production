@@ -73,6 +73,9 @@
 				regexp "\?.*$" ""
 			}
 			request>headers>Referer regexp "^(https?://[^/?#]+).*$" "${1}/"
+			# Router headers that repeat the page address (AFLDB-ISSUE-430).
+			request>headers>Next-Router-State-Tree delete
+			request>headers>Next-Url delete
 			# A redirect can echo the token back: Next answers /admin/invite/<token>/ with a 308
 			# whose Location AND Refresh ("0;url=...") headers hold it, and the access log
 			# records response headers (measured on Caddy 2.11.4 and 2.11.9, REVIEW-D LOW-4).

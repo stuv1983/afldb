@@ -1260,6 +1260,21 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     }
   });
 
+  // AFLDB-ISSUE-430: these request headers of the Next client router repeat the page address.
+  it.each(CADDYFILES)('%s drops the router headers that repeat the page address', (path) => {
+    const snippet = read(path).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '';
+    for (const header of ['Next-Router-State-Tree', 'Next-Url']) {
+      expect(snippet, header).toMatch(new RegExp(`^\\t\\t\\trequest>headers>${header} delete$`, 'm'));
+    }
+  });
+
+  it('keeps the two Caddyfiles on the same log rules', () => {
+    const [dev, prod] = CADDYFILES.map((p) =>
+      (read(p).match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)?.[0] ?? '').replace(/^\s*#.*\n/gm, ''));
+    expect(dev).not.toBe('');
+    expect(dev).toBe(prod);
+  });
+
   // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile. The owner applies this patch to it instead, so the patch must
   // carry the same rules and change nothing but logging.
   it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and removes only the unfiltered format', () => {
