@@ -815,16 +815,22 @@ describe('ISSUE-265 settle gate', () => {
 
   // The gate must be the first call in each settle's transaction, ahead of loadRefs and every
   // data statement, and the Brownlow settle (which writes no match row) must not take it.
-  it('both settles call the gate as the first statement of their sql.begin callback', () => {
-    for (const file of ['src/lib/acquisition/settle-afltables.ts', 'src/lib/acquisition/settle-afl-api.ts']) {
+  // The AFL API settle has a second transaction, for a refused night's evidence (AFLDB-ISSUE-332).
+  it('both settles call the gate as the first statement of every sql.begin callback', () => {
+    for (const [file, transactions] of [
+      ['src/lib/acquisition/settle-afltables.ts', 1], ['src/lib/acquisition/settle-afl-api.ts', 2],
+    ] as const) {
       const src = fs.readFileSync(path.join(process.cwd(), file), 'utf-8');
-      const begins = src.split('await sql.begin(async (tx) => {');
-      expect(begins, file).toHaveLength(2);
-      const afterBegin = begins[1].replace(/^(\s*\/\/[^\n]*\n)+/, '\n');
-      expect(afterBegin.trimStart().startsWith('await acquireSettlePromotionGate(tx);'), file).toBe(true);
+      expect(src.split('sql.begin(').length - 1, file).toBe(transactions);
+      const begins = src.split(/await sql\.begin\(async \(tx\)(?:: Promise<\w+>)? => \{/);
+      expect(begins, file).toHaveLength(transactions + 1);
+      for (const begin of begins.slice(1)) {
+        const afterBegin = begin.replace(/^(\s*\/\/[^\n]*\n)+/, '\n');
+        expect(afterBegin.trimStart().startsWith('await acquireSettlePromotionGate(tx);'), file).toBe(true);
+      }
       expect(src.indexOf('await acquireSettlePromotionGate(tx);'), file)
         .toBeLessThan(src.indexOf('await loadRefs(', src.indexOf('await acquireSettlePromotionGate(tx);')));
-      expect(src.split('acquireSettlePromotionGate(tx)').length - 1, file).toBe(1);
+      expect(src.split('acquireSettlePromotionGate(tx)').length - 1, file).toBe(transactions);
     }
     const brownlow = fs.readFileSync(path.join(process.cwd(), 'src/lib/acquisition/afl-api-brownlow.ts'), 'utf-8');
     expect(brownlow).not.toContain('acquireSettlePromotionGate');

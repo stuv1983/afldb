@@ -3,6 +3,8 @@
 import { useActionState, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+import { postPublicRevalidate } from '@/app/admin/player-links/post-public-revalidate';
+
 import { confirmAflApiDebutants, type AflApiDebutantActionState } from './actions';
 
 const INITIAL: AflApiDebutantActionState = {};
@@ -31,7 +33,9 @@ export function DebutantConfirmForm({ choices }: { choices: readonly DebutantCho
   const [state, action, pending] = useActionState<AflApiDebutantActionState, FormData>(confirmAflApiDebutants, INITIAL);
 
   useEffect(() => {
-    if (state.results) router.refresh();
+    if (!state.results) return;
+    if (state.results.some((result) => result.registered)) void postPublicRevalidate();
+    router.refresh();
   }, [state, router]);
 
   const chosen = choices.filter((choice) => ticked.has(choice.providerId));

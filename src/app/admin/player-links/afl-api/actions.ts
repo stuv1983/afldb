@@ -1,8 +1,5 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
-
-import { revalidatePublicLinkPages } from '@/app/admin/player-links/public-link-pages';
 import { confirmDebutants, type DebutantConfirmation } from '@/db/queries/afl-api-debutants';
 import {
   linkAflApiProvider,
@@ -11,7 +8,7 @@ import {
 import { audit, requireCapability } from '@/lib/auth/session';
 
 /**
- * AFLDB-ISSUE-235 §7.3. Neither single-provider action calls `revalidatePath` (E32/A8): the
+ * AFLDB-ISSUE-235 §7.3. No action here calls `revalidatePath` (E32/A8): the
  * detail page reads live on every navigation, and the client calls
  * `router.refresh()` itself, the `SuggestionControls` pattern.
  *
@@ -119,7 +116,8 @@ function parseConfirmations(raw: string): DebutantConfirmation[] | null {
 /**
  * AFLDB-ISSUE-332: the ticked rows of the list page. `confirmDebutants()` evaluates the rule again and
  * takes nothing from the browser but which rows, against which target, on which evidence. One activity
- * audit row per write, the same events the single-provider and create-and-link actions record.
+ * audit row per write, the same events the single-provider and create-and-link actions record. A
+ * registered player is public at once, so the browser then posts to `/admin/player-links/revalidate`.
  */
 export async function confirmAflApiDebutants(
   _prev: AflApiDebutantActionState,
@@ -150,12 +148,6 @@ export async function confirmAflApiDebutants(
       console.error('Failed to log administrative audit for an afl_api list confirmation', error);
       warning = ACTIVITY_AUDIT_WARNING;
     }
-  }
-  if (outcome.results.some((result) => result.registeredPlayerId !== null)) {
-    // A registered player is public at once, exactly as from the create-and-link form.
-    revalidatePublicLinkPages();
-    revalidatePath('/players');
-    revalidatePath('/admin/data-editor');
   }
   return {
     warning,
