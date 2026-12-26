@@ -1,29 +1,50 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { listAflApiUnresolvedProviders } from '@/db/queries/afl-api-player-links';
+import { DebutantConfirmForm, type DebutantChoice } from '@/app/admin/player-links/afl-api/DebutantConfirmForm';
+import { readDebutantQueue, type DebutantQueueRow } from '@/db/queries/afl-api-debutants';
+import { formatPlayerSummary } from '@/db/queries/player-match-candidates';
 import { requireCapability } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'AFL API providers', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
-const STATE_LABEL: Record<string, string> = {
-  U1: 'unresolved',
-  'L-I': 'linked (importer) — awaiting settle',
-  'L-H': 'linked (human) — awaiting settle',
-  X: 'anomalous',
-};
+const nameOf = (row: DebutantQueueRow) => [row.givenName, row.surname].filter(Boolean).join(' ') || row.providerId;
 
 /**
- * AFLDB-ISSUE-235 §7.3 — the afl_api provider queue. Every provider with at
- * least one pending `unresolved_identity` candidate: U1 (actionable) and
- * "awaiting settle" L-I/L-H (a trusted row exists, the next settle will
- * catch up). No bulk, no suggestion and no confirmed-unlinked control here
- * (D9, D12) — that vocabulary belongs to the seven honours tables only.
+ * AFLDB-ISSUE-235 §7.3, extended by AFLDB-ISSUE-332: the `afl_api` players no settle can place.
+ *
+ * ISSUE-332 replaces D9/D12's "no bulk, no name-based suggestion" for one case only: a provider that
+ * meets every condition of `afl-api-debutant-rule.ts`, where a name alone is never enough and a person
+ * still ticks each row. Everything else keeps its own page and its own decision.
  */
 export default async function AflApiPlayerLinksPage() {
   await requireCapability('data.playerLinks');
-  const providers = await listAflApiUnresolvedProviders();
+  const queue = await readDebutantQueue();
+
+  const choices = queue.rows.flatMap((row): DebutantChoice[] => {
+    const { outcome } = row;
+    if (outcome.group === 'review') return [];
+    const shared = {
+      providerId: row.providerId, fingerprint: row.fingerprint, name: nameOf(row), club: row.clubNames.join(', '),
+      jumper: row.jumperNumbers.join(', '), because: outcome.because.join('; '),
+    };
+    if (outcome.group === 'link') {
+      const player = queue.players.get(outcome.playerId);
+      const summary = formatPlayerSummary(player);
+      return [{
+        ...shared, group: 'link', targetId: outcome.playerId,
+        target: `${player?.displayName ?? `player ${outcome.playerId}`}${summary ? ` (${summary})` : ''}`,
+        targetHref: player ? `/players/${player.slug}-${player.playerId}` : null,
+      }];
+    }
+    const selection = queue.selections.get(outcome.draftPickId)!;
+    return [{
+      ...shared, group: 'register', targetId: outcome.draftPickId,
+      target: `${selection.name}, ${selection.draftYear} ${selection.draftType}`, targetHref: null,
+    }];
+  });
+  const review = queue.rows.flatMap((row) => (row.outcome.group === 'review' ? [{ row, outcome: row.outcome }] : []));
 
   return (
     <>
@@ -36,49 +57,90 @@ export default async function AflApiPlayerLinksPage() {
 
       <section className="section">
         <p className="section-note">
-          A provider here is an <code>afl_api</code> player id the bridge could not link
-          automatically. Every link is evidence-derived — the candidate list on each
-          provider&rsquo;s page is exactly what the bridge&rsquo;s own rule produces, never a
-          name-based suggestion. There is no confirmed-unlinked, bulk or suggestion path for
-          <code>afl_api</code> providers: the only correct end state is linked, once the
-          player is registered or evidenced.
+          The nightly AFL API run stops when it meets a player it cannot place, and keeps that player
+          here. Link everyone below and the next scheduled run settles the night. Nothing is linked
+          until you confirm it.
         </p>
       </section>
 
-      {providers.length === 0 ? (
-        <section className="section">
-          <p>No unresolved <code>afl_api</code> providers.</p>
-        </section>
-      ) : (
-        <section className="section">
-          <div className="table-wrap">
+      <section className="section">
+        <h2>Ready to confirm ({choices.length})</h2>
+        <p className="section-note">
+          Each has one possible match, and something besides the name ties that match to the club.
+          Check the evidence, then tick the ones you agree with.
+        </p>
+        {choices.length === 0 && <p>No players are ready to confirm together.</p>}
+        <DebutantConfirmForm choices={choices} />
+      </section>
+
+      <section className="section">
+        <h2>Needs individual review ({review.length})</h2>
+        {review.length === 0 ? <p>None.</p> : (
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Players needing individual review">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Provider</th>
-                  <th scope="col">State</th>
-                  <th scope="col">Pending rows</th>
-                  <th scope="col">Seasons</th>
+                  <th scope="col">AFL API player</th>
+                  <th scope="col">Club</th>
+                  <th scope="col">Why</th>
+                  <th scope="col">Possible players</th>
                 </tr>
               </thead>
               <tbody>
-                {providers.map((p) => (
-                  <tr key={p.providerId}>
+                {review.map(({ row, outcome }) => (
+                  <tr key={row.providerId}>
                     <td>
-                      <Link href={`/admin/player-links/afl-api/${p.providerId}`}>{p.providerId}</Link>
+                      <Link href={`/admin/player-links/afl-api/${row.providerId}`}>{nameOf(row)}</Link>
+                      {row.jumperNumbers.length > 0 && ` (#${row.jumperNumbers.join(', ')})`}
                     </td>
+                    <td>{row.clubNames.join(', ')}</td>
+                    <td>{outcome.reasons.join(' ')}</td>
                     <td>
-                      <span className={p.state === 'X' ? 'badge badge-warn' : 'badge'}>
-                        {STATE_LABEL[p.state] ?? p.state}
-                      </span>
+                      {outcome.possiblePlayerIds.length === 0 ? 'None found' : outcome.possiblePlayerIds.map((id) => {
+                        const player = queue.players.get(id);
+                        return (
+                          <div key={id}>{player?.displayName ?? `Player ${id}`} {player && `(${formatPlayerSummary(player) || 'no games'})`}</div>
+                        );
+                      })}
                     </td>
-                    <td>{p.pendingCount}</td>
-                    <td>{p.seasons.join(', ')}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        )}
+        {review.length > 0 && (
+          <p className="section-note">
+            If the player is not registered yet, <Link href="/admin/data-editor">add them in the data editor</Link>,
+            then return here.
+          </p>
+        )}
+      </section>
+
+      {queue.awaitingSettle.length > 0 && (
+        <section className="section">
+          <h2>Linked, waiting for the next settle ({queue.awaitingSettle.length})</h2>
+          <ul>
+            {queue.awaitingSettle.map((provider) => (
+              <li key={provider.providerId}>
+                <Link href={`/admin/player-links/afl-api/${provider.providerId}`}>{provider.providerId}</Link>
+                {provider.state === 'L-I' ? ' (linked by the importer)' : ' (a wrong link can still be revoked there)'}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {queue.anomalous.length > 0 && (
+        <section className="section">
+          <h2>Anomalous ({queue.anomalous.length})</h2>
+          <ul>
+            {queue.anomalous.map((provider) => (
+              <li key={provider.providerId}>
+                <Link href={`/admin/player-links/afl-api/${provider.providerId}`}>{provider.providerId}</Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </>

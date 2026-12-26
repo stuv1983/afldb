@@ -23,7 +23,8 @@ const AFL_API_ADJUDICATION_INITIAL_STATE: AflApiAdjudicationActionState = {};
  * reuse `ResolveControls`, which seeds name fields for create-and-link
  * (`ResolveControls.tsx:166-167`, `:443-466`). There is no
  * create-and-link, no confirmed-unlinked, no bulk and no suggestion path
- * here (D9, D12).
+ * here (D9, D12). Confirming several providers that meet the documented rule is
+ * the list page's `DebutantConfirmForm` (AFLDB-ISSUE-332), not this form.
  *
  * The `PlayerPicker` below is rendered with NO `initialSelected` and its
  * own internal query state starts at `''` — never pre-filled, ranked or
