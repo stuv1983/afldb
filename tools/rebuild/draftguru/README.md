@@ -1379,3 +1379,31 @@ Procedure: run once with `--dry-run --guard-report <new.json>`; the refusal name
 `--reconciliation FILE --reconciliation-sha256 <sha256 of FILE>`. The digest binds the file to the exact
 effects it was reviewed against. Full design and evidence:
 `docs/v2/evidence/remediation-20261114/draftguru/README.md`.
+
+## Administrator link decisions made while an import runs (2026-12-27, AFLDB-ISSUE-439)
+
+Until this change both write paths read the live decisions (`player_link_resolutions`) and wrote the link columns
+later, with nothing locked in between, so a link an administrator committed in that gap was written back to
+unlinked (the decision row itself was kept).
+
+| Step (READ COMMITTED) | Lock held from here to commit or rollback |
+|---|---|
+| connect | session advisory lock `(717275, 5)`: one DraftGuru import at a time; a second one prints that it waits |
+| reload guard (full reload only) | none |
+| first data statement | every stored DraftGuru `draft_persons` row, `ORDER BY id FOR NO KEY UPDATE` |
+| read decisions, decide, write | `draft_picks`, `external_identities`, `data_issues` rows as they are written |
+| last step | `check_decisions_kept` reads the decisions again and refuses the run if they are not the ones it applied |
+
+- **Lock order.** An administrator's link, confirmed-unlinked decision, acceptance or reopening locks one person first, then the
+  pick or the issue. The import uses the same order, so they cannot deadlock. A new writer must keep it: person, pick, issue.
+- **Who wins.** A decision committed before the import locks that person is read and applied; an automatic bridge that
+  contradicts it refuses the run, as before. A later decision waits for the import to end and is then judged on what the import left.
+- **What an administrator sees.** A decision on a DraftGuru person waits while an import is writing. Editing a pick's
+  facts and every other page are affected no more than before.
+- **A pick that carries a decision.** A decision is found through the pick it was made on. A reviewed reload that deletes
+  that pick while the person keeps another is refused, because the next import would no longer see the decision; record
+  the decision in the tracked ledger first.
+- **Interrupted or `--dry-run`.** Nothing is written and the locks end with the session. A killed client leaves its
+  `import_batches` row at `running`, as before.
+
+Evidence and timings: `docs/v2/evidence/cycle-20261227/439/README.md`.

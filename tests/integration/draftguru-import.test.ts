@@ -1890,16 +1890,16 @@ describe.skipIf(!canRun)(
       player_url: person.url, afltables_external_id: player.identity });
 
     async function state(person: Person) {
-      const [row] = await sql<{ player: number | null; status: string; backlog: boolean; picks: (number | null)[]; openIssues: number }[]>`
+      const [row] = await sql<{ player: number | null; status: string; backlog: boolean; picks: string; openIssues: number }[]>`
         SELECT p.player_id AS player, p.link_status::text AS status, p.is_matching_backlog AS backlog,
-               (SELECT array_agg(DISTINCT k.player_id) FROM draft_picks k WHERE k.draft_person_id = p.id) AS picks,
+               (SELECT string_agg(DISTINCT coalesce(k.player_id::text, 'none'), ',') FROM draft_picks k WHERE k.draft_person_id = p.id) AS picks,
                (SELECT count(*)::int FROM data_issues d WHERE d.issue_type = 'unlinked_player_with_games'
                    AND d.resolved_at IS NULL AND d.issue_key = 'draftguru-person:' || p.player_url) AS "openIssues"
           FROM draft_persons p WHERE p.id = ${person.id}`;
       return row;
     }
-    const linkedTo = (playerId: number) => ({ player: playerId, status: 'resolved', backlog: false, picks: [playerId], openIssues: 0 });
-    const untouched = { player: null, status: 'unmatched', backlog: true, picks: [null], openIssues: 1 };
+    const linkedTo = (playerId: number) => ({ player: playerId, status: 'resolved', backlog: false, picks: String(playerId), openIssues: 0 });
+    const untouched = { player: null, status: 'unmatched', backlog: true, picks: 'none', openIssues: 1 };
     const decisions = () => sql<{ row: string }[]>`
       SELECT to_jsonb(r)::text AS row FROM player_link_resolutions r WHERE admin_user_id = ${adminId} ORDER BY id`;
     const linkColumns = async () => (await sql<{ h: string }[]>`
@@ -1995,7 +1995,7 @@ describe.skipIf(!canRun)(
       expect(result).toEqual({ ok: true });
       expect(status, output).toBe(0);
       expect(await state(person)).toEqual(linkedTo(players[0].id));
-      expect(await state(first)).toMatchObject({ player: players[1].id, status: 'unique', picks: [players[1].id], openIssues: 0 });
+      expect(await state(first)).toMatchObject({ player: players[1].id, status: 'unique', picks: String(players[1].id), openIssues: 0 });
     }, 600_000);
 
     it('never leaves a confirmed-unlinked decision beside an automatic link', async () => {
