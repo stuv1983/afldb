@@ -345,13 +345,67 @@ every row), never creating a row. Use a fresh pair of clones per run (receipts a
   step (section 4, "Dedicated steps"): a disposable `afldb_v2_rb_<label>od5_test` COPY of the seeded base, running only
   `settle-afl-api`, dropped afterwards.
 
+### The full integration result (`npm run test:integration:all`)
+
+**This is the authoritative integration command.** It runs every integration test file on the database that file needs and
+exits 0 only when all of them are proven to have executed and passed. The other commands in this document stay useful for
+focused work; none of them is the full result.
+
+`tests/integration/suites.json` is the manifest. It assigns every file to one or more profiles, with a floor of passed tests
+per profile, and lists every expected skip by its full title and reason. **A new integration test file must be added there**:
+until it is, `tests/integration-suites.test.ts` (DB-free) fails and the command refuses to start. Raise a floor when you add
+tests; lower one only in a reviewed change that removes them.
+
+| Profile | Database | Files / floor |
+|---|---|---|
+| `tier-p` (full data) | per-file copies of the tier P overlay | 97 / 3,958 |
+| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 97 / 3,955 |
+| `schema-only` | freshly migrated, no reference rows: Coleman publication | 1 / 28 |
+| `od5`, `brownlow-pending-populated`, `brownlow-policy`, `brownlow-eligibility` | copies of the seeded base under the "Dedicated steps" contracts above, the Brownlow ones in their strict `-2025` form | 77, 4, 8, 3 |
+| `import-role-match-lock` | a copy of the seeded base | 1 / 1 |
+| `promotion-receipts` | four freshly migrated `afldb_v2_i322_*_test` databases | 1 / 7 |
+| `populated-lifecycle` | freshly migrated `rb` database with reference data | 1 / 17 |
+| `settle-promotion-phase-b` | the private cluster of `run-issue265-phase-b.sh` | 1 / 11 |
+
+The two per-file profiles run the same files. In `seeded`, the three `gridley-corpus` cases that assert tier P data (G-a, G-b,
+N7) are deselected by title and must have passed in `tier-p`; the other 1,220 tests of that file run in both.
+
+```bash
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+export AFLDB_V2_PG_ROOT=<new dir> AFLDB_V2_PG_PORT=<free port> AFLDB_V2_PG_BIN=/usr/lib/postgresql/16/bin
+export AFLDB_PYTHON=$PWD/.venv/bin/python
+export AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+for c in init start roles; do node --import tsx tools/v2/isolated-pg.ts $c; done
+npm run test:integration:all -- --prepare --phase-b-port <second free port>     # several hours: see section 6
+```
+
+`--prepare` builds the seeded base, the bridge child and the overlay exactly as described above and records the revision and
+the database identities; later runs reuse them and refuse them once a commit touches an input. A hand-built base needs
+`--base --overlay --bridge --trust-base`, and the result then says its provenance is unrecorded. `--list` prints the
+profiles, `--check` only validates the manifest.
+
+| Exit | Meaning |
+|---|---|
+| 0 | `FULL PASS`: every profile verified at one revision |
+| 1 | a failure: a failed test, a non-zero or killed test process, a missing or short file, a wholly skipped file, a skip not in the manifest, a declared skip whose test is gone, or a case skipped in one profile that did not pass in the profile that owns it |
+| 2 | refused: an unassigned file, a missing prerequisite, the wrong database (the live contents are read before every profile), a stale base, a modified tree. All prerequisites are checked before the first test |
+| 3 | `PARTIAL`: the profiles chosen with `--only` are verified and the others did not run |
+
+The verdict comes from vitest's JSON report and exit code, not from printed output, and nothing is retried. Reports, logs and
+`summary.json` are kept per attempt under `--out` (default `$AFLDB_V2_PG_ROOT/integration/<label>`). `--resume` keeps a
+profile only if its stored report still verifies at the same revision, manifest and base on an unmodified tree. The command
+drops every database it created, also after a failure or an interrupt. Suites that are optional (two assertion-free Gridley
+coverage reports, the unsourced Brownlow variants, the standalone `gridley-tierp` step and the release rehearsals) are
+listed under `optional` with their reason and printed as `NOT RUN (optional)`.
+
 ## 5. Commands
 
 | Run | Command (from the checkout; Linux, Node 22, `.venv`, snapshots staged) |
 |---|---|
 | Preflight | `npm run test:preflight` |
 | DB-free suite | `npm run test:unit` (`vitest run --exclude "tests/integration/**"`) |
-| Integration suite | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
+| **Full integration result** | `npm run test:integration:all -- --prepare --phase-b-port <port>` (section 4, "The full integration result") |
+| Integration files on one base (focused; exits 1 by design, because Coleman refuses a populated base) | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
 | Everything | `npm test` (unchanged: every file; integration files fail at load without a database) |
 
 `npm run test:integration` is the same file list without `isolated-pg run`. The two extra files outside
@@ -384,6 +438,7 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 | the same without the source root (B1, B2 declared blocked) | 220 files, 14,541 passed, **0 failed**, 24 skipped |
 | The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
 | The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,816 passed, **0 failed**, 91 skipped; vitest exits 1 for the one by-design `v2-coleman-publication` refusal below. Identical per test with files shuffled |
+| `npm run test:integration:all` | not yet recorded: the first complete run (cycle c1227) is pending; expected exit 0 with at least the floors in the table of section 4 |
 | OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
 | `v2-coleman-publication` on a schema-only copy | 28/28 |
 | `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
