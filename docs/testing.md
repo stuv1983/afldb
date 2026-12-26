@@ -202,8 +202,8 @@ IR run afldb_v2_<label>base_test -- $AFLDB_PYTHON tools/rebuild/draftguru/import
   --label annual-html-20260826 --bridge $W/bridge/child.json
 IR run afldb_v2_<label>base_test -- node -e "const s=require('postgres')(process.env.AFLDB_TEST_DATABASE_URL,{max:1});s.unsafe('VACUUM (ANALYZE)').then(()=>s.end())"
 # VACUUM (ANALYZE), before any copy is made: ANALYZE alone leaves the pending list of the players name index unmerged, and name
-# matching then runs into the 5 s limit. A copy does not inherit autovacuum's counters, so waiting does not reliably repair it
-# (AFLDB-ISSUE-436). The DSN is read from the environment inside the child.
+# matching then runs into the 5 s limit. Autovacuum usually repairs this base within minutes, but not the copies made from it
+# before that (AFLDB-ISSUE-436). The DSN is read from the environment inside the child.
 ```
 
 The rebuild took 574 s on streamanator (21 Dec 2026). Success ends `AFLDB-FINAL-VALIDATION PASSED: 91 checks`. A PRECHECK or
