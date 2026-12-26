@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AFLDB-ISSUE-430, cycle c1227, on streamanator without sudo: invite links and logs, application side and proxy side, and the move of an
 # administrator to a new address. The live Caddy is only read (its configuration file); a private one runs on loopback.
-#   W=<workspace> rehearse.sh <build: base|head> <proxy: dev-live|dev-patched|repo-dev|repo-prod>
+#   W=<workspace> rehearse.sh <build: base|head> <proxy: dev-live|dev-patched|prod-before|prod-patched>
 # Needs $W/out/{base,head}/standalone (gate-on Classic builds of b5fcd051 and of the branch) and $W/src (the branch, npm ci).
 set -uo pipefail
 B="$1"; P="$2"; W="${W:?workspace}"; E="$(cd "$(dirname "$0")" && pwd)"; REPO="$W/src"; C="$W/run/$B-$P"; DB="afldb_v2_sec${B}${P//-/}_test"
@@ -13,8 +13,8 @@ IR() { node --import tsx tools/v2/isolated-pg.ts "$@"; }
 case "$P" in
   dev-live) cp /etc/caddy/Caddyfile "$C/Caddyfile" ;;
   dev-patched) cp /etc/caddy/Caddyfile "$C/Caddyfile"; patch --quiet --fuzz=0 "$C/Caddyfile" deploy/host-policy/dev-caddy-log-filter.patch || exit 1 ;;
-  repo-dev) cp deploy/Caddyfile "$C/Caddyfile" ;;
-  repo-prod) cp deploy/Caddyfile.production "$C/Caddyfile" ;;
+  prod-*) git show 3439bb3f:deploy/Caddyfile.production > "$C/Caddyfile" # the version that prod-caddy-log-filter.patch is made for
+    [[ "$P" == prod-before ]] || patch --quiet --fuzz=0 "$C/Caddyfile" deploy/host-policy/prod-caddy-log-filter.patch || exit 1 ;;
 esac
 caddy adapt --config "$C/Caddyfile" --adapter caddyfile > "$C/adapted.json" 2> "$C/adapt.err" || exit 1
 node "$E/iso-config.mjs" "$C/adapted.json" "$C/iso.json" $PROXY $ADMIN $APP "$C/logs" || exit 1

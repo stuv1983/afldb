@@ -1,0 +1,26 @@
+--- a/Caddyfile
++++ b/Caddyfile
+@@ -73,6 +73,9 @@
+ 				regexp "\?.*$" ""
+ 			}
+ 			request>headers>Referer regexp "^(https?://[^/?#]+).*$" "${1}/"
++			# Router headers that repeat the page address (AFLDB-ISSUE-430).
++			request>headers>Next-Router-State-Tree delete
++			request>headers>Next-Url delete
+ 			# A redirect can echo the token back: Next answers /admin/invite/<token>/ with a 308
+ 			# whose Location AND Refresh ("0;url=...") headers hold it, and the access log
+ 			# records response headers (measured on Caddy 2.11.4 and 2.11.9, REVIEW-D LOW-4).
+@@ -84,6 +87,13 @@
+ 				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
+ 				regexp "\?.*$" ""
+ 			}
++			# After a server-action redirect Next returns the target, query included, in its own header
++			# (`<url>;push`): since AFLDB-ISSUE-430 that is the filtered or searched URL an admitted beta
++			# visitor asked for. Location's rules, unchanged.
++			resp_headers>X-Action-Redirect multi_regexp {
++				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
++				regexp "\?.*$" ""
++			}
+ 		}
+ 	}
+ }
