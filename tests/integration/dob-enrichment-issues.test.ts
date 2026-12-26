@@ -1661,7 +1661,7 @@ held[0].close()
       }[]>`
         SELECT id::text AS id, decision, reason, admin_user_id AS "adminUserId", supersedes_id::text AS "supersedesId",
                evidence, evidence_fingerprint = md5(evidence::text) AS "fingerprintOk"
-          FROM data_issue_adjudications WHERE issue_type = 'dob_conflict' AND subject_key = ${subject} ORDER BY id`);
+          FROM data_issue_adjudications WHERE issue_type = 'dob_conflict' AND subject_key = ${subject} ORDER BY data_issue_adjudications.id`);
       try {
         const filed = stage('file', null);
         pid = filed.pid;
@@ -2087,7 +2087,7 @@ held[0].close()
     type InternalRow = { id: string; open: boolean; resolution: string | null; details: Record<string, unknown> };
     const internalRows = (playerId: number) => sql<InternalRow[]>`
       SELECT id::text AS id, resolved_at IS NULL AS open, resolution, details FROM data_issues
-       WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = 'dob_internal_conflict' ORDER BY id`;
+       WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = 'dob_internal_conflict' ORDER BY data_issues.id`;
     const playerState = async (playerId: number) => (await sql<{ dob: string | null; disputed: boolean; confidence: string }[]>`
       SELECT dob::text AS dob, dob_disputed AS disputed, dob_confidence::text AS confidence FROM players WHERE id = ${playerId}`)[0];
     // One register row per entry; the same profile under several entries is how the register comes to disagree.

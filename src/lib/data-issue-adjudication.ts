@@ -106,6 +106,7 @@ export function dobEvidenceCoveredSql(accepted: string, current: string): string
 /**
  * The latest decision for one subject (the head of its line): `$1` issue type, `$2` subject key. Not a row lock (the
  * append-only grant withholds UPDATE): take {@link ADJUDICATION_SUBJECT_LOCK_SQL} first, then read the head.
+ * The table name in ORDER BY matters: a bare `id` there is the text OUTPUT column, by which '9' comes after '10'.
  */
 export const ADJUDICATION_HEAD_SQL = `
   SELECT id::text AS id, decision, evidence, evidence_fingerprint AS "evidenceFingerprint", reason,
@@ -113,7 +114,7 @@ export const ADJUDICATION_HEAD_SQL = `
          to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt"
     FROM ${ADJUDICATION_LEDGER}
    WHERE issue_type = $1 AND subject_key = $2
-   ORDER BY id DESC
+   ORDER BY ${ADJUDICATION_LEDGER}.id DESC
    LIMIT 1`;
 
 /**

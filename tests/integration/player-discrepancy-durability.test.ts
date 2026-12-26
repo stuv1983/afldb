@@ -16,6 +16,7 @@ import {
   reopenDiscrepancy,
 } from '@/db/queries/player-discrepancies';
 
+import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 import type { ChildJob } from './player-discrepancy-durability-child';
 
 /**
@@ -167,7 +168,7 @@ describe.skipIf(!importDsn || !authDsn)('a discrepancy decision interrupted at e
       SELECT id::text AS id, resolved_at IS NULL AS open, coalesce(resolution LIKE 'accepted: %', false) AS accepted,
              coalesce(details ? 'reopened', false) AS reopened
         FROM data_issues WHERE issue_type = ${ISSUE_TYPE[s.kind]}
-         AND (issue_key = ${s.key} OR (entity_type = 'player' AND entity_id = ${s.playerId})) ORDER BY id`;
+         AND (issue_key = ${s.key} OR (entity_type = 'player' AND entity_id = ${s.playerId})) ORDER BY data_issues.id`;
     const ledger = await sql<{ decision: string; adminUserId: number; reason: string }[]>`
       SELECT decision, admin_user_id AS "adminUserId", reason FROM data_issue_adjudications
        WHERE issue_type = ${ISSUE_TYPE[s.kind]} AND subject_key = ${s.key} ORDER BY id`;
@@ -370,6 +371,28 @@ describe.skipIf(!importDsn || !authDsn)('a discrepancy decision interrupted at e
       }, 60_000);
     }
   });
+
+  // Found by this suite on 27 Dec 2026: the head was chosen by `id::text`, so after 9 and 10 the decision 9 was "the latest".
+  it.each(['dob', 'backlog'] as const)('%s: the latest decision is the highest number, also when the ledger ids gain a digit', async (kind) => {
+    const s = await subject(kind);
+    const [{ last }] = await sql<{ last: string }[]>`SELECT last_value::text AS last FROM data_issue_adjudications_id_seq`;
+    const nines = 10 ** last.length - 1;                                    // the acceptance gets 99, the reopen 100
+    await sql`SELECT setval('data_issue_adjudications_id_seq', ${nines - 1}::bigint, true)`;
+    const replayed = async () => {
+      let outcome: unknown;
+      await sql.begin(async (tx) => {
+        outcome = (await replayDataIssueAdjudications(tx)).results.filter((r) => r.subjectKey === s.key)
+          .map((r) => [Number(r.adjudicationId), r.outcome]);
+        throw new Error('rollback');
+      }).catch((error: Error) => { if (error.message !== 'rollback') throw error; });
+      return outcome;
+    };
+    for (const [i, op] of (['accept', 'reopen', 'accept', 'reopen'] as const).entries()) {
+      expect(await act(s, op, await issueFor(s, op)), `${op}, ledger id ${nines + i}`).toMatchObject({ ok: true, adjudicationId: String(nines + i) });
+      expect(await replayed()).toEqual([[nines + i, op === 'accept' ? 'already_applied' : 'reopened']]);
+      expectWhole(s, await state(s));
+    }
+  }, 60_000);
 
   describe('the connection is lost, the process lives: what the administrator is told', () => {
     let proxy: Server;
