@@ -1,0 +1,65 @@
+Sat Dec 26 07:26:38 AM AEDT 2026
+serving release: a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2
+== identity and ledger (read-only session) 2026-12-25T20:26:39Z
+afldb_dev	afldb_backup	202860	7673872117032104869	16/main	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+== pg_dump (single read-only snapshot) 2026-12-25T20:26:40Z
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+dump /mnt/ssd/afldb-409-dev/backup-dev/afldb_dev-20261225T202640Z.dump sha256 8dff6c0814d63778f09da04d494ac8cec43dc61c05f768021bdd3ea0ae65955f toc 1672
+CAPTURE-OK
+== DONE capture 2026-12-25T20:26:52Z
+capture rc=0
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-409-dev/verify-pg-dev/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+create-db: afldb_v2_i409vfy_20261225202640_test created and marked
+== restore 2026-12-25T20:26:56Z
+isolated-pg: afldb_v2_i409vfy_20261225202640_test verified (cluster afldb_v2_isolated, 127.0.0.1:55990); running node
+pg_restore exit=0 seconds=23 stderrLines=0
+counts equal on 18 tables; ledger 120
+== restore evidence and sealed I333 evidence 2026-12-25T20:27:20Z
+isolated-pg: afldb_v2_i409vfy_20261225202640_test verified (cluster afldb_v2_isolated, 127.0.0.1:55990); running node
+Restore evidence written (120 ledger rows, 1672 archive entries); sha256 d54fa90769d70d14d01b31336f536ff02b1cae4a1a214f34e4e8bf96492ed436
+isolated-pg: afldb_v2_i409vfy_20261225202640_test verified (cluster afldb_v2_isolated, 127.0.0.1:55990); running node
+Assembled I333 restore evidence at revision 5ef8bff7963c; backup sha256 8dff6c0814d6; seal 5ad20c8193ff; sha256 a43b1de6086e36798d5a27b235cd09bb6be4534c2cea3c65f7b8304326f2196c
+VERIFY-OK
+== DONE verify 2026-12-25T20:27:54Z
+verify rc=0
+== target identity (read-only session) 2026-12-25T20:27:54Z
+afldb_dev	afldb_backup	202860	7673872117032104869	16/main	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== ceremony plan (read-only, NON-rehearsal) 2026-12-25T20:27:54Z
+Review plan a3428dbf8e44872f4bd0e5cac142e692362bca782736d2acb222280ab44b553d; no writes (read-only session, SELECT-only cursor); 436 new assignments over 218 matches; operation digest f32245f7821d8892; new rows 4e7ca699128b60af; batches appended since backup 0
+PLAN-FILE /mnt/ssd/afldb-409-dev/evidence-dev/plan-20261225T202754Z.json
+PLAN-DIGEST a3428dbf8e44872f4bd0e5cac142e692362bca782736d2acb222280ab44b553d
+EXPIRES 2026-12-26T20:27:55.496Z REVISION 5ef8bff7963cba1c97b2c1dedf727fb336c2be3e REHEARSAL False
+NEW-ROWS 436 MATCHES 218 NEW-ROWS-DIGEST 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808
+STORED match_coaches 32045 coaches 386 matches2026 218 coachOverrides 17
+READ-SESSION {"current_database": "afldb_dev", "default_transaction_read_only": "on", "isolation": "repeatable read", "selectOnlyCursor": true, "serverVersionNum": "160016", "temporarySchema": "none", "timezone": "UTC", "trackCounts": "on", "transaction_read_only": "on"}
+PER-COACH {"Beveridge, Luke": 25, "Carr, Josh": 23, "Clarkson, Alastair": 23, "Cox, Dean": 25, "Fagan, Chris": 27, "Fraser, Josh": 16, "Hardwick, Damien": 23, "King, Steven": 24, "Kingsley, Adam": 23, "Longmuir, Justin": 27, "Lyon, Ross": 23, "McQualter, Andrew": 23, "McRae, Craig": 24, "Mitchell, Sam": 25, "Nicks, Matthew": 25, "Scott, Brad": 11, "Scott, Chris": 25, "Solomon, Dean": 12, "Voss, Michael": 9, "Yze, Adem": 23}
+PLAN-OK
+== DONE plan 2026-12-25T20:28:24Z
+plan rc=0
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-25T20:28:25Z
+state rc=0

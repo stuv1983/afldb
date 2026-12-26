@@ -42,7 +42,7 @@ Expected: three `OK` lines, then `PREPARED`. If the directory exists from an att
 ## 2. Validate as the service's own user
 
 ```bash
-( set -eu; cd /root/afldb-430; sha256sum -c --quiet SHA256SUMS; cmp Caddyfile.old /etc/caddy/Caddyfile
+( set -eu; cd /root/afldb-430; rm -f validated; sha256sum -c --quiet SHA256SUMS; cmp Caddyfile.old /etc/caddy/Caddyfile
   install -m 0644 -o root -g root Caddyfile.new /etc/caddy/Caddyfile.new
   runuser -u caddy -- env HOME=/var/lib/caddy caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
   sha256sum Caddyfile.new > validated; echo VALIDATED )
@@ -82,11 +82,13 @@ Error records in `journalctl -u caddy` are filtered the same way.
 ## 5. Rollback
 
 ```bash
-( set -eu; cd /root/afldb-430; grep Caddyfile.old SHA256SUMS | sha256sum -c
+( set -eu; cd /root/afldb-430; sha256sum -c --quiet SHA256SUMS
+  cmp -s Caddyfile.new /etc/caddy/Caddyfile || cmp -s Caddyfile.old /etc/caddy/Caddyfile || { echo "STOP: the live file is neither of the two packet files"; exit 1; }
   install -m 0644 -o root -g root Caddyfile.old /etc/caddy/Caddyfile; systemctl reload caddy; echo ROLLED-BACK )
 ```
 
-DEV then logs query values again.
+Expected: `ROLLED-BACK`. `STOP` means someone changed the live file after step 3: nothing was overwritten; compare the files by hand.
+After a rollback DEV logs query values again.
 
 ## 6. Not covered: the logs already written
 

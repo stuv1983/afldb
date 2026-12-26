@@ -18,9 +18,14 @@ PASS, all of: `database afldb_dev read_only on ledger 120_data_issue_adjudicatio
 **If a count is not zero**, keep the rows before anybody rebuilds or promotes DEV:
 
 ```bash
+# verify makes a temporary copy of the records, birth dates included: not in /tmp
+export TMPDIR=/home/arm/backups/afldb-426-tmp; install -d -m 700 "$TMPDIR" && stat -c '%a %U %n' "$TMPDIR"   # PASS: 700 arm
 E=/home/arm/backups/afldb-426-dev-$(date -u +%Y%m%dT%H%MZ)
 bash $C/i426-preserve.sh export $E      # PASS: EXPORT-OK
 bash $C/i426-preserve.sh verify $E      # PASS: VERIFY-OK, exit 0. Exit 3 = also right, and resolved decisions exist: follow "sheet" and "check" in the procedure above
+# at the end, and after an interrupted verify, when none is running: remove its leftover copies (it prints what it removes; nothing is normal)
+find /home/arm/backups/afldb-426-tmp -mindepth 1 -maxdepth 1 -type d -name 'tmp.??????????' -user arm -print -exec rm -r -- '{}' ';'
+ls -A /home/arm/backups/afldb-426-tmp   # PASS: prints nothing
 ```
 
 **STOP** on any `STOP:` line: the tool wrote nothing to the database, and an incomplete export directory must not be used. **Rollback:** none is needed; delete

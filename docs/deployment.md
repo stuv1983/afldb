@@ -1814,15 +1814,17 @@ its round, so another new game of the same clubs in that round is held too.
 The season is still refused (exit 1, nothing written) when the feed itself cannot be trusted:
 
 - the feed is cut off, empty or for another season, or lists one id twice;
-- a record has any other fault, alone or together with an unknown value: no id, an unmapped club, the same club twice, an
+- a record has any other fault, alone or together with an unknown venue: no id, an unmapped club, the same club twice, an
   unreadable round, a missing venue, time zone, start or status, a score before the game, or a venue or side that is still "to be
-  confirmed" on a confirmed game;
+  confirmed" on a confirmed game. A record with an unknown status is read only for its id, season, round and clubs, so a fault in
+  one of those refuses the season; any other fault in it is held with the game;
 - `mass_unknown_values`: at least 10 games, and more than a quarter of those still to be played, have an unknown venue or
   status. The provider has probably changed its ids or its words. Map or acknowledge them first; there is no flag to skip this.
 - `mass_disappearance` or `mass_club_change` (below).
 
 `--validate-only` reads the snapshot alone. It returns 1 when that snapshot would be refused and 3 when it holds a game with an
-unknown venue or status.
+unknown venue or status. It does not check whether the snapshot is dated in the future: `--apply` refuses that. When a game has
+both an unknown status and an unknown venue, the report names only the status until that is resolved.
 
 Some holds last all season: for example, a game played before its fixture was confirmed. Exit 3 then returns on every run,
 so look for `New in this run`.

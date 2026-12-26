@@ -1,0 +1,10 @@
+isolated-pg: afldb_v2_i409vfy_20261225202640_test verified (cluster afldb_v2_isolated, 127.0.0.1:55990); running /mnt/ssd/afldb-409-dev/co/.venv/bin/python
+identity [('afldb_dev', 'afldb_backup', 'on')] [('afldb_v2_i409vfy_20261225202640_test',)]
+stored 2026 rows 436 equal to plan True batches {202} matches 218 max per match 2
+dev-old 436 old-dev 0 dev-old is the 2026 set True
+coaches 386 386 identical True
+matches 17056 17056 identical True
+data_overrides 147 147 identical True
+data_issues 70 70 identical True
+data_edits 37 37 identical True
+batches new [(202, 'add_match_coaches_2026.py', 'match_coaches', 'completed', 695499, 436, 0, 0)] missing []

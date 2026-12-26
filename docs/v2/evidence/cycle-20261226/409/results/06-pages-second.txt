@@ -1,0 +1,17 @@
+2026-12-25T20:36:33.050Z
+
+## /coaches/josh-carr-243 200 build mDnU2GK8vzyCLKgdwG1p2 cache null cc private, no-cache, no-store, max-age=0, must-revalidate
+ Josh Carr — VFL/AFL Coaching Record | AFLDB Skip to content AFLDB 1897 — Present Switch to dark mode Switch to light mode Players Clubs Seasons Venues Records Coaches Awards Draft AFLW AFLDB / Coaches / Josh Carr Josh Carr Port Adelaide · 2026 Josh Carr coached 23 VFL/AFL games (2026). Full coaching record and club-by-club breakdown. Compare with another coach → · View playing career → 23 Games 7 – 16 – 0 W–L–D 30.4 Win % 0 Finals 0 Grand Finals 0 Premierships Coaching record Expand table Club ↕ Seasons ↑ Games ↕ W–L–D ↕ Win % ↕ Finals ↕ GF ↕ Prem ↕ Port Adelaide 2026 23 7 – 16 – 0 30.4 0 0 0 Biggest win and loss Record Margin Opponent Season Date Venue Biggest win +63 Essendon 2026 22 Mar 2026 Adelaide Oval Biggest loss -97 Sydney 2026 8 Aug 2026 Sydney Cricket Ground Venue history Expand table Venue ↕ Games ↓ W–L–D ↕ Win % ↕ Finals ↕ GF ↕ First ↕ Most recent ↕ Adelaide Oval 13 4 – 9 – 0 30.8 0 0 22 Mar 2026 15 Aug 2026 Docklands 4 1 – 3 – 0 25.0 0 0 15 Mar 2026 23 Aug 2026 Melbourne Cricket Ground 2 1 – 1 – 
+
+## /coaches/josh-fraser-293 200 build mDnU2GK8vzyCLKgdwG1p2 cache null cc private, no-cache, no-store, max-age=0, must-revalidate
+ Josh Fraser — VFL/AFL Coaching Record | AFLDB Skip to content AFLDB 1897 — Present Switch to dark mode Switch to light mode Players Clubs Seasons Venues Records Coaches Awards Draft AFLW AFLDB / Coaches / Josh Fraser Josh Fraser Carlton · 2026 Josh Fraser coached 16 VFL/AFL games (2026). Full coaching record and club-by-club breakdown. Compare with another coach → · View playing career → 16 Games 12 – 3 – 1 W–L–D 78.1 Win % 1 Finals 0 Grand Finals 0 Premierships Coaching record Expand table Club ↕ Seasons ↑ Games ↕ W–L–D ↕ Win % ↕ Finals ↕ GF ↕ Prem ↕ Carlton 2026 16 12 – 3 – 1 78.1 1 0 0 Biggest win and loss Record Margin Opponent Season Date Venue Biggest win +76 Brisbane Lions 2026 1 Aug 2026 Docklands Biggest loss -64 Hawthorn 2026 11 July 2026 Melbourne Cricket Ground Venue history Expand table Venue ↕ Games ↓ W–L–D ↕ Win % ↕ Finals ↕ GF ↕ First ↕ Most recent ↕ Docklands 7 6 – 0 – 1 92.9 0 0 16 May 2026 22 Aug 2026 Melbourne Cricket Ground 7 4 – 3 – 0 57.1 1 0 29 May 2026 4 Sept 2026 Adelaide Oval 1 1 – 0 �
+
+## /coaches 200 build mDnU2GK8vzyCLKgdwG1p2 cache HIT cc s-maxage=3600, stale-while-revalidate=31532400
+  .. 279 John Worsfold 2002–2020 388 Johnny Leonard 1932–1943 24 Josh Carr 2026 23 Josh Fraser 2026 16 Justin Leppitsch 2014–2016 66 Justin Longmuir 2020–2026 158 Keith Forbes
+
+## /clubs/port-adelaide 200 build mDnU2GK8vzyCLKgdwG1p2 cache HIT cc s-maxage=86400, stale-while-revalidate=31449600
+  .. Montgomery 2000–2005 126 51 Jasper Pittard 2011–2018 126 11 Josh Carr 2000–2010 124 65 Karl Amon 2015–2022 124 55 Tom Clurey 2014–2023 124 0 Jay Schulz 2010–2016 123 275 
+  .. 2004 Adam Kingsley 19 3 8 2004 Gavin Wanganeen 19 3 24 2004 Josh Carr 19 3 11 2004 Josh Mahoney 19 3 20 2004 Roger James 19 3 9 2004 Byron Pickett 15 3 20 2004 Brett Mont
+
+## /records/coaches 200 build mDnU2GK8vzyCLKgdwG1p2 cache HIT cc s-maxage=86400, stale-while-revalidate=31449600
+  .. m Smith 1949–1972 452 253 – 192 – 7 56.8 24 8 6 10 Alastair Clarkson 2005–2025 449 239 – 205 – 5 53.8 26 5 4 11 Dick Reynolds 1939–1960 415 275 – 134 – 6 67.0 37 12 4 12 

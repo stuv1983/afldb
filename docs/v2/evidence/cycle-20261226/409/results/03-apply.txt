@@ -1,0 +1,10 @@
+Sat Dec 26 07:28:52 AM AEDT 2026
+ls: cannot access '/var/run/reboot-required': No such file or directory
+other writers checked
+APPROVAL-OK plan a3428dbf8e44872f4bd0e5cac142e692362bca782736d2acb222280ab44b553d expires 2026-12-25T23:28:52Z
+== DONE approve 2026-12-25T20:28:52Z
+serving release: a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2
+== APPLY 2026-12-25T20:28:53Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the writer committed and an independent read-only check of the committed state passed.
+apply exit 0 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.

@@ -95,7 +95,7 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 | G6 | Stats Desk `/match-search` fields and `/players/compare` pickers: edge 1.46:1 light, 1.74 to 1.97:1 dark | 1.4.11 | 3.70:1 light, 5.17 to 5.86:1 dark |
 | G7 | `/admin/operations/coleman` 377 px and `/admin/operations/awards` 344 px wide at 320 px (Chromium; retail Firefox 374 and 336) | 1.4.10 | 320 px in both |
 | names | `/admin/content` file inputs unnamed and four fields sharing one id; empty header cells, placeholder-only search fields, header cells without `scope` in admin | 4.1.2, 1.3.1, 3.3.2 | Named, unique, scoped |
-| status | Admin form results (saved, failed) had no status or alert role | 4.1.3 | `role="status"` or `role="alert"`; the one-time password text itself is not announced |
+| status | Admin form results (saved, failed) had no status or alert role | 4.1.3 | `role="status"` or `role="alert"`; the one-time password text itself is not announced. Not covered: the success message after clearing the search telemetry (`ClearTelemetryForm.tsx`), found by the review and left for a follow-up |
 
 ## 4. Checked, not defects
 

@@ -12,6 +12,8 @@ page. It never changes a stored birth date. Nothing here has been run on DEV. Th
 | 2 | May `afldb_dev` be restored from the backup below if a STOP needs it? Everything written to DEV after the backup is then lost | Yes, limited to this run | Do not start: there would be no way back |
 | 3 | O-419-DEV-1/-2: the DraftGuru (backlog) kind | Skip it. DEV has no backlog person, so it would show nothing, and its gate refuses | Same as skipping |
 
+**Record your answers to 1 and 2, with the date, in the ISSUE-419 entry of `issues.md` before `pre`.** The script does not ask for them.
+
 ## Before
 
 - The DEV release contains `claude/c1226-data` (`pre` checks this). Take 30 quiet minutes, not 15:45Z–16:30Z (possible reboot) and not 04:45–06:00 Melbourne time (daily settle).
@@ -58,6 +60,13 @@ To take the decision back, open the accepted view, type a reason, press **Reopen
 - The page says the connection was lost and the outcome is **not known**: reload and look at the row. If it shows as accepted, it is stored.
 - The page says a decision was recorded **but its activity audit failed**: it is stored. Do not submit it again.
 
+**After an interrupted `run`** (connection lost, killed): wait until no `enrich_birth_dates_afltables.py` process is left, then read `state`.
+
+- Row "after run": it was stored. Go on from there; do not run it again.
+- 0 open, 0 accepted, 0 in the ledger: nothing was stored. Set a **new** backup directory (`D=…` in "Before") and do every step again from `pre`. The old
+  directory refuses a second `run` on purpose.
+- Anything else: stop and ask.
+
 ## Rollback (only with decision 2, and only if the stage's own changes must go)
 
 A wrong decision needs no rollback: reopen it. To undo the run, the site goes down for a few minutes:
@@ -71,3 +80,6 @@ sudo systemctl start afldb.service
 curl -s --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:3100/api/health; echo           # PASS: "status":"ok","database":"ok"
 sudo systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer
 ```
+
+Any other output, `CANDIDATE-DIFFERS`, a refused `swap` or a failed health check: stop there and follow the
+[restore procedure](../../../cycle-20261224b/data/dev-restore/README.md), which also gives `unswap`, the way back to the database as it was before the swap.

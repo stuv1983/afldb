@@ -1,5 +1,7 @@
 # AFLDB-ISSUE-409: approval packet for the shared DEV correction
 
+> **Update, 26 December 2026: approved by the owner and run once, `COMMITTED_VERIFIED`.** Record: [cycle-20261226/409](../../../cycle-20261226/409/README.md). The text below is as prepared.
+
 **Prepared and rehearsed; NOT approved and NOT run.** The command blocks below were run in order, taken from this text, on a private copy
 ([`results/packet-rehearsal.txt`](results/packet-rehearsal.txt)); the `sudo`, `systemctl` and `curl` lines were not. It writes to `afldb_dev` only: 436 `match_coaches` rows (season 2026) and 1 `import_batches` row, in
 one transaction. No existing row changes. Production is not involved (it has had these rows since 4 Nov 2026).
