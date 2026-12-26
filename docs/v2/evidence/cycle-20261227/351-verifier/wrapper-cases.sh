@@ -38,4 +38,6 @@ run W18-streamanator-never-qualified 1 "cannot be qualified@@$NC" STUB_OFFHOST=s
 mv "$PIN" "$T/withdrawn-pin"; st
 run W19-rehearsal-refuses-production-file 1 "$NC@@qualification=refused" STUB_OFFHOST=streamanator "$ON" -- --rehearsal "$T/cfg" --key "$T/home/.ssh/afldb_verify" g0 $D
 run W20-a2-carries-no-acceptance 1 '^OWNER VERDICT A2 STOP @@!^OWNER VERDICT.*risk-accepted' STUB_OFFHOST=streamanator "$ON" -- a2 accepted 17822b29e6de-abc r3:yes r4:no 10:00 tue:released inv:0123456789abcdef0123456789abcdef
+mkr streamanator 10.0.40.100 "$FPS" no 2027-01-31 2026-12-01
+run W21-after-the-last-day 1 "must not be later than 2027-01-31@@$NC" STUB_OFFHOST=streamanator "$ON" -- g0 $D
 echo "RISK WRAPPER CASES: $((N - BAD)) of $N as expected"; [ "$BAD" = 0 ]
