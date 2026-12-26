@@ -6,10 +6,10 @@ the revisions below.
 **This is a request for an external review. Astra has not reviewed or approved anything in 2.1 to 2.5 or 2.8.** One part was passed by Astra earlier: the verify packet, on 4 December (2.6). Every other review
 named below was internal (another agent in this project), and none replaces Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
 
-Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (111 files). In a clone:
+Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (114 files). In a clone:
 
 ```bash
-bash docs/v2/evidence/cycle-20261227/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 111
+bash docs/v2/evidence/cycle-20261227/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 114
 ```
 
 ## 1. The release in short
@@ -94,10 +94,19 @@ release: no migration numbered 121 or above on any `origin` branch.
 | 3 | as 2, with copies on several of its physical disks |
 | 4 (the paper recommends it) | another class: **no endpoint**. The owner's workstation keeps the dump on its own encrypted disk, hashes it itself, and compares with production's authenticated G0a answer. Nothing streamanator says is used |
 
-Q1 to Q7 and the verifier are unchanged today, and streamanator is still refused by both. **The remaining risks** (`RELEASE-READINESS.md` 3.3 and 4.1):
+Q1 to Q7 and the verifier are unchanged today, and streamanator is still refused by both. The rule proposed for option 4 is section 3 of `docs/v2/evidence/cycle-20261227/backup-zero/OWNER-DECISION-PAPER.md` (main `93ed8955e767da793cfefa1f03ad71e335ab6231`, SHA-256 `82c145dbcd5a1dafd3ae1d48e8b5fef708a9d88183a35f884e057cc3434257b8`). Its section 4 holds the full risks. In short:
 
 * Options 2 and 3: whoever controls streamanator's `arm` account can forge the receipt and alter every connected copy. More disks help against a failed disk, not against that.
-* Option 4: the workstation is a single point of trust. It makes the gate call and holds the copy, and automated sessions run there. Nobody separate confirms the backup.
+* Option 4, all seven, none accepted yet:
+  1. The workstation is a single point of trust and can make the gate say PASS. Automated sessions run there under the owner's account. The owner's personal gate call is the only control.
+  2. No separate administrator or second machine confirms the backup. The date of production's last weekly restore, and that the copy lies on an internal disk, also rest on the owner's word.
+  3. There is no third location: home and production lost together lose everything.
+  4. After a takeover of streamanator combined with a loss of production, everything since the last copy proved good is lost: about 3 days, or up to about 5 weeks if useless files keep arriving, longer if decryption tests are skipped.
+  5. If every copy of the recovery key is lost, the encrypted copies are useless.
+  6. Personal data lies in three more places, encrypted, and on a release day unencrypted on the workstation for up to 3 days.
+  7. Someone on streamanator can still read every new production dump through the read-only pull key.
+* **Option 4 keeps streamanator from faking the gate only if production's administration key has been removed from streamanator and replaced, and Phases 0 to 4 are done.** While that key works, production can be changed before the dump is made, and the checksum then matches a bad dump. Replacing the key is a recorded preparation step; no program checks it.
+* Conditions 5 to 8 of the option 4 rule rest on the owner's record, not on a program: the personal call and its transcript, no route from streamanator into the workstation, keeping the file until row N, and production's weekly restore within 9 days. The disk check cannot tell an external Thunderbolt or eSATA enclosure from an internal disk.
 * All: `arm` on streamanator can log in to production and administers it until Phase 4 is done; everything except production stands in one house.
 
 Please answer:
@@ -106,7 +115,7 @@ Please answer:
 * Option 1: section 4.4 there replaces parts A and B of `ENDPOINT-CHECKLIST.md`. Does it meet Q1 to Q4 without weakening any? The computer would share a house, a router and a public address with streamanator, and the workstation that makes the gate calls would administer it and also hold a key to streamanator.
 * Option 4: is it acceptable to replace the endpoint, for release G0 and row N only and until 30 June 2027, by a hash that the workstation computes itself? Which conditions would you add? What have we missed?
 * Options 2 and 3: is a separately labelled `self-hosted-not-independent` result, with every other check kept, an honest way to record it?
-* Drafts of both are on the unmerged branch `claude/c1227-351-verifier-proposal` (commit `5630e9edf9f3cbeb0e9047bdbf29a0780a0f7222`, directory `docs/v2/evidence/cycle-20261227/351-verifier/`). They are not part of this release unless the owner approves one; if that happens it comes to you for a full review
+* Drafts of both are on the unmerged branch `claude/c1227-351-verifier-proposal` (commit `f63f0fefbf8b9276fa39ae49e5950d1124b9f37e`, directory `docs/v2/evidence/cycle-20261227/351-verifier/`). They are not part of this release unless the owner approves one; if that happens it comes to you for a full review
 
 ### 2.8 Release acceptance
 
@@ -119,7 +128,7 @@ Please answer:
 |---|---|
 | The dated revision | no sitting date exists. It will change exactly seven literals in six scripts, the G0 date rule in `afldb-verify-call.sh`, and the pins that follow |
 | `QUALIFIED-ENDPOINT` and its record, or a policy file for options 2 to 4 | the owner has not chosen a backup policy |
-| `d4p4` and `qbs-run` | they need rights in containers that the owner has not authorised. `d4p4` passed 17 of 22 scenarios without them; runs in an emulated machine are queued. Both must pass at the dated revision (`REHEARSALS.md`, section 2) |
+| `d4p4` and `qbs-run` | they need rights in containers that the owner has not authorised. Without them, `d4p4` passed 17 of 22 scenarios in ordinary containers and 21 of 22 in emulated machines; an emulated `qbs-run` had not finished when this was written. Both must pass at the dated revision (`REHEARSALS.md`, section 2) |
 
 **Dated-revision requirements:** `C8-CHANGE-RECORD.md` §5, as amended by `C8-R3-CHANGE-RECORD.md` §4 and by the 26 December `RELEASE-READINESS.md` section 3, rows 1 to 4. Part 2 will show `git diff f60ee471 <dated SREV4>` with only those seven lines; any fix of the §4b gaps comes first, as its own reviewed revision. If it shows anything else, reject it.
 
@@ -133,6 +142,7 @@ Please answer:
 | Reboot pre-check simulation (`reboot-check-test`) | 195 passed, 0 failed, some of them recording known gaps, and including the printed OD-16 steps |
 | The row scripts against real release tools and a user service (`rehearse-d4`), 26 December | 541 passed, 0 failed. The first run since C8 gave 478 passed, 60 failed, because the harness was out of date; the 26 December `REHEARSALS.md` explains each cause. **Please check that correction** |
 | Access hold and use lease (`d4p4`), 27 December, ordinary containers | 17 of 22 scenarios passed, **5 failed** for want of the `SYS_PTRACE` right, not by a fault found in the scripts. 22 of 22 on 22 December with that right |
+| The same (`d4p4`), 27 December, emulated machines without that right | **21 of 22**: the five above pass; `promote-checks` failed because ending the hold took 1 second instead of 0, likely the slow machine, not proven |
 | The G0 wrapper and re-dating rules (`qbs-wrapper-test`, `qbs-redate-export-test`, `zone-rule-check`) | 89 tests, 15 of 15, 1,826 days: all passed |
 
 `rehearse-d4` ran with temporary service units instead of unit files; the difference is committed. `g0date`, named in older records, is superseded and cannot run.
@@ -145,7 +155,7 @@ Please answer:
 Internal reviews, for context only: the re-pin (PASS-WITH-MED, fixed); the full release delta (READY-WITH-CONDITIONS, 0 critical, high or medium, 11 low); C8 r1 (MERGE-WITH-FIXES, fixed) and r2 (MERGE). C8 r3's reboot check
 was MERGE-WITH-FIXES (2 medium, 7 low; all fixed in C8 r4). C8 r4 was MERGE-WITH-FIXES again (1 medium, 4 low), all in the RUNBOOK and records; they were
 fixed and passed a third internal round (MERGE). The OD-16 steps were added after that; their review (round 4) was
-MERGE-WITH-FIXES (1 medium, 4 low), fixed and passed in round 5 (MERGE, 3 low). Those three and the harness correction above were done on 26 December and reviewed internally (MERGE, 2 low; both corrected here). The changes of 27 December **had not been reviewed internally when this was written**.
+MERGE-WITH-FIXES (1 medium, 4 low), fixed and passed in round 5 (MERGE, 3 low). Those three and the harness correction above were done on 26 December and reviewed internally (MERGE, 2 low; both corrected here). The changes of 27 December were reviewed internally (MERGE-WITH-FIXES, 3 medium, 6 low). The fixes are in this text; **their re-review was still open when this was written**. One low is left for the next RUNBOOK revision: the words "the timer steps end" in §4c do not mean that starting the timer again (steps 5 and 6) is dropped.
 
 ## 5. The answer we need
 
