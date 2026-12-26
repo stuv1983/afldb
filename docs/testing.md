@@ -173,7 +173,7 @@ Integration tests issue real writes. They run only against a database whose name
 
 | Base | What it is | Valid for |
 |---|---|---|
-| **Seeded (tier S)** | `tools/db/rebuild-test.ts --target isolated` from the source snapshots (30 stages, 91 checks), plus the DraftGuru bridge child imported and `ANALYZE` | the integration suite as a whole |
+| **Seeded (tier S)** | `tools/db/rebuild-test.ts --target isolated` from the source snapshots (30 stages, 91 checks), plus the DraftGuru bridge child imported and `VACUUM (ANALYZE)` | the integration suite as a whole |
 | **Schema-only** | `create-db` + `db:migrate:test` + `db:privileges:test` | only suites designed for it (for example `v2-coleman-publication`); about 76 integration files fail on it for missing clubs, sources or players |
 | Dedicated clones | named clones some suites require (`settle-afl-api` OD-5 `afldb_v2_rb_*_test`, `isolated-populated-lifecycle`, `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` on a copy of the seeded base, the v2 Brownlow rehearsals) | those suites only; see section 6 |
 
@@ -200,8 +200,10 @@ IR run afldb_v2_rb_<label>_test -- $AFLDB_PYTHON tools/rebuild/draftguru/export_
 IR create-db afldb_v2_<label>base_test --template afldb_v2_rb_<label>_test
 IR run afldb_v2_<label>base_test -- $AFLDB_PYTHON tools/rebuild/draftguru/import_draftguru.py \
   --label annual-html-20260826 --bridge $W/bridge/child.json
-IR run afldb_v2_<label>base_test -- node -e "const s=require('postgres')(process.env.AFLDB_TEST_DATABASE_URL,{max:1});s.unsafe('ANALYZE').then(()=>s.end())"
-# ANALYZE: the club-comparison ceilings need fresh statistics. The DSN is read from the environment inside the child.
+IR run afldb_v2_<label>base_test -- node -e "const s=require('postgres')(process.env.AFLDB_TEST_DATABASE_URL,{max:1});s.unsafe('VACUUM (ANALYZE)').then(()=>s.end())"
+# VACUUM (ANALYZE), before any copy is made: ANALYZE alone leaves the pending list of the players name index unmerged, and name
+# matching then runs into the 5 s limit. A copy does not inherit autovacuum's counters, so waiting does not reliably repair it
+# (AFLDB-ISSUE-436). The DSN is read from the environment inside the child.
 ```
 
 The rebuild took 574 s on streamanator (21 Dec 2026). Success ends `AFLDB-FINAL-VALIDATION PASSED: 91 checks`. A PRECHECK or
@@ -220,7 +222,7 @@ IR create-db afldb_v2_rb_<label>p_overlay_test --template afldb_v2_<label>base_t
 IR run afldb_v2_rb_<label>p_overlay_test -- node --conditions=react-server --import tsx \
   tools/v2/rebuild-tier-p.ts --template-name afldb_v2_<label>base_test --out $W/tierp            # dry run: refusals and plan
 IR run afldb_v2_rb_<label>p_overlay_test -- node --conditions=react-server --import tsx \
-  tools/v2/rebuild-tier-p.ts --template-name afldb_v2_<label>base_test --out $W/tierp --apply    # then ANALYZE as above
+  tools/v2/rebuild-tier-p.ts --template-name afldb_v2_<label>base_test --out $W/tierp --apply    # then VACUUM (ANALYZE) as above
 ```
 
 The apply prints `tier P built on <db>: report <out>/tier-p-report.json; content fingerprint <sha256>`; two builds from one

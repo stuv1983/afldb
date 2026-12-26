@@ -125,3 +125,77 @@ arms had run, and I had seen their numbers:
   item order, disk pressure recorded. Fixed before it runs: the difference is **confirmed** if, over the 10 rounds, PD times out on `compare.averages` in at
   least 2 rounds and PB in none, or PD / PB >= 2 in at least 9 rounds with a median difference >= 100 ms. Otherwise it is **not confirmed**, and
   the A6 reading stands. Every other item is reported as well.
+
+## 3. Results (26 December 2026)
+
+Tables: [results/p.md](results/p.md), [results/t.md](results/t.md), [results/r.md](results/r.md); per-block data beside them (`tools/compact.py`
+cut the statement texts and most plan nodes; the tables come out the same from the full files). Values are median (minimum to maximum) over blocks.
+Load average per item: P 5.7 (up to 11.2), T 6.5 (up to 14.3), from other jobs on the same host.
+
+### 3.1 Restored copy, N = 7
+
+| | PA, no step | PB, `ANALYZE` | PC, `VACUUM (ANALYZE)` | PD, autovacuum settled |
+|---|---|---|---|---|
+| Validation files, failed tests of 98, per block | 9 9 8 10 7 9 9 | 0 0 0 0 1 0 0 | 0 0 0 0 2 0 0 | 0 0 1 2 0 0 1 |
+| Validation, seconds | 122 (105-138) | 27 (26-61) | 26 (25-64) | 38 (26-69) |
+| Match a batch of 24 names, warm, ms | 1,073 (1,056-1,129) | 56 (55-57) | 55 (54-57) | 55 (53-60) |
+| Whole workload, 39 items, warm, ms | 3,702 (3,580-4,050) | 2,598 (2,489-2,982) | 2,578 (2,466-3,839) | 2,549 (2,470-2,916) |
+| Non-empty tables with statistics, of 85 | 0 | 85 | 85 | 57 (the rest are under the 50-row threshold) |
+| All-visible pages | 0 % | 0 % | 99 % | 98 % (89-98) |
+| Step: wall s / backend CPU s | - | 4.3 (3.7-48.5) / 3.4 | 5.2 (4.1-88.6) / 3.9 | wait 19 (10-34) |
+| Step: WAL MB / size change MB | - | 1.4 / +0.9 | 4.3 / -2.4 | - |
+
+- Restore: 54 s (26 to 386) with autovacuum off, 63 s (27 to 308) with it on; the spread is the shared disk. `pg_restore` ended with exit code 1 each
+  time, for the two known extension-owner errors.
+- **The step helps.** Without statistics the planner reads all of `players` once per name (24 full reads in the batch) where the other arms use
+  the prefix index. Warm, that is the only one of 39 items over the registered threshold. Below it, `player.matches` takes 44 against 15 ms,
+  `admin.matches` 85 against 33 ms, autocomplete 135 against 89 ms; `grid.teammate_x_premier` is faster without statistics (9 against 49 ms).
+- Five player-matching tests and the three club-comparison time ceilings failed in PA in 6 or 7 of 7 blocks, a sixth in 5. The single failures in PB, PC
+  and PD are 5 s timeouts on three-to-five-second statements under disk load; they change from block to block.
+- **Autovacuum closes the gap:** 10 to 34 s after the restore and privilege step no table was due any more, in all 7 blocks.
+- `VACUUM (ANALYZE)` shows no material improvement over `ANALYZE` here (H1).
+
+### 3.2 Test base, N = 5
+
+| | TA0, no step | TA, `ANALYZE` (recipe today) | TC, `VACUUM (ANALYZE)` | TD, autovacuum first, then `ANALYZE` |
+|---|---|---|---|---|
+| Validation files, failed tests of 186, per block | 0 4 6 4 4 | 2 9 9 11 4 | 1 0 0 0 1 | 0 0 1 5 1 |
+| Validation, seconds | 111 (108-143) | 128 (57-163) | 29 (28-65) | 41 (31-105) |
+| Match a batch of 24 names, warm, ms | 816 (56-869) | 807 (59-814) | 57 (53-64) | 61 (57-69) |
+| `players` name index, pending pages | 0 430 430 430 430 | 0 430 430 430 430 | 0 | 0 |
+| Step: wall s / backend CPU s | - | 28.5 (2.2-53.5) / 2.4 | 2.5 (2.4-41.3) / 2.2 | wait 39 (32-47), then 3.9 (2.2-9.4) |
+| Step: WAL MB / size change MB | - | 0.8 / +0.4 | 3.7 / +0.8 | - |
+
+- Rebuild: 771 s (607 to 941), `AFLDB-FINAL-VALIDATION PASSED: 91 checks` in each block.
+- **Cause (H3).** The rebuild inserts names through a live GIN trigram index, whose entries first wait in a pending list. While 430 pages are pending the
+  planner prices that index above a full read of `players`, and picks the full read per name. `ANALYZE` does not merge the list; `VACUUM` does.
+  In blocks 2 to 5 the copy was taken before autovacuum had reached `players`; in block 1 autovacuum had been there, and TA matched as fast as TC.
+- Three player-matching tests failed in TA0 and TA in 4 of 5 blocks, and a fourth in TA only, 4 of 5. None of the four failed in TC in any block. TC's two
+  failures are 5 s timeouts of other tests (one each, block 1 and block 5) that also occur in the other arms.
+- **H4 holds only for an untouched copy.** A raw copy was never visited by autovacuum in 5 minutes (5 of 5 blocks), pending list intact. A copy that ran its own
+  `ANALYZE` was visited in 4 of 5 blocks, and the list was merged: `ANALYZE` reports dead rows, which puts `players` over the vacuum threshold. So the
+  recipe's base repairs itself shortly after its `ANALYZE` if autovacuum is on, but clones taken from it before that do not.
+- The importers' own `ANALYZE` has no effect: they run as `afldb_import`, and PostgreSQL answers `permission denied to analyze "players", skipping it`
+  (checked on a disposable database). Autovacuum did all of the statistics seen at the end of a rebuild.
+
+### 3.3 The contested point (A7)
+
+Literally applied, the registered rule finds PD worse than PB on one item: `compare.averages`, cold, timed out in 2 of 7 blocks in PD and in none in PB. R10 repeated the
+cold pass 10 times per arm: PB 98 ms (91 to 272), PD 98 ms (91 to 311), no timeouts, no round with a factor of 2. **Not confirmed.** In R10 PC was
+the only arm with timeouts (5, on five different items), at the same disk pressure. A6 and A7 were written after part of the data had been seen; a reader who does not accept them must
+take the literal result in section 4.
+
+## 4. Conclusion under the registered rule
+
+| Question | Criteria | Result |
+|---|---|---|
+| Restored copy | (1) met: name matching, and restore + step + validation at least 10 % shorter in 6 of 7 blocks. (2) met: no regression of PB or PC against PA. (3) autovacuum over 15 minutes: no (34 s at most). PD worse than the step: literally **yes** (one cold item), after A6 and R10 **no** | **Not justified as a requirement.** Literal reading without A6/A7: justified, as `ANALYZE` |
+| Test base | A test fails in TA and passes in every TC block: met (four tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
+| Which step, test base | `VACUUM (ANALYZE)` is materially better than `ANALYZE`; `ANALYZE` alone does not cure the fault | **`VACUUM (ANALYZE)`** |
+
+**Overall: justified for test bases only.** Change made: the two places in `docs/testing.md`. Nothing about production was changed; see
+[PROMOTION-PROPOSAL.md](PROMOTION-PROPOSAL.md).
+
+Limits: one host, shared and with a saturated disk at times; cold times are therefore weak evidence. P measured one dump. TA was measured with autovacuum
+off after its `ANALYZE`, so it is the state of a base cloned at once, not of a base left alone for a minute. Nothing here was measured on production
+hardware, and production's autovacuum settings and timing were not read.
