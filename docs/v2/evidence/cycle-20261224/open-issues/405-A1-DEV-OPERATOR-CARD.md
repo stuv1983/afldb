@@ -6,6 +6,17 @@ commands the current DEV release route takes, checked against `main` `4930000b`.
 authorisation for each design (ISSUE-405 A, B) and an admin sign-in window for the two saves (A7's rule applies: never
 enable admin 21 to do it).
 
+> **Update, 27 December 2026 (cycle c1227; read-only checks; still preparation only, nothing saved or activated).** Read this before
+> the table below, which is history.
+>
+> - DEV now serves `ef78be21cfed-269cml85JbJifzk4IrNIR` (Classic); `previous` is `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`. The ids change
+>   with every deployment, so read the two links again on the day.
+> - Still true: the stored selection is `classic`; `.env` has `AFLDB_TRACE_REQUESTS=on` once and no `AFLDB_SITE_DESIGN` line.
+> - `promote` and `rollback` now pass the host gate of ISSUE-428. It refuses while the host is due to reboot or to install updates within
+>   the window (90 minutes by default). Before section 4, and before the fast restore in section 5, run
+>   `node deploy/release.mjs host-gate --mode promote` (or `--mode rollback`). It only reads. If it refuses, choose another
+>   window. Do not use `--skip-host-gate` for a design switch: nothing about one is urgent.
+
 ## 0. Facts checked for this card (24 Dec 2026, read-only)
 
 | Fact | Value | Source |
