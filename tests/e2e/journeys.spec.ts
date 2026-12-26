@@ -16,13 +16,13 @@ function exactPath(path: string): RegExp {
   return new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
 }
 
-test('home → search → player', async ({ page }) => {
+test('home → search → player', async ({ page, site, isMobile }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: /Every player\. Every game\./, level: 1 }),
   ).toBeVisible();
 
-  const search = page.getByRole('combobox');
+  const search = await site.openSuggestingSearch(isMobile);
   await search.fill('pendlebury');
 
   // Autocomplete is debounced; wait for the listbox rather than a fixed delay.
@@ -33,6 +33,21 @@ test('home → search → player', async ({ page }) => {
   // The first suggestion for "pendlebury" is Scott Pendlebury, whose id this lane resolved independently.
   await expect(page).toHaveURL(exactPath(player('scottPendlebury').path));
   await expect(page.getByRole('heading', { name: 'Scott Pendlebury' })).toBeVisible();
+});
+
+// Every design's home page has its own search form; submitting it is the journey that needs no suggestion.
+// @writes: every /search answer is logged (nl_search_log), so this never runs against DEV or production.
+test('home → search form → results → player', { tag: TAGS.writes }, async ({ page, site }) => {
+  await page.goto('/');
+  const form = site.main.getByRole('search');
+  await form.locator('input[name="q"]').fill('scott pendlebury');
+  await form.getByRole('button', { name: 'Search', exact: true }).click();
+
+  await expect(page).toHaveURL((url) => url.pathname === '/search' && url.searchParams.get('q') === 'scott pendlebury');
+  await expect(page.getByRole('heading', { name: 'Search', level: 1 })).toBeVisible();
+  const { path } = player('scottPendlebury');
+  await site.main.locator(`a[href="${path}"]`).first().click();
+  await expect(page).toHaveURL(exactPath(path));
 });
 
 test('players → sort → player profile', async ({ page }) => {
@@ -47,7 +62,7 @@ test('players → sort → player profile', async ({ page }) => {
   await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/);
 });
 
-test('season → match', async ({ page }) => {
+test('season → match', async ({ page, site }) => {
   await page.goto('/seasons/1989');
   await expect(page.getByRole('heading', { name: /1989 VFL Season/ })).toBeVisible();
   // Exact: the per-round tables are headed "Ladder after Round N", and role
@@ -55,12 +70,14 @@ test('season → match', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Ladder', exact: true })).toBeVisible();
 
   // The 1989 Grand Final is the most famous match in the database. Rounds
-  // ship as collapsed <details> whose <summary> holds the round heading, so
-  // open the Grand Final section and follow its match link.
+  // are <details> whose <summary> holds the round heading: collapsed, except in
+  // Footy Record, whose programme opens on the matches. Open the Grand Final
+  // section where it ships shut and follow its match link.
   const gf = page.locator('details').filter({
     has: page.getByRole('heading', { name: 'Grand Final' }),
   });
-  await gf.locator('summary').click();
+  await expect(gf).toHaveJSProperty('open', site.facts.roundsStartOpen);
+  if (!site.facts.roundsStartOpen) await gf.locator('summary').click();
   await gf.locator('a[href^="/matches/"]').first().click();
 
   await expect(page).toHaveURL(/\/matches\/\d+/);
@@ -86,18 +103,18 @@ function playersCount(n: number): RegExp {
   return new RegExp(`(^|[^\\d,])${formatCount(n)} players\\b`);
 }
 
-test('player search state is shareable via URL', { tag: TAGS.seededOnly }, async ({ page }) => {
+test('player search state is shareable via URL', { tag: TAGS.seededOnly }, async ({ page, site }) => {
   await page.goto('/players?games_min=200&games_max=249&finals_min=16');
   // The known regression case must hold through the UI, and must survive the merge. The expected count is
   // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
   // historic production 117 is asserted in production-parity.spec.ts.
-  await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+  await expect(site.intro).toContainText(playersCount(count('playersGames200to249Finals16')));
 });
 
-test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
+test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page, site }) => {
   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
-  await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+  await expect(site.intro).toContainText(playersCount(count('playersGames200to249Finals16')));
 });
 
 test('records → category', async ({ page }) => {
@@ -126,43 +143,53 @@ test('stale slug redirects to the canonical URL', async ({ page }) => {
   expect(pendlebury.path).toBe(`/players/scott-pendlebury-${pendlebury.id}`);
 });
 
-test('unrecorded statistics render as an em dash, not zero', async ({ page }) => {
+test('unrecorded statistics render as an em dash, not zero', async ({ page, site }) => {
   // Haydn Bunton played 1931-1942, before disposals were recorded.
   await page.goto(player('haydnBunton').path);
   // The page is his (a pinned id once rendered another player here and still passed).
   await expect(page.getByRole('heading', { name: 'Haydn Bunton', level: 1 })).toBeVisible();
   const seasonTable = page.locator('table').filter({ hasText: 'Season' }).first();
-  await expect(seasonTable).toContainText('—');
+  if (site.isClassic) {
+    await expect(seasonTable).toContainText('—');
+    return;
+  }
+  // The other designs print a mark of their own ("n/r", "not rec.") with the words for a screen reader, and explain it
+  // under the table. Every one of his seasons is before 1965, so every disposals cell carries it, and none a zero.
+  const disposals = seasonTable.locator('td[data-ds-col="disposals"]');
+  expect(await disposals.count()).toBeGreaterThan(0);
+  for (const cell of await disposals.all()) {
+    await expect(cell.locator('[data-not-recorded]')).toHaveText(`${site.facts.notRecorded}not recorded`);
+  }
 });
 
-test('a mid-century career shows authoritative Brownlow votes', async ({ page }) => {
+test('a mid-century career shows authoritative Brownlow votes', async ({ page, site }) => {
   // Bob Skilton: 180 votes and three medals, which the legacy per-game
   // derivation reported as NULL.
   await page.goto(player('bobSkilton').path);
   await expect(page.getByRole('heading', { name: 'Bob Skilton', level: 1 })).toBeVisible();
-  const brownlowStat = page.locator('.stat').filter({ hasText: 'Brownlow votes' });
-  await expect(brownlowStat.locator('.value')).toHaveText('180');
-  await expect(brownlowStat.locator('.note')).toHaveText('3× medallist');
+  const brownlowStat = site.careerFigure('Brownlow votes');
+  await expect(brownlowStat.value).toHaveText('180');
+  await expect(brownlowStat.note).toHaveText('3× medallist');
 });
 
-test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, async ({ page }) => {
+test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, async ({ page, site }) => {
   // The season the data marks in_progress (2026 when this was written, loaded to 9 August with no finals; the
   // seeded base now carries 2026 complete and 2027 opened). Resolved from the database, not assumed.
   await page.goto(`/seasons/${inProgressSeason()}`);
-  const notice = page.locator('.notice').filter({ hasText: 'Season in progress' });
+  const notice = site.notice.filter({ hasText: 'Season in progress' });
   await expect(notice).toBeVisible();
   await expect(notice).toContainText('provisional');
   // No premier may be claimed while the season is still being played.
-  await expect(page.locator('.subtitle')).not.toContainText('Premiers:');
+  await expect(site.intro).not.toContainText('Premiers:');
 
   // That negative means something only if the label exists: the latest complete season (from the database) names
   // its premier in the same subtitle. Without this, a renamed label (or an opened season with no matches, as 2027
   // is on the seeded base) would let the check above pass vacuously.
   await page.goto(`/seasons/${completeSeason()}`);
-  await expect(page.locator('.subtitle')).toContainText('Premiers:');
+  await expect(site.intro).toContainText('Premiers:');
 });
 
-test('a pending Brownlow reads by season state, never as zero or as an award claim', { tag: TAGS.seededOnly }, async ({ page }) => {
+test('a pending Brownlow reads by season state, never as zero or as an award claim', { tag: TAGS.seededOnly }, async ({ page, site, isMobile }) => {
   // ISSUE-370 owner decision (2026-11-21). Max Gawn's 2026 Brownlow is pending on every seeded base. @seeded-only:
   // DEV publishes the 2026 count (his 2026 row reads 28 votes, DEV smoke 23 Dec 2026), so the pending state this
   // test needs exists only where the seeded data guarantees it.
@@ -170,14 +197,13 @@ test('a pending Brownlow reads by season state, never as zero or as an award cla
   // assumption about the base: a completed season reads "Awaiting verification", an unfinished one
   // "Not yet available". Neither may claim the medal was (or was not) awarded or that results are unloaded.
   await page.goto('/seasons/2026');
-  const unfinished = await page.locator('.notice').filter({ hasText: 'Season in progress' }).count() > 0;
+  const unfinished = await site.notice.filter({ hasText: 'Season in progress' }).count() > 0;
   const [label, note] = unfinished
     ? ['Not yet available', 'Brownlow votes for this season are published once the count has been verified.']
     : ['Awaiting verification', 'AFLDB has not yet verified and published the Brownlow results for this season.'];
 
   // Reach the player through search, so the journey does not depend on one base's player ids.
-  await page.goto('/');
-  await page.getByRole('combobox').fill('max gawn');
+  await (await site.openSuggestingSearch(isMobile)).fill('max gawn');
   const option = page.getByRole('option').filter({ hasText: 'Max Gawn' }).first();
   await expect(option).toBeVisible({ timeout: 10_000 });
   await option.click();
@@ -188,27 +214,24 @@ test('a pending Brownlow reads by season state, never as zero or as an award cla
   await expect(row2026).not.toContainText(/Not yet awarded|Results not loaded|been awarded/);
 });
 
-test('a club page names each era by the identity of the time', async ({ page }) => {
+test('a club page names each era by the identity of the time', async ({ page, site }) => {
   // Footscray's ladder history was empty until rows were resolved to the
   // identity trading that season, so its 1954 premiership had nowhere to
   // sit. Scope to the season history table: the leaders tables also have
   // a "Seasons" column and would otherwise match first.
   await page.goto('/clubs/footscray');
-  const history = page
-    .locator('section')
-    .filter({ has: page.getByRole('heading', { name: 'Season history' }) })
-    .locator('table');
+  const history = site.section('Season history').locator('table');
   await expect(history).toContainText('1954');
   await expect(history).toContainText('1925');
   // The Western Bulldogs era belongs to the other identity's page.
   await expect(history).not.toContainText('2026');
 });
 
-test('a merger is presented as a link, not a merged record', async ({ page }) => {
+test('a merger is presented as a link, not a merged record', async ({ page, site }) => {
   await page.goto('/clubs/fitzroy');
   // "counted towards" is unique to the merger notice; filtering on the
   // club name alone also matches the club's own historical note.
-  const notice = page.locator('.notice').filter({ hasText: 'counted towards' });
+  const notice = site.notice.filter({ hasText: 'counted towards' });
   await expect(notice).toContainText('Brisbane Lions');
   await expect(notice).toContainText('kept separate');
 });
@@ -273,72 +296,52 @@ test('the sitemap index resolves to segments that have URLs in them', async ({ r
   expect((await last.text()).match(/<url>/g)?.length).toBeGreaterThan(0);
 });
 
-test('match search → results → match', async ({ page }) => {
+test('match search → results → match', async ({ page, site }) => {
   await page.goto('/match-search');
   await page.getByLabel('Margin (points) maximum').fill('3');
   await page.getByLabel('Match type').selectOption('finals');
   await page.getByRole('button', { name: 'Search matches' }).click();
 
   await expect(page).toHaveURL(/margin_max=3/);
-  await expect(page.locator('.section-note')).toContainText('matches');
+  await expect(site.resultNote).toContainText('matches');
 
   await page.getByRole('row').nth(1).getByRole('link').first().click();
   await expect(page).toHaveURL(/\/matches\/\d+/);
 });
 
-test('match search describes the search it actually ran', async ({ page }) => {
+test('match search describes the search it actually ran', async ({ page, site }) => {
   // The form echoed the raw 999 while the query was capped at 400.
   await page.goto('/match-search?search=1&margin_min=999');
   await expect(page.getByLabel('Margin (points) minimum')).toHaveValue('400');
-  await expect(page.locator('.notice')).toContainText('400');
+  await expect(site.notice).toContainText('400');
 });
 
-test('match search shows every active club filter', async ({ page }) => {
+test('match search shows every active club filter', async ({ page, site }) => {
   await page.goto('/match-search?search=1&club=collingwood,carlton');
-  const note = page.locator('.section-note');
+  const note = site.resultNote;
   await expect(note).toContainText('Collingwood');
   // The second club was applied but invisible, and was lost on resubmit.
   await expect(note).toContainText('Carlton');
 });
 
-/**
- * Reaches a primary destination the way a reader on this device would:
- * from the masthead on a wide screen, and from the phone bar's "More"
- * sheet — which carries the full PRIMARY_NAV — on a narrow one. Neither
- * device is allowed to have a destination the other cannot reach
- * (AFLDB-ISSUE-147).
- */
-async function reachPrimary(
-  page: import('@playwright/test').Page,
-  isMobile: boolean | undefined,
-  name: string,
-) {
-  if (isMobile) {
-    await page.getByRole('button', { name: 'More' }).click();
-    await page.getByRole('dialog', { name: 'All sections' })
-      .getByRole('link', { name, exact: true }).click();
-  } else {
-    await page.getByRole('navigation', { name: 'Primary' })
-      .getByRole('link', { name, exact: true }).click();
-  }
-}
-
-test('match search is no longer in primary navigation, but is reachable from the home browse grid (AFLDB-ISSUE-172)', async ({ page, isMobile }) => {
+test('match search is no longer in primary navigation, but is reachable from the home browse grid (AFLDB-ISSUE-172)', async ({ page, site, isMobile }) => {
   await page.goto('/');
 
   if (isMobile) {
-    await page.getByRole('button', { name: 'More' }).click();
-    const sheet = page.getByRole('dialog', { name: 'All sections' });
+    const sheet = await site.openMenu();
+    await expect(sheet.getByRole('link', { name: site.label('Clubs'), exact: true })).toBeVisible();
     await expect(sheet.getByRole('link', { name: 'Match Search', exact: true })).toHaveCount(0);
     await page.keyboard.press('Escape');
   } else {
-    await expect(
-      page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Match Search', exact: true }),
-    ).toHaveCount(0);
+    const nav = await site.revealWideNav();
+    await expect(nav.getByRole('link', { name: site.label('Clubs'), exact: true })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Match Search', exact: true })).toHaveCount(0);
+    if (site.facts.wideMore.length > 0) await page.keyboard.press('Escape');
   }
 
   // The route and its home-page "Browse the record" tile are unchanged.
-  const browseGrid = page.getByRole('navigation', { name: 'Browse' });
+  // Inside <main>: Stats Desk's section rail is a navigation named "Browse" too.
+  const browseGrid = site.main.getByRole('navigation', { name: 'Browse', exact: true });
   await browseGrid.scrollIntoViewIfNeeded();
   const matchSearchTile = browseGrid.locator('a[href="/match-search"]');
   await expect(matchSearchTile).toBeVisible();
@@ -346,24 +349,24 @@ test('match search is no longer in primary navigation, but is reachable from the
   await expect(page).toHaveURL(/\/match-search/);
 });
 
-test('venues is reachable from the primary navigation', async ({ page, isMobile }) => {
+test('venues is reachable from the primary navigation', async ({ page, site, isMobile }) => {
   await page.goto('/');
-  await reachPrimary(page, isMobile, 'Venues');
+  await site.reach('Venues', isMobile);
   await expect(page).toHaveURL(/\/venues/);
 });
 
-test('clubs is reachable from the primary navigation', async ({ page, isMobile }) => {
+test('clubs is reachable from the primary navigation', async ({ page, site, isMobile }) => {
   // The AFLDB-ISSUE-147 regression: Clubs had no path in the phone nav.
   await page.goto('/');
-  await reachPrimary(page, isMobile, 'Clubs');
+  await site.reach('Clubs', isMobile);
   await expect(page).toHaveURL(/\/clubs$/);
 });
 
-test('the AFLW landing is reachable from site navigation', async ({ page, isMobile }) => {
+test('the AFLW landing is reachable from site navigation', async ({ page, site, isMobile }) => {
   // Start on a static route so this UI-only check does not depend on the database.
   await page.goto('/not-a-real-page');
 
-  await reachPrimary(page, isMobile, 'AFLW');
+  await site.reach('AFLW', isMobile);
 
   await expect(page).toHaveURL(/\/aflw$/);
   await expect(
@@ -390,44 +393,46 @@ test('a home win is not described as a defeat', { tag: TAGS.seededOnly }, async 
   await expect(description).toHaveAttribute('content', /Adelaide 103 defeated St Kilda 102/);
 });
 
-test('a shared Brownlow names every winner', async ({ page }) => {
+test('a shared Brownlow names every winner', async ({ page, site }) => {
   // 2003 was shared by Buckley, Goodes and Ricciuto; the summary named
   // only whichever one sorted first.
   await page.goto('/brownlow/2003');
-  const subtitle = page.locator('.subtitle').first();
+  const subtitle = site.intro.first();
   await expect(subtitle).toContainText('Shared by');
   await expect(subtitle).toContainText('Nathan Buckley');
   await expect(subtitle).toContainText('Adam Goodes');
   await expect(subtitle).toContainText('Mark Ricciuto');
 });
 
-test('a merged club is discoverable from the index and names its successor', async ({ page }) => {
+test('a merged club is discoverable from the index and names its successor', async ({ page, site }) => {
   // AFLDB-ISSUE-172 removed the clubs index filters (its "Outcome" filter included): /clubs is a plain browse
   // of cards, and the merger's destination is spelled out on the club's own page rather than on the card.
   await page.goto('/clubs');
-  const fitzroy = page.getByRole('link', { name: /^Fitzroy\b/ }).first();
+  const fitzroy = site.main.getByRole('link', { name: site.facts.clubEntry('Fitzroy') }).first();
   await expect(fitzroy).toBeVisible();
 
   await fitzroy.click();
   await expect(page).toHaveURL(/\/clubs\/fitzroy$/);
   // "counted towards" is unique to the merger notice; it must still name
   // where Fitzroy's record went.
-  const notice = page.locator('.notice').filter({ hasText: 'counted towards' });
+  const notice = site.notice.filter({ hasText: 'counted towards' });
   await expect(notice).toContainText('Brisbane Lions');
 
   // University folded with no successor: its page must not present it as a merger.
   await page.goto('/clubs/university');
   await expect(page.getByRole('heading', { name: 'University', level: 1 })).toBeVisible();
-  await expect(page.locator('.notice').filter({ hasText: 'counted towards' })).toHaveCount(0);
+  // "left the competition" is how a fold with no successor is stated: the notices are there, the merger's is not.
+  await expect(site.notice.filter({ hasText: 'left the competition' })).toHaveCount(1);
+  await expect(site.notice.filter({ hasText: 'counted towards' })).toHaveCount(0);
 });
 
-test('a page past the last one lands on a page that exists', async ({ page }) => {
+test('a page past the last one lands on a page that exists', async ({ page, site }) => {
   await page.goto('/players?page=999');
   // Previously reported "0 players" while claiming the full total in the
   // same view. A formatted, non-zero total keeps that regression caught
   // without pinning the count to a moving dev-database datum.
   await expect(page).toHaveURL(/page=\d+/);
-  await expect(page.locator('.subtitle')).toContainText(/\b[1-9]\d{0,2}(?:,\d{3})+ players\b/);
+  await expect(site.intro).toContainText(/\b[1-9]\d{0,2}(?:,\d{3})+ players\b/);
   await expect(page.getByRole('row').nth(1)).toBeVisible();
 });
 
@@ -497,7 +502,7 @@ test('a club page seeds a comparison with that club', async ({ page }) => {
   await expect(page.getByLabel('Second club')).toHaveValue('');
 });
 
-test('a rivalry renders every section of the comparison', async ({ page }) => {
+test('a rivalry renders every section of the comparison', async ({ page, site }) => {
   await page.goto('/clubs/compare?club1=adelaide&club2=brisbane-lions');
 
   await expect(
@@ -531,10 +536,9 @@ test('a rivalry renders every section of the comparison', async ({ page }) => {
   // Brownlow → Match history. Every top-level section renders its name as
   // an <h2> (the hero's is "Head-to-head"; the era explorer is a <nav>,
   // not a heading), so the document's own <h2> order is the direct proof
-  // of layout, independent of which disclosures happen to be open.
-  const h2Order = await page.evaluate(
-    () => Array.from(document.querySelectorAll('h2')).map((h) => h.textContent?.trim()),
-  );
+  // of layout, independent of which disclosures happen to be open. Only the
+  // page's own headings: Stats Desk's compare tray, beside <main>, has one too.
+  const h2Order = (await site.main.locator('h2').allTextContents()).map((h) => h.trim());
   expect(h2Order).toEqual([
     'Head-to-head',
     'Rivalry records',
@@ -609,7 +613,8 @@ test('the match filter and the history page are shareable state', async ({ page 
   await history.locator('summary').click();
   await history.getByRole('link', { name: 'Next →' }).click();
 
-  await expect(page).toHaveURL(/page=2/);
+  // A client navigation: the URL changes once the next page's payload has arrived (COMPARE_NAVIGATION_MS).
+  await expect(page).toHaveURL(/page=2/, { timeout: COMPARE_NAVIGATION_MS });
   await expect(page).toHaveURL(/club1=carlton&club2=collingwood/);
   await expect(page.getByText(/Page 2 of/).first()).toBeVisible();
 });
@@ -621,8 +626,8 @@ test('the match filter and the history page are shareable state', async ({ page 
  * to this stage (its own exit note); FR-3 then reordered the page around
  * it. This is that deferred pass, against the finished FR-3 layout.
  */
-/** Bound for an era-chip client navigation on /clubs/compare (inside the 30 s test timeout). */
-const ERA_NAVIGATION_MS = 15_000;
+/** Bound for a client navigation within /clubs/compare: an era chip or a history page (inside the 30 s test timeout). */
+const COMPARE_NAVIGATION_MS = 15_000;
 
 test('the era explorer narrows rivalry records and match history, resets pagination, and is shareable', async ({ page }) => {
   // Carlton/Collingwood long-history decade witness recorded in the
@@ -640,7 +645,7 @@ test('the era explorer narrows rivalry records and match history, resets paginat
   // A client navigation: the URL changes only once the era's server payload (every rivalry section, re-queried)
   // has arrived, which on a loaded host has taken longer than the 5 s default (stream V 23 Dec, stream E 23 Dec (b)).
   // The bound is the navigation's, not the assertion's: what must hold once it lands is unchanged.
-  await expect(page).toHaveURL(/era=1990/, { timeout: ERA_NAVIGATION_MS });
+  await expect(page).toHaveURL(/era=1990/, { timeout: COMPARE_NAVIGATION_MS });
   await expect(page).not.toHaveURL(/page=/);
   await expect(eraNav.getByRole('link', { name: /^1990s/ }))
     .toHaveAttribute('aria-current', 'true');
@@ -688,7 +693,7 @@ test('the era explorer narrows rivalry records and match history, resets paginat
 
   // Choosing "All time" again clears the era from the URL and the chips.
   await eraNav.getByRole('link', { name: 'All time', exact: true }).click();
-  await expect(page).not.toHaveURL(/era=/, { timeout: ERA_NAVIGATION_MS });
+  await expect(page).not.toHaveURL(/era=/, { timeout: COMPARE_NAVIGATION_MS });
 });
 
 test('era and match type combine, and both are shareable together', async ({ page }) => {
@@ -860,7 +865,7 @@ test('coaches → a coach who also played → coach profile, then his playing ca
   await expect(page.getByRole('link', { name: /Compare with another coach/ })).toHaveCount(0);
 });
 
-test('the Coaches table expands to fill the viewport, keeps its sort, and restores focus on close (AFLDB-ISSUE-172)', async ({ page }) => {
+test('the Coaches table expands to fill the viewport, keeps its sort, and restores focus on close (AFLDB-ISSUE-172)', async ({ page, site, isMobile }) => {
   // Compares individual cell values rather than a row's serialized text:
   // innerText() inserts layout-driven whitespace between <td>s that
   // toHaveText()'s normalization does not reproduce, which is a mismatch
@@ -874,6 +879,26 @@ test('the Coaches table expands to fill the viewport, keeps its sort, and restor
   await page.goto('/coaches');
   const table = page.locator('#coaches');
   await expect(table.getByRole('heading', { name: 'Coaches' })).toBeVisible();
+
+  if (!site.isClassic) {
+    // Expanding and re-sorting do not exist in the other designs, by decision: ISSUE-388 P3 (execution plan, the
+    // "Reuse" table) replaces both client components with the design's own scroll region, and prints the order Classic
+    // opens in. So what a reader needs of this table is asserted instead: that order, the whole table reachable from the
+    // keyboard inside its own region, and no control that promises what is not there.
+    await expect(table.getByRole('button')).toHaveCount(0);
+    const names = await table.locator('tbody [data-ds-col="name"], tbody th[scope="row"]').allInnerTexts();
+    expect(names.length).toBeGreaterThan(300);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en-AU')));
+
+    const region = table.getByRole('region', { name: 'Coaches' });
+    await region.focus();
+    await expect(region).toBeFocused();
+    const last = table.getByRole('row').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    return;
+  }
 
   // Sort by name before expanding, so the same in-memory SortableTable
   // state can be checked to have survived the toggle below.

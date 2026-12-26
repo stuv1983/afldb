@@ -1,3 +1,4 @@
+import type { SiteDesign } from './design';
 import type { E2eLane } from './lane';
 
 /**
@@ -70,6 +71,8 @@ export type ResolvedPlayer = { id: number; slug: string; path: string };
 
 export type ResolvedFixtures = {
   lane: E2eLane;
+  /** The site design the server under test renders, read from its home page (support/design.ts). */
+  design: SiteDesign;
   players: Partial<Record<PlayerKey, ResolvedPlayer>>;
   matches: Partial<Record<MatchKey, number>>;
   counts: Partial<Record<CountKey, number>>;
@@ -115,6 +118,10 @@ export function count(key: CountKey): number {
     throw new Error(`Fixture count "${key}" has no oracle in the ${fixtures().lane} lane (tag the test ${'@seeded-only'}).`);
   }
   return found;
+}
+
+export function siteDesign(): SiteDesign {
+  return fixtures().design;
 }
 
 export function inProgressSeason(): number {
