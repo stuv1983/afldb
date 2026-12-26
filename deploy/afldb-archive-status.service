@@ -1,0 +1,41 @@
+[Unit]
+Description=AFLDB archive disk: health check and alarm (ISSUE-352)
+Documentation=https://github.com/stuv1983/afldb/blob/main/docs/runbooks/backup-archive-disk.md
+
+# PREPARED, NOT INSTALLED (docs/runbooks/backup-archive-disk.md). Runs twice a day and after every failed operation. It mails
+# through the archive account's own copy of the alarm sender; a unit that fails with exit 4 could not deliver the alarm.
+[Service]
+Type=oneshot
+User=afldb-archive
+Group=afldb-archive
+ExecStart=/usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf status --alarm /usr/local/lib/afldb-archive/alarm-email.sh
+SuccessExitStatus=10
+TimeoutStartSec=10min
+
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/ssh -/etc/sudoers.d -/var/lib/postgresql -/var/lib/docker -/mnt/media -/mnt/backup
+
+StateDirectory=afldb-archive
+StateDirectoryMode=0755
+UMask=0077
+ProtectSystem=strict
+# Read-only here, but the same view of the mount point as the operations have.
+ReadWritePaths=-/mnt/afldb-archive
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+DevicePolicy=closed
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

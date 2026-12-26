@@ -1,0 +1,57 @@
+# AFLDB archive disk (AFLDB-ISSUE-352): configuration template. NOT INSTALLED by this repository.
+# Install as /etc/afldb-archive/archive.conf, root:root 0644 (docs/runbooks/backup-archive-disk.md). It holds no secret.
+# Every <...> must be replaced: the program refuses a value it does not understand and any setting it does not know.
+
+[archive]
+# Which dumps: <database>-YYYYMMDD-HHMMSS.dump with a .sha256 sidecar and the pull's .verified- marker. Read only.
+database = afldb_prod
+source_dir = /mnt/ssd/afldb-offhost-prod
+
+# Where: one directory on one filesystem. While the disk is unplugged the mount point must be root:root 0555.
+mount_point = /mnt/afldb-archive
+managed_dir = afldb-archive
+fstype = ext4
+# Optional, comma separated: further paths whose disk must never be the archive disk. /, source_dir, state_dir and work_dir
+# are always checked.
+forbid_devices_of =
+
+# Local state (also status.json for monitoring) and the workspace of the restore check.
+state_dir = /var/lib/afldb-archive
+work_dir = /var/lib/afldb-archive/work
+pg_bindir = /usr/lib/postgresql/16/bin
+restore_checks = /etc/afldb-archive/restore-checks.json
+
+# gpg = each dump is encrypted to the owner's PUBLIC key before it reaches the disk; the private key is never on this host.
+# none = dumps, which hold password hashes and audit history, are readable by whoever holds the disk.
+encryption = gpg
+gpg_key_file = /etc/afldb-archive/archive-public-key.asc
+gpg_fingerprint = <40 hexadecimal digits>
+
+# Free space that must remain on the disk after a copy, and in work_dir during a restore check.
+reserve_gib = 50
+work_reserve_gib = 10
+
+# Retention: the last dump of each of the newest N days, ISO weeks and months that have one (Melbourne dates).
+keep_daily = 30
+keep_weekly = 12
+keep_monthly = 12
+# More deletions than this in one run (plus one per day the disk was away) set a hold instead.
+max_delete_per_run = 7
+
+# Alarm limits.
+max_source_age_hours = 30
+max_archive_age_hours = 30
+max_verify_age_hours = 216
+max_restore_age_hours = 216
+max_decrypt_age_days = 100
+max_disk_gap_days = 45
+max_absence_days = 14
+
+# One section per disk; a rotated pair has two. serial is optional and tells a cloned filesystem from the real disk.
+[disk:a]
+uuid = <filesystem UUID, from the runbook>
+serial = <ID_SERIAL_SHORT, from the runbook>
+
+# [disk:b]
+# uuid = <filesystem UUID>
+# serial = <ID_SERIAL_SHORT>

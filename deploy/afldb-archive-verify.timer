@@ -1,0 +1,13 @@
+[Unit]
+Description=AFLDB archive disk: weekly re-hash of every dump (ISSUE-352)
+
+[Timer]
+# PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne). Operations wait for each other (--wait).
+OnCalendar=Sat *-*-* 07:10
+AccuracySec=1min
+# A time missed while the host was off runs once after the next boot.
+Persistent=true
+Unit=afldb-archive@verify.service
+
+[Install]
+WantedBy=timers.target

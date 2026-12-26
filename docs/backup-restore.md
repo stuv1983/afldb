@@ -157,6 +157,14 @@ per-operation dumps kept as before. Copies are encrypted at rest by the destinat
 quarantine of a corrupted dump, no-op second pull): see the evidence README. Not rehearsed: the SSH transport itself
 (`rsync` over a forced-command key) and any object store.
 
+## 4a. Archive disk (prepared, not installed)
+
+`tools/maintenance/archive/afldb_archive.py` copies the dumps that the off-host pull has verified to a dedicated USB disk: encrypted to
+the owner's public key, read back, with 30 daily, 12 weekly and 12 monthly copies, a weekly re-read and a weekly restore check. It is an
+addition: the pull (§4) and the production schedule (§3) are unchanged and **stay the backup in force** until every acceptance line in
+section 6 of [the runbook](runbooks/backup-archive-disk.md) is true. It does not protect against root on its host, except for a
+disk that is unplugged, and it satisfies no production release gate.
+
 ## 5. What is not backed up
 
 | Item | Why | Recovery |

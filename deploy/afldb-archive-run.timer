@@ -1,0 +1,13 @@
+[Unit]
+Description=AFLDB archive disk: nightly copy (ISSUE-352)
+
+[Timer]
+# PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne). After the 03:10 off-host pull.
+OnCalendar=*-*-* 04:10
+AccuracySec=1min
+# A time missed while the host was off runs once after the next boot.
+Persistent=true
+Unit=afldb-archive@run.service
+
+[Install]
+WantedBy=timers.target

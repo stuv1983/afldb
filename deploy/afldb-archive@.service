@@ -1,0 +1,52 @@
+[Unit]
+Description=AFLDB archive disk: %i (ISSUE-352)
+Documentation=https://github.com/stuv1983/afldb/blob/main/docs/runbooks/backup-archive-disk.md
+# Only ordering, no RequiresMountsFor=: a missing disk must fail INSIDE the program, which alarms. A failed dependency does not
+# start OnFailure=.
+After=local-fs.target mnt-afldb\x2darchive.mount
+OnFailure=afldb-archive-status.service
+
+# PREPARED, NOT INSTALLED (docs/runbooks/backup-archive-disk.md). For the off-host copy host, not for production.
+# Instances: run, verify, restore-check.
+[Service]
+Type=oneshot
+User=afldb-archive
+Group=afldb-archive
+ExecStart=/usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf --wait 1800 %i
+# 10: the disk is away inside a declared absence. Nothing else counts as success.
+SuccessExitStatus=10
+TimeoutStartSec=6h
+Nice=10
+IOSchedulingClass=idle
+
+# The pull directory is 0700 of another account and the pull resets that mode every night, so group or ACL access cannot last.
+# This capability reads past file modes and grants no write. It would also read other people's files, hence InaccessiblePaths=.
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/ssh -/etc/sudoers.d -/var/lib/postgresql -/var/lib/docker -/mnt/media -/mnt/backup
+
+StateDirectory=afldb-archive afldb-archive/work
+StateDirectoryMode=0755
+UMask=0077
+ProtectSystem=strict
+# With the disk absent this is a bind of the empty directory on the OS disk. The program recognises that and refuses.
+ReadWritePaths=-/mnt/afldb-archive
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+# Not PrivateDevices=yes: it hides /dev/disk/by-uuid, by which the disk is identified. No device node can be opened:
+DevicePolicy=closed
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

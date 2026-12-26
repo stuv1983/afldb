@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""AFLDB-ISSUE-352: does the harness notice when a protection is removed?
+
+    mutants.py [--jobs N]      Linux, not root. Exit 0 only when every mutant is caught.
+
+Each mutant is a copy of afldb_archive.py with one protection taken out; harness.py must fail on it. A mutant that survives is a
+protection nobody tests. The unchanged program must pass first. Not part of `npm test`.
+"""
+import concurrent.futures
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(HERE, '../../tools/maintenance/archive/afldb_archive.py')
+MUTANTS = [
+    # A failed run reports success
+    ('exit code of a failure', "code, lines = error.code, [f'FAILED", "code, lines = OK, [f'FAILED"),
+    ('problems of a run ignored', "            raise ArchiveError(problems[0][0], f'{len(problems)}", "            log(f'{len(problems)}"),
+    ('failure not recorded', "'result': result, 'ended'", "'result': 'ok', 'ended'"),
+    ('attempt recorded as ok at the start', "'result': 'running'}", "'result': 'ok'}"),
+    ('interrupted run not reported', "elif attempt.get('result') == 'running' and not running:", 'elif False:'),
+    ('failed run not reported', "if attempt.get('result') == 'failed':", 'if False:'),
+    ('failed alarm not reported', '        return ALARM_FAILED\n', '        return OK\n'),
+    # An absent or wrong disk is written to
+    ('bind of a directory accepted', "if not mounted or mounted[-1]['root'] != '/':", 'if not mounted:'),
+    ('unmounted directory accepted', "        if not mounted or mounted[-1]['root'] != '/':",
+     "        mounted = mounted or [{'root': '/', 'dev': os.stat(cfg.mount_point).st_dev, 'fstype': cfg.fstype}]\n        if False:"),
+    ('writable mount point accepted', 'if os.access(self.cfg.mount_point, os.W_OK):', 'if False:'),
+    ('UUID not checked', 'if len(names) != 1:', 'names = names or [*cfg.disks]\n        if False:'),
+    ('serial not checked', 'if serial and list(ours.values()) != [serial]:', 'if False:'),
+    ('filesystem type not checked', "if mount['fstype'] != cfg.fstype:", 'if False:'),
+    ('marker not checked', 'if marker != expected:', 'if False:'),
+    ('same device accepted', 'if other == self.dev or set(ours)', 'if set(ours)'),
+    ('same physical disk accepted', 'if other == self.dev or set(ours) & set(probe.physical_disks(other)):', 'if other == self.dev:'),
+    ('read-only not checked', 'f_flag & os.ST_RDONLY:', 'f_flag & 0:'),
+    ('disk not rechecked', '        if not same:\n', '        if False:\n'),
+    ('space not checked', 'if disk.free() < need:', 'if False:'),
+    ('symbolic links followed', 'os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent', 'os.O_RDONLY | os.O_DIRECTORY, dir_fd=parent'),
+    ('undeclared absence is normal', '            if self.absence():\n', '            if True:\n'),
+    ('absence never ends', "<= now() < min(a['until'], limit)", '<= now()'),
+    ('wrong disk of the pair not reported', 'if due in cfg.disks and due != disk.name:', 'if False:'),
+    ('both disks connected not reported', 'if len(connected) > 1:', 'if False:'),
+    ('old backups on a returned disk not reported', "stamp_epoch(on_disk) if stored_name(cfg, on_disk) else None", 'now()'),
+    # An invalid backup becomes the latest verified one
+    ('source checksum ignored', 'if source_sha != expected:', 'if False:'),
+    ('dump not read', '                tables = table_data_entries(self.cfg, src, SOURCE_INVALID)', '                tables = 1'),
+    ('no read-back', 'if (back_sha, back_bytes) != (stored_sha, stored_bytes):', 'if False:'),
+    ('newest dump not re-read', 'while entries and max(entries) not in fresh and not self.intact(disk, entries[max(entries)]):', 'while False:'),
+    ('verify finds nothing', 'if not self.intact(disk, entries[name]):', 'if False:'),
+    ('size not compared', ".st_size != r['stored_bytes']:", '.st_size < 0:'),
+    ('dump without receipt counts', "if stored_name(self.cfg, name) and f'{name}.json' not in receipts:", 'if False:'),
+    ('future dump accepted', 'if epoch is None or epoch > now() + 3600:', 'if False:'),
+    ('changed source accepted', "if sources[name] != entries[name]['source_sha256']:", 'if False:'),
+    ('unverified source accepted', " or f'.verified-{name}' not in names", ''),
+    ('stale source accepted', 'if self.source_age_hours(sources) > self.cfg.max_source_age_hours:', 'if False:'),
+    ('empty archive verifies', "        if not entries:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive", "        if False:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive"),
+    # Something is deleted that must stay
+    ('retention after a problem', '        elif not problems:\n', '        else:\n'),
+    ('hold ignored', '        if held:\n            problems', '        if False:\n            problems'),
+    ('no limit on deletions', 'if len(delete) > self.cfg.max_delete_per_run', 'if len(delete) > 10**9 + self.cfg.max_delete_per_run'),
+    ('no allowance for a returning disk', ' + max(0, now() - seen) // 86400', ''),
+    ('pointers not protected', " | {max(names)} | {disk.pointer(p).get('name') for p in (LATEST, RESTORED)}", ''),
+    ('weeks and months not kept', '        keep.update(last[p] for p in sorted(last)[len(last) - min(count, len(last)):])\n',
+     '        keep.update(last[p] for p in sorted(last)[len(last) - min(count, len(last)):])\n        break\n'),
+    ('unexpected objects ignored', '        if extra:\n', '        if False:\n'),
+    ('links deleted', "        if not stat.S_ISREG(st.st_mode) or st.st_uid != os.geteuid() or st.st_nlink != 1 or st.st_dev != self.dev:\n", '        if False:\n'),
+    ('interrupted deletion not settled', "if name.endswith('.deleting'):  # an", 'if False:  # an'),
+    ('temporary files left', '                if TEMP_RE.fullmatch(name):\n                    self.own_file', '                if TEMP_RE.fullmatch(name):\n                    continue\n                    self.own_file'),
+    ('no lock', 'fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)', 'pass'),
+    # Encryption
+    ('missing key means plaintext', "        raise ArchiveError(NO_KEY, 'the encryption key file is missing; nothing is written unencrypted')",
+     "        cfg.encryption = 'none'\n        return"),
+    ('fingerprint not checked', "if kinds.count('pub') != 1 or first != cfg.gpg_fingerprint:", 'if False:'),
+    ('secret key accepted', "if 'sec' in kinds or 'ssb' in kinds:", 'if False:'),
+    ('gpg failure ignored', 'if code != 0 or failure:', 'if False:'),
+    ('any decryption result accepted', "if sha.lower() != entries[name]['source_sha256']:", 'if False:'),
+]
+
+
+def harness(path):
+    p = subprocess.run([sys.executable, f'{HERE}/harness.py'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+    return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', p.stdout, re.M)
+
+
+def main():
+    jobs = int(sys.argv[2]) if sys.argv[1:2] == ['--jobs'] else 4
+    with open(TOOL, encoding='utf-8') as f:
+        source = f.read()
+    if harness(os.path.abspath(TOOL)) != (0, []):
+        sys.exit('the unchanged program does not pass its harness')
+    survived = 0
+    with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        def run(item):
+            number, (_, old, new) = item
+            if source.count(old) != 1:
+                return None, [f'the text to change occurs {source.count(old)} times']
+            path = f'{tmp}/m{number}.py'
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(source.replace(old, new))
+            return harness(path)
+        for (name, *_), (code, tests) in zip(MUTANTS, pool.map(run, enumerate(MUTANTS))):
+            caught = code == 1 and tests
+            survived += not caught
+            print(f'{"caught  " if caught else "SURVIVED"} {name}: {", ".join(sorted(set(tests)))}', flush=True)
+    print(f'{len(MUTANTS) - survived} of {len(MUTANTS)} mutants caught')
+    return 1 if survived else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
