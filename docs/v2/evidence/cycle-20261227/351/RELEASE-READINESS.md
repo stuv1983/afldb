@@ -83,21 +83,28 @@ Items 3 and part of 4 are prepared for review only, on a separate branch: sectio
 
 ## 4. The options, and what each means for the release
 
-Facts and costs are from stream backup-arch, `docs/v2/evidence/cycle-20261227/backup/ARCHITECTURE.md` (branch `claude/c1227-backup-arch`, read at `a318dbc6`). Its options A, D, E, F1, CC-1 and CC-2 are used here under the same names.
+Facts and costs are from stream backup-arch, `docs/v2/evidence/cycle-20261227/backup/ARCHITECTURE.md` (branch `claude/c1227-backup-arch-b`, read at `02edd2cc`; its second review was still open then). Its option names are used here.
+Its recommendation is **one 1 TB disk, plus one copy that streamanator cannot change: F1 first, else E, else D.** That recommendation is about recovery. The table below is about the release.
 
 ### 4.1 Comparison
 
 | Option | What G0 still needs | After the disk is installed | Who must decide | Verdict for the release |
 |---|---|---|---|---|
-| **A or D**: one or two disks on streamanator | everything: rows 1 to 6 stay open | **never opens the gate** | purchase only (ISSUE-352) | recovery only. D (two disks, one unplugged) survives a compromise of the server; A does not |
-| **F1**: a second computer the owner owns | rows 2 to 6 as written | the disk is not needed. Its own disk needs under 10 GB free | owner: name the machine (OD-1, D-R2); a second reader | **recommended.** No fee, no rule change, no provider reply |
-| VPS | rows 2 to 6 as written | not related | owner: purchase, and the Q2 basis | meets the rules; not the default any more. The fallback if no computer exists |
-| E with **CC-1**: a locked cloud bucket | a new, not yet written, verifier class; Astra; the owner's signature | not related | owner: new account and new rule | possible. Costs more work than F1 and a new kind of evidence |
-| **CC-2**: streamanator accepted for one sitting | rows 3, 4 and 6 on streamanator, plus section 3.3 | the disk is not used by the gate; an unplugged copy of that day's dump was a condition of the 22 Dec text | owner: the signed decision in [D-R2-OPTIONS](../../overnight-20261222/351/D-R2-OPTIONS.md) section 8 | **not recommended.** It gives up independence and is **not faster** than F1 |
+| **A**: one disk on streamanator | everything: rows 1 to 6 stay open | **never opens the gate** | purchase only (ISSUE-352) | recovery only |
+| **F1**: A, plus a second computer the owner owns that pulls from production itself | rows 2 to 6 as written | the disk is not needed: the computer uses under 10 GB of its own. **X is the day that computer is ready to build** | owner: name the machine (OD-1, D-R2); a second reader | **recommended.** No fee, no rule change, no provider reply. The same machine also gives the recovery copy |
+| **E**: A, plus an immutable bucket | everything, **unless the contract is changed (CC-1)** | never opens the gate by itself | owner: provider account; for the gate, a new rule | recovery: second choice. Release: see CC-1 |
+| **D**: two disks, one unplugged | everything | **never opens the gate** | purchase, and a monthly swap with a check on another computer | recovery only, third choice |
+| VPS | rows 2 to 6 as written | not related | owner: purchase, and the Q2 basis | meets the rules; no longer the default. The fallback with the least new work if no computer exists |
+| **CC-1**: a locked bucket object as the receipt (needs E) | rows 3 and 6; an upload step and a verifier class, neither of which exists; Astra; the owner's signature | not related | owner: the new rule in ARCHITECTURE section 5, and a new account | possible, slower than F1 or a VPS. Loses Q1 to Q7 as evidence and puts the trust in the provider and the workstation |
+| **CC-2**: streamanator accepted for one sitting | rows 3, 4 and 6 on streamanator, plus section 3.3. **First: `arm` out of `sudo`, `docker`, `lxd` and `adm`, and an unplugged copy of the sitting day's dump** | the gate does not read the disk; it could hold that unplugged copy | owner: the signed decision in [D-R2-OPTIONS](../../overnight-20261222/351/D-R2-OPTIONS.md) section 8. Two gate uses, not after 31 January 2027 | **not recommended.** It gives up independence, the owner has said the risk is not accepted, and it is **not faster** than F1 |
 
 ### 4.2 Time
 
-The gate never waits for a disk. It waits for an endpoint, two production sessions, one night and two reviews. **CC-2 saves only the build of one machine and adds a script change with its own review**, so it has no time advantage.
+The gate never waits for a disk. It waits for an endpoint, two production sessions, one night and two reviews.
+
+* **F1 and a VPS** follow section 5 as it stands. A VPS adds the provider's reply on Q2.
+* **CC-2** saves the build of one machine, but adds the changes to `arm`'s groups, a script change and its review by Astra. No time advantage.
+* **CC-1** adds the upload step, a new verifier class, their tests and reviews. Nothing of it is written, so no time can be given.
 
 ### 4.3 Which decision signs what
 
@@ -115,7 +122,10 @@ The gate never waits for a disk. It waits for an endpoint, two production sessio
 - [ ] On and awake at 03:10 every night: sleep off, automatic restart after a power cut on, automatic reboot outside 02:30–04:00.
 - [ ] The owner can sit at it: keyboard and screen for the root console and the paper fingerprint.
 - [ ] Production's firewall admits the home's public address. If that address changes, the pull stops and alarms. **streamanator uses the same address today, likely; not checked here.**
+- [ ] Keeps a longer history than the pull's 30 files, by the 30 daily, 12 weekly, 12 monthly rule (ARCHITECTURE section 2): otherwise bad new dumps would push the good ones out in about 26 days. This is for recovery, not for the gate.
 - [ ] Then parts C to L of the 24 December checklist, unchanged, reading "provider account" lines as not applicable.
+
+**The endpoint scripts and runbooks were written and rehearsed for a VPS; nobody has tried them on a home computer.** Allow a day for surprises.
 
 What F1 does not give: it stands in the same house as streamanator, so one fire or theft can take both. Q1 to Q7 allow that. Production's own copies are elsewhere.
 
@@ -150,7 +160,7 @@ Public holidays in Victoria: Mon 28 Dec, Fri 1 Jan, Tue 26 Jan. No one is assume
 
 ## 7. The prepared verifier change (review only)
 
-Branch `claude/c1227-351-verifier-proposal`, `docs/v2/evidence/cycle-20261227/351-verifier/`: two patches for option CC-2 with their tests. **It must never be merged into the verifier without the owner's explicit approval.** The branch changes no live
+Branch `claude/c1227-351-verifier-proposal`, `docs/v2/evidence/cycle-20261227/351-verifier/`: two patches for option CC-2 with their tests. No code was prepared for CC-1: it depends on a provider's interface that cannot be tested without an account. **It must never be merged into the verifier without the owner's explicit approval.** The branch changes no live
 script: the patches are applied only to a scratch copy inside the tests. Without a signed acceptance file, streamanator is still refused, exactly as today. **This exists so that the owner can see what the alternative really is, not because it is recommended.**
 
 ## 8. B21, B22, migration 119, rollback and sequence
@@ -165,7 +175,7 @@ script: the patches are applied only to a scratch copy inside the tests. Without
 
 | Decision | Options | Recommendation | If deferred |
 |---|---|---|---|
-| **OD-1 with D-R2**: which endpoint | (1) a computer you own; (2) a VPS; (3) CC-1; (4) CC-2 | **(1) if you have one.** If not, (2) meets the rules with the least new work | no release date can exist |
+| **OD-1 with D-R2**: which endpoint | (1) a computer you own (F1); (2) a VPS; (3) CC-1; (4) CC-2 | **(1) if you have one.** If not, (2) is the only other option that meets the rules as written; (3) and (4) change them | no release date can exist |
 | **OD-6** Astra | send part 1 now; or everything later | send part 1 on the first business day after this branch is merged | findings arrive late, when they cost most |
 | **OD-12** migration 119 | accept with a required follow-up; or decline and replace the candidate | accept with the follow-up | no approval, tag or sitting |
 | **OD-3, OD-4** production Phases 0–4 | approve named days; or not | approve; try the root console and the read-only reboot check early | the endpoint cannot receive its first night |
