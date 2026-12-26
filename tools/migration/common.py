@@ -882,22 +882,10 @@ def scalar(conn: psycopg.Connection, sql: str, params: Sequence[Any] = ()) -> An
         return row[0] if row else None
 
 
-def analyze(conn: psycopg.Connection, *tables: str) -> None:
-    """ANALYZE after bulk load so the planner has real statistics.
-
-    ANALYZE runs outside a transaction, so any open one is committed
-    first: autocommit cannot be toggled while a transaction is in
-    progress.
-    """
-    conn.commit()
-    old_autocommit = conn.autocommit
-    conn.autocommit = True
-    try:
-        with conn.cursor() as cur:
-            for table in tables:
-                cur.execute(f"ANALYZE {table}")
-    finally:
-        conn.autocommit = old_autocommit
+# Planner statistics (AFLDB-ISSUE-440): no importer issues ANALYZE on an application table. They
+# connect as afldb_import, which owns none of them, and PostgreSQL 16 then skips the table with
+# only a warning. Autovacuum owns statistics; a test base gets one VACUUM (ANALYZE) as the owner
+# (docs/testing.md section 4). A temporary table is the session's own, so ANALYZE works there.
 
 
 # --------------------------------------------------------------------------

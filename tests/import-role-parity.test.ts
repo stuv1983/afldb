@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -42,5 +44,18 @@ describe('restricted importer role-parity harness', () => {
       'postgresql://afldb_import:restricted-secret@localhost:5432/afldb_test',
     );
     expect(() => harness.spawn('unused', [])).toThrow(/has not passed.*safety validation/);
+  });
+});
+
+describe('planner statistics under the restricted importer role (AFLDB-ISSUE-440)', () => {
+  it('no Python tool analyzes anything but its own temporary table', () => {
+    // afldb_import owns no table (tests/integration/privileges.test.ts), so PostgreSQL skips its ANALYZE with a warning.
+    const statements = readdirSync('tools', { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.py'))
+      .flatMap((file) => readFileSync(`tools/${file}`, 'utf8').split('\n')
+        .filter((line) => !line.trimStart().startsWith('#'))
+        .flatMap((line) => line.match(/\bANALYZE\s+[\w{"].*|\banalyze\(.*/g) ?? [])
+        .map((statement) => `${file.replaceAll('\\', '/')}: ${statement.trim()}`));
+    expect(statements).toEqual(['migration/rebuild_derived.py: ANALYZE pg_ctx;']);
   });
 });

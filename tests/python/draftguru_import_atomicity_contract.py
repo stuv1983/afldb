@@ -13,7 +13,7 @@ What it proves:
   1. success path -- exactly one commit precedes the first data statement (the ``running``
      batch row) and NO commit occurs between the first data statement and the
      ``UPDATE import_batches ... 'completed'`` row; the data and the completed status share
-     one commit; ``ANALYZE`` runs only after that commit, under autocommit;
+     one commit, and no ``ANALYZE`` is sent (AFLDB-ISSUE-440);
   2. a server error mid-write -- one rollback, the only statement after it is the ``failed``
      batch-row update carrying the error, no ``ANALYZE``;
   3. ``--dry-run`` -- the same rollback path, error ``DryRunComplete``;
@@ -219,16 +219,12 @@ check("1.5 NO commit lies between the first data statement and the 'completed' u
 after_completed = [c for c in commits if c > completed_idx]
 check("1.6 the 'completed' update is followed by a commit (data + status land together)",
       bool(after_completed))
-analyze_idx = conn.index_of("ANALYZE ")
-check("1.7 ANALYZE is issued only after that commit",
-      analyze_idx > (after_completed[0] if after_completed else 10**9), f"analyze at {analyze_idx}")
-autocommit_on = [i for i, (k, v, _) in enumerate(conn.log) if k == "autocommit" and v is True]
-check("1.8 ANALYZE runs under autocommit, switched on after the commit",
-      bool(autocommit_on) and autocommit_on[0] < analyze_idx
-      and autocommit_on[0] > (after_completed[0] if after_completed else 10**9))
+check("1.7 no ANALYZE is sent: afldb_import may not analyze these tables (AFLDB-ISSUE-440)",
+      conn.index_of("ANALYZE ") == -1)
+check("1.8 autocommit is never switched on", not any(k == "autocommit" and v is True for k, v, _ in conn.log))
 check("1.9 no rollback on the success path", conn.rollbacks == 0)
-check("1.10 no data statement is sent after the 'completed' update except ANALYZE",
-      all(not is_data_write(str(p)) or str(p).lstrip().upper().startswith("ANALYZE")
+check("1.10 no data statement is sent after the 'completed' update",
+      all(not is_data_write(str(p))
           for k, p, _ in conn.log[completed_idx + 1:] if k in ("execute", "copy")))
 check("1.11 the importer reports one bridge link and no HALT",
       ("authority: bridge", 1) in rep.results and not rep.warnings, str(rep.results))

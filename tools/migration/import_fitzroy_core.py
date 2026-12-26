@@ -3127,7 +3127,7 @@ def import_player_match_stats(pg, rep, files: list[SnapshotFile],
     matches are removed, so rows owned by other import paths (e.g. the
     current-season pipeline) are never touched.
     """
-    from common import (analyze, copy_rows, import_batch,
+    from common import (copy_rows, import_batch,
                         preflight_player_match_stats_authority, replay_admin_overrides)
 
     player_map = load_player_map(pg, args)
@@ -3190,7 +3190,6 @@ def import_player_match_stats(pg, rep, files: list[SnapshotFile],
         pg.commit()
     rep.result("player_match_stats", batch.records_inserted,
                f"({time.time() - started:.1f}s)")
-    analyze(pg, "player_match_stats")
 
 
 # AFLDB-ISSUE-263. Migration 094's §27.5 backfill, reproduced rather than

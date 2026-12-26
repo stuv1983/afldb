@@ -15,6 +15,9 @@
  * whole transaction runs, every check included, and is rolled back. Evidence files must be outside the
  * checkout and must not already exist. There is no force flag.
  *
+ * The import role cannot refresh planner statistics (AFLDB-ISSUE-440): if `brownlow_round_votes` was changed in bulk just
+ * before, wait for autovacuum or expect minutes instead of seconds. The result is the same.
+ *
  * It only attaches and mirrors; publication (season totals, coverage, eligibility, winner) stays the
  * Super Admin's audited act at /admin/brownlow/<year>.
  */
