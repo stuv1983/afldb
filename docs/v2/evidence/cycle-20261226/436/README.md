@@ -119,3 +119,9 @@ arms had run, and I had seen their numbers:
   applied and reported literally. Beside it, a cold-only difference is reported as **corroborated** only if the item's `EXPLAIN` also
   differs: at least twice the blocks touched (hit + read) in the worse arm, median over blocks. If the two readings give different
   conclusions, both are stated.
+- **A7** Added after all P blocks had been read. The literal rule and A6 disagree on one point: `compare.averages` cold timed out in PD in 2 of 7
+  blocks and never in PB (warm equal, blocks touched equal; the unanalysed arm PA is also "better" than PD there). One of those two timeouts was
+  already known when A6 was written. Experiment **R10** tests it: 10 rounds, each with one cold pass of PB, PC and PD in random arm order and the same
+  item order, disk pressure recorded. Fixed before it runs: the difference is **confirmed** if, over the 10 rounds, PD times out on `compare.averages` in at
+  least 2 rounds and PB in none, or PD / PB >= 2 in at least 9 rounds with a median difference >= 100 ms. Otherwise it is **not confirmed**, and
+  the A6 reading stands. Every other item is reported as well.

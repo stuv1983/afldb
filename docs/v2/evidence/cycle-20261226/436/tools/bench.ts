@@ -265,14 +265,37 @@ async function blockW(block: number, bridge: string): Promise<void> {
   await autovacuum(true);
 }
 
+/** A7: cold passes only, PB, PC and PD side by side, to test the one cold difference that decided the literal reading of the rule. */
+async function blockR(rounds: number, dump: string): Promise<void> {
+  const db = (x: string) => `afldb_v2_436r${x}_test`;
+  const ioPressure = () => Number(/some avg10=([\d.]+)/.exec(readFileSync('/proc/pressure/io', 'utf8'))?.[1] ?? -1);
+  await autovacuum(true);
+  await restore(db('d'), dump); emit({ ev: 'settle', block: 0, arm: 'PD', ...(await settle(db('d'), 1800)) });
+  await autovacuum(false);
+  await restore(db('b'), dump); copy(db('c'), db('b'));
+  emit({ ev: 'step', block: 0, arm: 'PB', ...(await step(db('b'), 'ANALYZE')) });
+  emit({ ev: 'step', block: 0, arm: 'PC', ...(await step(db('c'), 'VACUUM (ANALYZE)')) });
+  await fsync(false);
+  for (let i = 1; i <= rounds; i++) {
+    for (const arm of shuffled(['PB', 'PC', 'PD'], 100 + i)) {
+      restartCold(); const before = ioPressure();
+      const items = runPass(db(arm[1].toLowerCase()), 'time', 9000 + i); // same item order for the three arms of a round
+      emit({ ev: 'pass', block: i, arm, pass: 'cold', ioBefore: before, ioAfter: ioPressure(), heavy: heavy(), items });
+    }
+  }
+  await fsync(true);
+  for (const x of ['b', 'c', 'd']) drop(db(x));
+  await autovacuum(true);
+}
+
 async function main(): Promise<void> {
-  if (exp === 'p' || exp === 't' || exp === 'w') {
+  if (exp === 'p' || exp === 't' || exp === 'w' || exp === 'r') {
     // $W/groups.json, e.g. {"p2": [2, 3, 4]}: consecutive blocks under one heavy slot
     const groups = existsSync(join(W, 'groups.json')) ? JSON.parse(readFileSync(join(W, 'groups.json'), 'utf8')) as Record<string, number[]> : {};
     let failed = false;
     for (const b of groups[`${exp}${blockRaw}`] ?? [Number(blockRaw)]) {
       log = logOf(String(b));
-      try { await recover(); const bridge = input.replace(/child-\d+/, `child-${b}`); await (exp === 'p' ? blockP(b, input) : exp === 't' ? blockT(b, bridge) : blockW(b, bridge)); }
+      try { await recover(); const bridge = input.replace(/child-\d+/, `child-${b}`); await (exp === 'p' ? blockP(b, input) : exp === 'r' ? blockR(b, input) : exp === 't' ? blockT(b, bridge) : blockW(b, bridge)); }
       catch (e) { failed = true; emit({ ev: 'error', error: String(e).slice(0, 2000) }); }
     }
     if (failed) process.exit(1);
