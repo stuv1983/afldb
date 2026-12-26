@@ -244,6 +244,7 @@ for (const mode of ['light', 'dark'] as const) {
           const box = page.locator('input[role="combobox"]:visible').first();
           if (await box.count()) {
             const where = `${siteTheme} ${mode} ${width} ${path} suggestions`;
+            await page.mouse.move(0, 0); // a pointer resting under the list would choose an option
             await box.fill('specimen');
             const list = page.getByRole('listbox');
             await expect(list, where).toBeVisible();
