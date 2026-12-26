@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AFLDB-ISSUE-352: failure harness of the archive disk tool (tools/maintenance/archive/afldb_archive.py).
+"""AFLDB-ISSUE-352: failure harness of the backup archive tool (tools/maintenance/archive/afldb_archive.py).
 
     harness.py [--list | --json] [test ...]      Linux, not root. No database, no network, no physical disk.
 
@@ -8,9 +8,9 @@ tests/archive-tool.test.ts runs it in the DB-free suite. Every case says what it
     [real]       the kernel, the filesystem, a signal or gpg produced the condition
     [simulated]  the harness replaced an answer (which UUID a device has, an I/O error, the clock)
 
-The "disk" is a directory in /dev/shm: a real mount and a real other device than the OS disk, but memory. Only its UUID is made
-up. Nothing here is evidence about a physical USB disk. pg_restore is a stub that checks a header and a trailer; restores are
-tested by pg_harness.py, small and read-only filesystems by container_harness.py.
+The destination is a directory in /dev/shm: a real mount and a real other device than the OS disk, but memory. Its UUID and the
+name of its physical disk are made up. Nothing here is evidence about a physical disk. pg_restore is a stub that checks a header
+and a trailer; restores are tested by pg_harness.py, small and read-only filesystems by container_harness.py.
 """
 import contextlib
 import datetime as dt
@@ -20,6 +20,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import resource
 import secrets
 import shutil
@@ -59,7 +60,7 @@ tool = load()
 
 
 class FakeProbe(tool.Probe):
-    """Real mounts and real physical disks. The UUID of a device is given; other answers can be replaced."""
+    """Real mounts. The UUID of a device is given, and so is a physical disk for a device in memory; others can be replaced."""
 
     def __init__(self, spec):
         self.spec = spec
@@ -76,7 +77,9 @@ class FakeProbe(tool.Probe):
         return self.spec['uuids'].get(uuid)
 
     def physical_disks(self, dev):
-        return self.spec.get('disks', {}).get(str(dev)) or super().physical_disks(dev)
+        if str(dev) in self.spec.get('disks', {}):
+            return set(self.spec['disks'][str(dev)])
+        return super().physical_disks(dev) or {f'memory-{dev}'}
 
 
 def dump_bytes(seed, size=5000):
@@ -110,33 +113,40 @@ class Case(unittest.TestCase):
         with open(f'{self.tmp}/checks.json', 'w', encoding='ascii') as f:
             f.write('[{"name": "players", "sql": "SELECT count(*) FROM players", "min": 1}]')
         self.settings = {
-            'database': 'afldb_prod', 'source_dir': f'{self.tmp}/source', 'mount_point': SHM, 'managed_dir': self.managed,
-            'fstype': 'tmpfs', 'state_dir': f'{self.tmp}/state', 'work_dir': f'{self.tmp}/work', 'pg_bindir': f'{self.tmp}/bin',
-            'restore_checks': f'{self.tmp}/checks.json', 'encryption': 'none', 'reserve_gib': 0, 'work_reserve_gib': 0,
+            'database': 'afldb_prod', 'source_dir': f'{self.tmp}/source', 'state_dir': f'{self.tmp}/state', 'work_dir': f'{self.tmp}/work', 'pg_bindir': f'{self.tmp}/bin',
+            'restore_checks': f'{self.tmp}/checks.json', 'encryption': 'none', 'work_reserve_gib': 0, 'keep_yearly': 0,
             'max_source_age_hours': 40, 'max_archive_age_hours': 40,  # yesterday's dump is still fresh
         }
-        self.disks = {'a': {'uuid': UUID}}
+        self.a = {'mount_point': SHM, 'managed_dir': self.managed, 'fstype': 'tmpfs', 'uuid': UUID, 'reserve_gib': 1, 'max_total_gib': 1}
+        self.destinations = {'a': self.a}
         self.spec = {'uuids': {UUID: os.stat(SHM).st_dev}}
         self.clock = NOW
         patcher = mock.patch.object(tool, 'now', lambda: self.clock)
         patcher.start()
         self.addCleanup(patcher.stop)
         self.assertNotEqual(os.stat(SHM).st_dev, os.stat(self.tmp).st_dev, 'the harness needs /dev/shm to be another device')
-        self.go(0, 'init-disk', '--disk', 'a')
+        os.mkdir(f'{SHM}/{self.managed}-neighbour')  # somebody else's files on the same filesystem
+        with open(f'{SHM}/{self.managed}-neighbour/theirs.dump', 'wb') as f:
+            f.write(b'not ours')
+        self.go(0, '--destination', 'a', 'init')
 
     def clean(self):
+        neighbour = f'{SHM}/{self.managed}-neighbour'
+        theirs = tree(neighbour)
+        shutil.rmtree(neighbour)
         for p in (self.tmp, self.root, self.root + '-moved', self.root + '-movedx'):
             for d, _, _ in os.walk(p):
                 os.chmod(d, 0o700)
             shutil.rmtree(p, ignore_errors=True)
+        self.assertEqual(theirs, {'theirs.dump': (stat.S_IFREG, b'not ours')}, 'files of a neighbour were touched')
 
     # -- helpers
     def config(self):
         path = f'{self.tmp}/archive.conf'
         with open(path, 'w', encoding='ascii') as f:
             f.write('[archive]\n' + ''.join(f'{k} = {v}\n' for k, v in self.settings.items()))
-            for name, d in self.disks.items():
-                f.write(f'[disk:{name}]\n' + ''.join(f'{k} = {v}\n' for k, v in d.items()))
+            for name, d in self.destinations.items():
+                f.write(f'[destination:{name}]\n' + ''.join(f'{k} = {v}\n' for k, v in d.items()))
         os.chmod(path, 0o644)
         return path
 
@@ -190,12 +200,12 @@ class Case(unittest.TestCase):
         except FileNotFoundError:
             return None
 
-    def state(self, name):
-        with open(f'{self.tmp}/state/{name}.json', encoding='ascii') as f:
+    def state(self, name, where='dest-a/'):
+        with open(f'{self.tmp}/state/{where}{name}.json', encoding='ascii') as f:
             return json.load(f)
 
     def assert_no_success(self, op='run'):
-        self.assertFalse(os.path.exists(f'{self.tmp}/state/ok-{op}.json'), 'a failed operation recorded a success')
+        self.assertFalse(os.path.exists(f'{self.tmp}/state/dest-a/ok-{op}.json'), 'a failed operation recorded a success')
         self.assertNotEqual(self.state(f'attempt-{op}')['result'], 'ok')
 
     def corrupt(self, path):
@@ -247,12 +257,12 @@ class Normal(Case):
         disk = tree(self.root)
         self.assertIn(name, self.go(0, 'run', '--dry-run'))
         self.assertEqual(tree(self.root), disk)
-        self.assertEqual(os.listdir(f'{self.tmp}/state'), ['lock'])
+        self.assertEqual(tree(f'{self.tmp}/state'), {'lock': (stat.S_IFREG, b''), 'dest-a': (stat.S_IFDIR, None)})
 
-    def test_init_disk_refuses_a_used_directory(self):
-        """[real] init-disk changes nothing when the managed directory is not empty"""
+    def test_init_refuses_a_used_directory(self):
+        """[real] init changes nothing when the managed directory is not empty"""
         before = tree(self.root)
-        self.go(tool.UNEXPECTED, 'init-disk', '--disk', 'a')
+        self.go(tool.UNEXPECTED, '--destination', 'a', 'init')
         self.assertEqual(tree(self.root), before)
 
     def test_root_is_refused(self):
@@ -277,7 +287,7 @@ class WrongPlace(Case):
         """[real] the mount point is an ordinary directory of the OS disk, even one that looks like the archive"""
         point = f'{self.tmp}/mnt'
         shutil.copytree(self.root, f'{point}/{self.managed}')
-        self.settings['mount_point'] = point
+        self.a['mount_point'] = point
         os.chmod(point, 0o555)
         decoy = tree(point)
         self.refused(tool.ABSENT)
@@ -286,13 +296,13 @@ class WrongPlace(Case):
     def test_absent_disk_with_a_writable_mount_point(self):
         """[real] an unmounted mount point that this account can write to is reported as a fault of its own"""
         os.mkdir(f'{self.tmp}/mnt')
-        self.settings['mount_point'] = f'{self.tmp}/mnt'
+        self.a['mount_point'] = f'{self.tmp}/mnt'
         self.refused(tool.WRONG_DISK)
         self.assertEqual(os.listdir(f'{self.tmp}/mnt'), [])
 
     def test_mount_point_missing(self):
         """[real] the mount point does not exist, and is not created"""
-        self.settings['mount_point'] = f'{self.tmp}/none'
+        self.a['mount_point'] = f'{self.tmp}/none'
         self.refused(tool.ABSENT)
         self.assertFalse(os.path.exists(f'{self.tmp}/none'))
 
@@ -324,17 +334,9 @@ class WrongPlace(Case):
             if content is None:
                 open(path, 'wb').close()
 
-    def test_wrong_serial(self):
-        """[simulated] a clone: the same UUID and marker on other hardware"""
-        self.disks['a']['serial'] = 'GOOD1'
-        self.spec['disks'] = {str(os.stat(SHM).st_dev): {'sdx': 'OTHER'}}
-        self.refused(tool.WRONG_DISK)
-        self.spec['disks'] = {str(os.stat(SHM).st_dev): {'sdx': 'GOOD1'}}
-        self.go(0, 'run')
-
     def test_wrong_filesystem_type(self):
         """[real] the filesystem type differs"""
-        self.settings['fstype'] = 'ext4'
+        self.a['fstype'] = 'ext4'
         self.refused(tool.WRONG_DISK)
 
     def test_same_device_as_the_source(self):
@@ -345,8 +347,18 @@ class WrongPlace(Case):
         self.refused(tool.WRONG_DISK)
 
     def test_same_physical_disk(self):
-        """[simulated] another partition of the disk that holds the system or a forbidden path"""
-        self.spec['disks'] = {str(os.stat(SHM).st_dev): {'sda': ''}, str(os.stat('/').st_dev): {'sda': ''}}
+        """[simulated] another mount, device and UUID, but the same physical disk as the system, the source or the workspace"""
+        shm, other = str(os.stat(SHM).st_dev), str(os.stat(self.tmp).st_dev)
+        for ours, theirs in ((['sdx'], ['sdx']), (['sda', 'sdb', 'sdc'], ['sdc'])):  # a partition; one member of a RAID
+            self.spec['disks'] = {shm: ours, other: theirs}
+            self.refused(tool.WRONG_DISK)
+            self.assertIn('same physical disk', self.output)
+        self.spec['disks'] = {shm: ['sda', 'sdb', 'sdc'], other: ['sdd']}
+        self.go(0, 'run')
+
+    def test_physical_disk_unknown(self):
+        """[simulated] the kernel does not say which disk is underneath (network, pooled or memory filesystem): refused"""
+        self.spec['disks'] = {str(os.stat(SHM).st_dev): []}
         self.refused(tool.WRONG_DISK)
 
     def test_forbidden_path(self):
@@ -371,21 +383,66 @@ class WrongPlace(Case):
         os.rename(self.root + '-moved', self.root)
         self.assertEqual(os.listdir(outside), [])
 
+    def test_managed_directory_renamed(self):
+        """[real] somebody renames or removes the managed directory: refused, and never created again"""
+        os.rename(self.root, self.root + '-moved')
+        for op in ('run', 'verify', 'restore-check'):
+            self.go(tool.WRONG_DISK, op)
+        self.assertFalse(os.path.exists(self.root))
+        self.go(tool.WRONG_DISK, 'status')
+        os.rename(self.root + '-moved', self.root)
+
     def test_read_only(self):
         """[simulated] the disk is mounted read-only (real: container_harness.py)"""
         flags = os.statvfs(SHM)
         with mock.patch.object(tool.os, 'fstatvfs', lambda fd: mock.Mock(f_flag=flags.f_flag | os.ST_RDONLY)):
             self.refused(tool.READ_ONLY)
 
+    def test_only_the_managed_directory_is_writable(self):
+        """[simulated] what ProtectSystem=strict with ReadWritePaths= makes of the mount: that is enough"""
+        real, top = os.fstatvfs, os.stat(SHM).st_ino
+
+        def sandbox(fd):
+            v = real(fd)
+            inside = os.fstat(fd).st_ino != top
+            return mock.Mock(f_flag=v.f_flag if inside else v.f_flag | os.ST_RDONLY, f_bavail=v.f_bavail, f_frsize=v.f_frsize)
+        with mock.patch.object(tool.os, 'fstatvfs', sandbox):
+            self.go(0, 'run')
+
 
 class Space(Case):
     def test_reserve(self):
         """[real] free space of the filesystem against a reserve it cannot meet"""
         self.source(f'{TODAY}-022500')
-        self.settings['reserve_gib'] = 900000
+        self.a['reserve_gib'] = 900000
         self.go(tool.NO_SPACE, 'run')
         self.assertEqual(self.names('dumps') + self.names('incoming'), [])
         self.assert_no_success()
+
+    def test_reserve_never_deletes_history(self):
+        """[real] too little space although old dumps are due for deletion: refused, and every old dump stays"""
+        old = [self.source(s) for s in ('20270117-022500', '20270118-022500', '20270119-022500')]
+        self.go(0, 'run')
+        self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
+        self.source(f'{TODAY}-022500')
+        self.a['reserve_gib'] = 900000
+        self.go(tool.NO_SPACE, 'run')
+        self.assertEqual(self.names('dumps'), old)
+        self.a['reserve_gib'] = 1
+        self.go(0, 'run')
+        self.assertEqual(len(self.names('dumps')), 1)
+
+    def test_warnings(self):
+        """[real] status warns when a dump is more than twice the one before it, and at 80 % of the cap"""
+        self.source('20270119-022500')
+        self.source(f'{TODAY}-022500', dump_bytes('x', 11000))
+        self.go(0, 'run')
+        self.assertIn(f'PROBLEM {tool.UNUSUAL} a: the newest dump has', self.go(tool.STALE_VERIFY, 'status'))
+        self.assertNotIn('over 80 %', self.output)
+        with open(f'{self.root}/quarantine/x', 'wb') as f:
+            f.truncate(9 << 27)  # more than the cap of 1 GiB would be an error of its own
+            f.truncate(7 << 27)
+        self.assertIn('over 80 %', self.go(tool.STALE_VERIFY, 'status'))
 
     def test_write_fails_part_way(self):
         """[real] the kernel refuses a write in the middle of a copy (file size limit; full disk: container_harness.py)"""
@@ -403,12 +460,47 @@ class Space(Case):
         self.assert_no_success()
 
 
+    def test_own_limit(self):
+        """[real] what the tool stores, quarantine included, may not exceed its cap: nothing written, nothing deleted, alarm"""
+        old = self.source('20270119-022500')
+        self.go(0, 'run')
+        with open(f'{self.root}/quarantine/{old}.x', 'wb') as f:
+            f.truncate((1 << 30) - 8000)  # sparse: the size counts
+        self.source(f'{TODAY}-022500')
+        before = self.names('dumps')
+        self.go(tool.OVER_LIMIT, 'run')
+        self.assertEqual(self.names('dumps'), before)
+        self.assertEqual(self.pointer(), old)
+        with open(f'{self.root}/quarantine/{old}.x', 'ab') as f:
+            f.truncate(1 << 30)
+        self.go(tool.OVER_LIMIT, 'status')
+
+    def test_dump_grew_too_much(self):
+        """[real] a dump over the limit for one dump is refused before a byte is written; the last good backup stays"""
+        old = self.source('20270119-022500')
+        self.go(0, 'run')
+        self.settings['max_dump_mib'] = 1
+        self.source(f'{TODAY}-022500', dump_bytes('x', 2 << 20))
+        self.go(tool.OVER_LIMIT, 'run')
+        self.assertEqual((self.names('dumps'), self.names('incoming'), self.pointer()), ([old], [], old))
+        self.go(tool.RUN_FAILED, 'status')
+
+    def test_source_grows_during_the_copy(self):
+        """[simulated] a source that never ends cannot write more than its size at the start"""
+        self.source(f'{TODAY}-022500')
+        real, written = tool.os.read, []
+        with mock.patch.object(tool.os, 'read', lambda fd, n: real(fd, n) or (written.append(1) or b'x' * 1000 if len(written) < 99 else b'')):
+            self.go(tool.NO_SPACE, 'run')
+        self.assertEqual(len(written), 1)
+        self.assertEqual(self.names('dumps') + self.names('incoming'), [])
+
+
 class BadSource(Case):
     def setUp(self):
         super().setUp()
         self.good = self.source('20270119-022500')
         self.go(0, 'run')
-        os.unlink(f'{self.tmp}/state/ok-run.json')
+        os.unlink(f'{self.tmp}/state/dest-a/ok-run.json')
 
     def rejected(self, code=None):
         self.go(code or tool.SOURCE_INVALID, 'run')
@@ -606,7 +698,7 @@ class Interrupted(Case):
             if name == 'ok-run':
                 raise OSError(errno.ENOSPC, 'No space left on device')
             real(archive, name, record)
-        os.unlink(f'{self.tmp}/state/ok-run.json')
+        os.unlink(f'{self.tmp}/state/dest-a/ok-run.json')
         with mock.patch.object(tool.Archive, 'put', fail):
             self.go(tool.NO_SPACE, 'run')
         self.assert_no_success()
@@ -678,15 +770,17 @@ class Retention(Case):
             self.source(s)
 
     def test_daily_weekly_monthly(self):
-        """[real] 500 daily dumps: exactly 30 days, 12 weeks and 12 months, a dump that is several of these counted once"""
-        stamps = self.days(500)
-        keep = tool.retained(mock.Mock(keep_daily=30, keep_weekly=12, keep_monthly=12), {f'afldb_prod-{s}.dump' for s in stamps})
+        """[real] 2000 daily dumps: exactly 30 days, 12 weeks, 12 months and 5 years, a dump that is several of these counted once"""
+        stamps = self.days(2000)
+        keep = tool.retained(mock.Mock(keep_daily=30, keep_weekly=12, keep_monthly=12, keep_yearly=5), {f'afldb_prod-{s}.dump' for s in stamps})
         dates = {dt.datetime.strptime(n[11:19], '%Y%m%d').date() for n in keep}
         newest = dt.date(2027, 1, 20)
         daily = {newest - dt.timedelta(days=i) for i in range(30)}
         weekly = {newest} | {dt.date(2027, 1, 17) - dt.timedelta(weeks=i) for i in range(11)}
         monthly = {newest, dt.date(2026, 12, 31)} | {dt.date(2026, m, 1) - dt.timedelta(days=1) for m in range(3, 13)}
-        self.assertEqual(dates, daily | weekly | monthly)
+        yearly = {newest} | {dt.date(y, 12, 31) for y in range(2023, 2027)}
+        self.assertEqual(dates, daily | weekly | monthly | yearly)
+        self.assertEqual(len(dates), 50)
 
     def test_deletes_only_what_is_due(self):
         """[real] files are deleted together with their receipts; quarantine, restores and the source are untouched"""
@@ -745,7 +839,7 @@ class Retention(Case):
         self.go(tool.HOLD, 'run')
         self.assertEqual(len(self.names('dumps')), 6)
         self.go(tool.HOLD, 'status')
-        os.unlink(f'{self.tmp}/state/HOLD')
+        os.unlink(f'{self.tmp}/state/dest-a/HOLD')
         self.settings['max_delete_per_run'] = 5
         self.go(0, 'run')
         self.assertEqual(len(self.names('dumps')), 1)
@@ -772,6 +866,32 @@ class Retention(Case):
         self.go(tool.HOLD, 'run')
         self.assertEqual(len(self.names('dumps')), 2)
         self.assertEqual(self.pointer(), new)
+
+    def test_burst_displaces_one_place_per_day(self):
+        """[simulated clock, real files] the pull keeps 30 files; a bad source sends three dumps a night for ten nights"""
+        self.settings.update(keep_daily=30, keep_weekly=12, keep_monthly=12, max_delete_per_run=99)
+        start = self.clock
+        for s in self.days(100):  # not further back: on the first Sunday of October 02:25 does not exist
+            self.source(s)
+        self.go(0, 'run')
+        good = set(self.names('dumps'))
+        self.settings['max_delete_per_run'] = 7
+        pulled = sorted(f'afldb_prod-{s}.dump' for s in self.days(30))
+        for s in self.days(100)[30:]:
+            self.drop_source(f'afldb_prod-{s}.dump')
+        for night in range(1, 11):
+            self.clock = start + night * 86400
+            day, old = (dt.date(2027, 1, 20) + dt.timedelta(days=d) for d in (night, -night))
+            for stamp in (f'{old:%Y%m%d}-235959', f'{day:%Y%m%d}-022500', f'{day:%Y%m%d}-120000'):
+                pulled.append(self.source(stamp, dump_bytes('bad' + stamp)))
+            for name in pulled[:3]:
+                self.drop_source(name)
+            pulled = pulled[3:]
+            self.go(0, 'run')
+        self.assertFalse(good & set(pulled), 'premise: the pull has lost every good dump')
+        left = set(self.names('dumps'))
+        self.assertGreaterEqual(len(good & left), len(good) - 10)
+        self.assertLessEqual(len(left - good), 10)
 
     def test_unexpected_objects_stop_everything(self):
         """[real] a file this tool did not write, a link out of the directory, a hard link: refused, nothing deleted"""
@@ -853,40 +973,48 @@ class Encryption(Case):
         with open(f'{self.tmp}/source/{self.name}', 'rb') as f:
             self.assertEqual(plain, f.read())
         self.go(0, 'verify')
-        self.assertIn(str(tool.STALE_DECRYPT), self.go(tool.STALE_RESTORE, 'status'))
-        self.go(tool.RESTORE_FAILED, 'decrypt-record', '--name', self.name, '--sha256', '0' * 64)
-        self.go(0, 'decrypt-record', '--name', self.name, '--sha256', hashlib.sha256(plain).hexdigest())
+        self.assertIn(f'PROBLEM {tool.STALE_RESTORE}', self.go(tool.STALE_DECRYPT, 'status'))
+        self.go(tool.RESTORE_FAILED, '--destination', 'a', 'decrypt-record', '--name', self.name, '--sha256', '0' * 64)
+        self.go(0, '--destination', 'a', 'decrypt-record', '--name', self.name, '--sha256', hashlib.sha256(plain).hexdigest())
         self.assertNotIn(f'PROBLEM {tool.STALE_DECRYPT}', self.go(tool.STALE_RESTORE, 'status'))
 
     def test_export(self):
-        """[real] an add-only set of ciphertext that another program can check; it outlives retention on the disk"""
-        out = f'{self.tmp}/export'
+        """[real] ciphertext with checksums that another program can check; a file never changes, and goes by the export's own rule"""
+        out = f'{self.root}-moved'  # not on the system disk
         os.mkdir(out)
-        self.settings.update(export_dir=out, keep_daily=1, keep_weekly=0, keep_monthly=0)
+        with open(f'{out}/notes.txt', 'wb') as f:
+            f.write(b'not ours')
+        self.settings.update(export_dir=out, export_keep=2, keep_daily=1, keep_weekly=0, keep_monthly=0)
         self.go(0, 'run')
-        first = tree(out)
-        stored = f'{self.name}.gpg'
-        self.assertEqual(sorted(first), ['MANIFEST.sha256', stored, f'{stored}.sha256'])
-        self.clock += 86400
-        new = self.source('20270121-022500')
-        os.unlink(f'{out}/{stored}.sha256')  # and an interrupted export
-        os.rename(f'{out}/{stored}', f'{out}/.tmp-20270120T050000Z-1-{stored}')
-        self.go(0, 'run')
-        self.assertEqual(self.names('dumps'), [f'{new}.gpg'])
-        self.assertEqual(sorted(os.listdir(out)), ['MANIFEST.sha256', f'{new}.gpg', f'{new}.gpg.sha256'])
-        self.clock += 86400
-        third = self.source('20270122-022500')
-        kept = tree(out)[f'{new}.gpg']
-        self.go(0, 'run')
-        self.assertEqual(self.names('dumps'), [f'{third}.gpg'])
-        self.assertEqual(tree(out)[f'{new}.gpg'], kept)
-        check = subprocess.run(['sha256sum', '--strict', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, text=True, check=False)
-        self.assertEqual((check.returncode, check.stdout.count(': OK')), (0, 2))
-        self.corrupt(f'{out}/{third}.gpg')
-        self.assertNotEqual(subprocess.run(['sha256sum', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, check=False).returncode, 0)
-        shutil.rmtree(out)
-        self.go(tool.INTERNAL, 'run')
-        self.assertIn('export:', self.output)
+        stored = [f'{self.name}.gpg']
+        self.assertEqual(sorted(os.listdir(out)), sorted(['MANIFEST.sha256', 'notes.txt', stored[0], f'{stored[0]}.sha256']))
+        first = tree(out)[stored[0]]
+        for day in ('20270121', '20270122'):
+            self.clock += 86400
+            stored.append(self.source(f'{day}-022500') + '.gpg')
+            for left in (f'.tmp-20270120T050000Z-1-{stored[-1]}', f'{stored[-1]}.sha256'):  # an interrupted export
+                open(f'{out}/{left}', 'wb').close()
+            self.go(0, 'run')
+            self.assertEqual(self.names('dumps'), [stored[-1]])
+            check = subprocess.run(['sha256sum', '--strict', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, text=True, check=False)
+            self.assertEqual((check.returncode, check.stdout.count(': OK')), (0, 2))
+            if day == '20270121':
+                self.assertEqual(tree(out)[stored[0]], first)
+        self.assertEqual(sorted(os.listdir(out)), sorted(['MANIFEST.sha256', 'notes.txt', *stored[1:], *(f'{n}.sha256' for n in stored[1:])]))
+        with open(f'{out}/{stored[2]}.sha256', encoding='ascii') as f:
+            self.assertRegex(f.read(), rf'^[0-9a-f]{{64}}  {re.escape(stored[2])}\n$')
+
+    def test_export_refusals(self):
+        """[real] a missing directory, the system disk, a full export and plaintext: the backup is made, the run is a failure"""
+        os.mkdir(f'{self.root}-moved')
+        real = tool.Archive.export_one
+        for directory, code in ((f'{self.root}-movedx', tool.INTERNAL), (self.tmp, tool.WRONG_DISK), (f'{self.root}-moved', tool.OVER_LIMIT)):
+            self.settings['export_dir'] = directory
+            with mock.patch.object(tool.Archive, 'export_one', lambda a, d, o, r, p: real(a, d, o, {**r, 'stored_bytes': 6 << 30}, p)):
+                self.go(code, 'run')
+            self.assertIn('export:', self.output)
+            self.assertEqual(self.names('dumps'), [f'{self.name}.gpg'])
+            self.assert_no_success()
         self.settings['encryption'] = 'none'
         self.go(tool.CONFIG, 'run')
 
@@ -926,14 +1054,14 @@ class Status(Case):
     def healthy(self):
         self.go(0, 'run')
         self.go(0, 'verify')
-        with open(f'{self.tmp}/state/ok-restore-check.json', 'w', encoding='ascii') as f:  # restores: pg_harness.py
+        with open(f'{self.tmp}/state/dest-a/ok-restore-check.json', 'w', encoding='ascii') as f:  # restores: pg_harness.py
             json.dump({'ended': self.clock}, f)
         self.go(0, 'status')
 
     def absent(self):
         os.makedirs(f'{self.tmp}/mnt', exist_ok=True)
         os.chmod(f'{self.tmp}/mnt', 0o555)
-        self.settings['mount_point'] = f'{self.tmp}/mnt'
+        self.a['mount_point'] = f'{self.tmp}/mnt'
 
     def test_never_run(self):
         """[real] a new installation is not healthy until each operation has succeeded"""
@@ -952,7 +1080,7 @@ class Status(Case):
         out = self.go(tool.SOURCE_STALE, 'status')
         self.assertIn(f'PROBLEM {tool.STALE_VERIFY}', out)
         self.assertIn(f'PROBLEM {tool.STALE_RESTORE}', out)
-        self.assertEqual(self.state('status')['exit'], tool.SOURCE_STALE)
+        self.assertEqual(self.state('status', '')['exit'], tool.SOURCE_STALE)
 
     def test_old_backup_copied_late_is_still_old(self):
         """[simulated] a successful run that found nothing new does not make the newest backup look recent"""
@@ -965,114 +1093,20 @@ class Status(Case):
     def test_failure_stays_until_success(self):
         """[real] a failed operation is a problem until the same operation succeeds"""
         self.healthy()
-        self.settings['reserve_gib'] = 900000
+        self.a['reserve_gib'] = 900000
         self.go(tool.NO_SPACE, 'run')
-        self.settings['reserve_gib'] = 0
+        self.a['reserve_gib'] = 1
         self.go(tool.RUN_FAILED, 'status')
         self.go(0, 'verify')
         self.go(tool.RUN_FAILED, 'status')
         self.go(0, 'run')
         self.go(0, 'status')
 
-    def test_absence(self):
-        """[simulated clock, real unmounted directory] absent is an alarm, except inside a declared absence, which ends by itself"""
+    def test_unmounted(self):
+        """[real] an unmounted destination is an alarm"""
         self.healthy()
         self.absent()
         self.go(tool.ABSENT, 'status')
-        self.go(tool.CONFIG, 'absence', '--until', '2027-03-01T10:00')
-        self.go(tool.CONFIG, 'absence', '--until', '2027-01-01T10:00')
-        self.go(0, 'absence', '--until', '2027-01-23T10:00', '--reason', 'rotation')
-        self.go(tool.ABSENT_DECLARED, 'run')
-        self.go(tool.ABSENT_DECLARED, 'status')
-        self.assertEqual(self.state('ok-run')['newest'], self.name)
-        self.clock += 3 * 86400
-        self.source('20270123-022500')
-        self.go(tool.ABSENT, 'run')
-        self.go(tool.ABSENT, 'status')
-        self.clock -= 3 * 86400
-        self.drop_source('afldb_prod-20270123-022500.dump')
-        self.go(0, 'absence', '--clear')
-        self.go(tool.ABSENT, 'status')
-
-    def test_absence_does_not_excuse_a_wrong_disk(self):
-        """[simulated] inside a declared absence, another disk is still an alarm"""
-        self.healthy()
-        self.go(0, 'absence', '--until', '2027-01-23T10:00')
-        self.spec['uuids'] = {}
-        self.go(tool.WRONG_DISK, 'status')
-
-    def swap(self, uuid):
-        """Unplug the connected disk and plug in the other one."""
-        away, dev = self.root + '-moved', os.stat(SHM).st_dev
-        os.rename(self.root, away + 'x')
-        if os.path.exists(away):
-            os.rename(away, self.root)
-        else:
-            os.mkdir(self.root, 0o700)
-        os.rename(away + 'x', away)
-        self.spec['uuids'] = {uuid: dev}
-
-    def test_rotation_of_two_disks(self):
-        """[simulated] a declared swap, both disks in turn, each with its own backups; a neglected disk is reported"""
-        self.healthy()
-        self.disks['b'] = {'uuid': UUID_B}
-        self.assertIn('"b"', self.go(tool.STALE_DISK, 'status'))
-        self.go(tool.CONFIG, 'absence', '--until', '2027-01-21T10:00', '--next', 'c')
-        self.go(0, 'absence', '--until', '2027-01-21T10:00', '--next', 'b')
-        self.swap(UUID_B)
-        self.go(tool.WRONG_DISK, 'init-disk', '--disk', 'a')
-        self.go(0, 'init-disk', '--disk', 'b')
-        self.go(tool.STALE_ARCHIVE, 'status')
-        self.go(0, 'run')
-        self.go(0, 'status')
-        self.assertEqual(self.pointer(), self.name)
-        self.settings['max_disk_gap_days'] = 1
-        self.clock += 26 * 3600
-        new = self.source('20270121-022500')
-        self.go(0, 'run')
-        self.assertIn('"a"', self.go(tool.STALE_DISK, 'status'))
-        self.clock += 20 * 86400
-        newest = self.source('20270210-022500')
-        self.go(0, 'run')
-        self.swap(UUID)
-        self.go(0, 'absence', '--until', '2027-02-12T10:00', '--next', 'a')
-        self.assertIn('verified backup on disk "a"', self.go(tool.STALE_ARCHIVE, 'status'))
-        self.go(0, 'run')
-        self.assertEqual(self.names('dumps'), [self.name, new, newest])
-        self.go(0, 'verify')
-
-    def test_wrong_disk_of_the_pair(self):
-        """[simulated] after a declared swap the same disk came back: it still gets its backup, and status alarms until the other one"""
-        self.healthy()
-        self.disks['b'] = {'uuid': UUID_B}
-        self.go(0, 'absence', '--until', '2027-01-21T10:00', '--next', 'b')
-        self.go(0, 'run')
-        self.assertIn('disk "b" is due', self.go(tool.WRONG_TURN, 'status'))
-        self.swap(UUID_B)
-        self.go(0, 'init-disk', '--disk', 'b')
-        self.go(0, 'run')
-        self.go(0, 'status')
-
-    def test_wrong_label_on_the_pair(self):
-        """[simulated] disk b carries the marker of disk a: refused, not guessed"""
-        self.disks['b'] = {'uuid': UUID_B}
-        self.spec['uuids'] = {UUID_B: os.stat(SHM).st_dev}
-        before = tree(self.root)
-        for op in ('run', 'verify', 'restore-check', 'status'):
-            self.go(tool.WRONG_DISK, op)
-        self.assertEqual(tree(self.root), before)
-
-    def test_both_disks_connected(self):
-        """[simulated] the mounted disk gets its backup; status alarms, also inside a declared absence, because none is out of reach"""
-        self.healthy()
-        self.disks['b'] = {'uuid': UUID_B}
-        self.spec['uuids'][UUID_B] = 12345
-        self.go(0, 'run')
-        self.assertIn("['a', 'b']", self.go(tool.BOTH_CONNECTED, 'status'))
-        self.go(0, 'absence', '--until', '2027-01-21T10:00', '--next', 'b')
-        self.absent()
-        self.go(tool.ABSENT_DECLARED, 'run')
-        self.go(tool.BOTH_CONNECTED, 'status')
 
     def test_alarm(self):
         """[real] the alarm command gets subject and text; a failing or missing command has its own exit code"""
@@ -1084,7 +1118,7 @@ class Status(Case):
         self.go(tool.STALE_ARCHIVE, 'status', '--alarm', command)
         with open(sink, encoding='ascii') as f:
             text = f.read()
-        self.assertTrue(text.startswith('AFLDB archive disk: problem 61 on '))
+        self.assertTrue(text.startswith('AFLDB backup archive: problem 61 on '))
         self.assertIn('no successful run is recorded', text)
         self.go(tool.ALARM_FAILED, 'status', '--alarm', '/bin/false')
         self.go(tool.ALARM_FAILED, 'status', '--alarm', '/none/such')
@@ -1097,104 +1131,105 @@ class Status(Case):
         self.assertTrue(os.path.exists(sink), 'a broken configuration raised no alarm')
 
 
-class History(Case):
-    """role = history: the archive beside the pull directory, on the same filesystem."""
+def second_mount():
+    """Another filesystem in memory that this account can write to, for example /run/lock."""
+    for m in tool.Probe().mounts():
+        if m['fstype'] == 'tmpfs' and m['root'] == '/' and m['path'] != SHM and os.access(m['path'], os.W_OK | os.X_OK):
+            return m['path']
+    raise AssertionError('the harness needs a second writable tmpfs, for example /run/lock')
+
+
+class Several(Case):
+    """Two destinations in one configuration, on two real mounts."""
 
     def setUp(self):
         super().setUp()
-        self.disk_settings, self.disk_sections = dict(self.settings), self.disks
-        for k in ('mount_point', 'managed_dir', 'fstype'):
-            del self.settings[k]
-        shutil.rmtree(self.root)
-        self.root = f'{self.tmp}/history'  # the helpers look here
-        os.mkdir(self.root, 0o700)
-        self.settings.update(role='history', history_dir=self.root)
-        self.disks, self.spec['uuids'] = {}, {}
-        self.go(0, 'init-disk', '--disk', 'history')
+        self.name = self.source(f'{TODAY}-022500')
+        mount = second_mount()
+        self.root_b = f'{mount}/{self.managed}'
+        os.mkdir(self.root_b, 0o700)
+        self.addCleanup(shutil.rmtree, self.root_b)
+        self.b = {**self.a, 'mount_point': mount, 'uuid': UUID_B}
+        self.destinations['b'] = self.b
+        self.spec['uuids'][UUID_B] = os.stat(mount).st_dev
+        self.b['reserve_gib'] = 1
+        self.real_free = tool.Destination.free
+        patcher = mock.patch.object(tool.Destination, 'free', lambda d: 1 << 40)  # /run/lock has 5 MiB; Space tests the reserve
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.go(0, '--destination', 'b', 'init')
 
-    def test_same_filesystem(self):
-        """[real] works on the source's own device, never changes the source, and restarts, verifies and quarantines as on a disk"""
-        old, name = self.source('20270119-022500'), self.source(f'{TODAY}-022500')
-        self.assertEqual(os.stat(self.root).st_dev, os.stat(f'{self.tmp}/source').st_dev)
-        before = tree(f'{self.tmp}/source')
+    def dumps(self):
+        return [sorted(os.listdir(f'{root}/dumps')) for root in (self.root, self.root_b)]
+
+    def test_both(self):
+        """[real] one run serves both, each with its own receipts, marker and state"""
         self.go(0, 'run')
+        self.assertEqual(self.dumps(), [[self.name]] * 2)
         self.go(0, 'verify')
-        self.corrupt(f'{self.root}/dumps/{name}')
-        self.go(tool.ARCHIVE_DAMAGED, 'verify')
-        self.assertEqual(self.pointer(), old)
+        self.assertEqual(self.state('ok-run', 'dest-b/')['destination'], 'b')
+        before = tree(self.root)
+        new = self.source(f'{TODAY}-120000')
+        self.go(0, '--destination', 'b', 'run')
+        self.assertIn(new, self.dumps()[1])
+        self.assertEqual(tree(self.root), before)
+        self.go(tool.CONFIG, '--destination', 'c', 'run')
+        self.go(tool.CONFIG, 'init')
+
+    def test_one_fails(self):
+        """[real] either one fails: the other still gets its backup, the exit code is the failure, and status names the one"""
+        for bad, good, root in (('a', 'b', self.root_b), ('b', 'a', self.root)):
+            marker = f'{self.root if bad == "a" else self.root_b}/{tool.MARKER}'
+            shutil.move(marker, f'{self.tmp}/marker')
+            self.clock += 60
+            new = self.source('20270120-1' + ('2' if bad == 'a' else '3') + '0000')
+            out = self.go(tool.WRONG_DISK, 'run')
+            self.assertIn(f'FAILED run {bad} exit={tool.WRONG_DISK}', out)
+            self.assertIn(f'run {good} ok', out)
+            self.assertIn(new, os.listdir(f'{root}/dumps'))
+            self.assertEqual(self.state('attempt-run', f'dest-{bad}/')['result'], 'failed')
+            out = self.go(tool.WRONG_DISK, 'status')
+            self.assertIn(f'PROBLEM {tool.WRONG_DISK} {bad}: ', out)
+            self.assertNotIn(f'PROBLEM {tool.WRONG_DISK} {good}: ', out)
+            shutil.move(f'{self.tmp}/marker', marker)
         self.go(0, 'run')
-        self.assertEqual(self.pointer(), name)
-        self.assertEqual(tree(f'{self.tmp}/source'), before)
-        self.go(tool.CONFIG, 'absence', '--until', '2027-01-21T10:00')
 
-    def test_only_by_explicit_role(self):
-        """[real] never the default, never mixed with the external disk, and the disk role still refuses a plain directory"""
-        good = dict(self.settings)
-        del self.settings['role']
-        self.go(tool.CONFIG, 'run')
-        for change in ({'role': 'disk'}, {'role': 'History'}, {'role': ''}, {'mount_point': SHM}, {'managed_dir': 'x'}, {'fstype': 'ext4'}):
-            self.settings = {**good, **change}
-            self.go(tool.CONFIG, 'run')
-        self.settings, self.disks = good, self.disk_sections
-        self.go(tool.CONFIG, 'run')
-        self.settings = {**self.disk_settings, 'role': 'disk', 'history_dir': self.root}
-        self.go(tool.CONFIG, 'run')
-        self.settings = {**self.disk_settings, 'managed_dir': 'history', 'mount_point': self.tmp}
-        self.go(tool.WRONG_DISK, 'run')
-
-    def test_wrong_directory(self):
-        """[real] missing, a link, without its marker, or inside or around the pull directory: refused, nothing written"""
-        self.source(f'{TODAY}-022500')
-        marker = f'{self.root}/{tool.MARKER}'
-        os.rename(marker, f'{self.tmp}/marker')
-        self.go(tool.WRONG_DISK, 'run')
-        os.rename(f'{self.tmp}/marker', marker)
-        before = tree(self.tmp)
-        os.symlink(self.root, f'{self.tmp}/link')
-        for path, code in ((f'{self.tmp}/link', tool.WRONG_DISK), (f'{self.tmp}/none', tool.ABSENT), (f'{self.tmp}/source/h', tool.CONFIG),
-                           (f'{self.tmp}/source', tool.CONFIG), (self.tmp, tool.CONFIG)):
-            self.settings['history_dir'] = path
-            self.go(code, 'run')
-            self.assert_no_success()
-        os.unlink(f'{self.tmp}/link')
-        after = tree(self.tmp)
-        self.assertEqual({k: v for k, v in after.items() if not k.startswith(('state', 'archive.conf'))},
-                         {k: v for k, v in before.items() if not k.startswith(('state', 'archive.conf'))})
-
-    def test_reserve(self):
-        """[real] the free-space reserve holds here as well"""
-        self.source(f'{TODAY}-022500')
-        self.settings['reserve_gib'] = 900000
-        self.go(tool.NO_SPACE, 'run')
-
-    def test_burst_displaces_one_place_per_day(self):
-        """[simulated clock, real files] the pull keeps 30 files; a bad source sends three dumps a night for ten nights"""
-        self.settings.update(keep_daily=30, keep_weekly=12, keep_monthly=12)
-        start = self.clock
-        for s in self.days(100):
-            self.source(s)
-        self.settings['max_delete_per_run'] = 99
+    def test_damage_at_one(self):
+        """[real] a damaged copy is found at its destination only; the other copy is untouched"""
         self.go(0, 'run')
-        good = set(self.names('dumps'))
-        self.settings['max_delete_per_run'] = 7
-        pulled = sorted(f'afldb_prod-{s}.dump' for s in self.days(30))
-        for name in sorted(good | {f'afldb_prod-{s}.dump' for s in self.days(100)}):
-            if name not in pulled:
-                self.drop_source(name)
-        for night in range(1, 11):
-            self.clock = start + night * 86400
-            day = dt.date(2027, 1, 20) + dt.timedelta(days=night)
-            old = dt.date(2027, 1, 20) - dt.timedelta(days=night)
-            for stamp in (f'{old:%Y%m%d}-235959', f'{day:%Y%m%d}-022500', f'{day:%Y%m%d}-120000'):
-                pulled.append(self.source(stamp, dump_bytes('bad' + stamp)))
-            for name in pulled[:3]:
-                self.drop_source(name)
-            pulled = pulled[3:]
-            self.go(0, 'run')
-        left = good & set(self.names('dumps'))
-        self.assertFalse(good & set(pulled), 'premise: the pull has lost every good dump')
-        self.assertGreaterEqual(len(left), len(good) - 10)
-        self.assertLessEqual(len(set(self.names('dumps')) - good), 10)
+        self.corrupt(f'{self.root_b}/dumps/{self.name}')
+        before = tree(self.root)
+        self.assertIn('FAILED verify b', self.go(tool.ARCHIVE_DAMAGED, 'verify'))
+        self.assertEqual(self.dumps(), [[self.name], []])
+        self.assertEqual({k: v for k, v in tree(self.root).items() if k != 'latest-verified.json'},
+                         {k: v for k, v in before.items() if k != 'latest-verified.json'})
+
+    def test_same_physical_disk(self):
+        """[simulated] two mounts on one physical disk are not two copies: both are refused"""
+        self.spec['disks'] = {str(os.stat(self.b['mount_point']).st_dev): ['sdy'], str(os.stat(SHM).st_dev): ['sdy']}
+        self.go(tool.WRONG_DISK, 'run')
+        self.assertEqual(self.dumps(), [[], []])
+        self.b['mount_point'] = SHM
+        self.b['managed_dir'] = self.managed + '-moved'
+        self.spec['disks'] = {}
+        self.go(tool.WRONG_DISK, 'run')
+        self.assertEqual(self.dumps()[0], [])
+
+    def test_swapped(self):
+        """[real] the two destinations are exchanged in the configuration: each marker refuses the other name"""
+        self.destinations = {'a': self.b, 'b': self.a}
+        self.go(tool.WRONG_DISK, 'run')
+        self.assertEqual(self.dumps(), [[], []])
+
+    def test_stop_ends_everything(self):
+        """[real] SIGTERM during the first destination: the second is not started"""
+        p = self.launch('run', hook='copy')
+        p.send_signal(signal.SIGTERM)
+        out, _ = p.communicate(timeout=30)
+        self.assertEqual(p.returncode, tool.INTERNAL, out)
+        self.assertEqual(self.dumps(), [[], []])
+        self.assertFalse(os.path.exists(f'{self.tmp}/state/dest-b/attempt-run.json'))
+        self.go(0, 'run')
 
 
 class Configuration(Case):
@@ -1202,15 +1237,18 @@ class Configuration(Case):
         """[real] unknown, missing, relative and nonsensical settings"""
         good = dict(self.settings)
         for change in ({'kep_daily': 3}, {'keep_daily': 0}, {'keep_daily': '3x'}, {'source_dir': 'relative'}, {'source_dir': '/a/../b'},
-                       {'mount_point': '/'}, {'managed_dir': '../x'}, {'managed_dir': ''}, {'database': 'x*'}, {'encryption': 'rot13'},
+                       {'database': 'x*'}, {'mount_point': '/mnt'}, {'encryption': 'rot13'},
                        {'encryption': 'gpg'}):
             self.settings = {**good, **change}
             self.go(tool.CONFIG, 'run')
         self.settings = good
-        self.disks = {}
-        self.go(tool.CONFIG, 'run')
-        self.disks = {'a': {'uuid': UUID}, 'b': {'uuid': UUID}}
-        self.go(tool.CONFIG, 'run')
+        for change in ({'mount_point': '/'}, {'mount_point': '/a/../b'}, {'managed_dir': '../x'}, {'managed_dir': ''}, {'uuid': 'x'},
+                       {'reserve_gib': 0}, {'max_total_gib': 0}, {'max_total_gib': ''}, {'serial': 'x'}):
+            self.destinations = {'a': {**self.a, **change}}
+            self.go(tool.CONFIG, 'run')
+        for bad in ({}, {'a': self.a, 'b': self.a}, {'../b': self.a}, {'a': {k: v for k, v in self.a.items() if k != 'reserve_gib'}}):
+            self.destinations = bad
+            self.go(tool.CONFIG, 'run')
 
     def test_writable_configuration(self):
         """[real] a configuration that others can change is refused"""
@@ -1227,7 +1265,7 @@ class Configuration(Case):
         path = f'{self.tmp}/template.conf'
         for replace in (False, True):
             if replace:
-                text = text.replace('<40 hexadecimal digits>', 'A' * 40).replace('<filesystem UUID, from the runbook>', UUID)
+                text = re.sub('<[^>]+>', lambda m: UUID_B if 'another' in m[0] else UUID if 'UUID' in m[0] else 'A' * 40, text)
             with open(path, 'w', encoding='ascii') as f:
                 f.write(text)
             os.chmod(path, 0o644)
@@ -1243,7 +1281,7 @@ class Configuration(Case):
         mounted = [m for m in probe.mounts() if m['path'] == '/'][-1]
         self.assertEqual(mounted['dev'], os.stat('/').st_dev)
         self.assertIsNone(probe.uuid_device('00000000-dead-beef-0000-000000000000'))
-        self.assertIsInstance(probe.physical_disks(mounted['dev']), dict)
+        self.assertIsInstance(probe.physical_disks(mounted['dev']), set)
 
 
 def launch(spec, argv):

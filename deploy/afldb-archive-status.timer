@@ -1,5 +1,5 @@
 [Unit]
-Description=AFLDB archive disk: health check twice a day (ISSUE-352)
+Description=AFLDB backup archive: health check twice a day (ISSUE-352)
 
 [Timer]
 # PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne). Every problem is mailed until it is solved.

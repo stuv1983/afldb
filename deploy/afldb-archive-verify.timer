@@ -1,5 +1,5 @@
 [Unit]
-Description=AFLDB archive disk: weekly re-hash of every dump (ISSUE-352)
+Description=AFLDB backup archive: weekly re-hash of every dump (ISSUE-352)
 
 [Timer]
 # PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne). Operations wait for each other (--wait).

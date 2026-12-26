@@ -1,0 +1,22 @@
+physical disks: {'/': ['sdd'], '/boot': ['sdd'], '/mnt/ssd': ['sdf'], '/mnt/backup': ['sdg'], '/mnt/media': ['sda', 'sdb', 'sdc', 'sde']}
+usb and array each separate from system, data SSD and one another: True
+## another mount, UUID and filesystem on the system disk (/boot)
+afldb-archive: FAILED run a exit=12: /boot is on the same physical disk as /
+   exit 12
+## the disk of the source under its own UUID (/mnt/ssd)
+afldb-archive: FAILED run a exit=12: /mnt/ssd is on the same physical disk as /mnt/ssd/afldb-cycle-20261227/backup-tool/quick2/tmp4p08lbgq/source
+   exit 12
+## the USB SSD with the UUID of the array
+afldb-archive: FAILED run a exit=12: the filesystem at /mnt/backup does not have the configured UUID
+   exit 12
+## the USB SSD with the wrong filesystem type
+afldb-archive: FAILED run a exit=12: filesystem type is ext4, expected xfs
+   exit 12
+## the right USB SSD, managed directory not installed
+afldb-archive: FAILED run a exit=12: managed directory afldb-archive: No such file or directory
+   exit 12
+## the right array, managed directory not installed
+afldb-archive: FAILED run a exit=12: managed directory afldb-archive: No such file or directory
+   exit 12
+ls: cannot access '/mnt/backup/afldb-archive': No such file or directory
+ls: cannot access '/mnt/media/afldb-archive': No such file or directory

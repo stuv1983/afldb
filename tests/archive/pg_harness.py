@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""AFLDB-ISSUE-352: real dumps and real restores for the archive disk tool.
+"""AFLDB-ISSUE-352: real dumps and real restores for the backup archive tool.
 
     pg_harness.py [test ...]      Linux, not root, PostgreSQL 16 server binaries (AFLDB_V2_PG_BIN)
 
 Makes a small synthetic database with the application's table names in a throwaway cluster (unix socket only), dumps it with
-pg_dump, archives the dump and restores it with the tool. The "disk" is /dev/shm, as in harness.py. Not part of `npm test`.
+pg_dump, archives the dump and restores it with the tool. The destination is in /dev/shm, as in harness.py. Not part of `npm test`.
 """
 import json
 import os
@@ -103,8 +103,21 @@ class Restore(harness.Case):
             receipt = json.load(f)
         self.assertEqual(receipt['checks'], {'tables': 5, 'players': 200, 'matches': 300, 'player_match_stats': 30100, 'migrations': 120,
                                              'leading_career_games': 250, 'careers_equal_to_match_rows': 200})
-        self.assertEqual(receipt['restored_from'], 'archive disk')
+        self.assertEqual(receipt['restored_from'], 'archive')
         self.assertEqual(os.listdir(f'{self.tmp}/work'), [])
+
+    def test_previous_generation(self):
+        """[real] the newest backup is damaged: the one before it becomes the latest, restores and answers the queries"""
+        older = self.source('20270119-022500', DUMP)
+        newer = self.source(f'{TODAY}-022500', make_dump('newer', SCHEMA.replace('CREATE ROLE afldb_app_test;', '')))
+        self.go(0, 'run')
+        self.go(0, 'restore-check', '--name', older)
+        self.assertEqual(self.pointer(), newer)
+        self.corrupt(f'{self.root}/dumps/{newer}')
+        self.drop_source(newer)
+        self.go(tool.ARCHIVE_DAMAGED, 'verify')
+        self.go(0, 'restore-check')
+        self.assertEqual((self.pointer(), self.pointer('latest-restore-verified')), (older, older))
 
     def test_too_few_rows(self):
         """[real] the restore works but the data is not what it should be"""

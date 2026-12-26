@@ -591,11 +591,11 @@ takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
 ```
 
-## 12. Backup archive disk (`tests/archive`, AFLDB-ISSUE-352)
+## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
 
 `tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
-`[real]` or `[simulated]`. The disk is a directory in `/dev/shm`; nothing here is evidence about a USB disk. Three more harnesses are
-run by hand after a change to `tools/maintenance/archive/`:
+`[real]` or `[simulated]`. The destinations are directories on filesystems in memory, so nothing here is evidence about a physical disk.
+Three more harnesses are run by hand after a change to `tools/maintenance/archive/`:
 
 ```bash
 python3 tests/archive/pg_harness.py                 # real pg_dump and restores, a throwaway cluster on a unix socket

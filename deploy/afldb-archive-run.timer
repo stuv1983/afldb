@@ -1,5 +1,5 @@
 [Unit]
-Description=AFLDB archive disk: nightly copy (ISSUE-352)
+Description=AFLDB backup archive: nightly copy (ISSUE-352)
 
 [Timer]
 # PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne). After the 03:10 off-host pull.

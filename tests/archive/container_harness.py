@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AFLDB-ISSUE-352: archive disk cases that need a mount an ordinary account cannot make.
+"""AFLDB-ISSUE-352: backup archive cases that need a mount an ordinary account cannot make.
 
     container_harness.py IMAGE      IMAGE: any local image with python3 3.11 or later; it is never pulled or changed
 
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 POINT = '/mnt/archive'
 CASES = {
     'full': ['--tmpfs', f'{POINT}:size=2m,mode=1777'],
-    'read-only': ['--tmpfs', f'{POINT}:ro,size=2m'],
+    'read-only': [],
     'bind': ['-v', '{bind}:' + POINT],
     'absent': [],
 }
@@ -29,17 +29,19 @@ def inside(case):
     class Mounted(harness.Case):
         def setUp(self):
             super().setUp()  # its archive in /dev/shm is replaced by the container's mount
-            self.settings['mount_point'] = POINT
+            self.a['mount_point'] = POINT
             self.spec['uuids'] = {harness.UUID: os.stat(POINT).st_dev if os.path.exists(POINT) else 0}
             self.name = self.source(f'{TODAY}-022500', harness.dump_bytes('x', 3 << 20))
 
         def test_full(self):
             """[real] ENOSPC from a 2 MiB filesystem: first refused by the space check, then, without that check, part way"""
             os.mkdir(f'{POINT}/{self.managed}', 0o700)
-            self.go(0, 'init-disk', '--disk', 'a')
+            self.a['reserve_gib'] = 1
+            with mock.patch.object(tool.Destination, 'free', lambda _: 1 << 50):
+                self.go(0, '--destination', 'a', 'init')
             self.go(tool.NO_SPACE, 'run')
-            self.assertIn('needed including the reserve', self.output)
-            with mock.patch.object(tool.Disk, 'free', lambda _: 1 << 50):
+            self.assertIn('needed besides the reserve', self.output)
+            with mock.patch.object(tool.Destination, 'free', lambda _: 1 << 50):
                 self.go(tool.NO_SPACE, 'run')
             self.assertIn('No space left on device', self.output)
             for sub in ('dumps', 'receipts', 'incoming'):
@@ -47,7 +49,9 @@ def inside(case):
             self.assert_no_success()
 
         def test_read_only(self):
-            """[real] a filesystem mounted read-only"""
+            """[real] a filesystem that Docker has mounted read-only: /sys, with a directory of its own as the managed one"""
+            self.a.update(mount_point='/sys', managed_dir='kernel', fstype='sysfs')
+            self.spec['uuids'] = {harness.UUID: os.stat('/sys').st_dev}
             self.go(tool.READ_ONLY, 'run')
             self.assert_no_success()
 
@@ -56,7 +60,7 @@ def inside(case):
             self.assertTrue(os.access(POINT, os.W_OK))
             before = harness.tree(POINT)
             self.go(tool.WRONG_DISK, 'run')
-            self.assertIn('no disk is mounted', self.output)
+            self.assertIn('no filesystem is mounted', self.output)
             with mock.patch.object(tool.os, 'access', lambda *_: False):
                 self.go(tool.ABSENT, 'run')
             self.assertEqual(harness.tree(POINT), before)

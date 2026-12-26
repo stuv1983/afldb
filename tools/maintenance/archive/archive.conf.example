@@ -1,5 +1,5 @@
-# AFLDB archive disk (AFLDB-ISSUE-352): configuration template. NOT INSTALLED by this repository.
-# Install as /etc/afldb-archive/archive.conf, root:root 0644 (docs/runbooks/backup-archive-disk.md). It holds no secret.
+# AFLDB backup archive (AFLDB-ISSUE-352): configuration template. NOT INSTALLED by this repository.
+# Install as /etc/afldb-archive/archive.conf, root:root 0644 (docs/runbooks/backup-archive.md). It holds no secret.
 # Every <...> must be replaced: the program refuses a value it does not understand and any setting it does not know.
 
 [archive]
@@ -7,41 +7,42 @@
 database = afldb_prod
 source_dir = /mnt/ssd/afldb-offhost-prod
 
-# Where: one directory on one filesystem. While the disk is unplugged the mount point must be root:root 0555.
-mount_point = /mnt/afldb-archive
-managed_dir = afldb-archive
-fstype = ext4
-# Optional, comma separated: further paths whose disk must never be the archive disk. /, source_dir, state_dir and work_dir
-# are always checked.
+# Optional, comma separated: further paths whose physical disks must not hold a destination. /, source_dir, state_dir and
+# work_dir are always checked, and the destinations against each other.
 forbid_devices_of =
 
-# Not for this disk: role = history, only for a separate computer that pulls for itself (runbook, appendix C).
-
-# Local state (also status.json for monitoring) and the workspace of the restore check.
+# Local state (small; also status.json for monitoring), and the workspace of the restore check, which is not on the system disk.
 state_dir = /var/lib/afldb-archive
-work_dir = /var/lib/afldb-archive/work
+work_dir = /mnt/ssd/afldb-archive/work
 pg_bindir = /usr/lib/postgresql/16/bin
 restore_checks = /etc/afldb-archive/restore-checks.json
 
-# gpg = each dump is encrypted to the owner's PUBLIC key before it reaches the disk; the private key is never on this host.
-# none = dumps, which hold password hashes and audit history, are readable by whoever holds the disk.
+# none = the restore check restores the archived bytes themselves. Dumps hold password hashes and audit history: only root and the
+#        archive account can read them, but so can whoever takes the disk.
+# gpg  = each dump is encrypted to the owner's PUBLIC key first; the private key is never on this host. If every copy of the
+#        private key is lost, the archive is worthless.
 encryption = gpg
 gpg_key_file = /etc/afldb-archive/archive-public-key.asc
 gpg_fingerprint = <40 hexadecimal digits>
 
-# Optional: a directory in which every run ADDS the encrypted dumps, for another machine or an upload tool to take (runbook,
-# appendix B). Nothing in it is ever changed or deleted by this program.
-# export_dir = /var/lib/afldb-archive/export
+# Optional: the newest dumps, encrypted, for another computer to take (runbook, section 8). Needs encryption = gpg. Never on the
+# system disk.
+# export_dir = /mnt/ssd/afldb-archive/export
+# export_keep = 30
+# max_export_gib = 5
 
-# Free space that must remain on the disk after a copy, and in work_dir during a restore check.
-reserve_gib = 50
-work_reserve_gib = 10
+# Free space that must remain at work_dir during a restore check, and at export_dir.
+work_reserve_gib = 50
+# A larger dump is refused with an alarm. Dumps have about 30 MB; find out why one grew before raising this.
+max_dump_mib = 300
 
-# Retention: the last dump of each of the newest N days, ISO weeks and months that have one (Melbourne dates).
+# Retention: the last dump of each of the newest N days, ISO weeks, months and years that have one (Melbourne dates).
+# One file can fill several places: about 50 files in all.
 keep_daily = 30
 keep_weekly = 12
 keep_monthly = 12
-# More deletions than this in one run (plus one per day the disk was away) set a hold instead.
+keep_yearly = 5
+# More deletions than this in one run (plus one per day since the last good run) set a hold instead.
 max_delete_per_run = 7
 
 # Alarm limits.
@@ -50,14 +51,22 @@ max_archive_age_hours = 30
 max_verify_age_hours = 216
 max_restore_age_hours = 216
 max_decrypt_age_days = 100
-max_disk_gap_days = 45
-max_absence_days = 14
 
-# One section per disk; a rotated pair has two. serial is optional and tells a cloned filesystem from the real disk.
-[disk:a]
-uuid = <filesystem UUID, from the runbook>
-serial = <ID_SERIAL_SHORT, from the runbook>
+# One section per destination, each on another physical disk. The filesystem is shared with other data: the tool uses only
+# managed_dir. All six settings are needed.
+[destination:usb]
+mount_point = /mnt/backup
+managed_dir = afldb-archive
+fstype = ext4
+uuid = <filesystem UUID>
+# Free space that must always remain for the others, and the most that everything this tool stores there may use.
+reserve_gib = 50
+max_total_gib = 20
 
-# [disk:b]
-# uuid = <filesystem UUID>
-# serial = <ID_SERIAL_SHORT>
+[destination:array]
+mount_point = /mnt/media
+managed_dir = afldb-archive
+fstype = xfs
+uuid = <another filesystem UUID>
+reserve_gib = 500
+max_total_gib = 20

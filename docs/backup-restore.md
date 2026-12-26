@@ -157,17 +157,17 @@ per-operation dumps kept as before. Copies are encrypted at rest by the destinat
 quarantine of a corrupted dump, no-op second pull): see the evidence README. Not rehearsed: the SSH transport itself
 (`rsync` over a forced-command key) and any object store.
 
-## 4a. Archive disk (prepared, not installed)
+## 4a. Archive on two more devices (prepared, not installed)
 
-`tools/maintenance/archive/afldb_archive.py` copies the dumps that the off-host pull has verified to a dedicated USB disk: encrypted to
-the owner's public key, read back, with 30 daily, 12 weekly and 12 monthly copies, a weekly re-read and a weekly restore check. It is an
-addition: the pull (§4) and the production schedule (§3) are unchanged and **stay the backup in force** until every acceptance line in
-section 6 of [the runbook](runbooks/backup-archive-disk.md) is true. It does not protect against root on its host, except for a
-disk that is unplugged, so a copy that this host cannot change is needed as well, and it satisfies no production release gate.
+`tools/maintenance/archive/afldb_archive.py` copies the dumps that the off-host pull has verified to a directory of its own on two other physical
+devices of the same host, reads them back, and keeps 30 daily, 12 weekly, 12 monthly and 5 yearly copies, with a weekly re-read
+and a weekly restore check at each. It is an addition: the pull (§4) and the production schedule (§3) are unchanged and **stay the
+backup in force** until every acceptance line in section 5 of [the runbook](runbooks/backup-archive.md) is true. It does not
+protect against root on its host, so a copy that this host cannot change is needed as well, and it satisfies no production release gate.
 
 **A history kept by a pulling machine must outlast 30 files.** `offhost-pull.sh --keep 30` keeps the newest 30 verified dumps, and a dump is
-"verified" when it matches the checksum its source gave it. A source that turns bad can therefore push every good copy out, one a night,
-without an alarm. The archive's weekly and monthly copies slow that down to months; any other long-term copy needs a rule by time as well.
+"verified" when it matches the checksum its source gave it. A source that turns bad can therefore push every good copy out within about ten
+nights, without an alarm. The archive takes at most one daily place per calendar day; any other long-term copy needs a rule by time as well.
 
 ## 5. What is not backed up
 
