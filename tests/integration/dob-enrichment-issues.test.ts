@@ -1,6 +1,6 @@
 import './guard';
 
-import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
+import { spawn, spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -1343,8 +1343,8 @@ print(json.dumps(out, sort_keys=True))
   // and the fixture administrator are removed here.
   describe('administrator acceptance is an adjudication for the canonical stage (AFLDB-ISSUE-419)', () => {
     // `path` is the AFL Tables source record asserting the date; `tag` names a new fixture player (pid null).
-    const stage = (mode: 'file' | 'rerun' | 'changed' | 'changed_commit', pid: number | null, path = 'players/I/I419_A.html', tag = 'A') => {
-      const script = String.raw`
+    type StageMode = 'file' | 'rerun' | 'changed' | 'changed_commit';
+    const STAGE_SCRIPT = String.raw`
 import json, os, sys
 from datetime import date
 sys.path.insert(0, "tools/migration")
@@ -1364,8 +1364,9 @@ try:
             pid = cur.fetchone()[0]
         asserted = date(1990, 3, 3) if mode.startswith("changed") else date(1990, 2, 2)
         dates_by_path = {path: {asserted}}
+        cur.execute("SELECT dob FROM players WHERE id = %s", (pid,))
         fixture = m.disagreement_assertions("i419-fixture", {pid: {asserted}}, {pid: set(dates_by_path)}, dates_by_path,
-                                            {pid: date(1990, 1, 1)})
+                                            {pid: cur.fetchone()[0]})
         # The stage reconciles its WHOLE current set, so the base's own recorded disputes are part of it.
         cur.execute("""SELECT entity_id, details -> 'disputed_by' -> %s FROM data_issues
                         WHERE issue_type = 'dob_conflict' AND resolved_at IS NULL AND details -> 'disputed_by' ? %s
@@ -1389,13 +1390,104 @@ finally:
     conn.close()
 print(json.dumps(out, sort_keys=True))
 `;
-      const run = importRole.spawn(python, ['-c', script, mode, pid === null ? 'none' : String(pid), path, tag], { cwd: root });
-      expect(run.status, importRole.diagnostics(run)).toBe(0);
-      return JSON.parse(run.stdout.trim().split('\n').pop()!) as {
-        counts: { filed: number; updated: number; removed: number; unchanged: number };
-        affected: boolean; open: number; rows: number; dob: string | null; disputed: boolean; pid: number;
-      };
+    const stageArgs = (mode: StageMode, pid: number | null, path: string, tag: string) =>
+      ['-c', STAGE_SCRIPT, mode, pid === null ? 'none' : String(pid), path, tag];
+    const stageResult = (stdout: string) => JSON.parse(stdout.trim().split('\n').pop()!) as {
+      counts: { filed: number; updated: number; removed: number; unchanged: number };
+      affected: boolean; open: number; rows: number; dob: string | null; disputed: boolean; pid: number;
     };
+    const stage = (mode: StageMode, pid: number | null, path = 'players/I/I419_A.html', tag = 'A') => {
+      const run = importRole.spawn(python, stageArgs(mode, pid, path, tag), { cwd: root });
+      expect(run.status, importRole.diagnostics(run)).toBe(0);
+      return stageResult(run.stdout);
+    };
+
+    // Cycle 26 Dec: an acceptance holds for the date it KEPT, and one made while the stage runs is never missed.
+    it('an acceptance survives a stored date corrected while the issue was open, and a stage already running', async () => {
+      const reason = 'Reviewed: the stored date is kept (cycle 26 Dec fixture).';
+      const [admin] = await sql<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i419-dob-moved@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      const players: number[] = [];
+      const file = async (tag: string) => {
+        const path = `players/I/I419_${tag}.html`;
+        const { pid } = stage('file', null, path, tag);
+        players.push(pid);
+        await sql`
+          INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+          VALUES ((SELECT id FROM sources WHERE key = 'afltables'), ${path}, ${pid}, 'unique', 'afltables_profile_url')`;
+        const [{ id }] = await sql<{ id: string }[]>`
+          SELECT id::text AS id FROM data_issues WHERE entity_type = 'player' AND entity_id = ${pid}
+             AND issue_type = 'dob_conflict' AND resolved_at IS NULL`;
+        return { pid, path, tag, id };
+      };
+      try {
+        // (a) The stored date is corrected while the issue is open; the open row keeps its first detection date.
+        const moved = await file('M');
+        await sql`UPDATE players SET dob = '1990-01-05' WHERE id = ${moved.pid}`;
+        expect(stage('rerun', moved.pid, moved.path, moved.tag)).toMatchObject({ counts: { filed: 0 }, open: 1, dob: '1990-01-05' });
+        const token = (await readBirthDateEvidenceToken(sql, moved.id))!;
+        expect(await importSql.begin((tx) => acceptBirthDateDiscrepancyLocked(tx, {
+          issueId: moved.id, evidenceToken: token, reason, adminUserId: admin.id }))).toMatchObject({ ok: true });
+        expect(stage('rerun', moved.pid, moved.path, moved.tag)).toMatchObject({
+          counts: { filed: 0, updated: 0, removed: 0 }, affected: false, open: 0, rows: 1, dob: '1990-01-05', disputed: false });
+        // Negative: the acceptance kept 5 January. Against any other stored date the assertion is open again.
+        await sql`UPDATE players SET dob = '1990-01-06' WHERE id = ${moved.pid}`;
+        expect(stage('rerun', moved.pid, moved.path, moved.tag)).toMatchObject({ counts: { filed: 1 }, open: 1, rows: 2, disputed: true });
+
+        // (b) Two real sessions: the administrator's transaction has decided and not yet committed when the stage runs.
+        const raced = await file('R');
+        const racedToken = (await readBirthDateEvidenceToken(sql, raced.id))!;
+        let decided!: () => void;
+        let release!: () => void;
+        const isDecided = new Promise<void>((resolve) => { decided = resolve; });
+        const gate = new Promise<void>((resolve) => { release = resolve; });
+        const decision = importSql.begin(async (tx) => {
+          const result = await acceptBirthDateDiscrepancyLocked(tx, {
+            issueId: raced.id, evidenceToken: racedToken, reason, adminUserId: admin.id });
+          decided();
+          await gate;
+          return result;
+        });
+        await Promise.race([isDecided, decision]);
+        const child = spawn(python, stageArgs('rerun', raced.pid, raced.path, raced.tag), { cwd: root,
+          env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
+        let stdout = '';
+        let stderr = '';
+        child.stdout.on('data', (chunk) => { stdout += String(chunk); });
+        child.stderr.on('data', (chunk) => { stderr += String(chunk); });
+        const exit = new Promise<number | null>((resolve) => { child.on('close', resolve); });
+        try {
+          let waiting = false;
+          for (let i = 0; i < 300 && !waiting && child.exitCode === null; i += 1) {
+            const [w] = await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks l JOIN pg_stat_activity a USING (pid)
+               WHERE NOT l.granted AND a.datname = current_database() AND a.usename = 'afldb_import'`;
+            waiting = w.n > 0;
+            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          expect(waiting, `the stage waits for the uncommitted decision\n${stderr}`).toBe(true);
+        } finally {
+          release();
+          await Promise.allSettled([decision, exit]);
+        }
+        expect(await decision).toMatchObject({ ok: true });
+        expect(await exit, stderr).toBe(0);
+        expect(stageResult(stdout)).toMatchObject({ counts: { filed: 0 }, affected: false, open: 0, rows: 1, disputed: false });
+      } finally {
+        await importSql.end({ timeout: 5 });
+        await sql.begin(async (tx) => {
+          await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+          await tx`DELETE FROM data_issue_adjudications WHERE admin_user_id = ${admin.id}`;
+          await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+        });
+        await sql`DELETE FROM data_edits WHERE table_name = 'players' AND row_id = ANY(${players})`;
+        await sql`DELETE FROM external_identities WHERE player_id = ANY(${players})`;
+        await cleanupIssue090Fixtures();
+        await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
+      }
+    }, 240_000);
 
     // Cycle 23 Dec b, owner validation item "NULL handling", in PostgreSQL itself (no table is written): a missing stored
     // date, a missing or non-numeric game count and missing assertion fields become JSON null, never SQL NULL, so the

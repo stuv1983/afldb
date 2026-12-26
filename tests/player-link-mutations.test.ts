@@ -64,6 +64,7 @@ import {
 } from '@/app/admin/player-links/discrepancies/actions';
 import {
   ACCEPTANCE_BUSY,
+  ACCEPTANCE_UNKNOWN,
   ACCEPTANCE_LOCK_TIMEOUT,
   ACCEPTANCE_PREFIX,
   ACCEPTANCE_STATEMENT_TIMEOUT,
@@ -4381,6 +4382,34 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       expect(text, legacy).toContain("AND resolved_at IS NOT NULL\n                  AND NOT coalesce(details ? 'reopened', false)");
     }
     expect(dob).toContain('return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))');
+    // Cycle 26 Dec: the open rows are locked before the resolutions are read, so an acceptance that commits while the
+    // stage runs is never missed (the real race is in tests/integration/dob-enrichment-issues.test.ts).
+    const reconcile = dob.slice(dob.indexOf('def reconcile_disagreement_issues'), dob.indexOf('touched = set(fresh)'));
+    expect(reconcile.indexOf('FOR UPDATE')).toBeGreaterThan(-1);
+    expect(reconcile.indexOf('FOR UPDATE')).toBeLessThan(reconcile.indexOf('resolved_at IS NOT NULL'));
+  });
+
+  it('an acceptance settles its assertions for the date it kept; another resolution, for the detection date', () => {
+    const script = String.raw`
+import json, sys
+sys.path.insert(0, "tools/migration")
+import enrich_birth_dates_afltables as m
+row = {"disputed_by": {m.PASS_KEY: [{"external_id": "p", "asserted": "1990-02-02", "existing_at_detection": "1990-01-01"}, "x"],
+                       "register": [{"external_id": "q", "asserted": "1990-03-03", "existing_at_detection": "1990-01-01"}]}}
+print(json.dumps({
+  "no_acceptance": sorted(m.adjudicated_fingerprints(row)),
+  "same_date": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": "1990-01-01"}})),
+  "moved": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": "1990-01-05"}})),
+  "null_kept": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"stored_dob": None}})),
+  "acceptance_without_date": sorted(m.adjudicated_fingerprints({**row, "acceptance": {"reason": "r"}})),
+  "empty": [sorted(m.adjudicated_fingerprints(d)) for d in (None, {}, [], {"disputed_by": None})],
+}))
+`;
+    const run = spawnSync(resolveTestPython(process.cwd()), ['-c', script], { cwd: process.cwd(), encoding: 'utf8' });
+    expect(run.status, run.stderr).toBe(0);
+    const at = (kept: string) => [['p', '1990-02-02', kept]];
+    expect(JSON.parse(run.stdout)).toEqual({ no_acceptance: at('1990-01-01'), same_date: at('1990-01-01'), moved: at('1990-01-05'),
+      null_kept: at('None'), acceptance_without_date: at('1990-01-01'), empty: [[], [], [], []] });
   });
 
   // AFLDB-ISSUE-426: the register pass's dob_internal_conflict evidence and adjudication rule, evaluated in the real
@@ -4692,6 +4721,17 @@ print(json.dumps(cases, sort_keys=True, default=list))
     installImportClient(other.tx);
     expect(await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 }))
       .toEqual({ ok: false, error: 'The acceptance could not be recorded: duplicate key value' });
+    // Cycle 26 Dec: a lost connection may have lost only the COMMIT's answer, so the outcome is reported as unknown.
+    for (const code of ['CONNECTION_CLOSED', 'CONNECTION_ENDED', 'CONNECTION_DESTROYED', '57P01', '08006']) {
+      const lost = failing(code, 'connection lost');
+      installImportClient(lost.tx);
+      expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }), code)
+        .toEqual({ ok: false, error: ACCEPTANCE_UNKNOWN });
+    }
+    const refused = failing('CONNECT_TIMEOUT', 'write CONNECT_TIMEOUT');
+    installImportClient(refused.tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }))
+      .toEqual({ ok: false, error: 'The acceptance could not be recorded: write CONNECT_TIMEOUT' });
   });
 
   const form = (fields: Record<string, string>) => {

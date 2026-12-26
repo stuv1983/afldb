@@ -1,6 +1,6 @@
 import './guard';
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -561,6 +561,78 @@ describe.skipIf(!canRun)(
       expect(seen?.applied).toEqual({ ok: true });
       expect(seen?.issue).toEqual({ open: 0, resolution: `linked to player ${player.id} by an administrator` });
     }, 120_000);
+
+    // Cycle 26 Dec: two real sessions. The administrator's transaction has accepted and not yet committed when the
+    // importer's backlog step runs as the --link-only path runs it (no person row locked: nobody's link changed); it must
+    // wait for the decision and must not file the issue again.
+    it('does not refile a discrepancy accepted while the importer was running', async () => {
+      const [issue] = await sql<{ id: string; key: string; games: number }[]>`
+        SELECT d.id::text AS id, d.issue_key AS key, p.reported_games AS games
+          FROM data_issues d JOIN draft_persons p ON d.issue_key = 'draftguru-person:' || p.player_url
+         WHERE d.issue_type = 'unlinked_player_with_games' AND d.resolved_at IS NULL
+           AND p.source_id = ${draftguruSourceId} AND p.is_matching_backlog
+         ORDER BY p.player_url LIMIT 1`;
+      expect(issue, 'an unbridged backlog person with an open issue').toBeDefined();
+      const [admin] = await sql<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i419-backlog-race@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      let decided!: () => void;
+      let release!: () => void;
+      const isDecided = new Promise<void>((resolve) => { decided = resolve; });
+      const gate = new Promise<void>((resolve) => { release = resolve; });
+      try {
+        const decision = importSql.begin(async (tx) => {
+          const result = await acceptBacklogDiscrepancyLocked(tx, { issueId: issue.id, expectedReportedGames: issue.games,
+            reason: 'Reviewed while the importer was running (cycle 26 Dec fixture).', adminUserId: admin.id });
+          decided();
+          await gate;
+          return result;
+        });
+        await Promise.race([isDecided, decision]);
+        const step = [
+          'import os, sys; sys.path[:0] = ["tools/rebuild/draftguru", "tools/migration"]',
+          'import import_draftguru as m, psycopg',
+          'c = psycopg.connect(os.environ["AFLDB_IMPORT_DATABASE_URL"])',
+          'print(m.sync_backlog_issues(c.cursor())["opened"]); c.commit(); c.close()',
+        ].join('\n');
+        const child = spawn(python, ['-c', step], { cwd: root,
+          env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
+        let output = '';
+        child.stdout.on('data', (chunk) => { output += String(chunk); });
+        child.stderr.on('data', (chunk) => { output += String(chunk); });
+        const exit = new Promise<number | null>((resolve) => { child.on('close', resolve); });
+        try {
+          let waiting = false;
+          for (let i = 0; i < 300 && !waiting && child.exitCode === null; i += 1) {
+            const [w] = await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks l JOIN pg_stat_activity a USING (pid)
+               WHERE NOT l.granted AND a.datname = current_database() AND a.usename = 'afldb_import'`;
+            waiting = w.n > 0;
+            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          expect(waiting, `the importer waits for the uncommitted decision\n${output}`).toBe(true);
+        } finally {
+          release();
+          await Promise.allSettled([decision, exit]);
+        }
+        expect(await decision).toMatchObject({ ok: true });
+        expect(await exit, output).toBe(0);
+        expect(output.trim()).toBe('0');
+        const open = await sql<{ id: string }[]>`
+          SELECT id::text AS id FROM data_issues
+           WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${issue.key} AND resolved_at IS NULL`;
+        expect(open).toEqual([]);
+      } finally {
+        await importSql.end({ timeout: 5 });
+        await sql.begin(async (tx) => { await deleteLedgerRows(tx, tx`admin_user_id = ${admin.id}`); });
+        await sql`UPDATE data_issues SET resolved_at = NULL, resolution = NULL, details = details - 'acceptance'
+                   WHERE id = ${issue.id}::bigint
+                     AND NOT EXISTS (SELECT 1 FROM data_issues o WHERE o.issue_type = 'unlinked_player_with_games'
+                                      AND o.issue_key = ${issue.key} AND o.resolved_at IS NULL)`;
+        await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
+      }
+    }, 240_000);
 
     // AFLDB-ISSUE-419 (owner decision OD-G6 rules 4-7): the administrator acceptance, through the real admin path on the
     // import role, survives a real unchanged re-import, a change in reported games reopens it (the real writer), and

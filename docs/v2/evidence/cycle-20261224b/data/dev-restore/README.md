@@ -21,7 +21,7 @@ bash $S candidate <dump> <its sha256> /home/arm/<ops dir>/facts-before.txt      
 # 3. Swap. Refuses while any session is connected to either database.
 bash $S swap <stamp>                                                             # PASS: SWAP-OK
 # 4. Start and check.
-sudo systemctl start afldb.service && curl -s http://127.0.0.1:3100/api/health   # PASS: "status":"ok","database":"ok"
+sudo systemctl start afldb.service && curl -s --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:3100/api/health   # PASS: "status":"ok","database":"ok"
 sudo systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer
 # To go back: stop as in step 1, then: bash $S unswap <stamp>
 ```
@@ -59,6 +59,8 @@ Source: a fresh read-only dump of shared DEV (07:11:23Z, SHA-256 `56868899…20b
 
 The first attempt reported 8 differing lines. They were sort-order differences between the two locales in this tool's own fingerprint, not data; every
 sort is now `COLLATE "C"`. Restore plus grants took under 40 s on the stand-in.
+
+(26 Dec: rehearsed on a stand-in, and the health line corrected: [`cycle-20261226`](../../../cycle-20261226/data/dev-restore/README.md).)
 
 **Not rehearsed:** the `systemctl` steps, the `curl` health check, and the sudo path. `candidate` and `swap` call `sudo -u postgres psql` inside the script; every
 rehearsal replaced those calls (`DR_SU`) with the stand-in's own superuser. `packet-rehearsal.txt` leaves out some lines: see [`../409/README.md`](../409/README.md) section 3.

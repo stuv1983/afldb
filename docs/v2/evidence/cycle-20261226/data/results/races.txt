@@ -1,0 +1,166 @@
+### races and moved date: the code of origin/main, 95ccc05f
+before-moved-copy rc=0 31s 2026-12-25T21:05:31Z
+before-moved rc=0 7s 2026-12-25T21:05:38Z
+0 open {"disputed":true,"detectionEqualsStored":[true],"open":1,"accepted":0}
+1 saveEdit {"ok":true}
+1 stored date corrected {"disputed":true,"detectionEqualsStored":[false],"open":1,"accepted":0}
+  stage rc=0 dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+2 stage, issue still open {"disputed":true,"detectionEqualsStored":[false],"open":1,"accepted":0}
+3 accept {"ok":true}
+3 accepted {"disputed":false,"detectionEqualsStored":null,"open":0,"accepted":1}
+  stage rc=0 dob_conflict (afltables_club_list): filed 1, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 1 player(s)
+4 stage again, unchanged source {"disputed":true,"detectionEqualsStored":[true],"open":1,"accepted":1}
+MOVED-DEFECT the accepted discrepancy was filed again on an unchanged source
+before2-racedob-copy rc=0 29s 2026-12-25T21:08:47Z
+before2-racedob rc=0 5s 2026-12-25T21:08:52Z
+{
+ "db": "afldb_v2_c1226dracedob_test",
+ "kind": "dob",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "1",
+   "open": false,
+   "resolution": "accepted: "
+  },
+  {
+   "id": "3524",
+   "open": true,
+   "resolution": null
+  }
+ ],
+ "importer": [
+  "dob_conflict (afltables_club_list): filed 1, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 1 player(s)"
+ ]
+}
+RACE-DEFECT open rows after the acceptance: 1
+before2-racebl-copy rc=0 53s 2026-12-25T21:09:47Z
+before2-racebl rc=0 47s 2026-12-25T21:10:34Z
+{
+ "db": "afldb_v2_c1226dracebl_test",
+ "kind": "backlog",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "10",
+   "open": false,
+   "resolution": "accepted: "
+  }
+ ],
+ "importer": [
+  "backlog issues: opened                     0",
+  "backlog issues: refreshed                  0",
+  "backlog issues: resolved                   0",
+  "backlog issues: superseded                 0"
+ ]
+}
+RACE-OK the accepted issue stayed accepted
+RACES-DONE
+before3-racesync-copy rc=0 76s 2026-12-25T21:12:08Z
+before3-racesync rc=0 9s 2026-12-25T21:12:17Z
+{
+ "db": "afldb_v2_c1226dracesync_test",
+ "kind": "sync",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "10",
+   "open": false,
+   "resolution": "accepted: "
+  },
+  {
+   "id": "3531",
+   "open": true,
+   "resolution": null
+  }
+ ],
+ "importer": [
+  "backlog issues: {'opened': 1, 'refreshed': 0, 'resolved': 0, 'superseded': 0}"
+ ]
+}
+RACE-DEFECT open rows after the acceptance: 1
+
+### the same at 1235b3fe
+head 1235b3feda21990f17892a98f11b810b39867998 club list club-lists-20260905
+after-moved-copy rc=0 64s 2026-12-25T21:14:55Z
+after-moved rc=0 9s 2026-12-25T21:15:04Z
+0 open {"disputed":true,"detectionEqualsStored":[true],"open":1,"accepted":0}
+1 saveEdit {"ok":true}
+1 stored date corrected {"disputed":true,"detectionEqualsStored":[false],"open":1,"accepted":0}
+  stage rc=0 dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+2 stage, issue still open {"disputed":true,"detectionEqualsStored":[false],"open":1,"accepted":0}
+3 accept {"ok":true}
+3 accepted {"disputed":false,"detectionEqualsStored":null,"open":0,"accepted":1}
+  stage rc=0 dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s)
+4 stage again, unchanged source {"disputed":false,"detectionEqualsStored":null,"open":0,"accepted":1}
+MOVED-OK the acceptance holds on an unchanged source
+after-racedob-copy rc=0 33s 2026-12-25T21:15:42Z
+after-racedob rc=0 3s 2026-12-25T21:15:45Z
+{
+ "db": "afldb_v2_c1226dracedob_test",
+ "kind": "dob",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "1",
+   "open": false,
+   "resolution": "accepted: "
+  }
+ ],
+ "importer": [
+  "dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s)"
+ ]
+}
+RACE-OK the accepted issue stayed accepted
+after-racebl-copy rc=0 58s 2026-12-25T21:16:49Z
+after-racebl rc=0 54s 2026-12-25T21:17:43Z
+{
+ "db": "afldb_v2_c1226dracebl_test",
+ "kind": "backlog",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "10",
+   "open": false,
+   "resolution": "accepted: "
+  }
+ ],
+ "importer": [
+  "backlog issues: opened                     0",
+  "backlog issues: refreshed                  0",
+  "backlog issues: resolved                   0",
+  "backlog issues: superseded                 0"
+ ]
+}
+RACE-OK the accepted issue stayed accepted
+after-racesync-copy rc=0 16s 2026-12-25T21:18:06Z
+after-racesync rc=0 6s 2026-12-25T21:18:12Z
+{
+ "db": "afldb_v2_c1226dracesync_test",
+ "kind": "sync",
+ "decisionOk": true,
+ "importerWaitedOn": "afldb_import waits for a transactionid lock",
+ "importerExit": 0,
+ "rows": [
+  {
+   "id": "10",
+   "open": false,
+   "resolution": "accepted: "
+  }
+ ],
+ "importer": [
+  "backlog issues: {'opened': 0, 'refreshed': 0, 'resolved': 0, 'superseded': 0}"
+ ]
+}
+RACE-OK the accepted issue stayed accepted
+RACES-DONE
