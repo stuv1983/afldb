@@ -1949,8 +1949,6 @@ describe.skipIf(!canRun)(
     afterAll(async () => {
       try {
         await reset();
-        await sql`DELETE FROM import_batches WHERE id > ${batchFloor}::bigint AND tool = 'import_draftguru.py'
-                    AND NOT EXISTS (SELECT 1 FROM draft_picks k WHERE k.import_batch_id = import_batches.id)`;
         await sql`DELETE FROM auth_users WHERE id = ${adminId}`;
       } finally {
         rmSync(dir, { recursive: true, force: true });

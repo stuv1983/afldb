@@ -303,7 +303,7 @@ def lock_draftguru_imports(pg) -> None:
         cur.execute("SELECT pg_try_advisory_lock(%s, %s)", IMPORT_LOCK_KEY)
         row = cur.fetchone()
         if row is None or row[0] is not True:
-            print("  waiting for another DraftGuru import to finish")
+            print("  waiting for another DraftGuru import to finish", flush=True)
             cur.execute("SELECT pg_advisory_lock(%s, %s)", IMPORT_LOCK_KEY)
 
 
