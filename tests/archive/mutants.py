@@ -58,6 +58,10 @@ MUTANTS = [
     ('stale source accepted', 'if self.source_age_hours(sources) > self.cfg.max_source_age_hours:', 'if False:'),
     ('empty archive verifies', "        if not entries:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive", "        if False:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive"),
     # Something is deleted that must stay
+    ('backdated dumps displace genuine ones', '        if displacing:\n', '        if False:\n'),
+    ('history on the source accepted', 'if os.path.commonpath([real, other]) in (real, other):', 'if False:'),
+    ('history role takes disks', "            if self.disks:\n", '            if False:\n'),
+    ('history role implied by its setting', "self.role = raw.pop('role', 'disk')", "self.role = raw.pop('role', 'history' if 'history_dir' in raw else 'disk')"),
     ('retention after a problem', '        elif not problems:\n', '        else:\n'),
     ('hold ignored', '        if held:\n            problems', '        if False:\n            problems'),
     ('no limit on deletions', 'if len(delete) > self.cfg.max_delete_per_run', 'if len(delete) > 10**9 + self.cfg.max_delete_per_run'),
@@ -70,7 +74,10 @@ MUTANTS = [
     ('interrupted deletion not settled', "if name.endswith('.deleting'):  # an", 'if False:  # an'),
     ('temporary files left', '                if TEMP_RE.fullmatch(name):\n                    self.own_file', '                if TEMP_RE.fullmatch(name):\n                    continue\n                    self.own_file'),
     ('no lock', 'fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)', 'pass'),
-    # Encryption
+    # Encryption and export
+    ('plaintext export accepted', "if self.export_dir and self.encryption != 'gpg':", 'if False:'),
+    ('export failure ignored', "problems.append((error.code, f'export: {error}'))", 'log(str(error))'),
+    ('exported files replaced', 'if stored in present or stored == name:', 'if stored == name:'),
     ('missing key means plaintext', "        raise ArchiveError(NO_KEY, 'the encryption key file is missing; nothing is written unencrypted')",
      "        cfg.encryption = 'none'\n        return"),
     ('fingerprint not checked', "if kinds.count('pub') != 1 or first != cfg.gpg_fingerprint:", 'if False:'),

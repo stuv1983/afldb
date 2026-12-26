@@ -163,7 +163,11 @@ quarantine of a corrupted dump, no-op second pull): see the evidence README. Not
 the owner's public key, read back, with 30 daily, 12 weekly and 12 monthly copies, a weekly re-read and a weekly restore check. It is an
 addition: the pull (§4) and the production schedule (§3) are unchanged and **stay the backup in force** until every acceptance line in
 section 6 of [the runbook](runbooks/backup-archive-disk.md) is true. It does not protect against root on its host, except for a
-disk that is unplugged, and it satisfies no production release gate.
+disk that is unplugged, so a copy that this host cannot change is needed as well, and it satisfies no production release gate.
+
+**A history kept by a pulling machine must outlast 30 files.** `offhost-pull.sh --keep 30` keeps the newest 30 verified dumps, and a dump is
+"verified" when it matches the checksum its source gave it. A source that turns bad can therefore push every good copy out, one a night,
+without an alarm. The archive's weekly and monthly copies slow that down to months; any other long-term copy needs a rule by time as well.
 
 ## 5. What is not backed up
 

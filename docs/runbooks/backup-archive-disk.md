@@ -6,13 +6,17 @@ The current process (the 03:10 off-host pull and its 30 copies) stays in force a
 ## 1. What this is
 
 A nightly copy of the already pulled and verified production dumps to a dedicated USB disk: encrypted, read back, and kept for
-30 days, 12 weeks and 12 months. Recommended: **two disks, one always unplugged**, swapped monthly.
+30 days, 12 weeks and 12 months. This runbook is for **one permanently connected disk**. A rotated pair is appendix A.
+
+**One connected disk is not enough on its own:** whoever becomes root on this server can destroy it together with the pull's copies.
+A copy that this server cannot change is needed as well: a second computer that pulls for itself, else a storage bucket whose
+files cannot be deleted, else a rotated second disk. Appendix B prepares files for the first two.
 
 | It protects against | It does not protect against |
 |---|---|
 | loss of the server's SSD; deletion or damage of the pull directory; needing a backup older than 30 days | **root on this server.** Root can alter this tool, its records and every connected disk. `arm` can become root |
 | a stolen or lost disk (only ciphertext is on it) | a wrong or malicious dump that production itself made and hashed |
-| with two disks: anything that happens to the server while a disk is unplugged, up to its last swap | fire or theft, unless the unplugged disk is kept elsewhere |
+| needing the history when the pull keeps only its 30 newest | fire or theft at the server's location |
 
 It does not satisfy a production release gate (G0, Q1 to Q7, D-R2) and is no evidence for one.
 
@@ -31,7 +35,7 @@ its key would have to be on the server.
 
 ## 2. Before you start
 
-- [ ] The disk, and paper for its model, serial number and size.
+- [ ] The disk (1 TB is ample), and paper for its model, serial number and size.
 - [ ] 1 to 2 hours between 09:00 and 17:00, not on or the day before a production release sitting.
 - [ ] This checkout at the reviewed commit, on the server. Below, `$SRC` is its path.
 - [ ] The ISSUE-428 maintenance change, if installed: **write a hold** (`docs/dev-host-maintenance.md` section 3). Its gate
@@ -117,7 +121,7 @@ Each destructive command stands behind its own confirmation. Run them one at a t
 confirm_disk && sudo wipefs --all "$DISK"
 # DESTRUCTIVE 2. One partition over the whole disk.
 confirm_disk && sudo sgdisk --clear --new=1:0:0 --typecode=1:8300 --change-name=1:afldb-archive "$DISK" && sudo udevadm settle
-# DESTRUCTIVE 3. ext4. The label is the same on both disks of a pair, because the mount goes by label.
+# DESTRUCTIVE 3. ext4. Keep this label: the mount goes by it.
 confirm_disk && sudo mkfs.ext4 -L afldb-archive -m 1 -E lazy_itable_init=0,lazy_journal_init=0 "$DISK-part1"
 ```
 
@@ -222,31 +226,24 @@ systemctl list-timers 'afldb-archive*'
 - [ ] After one attended reboot the disk is mounted, the timers are listed and the status is OK. After one reboot **without** the
       disk (declare the absence first) the server came up normally.
 - [ ] Seven nights in a row are OK without help.
-- [ ] With two disks: one swap in each direction is done, and the unplugged disk is stored elsewhere.
+- [ ] It is written down which copy this server cannot change, or that there is none yet.
 
 Until then, and afterwards too, the off-host pull continues unchanged. Remove the ISSUE-428 hold.
 
-## 7. Swap the disks (monthly), remove one safely
-
-The first time, prepare disk b with sections 3 to 5: unplug disk a first (steps 1 and 2 below), but **make the
-`~/afldb-disks-before.txt` list while disk a is still connected**; add `[disk:b]` to the configuration; mount it, make its
-`afldb-archive` directory, and use `init-disk --disk b`. Do not add a second line to `/etc/fstab`: both disks have the same label.
+## 7. Unplug the disk safely
 
 ```bash
-archive absence --until 2027-02-01T20:00 --next b --reason "monthly swap"    # Melbourne time, at most 14 days ahead
-sudo umount /mnt/afldb-archive                         # 1. "target is busy": an operation is running; wait, never force
-sudo udisksctl power-off -b "$(readlink -f /dev/disk/by-id/usb-THE_DISK_TO_REMOVE)"   # 2. then unplug it. NOT the /mnt/backup SSD
-# connect the other disk, wait ten seconds
+archive absence --until 2027-02-01T20:00 --reason "moving the server"      # Melbourne time, at most 14 days ahead
+sudo umount /mnt/afldb-archive                         # "target is busy": an operation is running; wait, never force
+sudo udisksctl power-off -b "$(readlink -f /dev/disk/by-id/usb-THE_ARCHIVE_DISK)"   # then unplug it. NOT the /mnt/backup SSD
+# afterwards: connect it, wait ten seconds
 sudo mount /mnt/afldb-archive
 sudo systemctl start afldb-archive@run.service && sudo systemctl start afldb-archive@verify.service
 archive absence --clear
 archive status
 ```
 
-- **Never connect both disks at once** except by accident: a compromised or failing server could then reach both. Status alarms (16).
-- If the wrong one of the two comes back, it still gets its backups, and status alarms until the other one is used (17).
-- A disk not used for 45 days alarms (65).
-- With one disk only, use the same steps without `--next`. **Outside a declared absence a missing disk is an alarm.**
+**Outside a declared absence a missing disk is an alarm.** An absence ends by itself at the time given.
 
 ## 8. Decryption test and restore from the disk (every three months, and at acceptance)
 
@@ -290,7 +287,7 @@ Read `journalctl -u 'afldb-archive*' -n 100` and `archive status`. The number in
 | 12 | not the configured disk, or its marker or ownership is wrong | identify the disk (section 3). Never edit the marker to make it fit |
 | 13, 15 | read-only, or I/O errors | `dmesg`; section 10. A disk that reports errors is replaced, not repaired and trusted |
 | 14 | too little space on the disk or in the workspace | find out why: the archive should need a few GB |
-| 16, 17 | both disks connected; the other disk is due | unplug one; swap |
+| 16, 17 | rotated pair: both disks are connected; the other disk is due | appendix A |
 | 20, 21 | no dump, or no recent dump at the source | the off-host pull or production's backup has failed: that is the real problem |
 | 22 | a source dump failed its checksum or cannot be read | treat as an incident: compare with production's checksum |
 | 30 | an archived dump was damaged; it is in `quarantine/` | the next run copies it again if the source still has it; run `verify`; suspect the disk |
@@ -309,9 +306,9 @@ only sign of that.
 
 ## 10. Replace or roll back
 
-**A disk fails:** declare an absence, unmount and unplug it, and connect the other one. Prepare the new disk with sections 3 and 4 and give it a **new
+**A disk fails:** declare an absence, unmount and unplug it. Prepare the new disk with sections 3 and 4 and give it a **new
 name** (`[disk:c]`) in place of the old section. The next run copies every dump the source still has; older ones exist only on the
-other disk. Destroy the old disk or keep it: it holds only ciphertext.
+old disk and in your other copy. Destroy the old disk or keep it: it holds only ciphertext.
 
 **A filesystem was damaged:** `sudo umount /mnt/afldb-archive`, then `sudo e2fsck -n "$DISK-part1"` (read-only). Repairing changes the disk: do it
 only while another good copy exists, then run `verify`.
@@ -333,6 +330,87 @@ sudo rmdir /mnt/afldb-archive
 ## 11. What has not been tested
 
 The tool was tested with synthetic and small databases on real but temporary filesystems (`docs/testing.md` section 12). **Not tested, because it
-needs root or the disk:** the units' sandbox and capability, the `archive` function, the mount and `nofail`, `udisksctl`, unplugging
+needs root or the disk:** the units' sandbox and capability, the `archive` function, the mount and `nofail`, `udisksctl`, any real second computer or upload, unplugging
 a real disk during a copy, SMART through the enclosure, and a boot with and without the disk. Section 6 covers all of them; if the
 sandbox is too strict, the services fail and alarm, they do not write elsewhere.
+
+## Appendix A. Two disks in rotation, one always unplugged
+
+Only if you have neither a second computer nor a bucket. The unplugged disk survives whatever happens to the server up to its last
+swap. **But a server that was already compromised can damage each disk in turn as it is connected.** Therefore: check the
+disk you just unplugged on **another computer**, and connect the stored disk only if that check passes.
+
+**Prepare disk b once:** make the `~/afldb-disks-before.txt` list while disk a is still connected; unplug disk a (section 7);
+sections 3 and 4 for disk b, with the same label; add `[disk:b]` to the configuration; mount it, make its `afldb-archive` directory as
+in section 5, and `archive init-disk --disk b`. Do **not** add a second line to `/etc/fstab`.
+
+**Each month:**
+
+1. `archive absence --until ... --next b --reason "monthly swap"`, then unmount, power off and unplug disk a as in section 7.
+2. Check disk a on another Linux computer (a live USB stick will do; not this server). Keep the hash list with your key copies, not here:
+
+   ```bash
+   sudo mount -o ro,nodev,nosuid,noexec /dev/disk/by-label/afldb-archive /mnt
+   sudo sh -c 'cd /mnt/afldb-archive/dumps && sha256sum -c --ignore-missing --quiet -' < hashes-a.txt && echo UNCHANGED   # not the first time
+   sudo sh -c 'cd /mnt/afldb-archive/dumps && ls && sha256sum *.gpg' | tee hashes-a.new
+   ```
+
+   Every file that was on the last list and still exists must be unchanged; the files must be the ones retention should have left
+   (30 days, 12 weeks, 12 months); and one new dump must decrypt (section 8). Then `grep dump.gpg$ hashes-a.new | grep '  ' > hashes-a.txt`.
+3. **If anything is wrong, do not connect disk b.** It may be the last good copy. Find out what happened to the server first.
+4. Connect disk b, mount it, and continue as in section 7. Store disk a away from the server, preferably in another building.
+
+- **Never connect both disks at once.** Status alarms (16).
+- If the wrong one of the two comes back, it still gets its backups, and status alarms until the other one is used (17).
+- A disk not used for 45 days alarms (65).
+
+## Appendix B. Files for another machine or an upload tool (`export_dir`)
+
+Optional, off by default, tested locally only. No provider, transport or credential is part of this repository.
+
+```bash
+sudo install -d -o afldb-archive -g afldb-archive -m 0755 /var/lib/afldb-archive/export
+sudoedit /etc/afldb-archive/archive.conf               # remove the # before export_dir
+```
+
+Every run then adds each archived dump it finds missing there, as ciphertext only: `NAME.dump.gpg` (appears only when complete), `NAME.dump.gpg.sha256`,
+and `MANIFEST.sha256` over all of them. A taker copies new files and runs `sha256sum --strict -c MANIFEST.sha256`. The program never changes
+or deletes an exported dump; the space it needs (about 30 MB a day, on the server's system disk) is guarded by
+`work_reserve_gib`, and you remove old files once every taker has them. The next run exports again any that are still archived on the disk.
+
+Rules for the taker, because this server may one day be the attacker:
+
+- **It fetches or accepts new names only.** It never overwrites or deletes a file because this side changed or removed it, and this server holds no
+  credential that can delete its copies.
+- **Its history must reach further back than 30 files.** With "keep the newest 30", thirty bad new dumps, one a night or all at once, push
+  out every good one. That holds for any machine that pulls dumps, including one that pulls from production itself with
+  `offhost-pull.sh --keep 30`. Keep by time (for example 12 months of weekly files), or make files undeletable for a fixed period, and
+  let a human see it when a night brings more than one or two files.
+- `MANIFEST.sha256` comes from this server. It proves a complete transfer, not that the server is honest: a file that changes under an old name
+  is an alarm.
+- The taker cannot check the content without the private key. Do the decryption test (section 8) on its copy as well.
+
+## Appendix C. A long history on a separate computer that pulls for itself (`role = history`)
+
+For a computer that runs `offhost-pull.sh` against production by its own schedule, and that this server cannot log in to. The pull keeps
+30 files and accepts up to three new ones a run, so a bad source can push out every good dump in about ten nights. This second job
+keeps the 30-day, 12-week and 12-month history next to it, **on the same disk**.
+
+```ini
+[archive]
+role = history
+history_dir = /srv/afldb-history
+# instead of mount_point, managed_dir, fstype and every [disk:...] section, which are refused with this role
+```
+
+- It drops only the checks that need a disk of its own: mount, UUID, serial number, filesystem type, different device. The marker, checksums,
+  read-back, receipts, retention limit, hold, restore check, locks and alarms are the same. It never writes to the pull directory.
+- The role must be written out. Without it every rule of the external disk applies, and settings of the two roles cannot be mixed.
+- **Displacement is limited.** However many dumps arrive, they can take at most one daily place per calendar day, because older-dated dumps that would push
+  something out are not copied and future dates are refused. In the test, thirty bad dumps in ten nights empty the pull and
+  remove at most ten good dumps from the history. It is a delay, not immunity: a bad source that nobody notices also fills the weekly
+  and monthly places in the end. Look at the restore check's numbers.
+- **It does not survive the loss of that computer's disk**, and its root can delete it. It complements the archive on this server.
+- Installation differs from section 5: no mount and no fstab line; `history_dir` is created `0700` for `afldb-archive`; and the units need a drop-in
+  (`systemctl edit afldb-archive@.service`) with `ReadWritePaths=/srv/afldb-history`. Then `init-disk --disk history`.
+  That computer needs PostgreSQL 16's programs for the restore check. **Tested in the harness only, not as an installed service.**

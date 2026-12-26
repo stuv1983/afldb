@@ -26,6 +26,10 @@ How a write can only land on the right disk:
   * the managed directory is opened ONCE. Every later access is relative to that descriptor with O_NOFOLLOW, so when the disk
     goes away writes fail; they cannot fall through to the directory underneath the mount point.
 
+role = history is the one exception, for a separate computer that pulls for itself: the long history is kept on the SAME disk as
+the pull directory. It drops only the checks that need a disk of its own (mount, UUID, serial, filesystem type, other device).
+It must be configured explicitly and cannot be combined with any setting of the external disk.
+
 How a success can only be reported for a proven copy: copy to incoming/, fsync, read back from the disk and compare
 hashes, rename into dumps/, and only then write the receipt. No receipt = not a backup. Pointers move after that.
 
@@ -120,9 +124,10 @@ class Config:
         'max_archive_age_hours': (30, 1), 'max_verify_age_hours': (216, 1), 'max_restore_age_hours': (216, 1),
         'max_decrypt_age_days': (100, 1), 'max_disk_gap_days': (45, 1), 'max_absence_days': (14, 1),
     }
-    PATHS = ('source_dir', 'mount_point', 'state_dir', 'work_dir', 'pg_bindir', 'restore_checks')
-    STRINGS = ('database', 'managed_dir', 'fstype', 'encryption')
-    OPTIONAL = ('gpg_key_file', 'gpg_fingerprint', 'forbid_devices_of')
+    PATHS = ('source_dir', 'state_dir', 'work_dir', 'pg_bindir', 'restore_checks')
+    STRINGS = ('database', 'encryption')
+    ROLES = {'disk': ('mount_point', 'managed_dir', 'fstype'), 'history': ('history_dir',)}
+    OPTIONAL = ('gpg_key_file', 'gpg_fingerprint', 'forbid_devices_of', 'export_dir')
 
     def __init__(self, path):
         try:
@@ -137,10 +142,14 @@ class Config:
         if not parser.has_section('archive'):
             raise ArchiveError(CONFIG, 'no [archive] section')
         raw = dict(parser['archive'])
-        known = {*self.INTS, *self.PATHS, *self.STRINGS, *self.OPTIONAL}
+        self.role = raw.pop('role', 'disk')
+        if self.role not in self.ROLES:
+            raise ArchiveError(CONFIG, 'role must be disk (the default) or history')
+        place = self.ROLES[self.role]  # a setting of the other role is unknown here, and refused
+        known = {*self.INTS, *self.PATHS, *self.STRINGS, *self.OPTIONAL, *place}
         if set(raw) - known:
             raise ArchiveError(CONFIG, f'unknown settings: {sorted(set(raw) - known)}')
-        missing = [k for k in (*self.PATHS, *self.STRINGS) if not raw.get(k)]
+        missing = [k for k in (*self.PATHS, *self.STRINGS, *place) if not raw.get(k)]
         if missing:
             raise ArchiveError(CONFIG, f'missing settings: {missing}')
         for key, (default, minimum) in self.INTS.items():
@@ -148,14 +157,19 @@ class Config:
             if not re.fullmatch(r'\d{1,6}', value) or int(value) < minimum:
                 raise ArchiveError(CONFIG, f'{key} must be a whole number of at least {minimum}')
             setattr(self, key, int(value))
-        for key in (*self.PATHS, *self.STRINGS, *self.OPTIONAL):
+        for key in (*self.PATHS, *self.STRINGS, *self.OPTIONAL, *place):
             setattr(self, key, raw.get(key, ''))
         self.forbid = [p.strip() for p in self.forbid_devices_of.split(',') if p.strip()]
-        for p in (*(getattr(self, k) for k in self.PATHS), *self.forbid, *filter(None, [self.gpg_key_file])):
+        for p in (*(getattr(self, k) for k in self.PATHS), raw[place[0]], *self.forbid,
+                  *filter(None, (self.gpg_key_file, self.export_dir))):
             if not p.startswith('/') or os.path.normpath(p) != p:
                 raise ArchiveError(CONFIG, f'not a plain absolute path: {p}')
-        if self.mount_point == '/' or not re.fullmatch(r'[a-z][a-z0-9-]*', self.managed_dir):
+        if self.role == 'history':
+            self.managed = self.history_dir
+        elif self.mount_point == '/' or not re.fullmatch(r'[a-z][a-z0-9-]*', self.managed_dir):
             raise ArchiveError(CONFIG, 'mount_point must not be / and managed_dir must be one plain name')
+        else:
+            self.managed = f'{self.mount_point}/{self.managed_dir}'
         if not re.fullmatch(r'[a-z][a-z0-9_]*', self.database):
             raise ArchiveError(CONFIG, 'database must be a plain name')
         if self.encryption not in ('gpg', 'none'):
@@ -163,6 +177,8 @@ class Config:
         self.gpg_fingerprint = self.gpg_fingerprint.replace(' ', '').upper()
         if self.encryption == 'gpg' and not (self.gpg_key_file and re.fullmatch(r'[0-9A-F]{40}', self.gpg_fingerprint)):
             raise ArchiveError(CONFIG, 'encryption = gpg needs gpg_key_file and the full 40-digit gpg_fingerprint')
+        if self.export_dir and self.encryption != 'gpg':
+            raise ArchiveError(CONFIG, 'export_dir needs encryption = gpg: nothing leaves this host unencrypted')
         self.disks = {}
         for section in parser.sections():
             if section == 'archive':
@@ -172,6 +188,10 @@ class Config:
             if not m or set(disk) - {'uuid', 'serial'} or not re.fullmatch(r'[0-9A-Fa-f-]{8,40}', disk.get('uuid', '')):
                 raise ArchiveError(CONFIG, f'bad section [{section}]: expected [disk:name] with uuid and optionally serial')
             self.disks[m[1]] = disk
+        if self.role == 'history':
+            if self.disks:
+                raise ArchiveError(CONFIG, 'role = history takes no [disk:...] section')
+            self.disks = {'history': {'uuid': 'none'}}
         if not self.disks or len({d['uuid'] for d in self.disks.values()}) != len(self.disks):
             raise ArchiveError(CONFIG, 'at least one [disk:name] is needed, each with its own uuid')
 
@@ -184,6 +204,10 @@ def write_all(fd, data):
 
 
 def write_json(dirfd, name, record, tag, mode=0o600):
+    write_atomic(dirfd, name, (json.dumps(record, indent=1, sort_keys=True) + '\n').encode(), tag, mode)
+
+
+def write_atomic(dirfd, name, data, tag, mode):
     """Atomic: a reader sees the old record or the new one, and a failure raises."""
     tmp = f'.tmp-{tag}-{name}'
     with contextlib.suppress(FileNotFoundError):
@@ -191,7 +215,7 @@ def write_json(dirfd, name, record, tag, mode=0o600):
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode, dir_fd=dirfd)
     try:
         os.fchmod(fd, mode)  # the umask must not decide it
-        write_all(fd, (json.dumps(record, indent=1, sort_keys=True) + '\n').encode())
+        write_all(fd, data)
         os.fsync(fd)
     finally:
         os.close(fd)
@@ -329,6 +353,13 @@ class Disk:
     def __init__(self, cfg, probe, initialising=None):
         self.cfg, self.probe = cfg, probe
         self.fds = {}
+        if cfg.role == 'history':
+            try:
+                self._open_history(initialising)
+            except BaseException:
+                self.close()
+                raise
+            return
         mounted = [m for m in probe.mounts() if m['path'] == cfg.mount_point]
         if not mounted or mounted[-1]['root'] != '/':
             raise ArchiveError(ABSENT, f'no disk is mounted at {cfg.mount_point}')
@@ -338,6 +369,24 @@ class Disk:
         except BaseException:
             self.close()
             raise
+
+    def _open_history(self, initialising):
+        """A directory on the disk of the pull. What identifies it is its marker, so a missing mount still cannot be written to."""
+        cfg = self.cfg
+        self.name, self.uuid = 'history', 'none'
+        real = os.path.realpath(cfg.history_dir)
+        for path in (cfg.source_dir, cfg.work_dir):
+            other = os.path.realpath(path)
+            if os.path.commonpath([real, other]) in (real, other):
+                raise ArchiveError(CONFIG, f'history_dir and {path} must not contain each other')
+        try:
+            parent = self.fds['mount'] = os.open(os.path.dirname(cfg.history_dir), os.O_RDONLY | os.O_DIRECTORY)
+            self.dev = os.stat(cfg.history_dir, follow_symlinks=False).st_dev
+        except OSError as e:
+            raise ArchiveError(ABSENT, f'history_dir: {e.strerror}') from None
+        if os.fstatvfs(parent).f_flag & os.ST_RDONLY:
+            raise ArchiveError(READ_ONLY, 'the disk of history_dir is mounted read-only')
+        self._open_managed(parent, os.path.basename(cfg.history_dir), initialising)
 
     def _open(self, mount, initialising):
         cfg, probe = self.cfg, self.probe
@@ -364,8 +413,10 @@ class Disk:
             raise ArchiveError(WRONG_DISK, f'filesystem type is {mount["fstype"]}, expected {cfg.fstype}')
         if os.fstatvfs(mount_fd).f_flag & os.ST_RDONLY:
             raise ArchiveError(READ_ONLY, f'{cfg.mount_point} is mounted read-only')
+        self._open_managed(mount_fd, cfg.managed_dir, initialising)
 
-        self.root = self._subdir(mount_fd, cfg.managed_dir, 'root')
+    def _open_managed(self, parent, directory, initialising):
+        self.root = self._subdir(parent, directory, 'root')
         expected = {'format': 'afldb-archive-disk/1', 'disk': self.name, 'uuid': self.uuid}
         if initialising is not None:
             if initialising != self.name:
@@ -409,9 +460,10 @@ class Disk:
     def recheck(self):
         """The path still leads to the directory held open: the disk was not unplugged or replaced meanwhile."""
         try:
-            here, path = os.fstat(self.root), os.stat(f'{self.cfg.mount_point}/{self.cfg.managed_dir}', follow_symlinks=False)
+            here, path = os.fstat(self.root), os.stat(self.cfg.managed, follow_symlinks=False)
             same = (here.st_dev, here.st_ino) == (path.st_dev, path.st_ino)
-            same = same and self.probe.uuid_device(self.uuid) == self.dev
+            if self.cfg.role == 'disk':
+                same = same and self.probe.uuid_device(self.uuid) == self.dev
         except OSError:
             same = False
         if not same:
@@ -661,7 +713,7 @@ class Archive:
         try:
             return Disk(self.cfg, self.probe, **kwargs)
         except ArchiveError as e:
-            if e.code != ABSENT:
+            if e.code != ABSENT or self.cfg.role == 'history':
                 raise
             if os.access(self.cfg.mount_point, os.W_OK):
                 raise ArchiveError(WRONG_DISK, f'no disk is mounted at {self.cfg.mount_point} and this account can write to the '
@@ -744,6 +796,18 @@ class Archive:
         damaged_names = {stored_name(self.cfg, s) for s, _ in damaged}
         keep = retained(self.cfg, sources.keys() | entries.keys())
         copy = sorted(n for n in sources if n in keep and n not in entries and n not in damaged_names)
+        # A dump older than the newest archived one is taken only if it pushes nothing out. Otherwise whoever controls the source
+        # could empty the history with one burst of back-dated dumps. With this rule, and none accepted from the future, bad
+        # dumps can displace at most one daily place per calendar day, however many arrive.
+        have, displacing = set(entries), []
+        for name in [n for n in copy if entries and n < max(entries)]:
+            if retained(self.cfg, have) <= retained(self.cfg, have | {name}):
+                have.add(name)
+            else:
+                displacing.append(name)
+        if displacing:
+            log(f'not copied, they would displace archived dumps: {displacing}')
+            copy = [n for n in copy if n not in displacing]
         held = source_hold or os.path.lexists(f'{self.cfg.state_dir}/HOLD')
         return sources, entries, problems, copy, held
 
@@ -783,6 +847,12 @@ class Archive:
             problems.append((HOLD, 'retention is on hold (state HOLD file, or .retention-hold at the source); nothing deleted'))
         elif not problems:
             deleted = self.retain(disk, entries)
+        if self.cfg.export_dir:
+            try:
+                self.export(disk, entries)
+            except (ArchiveError, OSError) as e:
+                error = as_archive_error(e)
+                problems.append((error.code, f'export: {error}'))
         if problems:
             for _, text in problems:
                 log(f'PROBLEM {text}')
@@ -888,6 +958,52 @@ class Archive:
             del entries[name]
             log(f'retention: deleted {stored}')
         return delete
+
+    def export(self, disk, entries):
+        """Optional: ciphertext for another machine or an upload tool to take. Files are only ever added.
+
+        NAME.dump.gpg appears only when complete; NAME.dump.gpg.sha256 exists before it. MANIFEST.sha256 lists every file, for
+        `sha256sum -c`. What the taker keeps, and for how long, is the taker's own rule.
+        """
+        out = os.open(self.cfg.export_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            present = set(os.listdir(out))
+            for name in sorted(present):
+                if TEMP_RE.fullmatch(name):
+                    os.unlink(name, dir_fd=out)
+            for name in sorted(entries):
+                stored, sha = entries[name]['stored'], entries[name]['stored_sha256']
+                if stored in present or stored == name:
+                    continue
+                v = os.fstatvfs(out)
+                if v.f_bavail * v.f_frsize < entries[name]['stored_bytes'] + self.cfg.work_reserve_gib * GIB:
+                    raise ArchiveError(NO_SPACE, 'too little space; remove files that every taker has')
+                temp = f'.tmp-{self.tag}-{stored}'
+                src = open_regular(disk['dumps'], stored)
+                try:
+                    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=out)
+                    try:
+                        while chunk := os.read(src, CHUNK):
+                            write_all(fd, chunk)
+                        os.fchmod(fd, 0o644)
+                        os.fsync(fd)
+                    finally:
+                        os.close(fd)
+                finally:
+                    os.close(src)
+                if read_back(out, temp)[0] != sha:
+                    raise ArchiveError(DISK_IO, f'{stored}: the copy differs')
+                write_atomic(out, f'{stored}.sha256', f'{sha}  {stored}\n'.encode(), self.tag, 0o644)
+                os.rename(temp, stored, src_dir_fd=out, dst_dir_fd=out)
+                present.add(stored)
+                log(f'exported {stored}')
+            lines = []
+            for stored in sorted(n for n in present if n.endswith('.gpg') and stored_name(self.cfg, n)):
+                with os.fdopen(open_regular(out, f'{stored}.sha256'), 'rb') as f:
+                    lines.append(f.read(1000))
+            write_atomic(out, 'MANIFEST.sha256', b''.join(lines), self.tag, 0o644)
+        finally:
+            os.close(out)
 
     # -- verify --------------------------------------------------------------------------------------------
     def verify(self):
@@ -1065,6 +1181,8 @@ class Archive:
             log(f'disk "{disk.name}" is ready; {disk.free() // GIB} GiB free')
 
     def declare_absence(self, until, reason, due=None):
+        if self.cfg.role == 'history':
+            raise ArchiveError(CONFIG, 'role = history has no disk that could be away')
         if due and due not in self.cfg.disks:
             raise ArchiveError(CONFIG, f'no [disk:{due}] in the configuration')
         try:

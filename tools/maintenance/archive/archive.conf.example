@@ -15,6 +15,8 @@ fstype = ext4
 # are always checked.
 forbid_devices_of =
 
+# Not for this disk: role = history, only for a separate computer that pulls for itself (runbook, appendix C).
+
 # Local state (also status.json for monitoring) and the workspace of the restore check.
 state_dir = /var/lib/afldb-archive
 work_dir = /var/lib/afldb-archive/work
@@ -26,6 +28,10 @@ restore_checks = /etc/afldb-archive/restore-checks.json
 encryption = gpg
 gpg_key_file = /etc/afldb-archive/archive-public-key.asc
 gpg_fingerprint = <40 hexadecimal digits>
+
+# Optional: a directory in which every run ADDS the encrypted dumps, for another machine or an upload tool to take (runbook,
+# appendix B). Nothing in it is ever changed or deleted by this program.
+# export_dir = /var/lib/afldb-archive/export
 
 # Free space that must remain on the disk after a copy, and in work_dir during a restore check.
 reserve_gib = 50

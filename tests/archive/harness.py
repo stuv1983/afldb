@@ -464,6 +464,18 @@ class BadSource(Case):
         self.rejected()
         self.assertEqual(tree(f'{self.root}/dumps'), before)
 
+    def test_backdated_dumps_do_not_displace(self):
+        """[real] later dumps of days already archived are ignored; a day that is missing is filled in; a newer dump is taken"""
+        self.source(f'{TODAY}-022500')
+        self.go(0, 'run')
+        before = self.names('dumps')
+        for stamp in ('20270119-235959', '20270118-022500', f'{TODAY}-120000'):
+            self.source(stamp)
+        self.assertIn('20270119-235959', self.go(0, 'run'))
+        self.assertEqual(before, [self.good, f'afldb_prod-{TODAY}-022500.dump'])
+        # today's earlier dump is no longer the last of its day, which is retention as designed
+        self.assertEqual(self.names('dumps'), ['afldb_prod-20270118-022500.dump', self.good, f'afldb_prod-{TODAY}-120000.dump'])
+
     def test_stale(self):
         """[simulated] the clock moves on and the source brings nothing new"""
         self.clock += 86400
@@ -846,6 +858,38 @@ class Encryption(Case):
         self.go(0, 'decrypt-record', '--name', self.name, '--sha256', hashlib.sha256(plain).hexdigest())
         self.assertNotIn(f'PROBLEM {tool.STALE_DECRYPT}', self.go(tool.STALE_RESTORE, 'status'))
 
+    def test_export(self):
+        """[real] an add-only set of ciphertext that another program can check; it outlives retention on the disk"""
+        out = f'{self.tmp}/export'
+        os.mkdir(out)
+        self.settings.update(export_dir=out, keep_daily=1, keep_weekly=0, keep_monthly=0)
+        self.go(0, 'run')
+        first = tree(out)
+        stored = f'{self.name}.gpg'
+        self.assertEqual(sorted(first), ['MANIFEST.sha256', stored, f'{stored}.sha256'])
+        self.clock += 86400
+        new = self.source('20270121-022500')
+        os.unlink(f'{out}/{stored}.sha256')  # and an interrupted export
+        os.rename(f'{out}/{stored}', f'{out}/.tmp-20270120T050000Z-1-{stored}')
+        self.go(0, 'run')
+        self.assertEqual(self.names('dumps'), [f'{new}.gpg'])
+        self.assertEqual(sorted(os.listdir(out)), ['MANIFEST.sha256', f'{new}.gpg', f'{new}.gpg.sha256'])
+        self.clock += 86400
+        third = self.source('20270122-022500')
+        kept = tree(out)[f'{new}.gpg']
+        self.go(0, 'run')
+        self.assertEqual(self.names('dumps'), [f'{third}.gpg'])
+        self.assertEqual(tree(out)[f'{new}.gpg'], kept)
+        check = subprocess.run(['sha256sum', '--strict', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, text=True, check=False)
+        self.assertEqual((check.returncode, check.stdout.count(': OK')), (0, 2))
+        self.corrupt(f'{out}/{third}.gpg')
+        self.assertNotEqual(subprocess.run(['sha256sum', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, check=False).returncode, 0)
+        shutil.rmtree(out)
+        self.go(tool.INTERNAL, 'run')
+        self.assertIn('export:', self.output)
+        self.settings['encryption'] = 'none'
+        self.go(tool.CONFIG, 'run')
+
     def test_key_missing(self):
         """[real] no key file: refused, not written unencrypted"""
         self.settings['gpg_key_file'] = '/none/such.asc'
@@ -1051,6 +1095,106 @@ class Status(Case):
         self.settings['encryption'] = 'maybe'
         self.go(tool.CONFIG, 'status', '--alarm', command)
         self.assertTrue(os.path.exists(sink), 'a broken configuration raised no alarm')
+
+
+class History(Case):
+    """role = history: the archive beside the pull directory, on the same filesystem."""
+
+    def setUp(self):
+        super().setUp()
+        self.disk_settings, self.disk_sections = dict(self.settings), self.disks
+        for k in ('mount_point', 'managed_dir', 'fstype'):
+            del self.settings[k]
+        shutil.rmtree(self.root)
+        self.root = f'{self.tmp}/history'  # the helpers look here
+        os.mkdir(self.root, 0o700)
+        self.settings.update(role='history', history_dir=self.root)
+        self.disks, self.spec['uuids'] = {}, {}
+        self.go(0, 'init-disk', '--disk', 'history')
+
+    def test_same_filesystem(self):
+        """[real] works on the source's own device, never changes the source, and restarts, verifies and quarantines as on a disk"""
+        old, name = self.source('20270119-022500'), self.source(f'{TODAY}-022500')
+        self.assertEqual(os.stat(self.root).st_dev, os.stat(f'{self.tmp}/source').st_dev)
+        before = tree(f'{self.tmp}/source')
+        self.go(0, 'run')
+        self.go(0, 'verify')
+        self.corrupt(f'{self.root}/dumps/{name}')
+        self.go(tool.ARCHIVE_DAMAGED, 'verify')
+        self.assertEqual(self.pointer(), old)
+        self.go(0, 'run')
+        self.assertEqual(self.pointer(), name)
+        self.assertEqual(tree(f'{self.tmp}/source'), before)
+        self.go(tool.CONFIG, 'absence', '--until', '2027-01-21T10:00')
+
+    def test_only_by_explicit_role(self):
+        """[real] never the default, never mixed with the external disk, and the disk role still refuses a plain directory"""
+        good = dict(self.settings)
+        del self.settings['role']
+        self.go(tool.CONFIG, 'run')
+        for change in ({'role': 'disk'}, {'role': 'History'}, {'role': ''}, {'mount_point': SHM}, {'managed_dir': 'x'}, {'fstype': 'ext4'}):
+            self.settings = {**good, **change}
+            self.go(tool.CONFIG, 'run')
+        self.settings, self.disks = good, self.disk_sections
+        self.go(tool.CONFIG, 'run')
+        self.settings = {**self.disk_settings, 'role': 'disk', 'history_dir': self.root}
+        self.go(tool.CONFIG, 'run')
+        self.settings = {**self.disk_settings, 'managed_dir': 'history', 'mount_point': self.tmp}
+        self.go(tool.WRONG_DISK, 'run')
+
+    def test_wrong_directory(self):
+        """[real] missing, a link, without its marker, or inside or around the pull directory: refused, nothing written"""
+        self.source(f'{TODAY}-022500')
+        marker = f'{self.root}/{tool.MARKER}'
+        os.rename(marker, f'{self.tmp}/marker')
+        self.go(tool.WRONG_DISK, 'run')
+        os.rename(f'{self.tmp}/marker', marker)
+        before = tree(self.tmp)
+        os.symlink(self.root, f'{self.tmp}/link')
+        for path, code in ((f'{self.tmp}/link', tool.WRONG_DISK), (f'{self.tmp}/none', tool.ABSENT), (f'{self.tmp}/source/h', tool.CONFIG),
+                           (f'{self.tmp}/source', tool.CONFIG), (self.tmp, tool.CONFIG)):
+            self.settings['history_dir'] = path
+            self.go(code, 'run')
+            self.assert_no_success()
+        os.unlink(f'{self.tmp}/link')
+        after = tree(self.tmp)
+        self.assertEqual({k: v for k, v in after.items() if not k.startswith(('state', 'archive.conf'))},
+                         {k: v for k, v in before.items() if not k.startswith(('state', 'archive.conf'))})
+
+    def test_reserve(self):
+        """[real] the free-space reserve holds here as well"""
+        self.source(f'{TODAY}-022500')
+        self.settings['reserve_gib'] = 900000
+        self.go(tool.NO_SPACE, 'run')
+
+    def test_burst_displaces_one_place_per_day(self):
+        """[simulated clock, real files] the pull keeps 30 files; a bad source sends three dumps a night for ten nights"""
+        self.settings.update(keep_daily=30, keep_weekly=12, keep_monthly=12)
+        start = self.clock
+        for s in self.days(100):
+            self.source(s)
+        self.settings['max_delete_per_run'] = 99
+        self.go(0, 'run')
+        good = set(self.names('dumps'))
+        self.settings['max_delete_per_run'] = 7
+        pulled = sorted(f'afldb_prod-{s}.dump' for s in self.days(30))
+        for name in sorted(good | {f'afldb_prod-{s}.dump' for s in self.days(100)}):
+            if name not in pulled:
+                self.drop_source(name)
+        for night in range(1, 11):
+            self.clock = start + night * 86400
+            day = dt.date(2027, 1, 20) + dt.timedelta(days=night)
+            old = dt.date(2027, 1, 20) - dt.timedelta(days=night)
+            for stamp in (f'{old:%Y%m%d}-235959', f'{day:%Y%m%d}-022500', f'{day:%Y%m%d}-120000'):
+                pulled.append(self.source(stamp, dump_bytes('bad' + stamp)))
+            for name in pulled[:3]:
+                self.drop_source(name)
+            pulled = pulled[3:]
+            self.go(0, 'run')
+        left = good & set(self.names('dumps'))
+        self.assertFalse(good & set(pulled), 'premise: the pull has lost every good dump')
+        self.assertGreaterEqual(len(left), len(good) - 10)
+        self.assertLessEqual(len(set(self.names('dumps')) - good), 10)
 
 
 class Configuration(Case):
