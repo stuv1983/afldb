@@ -1227,8 +1227,8 @@ def restore_and_query(cfg, work, checks):
     sock = tempfile.mkdtemp(prefix='afldb-rc-')
     server = None
     try:
-        command([f'{bindir}/initdb', '-D', data, '-U', 'archive_check', '-A', 'trust', '-E', 'UTF8', '--locale=C.UTF-8'],
-                'initdb', RESTORE_FAILED, 300)
+        command([f'{bindir}/initdb', '-D', data, '-U', 'archive_check', '-A', 'trust', '-E', 'UTF8', '--locale=C.UTF-8',
+                 '--no-sync'], 'initdb', RESTORE_FAILED, 600)  # thrown away afterwards; syncing took minutes on a busy disk
         with open(f'{work}/server.log', 'xb') as server_log:
             server = subprocess.Popen([f'{bindir}/postgres', '-D', data, '-k', sock, '-c', 'listen_addresses=',
                                        '-c', 'fsync=off'], env=clean_env(), stdout=server_log, stderr=server_log)
