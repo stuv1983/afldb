@@ -31,6 +31,7 @@ is not removed by a revoke.
 ## When a player is offered for confirmation with others
 
 Rule `afl-api-debutant/1`, in `src/lib/acquisition/afl-api-debutant-rule.ts`. Nothing is ever linked without your tick.
+"Available" below means a player with no AFL API link who last played within three seasons, or has not played yet.
 
 **Linked to** needs all of these:
 
