@@ -1489,6 +1489,115 @@ print(json.dumps(out, sort_keys=True))
       }
     }, 240_000);
 
+    // Cycle 27 Dec (review LOW-1): the REAL stage main(), paused after it has read the stored dates. Only its snapshot files
+    // are replaced (one page row) and its COMMIT is withheld, so nothing it writes outlives the run.
+    const PAUSED_MAIN = String.raw`
+import json, sys
+sys.path.insert(0, "tools/migration")
+import enrich_birth_dates_afltables as m
+
+path, pid = sys.argv[1], int(sys.argv[2])
+connect, derive, held = m.connect_pg, m.disagreement_assertions, []
+
+class NoCommit:
+    def __init__(self, conn): self.conn = conn
+    def __getattr__(self, name): return getattr(self.conn, name)
+    def commit(self): pass
+
+def connect_once(dsn):
+    held.append(connect(dsn))
+    return NoCommit(held[0])
+
+paused = []
+def derive_then_pause(*args):
+    out = derive(*args)
+    if not paused:
+        paused.append(True)
+        print("DATES-READ", flush=True)
+        sys.stdin.readline()
+    return out
+
+m.connect_pg, m.disagreement_assertions = connect_once, derive_then_pause
+m.verified_files = lambda *a: []
+m.read_rows = lambda *a: [{"profile_path": path, "dob": "1990-02-02"}]
+sys.argv = ["enrich_birth_dates_afltables.py", "--label", "i419-paused"]
+rc = m.main()
+with held[0].cursor() as cur:
+    cur.execute("""SELECT details -> 'disputed_by' -> %s -> 0 ->> 'existing_at_detection' FROM data_issues
+                    WHERE entity_type = 'player' AND entity_id = %s AND issue_type = 'dob_conflict' AND resolved_at IS NULL""",
+                (m.PASS_KEY, pid))
+    print(json.dumps({"rc": rc, "open_against": [r[0] for r in cur.fetchall()]}))
+held[0].rollback()
+held[0].close()
+`;
+    it('the stage judges the date stored when it writes, not the date it read when it started', async () => {
+      const [admin] = await sql<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i419-dob-stale@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      const path = 'players/I/I419_S.html';
+      const { pid } = stage('file', null, path, 'S');
+      const paused = async (meanwhile: () => Promise<unknown>) => {
+        const child = spawn(python, ['-c', PAUSED_MAIN, path, String(pid)], { cwd: root,
+          env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
+        let output = '';
+        const exit = new Promise<number | null>((resolve) => { child.on('close', resolve); });
+        const read = new Promise<void>((resolve) => {
+          child.stdout.on('data', (chunk) => { output += String(chunk); if (output.includes('DATES-READ')) resolve(); });
+        });
+        child.stderr.on('data', (chunk) => { output += String(chunk); });
+        try {
+          await Promise.race([read, exit]);
+          expect(output).toContain('DATES-READ');
+          await meanwhile();
+        } finally {
+          child.stdin.end('\n');
+          await exit;
+        }
+        expect(await exit, output).toBe(0);
+        return JSON.parse(output.trim().split('\n').pop()!) as { rc: number; open_against: string[] };
+      };
+      try {
+        await sql`
+          INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+          VALUES ((SELECT id FROM sources WHERE key = 'afltables'), ${path}, ${pid}, 'unique', 'afltables_profile_url')`;
+        // The stage refuses to commit while a stored date has no evidence row.
+        await sql`
+          WITH e AS (INSERT INTO player_birth_evidence (player_id, source_id, external_id, dob, evidence_type, confidence, occurrences)
+                     SELECT ${pid}, id, ${path}, '1990-01-01', 'i419_fixture', 'sourced', 1 FROM sources WHERE key = 'manual_admin_edit'
+                     RETURNING id)
+          UPDATE players SET dob_evidence_id = e.id FROM e WHERE players.id = ${pid}`;
+
+        // The administrator corrects the date and accepts the issue after the stage read the old date: nothing is filed.
+        expect(await paused(async () => {
+          await sql`UPDATE players SET dob = '1990-01-05' WHERE id = ${pid}`;
+          const [{ id }] = await sql<{ id: string }[]>`
+            SELECT id::text AS id FROM data_issues WHERE entity_type = 'player' AND entity_id = ${pid} AND resolved_at IS NULL`;
+          const token = (await readBirthDateEvidenceToken(sql, id))!;
+          expect(await importSql.begin((tx) => acceptBirthDateDiscrepancyLocked(tx, {
+            issueId: id, evidenceToken: token, reason: 'Reviewed: the corrected date is kept (fixture).', adminUserId: admin.id })))
+            .toMatchObject({ ok: true });
+        })).toEqual({ rc: 0, open_against: [] });
+
+        // The other way round: the acceptance kept 5 January and the date moves on meanwhile, so the assertion is open
+        // again, against the date stored now.
+        expect(await paused(() => sql`UPDATE players SET dob = '1990-01-06' WHERE id = ${pid}`))
+          .toEqual({ rc: 0, open_against: ['1990-01-06'] });
+      } finally {
+        await importSql.end({ timeout: 5 });
+        await sql.begin(async (tx) => {
+          await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+          await tx`DELETE FROM data_issue_adjudications WHERE admin_user_id = ${admin.id}`;
+          await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+        });
+        await sql`DELETE FROM data_edits WHERE table_name = 'players' AND row_id = ${pid}`;
+        await sql`UPDATE players SET dob_evidence_id = NULL WHERE id = ${pid}`;
+        await sql`DELETE FROM player_birth_evidence WHERE player_id = ${pid}`;
+        await cleanupIssue090Fixtures();
+        await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
+      }
+    }, 240_000);
+
     // Cycle 23 Dec b, owner validation item "NULL handling", in PostgreSQL itself (no table is written): a missing stored
     // date, a missing or non-numeric game count and missing assertion fields become JSON null, never SQL NULL, so the
     // evidence and its fingerprint always exist and are stable; a JSON null compares equal to itself, so a NULL stored

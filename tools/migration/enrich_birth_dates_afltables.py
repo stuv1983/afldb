@@ -291,6 +291,23 @@ def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str
     return {**counts, "affected": affected}
 
 
+def reconcile_current_disagreements(cur, label: str, player_dates: dict[int, set[date]], player_paths: dict[int, set[str]],
+                                    dates_by_path: dict[str, set[date]]) -> dict[str, object]:
+    """Derive the disagreements from the dates stored NOW and reconcile the issues with them.
+
+    The dates read when the stage started can be old by the time it writes: an administrator may have corrected one and
+    accepted the issue meanwhile, and the old date would file the accepted assertion again. The open rows are locked
+    first, so an acceptance is either finished (its date is read here) or waits for this transaction.
+    """
+    cur.execute("""SELECT id FROM data_issues
+                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NULL
+                    ORDER BY id FOR UPDATE""", (ISSUE_TYPE,))
+    cur.execute("SELECT id, dob FROM players WHERE id = ANY(%s)", (sorted(player_dates),))
+    current = dict(cur.fetchall())
+    return reconcile_disagreement_issues(
+        cur, disagreement_assertions(label, player_dates, player_paths, dates_by_path, current))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--label", required=True, help="snapshot label (tracked manifest name)")
@@ -480,7 +497,7 @@ def main() -> int:
             batch.rows_inserted = evidence_written
             batch.rows_updated = filled
             # AFLDB-ISSUE-416 OD-G2: inside the same transaction, after the NULL-only fill (it never writes a date).
-            issues = reconcile_disagreement_issues(cur, disputes)
+            issues = reconcile_current_disagreements(cur, args.label, player_dates, player_paths, dates_by_path)
         pg.commit()
     write_seconds = time.time() - t_write
 
