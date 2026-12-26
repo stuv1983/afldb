@@ -35,7 +35,7 @@ MUTANTS = [
     ('marker not checked', 'if marker != expected:', 'if False:'),
     ('same device accepted', 'if other == self.dev or set(ours)', 'if set(ours)'),
     ('same physical disk accepted', 'if other == self.dev or set(ours) & set(probe.physical_disks(other)):', 'if other == self.dev:'),
-    ('read-only not checked', 'f_flag & os.ST_RDONLY:', 'f_flag & 0:'),
+    ('read-only not checked', 'if os.fstatvfs(mount_fd).f_flag & os.ST_RDONLY:', 'if False:'),
     ('disk not rechecked', '        if not same:\n', '        if False:\n'),
     ('space not checked', 'if disk.free() < need:', 'if False:'),
     ('symbolic links followed', 'os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent', 'os.O_RDONLY | os.O_DIRECTORY, dir_fd=parent'),
