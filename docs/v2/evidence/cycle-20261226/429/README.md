@@ -142,4 +142,3 @@ rehearsal launch installs the guard" and "the provider/match namespace is absent
 passed on both later runs. The second reads every data file in the checkout (577 MB with the staged snapshots). It took 116 s on
 the first run alone, and 5.3 s and 2.4 s once the files were cached. Slow disk reads while other jobs ran are the likely cause, not
 proven. No timeout or assertion was changed. The full suite has not passed in one run at this revision.
-
