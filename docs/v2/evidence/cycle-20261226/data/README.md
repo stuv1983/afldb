@@ -27,6 +27,10 @@ The two legacy birth-date passes have the same form as 1 and 2. They were left a
 Page run: a production build on loopback, two super administrators in two browser sessions, real sign-in with TOTP: **43 passed, 0 failed**
 ([`results/page.txt`](results/page.txt)).
 
+The page run, the killed writers and the rebuild were at `1235b3fe`, before fix 4, so the page transcript shows the old text for a lost connection. Fix 4 was then run through the real function
+(`results/interrupted.txt`), not in a browser. The first page run ended 35 passed, 1 failed, aborted: the script looked for the app worker by the wrong process name and never killed it; two more
+attempts were stopped by me. The figure above is the first complete run. It and the COMMIT test ran with `fsync` off on the private cluster.
+
 | Item | Kind | What happened |
 |---|---|---|
 | Acceptance and reopening, both kinds | executed | Accepted by A, reopened by B; stored date unchanged; the disputed flag follows the open issue |
@@ -59,13 +63,15 @@ streamanator, Linux, Node 22.23.2, PostgreSQL 16, a complete rebuild at `95ccc05
 |---|---|---|---|
 | `dob-enrichment-issues` (integration) | `b843b024` | 38 / 0 / 0 | 0 |
 | `draftguru-import` (integration), first run | `1235b3fe` | 36 / 0 / 0, but the file **failed**: its own clean-up hit a statement timeout | 1 |
-| `draftguru-import`, run again by itself | `1235b3fe` | 36 / 0 / 0 | 0 |
+| `draftguru-import`, run again on its own (beside the run below) | `1235b3fe` | 36 / 0 / 0 | 0 |
 | `draftguru-import`, `origin/main` for comparison | `95ccc05f` | 35 / 0 / 0 | 0 |
 | Typecheck | `b843b024` | | 0 |
 | Lint gate (ratchet; existing debt 338 errors in 43 files, unchanged) | `b843b024` | | 0 |
-| Full DB-free suite | `b843b024` | queued at the time of this commit | |
+| Full DB-free suite | `b843b024` | 15,182 / 0 / 23 (19 need a test database; the other 4 need an optional file or tool, not checked one by one), 221 files | 0 |
 
 The timeout is likely, not proven, to be host load (load average 6 to 17 at the time). The Python importer, the only thing that suite covers, is the same at `1235b3fe` and `b843b024`.
+
+Scripts are in [`scripts/`](scripts/); one line of `d-standin.sh` that wrote random passwords is left out and marked.
 
 ## 5. Not executed
 
