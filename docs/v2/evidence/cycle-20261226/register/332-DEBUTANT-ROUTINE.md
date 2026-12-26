@@ -14,15 +14,19 @@ work on:
    (`src/lib/acquisition/settle-afl-api.ts`, `RequireCompleteSourceRollback`).
 2. The page lists only providers with a pending candidate, and `linkAflApiProvider()` refuses without one: `T5_no_evidence`
    (`src/db/queries/afl-api-player-links.ts`, `src/lib/acquisition/afl-api-adjudication.ts`).
-3. So the link is never possible, and every later night refuses as well. The refusal is for the whole season's snapshot, so no
-   2027 match settles from the first debutant on.
+3. So the scheduled command alone never makes the link possible, and every later night refuses as well. The nightly holds the
+   whole season's concluded matches, so from the first debutant on it settles no new match and no correction. Two limits:
+   - matches settled on earlier nights stay as they are;
+   - a match without a debutant still settles in an attended run whose snapshot leaves the debutant's match out
+     (`acquire-afl-api.ts --match`, which is a provider request outside the timer).
 
 Other routes checked and ruled out:
 
 - Registering the player before the night does not help. The test registers the player first.
 - The bridge loader has no production target, and it needs canonical statistics from the refused match.
 - The AFL Tables settle, which could once have supplied the match, is retired and its timer is off (C5 activation record).
-- The refusal log gives counts. It does not name the player or the provider id.
+- The refusal log gives counts. It does not name the player or the provider id. The snapshot kept on the host does, so an operator can
+  look the player up, but the link still needs a candidate.
 
 **Reach.** The settle, the wrapper, the link query and the bridge loader are byte-identical in `7d92042f` (serving production),
 CAND-M `3439bb3f` and `main` `95ccc05f`. Nothing is broken today: the first exposure is the first 2027 night with a player who
@@ -30,38 +34,66 @@ has no `afl_api` identity, from Round 1 on 17 Mar 2027.
 
 ## Proof
 
-`tests/integration/settle-afl-api.test.ts`, "ISSUE-332 C6/C7". It drives the real settle, page query, link and C7 observer:
+`tests/integration/settle-afl-api.test.ts`, the cases named "ISSUE-332". The first drives the real settle, page query, link and
+C7 observer, once for each of the two attended runs:
 
-| Step | Result |
-|---|---|
-| Two strict nights, player already registered | Both refused; no candidate, page query `null`, not listed; observer `NO_BATCH` |
-| Link submitted anyway | `T5_no_evidence`, no identity row |
-| One run without `--require-complete-source` | Match settles, debutant's row held, candidate retained; observer `FAILED_PROCESSING` |
-| Link, then the next strict night | Link accepted; night applied, source complete; observer `MEASURED_CRITERIA_MET` |
+| Step | Review-first: `--apply` alone | Partial: `--apply --auto-apply` |
+|---|---|---|
+| Two strict nights, player already registered | Both refused; no candidate, not listed; observer `NO_BATCH` | Same |
+| Link submitted anyway | `T5_no_evidence`, no identity row | Same |
+| The attended run, without `--require-complete-source` | 0 canonical rows, no match; identity candidate kept; observer `FAILED_PROCESSING` | Match settles without the debutant's row; candidate kept; observer `FAILED_PROCESSING` |
+| Link, then the next strict night | Link accepted; night applied, debutant's row present; observer `MEASURED_CRITERIA_MET` | Same |
+| Left behind | 2 pending `new` proposals (`matches`, `match_period_scores`) | No proposals |
 
-The case describes today's behaviour; it does not approve it. If option A is chosen, its first two rows must change.
+The second case shows the two limits above: with a clean match and a debutant's match together the strict run is refused; the
+clean match alone settles; together again the run is refused and the clean match is still there.
+
+The cases describe today's behaviour; they do not approve it. If option A is chosen, the first two rows must change.
 Run results are in [README.md](README.md#tests).
 
 ## Owner decision, before 17 Mar 2027
 
 How should a refused night leave enough evidence to link the player?
 
-- **A. Keep the evidence of a refused night (recommended).** After the rollback, a second transaction stores only the
-  unresolved players' observations and candidates. The absence HALT already works this way (D-231-3). Whole-night refusal
-  (D-316-5) stays. Needs code, tests, review, and a production release before Round 1.
-- **B. An attended recovery run.** After a refused night, the operator runs that night's snapshot once without
-  `--require-complete-source`, links the player, and lets the next night finish. Works on the release production has now, as the
-  test shows. It amends "never start a manual settle", and until the link is made the public match lacks that player's row.
-- **C. Drop the flag from the nightly.** The settle already refuses per player without it, so this is a wrapper change, not the
-  larger code change D-316-5 assumed. But the CLI then exits 0 on an incomplete source, so an alert must be added first.
+- **B1. An attended review-first run (recommended now).** After a refused night, the operator runs the settle once on that
+  night's snapshot, which is already on the host, with `--apply` only. It publishes nothing. The debutant then appears on the
+  adjudication page, the owner links the player, and the next 05:00 run settles. Works on the release production has now; no
+  provider request; one run covers every debutant in the snapshot.
+  - It amends the rule "never start a manual settle", so it needs the owner's approval.
+  - It leaves pending `new` proposals for each unsettled match, and `corrected` ones for settled matches whose figures changed.
+    Nothing in the application closes a pending proposal. They publish nothing and did not stop the next night or the observer.
+  - It must be repeated after every refused night with a new debutant.
+  - The exact production command has not been written or rehearsed; that is needed before 17 Mar 2027.
+- **B2. An attended partial run** (`--apply --auto-apply`). Same steps, no `new` proposals, but the match is public without the
+  debutant's figures until the link is settled. No reason to prefer it to B1.
+- **A. Keep the evidence of a refused night automatically.** After the rollback, a second transaction stores only the unresolved
+  players' observations and candidates, as the absence HALT already does (D-231-3). Whole-night refusal (D-316-5) stays, and no
+  attended run is needed. Needs code, tests, review and a production release. It also changes the documented contract that a
+  refused night retains nothing and leaves no `import_batches` row (`docs/deployment.md`, the settle's own message and
+  the observer's `NO_BATCH`), so the design must say what is kept and how the observer reads it.
+- **C. Drop the flag from the nightly.** A wrapper change, not the larger code change D-316-5 assumed. But the flag also stops the
+  night for unresolved matches and for matches that fail to build; without it those pass too, and the CLI exits 0. An alert
+  must be added first.
 
-If nothing is decided, B is the only way out once it happens, and it would have to be approved under pressure. B can be
-approved now as the fallback while A is built.
+**Recommendation: approve B1 now, and decide on A at the round-two review that D-316-5 already sets.** A's gain is one attended
+command saved per refused night. The link is still a person's act and the match still waits for the next 05:00 run, so A
+settles nothing sooner. If round 1 and 2 show that B1 is needed often, build A. (The first version of this page recommended A;
+it had missed B1.)
+
+With A, B1 or B2, a refused night in the first round's week still ends with the unit failed, so C7 criterion 1 (every night
+of that week succeeds) is not met as written.
+
+If nothing is decided, B1 is still the way out, but it would have to be approved under pressure.
 
 ## Related fix in this branch
 
-The C7 observer listed three counters that only the AFL Tables settle writes (`snapshotRejections`,
-`snapshotUnkeyedRejections`, `unresolvedIdentityVenue`). An absent counter reads as 0, so they could never fail. They are
-replaced by the two venue counters the AFL API settle does write, and the list is now type-checked against that settle. No
-false pass is known: a match with an unmapped venue is not settled, which the observer already reported as incomplete. Its
-verdict for that case is now `FAILED_PROCESSING`. The approved C7 criteria are unchanged.
+The C7 observer listed five counters that only the AFL Tables settle increments, so they always read as zero and could never
+fail: `snapshotRejections`, `snapshotUnkeyedRejections` and `unresolvedIdentityVenue` (absent from this settle's record), and
+`unresolvedIdentityClub` and `sourceDisagreement` (recorded, always 0). They are removed, and the two venue counters the AFL API settle
+does increment are added. A unit test now checks that the settle increments every counter on the list; the type check alone
+only proves that the name exists.
+
+Removing them loses no check. An unmapped club refuses the match and counts as `unresolvedIdentityMatch`. A score disagreement can
+arise only on a match another source owns; that is not counted as an `afl_api` match, so the count falls short and the
+verdict is `INCOMPLETE_ACQUISITION`. No false pass is known. An unmapped venue now gives `FAILED_PROCESSING` instead of
+`INCOMPLETE_ACQUISITION`. The approved C7 criteria are unchanged; they name none of the removed counters.
