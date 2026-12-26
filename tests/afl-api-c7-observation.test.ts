@@ -2,6 +2,8 @@
  * AFLDB-ISSUE-316 C7 observer: the pure classifier and the argument parser. The reader's SQL is
  * exercised against an isolated PostgreSQL in tests/integration/afl-api-c7-observation.test.ts.
  */
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -76,6 +78,12 @@ describe('classifyC7: five distinct outcomes', () => {
     const r = classifyC7(facts({ batches: [batch({ counters: clean({ [key]: 1 }) })] }));
     expect(r.verdict).toBe('FAILED_PROCESSING');
     expect(r.reasons.join(' ')).toContain(`${key}=1`);
+  });
+
+  // AFLDB-ISSUE-332: a counter this settle never increments is stored as 0, so checking it proves nothing.
+  it.each(C7_ERROR_COUNTERS)('the AFL API settle itself increments %s', (key) => {
+    const settle = readFileSync(new URL('../src/lib/acquisition/settle-afl-api.ts', import.meta.url), 'utf8');
+    expect(settle).toMatch(new RegExp(`\\bcounters\\.${key} (?:\\+= 1|= bundle\\.${key}\\.length);`));
   });
 
   it('FAILED_PROCESSING when AFL Tables batches appear after the cutover', () => {

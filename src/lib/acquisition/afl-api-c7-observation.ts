@@ -19,8 +19,8 @@
  *                          feed's CONCLUDED count exist, or concluded matches lack period scores or
  *                          both sides' player statistics, with clean runs.
  *   FAILED_PROCESSING      a settle batch is not completed, a run counter shows a refusal or failure
- *                          (unresolved identity or venue, build failure, apply failure or refusal,
- *                          collision, disagreement), derived data did not recompute, AFL Tables
+ *                          (unresolved player, match or venue, build failure, apply failure or
+ *                          refusal, collision), derived data did not recompute, AFL Tables
  *                          batches appeared after the cutover, the unit failed, or the counts
  *                          contradict each other.
  *   MEASURED_CRITERIA_MET  every measurable criterion held. Criterion 8 (public pages within the
@@ -102,13 +102,18 @@ export type C7Report = {
 };
 
 /**
- * Counters that must be zero on the newest completed batch for a clean run. Bound by type to what the
- * AFL API settle writes: `num()` reads an absent key as 0, so a name the settle never writes would
- * pass for ever (AFLDB-ISSUE-332: three AFL Tables names did).
+ * Counters that must be zero on the newest completed batch for a clean run. Only counters the AFL API
+ * settle itself increments belong here: `num()` reads an absent key as 0, and a shared `SettleCounters`
+ * key that only the AFL Tables settle increments is stored as 0, so either would pass for ever
+ * (AFLDB-ISSUE-332: five such names did). The type proves only that a key exists;
+ * `tests/afl-api-c7-observation.test.ts` proves that `settle-afl-api.ts` increments it.
+ *
+ * What the AFL API settle does instead: an unmapped club refuses the match (`unresolvedIdentityMatch`),
+ * and a score disagreement can arise only on a match another source owns, which is not counted as an
+ * `afl_api` match, so the concluded count falls short (`INCOMPLETE_ACQUISITION`).
  */
 export const C7_ERROR_COUNTERS = [
   'unresolvedIdentityPlayer',
-  'unresolvedIdentityClub',
   'unresolvedIdentityMatch',
   'buildFailures',
   'canonicalApplyFailures',
@@ -116,7 +121,6 @@ export const C7_ERROR_COUNTERS = [
   'venueUnmapped',
   'venueProviderUnmapped',
   'foreignOwnedCollision',
-  'sourceDisagreement',
   'manualAuthorityRefusals',
 ] as const satisfies readonly (keyof AflApiSettleCounters)[];
 
