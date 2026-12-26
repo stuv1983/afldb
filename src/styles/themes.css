@@ -2,6 +2,11 @@
    Frontend Themes
    ========================================================================== */
 
+/* Every colour a preset's light block sets must be set again in BOTH of its dark blocks: these selectors tie with
+   globals.css's dark ones and come later, so a light value left unpaired stays in dark mode (AFLDB-ISSUE-441: white
+   fields under near-white text). A colour a preset leaves out comes from globals.css and must still work on the
+   preset's own surfaces. tests/site-design.test.ts computes both, for every preset, light and dark. */
+
 /* 1. Modern Sports Database */
 :root[data-site-theme='modern'] {
   --radius: 6px;
@@ -12,15 +17,17 @@
   --bg: #f8fafc;
   --bg-subtle: #f1f5f9;
   --bg-raised: #ffffff;
+  --bg-hover: #ebf0f9;
   --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-strong: #bcc7d5;
 
   --text: #0f172a;
   --text-muted: #475569;
-  --text-faint: #64748b;
+  --text-faint: #5b6b82;
 
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --accent-subtle: #ecf2fd;
   --focus: #3b82f6;
 }
 
@@ -29,22 +36,32 @@
     --bg: #0f172a;
     --bg-subtle: #1e293b;
     --bg-raised: #1e293b;
+    --bg-hover: #222e42;
     --border: #334155;
     --border-strong: #475569;
     --text: #f8fafc;
     --text-muted: #cbd5e1;
-    --accent: #3b82f6;
+    --text-faint: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-subtle: #1a2f4d;
+    --focus: #60a5fa;
   }
 }
 :root[data-theme='dark'][data-site-theme='modern'] {
   --bg: #0f172a;
   --bg-subtle: #1e293b;
   --bg-raised: #1e293b;
+  --bg-hover: #222e42;
   --border: #334155;
   --border-strong: #475569;
   --text: #f8fafc;
   --text-muted: #cbd5e1;
-  --accent: #3b82f6;
+  --text-faint: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-subtle: #1a2f4d;
+  --focus: #60a5fa;
 }
 
 :root[data-site-theme='modern'] .panel {
@@ -62,6 +79,7 @@
   --bg: #fdfaf6;
   --bg-raised: #f5f0e6;
   --border: #e6dfd1;
+  --border-strong: #a59b8c;
   
   --text: #2c2822;
   --text-muted: #5e574f;
@@ -76,18 +94,24 @@
     --bg: #1a1714;
     --bg-raised: #24201c;
     --border: #3d3731;
+    --border-strong: #4d4640;
     --text: #eae2d6;
     --text-muted: #b0a696;
     --accent: #d86955;
+    --accent-hover: #e8917f;
+    --focus: #d86955;
   }
 }
 :root[data-theme='dark'][data-site-theme='editorial'] {
   --bg: #1a1714;
   --bg-raised: #24201c;
   --border: #3d3731;
+  --border-strong: #4d4640;
   --text: #eae2d6;
   --text-muted: #b0a696;
   --accent: #d86955;
+  --accent-hover: #e8917f;
+  --focus: #d86955;
 }
 
 
@@ -101,12 +125,14 @@
   --bg: #ffffff;
   --bg-subtle: #f9f9f9;
   --bg-raised: #ffffff;
+  --bg-hover: #f0f0f0;
   --border: #eeeeee;
   --border-strong: #cccccc;
   
   --text: #111111;
   --text-muted: #666666;
   --accent: #0055cc;
+  --accent-subtle: #e3ecf9;
 }
 :root[data-site-theme='data-dense'] body {
   font-size: 13px; /* Smaller text */
@@ -117,21 +143,27 @@
   :root[data-site-theme='data-dense']:not([data-theme='light']) {
     --bg: #000000;
     --bg-subtle: #111111;
+    --bg-raised: #161616;
+    --bg-hover: #1e1e1e;
     --border: #222222;
     --border-strong: #444444;
     --text: #eeeeee;
     --text-muted: #888888;
     --accent: #4499ff;
+    --accent-subtle: #0c2238;
   }
 }
 :root[data-theme='dark'][data-site-theme='data-dense'] {
   --bg: #000000;
   --bg-subtle: #111111;
+  --bg-raised: #161616;
+  --bg-hover: #1e1e1e;
   --border: #222222;
   --border-strong: #444444;
   --text: #eeeeee;
   --text-muted: #888888;
   --accent: #4499ff;
+  --accent-subtle: #0c2238;
 }
 
 
@@ -140,15 +172,16 @@
   --measure: 1024px;
   --gutter: clamp(2rem, 6vw, 5rem);
   --border: transparent; /* Remove borders */
-  --border-strong: #eaeaea;
+  --border-strong: #c4c4c4;
   --radius: 4px;
   
   --bg: #ffffff;
   --bg-subtle: #fafafa;
   --bg-raised: #ffffff;
+  --bg-hover: #f0f0f0;
   
   --text: #1a1a1a;
-  --text-muted: #808080;
+  --text-muted: #6a6a6a;
   
   --accent: #000000;
   --accent-hover: #333333;
@@ -158,21 +191,27 @@
   :root[data-site-theme='minimal']:not([data-theme='light']) {
     --bg: #121212;
     --bg-subtle: #1a1a1a;
+    --bg-raised: #1c1c1c;
+    --bg-hover: #202020;
     --border: transparent;
     --border-strong: #333333;
     --text: #f5f5f5;
     --text-muted: #888888;
     --accent: #ffffff;
+    --accent-hover: #cccccc;
   }
 }
 :root[data-theme='dark'][data-site-theme='minimal'] {
   --bg: #121212;
   --bg-subtle: #1a1a1a;
+  --bg-raised: #1c1c1c;
+  --bg-hover: #202020;
   --border: transparent;
   --border-strong: #333333;
   --text: #f5f5f5;
   --text-muted: #888888;
   --accent: #ffffff;
+  --accent-hover: #cccccc;
 }
 
 :root[data-site-theme='minimal'] .split {

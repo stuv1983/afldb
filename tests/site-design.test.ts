@@ -883,6 +883,7 @@ import * as sfs from 'node:fs';
 import * as spath from 'node:path';
 import { parse as parseCss } from 'postcss';
 import type { AtRule, Container, Rule } from 'postcss';
+import { SITE_THEMES } from '@/lib/site-settings';
 
 import { PLACEHOLDER_MIN_MARGIN, placeholderFit, placeholderMarginProblems, type PlaceholderFit } from './admin-nav/site-design-capture-p5-tables';
 
@@ -2231,6 +2232,140 @@ describe('P1b design CSS specificity (R5-388-02)', () => {
     // Every other preset rule is either a token declaration or keyed on the sidebar classes.
     for (const entry of presets.filter((p) => !reachable.includes(p))) {
       expect(entry.selector, entry.selector).toMatch(/layout-(?:shell|nav|main)|\[data-site-layout=/);
+    }
+  });
+});
+
+// ---- colour pairs of every site theme and design (AFLDB-ISSUE-441) ----
+describe('colour tokens of every site theme and design, light and dark (AFLDB-ISSUE-441)', () => {
+  type Tokens = Record<string, string>;
+  type Reader = { siteTheme: string; prefersDark: boolean; choice: 'light' | 'dark' | null };
+  /** The four ways a reader gets light or dark: nothing stored (the OS decides) or a stored choice against the OS. */
+  const READERS: { name: string; dark: boolean; prefersDark: boolean; choice: Reader['choice'] }[] = [
+    { name: 'light (OS)', dark: false, prefersDark: false, choice: null },
+    { name: 'light (chosen, dark OS)', dark: false, prefersDark: true, choice: 'light' },
+    { name: 'dark (OS)', dark: true, prefersDark: true, choice: null },
+    { name: 'dark (chosen, light OS)', dark: true, prefersDark: false, choice: 'dark' },
+  ];
+  const DESIGN_FILES = ['footy-record', 'stats-desk', 'club-archive'] as const;
+
+  /** Whether one compound `:root…` selector matches <html> for this reader; undefined for anything it cannot read. */
+  function rootMatches(compound: string, reader: Reader): boolean | undefined {
+    if (!compound.startsWith(':root')) return undefined;
+    let rest = compound.slice(':root'.length);
+    let ok = true;
+    while (rest) {
+      const m = /^(:not\()?\[data-(theme|site-theme)=['"]([\w-]+)['"]\](\))?/.exec(rest);
+      if (!m || Boolean(m[1]) !== Boolean(m[4])) return undefined;
+      const is = (m[2] === 'theme' ? reader.choice : reader.siteTheme) === m[3];
+      if (is === Boolean(m[1])) ok = false;
+      rest = rest.slice(m[0].length);
+    }
+    return ok;
+  }
+
+  type Entry = { root: string; target: string; media: string; decls: Tokens; spec: SdSpec };
+  /** Every rule that declares a custom property, split into its `:root…` part and the element under it. */
+  function entriesOf(file: string): Entry[] {
+    const out: Entry[] = [];
+    parseCss(sdRead(`src/styles/${file}`)).walkRules((rule) => {
+      const decls: Tokens = {};
+      rule.each((c) => { if (c.type === 'decl' && c.prop.startsWith('--')) decls[c.prop] = c.value.trim(); });
+      if (Object.keys(decls).length === 0) return;
+      const parent = rule.parent;
+      const media = parent?.type === 'atrule' ? (parent as unknown as { params: string }).params : '';
+      for (const raw of rule.selectors) {
+        const selector = raw.trim().replace(/\s+/g, ' ');
+        const m = /^(:root\S*)(?: (.+))?$/.exec(selector);
+        out.push({ root: m ? m[1] : ':root', target: m ? m[2] ?? '' : selector, media, decls, spec: sdSpecificity(selector) });
+      }
+    });
+    return out;
+  }
+  const CLASSIC = ['globals.css', 'themes.css'].flatMap(entriesOf);
+  const DESIGNS = Object.fromEntries(DESIGN_FILES.map((d) => [d, entriesOf(`designs/${d}.css`)]));
+
+  /** The cascade: the matching rules in order of specificity, then source order. */
+  function cascade(entries: Entry[], target: string, reader: Reader, from: Tokens = {}): Tokens {
+    const live = entries.filter((e) => {
+      if (e.target !== target) return false;
+      if (e.media && !/prefers-color-scheme/.test(e.media)) return false; // width queries set no colour (asserted below)
+      if (e.media && !reader.prefersDark) return false;
+      const hit = rootMatches(e.root, reader);
+      expect(hit, `a :root selector this test cannot read: ${e.root}`).not.toBeUndefined();
+      return hit;
+    });
+    return live.map((e, i) => ({ e, i })).sort((a, b) => sdCmp(a.e.spec, b.e.spec) || a.i - b.i)
+      .reduce<Tokens>((acc, { e }) => ({ ...acc, ...e.decls }), { ...from });
+  }
+
+  const isColour = (v: string) => /^(?:#|rgba?\(|hsla?\(|transparent$)/.test(v);
+  const rgb = (h: string) => { expect(h).toMatch(/^#[0-9a-f]{6}$/i); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = (c: number[]) => { const [r, g, b] = c.map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a: number[], b: number[]) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const SURFACES = ['--bg', '--bg-subtle', '--bg-raised', '--bg-hover'];
+
+  const TEXT = ['--text', '--text-muted', '--text-faint', '--accent', '--accent-hover'];
+  const RESULTS = ['--win', '--loss', '--draw'];
+  /** Every pair below its minimum: text 4.5:1; the focus ring and the edge of a field (--border-strong mixed towards --text) 3:1. */
+  function failures(t: Tokens, text: string[], tokenEdge: boolean): string[] {
+    const out: string[] = [];
+    const check = (name: string, fg: number[], bg: string, min: number) => {
+      const r = ratio(fg, rgb(t[bg]));
+      if (r < min) out.push(`${name} on ${bg} ${t[bg]}: ${r.toFixed(2)} < ${min}`);
+    };
+    const mix = parseFloat(t['--ds-field-edge-mix'] ?? '35%') / 100;
+    const edge = rgb(t['--border-strong']).map((v, i) => v * (1 - mix) + rgb(t['--text'])[i] * mix);
+    for (const surface of SURFACES) {
+      for (const name of text) check(`${name} ${t[name]}`, rgb(t[name]), surface, 4.5);
+      check(`--focus ${t['--focus']}`, rgb(t['--focus']), surface, 3);
+      if (tokenEdge) check('field edge', edge, surface, 3);
+    }
+    check(`badge --accent ${t['--accent']}`, rgb(t['--accent']), '--accent-subtle', 4.5);
+    check(`button --text-invert ${t['--text-invert']}`, rgb(t['--text-invert']), '--accent', 4.5);
+    return out;
+  }
+
+  it('covers every selectable site theme, and no width query sets a colour', () => {
+    const styled = new Set([...sdRead('src/styles/themes.css').matchAll(/\[data-site-theme='([\w-]+)'\]/g)].map((m) => m[1]));
+    expect([...styled].sort()).toEqual(SITE_THEMES.map((t) => t.value).filter((v) => v !== 'classic').sort());
+    for (const e of [...CLASSIC, ...Object.values(DESIGNS).flat()]) {
+      if (!e.media || /^\(prefers-color-scheme: dark\)$/.test(e.media)) continue;
+      expect(Object.entries(e.decls).filter(([, v]) => isColour(v)), `${e.media} ${e.target}`).toEqual([]);
+    }
+  });
+
+  it.each(SITE_THEMES.map((t) => t.value))('site theme %s: text, placeholder, links, focus ring and field edge are readable on all four surfaces', (siteTheme) => {
+    const failed = Object.fromEntries(READERS.map((r) => [r.name, failures(cascade(CLASSIC, '', { siteTheme, ...r }), [...TEXT, ...RESULTS], true)]));
+    expect(failed).toEqual(Object.fromEntries(READERS.map((r) => [r.name, []])));
+  });
+
+  it.each(SITE_THEMES.map((t) => t.value).filter((v) => v !== 'classic'))('site theme %s: every colour its light block sets is set again in both dark blocks, which agree', (siteTheme) => {
+    const own = CLASSIC.filter((e) => e.target === '' && e.root.includes(`[data-site-theme='${siteTheme}']`));
+    const light = own.filter((e) => e.root === `:root[data-site-theme='${siteTheme}']`);
+    const dark = own.filter((e) => e.root !== `:root[data-site-theme='${siteTheme}']`);
+    expect([light.length, dark.length]).toEqual([1, 2]);
+    const colours = Object.entries(light[0].decls).filter(([, v]) => isColour(v)).map(([k]) => k);
+    expect(colours.length).toBeGreaterThan(5);
+    for (const block of dark) expect(colours.filter((k) => !(k in block.decls)), `${block.root}: light values that stay in dark mode`).toEqual([]);
+    expect(dark[1].decls).toEqual(dark[0].decls);
+  });
+
+  it.each(DESIGN_FILES)('design %s: the pairs its search fields and suggestions use, its pages and its consent banner, and no site theme colour shows through', (design) => {
+    const wrapper = sdPrefix(design);
+    const targets = [wrapper, `body:has(> ${wrapper})`, `body:has(> ${wrapper}) > .consent-banner`];
+    for (const target of targets) {
+      for (const r of READERS) {
+        const seen = SITE_THEMES.map(({ value: siteTheme }) => {
+          const page = cascade(CLASSIC, '', { siteTheme, ...r });
+          return cascade(DESIGNS[design], target, { siteTheme, ...r }, page);
+        });
+        // Footy Record and Club Archive draw their own field edges (in --text or their own tokens): the rendered check
+        // (tests/a11y/search-fields.spec.ts) measures those
+        expect(failures(seen[0], TEXT, design === 'stats-desk'), `${target} ${r.name}`).toEqual([]);
+        const colours = (t: Tokens) => Object.fromEntries(Object.entries(t).filter(([, v]) => isColour(v)));
+        for (const other of seen) expect(colours(other), `${target} ${r.name}`).toEqual(colours(seen[0]));
+      }
     }
   });
 });
