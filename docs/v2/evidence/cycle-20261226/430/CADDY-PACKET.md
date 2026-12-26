@@ -44,7 +44,8 @@ Expected: three `OK` lines, then `PREPARED`. If the directory exists from an att
 ```bash
 ( set -eu; cd /root/afldb-430; sha256sum -c --quiet SHA256SUMS; cmp Caddyfile.old /etc/caddy/Caddyfile
   install -m 0644 -o root -g root Caddyfile.new /etc/caddy/Caddyfile.new
-  runuser -u caddy -- env HOME=/var/lib/caddy caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile; echo VALIDATED )
+  runuser -u caddy -- env HOME=/var/lib/caddy caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
+  sha256sum Caddyfile.new > validated; echo VALIDATED )
 ```
 
 Expected: `Valid configuration`, `VALIDATED`. Otherwise `rm -f /etc/caddy/Caddyfile.new` and stop.
@@ -52,11 +53,11 @@ Expected: `Valid configuration`, `VALIDATED`. Otherwise `rm -f /etc/caddy/Caddyf
 ## 3. Install and reload
 
 ```bash
-( set -eu; cd /root/afldb-430; cmp Caddyfile.old /etc/caddy/Caddyfile; cmp Caddyfile.new /etc/caddy/Caddyfile.new
+( set -eu; cd /root/afldb-430; sha256sum -c validated; cmp Caddyfile.old /etc/caddy/Caddyfile; cmp Caddyfile.new /etc/caddy/Caddyfile.new
   mv /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile; systemctl reload caddy; echo RELOADED )
 ```
 
-Expected: `RELOADED`. If `cmp` spoke, nothing changed. If the reload failed, Caddy still runs the old configuration but the new
+Expected: `RELOADED`. If the block stopped at `sha256sum` (step 2 did not finish) or `cmp`, nothing changed. If the reload failed, Caddy still runs the old configuration but the new
 file is on disk: run the rollback.
 
 ## 4. Verify
