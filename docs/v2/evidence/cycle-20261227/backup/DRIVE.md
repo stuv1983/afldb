@@ -1,5 +1,7 @@
 # External disk: capacity and purchase recommendation (ISSUE-352)
 
+> **Superseded for purchases by [backup-zero](../backup-zero/ARCHITECTURE.md) (27 December 2026): the owner decided to buy nothing and to use existing equipment.** The assessment of requirements and facts below stays valid as a record.
+
 27 December 2026. Prices are list prices read on that day from the pages linked; stock changes. Nobody was contacted and nothing was bought.
 
 ## 0. What to buy
