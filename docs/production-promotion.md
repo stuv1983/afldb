@@ -1382,6 +1382,29 @@ and every other SAT-1 problem still refuses. The candidate's declared set must a
 from the reinstated ledger (`pending_d15_not_reproduced`). The resolved-set equality above is unchanged. The
 exemption exists only in these two pre-swap stages.
 
+### 7.6 Planner statistics (`AFLDB-ISSUE-436`) — OWNER CHOICE, NOT YET MADE
+
+`pg_restore` loads no planner statistics; autovacuum collects them. Until the owner chooses, **option A applies and this section adds no step**.
+
+| Option | Step before the swap |
+|---|---|
+| **A (recommended)** | None. Autovacuum must be on (the PostgreSQL default) |
+| B | The read-only look below; run C only if it lists a table or prints `off` |
+| C | Always: `ANALYZE` on the candidate |
+
+Why A: on isolated restores autovacuum had finished 10 to 48 s after the restore, and an `ANALYZE` was not measurably better than that
+([record](v2/evidence/cycle-20261226/436/README.md)). Production's hardware and its autovacuum settings were not measured. `VACUUM` is not an option here: it gave nothing
+over `ANALYZE`, because the restore builds the indexes after the data.
+
+```bash
+# PROD: afldb-prod. B, read-only: "on", then no row = nothing to do
+sudo -u postgres psql -X -d "$CAND" -v ON_ERROR_STOP=1 -At -c 'SHOW autovacuum' -c "
+  SELECT t.schemaname || '.' || t.relname, t.n_live_tup FROM pg_stat_user_tables t
+   WHERE t.n_live_tup > 50 AND NOT EXISTS (SELECT 1 FROM pg_statistic s WHERE s.starelid = t.relid)"
+# C (seconds; changes statistics only). The import role cannot do this: it owns no table (AFLDB-ISSUE-440)
+sudo -u postgres psql -X -d "$CAND" -v ON_ERROR_STOP=1 -c ANALYZE
+```
+
 ## 8. Swap, post-promotion state, health, admin login
 
 ```bash
