@@ -1,0 +1,36 @@
+rev 65fda0e922275cf55d85a3566ea7e1ada37cd23b node v22.23.2 host streamanator start 2026-12-25T21:04:25Z
+PASS l14-1-clean --validate-only: exit 0 [exit 0]
+PASS l14-1-clean --apply: exit 0 [exit 0]
+PASS 218 fixtures stored
+PASS l14-2-mixed --validate-only: exit 3 [exit 3]
+    --validate-only: NEEDS REVIEW: a settle would hold back 3 fixture(s) with an unknown venue or status. No connection opened. Exit status 3.
+PASS l14-2-mixed --dry-run: exit 3 [exit 3]
+    REVIEW HELD CD_M20270140101 venue_unresolved: Round 1, Sydney v Geelong (2027-03-17). Provider venue "CD_V99999" ("New Park") is not mapped. Add it to data/reference/afl-api-identities.json with its venues row, release that, then settle again. Its stored fixture is unchanged. New in this run.
+    REVIEW HELD CD_M20270140102 status_unknown: Round 1, Fremantle v Western Bulldogs (date not known). Provider status "POSTPONED" is applied only when an operator confirms it. If the provider's own fixture says the same, settle again with --acknowledge-unobserved-status POSTPONED. Its stored fixture is unchanged. New in this run.
+    REVIEW HELD CD_M20270140103 status_unknown: Round 1, Hawthorn v Brisbane Lions (date not known). Provider status "TIME_TBC" is not known and is never guessed. The hold ends when the provider lists a known status; otherwise AFLDB needs a code change to read it. Its stored fixture is unchanged. New in this run.
+    NEEDS REVIEW: 3 fixture(s) held back (3 new), 0 new clash(es). Every other fixture was settled. Exit status 3.
+PASS the dry run wrote nothing
+PASS l14-2-mixed --apply: exit 3 [exit 3]
+PASS only the independent game changed [CD_M20270140104]
+PASS the batch records 218 read, 1 updated, 3 rejected and the three games [{"status":"completed","read":218,"updated":1,"rejected":3,"held":[["CD_M20270140101","venue_unresolved"],["CD_M20270140102","status_unknown"],["CD_M20270140103","status_unknown"]]}]
+    REVIEW HELD CD_M20270140101 venue_unresolved: Round 1, Sydney v Geelong (2027-03-17). Provider venue "CD_V99999" ("New Park") is not mapped. Add it to data/reference/afl-api-identities.json with its venues row, release that, then settle again. Its stored fixture is unchanged. Held before.
+    REVIEW HELD CD_M20270140102 status_unknown: Round 1, Fremantle v Western Bulldogs (date not known). Provider status "POSTPONED" is applied only when an operator confirms it. If the provider's own fixture says the same, settle again with --acknowledge-unobserved-status POSTPONED. Its stored fixture is unchanged. Held before.
+    REVIEW HELD CD_M20270140103 status_unknown: Round 1, Hawthorn v Brisbane Lions (date not known). Provider status "TIME_TBC" is not known and is never guessed. The hold ends when the provider lists a known status; otherwise AFLDB needs a code change to read it. Its stored fixture is unchanged. Held before.
+    NEEDS REVIEW: 3 fixture(s) held back (0 new), 0 new clash(es). Every other fixture was settled. Exit status 3.
+PASS a repeat changes nothing
+PASS l14-3-club --validate-only: exit 1 [exit 1]
+      REFUSED CD_M20270140102 [SCHEDULED] team_unmapped: Home team provider id 'CD_T99999' is not in afl-api-identities.json teams or placeholder_teams.
+PASS l14-3-club --apply: exit 1 [exit 1]
+      REFUSED CD_M20270140102 stage_refused: [SCHEDULED] team_unmapped: Home team provider id 'CD_T99999' is not in afl-api-identities.json teams or placeholder_teams.
+PASS l14-4-mass --validate-only: exit 1 [exit 1]
+      REFUSED mass_unknown_values: 55 of the 218 games still to be played have a venue or a status that AFLDB does not know (venue "CD_V99999": 55). The provider may have changed its ids or its words. Map the venue, or acknowledge the status if that is possible, then settle again.
+PASS l14-4-mass --apply: exit 1 [exit 1]
+      REFUSED (no id) mass_unknown_values: 55 of the 218 games still to be played have a venue or a status that AFLDB does not know (venue "CD_V99999": 55). The provider may have changed its ids or its words. Map the venue, or acknowledge the status if that is possible, then settle again.
+PASS a refused season changes nothing
+PASS l14-5-recovered --apply: exit 3 [exit 3]
+    NEEDS REVIEW: 1 fixture(s) held back (0 new), 0 new clash(es). Every other fixture was settled. Exit status 3.
+PASS l14-5-recovered --apply --acknowledge-unobserved-status POSTPONED: exit 0 [exit 0]
+PASS the postponed game lost its date only now
+PASS no other public table changed (82 compared, matches 17056 rows, player_match_stats 695499 rows)
+CLI-E2E PASS
+cli-e2e rc=0 end 2026-12-25T21:05:43Z
