@@ -35,7 +35,8 @@ were read. The existing hold mechanism then holds that one fixture. Nothing is m
 ## What still refuses the season (exit 1, nothing written)
 
 - Feed: cut off, empty, another season, one id twice, dated in the future, or older than the last one settled.
-- Record: any fault other than one unknown value, alone or beside one. That includes an unmapped club, a missing (not unknown)
+- Record: any fault other than one unknown value, alone or beside an unknown venue (with an unknown status only its id, season,
+  round and clubs are read; any other fault is held with the game). That includes an unmapped club, a missing (not unknown)
   venue, id, status, time zone or start, an unreadable round, a score before the game, and a declared "To Be Confirmed" venue or
   side on a confirmed game.
 - `mass_unknown_values`: at least 10 games and more than 25 % of those still to be played. The numbers are those of

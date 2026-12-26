@@ -15,6 +15,44 @@ commit.
 
 ## [Unreleased]
 
+### Fixtures: a result without a provider id is no longer linked to one of two possible games (ISSUE-429) (26 December 2026; PR #156, merge `21cd2005`; not on production; on DEV since 26 December 2026)
+
+- When the same clubs have another stored meeting that the result could be, the fixture keeps its status and is flagged for administrators. Results from the AFL API settle carry the id and link as before.
+- A cancelled fixture shows administrators why a result in its round was not linked.
+- Known limitations: a result without an id can still be linked to the wrong game when its own meeting has no scheduled fixture stored, or is stored with the other home side. Without ids, neither game of a pair with the same home side twice is linked.
+
+### One unknown venue or status no longer stops the season's fixture settle (ISSUE-433) (26 December 2026; PR #157, merge `cfa120d2`; not on production; on DEV since 26 December 2026)
+
+- That game is held back and reported with the value as sent, its stored fixture stays unchanged, and every other fixture settles. Many such games in one feed (at least 10, and more than a quarter of those still to be played) still refuse it. This replaces the known limitation in the entry of 25 December.
+- `--validate-only` returns 3 when a settle would hold games back and 1 when it would refuse the snapshot. It returned 0 before. Known limitation: a snapshot dated in the future still returns 0.
+
+### An accepted player discrepancy is no longer filed again (ISSUE-419) (26 December 2026; PR #160, merge `c67e47a3`; not on production; on DEV since 26 December 2026)
+
+- A birth-date discrepancy stays accepted for the date the administrator kept, also when that date had been corrected while the issue was open.
+- A discrepancy accepted while the birth-date stage or a DraftGuru `--link-only` import is running is no longer opened a second time.
+- When the database closes the connection during a decision, the page says that the outcome is not known and asks for a reload, instead of saying that nothing was recorded. A connection reset still reads as a failure; submitting again is safe.
+
+### Accessibility: admin dialogs and buttons, tables, search suggestions and form fields (ISSUE-406) (26 December 2026; PR #158, merge `976dfc3d`; not on production; on DEV since 26 December 2026)
+
+- The admin "Resolve" dialog holds and returns keyboard focus. "Yes, delete match" and "Yes, clear search telemetry" are readable in light mode.
+- Empty draft tabs, Stats Desk form fields and the highlighted search suggestion meet contrast. Sideways-scrolling tables are named keyboard stops in every browser. Two admin pages no longer scroll sideways at 320 px.
+- Most admin form results are announced as status or alert messages. The message after clearing the search telemetry is not yet.
+
+### Commit-identity gate; two transcript lines redacted (ISSUE-362) (26 December 2026; PR #155, merge `ef3133c9`; records and tooling only)
+
+- `merge:ready` and `preflight` refuse commits, not yet on `origin/main`, whose author or committer is not a no-reply identity (`npm run identity:check`).
+- Security: a DEV session-table digest is redacted from two transcript lines. Published history is not rewritten.
+
+### AFL API season observer checks only counters that can change (ISSUE-332) (26 December 2026; PR #162, merge `ef78be21`; operator tooling)
+
+- Five counters that the AFL API settle never increments are removed from the C7 observer, and its two venue counters are added.
+
+### Proxy log filter, test-base recipe and release packet (ISSUE-430, ISSUE-436, ISSUE-351) (26 December 2026; PRs #159, #161 and #154; repository files only)
+
+- The repository's proxy log filter is extended. A logging-only patch for DEV is prepared, not installed.
+- The test-base recipe runs `VACUUM (ANALYZE)` instead of `ANALYZE` before a base is copied, so name-matching tests no longer hit the 5 s limit on fresh copies.
+- Production release packet: the pause limits are clearer, and `rehearse-d4` follows C8.
+
 ### Long club pages no longer freeze Firefox in the three designs that are not live (ISSUE-435) (25 December 2026; PR #152, merge `a654b383`; not on production; on DEV `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`, 25 Dec 2026)
 
 - Footy Record, Stats Desk and Club Archive load a long club page in Firefox in about 2 to 6 seconds instead of more than a minute. Classic never had the fault.

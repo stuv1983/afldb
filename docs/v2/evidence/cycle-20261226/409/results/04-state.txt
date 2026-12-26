@@ -1,0 +1,28 @@
+STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+state exit 0
+VERDICT-OK present
+== DONE state 2026-12-25T20:29:59Z
+state rc=0
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+251c251
+< rows public.import_batches 134
+---
+> rows public.import_batches 135
+253c253
+< rows public.match_coaches 32045
+---
+> rows public.match_coaches 32481
+308c308
+< sequences 69 fe4a7fe4dc812a13d0e91537a449c9e0
+---
+> sequences 69 e2be3979859dc706430e25df5682f849
+rows 436 [[17056, 9, 55, 10, '2026|10|2026-05-07|Fremantle|Hawthorn@Fremantle'], [17056, 13, 76, 10, '2026|10|2026-05-07|Fremantle|Hawthorn@Hawthorn']]
+psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:22:--   * match_coaches the coaching assignment at its true grain: this
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:28:-- premierships are DERIVED from match_coaches ⋈ matches, never stored.
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:77:  'The coach page''s own Games Coached count, kept as cross-check evidence against match_coaches. Not a total: derive games from match_coaches.';
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:79:CREATE TABLE match_coaches (
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:88:CREATE INDEX ix_match_coaches_coach ON match_coaches (coach_id, match_id);
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:90:COMMENT ON TABLE match_coaches IS
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:95:CREATE OR REPLACE FUNCTION match_coaches_club_in_match() RETURNS trigger
+/mnt/ssd/afldb-409-dev/co/src/db/migrations/087_coaches.sql:102:    RAISE EXCEPTION 'match_coaches: club % is not a club of match %', NEW.club_id, NEW.match_id;

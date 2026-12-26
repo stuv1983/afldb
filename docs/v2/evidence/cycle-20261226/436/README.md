@@ -200,7 +200,7 @@ not recorded in the P blocks, so whether R10 ran under the same pressure as they
 What the P data say about those two timeouts: whole passes were slow, not one query. In the two PD passes 3 and 17 of the 39 items took over 2 s. In block 5
 the item also timed out in PD's first warm pass, where 5 items took over 2 s. The same item timed out cold in PC in block 6 (10 items over 2 s) and in
 PA in the excluded block P1. The plans read nearly the same number of blocks (`EXPLAIN` medians: PB 2,983, PC 2,913, PD 2,911), and the warm medians
-are equal (103 to 105 ms). That points to the disk, not to the state autovacuum leaves. It is likely, not proven.
+are equal (104 to 105 ms). That points to the disk, not to the state autovacuum leaves. It is likely, not proven.
 
 A6 and A7 were written after part of the data had been seen; a reader who does not accept them must
 take the literal result in section 4.
