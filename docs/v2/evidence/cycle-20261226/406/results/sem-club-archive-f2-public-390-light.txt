@@ -1,0 +1,10 @@
+45 pages club-archive chromium 151.0.7922.34 390 light
+aria-ref-missing: 4 on 3 [/aflw /players/compare /search] e.g. div.ds-ca-enquiry>div>form.search-form>input#_R_12lubqdb_-input aria-controls=_R_12lubqdb_ (collapsed)
+aria-sort-none-active: 1 on 1 [/draft/2025] e.g. div.ds-table-block>figure.ds-table-figure>div.ds-table-scroll>table.ds-table 
+axe-advice:empty-table-header: 1 on 1 [/grid-solver] e.g. <th scope="col" aria-label="Row and column criteria"></th>
+axe-advice:heading-order: 1 on 1 [/draft] e.g. <h3 class="ds-ca-card-title">2025<!-- --> AFL Draft</h3>
+axe-advice:landmark-unique: 21 on 21 [/brownlow /coaches /grid-solver /hall-of-fame /players /privacy] e.g. <section class="ds-ca-section" id="winners" aria-labelledby="winners-title">
+heading-skip: 1 on 1 [/draft] e.g. div.ds-page>div.ds-ca-cards>a.ds-ca-card>h3.ds-ca-card-title h1 "Draft" -> h3 "2025 AFL Draft"
+landmark-same-name: 40 on 21 [/brownlow /coaches /grid-solver /hall-of-fame /players /privacy] e.g.  region "Winners by season" div>div.ds-table-block>figure.ds-table-figure>div.ds-table-scroll
+table-name-only-on-region: 116 on 26 [/brownlow /coaches /grid-solver /hall-of-fame /players /privacy] e.g. div.ds-table-block>figure.ds-table-figure>div.ds-table-scroll>table.ds-table Most career Brownlow votes
+table-no-row-header: 16 on 6 [/privacy /seasons/2026 /players/tony-lockett-12861 /clubs/gold-coast /venues/melbourne-cricket-ground /players/tony-lockett-12861/matches] e.g. div>div.ds-table-block>div.ds-table-scroll>table.ds-table 

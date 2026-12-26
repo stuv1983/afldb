@@ -104,7 +104,7 @@ export function AssignmentPanel({
                     <th scope="col">Match</th>
                     <th scope="col">Current coach</th>
                     <th scope="col">Source</th>
-                    <th scope="col" />
+                    <th scope="col" aria-label="Actions" />
                   </tr>
                 </thead>
                 <tbody>

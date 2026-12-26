@@ -128,7 +128,7 @@ function DurableDecisionsPanel({
         </div>
       )}
       {state.warning && (
-        <div className="badge badge-warn" style={{ justifySelf: 'start' }}>{state.warning}</div>
+        <div role="alert" className="badge badge-warn" style={{ justifySelf: 'start' }}>{state.warning}</div>
       )}
       {state.error && (
         <div role="alert" style={{ padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: '6px', borderLeft: '4px solid var(--color-warn)' }}>
@@ -157,7 +157,7 @@ function DurableDecisionsPanel({
             // V-257-01: below 640px the rows read as cards (the shared `.responsive-table`
             // toggle), so "Return to source" never sits in a sideways-scrolling table.
             <div className="responsive-table">
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Durable Match Sheet decisions">
                 <table>
                   <thead>
                     <tr>
@@ -465,7 +465,7 @@ export function MatchSheetEditor({
                 <th scope="col" className="num" title="Frees For">FF</th>
                 <th scope="col" className="num" title="Frees Against">FA</th>
                 <th scope="col" className="num" title="Brownlow Votes">BV</th>
-                <th scope="col" />
+                <th scope="col" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>
@@ -735,7 +735,7 @@ export function MatchSheetEditor({
       </p>
 
       {state.message && (
-        <div style={{ padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: '6px', borderLeft: '4px solid var(--accent)' }}>
+        <div role="status" style={{ padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: '6px', borderLeft: '4px solid var(--accent)' }}>
           <p style={{ margin: 0, color: 'var(--accent)', fontWeight: 600, fontSize: '0.95rem' }}>
             ✓ {state.message}
           </p>
@@ -743,13 +743,13 @@ export function MatchSheetEditor({
       )}
 
       {state.warning && (
-        <div className="badge badge-warn" style={{ justifySelf: 'start' }}>
+        <div role="alert" className="badge badge-warn" style={{ justifySelf: 'start' }}>
           {state.warning}
         </div>
       )}
 
       {state.error && (
-        <div style={{ padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: '6px', borderLeft: '4px solid var(--color-warn)' }}>
+        <div role="alert" style={{ padding: '0.75rem 1rem', background: 'var(--bg-subtle)', borderRadius: '6px', borderLeft: '4px solid var(--color-warn)' }}>
           <p style={{ margin: 0, color: 'var(--color-warn)', fontSize: '0.95rem' }}>
             ⚠ {state.error}
           </p>

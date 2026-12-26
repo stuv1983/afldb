@@ -1,0 +1,44 @@
+## classic
+f1classic firefox 162.0.2: pages 36 text-groups-below-required 8 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 25/25 dialogs 5/5 errors 0
+f1classic firefox 162.0.2: steps 687 covered 0 partChrome 13 partClip 0 centreOff 14 errors 0
+f1classic firefox 162.0.2 win32: zoom 0 sideways 0 | sticky 0 | tables 0/0 scrolled | consent 0/0 | admin 3 | errors 0
+f1classic firefox 162.0.2: pages 60 text-groups-below-required 44 errors 0
+int firefox 162.0.2 win32: sort 42/42 open 11/11 dialogs 3/3 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 0/0 dialogs 3/3 errors 0
+f1classic firefox 162.0.2: steps 1571 covered 2 partChrome 19 partClip 145 centreOff 90 errors 0
+f1classic firefox 162.0.2: steps 323 covered 1 partChrome 8 partClip 59 centreOff 50 errors 0
+f1classic firefox 162.0.2 win32: zoom 24 sideways 0 | sticky 12 | tables 5/5 scrolled | consent 4/4 | admin 0 | errors 0
+## stats-desk
+f1stats-desk firefox 162.0.2: pages 36 text-groups-below-required 8 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 25/25 dialogs 2/5 errors 0
+f1stats-desk firefox 162.0.2: steps 687 covered 0 partChrome 11 partClip 0 centreOff 15 errors 0
+f1stats-desk firefox 162.0.2 win32: zoom 0 sideways 0 | sticky 0 | tables 0/0 scrolled | consent 0/0 | admin 3 | errors 0
+f1stats-desk firefox 162.0.2: pages 60 text-groups-below-required 4 errors 0
+int firefox 162.0.2 win32: sort 12/12 open 9/9 dialogs 0/3 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 0/0 dialogs 0/3 errors 0
+f1stats-desk firefox 162.0.2: steps 1554 covered 13 partChrome 27 partClip 10 centreOff 36 errors 0
+f1stats-desk firefox 162.0.2: steps 334 covered 1 partChrome 2 partClip 1 centreOff 5 errors 0
+f1stats-desk firefox 162.0.2 win32: zoom 24 sideways 0 | sticky 12 | tables 5/5 scrolled | consent 4/4 | admin 0 | errors 0
+## footy-record
+f1footy-record firefox 162.0.2: pages 36 text-groups-below-required 8 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 25/25 dialogs 2/5 errors 0
+f1footy-record firefox 162.0.2: steps 687 covered 0 partChrome 10 partClip 0 centreOff 15 errors 0
+f1footy-record firefox 162.0.2 win32: zoom 0 sideways 0 | sticky 0 | tables 0/0 scrolled | consent 0/0 | admin 3 | errors 0
+f1footy-record firefox 162.0.2: pages 60 text-groups-below-required 0 errors 0
+int firefox 162.0.2 win32: sort 12/12 open 8/8 dialogs 0/3 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 0/0 dialogs 0/3 errors 0
+f1footy-record firefox 162.0.2: steps 1537 covered 8 partChrome 0 partClip 59 centreOff 93 errors 0
+f1footy-record firefox 162.0.2: steps 332 covered 2 partChrome 6 partClip 51 centreOff 64 errors 0
+f1footy-record firefox 162.0.2 win32: zoom 24 sideways 0 | sticky 12 | tables 5/5 scrolled | consent 4/4 | admin 0 | errors 0
+## club-archive
+f1club-archive firefox 162.0.2: pages 36 text-groups-below-required 8 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 25/25 dialogs 2/5 errors 0
+f1club-archive firefox 162.0.2: steps 687 covered 0 partChrome 10 partClip 0 centreOff 15 errors 0
+f1club-archive firefox 162.0.2 win32: zoom 0 sideways 0 | sticky 0 | tables 0/0 scrolled | consent 0/0 | admin 3 | errors 0
+f1club-archive firefox 162.0.2: pages 60 text-groups-below-required 0 errors 0
+int firefox 162.0.2 win32: sort 12/12 open 8/8 dialogs 0/3 errors 0
+int firefox 162.0.2 win32: sort 0/0 open 0/0 dialogs 0/3 errors 0
+f1club-archive firefox 162.0.2: steps 1542 covered 12 partChrome 0 partClip 38 centreOff 45 errors 0
+f1club-archive firefox 162.0.2: steps 326 covered 1 partChrome 0 partClip 18 centreOff 5 errors 0
+f1club-archive firefox 162.0.2 win32: zoom 24 sideways 0 | sticky 12 | tables 5/5 scrolled | consent 4/4 | admin 0 | errors 0

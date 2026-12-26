@@ -84,7 +84,7 @@ export function GridBoard({
         tableName="board"
         ariaLabel="The board, three row questions by three column questions"
         stats={false}
-        head={<><th scope="col" />{state.cols.map((_axis, c) => <P5Th key={c}>{colLabels[c]}</P5Th>)}</>}
+        head={<><th scope="col" aria-label="Row and column criteria" />{state.cols.map((_axis, c) => <P5Th key={c}>{colLabels[c]}</P5Th>)}</>}
       >
         {state.rows.map((_axis, r) => (
           <tr key={r} data-ds-row={String(r)}>

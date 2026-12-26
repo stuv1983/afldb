@@ -87,7 +87,7 @@ export default async function QueryBuilderPage({
           ) : (
             <>
               <CollapsibleTable title="Results">
-                <div className="table-wrap">
+                <div className="table-wrap" tabIndex={0} role="region" aria-label="Results">
                   <table>
                     <thead>
                       <tr>

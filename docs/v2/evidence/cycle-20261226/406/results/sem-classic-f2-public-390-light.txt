@@ -1,0 +1,10 @@
+45 pages classic chromium 151.0.7922.34 390 light
+aria-ref-missing: 5 on 4 [/ /aflw /players/compare /search] e.g. div.hero-search>div>form.search-form>input#_R_uautb_-input aria-controls=_R_uautb_ (collapsed)
+aria-sort-none-active: 1 on 1 [/draft/2025] e.g. div.container>details#draft-picks.table-details>div.table-wrap>table.draft-table Each pick number belongs to its own draft: National pick 1 and Rookie pick 1 are different selections, and trades, free agency, pre-draft an
+axe-advice:empty-table-header: 2 on 2 [/grid-solver /venues/melbourne-cricket-ground] e.g. <th scope="col" aria-label="Row and column criteria"></th>
+axe-advice:heading-order: 2 on 2 [/draft /records] e.g. <h3>2025<!-- --> AFL Draft</h3>
+axe-experimental:label-content-name-mismatch: 10 on 10 [/brownlow /grid-solver /hall-of-fame /records/first-kick-goal /seasons/2026 /matches/16417] e.g. <div class="reorder-handle" role="button" tabindex="0" aria-label="Reorder Career vote leaders. Position 1 of 3. Press the up or down arrow key to move it." tit
+heading-skip: 2 on 2 [/draft /records] e.g. div.container>div.grid>a.card>h3 h1 "Draft" -> h3 "2025 AFL Draft"
+table-name-only-on-region: 2 on 2 [/privacy /players/tony-lockett-12861] e.g. div.container>section.section>div.table-wrap>table Cookies this site sets
+table-no-row-header: 116 on 26 [/brownlow /coaches /grid-solver /hall-of-fame /players /privacy] e.g. div#brownlow-leaders.anchor>details#leaders.table-details>div.table-wrap>table Most career Brownlow votes
+table-unnamed: 93 on 17 [/coaches /grid-solver /hall-of-fame /records/after-the-siren /records/coaches /records/family] e.g. div.table-expand>div#_R_l5fiutb_>div.table-wrap>table Name↑,Seasons↕,Games↕

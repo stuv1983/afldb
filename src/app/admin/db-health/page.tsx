@@ -94,7 +94,7 @@ export default async function DatabaseHealthPage() {
           brownlow_season_votes. A non-zero count here means the derived table has drifted from
           the tables it was built from — usually a sign a rebuild is overdue.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Career-total reconciliation">
           <table>
             <thead>
               <tr>
@@ -125,7 +125,7 @@ export default async function DatabaseHealthPage() {
           title="Submission pipeline"
           note={`${formatNumber(submissionBacklog.reduce((n, s) => n + s.count, 0))} total`}
         >
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Submission pipeline">
             <table>
               <thead>
                 <tr>
@@ -196,7 +196,7 @@ export default async function DatabaseHealthPage() {
             (never dropped) but excluded from search and the grid solver. Only &ldquo;unique&rdquo; and
             &ldquo;resolved&rdquo; are trusted.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Optional link layers">
             <table>
               <thead>
                 <tr>

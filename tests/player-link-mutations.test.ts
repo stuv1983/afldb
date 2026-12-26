@@ -1755,7 +1755,7 @@ describe('AFLDB-ISSUE-309/311: multi-target player-link actions and the activity
       expect(read('src', 'app', 'admin', 'player-links', 'SuggestionControls.tsx')).toContain('state.warning');
       const formSource = read('src', 'app', 'admin', 'player-links', 'afl-api', 'AflApiAdjudicationForm.tsx');
       expect(formSource).toContain('linkState.warning ?? revokeState.warning');
-      expect(formSource).toMatch(/\{done && warning && <p className="badge badge-warn">\{warning\}<\/p>\}/);
+      expect(formSource).toMatch(/\{done && warning && <p role="alert" className="badge badge-warn">\{warning\}<\/p>\}/);
     });
   });
 });

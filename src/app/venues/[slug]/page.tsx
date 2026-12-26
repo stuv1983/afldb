@@ -200,7 +200,7 @@ export default async function VenuePage({
                 <caption>First and most recent recorded match at {venue.canonicalName}</caption>
                 <thead>
                   <tr>
-                    <th scope="col" />
+                    <th scope="col" aria-label="Match" />
                     <th scope="col" className="nowrap">Date</th>
                     <th scope="col" className="nowrap">Rd</th>
                     <th scope="col">Home</th>

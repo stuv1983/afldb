@@ -30,7 +30,8 @@ describe('AFLDB-ISSUE-235 afl-api pages — .table-wrap container contract', () 
 
       // For each <table> tag, the nearest preceding JSX-element open tag must be the
       // `.table-wrap` div — i.e. nothing else sits between the wrapper and the table.
-      const wrapperThenTable = /<div\s+className=["']table-wrap["']>\s*<table\b/g;
+      // The wrapper may carry the Tab-stop attributes of ISSUE-406 G4e; the class stays on the div.
+      const wrapperThenTable = /<div\s+className=["']table-wrap["'](?: tabIndex=\{0\} role="region" aria-label="[^"]+")?>\s*<table\b/g;
       const matches = source.match(wrapperThenTable) ?? [];
       expect(matches.length).toBe(expectedTableCount);
     });

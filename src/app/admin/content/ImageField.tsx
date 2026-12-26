@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { CONTENT_LIMITS, uploadedSrc, type ApexImage } from '@/lib/site-content';
 
@@ -49,6 +49,8 @@ export function ImageField({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // The label repeats (every feature card has a "Card image"), so it cannot be the id.
+  const altId = `${useId()}-alt`;
 
   const missing = value !== null && !options.some((option) => option.src === value.src);
 
@@ -182,9 +184,9 @@ export function ImageField({
           )}
 
           <div style={{ marginTop: '0.5rem' }}>
-            <label htmlFor={`${label}-alt`}>Alternative text</label>
+            <label htmlFor={altId}>Alternative text</label>
             <input
-              id={`${label}-alt`}
+              id={altId}
               value={value?.alt ?? ''}
               maxLength={CONTENT_LIMITS.altChars}
               disabled={value === null}
@@ -201,6 +203,7 @@ export function ImageField({
               accept="image/png,image/jpeg,image/webp"
               disabled={busy}
               style={{ fontSize: '0.78rem', minWidth: 0, maxWidth: '100%' }}
+              aria-label={`${label} — upload a new image`}
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (file) void upload(file);
@@ -215,7 +218,7 @@ export function ImageField({
           </p>
 
           {error && (
-            <p style={{ color: 'var(--danger, crimson)', fontSize: '0.8rem', margin: '0.35rem 0 0' }}>
+            <p role="alert" style={{ color: 'var(--loss)', fontSize: '0.8rem', margin: '0.35rem 0 0' }}>
               {error}
             </p>
           )}

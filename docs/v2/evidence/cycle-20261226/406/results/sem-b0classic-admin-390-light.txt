@@ -1,0 +1,21 @@
+56 pages classic chromium 151.0.7922.34 390 light
+AXE-WCAG:button-name: 1 on 1 [/admin/access] e.g. <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex"><span class="sort-content" style="display:flex;align-items:cente
+AXE-WCAG:label: 1 on 1 [/admin/content] e.g. <input type="file" accept="image/png,image/jpeg,image/webp" style="font-size:0.78rem;min-width:0;max-width:100%">
+AXE-WCAG:scrollable-region-focusable: 12 on 12 [/admin/app-health /admin/current-season /admin/db-health /admin/operations /admin/awards/hall-of-fame/294 /admin/awards/honour-teams/1] e.g. <div class="table-wrap">
+aria-ref-missing: 5 on 5 [/admin/awards/hall-of-fame/new /admin/awards/honour-teams/new /admin/awards/winners/new /admin/data-editor /admin/season-lists/2028/adelaide] e.g. div>label>div>input#_R_iiinpfiv5uiutb_-input aria-controls=_R_iiinpfiv5uiutb_ (collapsed)
+axe-advice:empty-table-header: 7 on 7 [/admin/access /admin/admins /admin/fixtures /admin/player-links /admin/season-lists /admin/brownlow/2026] e.g. <th scope="col" aria-sort="none">
+axe-advice:heading-order: 2 on 2 [/admin/brownlow/2026/1 /admin/audit/entity/hall_of_fame/294] e.g. <h3 style="margin:0">Sydney<!-- --> v <!-- -->Carlton</h3>
+axe-advice:landmark-unique: 8 on 8 [/admin/awards/hall-of-fame /admin/awards/honour-teams /admin/awards/winners /admin/coaches /admin/draft /admin/player-links] e.g. <nav class="section" aria-label="Hall of Fame pages" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+axe-experimental:label-content-name-mismatch: 1 on 1 [/admin/settings] e.g. <span role="button" tabindex="0" aria-label="Reorder Statistics strip. Position 1 of 4." title="Drag, or press ↑ / ↓, to reorder" draggable="true" style="cursor
+axe-experimental:td-has-header: 5 on 5 [/admin/fixtures /admin/player-links /admin/season-lists /admin/brownlow/2026 /admin/season-lists/2028] e.g. <table>
+dup-id: 1 on 1 [/admin/content] e.g. div>div>div>input#Card image-alt Card image-alt x4
+field-unlabelled: 14 on 4 [/admin/coaches /admin/content /admin/player-links /admin/settings] e.g. div.admin-shell>div.admin-main>form.section>input q placeholder="Search by name…" title=""
+heading-skip: 2 on 2 [/admin/brownlow/2026/1 /admin/audit/entity/hall_of_fame/294] e.g. div.admin-main>section#match-16839.section>div>h3 h1 "2026 — Round 1" -> h3 "Sydney v Carlton"
+landmark-same-name: 8 on 8 [/admin/awards/hall-of-fame /admin/awards/honour-teams /admin/awards/winners /admin/coaches /admin/draft /admin/player-links] e.g.  navigation "Hall of Fame pages" div.container>div.admin-shell>div.admin-main>nav.section
+scroller-not-focusable: 17 on 12 [/admin/app-health /admin/current-season /admin/db-health /admin/operations /admin/awards/hall-of-fame/294 /admin/awards/honour-teams/1] e.g. div.admin-shell>div.admin-main>section.section>div.table-wrap 
+table-name-only-on-region: 5 on 4 [/admin /admin/audit /admin/operations /admin/player-links/discrepancies] e.g. section.section>details.table-details>div.table-wrap>table Recent activity
+table-no-row-header: 19 on 14 [/admin/app-health /admin/audit /admin/brownlow /admin/data-editor /admin/db-health /admin/fixtures] e.g. div.admin-main>section.section>div.table-wrap>table 
+table-no-th: 1 on 1 [/admin] e.g. section.section>details.table-details>div.table-wrap>table 
+table-unnamed: 43 on 23 [/admin/access /admin/admins /admin/app-health /admin/brownlow /admin/current-season /admin/data-editor] e.g. details.table-details>div.table-wrap>div.table-wrap>table Label↕,Used↕,Expires↓,State↕,↕
+th-empty: 7 on 6 [/admin/admins /admin/fixtures /admin/player-links /admin/season-lists /admin/brownlow/2026 /admin/season-lists/2028] e.g. table>thead>tr>th col 4
+th-no-scope: 4 on 1 [/admin/player-links/afl-api] e.g. table>thead>tr>th Provider

@@ -22,7 +22,7 @@ export function SuggestionControls({ suggestionId }: { suggestionId: number }) {
 
   if (state.message) {
     return (
-      <span className="muted" style={{ fontSize: '0.85rem' }}>
+      <span role="status" className="muted" style={{ fontSize: '0.85rem' }}>
         {state.message}{state.warning && ` ${state.warning}`}
       </span>
     );
@@ -37,7 +37,7 @@ export function SuggestionControls({ suggestionId }: { suggestionId: number }) {
       <button type="submit" name="status" value="dismissed" disabled={pending} style={{ fontSize: '0.85rem' }}>
         Dismiss
       </button>
-      {state.error && <span className="muted" style={{ fontSize: '0.8rem' }}>{state.error}</span>}
+      {state.error && <span role="alert" className="muted" style={{ fontSize: '0.8rem' }}>{state.error}</span>}
     </form>
   );
 }

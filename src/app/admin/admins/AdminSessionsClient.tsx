@@ -65,7 +65,7 @@ function SessionRow({ session, canRevoke }: { session: Session; canRevoke: boole
           </form>
         )}
         {state.error && <p className="notice" role="alert" style={{ marginTop: '0.3rem' }}>{state.error}</p>}
-        {state.message && <p className="notice" style={{ marginTop: '0.3rem' }}>{state.message}</p>}
+        {state.message && <p className="notice" role="status" style={{ marginTop: '0.3rem' }}>{state.message}</p>}
       </td>
     </tr>
   );
@@ -108,7 +108,7 @@ function PasswordReset({ admin, isSelf }: { admin: Admin; isSelf: boolean }) {
 
       {state.temporaryPassword && (
         <div className="notice" style={{ marginTop: '0.5rem' }}>
-          <p style={{ margin: '0 0 0.5rem' }}>{state.message}</p>
+          <p role="status" style={{ margin: '0 0 0.5rem' }}>{state.message}</p>
           <p
             className="mono"
             style={{ margin: 0, fontSize: '1.125rem', color: 'var(--text)', userSelect: 'all' }}
@@ -184,7 +184,7 @@ function AccountCard({
                 <th scope="col">Expires</th>
                 <th scope="col">IP</th>
                 <th scope="col">Device</th>
-                <th scope="col" />
+                <th scope="col" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>

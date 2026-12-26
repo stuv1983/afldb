@@ -113,6 +113,7 @@ export function PlayerPicker({
       event.preventDefault();
       choose(suggestions[active]);
     } else if (event.key === 'Escape') {
+      event.preventDefault(); // closes the list only, not a dialog around it (ISSUE-406 G1)
       setOpen(false);
     }
   }
@@ -181,6 +182,9 @@ export function PlayerPicker({
                 padding: '0.4rem 0.6rem',
                 cursor: 'pointer',
                 background: i === active ? 'var(--bg-hover)' : 'transparent',
+                // The fill alone is about 1.3:1 (ISSUE-406 G2)
+                outline: i === active ? '2px solid var(--focus)' : undefined,
+                outlineOffset: '-2px',
                 borderBottom: '1px solid var(--border)',
               }}
             >

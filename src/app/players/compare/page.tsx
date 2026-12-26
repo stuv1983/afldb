@@ -259,7 +259,7 @@ export default async function ComparePlayersPage({
 
       <section className="section">
         <h2>Career</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Career comparison">
           <table>
             <thead>
               <tr>
@@ -303,7 +303,7 @@ export default async function ComparePlayersPage({
               ),
             )}
           </nav>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Statistics comparison">
             <table>
               <thead>
                 <tr>

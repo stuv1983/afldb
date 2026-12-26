@@ -64,7 +64,7 @@ export function GridBoard({ state, boardToken, rowLabels, colLabels, cells, open
         marks={DS_LEADING_ROW_HEADER}
         head={(
           <tr>
-            <th scope="col" />
+            <th scope="col" aria-label="Row and column criteria" />
             {state.cols.map((_axis, c) => <th scope="col" key={c}>{colLabels[c]}</th>)}
           </tr>
         )}

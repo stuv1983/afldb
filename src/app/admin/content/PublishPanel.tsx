@@ -86,7 +86,7 @@ export function PublishPanel({
             : ''}
       </p>
 
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {state.error && <p className="notice notice-pre" role="alert">{state.error}</p>}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>

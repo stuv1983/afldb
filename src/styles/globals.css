@@ -430,6 +430,7 @@ main { min-height: 72vh; padding: clamp(1.5rem, 3vw, 2.25rem) 0 3.5rem; }
    body must never scroll horizontally. */
 .table-wrap {
   overflow-x: auto;
+  position: relative; /* contains .visually-hidden headings, or they widen the page (ISSUE-406 G5) */
   border-top: 1px solid var(--border-strong);
   border-bottom: 1px solid var(--border-strong);
   -webkit-overflow-scrolling: touch;
@@ -698,6 +699,7 @@ td.audit-wrap code, td.audit-payload code { font-size: 0.75rem; }
   row-gap: 0.1rem;
   font-size: 0.8125rem;
 }
+.audit-kv dd { overflow-wrap: anywhere; } /* a long table name widened the page at 320 px (ISSUE-406 G7) */
 /* One data_edits field change: the field on its own line, then before → after. */
 .audit-change {
   display: grid;
@@ -1421,13 +1423,13 @@ label {
 }
 .draft-tab { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; }
 .draft-tab .count { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); }
-.draft-tab.is-empty { opacity: 0.6; }
+.draft-tab.is-empty { color: var(--text-faint); } /* still a link: a 0.6 fade was 2.48:1 (ISSUE-406 G4f) */
 .draft-tab[aria-current='page'] {
   color: var(--bg);
   background: var(--accent);
   border-color: var(--accent);
 }
-.draft-tab[aria-current='page'] .count { color: inherit; opacity: 0.85; }
+.draft-tab[aria-current='page'] .count { color: inherit; } /* no fade: 0.85 was 4.45:1 in light (ISSUE-406 G4a) */
 .draft-tab-feature { border-style: dashed; font-weight: 600; }
 .draft-tab-feature[aria-current='page'] { border-style: solid; }
 .draft-view-note { font-size: 0.8125rem; max-width: var(--measure); margin: 0 0 1rem; }

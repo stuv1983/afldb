@@ -59,7 +59,7 @@ export function SpecialRecordFacts({
           <h2>What this record asserts</h2>
           <span className="badge">{status === 'void' ? 'Void' : 'Active'}</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="What this record asserts">
           <table>
             <tbody>
               {identity.map((fact) => (
@@ -76,7 +76,7 @@ export function SpecialRecordFacts({
 
       <section className="section">
         <h2>Provenance &amp; state</h2>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Provenance and state">
           <table>
             <tbody>
               <tr>

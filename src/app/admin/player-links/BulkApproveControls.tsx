@@ -70,10 +70,10 @@ export function BulkApproveControls({
           : `Approve ${targets.length} suggested match${targets.length === 1 ? '' : 'es'}`}
       </button>
       {state.error && (
-        <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{state.error}</span>
+        <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{state.error}</span>
       )}
       {state.warning && (
-        <span className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{state.warning}</span>
+        <span role="alert" className="badge badge-warn" style={{ fontSize: '0.8rem' }}>{state.warning}</span>
       )}
     </form>
   );

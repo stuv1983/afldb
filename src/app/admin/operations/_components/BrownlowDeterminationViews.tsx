@@ -260,7 +260,7 @@ export function MedalDeterminationSection({
           <p className="muted" data-no-decisions="true">No administrator has recorded an eligibility decision for this season.</p>
         ) : (
           <>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Eligibility decisions">
               <table>
                 <thead>
                   <tr>
@@ -300,7 +300,7 @@ export function MedalDeterminationSection({
 
 function LeaderboardTable({ rows }: { rows: BrownlowDeterminationView['determination']['rawLeaderboard'] }) {
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Raw vote leaderboard">
       <table>
         <thead>
           <tr>

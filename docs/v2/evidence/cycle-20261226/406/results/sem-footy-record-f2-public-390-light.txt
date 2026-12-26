@@ -1,0 +1,11 @@
+45 pages footy-record chromium 151.0.7922.34 390 light
+aria-ref-missing: 4 on 3 [/aflw /players/compare /search] e.g. div.ds-fr-p5-enquiry>div>form.search-form>input#_R_4lubqdb_-input aria-controls=_R_4lubqdb_ (collapsed)
+aria-sort-none-active: 1 on 1 [/draft/2025] e.g. div.ds-table-block>figure.ds-table-figure>div.ds-table-scroll>table.ds-table 
+axe-advice:heading-order: 1 on 1 [/records] e.g. <h3>Most Games</h3>
+axe-advice:landmark-unique: 6 on 6 [/aflw /coaches /search /seasons /venues /players/tony-lockett-12861] e.g. <form class="ds-fr-search" role="search" data-ds-search="true" action="/search" method="get">
+axe-experimental:p-as-heading: 1 on 1 [/records/first-kick-goal] e.g. <p class="ds-fr-rb-tile-figure" data-ds-col="season" data-ds-kind="text"><a href="/seasons/1911">1911</a></p>
+heading-skip: 1 on 1 [/records] e.g. ul.ds-fr-rb-contents>li>a.ds-fr-rb-entry>h3 h1 "Records" -> h3 "Most Games"
+landmark-same-name: 6 on 6 [/aflw /coaches /search /seasons /venues /players/tony-lockett-12861] e.g.  search "" div.ds-page>div.ds-fr-p5-enquiry>div>form.search-form
+table-name-only-on-region: 118 on 27 [/brownlow /coaches /grid-solver /hall-of-fame /players /privacy] e.g. div.ds-table-block>figure.ds-table-figure>div.ds-table-scroll>table.ds-table Most career Brownlow votes
+table-no-row-header: 17 on 8 [/privacy /seasons/2026 /players/tony-lockett-12861 /awards/all-australian /honour-teams/afl-vfl-team-of-the-century /clubs/gold-coast] e.g. section.ds-fr-section>div.ds-table-block>div.ds-table-scroll>table.ds-table 
+table-unnamed: 1 on 1 [/coaches/adam-kingsley-93] e.g. div.ds-fr-fold-body>div.ds-fr-embed>div.table-wrap>table Record,Margin,Opponent,Season,Date

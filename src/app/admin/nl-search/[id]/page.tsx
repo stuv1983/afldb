@@ -130,7 +130,7 @@ export default async function NlSearchDetailPage({
         <h2>How the parser read it</h2>
 
         {components ? (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="How the parser read it">
             <table>
               <thead>
                 <tr>
@@ -160,7 +160,7 @@ export default async function NlSearchDetailPage({
       <section className="section">
         <h2>Entities resolved</h2>
         {entities && entities.length > 0 ? (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Entities resolved">
             <table>
               <thead>
                 <tr>

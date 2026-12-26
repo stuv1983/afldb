@@ -64,7 +64,8 @@ export function DataHealthSection({ health }: { health: Loaded<CoverageHealth> }
     >
       {(value) => (
         <>
-          <div className="table-wrap">
+          {/* nothing focusable inside, so the wrapper takes focus to scroll (SC 2.1.1; ISSUE-406 G4e) */}
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Seasons covered, by family and coverage status">
             <table>
               <caption className="visually-hidden">Seasons covered, by family and coverage status</caption>
               <thead>
@@ -163,9 +164,9 @@ export function SealedSeasonsSection({ seasons }: { seasons: Loaded<SealedSeason
  * Acquisition runs
  * ------------------------------------------------------------------ */
 
-function RunTable({ rows }: { rows: readonly UnitRowView[] }) {
+function RunTable({ rows, label }: { rows: readonly UnitRowView[]; label: string }) {
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={label}>
       <table>
         <thead>
           <tr>
@@ -204,7 +205,7 @@ export function AcquisitionRunsSection({
       </p>
       <h3>AFL API settles</h3>
       {aflApi.ok
-        ? <RunTable rows={aflApi.value} />
+        ? <RunTable rows={aflApi.value} label="AFL API settle runs" />
         : <LoadFailure what="The AFL API run status" error={aflApi.error} code={aflApi.code} />}
       <h3>AFL Tables nightly settle</h3>
       <p className="section-note">
@@ -213,7 +214,7 @@ export function AcquisitionRunsSection({
         Nothing here starts or stops it; the row below only reports it.
       </p>
       {aflTables.ok
-        ? <RunTable rows={[aflTables.value]} />
+        ? <RunTable rows={[aflTables.value]} label="AFL Tables settle run" />
         : <LoadFailure what="The AFL Tables run status" error={aflTables.error} code={aflTables.code} />}
     </section>
   );

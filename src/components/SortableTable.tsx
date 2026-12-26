@@ -77,7 +77,7 @@ export function SortableTable<TKey extends string>({
         <tr>
           {columns.map((col) => {
             const isSortable =
-              col.sortable !== false && (col.sortType !== undefined || col.sortable === true);
+              col.sortable !== false && col.sortType !== 'none' && (col.sortType !== undefined || col.sortable === true);
 
             if (!isSortable) {
               return (

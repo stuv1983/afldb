@@ -77,7 +77,7 @@ export function SettingsForm({
 
   return (
     <form action={action}>
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {state.error && <p className="notice" role="alert">{state.error}</p>}
 
       <input type="hidden" name="order" value={layout.order.join(',')} />

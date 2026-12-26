@@ -389,6 +389,7 @@ export default async function PlayerLinksPage(
           name="q"
           defaultValue={query}
           placeholder="Search by player name or context…"
+          aria-label="Search by player name or context"
           style={{
             padding: '0.4rem 0.75rem',
             borderRadius: '4px',
@@ -402,7 +403,7 @@ export default async function PlayerLinksPage(
         {query && (
           <Link
             href={hrefWith({ q: undefined, band: undefined, bulk: undefined })}
-            style={{ fontSize: '0.9rem', color: 'var(--muted, #666)', marginLeft: '0.25rem' }}
+            style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginLeft: '0.25rem' }}
           >
             Clear
           </Link>
@@ -487,7 +488,7 @@ export default async function PlayerLinksPage(
                     <th scope="col">Record</th>
                     <th scope="col">Suggested name</th>
                     <th scope="col">Note</th>
-                    <th scope="col" />
+                    <th scope="col" aria-label="Actions" />
                   </tr>
                 </thead>
                 <tbody>
@@ -555,7 +556,7 @@ export default async function PlayerLinksPage(
                   <th scope="col">Suggested AFLDB player</th>
                   <th scope="col">Confidence</th>
                   <th scope="col">Status</th>
-                  <th scope="col" />
+                  <th scope="col" aria-label="Actions" />
                 </tr>
               </thead>
               <tbody>

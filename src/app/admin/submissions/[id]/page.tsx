@@ -144,7 +144,7 @@ export default async function SubmissionPage({
             did not.
           </p>
           <CollapsibleTable title="Rows needing attention">
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Rows needing attention">
             <table>
               <thead>
                 <tr>
@@ -178,7 +178,7 @@ export default async function SubmissionPage({
 
       <section className="section">
         <CollapsibleTable title="File sample">
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="File sample">
           <table>
             <tbody>
               {sampleRows.map((row) => (

@@ -1,0 +1,48 @@
+f2 390 light G1 focus in dialog true 
+f2 390 light G2 highlighted suggestion contrast 10.84 fill 216,209,196 h 62.6 outline solid 2px (4.6) none 
+f2 390 light G3a Yes, delete match contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none 
+f2 390 light G3a Yes, clear search telemetry contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none disabled false
+f2 390 light G3b Clear link contrast 5.5 fill 232,227,216 h 21.6 outline none 3px (null) none 
+f2 390 light G4a current tab count contrast 5.45 fill 113,85,17 h 16.8 outline none 3px (null) none 
+f2 390 light G4f empty tab contrast 5.38 fill 232,227,216 h 36 outline none 3px (null) none 
+f2 390 light G4f empty tab count contrast 5.38 fill 232,227,216 h 16.8 outline none 3px (null) none 
+f2 390 light G4b name link contrast 5.45 fill 232,227,216 h 24 outline none 3px (null) none 
+f2 390 light G4c ledger link contrast 5.45 fill 232,227,216 h 18 outline none 3px (null) underline 
+f2 390 light G4d unnamed sort buttons 0 
+f2 390 light G4e privacy table focused table-wrap 
+f2 390 dark G1 focus in dialog true 
+f2 390 dark G2 highlighted suggestion contrast 13.01 fill 29,32,35 h 62.6 outline solid 2px (7.65) none 
+f2 390 dark G3a Yes, delete match contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none 
+f2 390 dark G3a Yes, clear search telemetry contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none disabled false
+f2 390 dark G3b Clear link contrast 8.16 fill 9,10,11 h 21.6 outline none 3px (null) none 
+f2 390 dark G4a current tab count contrast 9.27 fill 209,173,85 h 16.8 outline none 3px (null) none 
+f2 390 dark G4f empty tab contrast 5.53 fill 9,10,11 h 36 outline none 3px (null) none 
+f2 390 dark G4f empty tab count contrast 5.53 fill 9,10,11 h 16.8 outline none 3px (null) none 
+f2 390 dark G4b name link contrast 9.27 fill 9,10,11 h 24 outline none 3px (null) none 
+f2 390 dark G4c ledger link contrast 9.27 fill 9,10,11 h 18 outline none 3px (null) underline 
+f2 390 dark G4d unnamed sort buttons 0 
+f2 390 dark G4e privacy table focused table-wrap 
+f2 1440 light G1 focus in dialog true 
+f2 1440 light G2 highlighted suggestion contrast 10.84 fill 216,209,196 h 44.6 outline solid 2px (4.6) none 
+f2 1440 light G3a Yes, delete match contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none 
+f2 1440 light G3a Yes, clear search telemetry contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none disabled false
+f2 1440 light G3b Clear link contrast 5.5 fill 232,227,216 h 22.3 outline none 3px (null) none 
+f2 1440 light G4a current tab count contrast 5.45 fill 113,85,17 h 17.4 outline none 3px (null) none 
+f2 1440 light G4f empty tab contrast 5.38 fill 232,227,216 h 36 outline none 3px (null) none 
+f2 1440 light G4f empty tab count contrast 5.38 fill 232,227,216 h 17.4 outline none 3px (null) none 
+f2 1440 light G4b name link contrast 5.45 fill 232,227,216 h 24 outline none 3px (null) none 
+f2 1440 light G4c ledger link contrast 5.45 fill 232,227,216 h 19 outline none 3px (null) underline 
+f2 1440 light G4d unnamed sort buttons 0 
+f2 1440 light G4e privacy table focused table-wrap 
+f2 1440 dark G1 focus in dialog true 
+f2 1440 dark G2 highlighted suggestion contrast 13.01 fill 29,32,35 h 44.6 outline solid 2px (7.65) none 
+f2 1440 dark G3a Yes, delete match contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none 
+f2 1440 dark G3a Yes, clear search telemetry contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none disabled false
+f2 1440 dark G3b Clear link contrast 8.16 fill 9,10,11 h 22.3 outline none 3px (null) none 
+f2 1440 dark G4a current tab count contrast 9.27 fill 209,173,85 h 17.4 outline none 3px (null) none 
+f2 1440 dark G4f empty tab contrast 5.53 fill 9,10,11 h 36 outline none 3px (null) none 
+f2 1440 dark G4f empty tab count contrast 5.53 fill 9,10,11 h 17.4 outline none 3px (null) none 
+f2 1440 dark G4b name link contrast 9.27 fill 9,10,11 h 24 outline none 3px (null) none 
+f2 1440 dark G4c ledger link contrast 9.27 fill 9,10,11 h 19 outline none 3px (null) underline 
+f2 1440 dark G4d unnamed sort buttons 0 
+f2 1440 dark G4e privacy table focused table-wrap 

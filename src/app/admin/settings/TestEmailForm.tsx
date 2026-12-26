@@ -21,7 +21,7 @@ export function TestEmailForm({ defaultTo }: { defaultTo: string }) {
         Sends one message through the configured relay. Nothing is saved.
       </p>
 
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {state.error && <p className="notice" role="alert">{state.error}</p>}
 
       <div className="search-form" style={{ maxWidth: '30rem' }}>

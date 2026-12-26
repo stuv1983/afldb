@@ -46,6 +46,11 @@ const ROUTES: Route[] = [
   { name: 'club', path: `/clubs/${CLUB}` },
   { name: 'records-table', from: '/records', link: 'main a[href^="/records/"]' },
   { name: 'admin-login', path: '/admin/login' },
+  // Cycle 26 Dec 2026: pages whose violations the ten above could not show (ISSUE-406 G4).
+  { name: 'draft-year', path: '/draft/1990' },
+  { name: 'brownlow-year', path: `/brownlow/${SEASON}` },
+  { name: 'after-the-siren', path: '/records/after-the-siren' },
+  { name: 'privacy', path: '/privacy' },
 ];
 
 const THEMES = ['light', 'dark'] as const;
@@ -120,6 +125,12 @@ for (const route of ROUTES) {
       }
       for (const v of advice) {
         testInfo.annotations.push({ type: 'axe best-practice', description: `${v.id} (${v.impact}, ${v.nodes.length})` });
+      }
+      // SC 1.4.10: at 320 CSS px (a 1280 px window at 400 %) a wide table scrolls inside itself, never the page.
+      if (testInfo.project.name === 'a11y-mobile' && theme === 'light') {
+        await page.setViewportSize({ width: 320, height: 640 });
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect.soft(pageWidth, `page width at 320 px on ${path} (${design})`).toBeLessThanOrEqual(320);
       }
       expect(wcag.map(summary), `WCAG A/AA violations on ${path} (${design}, ${theme})`).toEqual([]);
     });

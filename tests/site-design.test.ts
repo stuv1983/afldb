@@ -5108,8 +5108,12 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(html, 'picture and fields wrap').toMatch(/<div style="display:flex;flex-wrap:wrap;[^"]*">/);
     expect(html).toContain('<div style="flex:1 1 10rem;min-width:0">');
     expect(styleOf(/<input[^>]*type="file"[^>]*>/)).toContain('max-width:100%');
-    expect(styleOf(/<input[^>]*id="Wide shot-alt"[^>]*>/)).toContain('max-width:100%');
-    expect(html).toMatch(/<input[^>]*id="Wide shot-alt"[^>]* disabled=""/); // the empty slot's box: the LOW-1 look at rest
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 26 Dec 2026): the id was the label ("Wide shot-alt"), which four "Card image"
+    // slots shared; it is now unique, and the upload box has a name.
+    expect(html).toMatch(/<label for="([^"]+-alt)">Alternative text<\/label><input id="\1"/);
+    expect(html).toMatch(/<input type="file"[^>]* aria-label="Wide shot — upload a new image"/);
+    expect(styleOf(/<input[^>]*id="[^"]+-alt"[^>]*>/)).toContain('max-width:100%');
+    expect(html).toMatch(/<input[^>]*id="[^"]+-alt"[^>]* disabled=""/); // the empty slot's box: the LOW-1 look at rest
     // no column of the editor asks for more than a 320 px phone gives (288 px inside the gutters) unless capped at 100%
     for (const m of sdRead('src/app/admin/content/ContentEditor.tsx').matchAll(/minmax\((\d+)rem,/g)) expect(Number(m[1]) * 16).toBeLessThanOrEqual(256);
     for (const file of ['ContentEditor', 'PublishPanel']) {
@@ -5153,6 +5157,115 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       expect(blocks, `${file}: light, system dark and chosen dark`).toBeGreaterThanOrEqual(3);
       expect(new Set(headings), `${file}: the colour the headings use`).toEqual(new Set([`var(${headingToken})`]));
     }
+  });
+
+  const sdListFiles = (dir: string): string[] =>
+    (sfs.readdirSync(spath.join(SD_ROOT, dir), { recursive: true }) as string[]).map((f) => `${dir}/${f.replace(/\\/g, '/')}`);
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G4d): an action column (`sortType: "none"`) has a plain, named heading, never an unnamed sort button', () => {
+    const table = sdRenderToStaticMarkup(createElement(SdSortableTable<'a' | 'b'>, { columns: [{ key: 'a', label: 'A', sortType: 'text' }, { key: 'b', label: 'B', sortType: 'none' }], items: [] }));
+    expect(table.match(/class="sort-control"/g)).toHaveLength(1);
+    expect(table).toContain('<th scope="col">B</th>');
+    // no caller gives a sortable heading an empty label, and no header cell is empty and unnamed
+    const files = sdListFiles('src').filter((f) => f.endsWith('.tsx'));
+    expect(files.length).toBeGreaterThan(300);
+    for (const file of files) {
+      const source = sdRead(file);
+      expect(source, `${file}: empty column label`).not.toMatch(/\{ key: '[^']+', label: ''/);
+      expect(source, `${file}: empty header cell with no name`).not.toMatch(/<th scope="col"\s*(?:\/>|><\/th>)/);
+      expect(source, `${file}: header cell with no scope`).not.toMatch(/<th>/);
+    }
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G4a, G4f): draft category tabs are links, so neither the current tab\'s count nor an empty tab is faded', () => {
+    const rules: Record<string, Record<string, string>> = {};
+    parseCss(sdRead('src/styles/globals.css')).walkRules((rule) => {
+      if (rule.selector.startsWith('.draft-tab')) rules[rule.selector] = Object.fromEntries(rule.nodes.flatMap((n) => (n.type === 'decl' ? [[n.prop, n.value]] : [])));
+    });
+    expect(rules['.draft-tab.is-empty']).toEqual({ color: 'var(--text-faint)' });
+    expect(rules[".draft-tab[aria-current='page'] .count"]).toEqual({ color: 'inherit' });
+    for (const [selector, d] of Object.entries(rules)) expect(d.opacity, selector).toBeUndefined();
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G4b, SC 2.5.8): after-the-siren player names above linked notes are 24 px targets', () => {
+    const page = sdRead('src/app/records/after-the-siren/page.tsx');
+    expect(page).toMatch(/NAME_TARGET = \{ display: 'inline-block', lineHeight: '24px' \}/);
+    expect(page.match(/<Link href=\{playerPath\(r\.slug, r\.playerId\)\} style=\{NAME_TARGET\}>/g)).toHaveLength(2);
+    const desk = /\[data-ds-page="records-after-siren"\] \.ds-table th\[scope="row"\] > a \{([^}]*)\}/.exec(sdRead('src/styles/designs/stats-desk.css'))?.[1] ?? '';
+    expect(desk).toMatch(/display: inline-block;\s*line-height: 24px;/);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G6, SC 1.4.11): the Stats Desk form fields have the 3:1 field edge', () => {
+    const fields = /\.ds-p5-form select \{([^}]*)\}/.exec(sdRead('src/styles/designs/stats-desk.css'))?.[1] ?? '';
+    expect(fields).toMatch(/border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) var\(--ds-field-edge-mix, 45%\)\);/);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G7, SC 1.4.10): long names in an admin key/value list wrap instead of widening the page', () => {
+    expect(sdRead('src/styles/globals.css')).toMatch(/^\.audit-kv dd \{ overflow-wrap: anywhere; \}/m);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G5, SC 1.4.10): the table scroller contains the hidden headings it holds', () => {
+    const rule = (selector: string) => new RegExp(`^${selector.replace('.', '\\.')} \\{([^}]*)\\}`, 'm').exec(sdRead('src/styles/globals.css'))?.[1] ?? '';
+    expect(rule('.visually-hidden')).toMatch(/position:\s*absolute/);
+    expect(rule('.table-wrap')).toMatch(/overflow-x:\s*auto/);
+    expect(rule('.table-wrap')).toMatch(/position:\s*relative/);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G4e, SC 2.1.1): a table in a sideways scroller that holds no control is itself a named Tab stop', () => {
+    // Not wide enough to scroll at 320 px, or repeated once per audit entry.
+    const narrow = new Set(['src/components/CoachCareerRecord.tsx', 'src/components/CoachHeadToHead.tsx', 'src/app/admin/audit/ValueDiff.tsx']);
+    const wrap = '<div className="table-wrap">';
+    const missing: string[] = [];
+    for (const file of [...sdListFiles('src/app'), ...sdListFiles('src/components').filter((f) => !f.includes('/site-design/'))].filter((f) => f.endsWith('.tsx') && !narrow.has(f))) {
+      const source = sdRead(file);
+      for (let at = source.indexOf(wrap); at >= 0; at = source.indexOf(wrap, at + 1)) {
+        const table = source.slice(at + wrap.length, source.indexOf('</table>', at));
+        if (table.includes('className="table-wrap"') || !table.includes('<table')) continue;
+        // a component (a link, a form control, a sortable table) may take focus itself; only a table with none is certain not to
+        if (!/<(?:a|button|input|select|textarea|summary|[A-Z]\w*)\b/.test(table.replace(/<Fragment\b/g, ''))) missing.push(`${file}:${source.slice(0, at).split('\n').length}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G2): the suggestion chosen with the arrow keys has a --focus outline, not a fill alone, in the search box and the player picker', () => {
+    for (const file of ['src/components/SearchBox.tsx', 'src/components/PlayerPicker.tsx']) {
+      expect(sdRead(file), file).toMatch(/outline: (?:active === i|i === active) \? '2px solid var\(--focus\)' : undefined,\s+outlineOffset: '-2px',/);
+    }
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G3): no component colours text or a fill with a fixed fallback or white on an undefined token', () => {
+    const tokens = new Set([...sdRead('src/styles/globals.css').matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]));
+    expect(tokens.has('--loss')).toBe(true);
+    for (const file of sdListFiles('src/app/admin').filter((f) => f.endsWith('.tsx'))) {
+      const source = sdRead(file);
+      for (const m of source.matchAll(/(?:color|background): 'var\((--[a-z0-9-]+),[^']*'/g)) expect(tokens.has(m[1]), `${file}: ${m[0]}`).toBe(true);
+      expect(source, `${file}: white text on an undefined fill`).not.toMatch(/background: 'var\(--color-warn\)'/);
+    }
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026, G1): the admin Resolve dialog moves focus in, keeps Tab inside, closes on Escape and gives focus back', () => {
+    const source = sdRead('src/app/admin/player-links/ResolvePanel.tsx');
+    expect(source).toContain('ref={panelRef}');
+    expect(source).toMatch(/document\.addEventListener\('keydown', onKey\);\s+focusables\(\)\[0\]\?\.focus\(\);/);
+    expect(source).toContain("event.key === 'Escape' && !event.defaultPrevented");
+    expect(source).toMatch(/if \(event\.shiftKey && \(outside \|\| active === items\[0\]\)\)/);
+    expect(source).toMatch(/openerRef\.current = trigger;/);
+    expect(source).toMatch(/openerRef\.current\?\.isConnected \? openerRef\.current : null/);
+    // the picker's Escape closes its own list first
+    expect(sdRead('src/components/PlayerPicker.tsx')).toMatch(/'Escape'\) \{\s+event\.preventDefault\(\);/);
+  });
+
+  it('ISSUE-406 (cycle 26 Dec 2026): a form result shown after an action has a status or alert role (SC 4.1.3)', () => {
+    const files = [...sdListFiles('src/app/admin'), ...sdListFiles('src/components'), ...sdListFiles('src/app/beta')].filter((f) => f.endsWith('.tsx'));
+    let checked = 0;
+    for (const file of files) {
+      for (const m of sdRead(file).matchAll(/\{(\w*[sS]tate|feedback|revokeState)\.(message|error|warning) && \(?\s*(<(?:p|span|div)\b[^>]*>)/g)) {
+        checked += 1;
+        expect(m[3], `${file}: ${m[1]}.${m[2]}`).toMatch(m[2] === 'message' ? /role="(?:status|alert)"/ : /role="alert"/);
+      }
+    }
+    expect(checked).toBeGreaterThan(60);
   });
 
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {

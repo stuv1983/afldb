@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { BulkApproveControls } from '@/app/admin/player-links/BulkApproveControls';
 import {
@@ -33,12 +33,16 @@ type SelectedTarget = {
 export function ResolvePanel() {
   const [row, setRow] = useState<OpenRow | null>(null);
   const [selectedTargets, setSelectedTargets] = useState<SelectedTarget[]>([]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const bulkButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const trigger = (event.target as Element).closest?.('[data-resolve-trigger]');
       if (trigger instanceof HTMLElement) {
         event.preventDefault();
+        openerRef.current = trigger;
         const d = trigger.dataset;
         let suggestions: OpenRow['suggestions'] = [];
         try {
@@ -125,18 +129,48 @@ export function ResolvePanel() {
     };
   }, []);
 
+  // A modal dialog (ISSUE-406 G1), as SiteNav's sheet: focus moves in when it opens, Tab stays inside, Escape closes it.
   useEffect(() => {
     if (!row) return;
+    const focusables = () =>
+      [...(panelRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button, select, input, textarea, summary, [tabindex]:not([tabindex="-1"])',
+      ) ?? [])].filter((el) => !el.matches(':disabled') && el.getClientRects().length > 0);
     function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setRow(null);
+      // The player picker handles its own Escape while its suggestions are open.
+      if (event.key === 'Escape' && !event.defaultPrevented) setRow(null);
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const active = document.activeElement;
+      const outside = !panelRef.current?.contains(active);
+      if (event.shiftKey && (outside || active === items[0])) {
+        event.preventDefault();
+        items[items.length - 1].focus();
+      } else if (!event.shiftKey && (outside || active === items[items.length - 1])) {
+        event.preventDefault();
+        items[0].focus();
+      }
     }
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    focusables()[0]?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      // Back to the control that opened it. "Resolve Selected" is a new element after closing; a resolved row's own
+      // button is gone, so the next record's button takes focus instead.
+      requestAnimationFrame(() => {
+        if (panelRef.current) return; // still open, on another record
+        const opener = openerRef.current?.isConnected ? openerRef.current : null;
+        (opener ?? bulkButtonRef.current ?? [...document.querySelectorAll<HTMLElement>('[data-resolve-trigger]')]
+          .find((el) => el.getClientRects().length > 0))?.focus();
+      });
+    };
   }, [row]);
 
   const handleBulkResolve = () => {
     if (selectedTargets.length === 0) return;
     const name = selectedTargets[0].name;
+    openerRef.current = null;
     setRow({
       targets: selectedTargets.map(t => ({ table: t.table, id: t.id, linkStatus: t.linkStatus })),
       playerName: name,
@@ -161,7 +195,7 @@ export function ResolvePanel() {
           display: 'flex', gap: '1rem', alignItems: 'center'
         }}>
           <strong>{selectedTargets.length} records selected</strong>
-          <button type="button" className="btn btn-secondary" onClick={handleBulkResolve}>
+          <button type="button" ref={bulkButtonRef} className="btn btn-secondary" onClick={handleBulkResolve}>
             Resolve Selected
           </button>
           <BulkApproveControls
@@ -173,6 +207,7 @@ export function ResolvePanel() {
 
       {row && (
         <div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Resolve ${row.playerName}`}

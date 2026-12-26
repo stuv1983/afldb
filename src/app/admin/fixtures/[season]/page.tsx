@@ -247,7 +247,7 @@ export default async function FixtureSeasonPage(
                     <th scope="col">Status</th>
                     <th scope="col">Confirmation</th>
                     <th scope="col">Played</th>
-                    <th scope="col"></th>
+                    <th scope="col" aria-label="Actions" />
                   </tr>
                 </thead>
                 <tbody>

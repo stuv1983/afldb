@@ -68,19 +68,19 @@ export function DeleteMatchButton({
       </p>
 
       {state.error && (
-        <p style={{ margin: 0, color: 'var(--color-warn)', fontSize: '0.8rem' }}>
+        <p role="alert" style={{ margin: 0, color: 'var(--color-warn)', fontSize: '0.8rem' }}>
           ⚠ {state.error}
         </p>
       )}
 
       {state.message && (
-        <p style={{ margin: 0, color: 'var(--accent)', fontSize: '0.8rem' }}>
+        <p role="status" style={{ margin: 0, color: 'var(--accent)', fontSize: '0.8rem' }}>
           ✓ {state.message}
         </p>
       )}
 
       {state.warning && (
-        <p className="badge badge-warn" style={{ margin: 0, fontSize: '0.8rem' }}>
+        <p role="alert" className="badge badge-warn" style={{ margin: 0, fontSize: '0.8rem' }}>
           {state.warning}
         </p>
       )}
@@ -99,10 +99,8 @@ export function DeleteMatchButton({
           <button
             type="submit"
             disabled={isPending || Boolean(state.message)}
+            className="btn btn-danger"
             style={{
-              background: 'var(--color-warn)',
-              color: '#fff',
-              border: 'none',
               fontSize: '0.8rem',
               padding: '0.3rem 0.6rem',
             }}

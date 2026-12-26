@@ -42,7 +42,7 @@ export function MediaLibrary({ media }: { media: MediaRecord[] }) {
         at it is flagged above.
       </p>
 
-      {state.message && <p className="notice">{state.message}</p>}
+      {state.message && <p className="notice" role="status">{state.message}</p>}
       {state.error && <p className="notice" role="alert">{state.error}</p>}
 
       <ul

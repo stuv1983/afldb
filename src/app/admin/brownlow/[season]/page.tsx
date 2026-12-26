@@ -89,7 +89,7 @@ export default async function BrownlowSeasonPage({
                   <th scope="col" className="num">Accounted</th>
                   <th scope="col" className="num">Draft</th>
                   <th scope="col" className="num">Line-ups short</th>
-                  <th scope="col" />
+                  <th scope="col" aria-label="Actions" />
                 </tr>
               </thead>
               <tbody>
@@ -130,7 +130,7 @@ export default async function BrownlowSeasonPage({
             the source-published season total. They reconcile when the season is published from the
             match grain.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Round facts against the source total">
             <table>
               <thead>
                 <tr>

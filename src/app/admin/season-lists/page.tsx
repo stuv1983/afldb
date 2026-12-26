@@ -65,7 +65,7 @@ export default async function SeasonListsIndexPage() {
                 <th scope="col">Season</th>
                 <th scope="col" className="num">Clubs with a list</th>
                 <th scope="col" className="num">Total listed</th>
-                <th scope="col"></th>
+                <th scope="col" aria-label="Actions" />
               </tr>
             </thead>
             <tbody>
