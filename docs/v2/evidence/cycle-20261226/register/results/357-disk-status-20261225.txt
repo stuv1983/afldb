@@ -1,0 +1,12 @@
+status lines 471 (2026-12-06T02:23:13Z .. 2026-12-25T19:47:01Z)
+status AFLDB_DISK_STATUS 471
+rc=0 471
+prune_result success/0 471
+prune_age_min max 10; samples with age > 20 min: 0
+hourly gaps > 90 min: 1
+  gap 6.0 h before 2026-12-07T20:47:01Z
+free_gib first 39.1 last 37.8 min 37.8
+app_files first 13406 last 14428; app_mib first 875 last 915 max 915
+non-status lines 2
+  2026-12-06T02:23:27Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+  2026-12-06T02:24:33Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
