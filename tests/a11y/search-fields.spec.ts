@@ -212,7 +212,6 @@ for (const mode of ['light', 'dark'] as const) {
             add('focused text', await read(field, 'text'), 4.5);
             if (typed) {
               await field.fill('HEMlit');
-              await page.keyboard.press('Escape');
               add('typed text', await readPixels(page, field), 4.5);
               await field.selectText();
               add('selected text', await readPixels(page, field), 4.5);
@@ -222,6 +221,7 @@ for (const mode of ['light', 'dark'] as const) {
               add('autofilled text', await read(field, 'text'), 4.5);
               add('autofilled text', await readPixels(page, field), 4.5);
               await forceAutofill(cdp, field, false);
+              await expect(field, `${where}: the readings above were of typed text, not a placeholder`).toHaveValue('HEMlit');
               await field.fill('');
             }
             await field.evaluate((el) => { (el as HTMLInputElement).disabled = true; });

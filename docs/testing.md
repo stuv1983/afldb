@@ -578,6 +578,11 @@ pick it up. The same config's `long-page-firefox` project runs `tests/a11y/long-
 over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-435: 65 to 89 s before, 2 to 6 s after). It
 needs a populated database and `npx playwright install firefox`. A badly overloaded host can fail it falsely: the whole test
 takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
+The `search-fields` project runs `tests/a11y/search-fields.spec.ts` (14 tests, AFLDB-ISSUE-441): every kind of field on
+six pages, and the suggestion list, in all five site themes, light and dark, at 390, 834 and 1440 px: text, placeholder, caret,
+edge, hover, focus ring, typed and selected text (from pixels), autofill and disabled, plus axe's text contrast in each theme. It
+sets the site theme in the page, never in the database, answers the suggestions itself and works on an empty migrated database.
+The token pairs behind it are computed without a browser in `tests/site-design.test.ts`.
 
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
