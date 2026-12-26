@@ -1970,8 +1970,8 @@ describe.skipIf(!canRun)(
         const run = await stopped.done;
         expect(run.status, run.output).toBe(0);
         expect(await admin.result).toEqual({ ok: true });
-        expect(admin.waited, 'the link waits for the import instead of being overwritten by it').toBe(true);
-        expect(await state(person)).toEqual(linkedTo(players[0].id));
+        expect(await state(person), 'an import that read the decisions before the link must not undo it').toEqual(linkedTo(players[0].id));
+        expect(admin.waited, 'the link waited for the import').toBe(true);
         const recorded = await decisions();
         expect(recorded).toHaveLength(1);
 
