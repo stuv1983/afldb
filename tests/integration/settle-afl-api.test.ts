@@ -4989,9 +4989,9 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     });
     expect(dry).toMatchObject({ applied: false, rollbackReason: 'dry_run', refusedNightEvidence: null });
     const known = await humanLinked(2);
-    const incomplete = buildBundle([issue235LifecycleSource(matchId, known.provider)], registry, identities);
+    const everyoneKnown = buildBundle([issue235LifecycleSource(matchId, known.provider)], registry, identities);
     const refused = await runSettleAflApi(sql, {
-      bundle: { ...incomplete, seasonFeed: { ...incomplete.seasonFeed, complete: false, gaps: [{ reason: 'pagination_mismatch', detail: 'simulated' }] } },
+      bundle: { ...everyoneKnown, buildFailures: [{ providerMatchId: null, error: 'simulated build failure' }] },
       registry, apply: true, inProgressSeasons: [SEASON], ...I332_SCHEDULED,
     });
     expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source', refusedNightEvidence: null });
@@ -5073,6 +5073,21 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
       expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
       expect(await i332PendingProposals(cleanId)).toEqual([]);
     }
+    // A value the source does supply, and changed, is still proposed: one row, that field, no career game number.
+    const changed = issue235LifecycleSource(cleanId, known.provider, (raw) => {
+      toHomeAndAwayRound(raw);
+      (raw.stats as { homeTeamPlayerStats: { playerStats: { stats: Record<string, number> } }[] })
+        .homeTeamPlayerStats[0].playerStats.stats.kicks += 1;
+    });
+    await i332Settle({ ...both, [cleanId]: changed }, { autoApply: false, requireCompleteSource: false });
+    const proposed = await sql<{ target: number; fields: Record<string, unknown> }[]>`
+      SELECT target_id::int AS target, proposed_fields AS fields FROM promotion_candidates
+       WHERE source_id = ${refs.aflApiSourceId} AND status = 'pending' AND verb = 'corrected'
+         AND split_part(external_record_id, '|', 1) = ${cleanId}`;
+    expect(proposed).toHaveLength(1);
+    const [stored] = await sql<{ kicks: number }[]>`SELECT kicks FROM player_match_stats WHERE id = ${proposed[0].target}`;
+    expect(proposed[0].fields.kicks).toBe(stored.kicks + 1);
+    expect(proposed[0].fields).not.toHaveProperty('career_game_no');
 
     // The control: with the debutant linked and nothing else changed, the same snapshot settles whole.
     const form = await renderS6Form(provider);
