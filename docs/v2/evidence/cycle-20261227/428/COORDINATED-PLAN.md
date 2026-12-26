@@ -64,7 +64,7 @@ Do none of this on the day of, or the day before, a production release sitting. 
 | 5 | First run, verify, restore check, status, test mail; then enable the timers; then remove the hold | 30 min | step 4 | disable the timers |
 | 6 | **One attended reboot** at a quiet time | 5 min | 1 to 5 | none possible |
 | 7 | After it: 428 `verify` (its packet asks for this once); Caddy active and the DEV site answers; the disk is mounted; archive timers listed; status healthy | 10 min | step 6 | the step that failed |
-| 8 | The copy streamanator cannot change (ARCHITECTURE BA-3): build F1, or E once its upload step is written and reviewed | F1: half a day, estimate | the owner's choice | F1 and E are separate from the host; remove their key |
+| 8 | The copy streamanator cannot change (ARCHITECTURE BA-3): build F1, or E once its upload step is written and reviewed. F1's longer history is a separate job on M, not built yet | F1: half a day to set up, estimate; qualification for the gate comes on top (REQUIREMENTS) | the owner's choice | F1 and E are separate from the host; remove their key |
 | 8a | Only with option D: swap about a week later. Declare the absence, unmount, unplug disk 1, **check disk 1 on another computer**, and only then connect disk 2 and run. Store disk 1 away | 1 h | disk 2, a live USB stick, the owner's hash list | if disk 1 fails its check, do not connect disk 2: treat the server as suspect |
 
 - **If the disk arrives late**, do steps 1 and 2 now and one attended reboot when convenient.

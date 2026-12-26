@@ -7,9 +7,10 @@
 **One WD Elements 1 TB portable USB disk (`WDBDTV0010BBK-WESN`), about AUD 139.**
 
 - **1 TB is enough.** The whole archive is 1.4 GB today and under 9 GB in five years by the plan below. Even a tenfold underestimate uses about 11 % of the space.
-- **A bigger disk protects nothing more.** What one connected disk lacks is a copy that a compromised server cannot reach. A spare computer or an immutable bucket gives that better and more cheaply than a second disk
+- **A bigger disk protects nothing more.** What one connected disk lacks is a copy that a compromised server cannot reach. A spare computer or an immutable bucket gives that better than a second disk, once its missing step is built (F1: a history job; E: an upload step)
   ([ARCHITECTURE.md](ARCHITECTURE.md) sections 0 and 3).
 - **Buy a second identical-size disk (AUD 278 together) only if you want neither of those.** Among the disk-only choices, two rotated disks are the only one that always keeps a copy unplugged. Read the limits in ARCHITECTURE section 2 first.
+- **If F1 is chosen,** M may need a second disk for its longer history, unless it already has one. Do not buy it before that job is designed.
 - **Before buying:** this does not open the release gate.
 
 ## 1. Capacity

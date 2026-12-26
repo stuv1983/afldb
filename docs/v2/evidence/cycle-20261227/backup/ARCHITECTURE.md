@@ -13,13 +13,14 @@ Companions: [REQUIREMENTS.md](REQUIREMENTS.md) (every requirement, quoted), [DRI
 1. **For recovery (ISSUE-352) one external disk is worth buying: 1 TB, about AUD 139.** It adds a year of history and a second physical copy, automatically. By itself it does
    **not** survive someone with root on streamanator.
 2. **For that, add one copy that streamanator cannot change.** In this order:
-   - **F1, a computer the owner already owns** (a spare PC or laptop with Ubuntu; not HomePi, which is excluded), pulling from production itself. AUD 0 for the machine. It is also the only self-hosted option that can meet the release gate as written.
+   - **F1, a computer the owner already owns** (a spare PC or laptop with Ubuntu; not HomePi, which is excluded), pulling from production itself. AUD 0 for the machine. It comes first because it is also the only self-hosted option that can meet the release gate as written, after qualification. **Its qualified pull keeps only 30 files; the longer history it needs against an unnoticed compromise is a separate job that is not built** (section 2).
    - **E, an immutable bucket**, if there is no such computer: AUD 0.06 to 0.33 a month before GST. It is automatic, needs no swaps, and also survives fire and theft. It needs a provider account, and its upload step is not built yet.
-   - **D, a second external disk with one always unplugged**, if the owner wants neither: another AUD 139 and a monthly swap. It is the cheapest option that needs no provider account and no second computer. **It is only safe against an unnoticed compromise if each disk is checked on another computer at every swap** (section 2).
+   - **D, a second external disk with one always unplugged**, if the owner wants neither: another AUD 139 and a monthly swap. It is the cheapest option that needs no provider account and no additional computer. **It is only safe against an unnoticed compromise if each disk is checked on another computer at every swap** (section 2).
 3. **For the release gate (ISSUE-351, G0) no disk on streamanator is enough, whatever the number of disks.** Q1 to Q4 as written exclude
-   streamanator itself, and its pull account fails Q5. D-R2, OD-1 and G0 therefore stay open. F1 can meet the gate; otherwise the choices are the
+   streamanator itself, and its pull account fails Q5. D-R2, OD-1 and G0 therefore stay open. F1 can meet the gate once qualified (point 4); otherwise the choices are the
    VPS already assessed (about AUD 8.48 a month with GST for the preferred plan) or a changed acceptance contract (section 5).
-4. **Whether a spare computer exists is not in any record. It is the first question for the owner**, because F1 answers both problems.
+4. **Whether a spare computer exists is not in any record. It is the first question for the owner**, because F1 can settle both problems. The computer alone settles neither. For the gate it still needs the owner's steps on production
+   (Phases 3 and 4, M's own pull key), a second reader, one good 03:10 night, the reviewed pin, and to be on every night ([REQUIREMENTS.md](REQUIREMENTS.md)).
 5. Buying the disk does not start or shorten the release.
 
 ## 1. streamanator today (read-only, as `arm`, 27 Dec 2026 07:32-07:40 AEDT)
@@ -82,8 +83,8 @@ as protection against that. The tool's own account limits mistakes and a comprom
 | Different operating-system account | no (`arm`) | yes (`afldb-archive`) | yes | yes | yes | yes | yes |
 | Different administrative authority | no | no | no | partly: a person must plug it in | partly: same | yes: provider account held by the owner | yes, if set up by Q3 and Q4 |
 | Accidental deletion | partly (30 files, about 26 days) | yes, for one mistake by one account | yes, same | yes | yes | yes | yes |
-| Ransomware on streamanator | no | no | no: root can mount it | partly: safe while unplugged; exposed at every run | yes, **until the next swap** | **yes**, for objects already locked, until the lock ends | **yes**, for M's copies |
-| Compromised production account | yes: it cannot delete copies. It could send bad new dumps | yes, with a year of history | yes | yes | yes | yes | yes |
+| Ransomware on streamanator | no | no | no: root can mount it | partly: safe while unplugged; exposed at every run | yes, **until the next swap** | **yes**, for objects already locked, until the lock ends | **yes**, for M's copies; bad new dumps can push them out in as few as 10 nights until the history job exists |
+| Compromised production account | yes: it cannot delete copies. It could send bad new dumps, which can push out all 30 files in as few as 10 nights | yes, with a year of history | yes | yes | yes | yes | yes |
 | Compromised DEV account (`arm`) | no | no | no | partly, as ransomware | yes, **until the next swap** | **yes**, same | **yes**, same |
 | streamanator root compromise | no | no | no | partly, as ransomware | yes, **until the next swap** | **yes**, same | **yes**, same |
 | Failure of one disk | partly: production still has 14 days | yes | yes | yes | yes | yes | yes |
@@ -100,7 +101,12 @@ streamanator is no defence: the intruder can make it say PASS. So D protects onl
 - **Result.** By this reasoning it closes the gap for the data already proved good; damaged new files are found within one swap. It is **not tested**, it relies on a monthly habit, and it brings a disk from a possibly hostile server to the most trusted computer.
 
 **Limits of E and F1.** In both, a compromised streamanator cannot alter copies already taken, but both can receive bad new ones. E: locked objects cannot be changed, but a compromised server can upload bad new ones, so the lock (35 days for daily, 400 days for monthly copies) must outlast the time to notice, and a regular decryption test is needed. F1: M fetches from
-production itself, so streamanator is not in its path. But `arm` can log in to production, so bad new dumps could reach M too, and with the pull's default of 30 files they would push out the good ones in about 26 days. **M must therefore keep a longer history** (the same 30/12/12 rule fits any disk) and run a regular restore test.
+production itself, so streamanator is not in its path. But `arm` can log in to production, so bad new dumps could reach M too. The pull accepts up to 3 new dumps a run and keeps 30 files, so an intruder on production can push out every good copy on M in **as few as 10 nights**.
+
+- **The qualified pull must stay as it is.** QUALIFY-OFFHOST prescribes the reviewed wrapper, which fixes 30 files, and a retention hold makes every run end with an error.
+- **A longer history is therefore a separate job on M,** under another account, which copies already-pulled files into a 30/12/12 history. It is not part of the qualified pull and is **not built or qualified at this revision**.
+  The archive tool as written refuses a disk that also holds its source, so with it M needs a second disk (internal or external).
+- **Until that job exists, F1 covers an unnoticed compromise for as few as 10 nights.** It also needs a regular restore test.
 
 Home damage alone does not lose data while production exists; the table shows copies lost.
 
@@ -112,7 +118,7 @@ Prices: [DRIVE.md](DRIVE.md), read 27 Dec 2026. Every option keeps today's 03:10
 
 | | A | B | C | D | E (A + bucket) | F1 (A + second machine) |
 |---|---|---|---|---|---|---|
-| Upfront cost | AUD 139 | AUD 139 | AUD 139 | AUD 278 | AUD 139 | AUD 139 (the machine: 0) |
+| Upfront cost | AUD 139 | AUD 139 | AUD 139 | AUD 278 | AUD 139 | AUD 139 (the machine: 0); one more disk if M has no second one for the history |
 | Ongoing cost | none | none | none | none | AUD 0.06 to 0.33 a month before GST: about AUD 159 in all over five years at most | electricity |
 | Automation | full | full | copy only while connected | full on the connected disk | full | full |
 | Manual work | none | none | plug and unplug every run | one swap a month, with the check on another computer | none after setup | build once, keep patched |
@@ -125,12 +131,13 @@ Prices: [DRIVE.md](DRIVE.md), read 27 Dec 2026. Every option keeps today's 03:10
 | Complexity | low | medium | low, but relies on habit | low to medium | medium: account, key, lock settings | medium: a second Linux host |
 | Protection from deletion | mistakes only | mistakes only | good while unplugged | good until the next swap | **strongest** | **good** |
 | G0 and Q1-Q7 as written | **fails** Q1, Q2, Q4, Q5 (so Q6, Q7) | fails, same | fails, same | fails, same | fails, same; the bucket is no machine | **can pass all seven** |
-| Smallest extra for the gate | F1, a contract change, or a VPS | same | same | same | contract change CC-1 (section 5) | none beyond the qualification itself |
+| Smallest extra for the gate | F1, a contract change, or a VPS | same | same | same | contract change CC-1 (section 5) | none for the gate beyond the qualification itself; the longer history is a separate job, not built |
 
 - **B adds nothing over A against an attacker**, because root can mount the disk. Its value (a disk that is not mounted cannot be written by mistake) is mostly provided by the tool's own checks. Not recommended.
 - **One disk (C) forces a choice** between daily copies and being unplugged. D removes that choice for another AUD 139.
-- **E and F1 beat D** on survival of an unnoticed compromise (F1 only with the longer history of section 2) and on monthly work, and cost less. D's only advantages are that it needs neither a provider account nor another computer, and that the backup tool already supports it.
-- **E is not built.** The archive tool has no upload step; it would need a small reviewed addition and an add-only key. For F1 the endpoint runbooks and scripts written for a VPS (`../../cycle-20261224/dr2/`) are the starting point; they have not been tried on a home machine.
+- **E and F1 beat D** on survival of an unnoticed compromise (F1 only once the separate history job of section 2 exists) and on monthly work. E costs less; F1 costs less unless M needs a disk bought for its history, and then about the same as D. D's only advantages are that it needs neither a provider account nor an additional computer, and that the backup tool already supports it.
+- **For this protection alone E is the stronger of the two.** F1 is first only because it can also meet the gate.
+- **Neither is finished.** For E the archive tool has no upload step; it would need a small reviewed addition and an add-only key. For F1 the history job is missing, and the endpoint runbooks and scripts written for a VPS (`../../cycle-20261224/dr2/`) are the starting point; they have not been tried on a home machine.
 
 ### Option F: equipment the owner already owns
 
@@ -203,9 +210,9 @@ prepares any verifier code.
 
 | # | Question | Options | Recommendation | If deferred |
 |---|---|---|---|---|
-| BA-1 | Do you own a spare PC or laptop (not HomePi) that could run Ubuntu permanently for AFLDB? | yes, which; or no | answer first: it settles both the release endpoint and the safe copy at no purchase cost | OD-1 stays open and no release date can be set |
+| BA-1 | Do you own a spare PC or laptop (not HomePi) that could run Ubuntu permanently for AFLDB? | yes, which; or no | answer first: it can settle the release endpoint, after qualification (section 0, point 4), and the safe copy, once the separate history job is built | OD-1 stays open and no release date can be set |
 | BA-2 | If not: how is G0 to be met? | VPS (about AUD 8.48 a month with GST); CC-1; CC-2 with its preconditions | the VPS meets the gate as written; CC-1 is the cheaper alternative but changes the contract | same |
-| BA-3 | Which copy is to survive a compromise of streamanator? | F1; E (cents a month, provider account); D (second disk, monthly swap and check); none | **F1 if BA-1 is yes; otherwise E. D only if you want neither.** Buy one disk now in every case | today's protection continues: no copy survives it |
+| BA-3 | Which copy is to survive a compromise of streamanator? | F1; E (cents a month, provider account); D (second disk, monthly swap and check); none | **F1 if BA-1 is yes, with its history job (not built); otherwise E (upload step not built). D only if you want neither.** Buy one disk now in every case | today's protection continues: no copy survives it |
 | BA-4 | Only with D: where is the unplugged disk kept, and will you check each disk on another computer? | in the house or elsewhere; yes or no | elsewhere; yes | fire and theft stay uncovered; an unnoticed compromise can reach both disks |
 | BA-5 | Encrypt, and who keeps the private key? | `gpg` to your public key; or no encryption | encrypt, two key copies | no disk or upload should leave the house unencrypted; a disk that stays in the house could start without |
 
