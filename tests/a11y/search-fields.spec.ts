@@ -77,6 +77,12 @@ function installKit() {
   const text = (el: Element) => pair(getComputedStyle(el).color, 1, fill(el));
   const placeholder = (el: Element) => {
     const s = getComputedStyle(el, '::placeholder');
+    if (parse(s.color)[3] === 0) {
+      // Club Archive on a phone hides its header placeholder on purpose: a visible label above the field says the same words
+      const label = (el as HTMLInputElement).labels?.[0];
+      const says = label?.textContent?.trim() === (el as HTMLInputElement).placeholder;
+      if (label && says && label.getBoundingClientRect().width > 1) return text(label);
+    }
     return pair(s.color, Number(s.opacity), fill(el));
   };
   const caret = (el: Element) => {
