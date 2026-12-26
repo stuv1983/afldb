@@ -995,7 +995,10 @@ class Encryption(Case):
         self.go(0, 'run')
         stored = [f'{self.name}.gpg']
         self.assertEqual(sorted(os.listdir(out)), sorted(['MANIFEST.sha256', 'notes.txt', stored[0], f'{stored[0]}.sha256']))
-        first = tree(out)[stored[0]]
+        first = os.stat(f'{out}/{stored[0]}')
+        self.go(0, 'run')
+        again = os.stat(f'{out}/{stored[0]}')
+        self.assertEqual((again.st_ino, again.st_mtime_ns), (first.st_ino, first.st_mtime_ns), 'a finished export was written again')
         for day in ('20270121', '20270122'):
             self.clock += 86400
             stored.append(self.source(f'{day}-022500') + '.gpg')
@@ -1005,8 +1008,6 @@ class Encryption(Case):
             self.assertEqual(self.names('dumps'), [stored[-1]])
             check = subprocess.run(['sha256sum', '--strict', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, text=True, check=False)
             self.assertEqual((check.returncode, check.stdout.count(': OK')), (0, 2))
-            if day == '20270121':
-                self.assertEqual(tree(out)[stored[0]], first)
         self.assertEqual(sorted(os.listdir(out)), sorted(['MANIFEST.sha256', 'notes.txt', *stored[1:], *(f'{n}.sha256' for n in stored[1:])]))
         with open(f'{out}/{stored[2]}.sha256', encoding='ascii') as f:
             self.assertRegex(f.read(), rf'^[0-9a-f]{{64}}  {re.escape(stored[2])}\n$')
@@ -1044,6 +1045,7 @@ class Encryption(Case):
             f.write(self.gpg('--armor', '--export-secret-keys', self.fpr))
         self.settings['gpg_key_file'] = path
         self.refused()
+        self.assertIn('SECRET', self.output)
 
     def test_expired_key(self):
         """[real] gpg refuses to encrypt to an expired key"""
