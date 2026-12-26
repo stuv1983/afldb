@@ -81,7 +81,6 @@ export default async function AflApiPlayerLinksPage() {
               <thead>
                 <tr>
                   <th scope="col">AFL API player</th>
-                  <th scope="col">Club</th>
                   <th scope="col">Why</th>
                   <th scope="col">Possible players</th>
                 </tr>
@@ -89,13 +88,13 @@ export default async function AflApiPlayerLinksPage() {
               <tbody>
                 {review.map(({ row, outcome }) => (
                   <tr key={row.providerId}>
-                    <td>
+                    <td style={{ whiteSpace: 'normal' }}>
                       <Link href={`/admin/player-links/afl-api/${row.providerId}`}>{nameOf(row)}</Link>
                       {row.jumperNumbers.length > 0 && ` (#${row.jumperNumbers.join(', ')})`}
+                      <div className="muted">{row.clubNames.join(', ')}</div>
                     </td>
-                    <td>{row.clubNames.join(', ')}</td>
-                    <td>{outcome.reasons.join(' ')}</td>
-                    <td>
+                    <td style={{ whiteSpace: 'normal' }}>{outcome.reasons.join(' ')}</td>
+                    <td style={{ whiteSpace: 'normal' }}>
                       {outcome.possiblePlayerIds.length === 0 ? 'None found' : outcome.possiblePlayerIds.map((id) => {
                         const player = queue.players.get(id);
                         return (

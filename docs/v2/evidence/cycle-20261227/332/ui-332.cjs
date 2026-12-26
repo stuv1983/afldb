@@ -77,12 +77,19 @@ async function scan() {
       const box = page.getByRole('checkbox').first();
       const ticked = await page.getByRole('checkbox', { checked: true }).count();
       if (await box.count() > 0) await box.check(); // scan the enabled state of the form too
+      await page.mouse.move(0, 0); // the resting state; the hovered row is measured on its own below
       const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+      await page.locator('tbody tr').first().hover();
+      const hovered = (await new AxeBuilder({ page }).include('tbody tr:first-child').withTags(WCAG).analyze()).violations;
+      await page.mouse.move(0, 0);
+      const cut = await page.locator('.table-wrap').evaluateAll((els) => els.map((el) => el.scrollWidth - el.clientWidth));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       failed += violations.length;
-      console.log(`${design} ${theme} ${width}: theme=${await page.evaluate(() => document.documentElement.dataset.theme ?? '')} boxes=${await page.getByRole('checkbox').count()} ticked-on-arrival=${ticked} wcag-violations=${violations.length} page-overflow=${overflow}px errors=${errors.length}`);
+      console.log(`${design} ${theme} ${width}: theme=${await page.evaluate(() => document.documentElement.dataset.theme ?? '')} boxes=${await page.getByRole('checkbox').count()} ticked-on-arrival=${ticked} wcag-violations=${violations.length} page-overflow=${overflow}px table-overflow=${cut.join('/')}px errors=${errors.length}`);
       for (const v of violations) console.log(`  ${v.id} (${v.impact}): ${v.nodes.length} node(s), first ${v.nodes[0].target.join(' ')}`);
+      for (const v of hovered) console.log(`  hovered row, ${v.id}: ${v.nodes.length} node(s), ${JSON.stringify(v.nodes[0].any[0]?.data ?? {}).slice(0, 200)}`);
       if (theme === 'light') await page.screenshot({ path: join(out, `${design}-${width}.png`), fullPage: true });
+      else if (width === 1440) await page.screenshot({ path: join(out, `${design}-dark-${width}.png`), fullPage: true });
     }
     await browser.close();
   }

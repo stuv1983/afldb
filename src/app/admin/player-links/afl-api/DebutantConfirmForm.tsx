@@ -67,9 +67,7 @@ export function DebutantConfirmForm({ choices }: { choices: readonly DebutantCho
                 <tr>
                   <th scope="col">Confirm</th>
                   <th scope="col">AFL API player</th>
-                  <th scope="col">Club</th>
-                  <th scope="col">Will be</th>
-                  <th scope="col">Evidence</th>
+                  <th scope="col">Match and evidence</th>
                 </tr>
               </thead>
               <tbody>
@@ -86,16 +84,17 @@ export function DebutantConfirmForm({ choices }: { choices: readonly DebutantCho
                         }}
                       />
                     </td>
-                    <td>
+                    <td style={{ whiteSpace: 'normal' }}>
                       <a href={`/admin/player-links/afl-api/${choice.providerId}`}>{choice.name}</a>
                       {choice.jumper && ` (#${choice.jumper})`}
+                      <div className="muted">{choice.club}</div>
                     </td>
-                    <td>{choice.club}</td>
-                    <td>
-                      {choice.group === 'link' ? 'linked to ' : 'registered from '}
+                    {/* Wraps, so the evidence is always in view beside the box it belongs to. */}
+                    <td style={{ whiteSpace: 'normal' }}>
+                      {choice.group === 'link' ? 'Linked to ' : 'Registered from '}
                       {choice.targetHref ? <a href={choice.targetHref}>{choice.target}</a> : choice.target}
+                      <div className="muted">{choice.because}</div>
                     </td>
-                    <td>{choice.because}</td>
                   </tr>
                 ))}
               </tbody>
@@ -108,11 +107,14 @@ export function DebutantConfirmForm({ choices }: { choices: readonly DebutantCho
             <textarea
               id="debutant-note" name="note" rows={3} maxLength={1000} required value={note}
               onChange={(event) => setNote(event.target.value)}
-              style={{ width: '100%', padding: '0.5rem' }}
+              style={{
+                width: '100%', padding: '0.5rem', color: 'var(--text)', background: 'var(--bg-raised)',
+                border: '1px solid color-mix(in srgb, var(--border-strong), var(--text) 45%)',
+              }}
             />
           </div>
           <div>
-            <button type="submit" className="button" disabled={pending || chosen.length === 0 || short > 0}>
+            <button type="submit" className="btn btn-primary" disabled={pending || chosen.length === 0 || short > 0}>
               {pending ? 'Confirming…' : `Confirm ${chosen.length} ${chosen.length === 1 ? 'player' : 'players'}`}
             </button>
           </div>
