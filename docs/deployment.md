@@ -1791,14 +1791,15 @@ operator, or by the attended window tool `afl-api-fixture-window.ts`. No systemd
 | 1 | Refused or failed; nothing was written | Read the `REFUSED` lines. Usually: acquire a fresh snapshot. For `mass_disappearance` or `mass_club_change`, see below |
 | 3 | Settled, but incomplete: a fixture was held back, or was written beside a stored fixture it clashes with | Read the `REVIEW` lines (each says whether the hold is new), or the season's diagnostics in Admin > Fixtures |
 
-A clash on one fixture does not stop the season, and neither does one unknown venue or status (below). A held row keeps its
+A clash on one fixture does not stop the season, and neither does a fault in one game's own details (below). A held row keeps its
 stored fixture unchanged and is reported on every run until it is resolved. When the provider reissues a fixture under a new
 id, the new row is written only if the feed is proved complete, was acquired within 48 hours, and no longer lists the old id.
 Both fixtures are then kept.
 
-**One game with an unknown venue or status (AFLDB-ISSUE-433, L-14).** The game is held back and the rest of the season settles
-(exit 3). The `REVIEW HELD` line, the import batch and Admin > Fixtures name the provider match id, the value exactly as the
-provider sent it, and the next step. AFLDB never guesses a venue or a status. Until it is resolved, the stored fixture can be out
+**One game that AFLDB cannot settle (AFLDB-ISSUE-433, L-14; owner decision 27 December 2026).** The game is held back and the rest
+of the season settles (exit 3). The `REVIEW HELD` line, the import batch and Admin > Fixtures name the provider match id, every
+fault with the value that the provider sent (control characters are shown as `\uXXXX`), and the next step. AFLDB never guesses a
+venue, a status, a date or a score. Until it is resolved, the stored fixture can be out
 of date (a postponed game keeps its old date), and a game that was never stored is missing from the fixture list.
 
 | Code | Cause | Recovery |
@@ -1807,6 +1808,8 @@ of date (a postponed game keeps its old date), and a game that was never stored 
 | `venue_unresolved`, "has no row" | The venue is mapped, but this database has no `venues` row with that `legacy_name` | Add the row |
 | `status_unknown`, `POSTPONED`, `CANCELLED` or `ABANDONED` | These are applied only when an operator confirms them | Check the provider's own fixture, then pass `--acknowledge-unobserved-status` |
 | `status_unknown`, any other value | AFLDB has no meaning for it | It ends when the provider lists a known status; otherwise a code change |
+| `venue_to_be_confirmed` | The provider lists the game as confirmed, but its venue as "To Be Confirmed" | It ends when the provider names the venue. An unconfirmed game with that venue is not held: it is stored without a venue |
+| `record_malformed` | The venue, time zone or start is missing or cannot be used, or there is a score before the game | It ends when the provider corrects the record |
 
 Then settle again. The same snapshot can be used if no newer one has been settled. While a game is held it keeps its place in
 its round, so another new game of the same clubs in that round is held too.
@@ -1814,17 +1817,17 @@ its round, so another new game of the same clubs in that round is held too.
 The season is still refused (exit 1, nothing written) when the feed itself cannot be trusted:
 
 - the feed is cut off, empty or for another season, or lists one id twice;
-- a record has any other fault, alone or together with an unknown venue: no id, an unmapped club, the same club twice, an
-  unreadable round, a missing venue, time zone, start or status, a score before the game, or a venue or side that is still "to be
-  confirmed" on a confirmed game. A record with an unknown status is read only for its id, season, round and clubs, so a fault in
-  one of those refuses the season; any other fault in it is held with the game;
-- `mass_unknown_values`: at least 10 games, and more than a quarter of those still to be played, have an unknown venue or
-  status. The provider has probably changed its ids or its words. Map or acknowledge them first; there is no flag to skip this.
+- a record does not show which game it is, whatever else is wrong with it: no id, no status, another season, an unreadable
+  round, an unmapped club, the same club twice, or a side that is still "to be confirmed" on a confirmed game. AFLDB cannot
+  tell which stored game to protect;
+- `mass_unknown_values`: at least 10 games, and more than a quarter of those still to be played, would be held for one of the
+  causes in the table. The provider has probably changed its ids, its words or its format. Map or acknowledge them first; there
+  is no flag to skip this;
 - `mass_disappearance` or `mass_club_change` (below).
 
-`--validate-only` reads the snapshot alone. It returns 1 when that snapshot would be refused and 3 when it holds a game with an
-unknown venue or status. It does not check whether the snapshot is dated in the future: `--apply` refuses that. When a game has
-both an unknown status and an unknown venue, the report names only the status until that is resolved.
+`--validate-only` reads the snapshot alone. It returns 1 when that snapshot would be refused (one dated in the future included)
+and 3 when it lists a game to hold back (`HOLD` lines). Faults that show only against the database, such as a venue without a row,
+appear at `--dry-run`.
 
 Some holds last all season: for example, a game played before its fixture was confirmed. Exit 3 then returns on every run,
 so look for `New in this run`.
@@ -1859,7 +1862,7 @@ old and new values (`validation_result.acknowledged` and `validation_result.acce
 tool. No result or statistic is ever changed.
 
 The window tool `afl-api-fixture-window.ts` is for the first load of a season. It treats any non-zero exit as HALT, so one
-held row in its dry run stops it before the apply, and nothing is written. A game with an unknown venue or status stops it at
+held row in its dry run stops it before the apply, and nothing is written. A game held for one of the causes in the table above stops it at
 `--validate-only`, before the switch is turned on. Run a normal update with the settle directly.
 
 Two refusals protect against a feed that is wrong but looks complete:

@@ -161,7 +161,7 @@ export function evaluateAflApiFixtureLifecycle(
     if (Array.isArray(identity)) {
       // A declared label for a side is a known game that a transition cannot name; anything else is outside the contract.
       const result = evaluateAflApiFixtureProjection(record, ctx);
-      const isolated = result.ok || result.isolated === undefined ? undefined : { ...result.isolated, cause: 'undecided_side' as const };
+      const isolated = result.ok || result.isolated === undefined ? undefined : { ...result.isolated, faults: [{ cause: 'undecided_side' as const }] };
       return { ok: false, providerId, providerStatus: status, refusals: identity, ...(isolated && { isolated }) };
     }
     return { ok: true, kind: 'transition', transition: { kind: transitionKind, providerStatus: status, ...identity } };
@@ -184,7 +184,7 @@ export type AflApiFixtureStageRefusal = {
   providerId: string | null;
   providerStatus: string | null;
   refusals: readonly AflApiFixtureLifecycleRefusal[];
-  /** Set when an unknown venue or status is the record's only fault: the writer holds this fixture, not the season. */
+  /** Set when the record's faults concern this one game only: the writer holds this fixture, not the season. */
   isolated?: AflApiFixtureIsolatedRecord;
 };
 

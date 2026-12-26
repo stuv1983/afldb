@@ -153,9 +153,9 @@ a test fails if this table and the code disagree (every cited `path:line` must h
 | resolve_identity | `src/lib/acquisition/afl-api-match-resolver.ts:142` | `resolveAflApiMatch` | nothing |
 | resolve_identity | `src/lib/acquisition/afl-api-player-resolver.ts:59` | `resolveAflApiPlayer` | nothing |
 | resolve_identity | `src/lib/acquisition/afl-api-fixture-identity.ts:294` | `resolveAflApiMatchViaFixtureObservation` | nothing |
-| resolve_identity | `packages/acquisition/src/fixture-contract.ts:128` | `classifyAflApiFixtureStatus` | nothing |
-| resolve_identity | `packages/acquisition/src/fixture-contract.ts:401` | `evaluateAflApiFixtureProjection` | nothing |
-| resolve_identity | `packages/acquisition/src/fixture-contract.ts:643` | `detectAflApiFixtureCollisions` | nothing |
+| resolve_identity | `packages/acquisition/src/fixture-contract.ts:129` | `classifyAflApiFixtureStatus` | nothing |
+| resolve_identity | `packages/acquisition/src/fixture-contract.ts:425` | `evaluateAflApiFixtureProjection` | nothing |
+| resolve_identity | `packages/acquisition/src/fixture-contract.ts:674` | `detectAflApiFixtureCollisions` | nothing |
 | reconcile | `src/lib/acquisition/reconciliation.ts:467` | `reconcile` | nothing |
 | reconcile | `src/lib/acquisition/afl-api-settle-plan.ts:520` | `planAflApiMatchUnit` | nothing |
 | reconcile | `src/lib/acquisition/afl-api-brownlow.ts:1397` | `reconcileAflApiBrownlowSeason` | nothing |

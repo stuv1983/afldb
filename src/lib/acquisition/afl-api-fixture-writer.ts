@@ -18,10 +18,10 @@
  * One fixture never stops the season (AFLDB-ISSUE-433). A fault of one row HOLDS that row (`held`): its stored fixture
  * stays exactly as it is, the other fixtures are written, and the held row is reported on every run. A fault that makes
  * the whole feed or its identities untrustworthy REFUSES the season (`SEASON_WIDE`):
- *   - stage_refused: another competition or season, or a record outside the declared contract (malformed, an unmapped club,
- *     more than one fault);
- *   - mass_unknown_values: too many games with an unknown venue or status (`MASS_UNKNOWN_VALUES`), so the feed's own
- *     vocabulary may have changed;
+ *   - stage_refused: another competition or season, or a record that cannot be placed: no id or status, an unreadable round,
+ *     an unmapped club, a club against itself, or a label for a side of a confirmed game;
+ *   - mass_unknown_values: too many games held for their own record (`MASS_UNKNOWN_VALUES`), so the feed's own vocabulary
+ *     may have changed;
  *   - feed_untrustworthy: provably truncated, empty, or one provider id listed twice;
  *   - feed_superseded: acquired before a snapshot this season has already settled, so it would undo newer facts;
  *   - feed_from_future: an `acquired_at` later than now would make every correct snapshot look superseded;
@@ -30,9 +30,13 @@
  *   - acknowledgement_mismatch: the operator acknowledged another number or another feed than this one;
  *   - reversed_sides_not_accepted: the operator accepted reversed sides for a game that this feed does not show reversed;
  *   - club_unresolved: this database lacks declared clubs.
- * An unknown value on one game (AFLDB-ISSUE-433 L-14): when a provider venue that AFLDB does not map (`venue_unresolved`), or a
- * status that it does not know or that nobody acknowledged (`status_unknown`, D-229-3), is the ONLY fault of a record, that
- * fixture is held. The value is reported as sent and never mapped. The record still counts as listed, its clubs are still
+ * A fault of one game's own record (AFLDB-ISSUE-433 L-14, and the owner's decision of 27 December 2026) holds that fixture when
+ * its id, season, round and both sides were read:
+ *   - `venue_unresolved`: a provider venue that AFLDB does not map;
+ *   - `venue_to_be_confirmed`: a confirmed game whose venue is the provider's declared "To Be Confirmed";
+ *   - `status_unknown` (D-229-3): a status that AFLDB does not know or that nobody acknowledged;
+ *   - `record_malformed`: a missing or unusable venue, time zone or start, or a score before the game.
+ * The value is reported as sent, and never mapped or repaired. The record still counts as listed, its clubs are still
  * compared with the stored ones, and it still occupies its round: another game that needs the same place is held too.
  * `mass_disappearance` and `mass_club_change` can be acknowledged for one run, by exact number and feed. That run is then settled by the
  * ordinary rules, every row in question stays as stored, and the batch records the acknowledgement.
@@ -75,6 +79,7 @@ import { FIXTURE_SEASON_LOCK_NAMESPACE } from '@/lib/fixtures/spec';
 
 import {
   AFL_API_FIXTURE_UNOBSERVED_TRANSITIONS,
+  type AflApiFixtureIsolatedFault,
   type AflApiFixtureIsolatedRecord,
   type AflApiFixtureProjection,
   type AflApiFixtureStage,
@@ -87,7 +92,9 @@ export type AflApiFixtureWriterRefusalCode =
   | 'stage_refused'
   | 'club_unresolved'
   | 'venue_unresolved'
+  | 'venue_to_be_confirmed'
   | 'status_unknown'
+  | 'record_malformed'
   | 'club_identity_changed'
   | 'void_row_reobserved'
   | 'lifecycle_target_missing'
@@ -140,8 +147,8 @@ export const MASS_DISAPPEARANCE = { atLeast: 10, share: 0.25 } as const;
  */
 export const MASS_CLUB_CHANGE = 3;
 /**
- * Unknown values: at least this many games with an unknown venue or status, and more than this share of the games that the
- * feed lists as still to be played. One new venue or one new status must not stop a season; when it reaches this far, the
+ * Unknown values: at least this many games held for their own record, and more than this share of the games that the feed
+ * lists as still to be played. One new venue or one new status must not stop a season; when it reaches this far, the
  * provider has probably changed its vocabulary or its ids, and the values AFLDB does recognise may have changed too.
  */
 export const MASS_UNKNOWN_VALUES = { atLeast: 10, share: 0.25 } as const;
@@ -268,6 +275,10 @@ export function needsAttention(outcome: AflApiFixtureSettleOutcome): boolean {
   return outcome.held.length > 0 || outcome.clashes.some((c) => c.isNew);
 }
 
+/** Text for a report: control characters and line separators are written as escapes, so a value can never forge a line. */
+export const printable = (text: string): string => text
+  .replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+
 function acquiredInFuture(acquiredAt: string | null, now: Date): boolean {
   return acquiredAt !== null && Date.parse(acquiredAt) - now.getTime() > CLOCK_SKEW_MINUTES * 60_000;
 }
@@ -284,21 +295,47 @@ export function feedNotProved(feed: AflApiFixtureFeedEvidence | undefined, now: 
   return null;
 }
 
-/** The records of a stage whose only fault is an unknown venue or status (AFLDB-ISSUE-433 L-14). */
+/** The records of a stage whose faults concern that one game only (AFLDB-ISSUE-433). */
 export const isolatedRecords = (stage: AflApiFixtureStage): AflApiFixtureIsolatedRecord[] => stage.refused.flatMap((r) => r.isolated ?? []);
 
 /** Provider text as sent, bounded and on one line, so it can go into a report. */
 const asSent = (value: string): string => JSON.stringify(value.length > 80 ? `${value.slice(0, 80)}...` : value)
   .replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
-/** Why an isolated record is held, with the value as the provider sent it and the way out. */
-export function describeIsolated(r: AflApiFixtureIsolatedRecord): { code: 'venue_unresolved' | 'status_unknown'; detail: string } {
-  if (r.cause === 'venue') {
+/** The observed statuses with their counts. A plain value is its own key; any other is escaped and bounded. */
+export function reportedStatusCounts(counts: Readonly<Record<string, number>>): Record<string, number> {
+  const out = new Map<string, number>();
+  for (const [status, n] of Object.entries(counts)) {
+    const key = /^[\x20-\x7e]{1,80}$/.test(status) ? status : asSent(status);
+    out.set(key, (out.get(key) ?? 0) + n);
+  }
+  return Object.fromEntries(out);
+}
+
+export type AflApiFixtureIsolatedCode = 'venue_unresolved' | 'venue_to_be_confirmed' | 'status_unknown' | 'record_malformed';
+export type AflApiFixtureIsolatedReason = { code: AflApiFixtureIsolatedCode; detail: string };
+const ISOLATED_WORDS: Readonly<Record<AflApiFixtureIsolatedCode, string>> = {
+  venue_unresolved: 'unknown venue', venue_to_be_confirmed: 'venue to be confirmed', status_unknown: 'unknown status', record_malformed: 'malformed record',
+};
+
+/** Why an isolated record is held: every fault, with the value as the provider sent it and the way out. */
+export const describeIsolated = (r: AflApiFixtureIsolatedRecord): AflApiFixtureIsolatedReason[] => r.faults.map((fault) => describeFault(r, fault));
+
+function describeFault(r: AflApiFixtureIsolatedRecord, fault: AflApiFixtureIsolatedFault): AflApiFixtureIsolatedReason {
+  if (fault.cause === 'malformed') {
+    return { code: 'record_malformed', detail: `The provider's record of this game cannot be used: ${printable(fault.detail.slice(0, 300))} `
+      + 'The hold ends when the provider corrects it.' };
+  }
+  if (fault.cause === 'venue_tbc') {
+    return { code: 'venue_to_be_confirmed', detail: `The provider lists this game as confirmed (${asSent(r.providerStatus)}), but its venue is still `
+      + `${asSent(r.venueName ?? '')} (${asSent(r.venueProviderId ?? '')}). No venue is guessed. The hold ends when the provider names the venue.` };
+  }
+  if (fault.cause === 'venue') {
     return { code: 'venue_unresolved', detail: `Provider venue ${asSent(r.venueProviderId ?? '')} (${asSent(r.venueName ?? '')}) is not mapped. `
       + 'Add it to data/reference/afl-api-identities.json with its venues row, release that, then settle again.' };
   }
   const status = asSent(r.providerStatus);
-  if (r.cause === 'undecided_side') {
+  if (fault.cause === 'undecided_side') {
     return { code: 'status_unknown', detail: `Provider status ${status} is acknowledged, but a side of this game is not decided, so it cannot be applied.` };
   }
   return { code: 'status_unknown', detail: Object.prototype.hasOwnProperty.call(AFL_API_FIXTURE_UNOBSERVED_TRANSITIONS, r.providerStatus)
@@ -312,17 +349,20 @@ export function massUnknownValues(records: readonly AflApiFixtureIsolatedRecord[
   if (n < MASS_UNKNOWN_VALUES.atLeast || n <= (n + readable) * MASS_UNKNOWN_VALUES.share) return null;
   const values = new Map<string, number>();
   for (const r of records) {
-    const key = r.cause === 'venue' ? `venue ${asSent(r.venueProviderId ?? '')}` : `status ${asSent(r.providerStatus)}`;
-    values.set(key, (values.get(key) ?? 0) + 1);
+    for (const cause of new Set(r.faults.map((f) => f.cause))) {
+      const key = cause === 'venue' || cause === 'venue_tbc' ? `venue ${asSent(r.venueProviderId ?? '')}`
+        : cause === 'malformed' ? 'malformed record' : `status ${asSent(r.providerStatus)}`;
+      values.set(key, (values.get(key) ?? 0) + 1);
+    }
   }
-  return `${n} of the ${n + readable} games still to be played have a venue or a status that AFLDB does not know `
+  return `${n} of the ${n + readable} games still to be played have a venue, a status or a record that AFLDB cannot use `
     + `(${[...values].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, c]) => `${k}: ${c}`).join(', ')}). The provider may have changed its ids or its words. `
-    + 'Map the venue, or acknowledge the status if that is possible, then settle again.';
+    + 'Map the venue, acknowledge the status if that is possible, or wait for a corrected feed, then settle again.';
 }
 
 /** What refuses the season from the snapshot alone, before any database is read. Empty when it can be settled. */
-export function feedRefusals(stage: AflApiFixtureStage, feed: AflApiFixtureFeedEvidence | undefined): AflApiFixtureWriterRefusal[] {
-  // Records refused only because two of them collide, or only for an unknown venue or status, are decided row by row.
+export function feedRefusals(stage: AflApiFixtureStage, feed: AflApiFixtureFeedEvidence | undefined, now: Date = new Date()): AflApiFixtureWriterRefusal[] {
+  // Records refused only because two of them collide, or only for faults of their own game, are decided row by row.
   const contractRefused = stage.refused.filter((r) => r.isolated === undefined && r.refusals.some((x) => x.code !== 'feed_collision'));
   const brokenFeed = [
     ...(feed?.gaps ?? []).filter((g) => BROKEN_FEED_GAPS.has(g.reason)).map((g) => `${g.reason}: ${g.detail}`),
@@ -331,6 +371,9 @@ export function feedRefusals(stage: AflApiFixtureStage, feed: AflApiFixtureFeedE
   const unknown = massUnknownValues(isolatedRecords(stage),
     stage.scheduled.length + stage.transitions.length + stage.collided.scheduled.length + stage.collided.transitions.length);
   return [
+    ...(acquiredInFuture(feed?.acquiredAt ?? null, now) ? [{ providerId: null, code: 'feed_from_future' as const,
+      detail: `The snapshot says it was acquired ${feed!.acquiredAt}, more than ${CLOCK_SKEW_MINUTES} minutes after now (${now.toISOString()}). `
+        + 'Check the clock of the acquiring host and acquire again.' }] : []),
     ...brokenFeed.map((detail) => ({ providerId: null, code: 'feed_untrustworthy' as const, detail })),
     ...contractRefused.flatMap((r) => r.refusals.map((x) => ({
       providerId: r.providerId, code: 'stage_refused' as const, detail: `[${r.providerStatus ?? '?'}] ${x.code}: ${x.detail}`,
@@ -498,19 +541,11 @@ export async function settleAflApiFixtureStage(
   },
 ): Promise<AflApiFixtureSettleOutcome> {
   const { stage } = input;
-  const offline = feedRefusals(stage, input.feed);
+  const now = input.now ?? new Date();
+  const offline = feedRefusals(stage, input.feed, now);
   if (offline.length > 0) {
     return {
       status: 'refused', refusals: offline, actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: null,
-    };
-  }
-  const now = input.now ?? new Date();
-  if (acquiredInFuture(input.feed?.acquiredAt ?? null, now)) {
-    return {
-      status: 'refused',
-      refusals: [{ providerId: null, code: 'feed_from_future', detail: `The snapshot says it was acquired ${input.feed!.acquiredAt}, `
-        + `more than ${CLOCK_SKEW_MINUTES} minutes after now (${now.toISOString()}). Check the clock of the acquiring host and acquire again.` }],
-      actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: null,
     };
   }
   const mint = input.mintFixtureKey ?? randomUUID;
@@ -532,7 +567,9 @@ export async function settleAflApiFixtureStage(
       const refusals: AflApiFixtureWriterRefusal[] = [];
       const holds = new Map<string, { code: AflApiFixtureWriterRefusalCode; detail: string }[]>();
       /** Season-wide codes refuse the run; every other code holds its own row. */
-      const refuse = (providerId: string | null, code: AflApiFixtureWriterRefusalCode, detail: string) => {
+      const refuse = (providerId: string | null, code: AflApiFixtureWriterRefusalCode, reason: string) => {
+        // A reason can quote the provider. It goes into the batch as JSON, where PostgreSQL refuses a NUL.
+        const detail = printable(reason);
         if (providerId === null || SEASON_WIDE.has(code)) refusals.push({ providerId, code, detail });
         else holds.set(providerId, [...(holds.get(providerId) ?? []), { code, detail }]);
       };
@@ -567,13 +604,15 @@ export async function settleAflApiFixtureStage(
       const venueByLegacy = new Map(venueRows.map((row) => [row.legacyName, row]));
       const hasVenue = (p: AflApiFixtureProjection): boolean => p.venueIsPlaceholder || venueByLegacy.has(p.venueLegacyName ?? '');
       const observedScheduled = listedScheduled.filter(hasVenue);
-      /** Games with an unknown venue or status, a mapped venue that this database does not hold included. */
-      const isolated: { record: AflApiFixtureIsolatedRecord; code: 'venue_unresolved' | 'status_unknown'; detail: string }[] = [
-        ...isolatedRecords(stage).map((record) => ({ record, ...describeIsolated(record) })),
+      /** Games held for their own record, a mapped venue that this database does not hold included. */
+      const isolated: { record: AflApiFixtureIsolatedRecord; reasons: readonly AflApiFixtureIsolatedReason[] }[] = [
+        ...isolatedRecords(stage).map((record) => ({ record, reasons: describeIsolated(record) })),
         ...listedScheduled.filter((p) => !hasVenue(p)).map((p) => ({
-          record: { ...p, providerId: p.identity.sourceRecordId, cause: 'venue' as const, venueName: p.venueLegacyName },
-          code: 'venue_unresolved' as const,
-          detail: `venues.legacy_name has no row for ${asSent(p.venueLegacyName ?? '')} (provider venue ${asSent(p.venueProviderId)}). Add the venue to this database, then settle again.`,
+          record: { ...p, providerId: p.identity.sourceRecordId, faults: [{ cause: 'venue' as const }], venueName: p.venueLegacyName },
+          reasons: [{
+            code: 'venue_unresolved' as const,
+            detail: `venues.legacy_name has no row for ${asSent(p.venueLegacyName ?? '')} (provider venue ${asSent(p.venueProviderId)}). Add the venue to this database, then settle again.`,
+          }],
         })),
       ];
       const isolatedById = new Map(isolated.map((x) => [x.record.providerId, x]));
@@ -628,7 +667,7 @@ export async function settleAflApiFixtureStage(
         if (unproved !== null) return `this feed does not prove what the provider lists now: ${unproved}. Acquire a fresh snapshot.`;
         const own = owned.get(providerId);
         if (own === undefined) return `season ${stage.season} has no AFL API fixture with this id.`;
-        if (isolatedById.has(providerId)) return 'this feed lists the game with a venue or a status that AFLDB does not know, so its fixture stays as stored.';
+        if (isolatedById.has(providerId)) return 'this feed lists the game with a venue or a status that AFLDB does not know, or a record that it cannot use, so its fixture stays as stored.';
         const p = observedScheduled.find((x) => x.identity.sourceRecordId === providerId);
         const observed = p ?? observedTransitions.find((x) => x.providerId === providerId);
         if (observed === undefined) {
@@ -681,10 +720,10 @@ export async function settleAflApiFixtureStage(
         confirmation: 'unconfirmed', status: 'scheduled', statusReason: null,
       });
 
-      function holdIsolated({ record: r, code, detail }: (typeof isolated)[number]): void {
+      function holdIsolated({ record: r, reasons }: (typeof isolated)[number]): void {
         const clubs = clubsOf(r.providerId, r.homeClubHist, r.awayClubHist);
         if (clubs === null) return;
-        refuse(r.providerId, code, detail);
+        for (const { code, detail } of reasons) refuse(r.providerId, code, detail);
         // The clubs were read, so they still count as evidence that ids were renumbered. A label is no other club.
         const own = owned.get(r.providerId);
         if (own !== undefined && !clubs.includes(null)
@@ -838,8 +877,8 @@ export async function settleAflApiFixtureStage(
       });
       const describeCollision = (row: FixtureState, other: FixtureState, kind: Collision): string => {
         if (elsewhere.includes(other)) {
-          return `This feed also puts ${refOf(other)} in round ${row.roundCode} with ${kind === 'same_pair' ? 'the same clubs' : 'one of these clubs'}, and that game is held back for its unknown ${
-            isolatedById.get(other.sourceRecordId)!.code === 'venue_unresolved' ? 'venue' : 'status'}.`;
+          return `This feed also puts ${refOf(other)} in round ${row.roundCode} with ${kind === 'same_pair' ? 'the same clubs' : 'one of these clubs'}, and that game is held back: ${
+            [...new Set(isolatedById.get(other.sourceRecordId)!.reasons.map((x) => ISOLATED_WORDS[x.code]))].join(', ')}.`;
         }
         const why = other.sourceKey !== AFL_API_FIXTURE_SOURCE_KEY ? 'that fixture is not an AFL API row'
           : isListed(other) ? 'the feed still lists it' : unproved ?? 'it is stored';
@@ -931,7 +970,7 @@ export async function settleAflApiFixtureStage(
       const observedById = new Map(observedScheduled.map((p) => [p.identity.sourceRecordId, p]));
       /** Another unknown value on the same game is news, for example a postponement that became a cancellation. */
       const reasonKey = (id: string, x: { code: AflApiFixtureWriterRefusalCode; detail: string }): string => (
-        `${id} ${x.code}${isolatedById.has(id) && x.code === isolatedById.get(id)!.code ? ` ${x.detail}` : ''}`);
+        `${id} ${x.code}${isolatedById.get(id)?.reasons.some((own) => own.code === x.code) ? ` ${x.detail}` : ''}`);
       const heldBefore = new Set(((recorded.review?.held ?? []) as AflApiFixtureHeldRow[])
         .flatMap((h) => h.reasons.map((x) => reasonKey(h.providerId, x))));
       const held: AflApiFixtureHeldRow[] = [...holds].map(([providerId, reasons]) => {
@@ -1035,7 +1074,7 @@ export async function settleAflApiFixtureStage(
                 records_rejected = $5, validation_result = $4::text::jsonb
           WHERE id = $1::bigint AND status = 'running' RETURNING id::text AS id`,
         [batch.id, counts.created, counts.updated, JSON.stringify({
-          statusCounts: stage.statusCounts, actions: actions.map((x) => x.kind), fixtureReview: review,
+          statusCounts: reportedStatusCounts(stage.statusCounts), actions: actions.map((x) => x.kind), fixtureReview: review,
           ...(acknowledged === null ? {} : { acknowledged }), ...(acceptedReversal === undefined ? {} : { acceptedReversal }),
         }), held.length],
       );

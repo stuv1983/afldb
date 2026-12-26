@@ -44,7 +44,8 @@
  *     reference) must be declared in `identities.placeholderTeams` and is admitted ONLY on an unconfirmed fixture;
  *     it never becomes a club. A provider venue that is a LABEL ('To Be Confirmed') must be declared in
  *     `identities.placeholderVenues`, is admitted ONLY on an unconfirmed fixture, never becomes a venue, and,
- *     because no venue-local zone can be proven for it, leaves the local date and time unresolved (NULL).
+ *     because no venue-local zone can be proven for it, leaves the local date and time unresolved (NULL). On a CONFIRMED
+ *     fixture it is refused, and the writer holds that one game (owner decision 2026-12-27, AFLDB-ISSUE-433).
  *   D-229-4 (:543-545) is about conflicts against EXISTING rows in the database (I-1, I-2, I-3,
  *     foreign_owned_collision) and so cannot be expressed here. See "Not covered" below.
  *
@@ -219,19 +220,31 @@ export function hasAflApiRescheduledLabel(record: unknown): boolean {
 }
 
 /**
- * A refused record whose ONLY fault is one value AFLDB does not know: its provider venue or its provider status
- * (AFLDB-ISSUE-433 L-14). Its id, season, round and both sides are inside the contract, so the writer can hold back this
- * one fixture. It is never projected, and the unknown value is never mapped to anything.
+ * One reason why an isolated record is held:
+ *   - `venue`: a provider venue id that is declared nowhere;
+ *   - `venue_tbc`: the declared "To Be Confirmed" venue on a confirmed game;
+ *   - `status`: an unknown or unacknowledged status;
+ *   - `undecided_side`: an acknowledged status on a game with a provider label for a side, so it cannot be applied;
+ *   - `malformed`: the game's own venue, time zone, start or score is missing or unusable.
+ */
+export type AflApiFixtureIsolatedFault =
+  | { cause: 'venue' | 'venue_tbc' | 'status' | 'undecided_side' }
+  | { cause: 'malformed'; detail: string };
+
+/**
+ * A refused record whose id, season, round and both sides are inside the contract, so its faults concern this one game only
+ * and the writer can hold back this one fixture (AFLDB-ISSUE-433 L-14; owner decision of 27 December 2026). It is never
+ * projected, and no value is mapped, guessed or repaired.
  */
 export type AflApiFixtureIsolatedRecord = {
   providerId: string;
   providerStatus: string;
-  /** `undecided_side`: an acknowledged status on a game with a provider label for a side, so it cannot be applied. */
-  cause: 'venue' | 'status' | 'undecided_side';
+  /** Never empty. */
+  faults: readonly AflApiFixtureIsolatedFault[];
   venueProviderId: string | null;
   venueName: string | null;
   round: CanonicalRound;
-  /** NULL when the date is not proven; always NULL for an unknown status. */
+  /** NULL when the date is not proven; always NULL for an unknown status and for a venue to be confirmed. */
   matchDate: string | null;
   homeClubHist: string | null;
   homePlaceholderLabel: string | null;
@@ -375,7 +388,15 @@ function readSides(
   return { homeTeamId, awayTeamId, homeSide, awaySide };
 }
 
-/** The record with an unknown status, when everything needed to place it is inside the contract; else undefined. */
+/** The faults that concern one game's own details. With its id, season, round and sides read, they never refuse the season. */
+const OWN_DETAIL_FAULTS: ReadonlySet<AflApiFixtureRefusalCode> = new Set<AflApiFixtureRefusalCode>([
+  'prematch_score_present', 'venue_unresolved', 'timezone_invalid', 'start_time_unproven', 'placeholder_in_confirmed_fixture',
+]);
+
+/**
+ * The record with an unknown status, when everything needed to place it is inside the contract; else undefined. An unknown
+ * venue is named too, so that both can be resolved at once. Nothing else of the record is interpreted.
+ */
 function isolateUnknownStatus(
   row: Record<string, unknown>, ctx: AflApiFixtureContractContext, providerId: string | null, status: string,
 ): AflApiFixtureIsolatedRecord | undefined {
@@ -385,9 +406,12 @@ function isolateUnknownStatus(
   if (faults.length > 0 || providerId === null || status.trim() === '' || round === null
       || homeSide === undefined || awaySide === undefined) return undefined;
   const venue = asObject(row.venue);
+  const venueProviderId = nonEmptyString(venue?.providerId);
+  const venueUnknown = venueProviderId !== null && !ctx.identities.venues.has(venueProviderId)
+    && ctx.identities.placeholderVenues?.has(venueProviderId) !== true;
   return {
-    providerId, providerStatus: status, cause: 'status',
-    venueProviderId: nonEmptyString(venue?.providerId), venueName: nonEmptyString(venue?.name), round, matchDate: null,
+    providerId, providerStatus: status, faults: [{ cause: 'status' }, ...(venueUnknown ? [{ cause: 'venue' as const }] : [])],
+    venueProviderId, venueName: nonEmptyString(venue?.name), round, matchDate: null,
     homeClubHist: homeSide.hist, homePlaceholderLabel: homeSide.label, awayClubHist: awaySide.hist, awayPlaceholderLabel: awaySide.label,
   };
 }
@@ -395,8 +419,8 @@ function isolateUnknownStatus(
 /**
  * Evaluates one RAW season-feed match object for fixture projection. Collects every refusal it
  * can see (a status refusal returns alone: the rest of the record is not interpreted for a status
- * that is not projectable). Never throws on a malformed record and never guesses a value. When an unknown venue or an
- * unknown status is the ONLY fault, the refusal also carries `isolated` (AFLDB-ISSUE-433 L-14).
+ * that is not projectable). Never throws on a malformed record and never guesses a value. When the id, season, round and
+ * both sides were read, the refusal also carries `isolated` (AFLDB-ISSUE-433): the faults are this game's alone.
  */
 export function evaluateAflApiFixtureProjection(
   record: unknown, ctx: AflApiFixtureContractContext,
@@ -459,29 +483,31 @@ export function evaluateAflApiFixtureProjection(
   const venueIdentity = venueProviderId === null ? undefined : ctx.identities.venues.get(venueProviderId);
   const placeholderVenue = venueProviderId === null ? undefined : ctx.identities.placeholderVenues?.get(venueProviderId);
   let venueIsPlaceholder = false;
-  /** A venue id that is present but declared nowhere; a missing id is a malformed record. */
-  let venueUnknown = false;
+  /** What is wrong with the venue itself, if anything; the timezone, start and score faults are added at the end. */
+  let venueFault: AflApiFixtureIsolatedFault | null = null;
   if (venueIdentity === undefined) {
     if (placeholderVenue !== undefined && unconfirmed) {
       venueIsPlaceholder = true;
     } else if (placeholderVenue !== undefined) {
-      refusals.push({
-        code: 'placeholder_in_confirmed_fixture',
-        detail: `Venue '${venueProviderId}' ('${placeholderVenue.rawName}') is a declared placeholder but the record's status '${observedStatus}' is a confirmed fixture status.`,
-      });
+      const observedName = nonEmptyString(venue?.name);
+      const detail = observedName === placeholderVenue.rawName
+        ? `Venue '${venueProviderId}' ('${placeholderVenue.rawName}') is a declared placeholder but the record's status '${observedStatus}' is a confirmed fixture status.`
+        : `Venue '${venueProviderId}' is declared as the placeholder '${placeholderVenue.rawName}' but the record names it '${observedName ?? ''}'.`;
+      // Only the provider's own words say "to be confirmed"; the same id under another name is a contradiction.
+      venueFault = observedName === placeholderVenue.rawName ? { cause: 'venue_tbc' } : { cause: 'malformed', detail };
+      refusals.push({ code: 'placeholder_in_confirmed_fixture', detail });
     } else {
-      venueUnknown = venueProviderId !== null;
-      refusals.push({
-        code: 'venue_unresolved',
-        detail: `Venue provider id '${venueProviderId ?? ''}' is not in afl-api-identities.json venues or placeholder_venues.`,
-      });
+      const detail = `Venue provider id '${venueProviderId ?? ''}' is not in afl-api-identities.json venues or placeholder_venues.`;
+      venueFault = venueProviderId === null ? { cause: 'malformed', detail: 'The venue or its provider id is missing.' } : { cause: 'venue' };
+      refusals.push({ code: 'venue_unresolved', detail });
     }
   }
 
   // --- timezone (D-229-5 condition 3); a placeholder venue has no provable zone and none is required ---
+  const venueToBeConfirmed = venueIsPlaceholder || venueFault?.cause === 'venue_tbc';
   const timeZone = nonEmptyString(venue?.timezone);
   const timeZoneValid = timeZone !== null && timezoneIsValid(timeZone);
-  if (!venueIsPlaceholder && !timeZoneValid) {
+  if (!venueToBeConfirmed && !timeZoneValid) {
     refusals.push({ code: 'timezone_invalid', detail: `venue.timezone '${timeZone ?? ''}' is missing or not a valid IANA zone.` });
   }
 
@@ -490,7 +516,7 @@ export function evaluateAflApiFixtureProjection(
   const start = parseObservedUtcStart(row.utcStartTime);
   if ('reason' in start) {
     refusals.push({ code: 'start_time_unproven', detail: start.reason });
-  } else if (venueIsPlaceholder || unconfirmed) {
+  } else if (venueToBeConfirmed || unconfirmed) {
     // The instant is well formed but is not a proven kick-off: with no venue there is no zone to read it in, and on an
     // UNCONFIRMED record the provider pins the matches of a round to a shared provisional instant (2027 feed: round 17 has
     // 3 distinct starts across 9 matches against 9 across 9 for the confirmed round 16). Unresolved (NULL), retained in the snapshot.
@@ -515,14 +541,19 @@ export function evaluateAflApiFixtureProjection(
     || venueProviderId === null || (venueIdentity === undefined && !venueIsPlaceholder) || local === null
     || (!venueIsPlaceholder && timeZone === null)
   ) {
-    // The unknown venue is the only fault: everything else was read, so this one fixture can be held back.
-    if (!venueUnknown || refusals.length !== 1 || providerId === null || round === null
-        || homeSide === undefined || awaySide === undefined || local === null) return { ok: false, refusals };
+    // The game is known and only its own details are at fault, so this one fixture can be held back.
+    if (providerId === null || round === null || homeSide === undefined || awaySide === undefined
+        || refusals.length === 0 || refusals.some((r) => !OWN_DETAIL_FAULTS.has(r.code))) return { ok: false, refusals };
     return {
       ok: false, refusals,
       isolated: {
-        providerId, providerStatus: statusClass.observedStatus, cause: 'venue',
-        venueProviderId, venueName: nonEmptyString(venue?.name), round, matchDate: local.matchDate,
+        providerId, providerStatus: statusClass.observedStatus,
+        faults: [
+          ...(venueFault === null ? [] : [venueFault]),
+          ...refusals.filter((r) => r.code !== 'venue_unresolved' && r.code !== 'placeholder_in_confirmed_fixture')
+            .map((r) => ({ cause: 'malformed' as const, detail: r.detail })),
+        ],
+        venueProviderId, venueName: nonEmptyString(venue?.name), round, matchDate: local?.matchDate ?? null,
         homeClubHist: homeSide.hist, homePlaceholderLabel: homeSide.label,
         awayClubHist: awaySide.hist, awayPlaceholderLabel: awaySide.label,
       },

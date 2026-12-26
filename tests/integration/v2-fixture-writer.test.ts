@@ -15,7 +15,9 @@
  */
 import './guard';
 
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -32,6 +34,8 @@ import { postgresExecutor } from '@afldb/db';
 
 import { parseAflApiIdentities, type AflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
 import { needsAttention, settleAflApiFixtureStage } from '@/lib/acquisition/afl-api-fixture-writer';
+
+import { fixtureScheduleExitStatus } from '../../tools/current-season/settle-afl-api-fixture-schedule';
 
 process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_IMPORT_DATABASE_URL ?? process.env.AFLDB_TEST_DATABASE_URL;
 
@@ -1431,11 +1435,14 @@ describe('an operator accepts reversed home and away clubs for one game (AFLDB-I
   }, 180_000);
 });
 
-describe('an unknown venue or status holds one fixture, not the season (AFLDB-ISSUE-433 L-14)', () => {
+describe('a fault of one game holds one fixture, not the season (AFLDB-ISSUE-433 L-14; owner 27 Dec 2026)', () => {
   const NEW = 'CD_MV2FX0061';
   const NEW2 = 'CD_MV2FX0062';
   const VENUE = 'CD_V_UNKNOWN';
   const unmapped = (r: Json): Json => ({ ...r, venue: { ...r.venue, providerId: VENUE, name: 'New Park' } });
+  /** The venue block that the authentic 2027 feed sends for a venue it has not decided. */
+  const toBeConfirmed = (r: Json): Json => ({ ...r, venue: clone(feed2027.find((m) => m.venue.name === 'To Be Confirmed')!.venue) });
+  const noStart = (r: Json): Json => { const { utcStartTime: _, ...rest } = r; return rest; };
   const inStatus = (status: string) => (r: Json): Json => ({ ...r, status });
   const on = (date: string) => (r: Json): Json => ({ ...r, utcStartTime: `${date}T09:30:00.000+0000` });
   /** R1 changed by `change` (and moved to 14 May), R2 moved to 15 May, the Grand Final as it was, and more games. */
@@ -1468,6 +1475,9 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
     ['a provider venue that is not mapped', unmapped, 'venue_unresolved', /"CD_V_UNKNOWN" \("New Park"\) is not mapped.*afl-api-identities\.json/, [], mapped],
     ['a status that needs an operator', inStatus('POSTPONED'), 'status_unknown', /"POSTPONED".*--acknowledge-unobserved-status POSTPONED\.$/, ['POSTPONED']],
     ['a status never seen', inStatus('TIME_TBC'), 'status_unknown', /"TIME_TBC" is not known and is never guessed/],
+    ['a confirmed game whose venue is "To Be Confirmed"', toBeConfirmed, 'venue_to_be_confirmed', /its venue is still "To Be Confirmed" \("CD_V2385"\)\. No venue is guessed/],
+    ['a record without a start', noStart, 'record_malformed', /cannot be used: utcStartTime is missing/],
+    ['a score before the game', (r) => ({ ...r, home: { ...r.home, score: { totalScore: 3 } } }), 'record_malformed', /carries a score block/],
   ])('%s: its stored fixture stands, the rest settles, and it is reported until it is resolved', async (_, change, code, why, ack, using) => {
     const { readFixtureDiagnostics } = await import('@/db/queries/admin-fixtures');
     const { getSeasonFixtures } = await import('@/db/queries/fixtures');
@@ -1548,7 +1558,7 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
   it('a held game keeps its place: a new id for the same game waits, whatever the feed order', async () => {
     await settleFeed(records(), { ageHours: 9 });
     const old = (await byId(R1))!;
-    for (const change of [unmapped, inStatus('POSTPONED'), inStatus('CANCELLED')]) {
+    for (const change of [unmapped, inStatus('POSTPONED'), inStatus('CANCELLED'), toBeConfirmed, noStart]) {
       for (const order of [(x: Json[]) => x, (x: Json[]) => [...x].reverse()]) {
         const o = await settleFeed(order(mixed(change, preMatch(round1, NEW, (c) => { c.utcStartTime = '2026-05-20T09:30:00.000+0000'; }))), { ageHours: 8, mode: 'dry-run' });
         expect(o.status, JSON.stringify(o.refusals)).toBe('dry_run');
@@ -1669,7 +1679,71 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
     expect(await rows()).toEqual(before);
   });
 
-  it('a record with any second fault still refuses the season', async () => {
+  it('two faults on one game are both reported, and text that PostgreSQL cannot store does not stop the season', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    const o = await settleFeed(mixed((r) => unmapped(inStatus('TIME\u0000TBC\n')(r))), { ageHours: 8 });
+    expect(o.status, JSON.stringify(o.refusals)).toBe('applied');
+    expect(heldCodes(o)).toEqual([[R1, 'status_unknown', 'venue_unresolved']]);
+    expect((await batch(o.batchId!)).v.statusCounts).toEqual({ SCHEDULED: 2, '"TIME\\u0000TBC\\n"': 1 });
+    expect(await byId(R1)).toEqual(old);
+    expect((await byId(R2))!.matchDate).toBe('2026-05-15');
+    // The clubs are compared too, and that message quotes the status.
+    const swapped = await settleFeed(mixed((r) => ({ ...inStatus('\u0000')(r), home: r.away, away: r.home })), { ageHours: 7 });
+    expect(heldCodes(swapped)).toEqual([[R1, 'status_unknown', 'club_identity_changed']]);
+    expect(await byId(R1)).toEqual(old);
+  });
+
+  it('the command returns 0 when all is settled, 3 when a game is held, and 1 when nothing is written (L-5)', async () => {
+    const projectRoot = mkdtempSync(join(tmpdir(), 'v2-fx-exit-'));
+    try {
+      mkdirSync(join(projectRoot, 'data', 'reference'), { recursive: true });
+      copyFileSync(join(root, 'data', 'reference', 'source-families.json'), join(projectRoot, 'data', 'reference', 'source-families.json'));
+      writeFileSync(join(projectRoot, 'data', 'reference', 'seasons.json'), JSON.stringify({
+        ...(readJson('data', 'reference', 'seasons.json') as Json), last_season: SEASON, in_progress_seasons: [SEASON],
+      }));
+      const raw = readJson('data', 'reference', 'afl-api-identities.json') as Json;
+      for (const id of teamIds) raw.teams[id].hist = histOf(id);
+      for (const id of venueIds) raw.venues[id].legacy_name = VENUE_LEGACY;
+      writeFileSync(join(projectRoot, 'data', 'reference', 'afl-api-identities.json'), JSON.stringify(raw));
+      const run = async (label: string, matches: Json[], mode: string) => {
+        const dir = join(projectRoot, 'data', 'sources', 'afl_api', 'fixtures', label);
+        mkdirSync(dir, { recursive: true });
+        const bytes = JSON.stringify({ matches });
+        writeFileSync(join(dir, '00-season-matches.json'), bytes);
+        writeFileSync(join(dir, 'manifest.json'), JSON.stringify({
+          source_key: 'afl_api', acquisition_kind: 'afl_api_fixture_snapshot', season: SEASON,
+          files: [{ file: '00-season-matches.json', sha256: createHash('sha256').update(bytes).digest('hex') }],
+        }));
+        const lines: string[] = [];
+        const status = await fixtureScheduleExitStatus(['--label', label, mode], {
+          projectRoot, sql: importer, log: (l) => lines.push(l), ingestionControls: { currentSeasonEnabled: true } as never,
+        }, (m) => lines.push(String(m)));
+        return { status, text: lines.join('\n') };
+      };
+      expect(await run('exit-clean', records(), '--apply')).toMatchObject({ status: 0 });
+      const before = await rows();
+      expect(before).toHaveLength(3);
+      for (const mode of ['--dry-run', '--apply']) {
+        const held = await run('exit-held', mixed(toBeConfirmed), mode);
+        expect(held.status, held.text).toBe(3);
+        expect(held.text).toMatch(/REVIEW HELD CD_MV2FX0001 venue_to_be_confirmed: .*Its stored fixture is unchanged\. New in this run\./);
+        expect(await byId(R1)).toEqual(before[0]);
+        expect((await byId(R2))!.matchDate).toBe(mode === '--apply' ? '2026-05-15' : before[1].matchDate);
+      }
+      const settled = await rows();
+      const refused = await run('exit-refused', mixed((r) => ({ ...r, away: r.home })), '--apply');
+      expect(refused.status).toBe(1);
+      expect(refused.text).toContain('nothing was written');
+      expect(await rows()).toEqual(settled);
+    } finally {
+      rmSync(projectRoot, { recursive: true, force: true });
+      await purgeFixtures();
+      await owner`DELETE FROM import_batches WHERE tool = 'settle-afl-api-fixture-schedule.ts' AND notes LIKE '%snapshot=exit-%'`;
+    }
+  });
+
+  it('a record that cannot be placed still refuses the season, whatever else is wrong with it', async () => {
     await settleFeed(records(), { ageHours: 9 });
     const [before, batches] = [await rows(), await batchCount()];
     for (const second of [
@@ -1678,7 +1752,7 @@ describe('an unknown venue or status holds one fixture, not the season (AFLDB-IS
       (r: Json) => ({ ...r, round: { ...r.round, name: '' } }),
       (r: Json) => ({ ...r, away: r.home }),
     ]) {
-      for (const change of [unmapped, inStatus('TIME_TBC')]) {
+      for (const change of [unmapped, inStatus('TIME_TBC'), toBeConfirmed, noStart]) {
         const o = await settleFeed(mixed((r) => second(change(r))), { ageHours: 8 });
         expect(o.status).toBe('refused');
         expect(new Set(o.refusals.map((r) => r.code))).toEqual(new Set(['stage_refused']));

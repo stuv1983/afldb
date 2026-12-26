@@ -172,6 +172,7 @@ export {
   type AflApiFixtureCollisionCode,
   type AflApiFixtureContractContext,
   type AflApiFixtureEvaluation,
+  type AflApiFixtureIsolatedFault,
   type AflApiFixtureIsolatedRecord,
   type AflApiFixtureProjection,
   type AflApiFixtureRefusal,
