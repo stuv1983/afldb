@@ -15,6 +15,7 @@ import {
   getBrownlowWinners,
   getPublishedBrownlowSeasons,
 } from '@/db/queries/brownlow';
+import { getHeadToHeadBrownlow } from '@/db/queries/club-comparison';
 import { axisPlayerIds } from '@/db/queries/grid-solver';
 import {
   recomputeBrownlowCareerTotals,
@@ -421,5 +422,38 @@ describe('AFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no 
       await setAuthority('unpublished');
       await expectHidden();
     });
+  });
+
+  it('AFLDB-ISSUE-367: the club comparison shows no match votes of a season that is not accepted, whatever its match-vote coverage', async () => {
+    // Real matches: the last accepted season that has no authority row and a fully polled meeting. Its coverage row is put back.
+    const [pick] = await owner<{ season: number; a: number; b: number; meetings: number }[]>`
+      SELECT mt.season::int AS season, LEAST(h.organization_id, w.organization_id)::int AS a,
+             GREATEST(h.organization_id, w.organization_id)::int AS b, count(*)::int AS meetings
+        FROM matches mt JOIN clubs h ON h.id = mt.home_club_id JOIN clubs w ON w.id = mt.away_club_id
+        JOIN stat_availability av ON av.season = mt.season AND av.stat_key = 'brownlow_season_total' AND av.coverage = 'complete'
+        JOIN stat_availability mv ON mv.season = mt.season AND mv.stat_key = 'brownlow_match_votes' AND mv.coverage = 'complete'
+       WHERE mt.round_type = 'home_and_away' AND mt.season < ${SEASON}
+         AND NOT EXISTS (SELECT 1 FROM brownlow_season_authority ba WHERE ba.season = mt.season)
+         AND (SELECT sum(pms.brownlow_votes) FROM player_match_stats pms WHERE pms.match_id = mt.id) = 6
+       GROUP BY 1, 2, 3 ORDER BY 1 DESC, 2, 3 LIMIT 1`;
+    expect(pick, 'the seeded base holds an accepted, fully polled season').toBeDefined();
+    const accepted = await getHeadToHeadBrownlow(pick.a, pick.b);
+    const setTotal = (coverage: string) => owner`
+      UPDATE stat_availability SET coverage = ${coverage}::coverage_status WHERE stat_key = 'brownlow_season_total' AND season = ${pick.season}`;
+    for (const coverage of ['pending', 'partial']) {
+      try {
+        await setTotal(coverage);
+        const hidden = await getHeadToHeadBrownlow(pick.a, pick.b);
+        expect(hidden, coverage).toMatchObject({
+          eligibleMeetings: accepted.eligibleMeetings, coverage: 'partial', partiallyPolledMeetings: accepted.partiallyPolledMeetings,
+          evaluableMeetings: accepted.evaluableMeetings - pick.meetings, coveredMeetings: accepted.coveredMeetings - pick.meetings,
+          totalVotes: accepted.totalVotes - 6 * pick.meetings,
+        });
+        expect(hidden.players.reduce((sum, p) => sum + p.votes, 0), coverage).toBe(hidden.totalVotes);
+      } finally {
+        await setTotal('complete');
+      }
+    }
+    expect(await getHeadToHeadBrownlow(pick.a, pick.b)).toEqual(accepted);
   });
 });

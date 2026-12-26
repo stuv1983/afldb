@@ -1,4 +1,4 @@
-import { acceptedBrownlowRowsSql } from './brownlow-readiness';
+import { acceptedBrownlowRowsSql, brownlowAcceptedSql } from './brownlow-readiness';
 import 'server-only';
 
 import { sql } from '@/db/client';
@@ -1630,6 +1630,9 @@ export type H2HBrownlow = {
  * total is exactly the total of the X in "Recorded H2H Brownlow votes
  * from X of Y eligible meetings"; a meeting with no data contributes no
  * votes and no zeros.
+ *
+ * A season whose count is not accepted yet (`brownlowAcceptedSql`, AFLDB-ISSUE-367) reads as one with no votes
+ * recorded. Its match-vote coverage is no such gate: it turns `partial` with the first stored vote.
  */
 export async function getHeadToHeadBrownlow(
   orgA: number,
@@ -1640,14 +1643,16 @@ export async function getHeadToHeadBrownlow(
   /** Eligible meetings, each with its season coverage and recorded vote total. */
   const polled = sql`
     SELECT mt.id, mt.season,
-           cov.coverage AS match_votes_coverage,
-           COALESCE((
+           CASE WHEN accepted.year IS NOT NULL THEN cov.coverage END AS match_votes_coverage,
+           CASE WHEN accepted.year IS NOT NULL THEN COALESCE((
              SELECT sum(pms.brownlow_votes)
                FROM player_match_stats pms
               WHERE pms.match_id = mt.id
-           ), 0)::int AS recorded_votes
+           ), 0) ELSE 0 END::int AS recorded_votes
       FROM (${h2hScope(orgA, orgB, 'home-and-away')}) mt
       LEFT JOIN (${statCoverage(BROWNLOW_MATCH_VOTES)}) cov ON cov.season = mt.season
+      LEFT JOIN (SELECT sn.year FROM seasons sn WHERE ${sql.unsafe(brownlowAcceptedSql('sn.year'))}) accepted
+        ON accepted.year = mt.season
   `;
 
   const [[counts], players] = await Promise.all([

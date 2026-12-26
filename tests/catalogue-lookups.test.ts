@@ -16,8 +16,8 @@
  * use Object.hasOwn, the same discipline the search specs already apply to
  * their own catalogues (isGridStatKey, isPlayerSort).
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
@@ -232,6 +232,37 @@ describe('match-log and draft ORDER BY', () => {
     const text = render(recordedQueries.at(-1)).replace(/\s+/g, ' ');
     expect(text).toContain(`${gated} AS "brownlowVotes"`);
     expect(text).not.toContain('s.brownlow_votes AS');
+  });
+
+  it('AFLDB-ISSUE-367: every public reader of stored Brownlow votes is known, so a new one cannot be added ungated unnoticed', () => {
+    // A raw reader is one that names the vote tables or a per-match vote column directly, not `acceptedBrownlowRowsSql()` or a
+    // derived career or season column. Two public readers were missed one after the other (the year page, then the club comparison).
+    // If this fails: gate the new reader with `brownlowAcceptedSql`, prove it in tests/integration/brownlow-pending-projection.test.ts,
+    // then change the number here. Administration, correction and settle code reads raw votes by design and is not listed.
+    const KNOWN: Record<string, number> = {
+      'src/db/queries/brownlow-readiness.ts': 2, // the gate itself
+      'src/db/queries/club-comparison.ts': 10, // head to head: gated in `polled`
+      'src/db/queries/matches.ts': 2, // gated; raw only for the admin match sheet
+      'src/db/queries/player-compare.ts': 1, // gated
+      'src/db/queries/player-derived.ts': 6, // derived columns written only from accepted or `complete` seasons; coverage counts
+      'src/db/queries/players.ts': 2, // match log gated; the other is the derived season column
+      'src/db/queries/rounds.ts': 1, // gated
+      'src/search/nl/plan.ts': 1, // a coverage note, not a reader; queries/nl/player-game.ts is gated
+      'src/search/query-builder-spec.ts': 3, // super administrators only (/admin/query-builder)
+    };
+    const root = join(__dirname, '..');
+    const found: Record<string, number> = {};
+    for (const entry of readdirSync(join(root, 'src'), { recursive: true, withFileTypes: true })) {
+      const file = relative(root, join(entry.parentPath, entry.name)).replaceAll('\\', '/');
+      if (!/\.tsx?$/.test(file)) continue;
+      if (/^src\/lib\/(acquisition|ingest)\/|^src\/app\/admin\/|^src\/db\/queries\/(admin-|match-sheet|brownlow-(?!readiness))/.test(file)) continue;
+      const code = readFileSync(join(root, file), 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*(\/\/|--).*$/gm, '').replace(/\s--\s.*$/gm, '');
+      const raw = code.match(
+        /\b(?:FROM|JOIN)\s+(?:public\.)?brownlow_(?:season|round)_votes\b|(?<!\b(?:c|r_c|pss))\.brownlow_votes\b/gi)?.length ?? 0;
+      if (raw > 0) found[file] = raw;
+    }
+    expect(found).toEqual(KNOWN);
   });
 
   it('AFLDB-ISSUE-336: a pick sort stays inside each category and a type sort is category order', async () => {
