@@ -1,0 +1,54 @@
+--- a/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/accept/afldb-gate-accept.sh
++++ b/docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/accept/afldb-gate-accept.sh
+@@ -119,5 +119,5 @@
+ # r11 (i): the production authority. These constants are the only production authority; no flag or variable replaces them for GO.
+ AUTH_REMOTE=https://github.com/stuv1983/afldb.git AUTH_REF=refs/heads/main AUTH_RECORD=refs/tags/afldb-gate-reviewed
+-AREM= AREMSET= AREFARG= ARECARG= AFLAGS=
++AREM= AREMSET= AREFARG= ARECARG= AFLAGS= RISKARG= RISKT=   # RISKARG: PROPOSAL 27 Dec 2026, see --risk-acceptance
+ while [ $# -gt 0 ]; do case $1 in
+   --owner-checks) OC=${2:-}; shift 2 || usage;;  --reverify) RV=${2:-}; shift 2 || usage;;
+@@ -127,4 +127,5 @@
+   --pin-rev) PINREV=${2:-}; shift 2 || usage; [[ $PINREV =~ ^[0-9a-f]{7,40}$ ]] || usage "--pin-rev must be a commit id (hex)";;
+   --wrapper-packet) WPARG=${2:-}; shift 2 || usage; [[ $WPARG =~ ^[0-9a-f]{64}$ ]] || usage "--wrapper-packet must be the 64-hex P_VERIFY of the reviewed pin table";;   # r12
++  --risk-acceptance) RISKARG=${2:-}; shift 2 || usage; [[ $RISKARG =~ ^[0-9a-f]{64}$ ]] || usage "--risk-acceptance must be the 64-hex sha256 of the owner's acceptance file";;
+   --now) NOWARG=${2:-}; shift 2 || usage;;
+   --authority-remote) AREM=${2:-}; AREMSET=1; AFLAGS+=" $1"; shift 2 || usage;;
+@@ -133,4 +134,6 @@
+   --rehearsal) TR=rehearsal; shift;;             *) usage;; esac; done
+ case $GATE in release-g0) G=RELEASE-G0; VMODE=g0; VV=G0;; ng-pre) G=NG-PRE; VMODE=a2; VV=A2;; *) usage;; esac
++[ -z "$RISKARG" ] || [ "$GATE" = release-g0 ] || usage "--risk-acceptance is for release-g0 only"
++[ -z "$RISKARG" ] || PINPATH=${PINPATH%/*}/RISK-ACCEPTED-ENDPOINT
+ # (i) mode: production (the constants), stub (production with the test hook set: never GO), rehearsal (--authority-remote), off
+ URLRE='^(https|file)://[A-Za-z0-9._~/:@%+=-]+$'; REFRE='^refs/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$'
+@@ -161,4 +164,5 @@
+ # the r9 wrapper names the QUALIFIED off-host endpoint and its qualification: pinned in production, FIXTURE in a rehearsal
+ QK=pinned; [ "$TR" = rehearsal ] && QK=FIXTURE; OH=; OQ=
++if [ -n "$RISKARG" ]; then QK=risk-accepted-not-independent; [ "$TR" = rehearsal ] && QK=FIXTURE-$QK; fi
+ MAXEV=10800    # (e) the verdict is at most 3 h after each of (a) and (b): 4.4-4.6 immediately before the gate call
+ MAXCHK=3600    # (e) this check runs at most 1 h after the verdict, by this workstation's clock
+@@ -421,4 +425,5 @@
+ if [ "$GATE" = release-g0 ]; then
+   GD=$(cd "$(dirname "$0")" && pwd -P); PFMT=afldb-offhost-qualification-v1; [ "$TR" = rehearsal ] && PFMT=afldb-offhost-qualification-fixture-v1
++  if [ -n "$RISKARG" ]; then PFMT=afldb-offhost-risk-acceptance-v1; [ "$TR" = rehearsal ] && PFMT=afldb-offhost-risk-acceptance-fixture-v1; fi
+   if [ -z "$PINREV" ]; then
+     if [ "$TR" = production ]; then bad pin "release-g0 needs --pin-rev <the reviewed commit that adds the qualification pin, whose git archive export ran 4.6 and the G0 call>"
+@@ -429,5 +434,9 @@
+     PSHA=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sha256sum | cut -c1-64)
+     PF=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sed -n 's/^format=//p' | head -n 1)
+-    if [ "$PF" != "$PFMT" ]; then bad pin "the pin at $PFULL has format=${PF:-none}; a $TR evaluation needs format=$PFMT (a fixture never satisfies production acceptance)"
++    RS=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sed -n 's/^sitting=//p' | head -n 1); VDT=$(lastline "$D" | sed -nE 's/^OWNER VERDICT G0 PASS .* date=([0-9-]{10}) .*$/\1/p')
++    if [ -n "$RISKARG" ] && [ "$PSHA" != "$RISKARG" ]; then bad pin "--risk-acceptance $RISKARG is not the acceptance committed at $PFULL ($PSHA)"
++    elif [ -n "$RISKARG" ] && ! { [ -n "$RS" ] && [ -n "$VDT" ] && { [ "$VDT" = "$RS" ] || [ "$VDT" = "$(date -u -d "$RS +1 day" +%F 2> /dev/null)" ]; }; }; then bad pin "the acceptance covers the sitting ${RS:-none} and the next day only; the G0 PASS is for ${VDT:-no date}"
++    elif [ -n "$RISKARG" ] && git -C "$GD" cat-file -e "HEAD:${PINPATH%/*}/QUALIFIED-ENDPOINT" 2>/dev/null; then bad pin "a qualified endpoint is also committed: exactly one of the two may exist"
++    elif [ "$PF" != "$PFMT" ]; then bad pin "the pin at $PFULL has format=${PF:-none}; a $TR evaluation needs format=$PFMT (a fixture never satisfies production acceptance)"
+     elif [ -z "$OQ" ]; then bad pin "the pin at $PFULL hashes to $PSHA, but the version check named no qualified off-host endpoint to bind it to"
+     elif [ "$PSHA" != "$OQ" ]; then bad pin "the pin committed at $PFULL hashes to $PSHA, but 4.6 and the G0 call ran with qual-sha256=$OQ: the export that ran them is not that reviewed revision (or its pin was edited)"
+@@ -487,5 +496,7 @@
+ 
+ if [ ${#FAILED[@]} = 0 ]; then
+-  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} wrapper-packet=$RPK owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
++  [ -z "$RISKARG" ] || { RISKT=" offhost-independence=NOT-ESTABLISHED risk-acceptance=$RISKARG"
++    echo "NOT INDEPENDENT: this result rests on the owner's risk acceptance $RISKARG for $OH; QUALIFY-OFFHOST Q1-Q5 are not met"; }
++  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} wrapper-packet=$RPK owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK$RISKT"; exit 0
+ fi
+ echo "$PFX $G NO-GO failed=$(IFS=,; echo "${FAILED[*]}") reason=\"$WHY\""; exit 1
