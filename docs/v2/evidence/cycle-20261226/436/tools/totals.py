@@ -22,4 +22,4 @@ for a in arms:
     n = sum(y <= 0.9 * x for x, y, *_ in p)
     # same without the load time, which differs between restores only because of the shared disk
     m = [100 * (1 - (q["step"] + q["wait"] + q["val"]) / z["val"]) for _, _, z, q in p] if exp == "p" else []
-    print(f"{a}: total >= 10 % shorter than {base} in {n} of {len(p)}; saving % {[round(100 * (1 - y / x), 1) for x, y, *_ in p]}", f"; step+wait+validation only: median {st.median(m):.0f} %" if m else "")
+    print(f"{a}: total >= 10 % shorter than {base} in {n} of {len(p)}; saving % {[round(100 * (1 - y / x), 1) for x, y, *_ in p]}", f"; step+wait+validation only: median {st.median(m):.0f} %" if m else "", sep="")

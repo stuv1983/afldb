@@ -190,10 +190,10 @@ take the literal result in section 4.
 | Question | Criteria | Result |
 |---|---|---|
 | Restored copy | (1) met: name matching, and restore + step + validation at least 10 % shorter in 6 of 7 blocks. (2) met: no regression of PB or PC against PA. (3) autovacuum over 15 minutes: no (34 s at most). PD worse than the step: literally **yes** (one cold item), after A6 and R10 **no** | **Not justified as a requirement.** Literal reading without A6/A7: justified, as `ANALYZE` |
-| Test base | A test fails in TA and passes in every TC block: met (four tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
+| Test base | A test fails in TA and passes in every TC block: met (the four matching tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
 | Which step, test base | `VACUUM (ANALYZE)` is materially better than `ANALYZE`; `ANALYZE` alone does not cure the fault | **`VACUUM (ANALYZE)`** |
 
-**Overall: justified for test bases only.** Change made: the two places in `docs/testing.md`. Nothing about production was changed; see
+**Overall: justified for test bases only.** Change made: the test-base recipe in `docs/testing.md` (`VACUUM (ANALYZE)` instead of `ANALYZE`). Nothing about production was changed; see
 [PROMOTION-PROPOSAL.md](PROMOTION-PROPOSAL.md).
 
 Limits: one host, shared and with a saturated disk at times; cold times are therefore weak evidence. P measured one dump. TA was measured with autovacuum

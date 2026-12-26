@@ -192,7 +192,7 @@
 3 {'TA': {'load': 940.8, 'step': 28.5, 'wait': 0, 'val': 127.6, 'total': 1096.9}, 'TA0': {'load': 940.8, 'step': 0.0, 'wait': 0, 'val': 143.2, 'total': 1084.0}, 'TC': {'load': 940.8, 'step': 41.3, 'wait': 0, 'val': 28.3, 'total': 1010.4}, 'TD': {'load': 940.8, 'step': 3.1, 'wait': 39.2, 'val': 40.9, 'total': 1024.1}}
 4 {'TA': {'load': 607.3, 'step': 31.3, 'wait': 0, 'val': 134.2, 'total': 772.8}, 'TA0': {'load': 607.3, 'step': 0.0, 'wait': 0, 'val': 111.3, 'total': 718.6}, 'TC': {'load': 607.3, 'step': 2.5, 'wait': 0, 'val': 28.8, 'total': 638.6}, 'TD': {'load': 607.3, 'step': 2.2, 'wait': 45.2, 'val': 105.0, 'total': 759.8}}
 5 {'TA': {'load': 761.0, 'step': 2.3, 'wait': 0, 'val': 77.3, 'total': 840.6}, 'TA0': {'load': 761.0, 'step': 0.0, 'wait': 0, 'val': 108.7, 'total': 869.6}, 'TC': {'load': 761.0, 'step': 4.0, 'wait': 0, 'val': 65.0, 'total': 829.9}, 'TD': {'load': 761.0, 'step': 8.9, 'wait': 36.2, 'val': 48.9, 'total': 854.9}}
-TA0: total >= 10 % shorter than TA in 0 of 5; saving % [0.3, 5.3, 1.2, 7.0, -3.5] 
-TC: total >= 10 % shorter than TA in 2 of 5; saving % [6.1, 14.3, 7.9, 17.4, 1.3] 
-TD: total >= 10 % shorter than TA in 0 of 5; saving % [2.4, 9.9, 6.6, 1.7, -1.7] 
+TA0: total >= 10 % shorter than TA in 0 of 5; saving % [0.3, 5.3, 1.2, 7.0, -3.5]
+TC: total >= 10 % shorter than TA in 2 of 5; saving % [6.1, 14.3, 7.9, 17.4, 1.3]
+TD: total >= 10 % shorter than TA in 0 of 5; saving % [2.4, 9.9, 6.6, 1.7, -1.7]
 ```
