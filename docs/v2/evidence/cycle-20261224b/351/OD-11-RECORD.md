@@ -1,5 +1,7 @@
 # OD-11: temporary deferral of the ISSUE-410 production correction (decision MADE by the owner, 24 Dec 2026)
 
+> **Superseded as the current record on 27 December 2026** by [the owner's decision of that day](../../cycle-20261227/351/OD-11-RECORD.md). Kept unchanged below as history.
+
 Owner instruction of 24 December 2026, section 4, verbatim:
 
 > "I accept a temporary deferral of the ISSUE-410 production display correction if the release cannot safely occur before
