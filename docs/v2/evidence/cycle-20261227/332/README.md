@@ -1,0 +1,84 @@
+# AFLDB-ISSUE-332: new AFL API players, measured, built and rehearsed (27 Dec 2026)
+
+No migration. No production contact. DEV was read only (one `pg_dump` with authentication, beta, admin and search tables
+left out). Every write went to private copies on an isolated PostgreSQL 16 cluster. That cluster ran with `fsync`,
+`synchronous_commit` and `full_page_writes` off, so nothing here measures speed or crash durability.
+
+## Why there were about 400 corrections a round
+
+`measure-proposals.mts` ran a review-first settle (`--apply` alone) of the real snapshot
+`afl-api-2026-2026-11-06-181302` (218 matches, 10,028 player rows) on a copy of DEV that already holds all of it.
+
+| | Proposals | Only `career_game_no` | Real source differences |
+|---|---|---|---|
+| Before (`b5fcd051`) | 10,028 | 9,964 | 64 |
+| After | 64 | 0 | 64 |
+
+The AFL API never supplies a career game number. The settle proposed clearing it on every settled player row: 46 a match,
+414 for a nine-match round. The proposal no longer names the field. The 64 are statistics where the two sources disagree.
+The scheduled run never raised these; the attended review-first run did.
+
+## What the unresolved players of 2026 were
+
+`rehearse-rounds.mts` replays the season on a copy where 2026 has not happened. 669 AFL API players appear in 2026.
+
+| Kind | Count | Notes |
+|---|---|---|
+| Already linked | 555 | Nothing to do: approved identities are reused every night |
+| New players | 92 | First match in 2026; unregistered for the replay |
+| Registered, not linked | 22 | Played before 2025 but not in 2025; their link was hidden for the replay |
+| Repeated decisions | 0 | No provider came back after it was linked (116 ledger rows: 114 links, plus one wrong link and its revoke) |
+| Formatting differences | none seen among the 74 confirmed | Case, accents, hyphens and apostrophes are normalised. A shortened given name goes to review |
+
+DEV keeps the provider identities of the 22, so in 2027 the unresolved players should be mainly new ones (likely, not
+proven). A provider identity is stable, so a decision is needed once per player.
+
+## What changed
+
+1. A night with an unresolved player is still refused whole, with exit 1. A second transaction then keeps those players' own
+   rows. Contract: `docs/deployment.md`.
+2. `/admin/player-links/afl-api` groups the players by a strict rule, with evidence, and a person can confirm several at
+   once. Rule and steps: [runbook](../../../afl-api-new-player-runbook.md). This replaces ISSUE-235 D9/D12 ("no bulk, no
+   name-based suggestion") for players who meet the rule, and only for them.
+3. The C7 observer reports such a night as `FAILED_PROCESSING`, naming the batch and count, not `NO_BATCH`.
+
+Unchanged: D-316-5 (whole-night refusal, no manual settle), the link and revoke checks T2 to T21, their locks and audit.
+
+## Rehearsal: one season, round by round
+
+Full output: [rehearsal-2026.txt](rehearsal-2026.txt).
+
+- 30 rounds: 25 had an unresolved player. 26 nights were refused: those 25 and one deliberate repeat (56 settle runs in all).
+- 114 players: 74 confirmed from the list in 20 submissions, 40 handled singly.
+- **Manual steps: 78 instead of 231** (3.1 instead of 9.2 per affected round).
+- Afterwards: 218 matches and 10,028 player rows, the same as DEV; **0 wrong links**; 0 leftover proposals; an empty page.
+
+How steps are counted. After: one per list submission, one per single link, one per single registration. Before: one attended
+run per refused round, one registration per new player, one link page per player. "Before" is computed, not performed, and
+the attended run was never approved. Reading the evidence and ticking a row are not counted.
+
+Nobody qualified for "linked to an already registered player" in this replay, because no new player was registered in
+advance. That path is covered by the integration tests and the browser run.
+
+The replay used the real source data for all rounds of 2026. Other seasons were not replayed.
+
+## Special cases
+
+| Case | Where | Result |
+|---|---|---|
+| Several new players in one match and one round | rehearsal; integration | confirmed together |
+| Two registered players with one name | integration, unit | individual review, both shown |
+| A changed surname | integration, unit | individual review, former name shown |
+| The same night twice | rehearsal; integration | 1 row refreshed, 0 created, state unchanged |
+| A run killed mid-transaction (SIGKILL, simulated) | rehearsal | state unchanged; the next night was refused and settled as usual |
+| A wrong link, then undone | rehearsal; integration | revoked before use, then linked correctly |
+| Evidence cannot be stored (simulated) | integration | refusal and exit unchanged; failure reported; nothing half-written |
+| Registered, then the link fails (simulated) | integration | the player is offered as a plain link; no duplicate |
+| Changed evidence, changed target or forged row | integration | that row refused, others applied |
+
+## Limits
+
+- After a settle has used a link, the page cannot undo it. The attended correction (ISSUE-238) is the only route.
+- A player registered from a draft selection has no birth date until someone adds it.
+- If another administrator registers the same person by hand between the page check and the confirmation, a duplicate
+  player is possible. The draft selection itself is locked, so the same selection cannot be used twice.
