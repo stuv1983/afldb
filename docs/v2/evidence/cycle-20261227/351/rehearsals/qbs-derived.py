@@ -8,7 +8,7 @@ no network. r7v-container.sh, the verify packet, the wrapper and every scenario 
   * how the two hosts start; `docker exec` and `docker cp` on them go through a control sshd of the harness (guest port 2222, its own key and config);
   * the fixture times: the two timers fire about 8 minutes after a start, not 2, because an emulated machine is slow;
   * workspace, names, labels, limits, and the driver's comparison of itself with <REV>'s bytes.
-Start it with qbs-hold.sh, which holds one slot of the shared host's queue for the whole run.
+Start it with a time limit: timeout 5400 python qbs-derived.py <REV> <RID>. The emulators run at nice 15 and end themselves after 90 minutes.
 Needs c1227-351-qemu:1 (vm/build-image.sh) and the local r7v-sysd image named below, which is only read.
 """
 import os, re, sys, tempfile
@@ -40,8 +40,8 @@ run_ctr() { # name hostname extra-env...: one emulated machine per host, in an o
 '''
 host = sub(host0, [
     ('A=r7v-$RID-prod; B=r7v-$RID-offhost', 'A=c1227-351-qbs-$RID-prod; B=c1227-351-qbs-$RID-offhost', 1), (RUN0, RUN1, 1),
-    ('  cat > "$WS/entry.sh" <<\'EOF\'', '''  ssh-keygen -q -t ed25519 -N '' -C c1227-ctl -f "$GK" && mkdir -p "$WS/disk" && C0=$(command docker create --label "$LBL" "$IMG" /bin/true) || exit 1
-  command docker export "$C0" | command docker run -i --rm --pull never --name "$P-mkroot" --label "$LBL" --network none --memory 3g -v "$WS/disk:/out" c1227-351-qemu:1 mkroot /out/root.ext4 6G || { echo "STOP root disk"; exit 1; }
+    ('  cat > "$WS/entry.sh" <<\'EOF\'', '''  ssh-keygen -q -t ed25519 -N '' -C c1227-ctl -f "$GK" && mkdir -p "$WS/disk" && C0=$(command docker create --name "$P-export" --label "$LBL" --label cycle=20261227 --network none "$IMG" /bin/true) || exit 1
+  command docker export "$C0" | command docker run -i --rm --pull never --name "$P-mkroot" --label "$LBL" --label cycle=20261227 --network none --memory 3g --cpus 4 --pids-limit 1024 -v "$WS/disk:/out" c1227-351-qemu:1 mkroot /out/root.ext4 6G || { echo "STOP root disk"; exit 1; }
   command docker rm "$C0" > /dev/null
   cat > "$WS/entry.sh" <<'EOF\'''', 1),
     ('TA=$(( $(date +%s) + 90 ))', 'TA=$(( $(date +%s) + 480 ))', 1), ('TD=$(( $(date +%s) + 120 ))', 'TD=$(( $(date +%s) + 480 ))', 1),

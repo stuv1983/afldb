@@ -17,29 +17,40 @@ The owner authorised "isolated, non-privileged Docker rehearsals" and forbade pr
 | Question | Answer |
 |---|---|
 | Is QEMU installed on the DEV host? | **No, and it was not installed there.** It exists only in a container image built for this cycle, `c1227-351-qemu:1` ([Dockerfile](rehearsals/vm/Dockerfile)). The build downloaded it, and an Ubuntu kernel file, from Ubuntu's archive |
-| Privileges of the containers that run it | ordinary: no `--privileged`, **no added capability**, AppArmor unchanged, no device, no docker socket. The emulator runs as uid 1000 with `--network none` and memory and CPU limits. One short helper builds the disk image as root of its own container, with docker's default rights |
+| Privileges of the containers that run it | ordinary: no `--privileged`, **no added capability**, AppArmor unchanged, no device, no docker socket. The emulator runs as uid 1000 with `--network none` and memory and CPU limits. One short helper builds the disk image as root of its own container, with docker's default rights and no network. In the first emulated `d4p4` run it had a memory limit but no CPU or process limit, and the container used to export the image had a random name and no cycle label (it is never started); both are corrected for later runs |
 | Changes to the host | none to packages, docker settings, services or kernel. Files only in this cycle's workspace; the image and workspaces are removed at the end |
 | Who is root where | the systems under test are root of the emulated PC only. That gives the harness what it needs without any right on the host |
-| What stays the same | the scenario files, the scripts under test and their expected results are the committed bytes. The committed differences are only how the systems start, names, limits, and longer timers for a slow machine |
+| What stays the same | the scenario files, the scripts under test and their expected results are the committed bytes. The committed differences: how the systems start, names, labels, limits, workspace paths, and longer timers for a slow machine; `docker exec` and `docker cp` of `qbs-run` go through an SSH channel into the emulated PC; and **the drivers' own check that they equal the committed bytes is switched off**, because they are changed. The `.diff` files show every changed line |
 
 ## 2. Results
 
 ### 2.1 `d4p4` in ordinary containers, without the added capability
 
-DEV host, 26 December 21:04 to 21:13Z: **17 of 22 scenarios passed, 5 failed**; harness result FAIL. Of the single checks 431 passed and 17 failed. No container or image was left.
+DEV host, 26 December 21:04 to 21:13Z: **17 of 22 scenarios passed, 5 failed**; harness result FAIL. Of the single checks 431 passed and 17 failed. No container or image of the run was left. The summary's `workspaces=1` was the workspace of the emulated run, already waiting in the queue; this run's own was removed.
 Failed: `promote-hold-eof`, `promote-hold-term`, `promote-hold-kill9`, `promote-after-check-eof`, `lease-squatter`. Cause: without `SYS_PTRACE`, root in the container cannot see another user's open files, so the tool cannot name the process that holds the lease. That is the known need of the harness and not a fault found in the release scripts, **but these five are not proved by this run.** All 22 last passed on 22 December at `1f0d044f`.
 [Summary](rehearsals/c1227-d4p4-caps-summary.txt), [checks](rehearsals/c1227-d4p4-caps-checks.txt), [difference from the committed harness](rehearsals/c1227-d4p4-caps-derived.diff).
 
-### 2.2 Emulated machine
+### 2.2 `d4p4` in emulated machines
 
-| Run | State | How |
-|---|---|---|
-| Trial of the machine, first way (one scenario, then power off) | **works**: started and ended in 13 s, exit code passed through | [shakeout.sh](rehearsals/vm/shakeout.sh) |
-| Trial, second way (systemd, long-lived) | first try **failed**: systemd came up, but the harness could not log in, likely because the guest had no working network setup. Corrected in the start options; the repeat is **queued** | same |
-| `d4p4`, all 22 scenarios | **queued** on the DEV host's shared queue | `python d4p4-derived.py <REV> <RID> vm` |
-| `qbs-run` | **queued** | `bash qbs-hold.sh <REV> <RID>` |
+DEV host, 26 December 22:07 to 23:08Z (61 minutes): **21 of 22 scenarios passed, 1 failed**; harness result FAIL. Of the single checks 447 passed and 1 failed. Nothing was left behind.
 
-Results will be added in a later commit. **Until then nothing is claimed for `qbs-run`, nor for the five failed scenarios.** If the emulated route fails, the outstanding procedure is the committed one: `d4p4-run.sh <REV> <RID>` needs `--cap-add SYS_PTRACE`; `qbs-run.sh <REV> <RID>` needs `SYS_ADMIN`, `DAC_READ_SEARCH`, `SYS_PTRACE` and AppArmor off for its two containers. The owner has not authorised that, and it would have to be asked for by name.
+* **The five scenarios that failed in 2.1 all passed here.**
+* `promote-checks` failed on one single check: ending the hold is expected to wait 0 seconds, and it waited 1. Nobody held the lease, and DRAINED and RELEASED came in the right order. The same scenario passed in 2.1. Likely the one-second counter on a slow emulated machine, **not proven**. The expected result was not changed and the run was not repeated to get a better one.
+
+So each of the 22 scenarios passed in at least one of the two runs, **but no single run passed them all, and neither is a pass of the committed form.** The last of those is 22 December.
+The scripts in `rehearsals/` were corrected afterwards (names, limits, network, start outside the queue); the difference file shows what ran.
+[Summary](rehearsals/c1227-d4p4-vm-summary.txt), [checks](rehearsals/c1227-d4p4-vm-checks.txt), [difference from the committed harness](rehearsals/c1227-d4p4-vm-derived.diff).
+
+### 2.3 `qbs-run` in emulated machines
+
+| Run | Result |
+|---|---|
+| Trial of the long-lived machine | failed twice: systemd came up, but the harness could not log in. **Cause: Ubuntu's kernel ignores the start option that should have set the network address.** The guest now sets it itself. Third trial 26 December 23:12Z: reachable after 18 s, as expected |
+| `qbs-run`, first try, 22:44 to 23:12Z | **failed in the set-up**, for the same reason, before any gate check ran. It says nothing about the gate |
+| `qbs-run`, second try | started 23:15Z with the corrected machine; **not finished when this was written** |
+
+The result will be added in a later commit. **Until then nothing is claimed for `qbs-run`.** The emulators run at low priority (`nice 15`), at most two at a time, each with a time limit, and outside the shared queue since 23:12Z.
+If the emulated route fails, the outstanding procedure is the committed one: `d4p4-run.sh <REV> <RID>` needs `--cap-add SYS_PTRACE`; `qbs-run.sh <REV> <RID>` needs `SYS_ADMIN`, `DAC_READ_SEARCH`, `SYS_PTRACE` and AppArmor off for its two containers. The owner has not authorised that, and it would have to be asked for by name.
 
 **Neither run can prove the dated revision**, which does not exist yet. Both are repeated there.
 

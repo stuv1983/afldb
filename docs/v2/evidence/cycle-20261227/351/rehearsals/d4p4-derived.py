@@ -20,7 +20,7 @@ reps = [('$WS == "$HOME"/d4p4-ws.*', f'$WS == {WS}/d4p4-ws.*', 1), ('ls -d "$HOM
 if MODE == 'caps': reps += [(RUN0, RUN0.replace('--name "d4p4-$RID-$n" --label "$LBL" --network none --cap-add SYS_PTRACE', COMMON), 1)]
 else:
     reps += [(RUN0, COMMON + ' --user 1000:1000 -v "$WS/vm:/vm:ro" c1227-351-qemu:1 scen /vm/root.ext4 "$n" 2>&1', 1),
-             ('echo "node in the image:', 'mkdir "$WS/vm"; C0=$(docker create --label "$LBL" "$IMG") && docker export "$C0" | docker run -i --rm --pull never --name "c1227-351-$RID-mkroot" --label "$LBL" --network none --memory 3g -v "$WS/vm:/out" '
+             ('echo "node in the image:', 'mkdir "$WS/vm"; C0=$(docker create --name "c1227-351-$RID-export" --label "$LBL" --label cycle=20261227 --network none "$IMG") && docker export "$C0" | docker run -i --rm --pull never --name "c1227-351-$RID-mkroot" --label "$LBL" --label cycle=20261227 --network none --memory 3g --cpus 4 --pids-limit 1024 -v "$WS/vm:/out" '
               'c1227-351-qemu:1 mkroot /out/root.ext4 5G || { echo "STOP root disk"; exit 1; }\ndocker rm "$C0" > /dev/null\necho "node in the image:', 1)]
 host = sub(host0, reps)
 drv = sub(drv0, [
@@ -30,7 +30,7 @@ drv = sub(drv0, [
     ('echo "[SELF] the running d4p4-run.sh equals', f'echo "[SELF] DERIVED by d4p4-derived.py, mode {MODE} (see the diff file) from', 1),
     ('mktemp -d -p \\"\\$HOME\\" d4p4-ws.XXXXXX', f'mktemp -d -p {WS} d4p4-ws.XXXXXX', 1),
     ('ls -d \\$HOME/d4p4-ws.*', f'ls -d {WS}/d4p4-ws.*', 1),
-    ('exec bash \\"\\$W/fix/d4p4-host.sh\\"', 'exec /mnt/ssd/afldb-cycle-20261227/heavy.sh 351:d4p4 -- bash \\"\\$W/fix/d4p4-host.sh\\"', 1),
+    ('exec bash \\"\\$W/fix/d4p4-host.sh\\"', 'exec ' + ('nice -n 15 timeout 7200' if MODE == 'vm' else '/mnt/ssd/afldb-cycle-20261227/heavy.sh 351:d4p4 --') + ' bash \\"\\$W/fix/d4p4-host.sh\\"', 1),
 ])
 diff(RID, REV, (('d4p4-host.sh', host0, host), ('d4p4-run.sh', drv0, drv)))
 with tempfile.TemporaryDirectory() as d:

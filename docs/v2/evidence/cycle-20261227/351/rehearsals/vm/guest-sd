@@ -12,4 +12,7 @@ printf 'Port 2222\nHostKey /c1227/ctl_host\nPidFile none\nAuthorizedKeysFile /c1
 printf '[Unit]\nDescription=c1227 harness control channel\nAfter=network.target\n[Service]\nExecStartPre=/bin/mkdir -p /run/sshd\nExecStart=/usr/sbin/sshd -D -e -f /c1227/ctl_config\n' > /etc/systemd/system/c1227-ctl.service
 mkdir -p /etc/systemd/system/multi-user.target.wants
 ln -sf /etc/systemd/system/c1227-ctl.service /etc/systemd/system/multi-user.target.wants/
+# the network card's address: Ubuntu's kernel ignores the ip= start option and the image has no ip command
+perl -e 'use Socket; socket(S, AF_INET, SOCK_DGRAM, 0) or die; for ([0x8916, "192.0.2.15"], [0x891c, "255.255.255.0"]) { my $r = pack("a16 S n a4 x16", "eth0", AF_INET, 0, inet_aton($_->[1])); ioctl(S, $_->[0], $r) or die "ioctl: $!" }
+  my $r = pack("a16 S x22", "eth0", 0x1043); ioctl(S, 0x8914, $r) or die "up: $!"; print "c1227 network card configured\n"' > /dev/console 2>&1
 umount /proc; exec /sbin/init
