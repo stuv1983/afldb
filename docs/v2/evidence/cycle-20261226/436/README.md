@@ -152,7 +152,8 @@ Load average per item: P 5.7 (up to 11.2), T 6.5 (up to 14.3), from other jobs o
   `admin.matches` 85 against 33 ms, autocomplete 135 against 89 ms; `grid.teammate_x_premier` is faster without statistics (9 against 49 ms).
 - Five player-matching tests and the three club-comparison time ceilings failed in PA in 6 or 7 of 7 blocks, a sixth in 5. The single failures in PB, PC
   and PD are 5 s timeouts on three-to-five-second statements under disk load; they change from block to block.
-- **Autovacuum closes the gap:** 10 to 34 s after the restore and privilege step no table was due any more, in all 7 blocks.
+- **Autovacuum closes the gap:** 10 to 34 s after the restore and privilege step no table was due any more, in all 7 blocks; 48 s in the one further
+  restore made for R10.
 - `VACUUM (ANALYZE)` shows no material improvement over `ANALYZE` here (H1).
 
 ### 3.2 Test base, N = 5
@@ -174,7 +175,7 @@ Load average per item: P 5.7 (up to 11.2), T 6.5 (up to 14.3), from other jobs o
   TA0 and TA in 4 of 5 blocks, never in block 1, and never in TC. The conclusion rests on these three and on the plans.
 - The other failures do not follow the arms cleanly and are not used. Some `release-gates` and `club-comparison` statements sit near the 5 s limit and
   exceed it under disk load, in TC too (one each in blocks 1 and 5). "matches across punctuation" also **writes** to `players`; it failed in TA in 4 of
-  5 blocks, but not in TA0, which has the same index state, and once in TC in W1: cause not established. "leaves the remaining players honestly without a date"
+  5 blocks and in TD in block 4, not in TA0 in any of the five, and in W1 in TA0 and TC but not in TA: cause not established. "leaves the remaining players honestly without a date"
   (not a timeout) failed only in copies where that writing test had timed out before it; likely its seeded player was left behind, not proven.
 - **H4 holds only for an untouched copy.** A raw copy was never visited by autovacuum in 5 minutes (5 of 5 blocks), pending list intact. A copy that ran its own
   `ANALYZE` was visited in 4 of 5 blocks, and the list was merged: `ANALYZE` reports dead rows, which puts `players` over the vacuum threshold. So the
@@ -192,15 +193,24 @@ TA0 7, TA 5, TC 4. The three matching tests failed in TA0 and TA and passed in T
 
 Literally applied, the registered rule finds PD worse than PB on one item: `compare.averages`, cold, timed out in 2 of 7 blocks in PD and in none in PB. R10 repeated the
 cold pass 10 times per arm: PB 98 ms (91 to 272), PD 98 ms (91 to 311), no timeouts, no round with a factor of 2. **Not confirmed.** In R10 PC was
-the only arm with timeouts (5, on five different items), at the same disk pressure. A6 and A7 were written after part of the data had been seen; a reader who does not accept them must
+the only arm with timeouts (5, on five different items), at the same disk pressure. **Limit of R10:** one restore gave the
+PD database and one more gave PB and its copy PC, and all 10 rounds used these three. It repeats the cold pass, not the restore. Disk pressure was
+not recorded in the P blocks, so whether R10 ran under the same pressure as they did is not known.
+
+What the P data say about those two timeouts: whole passes were slow, not one query. In the two PD passes 3 and 17 of the 39 items took over 2 s. In block 5
+the item also timed out in PD's first warm pass, where 5 items took over 2 s. The same item timed out cold in PC in block 6 (10 items over 2 s) and in
+PA in the excluded block P1. The plans read nearly the same number of blocks (`EXPLAIN` medians: PB 2,983, PC 2,913, PD 2,911), and the warm medians
+are equal (103 to 105 ms). That points to the disk, not to the state autovacuum leaves. It is likely, not proven.
+
+A6 and A7 were written after part of the data had been seen; a reader who does not accept them must
 take the literal result in section 4.
 
 ## 4. Conclusion under the registered rule
 
 | Question | Criteria | Result |
 |---|---|---|
-| Restored copy | (1) met: name matching, and restore + step + validation at least 10 % shorter in 6 of 7 blocks. (2) met: no regression of PB or PC against PA. (3) autovacuum over 15 minutes: no (34 s at most). PD worse than the step: literally **yes** (one cold item), after A6 and R10 **no** | **Not justified as a requirement.** Literal reading without A6/A7: justified, as `ANALYZE` |
-| Test base | A test fails in TA and passes in every TC block: met (the three matching tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
+| Restored copy | (1) met: name matching, and restore + step + validation at least 10 % shorter in 6 of 7 blocks. (2) met: no regression of PB or PC against PA. (3) autovacuum over 15 minutes: no (34 s at most, 48 s in R10). PD worse than the step: literally **yes** (one cold item), after A6 and R10 **no** | **Not justified as a requirement.** Literal reading without A6/A7: justified, as `ANALYZE` |
+| Test base | A test fails in TA and passes in every TC block: met (the three matching tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.4 % median, 4.4 % at most) | **Justified** |
 | Which step, test base | `VACUUM (ANALYZE)` is materially better than `ANALYZE`; `ANALYZE` alone does not cure the fault | **`VACUUM (ANALYZE)`** |
 
 **Overall: justified for test bases only.** Change made: the test-base recipe in `docs/testing.md` (`VACUUM (ANALYZE)` instead of `ANALYZE`). Nothing about production was changed; see
