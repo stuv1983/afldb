@@ -58,13 +58,19 @@ stopped the link.
 
 ## What this still cannot do
 
-1. **Only one meeting is stored.** One fixture and one result of the pair, nothing else: they are linked, because nothing
-   stored shows that a second meeting exists.
-2. **The home sides were exchanged as well as round and date.** The result then agrees with the wrong row on every stored fact, and
-   the other meeting has the other home side.
+A result with no provider id, or an administrator's fixture with none, can still be linked to the wrong game in two cases:
+
+1. **The result's own meeting has no scheduled fixture stored** (never stored, held back, void or cancelled), and no other stored row
+   raises the doubt in row 10. Other rows of the pair can be stored: for example a third meeting that has its own result by id.
+2. **The result's own meeting is stored with the other home side:** its home side changed and the stored row is out of date. One
+   meeting changing sides is enough.
+
+Two more points:
+
 3. A provider id is trusted.
 4. **Cost:** when a pair has two meetings with the same home side and the results have no ids, neither is linked, even after both are
-   played. Results from the AFL API settle carry ids.
+   played. Results from the AFL API settle carry ids. All 866 results that shared DEV holds for 2023 to 2026 come from AFL Tables
+   and have none (review rev-429). If 2027 were loaded or rebuilt from that source, a same-home pair would stay unlinked.
 
 **Review L-8 is not changed.** An administrator's fixture that is not linked is not locked, and row 10 adds same-home pairs to
 that. The operator needs the edit to correct or void the wrong entry. The match record is never touched.
@@ -100,15 +106,18 @@ Production was not read.
 | Postponed and rescheduled | "real same-home pair…"; generated "postponed fixtures", "cross-round rescheduling" |
 | Stale fixture data | generated "stale provider data", "delayed results and incomplete updates" |
 | History and valid links kept | "Effect on history" above |
-| Ambiguous matches refused, never by proximity | "every stored state…": each wrong link must be limit 1 or 2 |
+| Ambiguous matches refused, never by proximity | "every stored state…": no wrong link while another stored row has the result's home side |
 | One unresolved fixture does not stop others | "an unresolved pair never stops the rest of the season…" |
 | Deterministic and idempotent | "every stored state…": every order of fixtures and results gives the same answer |
 | Known limit 5 | "an administrator's fixture and a result whose provider fixture is not held" |
 | L-9; admin reader and warning | "a cancelled fixture says why…"; `tests/integration/admin-fixtures.test.ts` "two entries with one home side…" |
 
 - **Two-meeting states:** ten kinds of change, each fixture held current, held stale or missing, with and without ids. Wrong links
-  fell from 313 to 100: 54 are limit 1 and 46 are limit 2.
-- **Generated seasons:** 300 for each of nine scenarios. The excluded case is now exactly limits 1 and 2. It covers no game in
+  fell from 313 to 100. In 54 nothing else of the pair is stored; in 46 every other stored row has the other home side. The test
+  has no third meeting and no cancelled or void fixture. The independent review generated those (80,000 seasons) and found no wrong link outside
+  limits 1 and 2.
+- **Generated seasons:** 300 for each of nine scenarios. One case is excluded: a result with no id on the fixture's own round and date,
+  when no other scheduled fixture or result of the pair has that result's home side (part of limits 1 and 2). It covers no game in
   seven scenarios, 5 in "delayed results" and 51 in "home and away changes".
 - **Changed expectation:** the four real same-home pairs used to expect both games linked when the results had no ids. They now expect
   neither, which is the owner's rule for ambiguous matches. With ids both are still linked.
