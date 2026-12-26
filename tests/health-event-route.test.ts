@@ -112,3 +112,31 @@ describe('POST /api/health-event body bound', () => {
     );
   });
 });
+
+describe('POST /api/health-event keeps link credentials out of the stored report (AFLDB-ISSUE-430)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.requestIp.mockResolvedValue('203.0.113.20');
+    mocks.check.mockReturnValue(false);
+    mocks.cookieGet.mockReturnValue(undefined);
+  });
+
+  it.each([
+    ['/admin/invite/zqtoken', '/admin/invite/REDACTED'],
+    ['/admin/%69nvite/zqtoken/', '/admin/%69nvite/REDACTED'],
+    ['/ADMIN/INVITE//zqtoken', '/ADMIN/INVITE//REDACTED'],
+    ['/seasons/2026', '/seasons/2026'],
+    ['/admin/invite', '/admin/invite'],
+  ])('route %s is stored as %s', async (route, stored) => {
+    expect((await POST(request(JSON.stringify({ eventType: 'client_error', route })))).status).toBe(204);
+    expect(mocks.logAppHealthEvent).toHaveBeenCalledWith(expect.objectContaining({ route: stored }));
+  });
+
+  it('redacts an address quoted in the detail', async () => {
+    const detail = 'Failed to fetch https://example.test/admin/invite/zqtoken?x=1 then /beta/verify?token=zqtoken&from=/a for the reader';
+    await POST(request(JSON.stringify({ eventType: 'client_error', detail })));
+    expect(mocks.logAppHealthEvent).toHaveBeenCalledWith(expect.objectContaining({
+      detail: 'Failed to fetch https://example.test/admin/invite/REDACTED?x=1 then /beta/verify?token=REDACTED&from=/a for the reader',
+    }));
+  });
+});

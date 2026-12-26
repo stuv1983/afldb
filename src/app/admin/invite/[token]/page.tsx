@@ -9,6 +9,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Accept admin invite',
   robots: { index: false, follow: false },
+  // The URL carries a live credential; send it nowhere, not even to this site's own logs (AFLDB-ISSUE-430).
+  referrer: 'no-referrer',
 };
 
 export default async function AcceptInvitePage({

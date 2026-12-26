@@ -154,6 +154,7 @@ import type postgres from 'postgres';
 
 import { createInvite } from '@/app/admin/admins/invite-actions';
 import { beginEnrolment, confirmEnrolment } from '@/app/admin/invite/[token]/actions';
+import { metadata as invitePageMetadata } from '@/app/admin/invite/[token]/page';
 import {
   INVITE_REDEMPTION_STATEMENT_TIMEOUT_MS,
   type InviteRedemptionRefusal,
@@ -2659,5 +2660,11 @@ describe('the beta gate holds admin claims to the beta epoch (AFLDB-ISSUE-362 SE
     const written = requestCookie.written.find((c) => c.name === 'afldb_admin');
     const claim = await verifyClaim(written!.value, SECRET, { kind: 'admin' });
     expect(claim?.epoch).toBe(1);
+  });
+});
+
+describe('the invite page sends its address nowhere (AFLDB-ISSUE-430)', () => {
+  it('asks the browser for no referrer, as the e-mailed sign-in page does', () => {
+    expect(invitePageMetadata.referrer).toBe('no-referrer');
   });
 });

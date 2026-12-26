@@ -143,7 +143,8 @@ export async function requestMagicLink(
     // reported without it.
     if (!delivery.ok) {
       if (process.env.AFLDB_ENV === 'production') {
-        console.warn(`[beta] magic link for ${email} could not be sent (${delivery.reason})`);
+        // No address either: the audit row below records whose link it was.
+        console.warn(`[beta] a magic link could not be sent (${delivery.reason})`);
       } else {
         console.info(`[beta] magic link for ${email}: ${link}`);
       }

@@ -6,6 +6,7 @@ import { requestIp } from '@/lib/auth/session';
 import { RateLimiter } from '@/lib/auth/rate-limit';
 import { readBuildId } from '@/lib/build-id';
 import { isValidNlSessionId, NL_SESSION_COOKIE } from '@/lib/nl-session';
+import { redactCredentialUrl } from '@/lib/redact-credential-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -94,7 +95,8 @@ export async function POST(request: Request) {
 
   logAppHealthEvent({
     eventType: b.eventType,
-    route: typeof b.route === 'string' ? b.route : null,
+    // The page address, which on an invite page is a credential. Redacted here, so that no client has to be trusted to.
+    route: typeof b.route === 'string' ? redactCredentialUrl(b.route) : null,
     buildVersion: readBuildId(),
     sessionId: isValidNlSessionId(sessionId) ? sessionId : null,
     navigationId: typeof b.navigationId === 'string' ? b.navigationId : null,
@@ -112,7 +114,7 @@ export async function POST(request: Request) {
     timeSinceNavigationMs: typeof b.timeSinceNavigationMs === 'number' && b.timeSinceNavigationMs >= 0
       ? Math.round(b.timeSinceNavigationMs)
       : null,
-    detail: typeof b.detail === 'string' ? b.detail : null,
+    detail: typeof b.detail === 'string' ? redactCredentialUrl(b.detail) : null,
   });
 
   // 204: nothing for the caller to parse, nothing to distinguish a

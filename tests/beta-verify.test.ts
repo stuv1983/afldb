@@ -479,6 +479,7 @@ describe('requestMagicLink (the allowlisted-email door)', () => {
 
     const logged = JSON.stringify([...warn.mock.calls, ...info.mock.calls]);
     expect(logged).toContain('could not be sent (failed)');
+    expect(logged).not.toContain('reader@example.com');
     expect(logged).not.toContain(token());
     expect(logged).not.toContain('/beta/verify');
     expect(audit).toHaveBeenCalledWith(
