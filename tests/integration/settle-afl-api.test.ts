@@ -47,6 +47,7 @@ import postgres from 'postgres';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { aflApiSnapshotManifestSha256, validateAflApiReconciliationReport } from '@afldb/acquisition';
+import { readDebutantQueue } from '@/db/queries/afl-api-debutants';
 import {
   linkAflApiProvider,
   listAflApiUnresolvedProviders,
@@ -65,6 +66,7 @@ import { C7_ERROR_COUNTERS, classifyC7, readC7Facts } from '@/lib/acquisition/af
 import { classifyCandidate } from '@/lib/acquisition/settle-report';
 import {
   buildAflApiSettleBundle,
+  REFUSED_NIGHT_EVIDENCE_TOOL,
   runSettleAflApi,
   SETTLE_BATCH_TOOL,
   SETTLE_ISSUE_OWNER,
@@ -4879,20 +4881,16 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
   }
 
   /**
-   * AFLDB-ISSUE-332, C6 (D-316-5) and C7. CHARACTERISATION of the shipped behaviour, not an endorsement:
-   * the scheduled settle runs --require-complete-source, whose refusal rolls back the very
-   * `unresolved_identity` candidate the adjudication page lists and `linkAflApiProvider()` requires (T5).
-   * So under the scheduled command alone a debutant can never be linked. If the owner approves keeping
-   * the refusal's evidence, the "refused night" half of this case is what must change.
-   *
-   * Two attended runs of the same snapshot keep that evidence. Review-first (`--apply` alone) writes no
-   * canonical row but leaves pending proposals behind; the automatic path without the completeness flag
-   * leaves none but publishes the match without the debutant's row until the link is settled.
+   * AFLDB-ISSUE-332, C6 (D-316-5) and C7. The scheduled settle still refuses the whole night, but the
+   * unresolved player's own observation and `unresolved_identity` candidate now survive in a separate
+   * transaction, so the page lists the player, the link is accepted and the next SCHEDULED night settles.
+   * No attended run is needed. The two attended modes stay covered: they must agree with the kept evidence.
    */
   it.each([
-    { recovery: 'review-first (--apply alone)', autoApply: false },
-    { recovery: 'partial (--apply --auto-apply)', autoApply: true },
-  ])('ISSUE-332 C6/C7 — a debutant night refused by require-complete-source leaves nothing to adjudicate; one $recovery run keeps the evidence, and after the link the strict run settles and C7 is measured met', async ({ autoApply }) => {
+    { recovery: 'no attended run', autoApply: null },
+    { recovery: 'an extra review-first run (--apply alone)', autoApply: false },
+    { recovery: 'an extra partial run (--apply --auto-apply)', autoApply: true },
+  ])('ISSUE-332 C6/C7 — a debutant night refused by require-complete-source keeps only the evidence to link them; with $recovery, the link lets the next strict run settle and C7 is measured met', async ({ autoApply }) => {
     const provider = I235_LIFECYCLE_PROVIDER;
     const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
     const matchId = CASE_IDS.issue332Debutant;
@@ -4902,64 +4900,141 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     const observe = async () => classifyC7(await readC7Facts(sql, {
       season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null,
     }));
+    const keptRows = async () => (await sql<{ records: number; versions: number; projections: number }[]>`
+      SELECT (SELECT count(*) FROM staging.source_records
+               WHERE source_id = ${refs.aflApiSourceId} AND external_record_id LIKE ${`${matchId}%`})::int AS records,
+             (SELECT count(*) FROM staging.source_record_versions
+               WHERE source_id = ${refs.aflApiSourceId} AND external_record_id LIKE ${`${matchId}%`})::int AS versions,
+             (SELECT count(*) FROM staging.afl_api_player_match
+               WHERE external_record_id LIKE ${`${matchId}%`})::int AS projections`)[0];
 
-    // Two scheduled nights: the player is already registered with a stable identity, and it makes no difference.
+    // Two scheduled nights: refused whole both times; the second refreshes the first's evidence.
     for (const nightNo of [1, 2]) {
       const refused = await night(I332_SCHEDULED);
       expect(refused.halt, `night ${nightNo}`).toBeNull();
-      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused).toMatchObject({ applied: false, batchId: null, rollbackReason: 'require_complete_source' });
+      expect(refused.counters.candidatesCreated).toBe(0); // the settle itself kept nothing
       expect(refused.sourceCompleteness?.status).toBe('incomplete');
-      expect(await i235Candidates(refs, provider)).toEqual([]);
-      expect(await readAflApiProviderEvidence(provider)).toBeNull(); // the page has nothing to show
-      expect((await listAflApiUnresolvedProviders()).map((p) => p.providerId)).not.toContain(provider);
-      expect((await observe()).verdict).toBe('NO_BATCH');
-    }
-    // Even a submission carrying the exact fingerprint of "no evidence" is refused, with no write.
-    const noEvidence = adjudicationFingerprint({
-      providerId: provider, existing: null, pendingCandidates: [], latestAdjudicationId: null,
-      chosenPlayerId: 0, chosenPlayerExistingRows: [],
-    });
-    expect(await link(provider, debutant.id, noEvidence)).toMatchObject({ ok: false, code: 'T5_no_evidence' });
-    expect(await i235AflApiRows(refs, { providerId: provider, playerId: debutant.id })).toEqual([]);
-
-    // The attended run that keeps the evidence.
-    const attended = await night({ autoApply, requireCompleteSource: false });
-    expect(attended.applied).toBe(true);
-    expect(attended.counters.unresolvedIdentityPlayer).toBe(1);
-    expect(await i235Candidates(refs, provider)).toMatchObject([{ verb: 'unresolved_identity', status: 'pending' }]);
-    const proposals = autoApply ? [] : ['new match_period_scores', 'new matches'];
-    expect(await i332PendingProposals(matchId)).toEqual(proposals);
-    if (autoApply) {
-      expect(await i332Match(matchKeyFor(matchId))).toBeDefined(); // published, without the debutant's row
-    } else {
-      expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
-      expect(attended.counters.derivedRecomputeRuns).toBe(0);
+      expect(refused.refusedNightEvidence).toMatchObject({
+        kept: true, alreadyLinked: [],
+        candidatesCreated: nightNo === 1 ? 1 : 0, candidatesRefreshed: nightNo === 1 ? 0 : 1,
+        players: [{ providerPlayerId: provider, surname: 'Forward' }],
+      });
+      expect(await i235Candidates(refs, provider)).toMatchObject([{ verb: 'unresolved_identity', status: 'pending' }]);
+      // Exactly the one player record: no match or roster observation, no projection, no proposal, no canonical row.
+      expect(await keptRows()).toEqual({ records: 1, versions: 1, projections: 0 });
+      expect(await i332PendingProposals(matchId)).toEqual([]);
       expect(await i332Match(matchKeyFor(matchId))).toBeUndefined();
+      expect(await i235AflApiRows(refs, { providerId: provider, playerId: debutant.id })).toEqual([]);
+      expect((await listAflApiUnresolvedProviders()).map((p) => p.providerId)).toContain(provider);
+      const report = await observe();
+      expect(report.verdict).toBe('FAILED_PROCESSING');
+      expect(report.reasons.join(' ')).toMatch(/keeps 1 unresolved player record/);
+      expect(report.figures).toMatchObject({ refusedNights: nightNo });
     }
-    expect((await observe()).verdict).toBe('FAILED_PROCESSING');
+
+    if (autoApply !== null) {
+      const attended = await night({ autoApply, requireCompleteSource: false });
+      expect(attended.applied).toBe(true);
+      expect(attended.refusedNightEvidence).toBeNull();
+      expect(attended.counters).toMatchObject({ unresolvedIdentityPlayer: 1, candidatesRefreshed: 1 });
+      expect(await i235Candidates(refs, provider)).toHaveLength(1);
+      expect(await i332PendingProposals(matchId)).toEqual(autoApply ? [] : ['new match_period_scores', 'new matches']);
+      if (autoApply) {
+        expect(await i332Match(matchKeyFor(matchId))).toBeDefined(); // published, without the debutant's row
+      } else {
+        expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
+        expect(attended.counters.derivedRecomputeRuns).toBe(0);
+        expect(await i332Match(matchKeyFor(matchId))).toBeUndefined();
+      }
+      expect((await observe()).verdict).toBe('FAILED_PROCESSING');
+    }
     const form = await renderS6Form(provider);
     expect(form.evidence?.state).toBe('U1');
     expect(await link(provider, debutant.id, form.linkFingerprint)).toEqual({ ok: true });
+    const awaiting = async () => (await readDebutantQueue()).awaitingSettle.map((p) => p.providerId);
+    expect(await awaiting()).toContain(provider);
 
     // The next scheduled night resumes, and the observer reads a REAL retained batch as met.
     const resumed = await night(I332_SCHEDULED);
     expect(resumed.applied).toBe(true);
+    expect(resumed.refusedNightEvidence).toBeNull();
     expect(resumed.sourceCompleteness?.status).toBe('complete');
     expect(resumed.counters.unresolvedIdentityPlayer).toBe(0);
     const [debutantRow] = await sql<{ n: number }[]>`
       SELECT count(*)::int AS n FROM player_match_stats
        WHERE match_id = ${(await i332Match(matchKeyFor(matchId)))!.id} AND player_id = ${debutant.id}`;
     expect(debutantRow.n).toBe(1);
+    // The pending candidate is never retired, but the page stops listing a player a settle has consumed.
+    expect(await i235Candidates(refs, provider)).toMatchObject([{ status: 'pending' }]);
+    expect(await awaiting()).not.toContain(provider);
     const report = await observe();
     expect(report.reasons.join('; ')).toContain('1 of 1 CONCLUDED');
     expect(report.verdict).toBe('MEASURED_CRITERIA_MET');
+    expect(report.notMeasured.join(' ')).toMatch(/2 night\(s\) were refused whole/);
     const facts = await readC7Facts(sql, { season: SEASON, since, round: 'PF', expectedConcluded: 1, unit: null });
     expect(Object.keys(facts.batches[0].counters ?? {})).toEqual(expect.arrayContaining([...C7_ERROR_COUNTERS]));
-    // The review-first proposals outlive the settle that made them moot: nothing closes a pending candidate.
-    expect(await i332PendingProposals(matchId)).toEqual(proposals);
+    // A review-first run's proposals outlive the settle that made them moot: nothing closes a pending candidate.
+    expect(await i332PendingProposals(matchId)).toEqual(autoApply === false ? ['new match_period_scores', 'new matches'] : []);
   }, 300_000);
 
-  it('ISSUE-332 — the refusal covers the snapshot, not the season: a match settled earlier stays, a clean match settles in a strict run without the debutant\'s match, and a review-first run proposes every settled player row', async () => {
+  it('ISSUE-332 — a refusal with no unresolved player, and a dry run of a debutant night, keep nothing', async () => {
+    const matchId = CASE_IDS.issue332Debutant;
+    const evidenceBatches = async () => (await sql<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM import_batches WHERE tool = ${REFUSED_NIGHT_EVIDENCE_TOOL}`)[0].n;
+    const before = await evidenceBatches();
+    const bundle = buildBundle([issue235LifecycleSource(matchId)], registry, identities);
+    const dry = await runSettleAflApi(sql, {
+      bundle, registry, apply: false, inProgressSeasons: [SEASON], ...I332_SCHEDULED,
+    });
+    expect(dry).toMatchObject({ applied: false, rollbackReason: 'dry_run', refusedNightEvidence: null });
+    const known = await humanLinked(2);
+    const incomplete = buildBundle([issue235LifecycleSource(matchId, known.provider)], registry, identities);
+    const refused = await runSettleAflApi(sql, {
+      bundle: { ...incomplete, seasonFeed: { ...incomplete.seasonFeed, complete: false, gaps: [{ reason: 'pagination_mismatch', detail: 'simulated' }] } },
+      registry, apply: true, inProgressSeasons: [SEASON], ...I332_SCHEDULED,
+    });
+    expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source', refusedNightEvidence: null });
+    expect(await evidenceBatches()).toBe(before);
+    expect(await i235Candidates(refs, I235_LIFECYCLE_PROVIDER)).toEqual([]);
+  }, 300_000);
+
+  it('ISSUE-332 — evidence that cannot be stored never hides the refusal, and leaves nothing half-written', async () => {
+    const matchId = CASE_IDS.issue332Debutant;
+    // Simulated: only a candidate of the EVIDENCE batch fails, so the settle itself runs and refuses as usual.
+    await sql.unsafe(`CREATE FUNCTION i332_block_evidence() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN
+        IF EXISTS (SELECT 1 FROM import_batches WHERE id = NEW.created_by_batch_id AND tool = '${REFUSED_NIGHT_EVIDENCE_TOOL}') THEN
+          RAISE EXCEPTION 'i332 simulated evidence failure';
+        END IF;
+        RETURN NEW;
+      END $$`);
+    await sql.unsafe(`CREATE TRIGGER i332_block_evidence BEFORE INSERT ON promotion_candidates
+      FOR EACH ROW EXECUTE FUNCTION i332_block_evidence()`);
+    const state = async () => (await sql`
+      SELECT (SELECT count(*) FROM import_batches)::int AS batches,
+             (SELECT count(*) FROM staging.source_record_versions)::int AS versions,
+             (SELECT count(*) FROM promotion_candidates)::int AS candidates`)[0];
+    try {
+      const before = await state();
+      const refused = await i332Settle({ [matchId]: issue235LifecycleSource(matchId) }, I332_SCHEDULED);
+      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused.sourceCompleteness?.status).toBe('incomplete');
+      expect(refused.refusedNightEvidence).toMatchObject({
+        kept: false, error: expect.stringContaining('i332 simulated evidence failure'),
+        players: [{ providerPlayerId: I235_LIFECYCLE_PROVIDER }],
+      });
+      expect(await state()).toEqual(before);
+    } finally {
+      await sql.unsafe('DROP TRIGGER i332_block_evidence ON promotion_candidates');
+      await sql.unsafe('DROP FUNCTION i332_block_evidence()');
+    }
+    // The next night, unobstructed, keeps it.
+    expect((await i332Settle({ [matchId]: issue235LifecycleSource(matchId) }, I332_SCHEDULED)).refusedNightEvidence)
+      .toMatchObject({ kept: true, candidatesCreated: 1 });
+  }, 300_000);
+
+  it('ISSUE-332 — the refusal covers the snapshot, not the season: a match settled earlier stays, a clean match settles in a strict run without the debutant\'s match, and a review-first run proposes nothing for the settled one', async () => {
     const provider = I235_LIFECYCLE_PROVIDER;
     const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
     const known = await humanLinked(2);
@@ -4990,13 +5065,13 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     expect(await cleanMatch()).toEqual(settled);
     expect(await debutantMatch()).toBeUndefined();
 
-    // The review-first run's cost: every player row of the settled, unchanged match differs from the proposal
-    // in `career_game_no` (never sourced, recompute-owned), so each is proposed. A repeat refreshes them.
+    // A review-first run over a settled, unchanged match proposes nothing. It used to propose clearing
+    // `career_game_no` (never sourced, recompute-owned) on every player row of the match.
     for (const run of [1, 2]) {
       const attended = await i332Settle(both, { autoApply: false, requireCompleteSource: false });
       expect(attended.applied, `run ${run}`).toBe(true);
       expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
-      expect(await i332PendingProposals(cleanId)).toEqual(['corrected player_match_stats', 'corrected player_match_stats']);
+      expect(await i332PendingProposals(cleanId)).toEqual([]);
     }
 
     // The control: with the debutant linked and nothing else changed, the same snapshot settles whole.

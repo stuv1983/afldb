@@ -9,16 +9,18 @@
  * database read can measure held, and lists what it could NOT measure. The owner accepts.
  *
  * THE FIVE VERDICTS (each distinct, by design):
- *   NO_BATCH               no `settle-afl-api.ts` batch retained since the cutover: the run did not
- *                          happen, or it refused and rolled back. The database cannot say which; read
- *                          the unit result and the journal.
+ *   NO_BATCH               no `settle-afl-api.ts` batch and no refused-night evidence retained since
+ *                          the cutover: the run did not happen, or it refused and rolled back for a
+ *                          reason other than an unresolved player. The database cannot say which;
+ *                          read the unit result and the journal.
  *   NO_CONCLUDED_MATCHES   a settle ran and retained a batch, and the retained season feed shows no
  *                          CONCLUDED match (and no canonical `afl_api` match exists). This is the
  *                          expected state until the first round concludes. It is not a failure.
  *   INCOMPLETE_ACQUISITION the source was not proven complete, or fewer canonical matches than the
  *                          feed's CONCLUDED count exist, or concluded matches lack period scores or
  *                          both sides' player statistics, with clean runs.
- *   FAILED_PROCESSING      a settle batch is not completed, a run counter shows a refusal or failure
+ *   FAILED_PROCESSING      the newest run was refused whole for unresolved players (its evidence
+ *                          batch says so, AFLDB-ISSUE-332), a settle batch is not completed, a run counter shows a refusal or failure
  *                          (unresolved player, match or venue, build failure, apply failure or
  *                          refusal, collision), derived data did not recompute, AFL Tables
  *                          batches appeared after the cutover, the unit failed, or the counts
@@ -30,7 +32,7 @@
  */
 import type postgres from 'postgres';
 
-import type { AflApiSettleCounters } from './settle-afl-api';
+import { REFUSED_NIGHT_EVIDENCE_TOOL, type AflApiSettleCounters } from './settle-afl-api';
 
 /** The provider's own status string for a finished match (kept verbatim in `seasonFeedStatusCounts`). */
 export const C7_CONCLUDED_STATUS = 'CONCLUDED';
@@ -65,6 +67,9 @@ export type C7Batch = {
   counters: Record<string, unknown> | null;
 };
 
+/** AFLDB-ISSUE-332: one night refused by `--require-complete-source` that kept its unresolved players. */
+export type C7RefusedNight = { id: string; startedAt: string; season: number | null; unresolvedPlayers: number };
+
 export type C7Facts = {
   database: string;
   season: number;
@@ -75,6 +80,8 @@ export type C7Facts = {
   expectedConcluded: number | null;
   /** `settle-afl-api.ts` batches since `since`, newest first, any season, any status. */
   batches: readonly C7Batch[];
+  /** Refused nights since `since`, newest first. They are not settles and settled nothing. */
+  refusedNights: readonly C7RefusedNight[];
   canonical: {
     /** Canonical matches in the season (and round) owned by source `afl_api`. */
     matches: number;
@@ -137,7 +144,7 @@ const concludedOf = (counters: Record<string, unknown> | null): number => {
 };
 
 /** A batch belongs to the season when its notes say so, or say nothing (then it cannot be excluded). */
-const inSeason = (batch: C7Batch, season: number): boolean => batch.season === null || batch.season === season;
+const inSeason = (batch: Pick<C7Batch, 'season'>, season: number): boolean => batch.season === null || batch.season === season;
 
 export function classifyC7(facts: C7Facts): C7Report {
   const reasons: string[] = [];
@@ -168,7 +175,20 @@ export function classifyC7(facts: C7Facts): C7Report {
   figures.canonicalOtherSourceMatches = facts.canonical.otherSource;
   figures.afltablesBatchesSince = facts.afltablesBatchesSince;
 
+  // AFLDB-ISSUE-332: batch ids come from one sequence, so the larger id is the later run.
+  const refused = facts.refusedNights.filter((n) => inSeason(n, facts.season));
+  figures.refusedNights = refused.length;
+  if (refused.length > 0) {
+    notMeasured.unshift(`criterion 1: ${refused.length} night(s) were refused whole for unresolved players `
+      + `(evidence batch(es) ${refused.map((n) => n.id).join(', ')}), so it did not hold on those nights; the owner judges whether they fall in the round week`);
+  }
+  const newestRefused = refused[0];
+
   // 1. Hard processing failures that do not depend on the feed.
+  if (newestRefused !== undefined && (batches[0] === undefined || BigInt(newestRefused.id) > BigInt(batches[0].id))) {
+    reasons.push(`the newest run was refused whole and settled nothing: evidence batch ${newestRefused.id} keeps `
+      + `${newestRefused.unresolvedPlayers} unresolved player record(s); link them at /admin/player-links/afl-api and the next scheduled run settles`);
+  }
   if (notCompleted.length > 0) {
     reasons.push(`${notCompleted.length} settle-afl-api.ts batch(es) not completed since the cutover (ids ${notCompleted.map((b) => b.id).join(', ')}; statuses ${[...new Set(notCompleted.map((b) => b.status))].join(', ')})`);
   }
@@ -283,6 +303,16 @@ export async function readC7Facts(
     };
   });
 
+  const refusedNights = await sql<C7RefusedNight[]>`
+    SELECT b.id::text AS id, b.started_at::text AS "startedAt",
+           substring(b.notes FROM 'season=([0-9]{4})')::int AS season,
+           coalesce((b.validation_result #>> '{refusedRun,unresolvedIdentityPlayer}')::int, 0) AS "unresolvedPlayers"
+      FROM import_batches b
+     WHERE b.tool = ${REFUSED_NIGHT_EVIDENCE_TOOL}
+       AND b.started_at >= ${options.since}::timestamptz
+     ORDER BY b.id DESC
+     LIMIT 1000`;
+
   const round = options.round;
   const [canonical] = await sql<{ matches: number; withPeriodScores: number; withPlayerStatsBothClubs: number; otherSource: number }[]>`
     SELECT count(*) FILTER (WHERE src.key = ${C7_SOURCE_KEY})::int AS matches,
@@ -303,7 +333,7 @@ export async function readC7Facts(
 
   return {
     database, season: options.season, since: options.since, round,
-    expectedConcluded: options.expectedConcluded, batches, canonical,
+    expectedConcluded: options.expectedConcluded, batches, refusedNights: [...refusedNights], canonical,
     afltablesBatchesSince, unit: options.unit,
   };
 }

@@ -48,6 +48,13 @@
  *     finding per missing id opened in a separate transaction. Only the
  *     acknowledgement CLI stamps `absent_since`. Reappearance (D-231-2) clears
  *     the stamp and closes an unacknowledged finding inside the run.
+ *   - AFLDB-ISSUE-332: a run refused by `--require-complete-source` still rolls
+ *     back in full. When the refusal counted unresolved players, their own
+ *     observations and `unresolved_identity` candidates are then stored in a
+ *     separate transaction under a separate batch tool
+ *     (`retainRefusedNightEvidence()`), so a person can link them before the
+ *     next night. Nothing canonical, no projection and no other observation is
+ *     kept, exactly as the absence HALT keeps only its findings.
  *   - Promotion candidates are drafted with a direct INSERT rather than
  *     through `draftCandidate()`, which requires a full `ReconciliationOutcome`
  *     this module never constructs (see above). The row shape and the
@@ -93,6 +100,7 @@ import {
   type AflApiSettleRecord,
 } from './afl-api-bundle';
 import { resolveAflApiSourceId } from './afl-api-match-identity';
+import { resolveAflApiPlayer } from './afl-api-player-resolver';
 import {
   planAflApiMatchUnit,
   type AflApiPlayerUnitPlan,
@@ -179,6 +187,11 @@ type Sql = postgres.Sql | Tx;
 
 export const SETTLE_SOURCE_KEY = 'afl_api';
 export const SETTLE_BATCH_TOOL = 'settle-afl-api.ts';
+/**
+ * AFLDB-ISSUE-332: the `import_batches.tool` of a refused night's evidence batch. Deliberately NOT
+ * `SETTLE_BATCH_TOOL`: every reader of that name takes its newest row to be a settle that committed.
+ */
+export const REFUSED_NIGHT_EVIDENCE_TOOL = 'settle-afl-api.ts:refused-night-evidence';
 /** Groups this settle's own findings the same way `settle-report.ts` groups AFL Tables'. */
 export const SETTLE_ISSUE_TYPE = 'afl_api_settle';
 export const SETTLE_ISSUE_OWNER = 'settle-afl-api.ts';
@@ -414,6 +427,13 @@ export type AflApiSettleRunResult = {
    */
   absenceFindings: AflApiMatchAbsenceFindingsOutcome | null;
   /**
+   * AFLDB-ISSUE-332: non-null exactly when an `--apply` run was refused by
+   * `--require-complete-source` with at least one unresolved player. What was kept so that a
+   * person can link them, written after the settle rolled back; nothing else survived. A failure
+   * to keep it is reported here and never changes the refusal.
+   */
+  refusedNightEvidence: AflApiRefusedNightEvidence | null;
+  /**
    * AFLDB-ISSUE-252 D-252-12: one entry per `canonicalApplyRefusals` increment, collected at the
    * same sites, in the deterministic census order (`afl-api-refusal-evidence.ts`). Retained on a
    * dry run and a rollback exactly as the counter is. Evidence only: the durable record of each
@@ -421,6 +441,27 @@ export type AflApiSettleRunResult = {
    */
   refusalEvidence: readonly AflApiCanonicalRefusalEvidence[];
 };
+
+/** One unresolved player row of a refused night. The names are the provider's own text. */
+export type AflApiUnresolvedPlayerRow = {
+  externalRecordId: string;
+  providerPlayerId: string;
+  givenName: string | null;
+  surname: string | null;
+};
+
+export type AflApiRefusedNightEvidence =
+  | {
+    kept: true;
+    /** The evidence batch (`REFUSED_NIGHT_EVIDENCE_TOOL`), decimal text. */
+    batchId: string;
+    players: readonly AflApiUnresolvedPlayerRow[];
+    candidatesCreated: number;
+    candidatesRefreshed: number;
+    /** Linked by someone between the refusal and this transaction, so nothing was stored for them. */
+    alreadyLinked: readonly string[];
+  }
+  | { kept: false; players: readonly AflApiUnresolvedPlayerRow[]; error: string };
 
 /* ------------------------------------------------------------------ *
  * Reference data loaded once per run
@@ -435,9 +476,13 @@ type AflApiRefs = {
   applyFindings: ApplyFindingLedger;
   /** ISSUE-252 D-252-12: the run's refusal evidence, appended beside each `canonicalApplyRefusals` increment. */
   refusalEvidence: AflApiCanonicalRefusalEvidence[];
+  /** ISSUE-332: every player row refused as `unresolved_identity`, appended beside its counter. */
+  unresolvedPlayerRecordIds: string[];
 };
 
-async function loadRefs(tx: Tx, refusalEvidence: AflApiCanonicalRefusalEvidence[]): Promise<AflApiRefs> {
+async function loadRefs(
+  tx: Tx, refusalEvidence: AflApiCanonicalRefusalEvidence[], unresolvedPlayerRecordIds: string[],
+): Promise<AflApiRefs> {
   const sources = await tx<{ id: number; key: string }[]>`SELECT id, key FROM sources`;
   const sourceId = await resolveAflApiSourceId(tx);
   const afltables = sources.find((row) => row.key === 'afltables');
@@ -447,6 +492,7 @@ async function loadRefs(tx: Tx, refusalEvidence: AflApiCanonicalRefusalEvidence[
     sourceKeysById: new Map(sources.map((row) => [row.id, row.key])),
     applyFindings: newApplyFindingLedger(),
     refusalEvidence,
+    unresolvedPlayerRecordIds,
   };
 }
 
@@ -491,6 +537,7 @@ function jsonbOf(sp: Sql, value: JsonValue): postgres.Parameter<unknown> {
  * ------------------------------------------------------------------ */
 
 const CANDIDATE_TARGETS = new Set(['matches', 'match_period_scores', 'player_match_stats']);
+type CandidateCounters = Pick<AflApiSettleCounters, 'candidatesCreated' | 'candidatesRefreshed'>;
 type CandidateVerbLike = 'new' | 'corrected' | 'unresolved_identity' | 'foreign_owned_collision';
 
 async function writePromotionCandidate(
@@ -513,7 +560,7 @@ async function writePromotionCandidate(
     disagreeingGroups: readonly string[];
     batchId: ImportBatchId;
   },
-  counters: AflApiSettleCounters,
+  counters: CandidateCounters,
 ): Promise<void> {
   if (!CANDIDATE_TARGETS.has(input.targetTable)) {
     throw new Error(`'${input.targetTable}' is not a target this settle can draft a candidate for.`);
@@ -552,6 +599,21 @@ async function writePromotionCandidate(
   `;
   if (written?.inserted) counters.candidatesCreated += 1;
   else counters.candidatesRefreshed += 1;
+}
+
+/** The one shape of a player's `unresolved_identity` candidate: evidence for a person, no proposed value. */
+async function writeUnresolvedPlayerCandidate(
+  tx: Tx, registry: SourceFamilyRegistry,
+  input: { sourceId: number; externalRecordId: string; sourceVersionSeq: number; season: number; batchId: ImportBatchId },
+  counters: CandidateCounters,
+): Promise<void> {
+  const contract = getSourceFamily(registry, SETTLE_SOURCE_KEY, 'player_match_stats');
+  await writePromotionCandidate(tx, {
+    ...input, family: 'player_match_stats',
+    independenceGroup: contract.independence?.group ?? SETTLE_SOURCE_KEY,
+    verb: 'unresolved_identity', targetTable: 'player_match_stats', targetId: null, targetKey: {},
+    fields: [], proposedValues: {}, currentValues: null, agreeingGroups: [], disagreeingGroups: [],
+  }, counters);
 }
 
 /**
@@ -1785,17 +1847,14 @@ async function settlePlayerUnit(
   }
 
   if (playerPlan.status === 'refused') {
-    const contract = getSourceFamily(registry, SETTLE_SOURCE_KEY, 'player_match_stats');
     if (playerPlan.reason === 'unresolved_identity') {
-      await writePromotionCandidate(tx, {
-        sourceId: refs.sourceId, family: 'player_match_stats',
-        independenceGroup: contract.independence?.group ?? SETTLE_SOURCE_KEY,
-        externalRecordId, sourceVersionSeq: versionSeqOf('player_match_stats', externalRecordId),
-        verb: 'unresolved_identity', season: bundle.match.season,
-        targetTable: 'player_match_stats', targetId: null, targetKey: {}, fields: [], proposedValues: {},
-        currentValues: null, agreeingGroups: [], disagreeingGroups: [], batchId,
+      await writeUnresolvedPlayerCandidate(tx, registry, {
+        sourceId: refs.sourceId, externalRecordId,
+        sourceVersionSeq: versionSeqOf('player_match_stats', externalRecordId),
+        season: bundle.match.season, batchId,
       }, counters);
       counters.unresolvedIdentityPlayer += 1;
+      refs.unresolvedPlayerRecordIds.push(externalRecordId);
       await writeImportRejection(tx, batchId, externalRecordId, 'player_match_stats: unresolved_identity', row ?? null);
     } else {
       await writeMatchIdentityIssue(tx, { externalRecordId, reason: playerPlan.reason }, counters);
@@ -1809,7 +1868,6 @@ async function settlePlayerUnit(
 
   const proposed: Record<string, JsonValue> = {
     club_id: playerPlan.clubId,
-    career_game_no: null,
     jumper_number: row.jumperNumber === null ? null : String(row.jumperNumber),
     ...aflApiPlayerStatValues(row),
   };
@@ -1825,22 +1883,16 @@ async function settlePlayerUnit(
   // `afl_api` never sources it at all (§4.3: `playerStats.gamesPlayed` is
   // measured NULL on every row of every corpus sample 2022-2026, which is why
   // migration 103 calls the staging column "a recompute-owned candidate"), so
-  // the proposal above carries a literal `null` for it.
+  // the proposal above does not name it, on EITHER path (AFLDB-ISSUE-332). It
+  // used to carry a literal `null`: the review-first path then proposed
+  // clearing the number of every settled player row, about 46 false
+  // `corrected` candidates a match. A source that does not supply a value
+  // proposes nothing about it.
   //
-  // Left in the automatic proposal that is a guaranteed non-convergent loop,
-  // and the identical-rerun proof is what finds it: run 1 inserts NULL and the
-  // recompute immediately renumbers it to a real value; run 2 therefore sees a
-  // target that "differs", writes NULL back, logs a second ledger row, and the
-  // recompute renumbers it again — one canonical UPDATE per run, for ever.
-  // `settle-afltables.ts` hit exactly this and answered it with
-  // `DERIVED_OWNED_FIELDS`/`automaticProposal()`; that is the same helper,
-  // imported, not a second copy that could drift from it.
-  //
-  // Scoped to the AUTOMATIC path only, exactly as the AFL Tables precedent
-  // scopes it: the promotion candidate below still carries the FULL proposal,
-  // so a source that one day does publish a career game number still surfaces
-  // the difference to a human as a `corrected` candidate. And, as AFL Tables
-  // does, the field is removed BEFORE the diff, the baseline hash and the
+  // The automatic path still removes derived-owned fields through the shared
+  // `DERIVED_OWNED_FIELDS` helper `settle-afltables.ts` uses, so a source that
+  // one day does publish the number cannot start a loop with the recompute
+  // here. The field is removed BEFORE the diff, the baseline hash and the
   // applier's own comparison, so all three see one field set.
   //
   // `matches` and `match_period_scores` have no `DERIVED_OWNED_FIELDS` entry,
@@ -1991,7 +2043,9 @@ export async function runSettleAflApi(
   let rollbackReason: AflApiSettleRunResult['rollbackReason'] = null;
   let sourceCompleteness: SourceCompletenessVerdict | null = null;
   let absenceFindings: AflApiMatchAbsenceFindingsOutcome | null = null;
+  let refusedNightEvidence: AflApiRefusedNightEvidence | null = null;
   const refusalEvidence: AflApiCanonicalRefusalEvidence[] = [];
+  const unresolvedPlayerRecordIds: string[] = [];
 
   try {
     await sql.begin(async (tx) => {
@@ -1999,7 +2053,7 @@ export async function runSettleAflApi(
       // every row lock and every write. A promotion in flight makes this wait (bounded);
       // on a timeout the run fails here with nothing written.
       await acquireSettlePromotionGate(tx);
-      const refs = await loadRefs(tx, refusalEvidence);
+      const refs = await loadRefs(tx, refusalEvidence, unresolvedPlayerRecordIds);
       // AFLDB-ISSUE-350: the settle never creates a `seasons` row (the audited season-opening operation does).
       // When this run has matches to write and the season row is absent, stop here with a named HALT instead of
       // the opaque `23503 afl_api_match_season_fkey` after the unit loop has begun. A run with no units
@@ -2124,6 +2178,13 @@ export async function runSettleAflApi(
       rollbackReason = 'require_complete_source';
       sourceCompleteness = error.completeness;
       normaliseAflApiCountersAfterFullRollback(counters);
+      // AFLDB-ISSUE-332: only this refusal, and only when it counted unresolved players. The gate is
+      // evaluated on --apply alone, so a dry run never reaches here.
+      if (unresolvedPlayerRecordIds.length > 0) {
+        refusedNightEvidence = await retainRefusedNightEvidence(sql, {
+          bundle, registry: options.registry, observedAt, recordIds: unresolvedPlayerRecordIds, counters,
+        });
+      }
     } else if (error instanceof AflApiSettleHalt) {
       halt = { reason: error.reason, detail: error.detail };
       batchIdText = null;
@@ -2141,8 +2202,118 @@ export async function runSettleAflApi(
 
   return {
     applied, batchId: applied ? batchIdText : null, counters, halt, rollbackReason, sourceCompleteness,
-    absenceFindings, refusalEvidence: sortAflApiRefusalEvidence(refusalEvidence),
+    absenceFindings, refusedNightEvidence, refusalEvidence: sortAflApiRefusalEvidence(refusalEvidence),
   };
+}
+
+/* ------------------------------------------------------------------ *
+ * AFLDB-ISSUE-332: what a refused night keeps
+ * ------------------------------------------------------------------ */
+
+/** The unresolved player records of a refused run, with the provider's own name text for the operator's log. */
+export function unresolvedPlayerRowsOf(
+  bundle: AflApiSettleBundle, recordIds: readonly string[],
+): { row: AflApiUnresolvedPlayerRow; record: AflApiSettleRecord }[] {
+  const wanted = new Set(recordIds);
+  const rows = bundle.units.flatMap((unit) => unit.settleRecords
+    .filter((record) => record.family === 'player_match_stats' && wanted.has(record.externalRecordId))
+    .map((record) => {
+      const name = (record.payload as {
+        playerStats?: { player?: { playerName?: { givenName?: unknown; surname?: unknown } } };
+      } | null)?.playerStats?.player?.playerName;
+      return {
+        record,
+        row: {
+          externalRecordId: record.externalRecordId,
+          providerPlayerId: record.externalRecordId.split('|')[2],
+          givenName: typeof name?.givenName === 'string' ? name.givenName : null,
+          surname: typeof name?.surname === 'string' ? name.surname : null,
+        },
+      };
+    }));
+  if (rows.length !== wanted.size) {
+    throw new Error(`${wanted.size} unresolved player record(s) but ${rows.length} found in the snapshot's own bundle.`);
+  }
+  return rows;
+}
+
+/**
+ * AFLDB-ISSUE-332. After `--require-complete-source` has rolled the whole settle back, store ONLY what
+ * `/admin/player-links/afl-api` needs to link the unresolved players: their own source observations and
+ * their pending `unresolved_identity` candidates. Its own transaction, under the settle/promotion gate.
+ *
+ * It never writes a canonical row, a typed projection, a match or roster observation, a finding or an
+ * identity, so the refusal is still whole-night (D-316-5) and a person still makes every link. The batch
+ * carries its own tool name and a small `validation_result` of its own, so nothing reads it as a settle.
+ *
+ * A repeat of the same night refreshes the same candidates (`ux_promotion_candidates_pending`) and appends
+ * no version for unchanged bytes. A provider somebody linked in the meantime is skipped, not re-queued.
+ */
+async function retainRefusedNightEvidence(
+  sql: postgres.Sql,
+  input: {
+    bundle: AflApiSettleBundle; registry: SourceFamilyRegistry; observedAt: string;
+    recordIds: readonly string[]; counters: AflApiSettleCounters;
+  },
+): Promise<AflApiRefusedNightEvidence> {
+  const { bundle, registry, counters } = input;
+  let players: AflApiUnresolvedPlayerRow[] = [];
+  try {
+    const rows = unresolvedPlayerRowsOf(bundle, input.recordIds);
+    players = rows.map(({ row }) => row);
+    return await sql.begin(async (tx): Promise<AflApiRefusedNightEvidence> => {
+      await acquireSettlePromotionGate(tx);
+      const sourceId = await resolveAflApiSourceId(tx);
+      const alreadyLinked = new Set<string>();
+      for (const providerId of new Set(players.map((player) => player.providerPlayerId))) {
+        if ((await resolveAflApiPlayer(tx, sourceId, providerId)).outcome !== 'unresolved') alreadyLinked.add(providerId);
+      }
+      const kept = rows.filter(({ row }) => !alreadyLinked.has(row.providerPlayerId));
+      const [batch] = await tx<{ id: string }[]>`
+        INSERT INTO import_batches (source_id, tool, target_table, records_read, notes)
+        VALUES (${sourceId}, ${REFUSED_NIGHT_EVIDENCE_TOOL}, 'staging.source_record_versions', ${kept.length},
+                ${`AFLDB-ISSUE-332 refused-night evidence; snapshot=${bundle.snapshotLabel}; season=${bundle.season}`})
+        RETURNING id
+      `;
+      const batchId = asImportBatchId(batch.id);
+      const tally = { candidatesCreated: 0, candidatesRefreshed: 0, versionsAppended: 0 };
+      const contract = getSourceFamily(registry, SETTLE_SOURCE_KEY, 'player_match_stats');
+      for (const { record } of kept) {
+        const action = await persistSourceObservation(tx, {
+          contract, sourceId, externalRecordId: record.externalRecordId, scopeKey: record.scopeKey,
+          payload: record.payload as JsonValue,
+        }, batchId, input.observedAt);
+        if (action === 'version_inserted') tally.versionsAppended += 1;
+        const [head] = await tx<{ versionSeq: number }[]>`
+          SELECT current_version_seq AS "versionSeq" FROM staging.source_records
+           WHERE source_id = ${sourceId} AND family = 'player_match_stats'
+             AND external_record_id = ${record.externalRecordId}
+        `;
+        await writeUnresolvedPlayerCandidate(tx, registry, {
+          sourceId, externalRecordId: record.externalRecordId, sourceVersionSeq: head.versionSeq,
+          season: bundle.season, batchId,
+        }, tally);
+      }
+      await finalizeSettleImportBatch(tx, batchId, {
+        ...tally,
+        refusedRun: {
+          rollbackReason: 'require_complete_source',
+          snapshotMatches: counters.snapshotMatches,
+          unresolvedIdentityPlayer: counters.unresolvedIdentityPlayer,
+          unresolvedIdentityMatch: counters.unresolvedIdentityMatch,
+          buildFailures: counters.buildFailures,
+        },
+      } as { versionsAppended: number });
+      return {
+        kept: true, batchId: batch.id, players,
+        candidatesCreated: tally.candidatesCreated, candidatesRefreshed: tally.candidatesRefreshed,
+        alreadyLinked: [...alreadyLinked].sort(),
+      };
+    });
+  } catch (error) {
+    // The refusal stands whatever happens here; the caller reports this beside it.
+    return { kept: false, players, error: error instanceof Error ? error.message : String(error) };
+  }
 }
 
 export { areCoSources };

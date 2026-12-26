@@ -1760,8 +1760,16 @@ until both units deny it. No DSN values belong in a unit file or runbook.
 The match/stats wrapper invokes `--apply --auto-apply --require-complete-source`.
 For that explicit mode, an incomplete source refuses the single settle
 transaction before commit: no canonical row, staging observation, projection or
-`import_batches` row is retained, and the unit fails visibly. `--dry-run`
-always rolls back. An operator who deliberately omits `--require-complete-source`
+`import_batches` row of that settle is retained, and the unit fails visibly
+(exit 1). When the refusal counted unresolved players, a second transaction then
+keeps only what a person needs to link them (AFLDB-ISSUE-332): each such
+player's own observation and pending `unresolved_identity` candidate, and one
+`import_batches` row with the tool `settle-afl-api.ts:refused-night-evidence`,
+which no reader counts as a settle. It writes nothing canonical and changes
+neither the refusal nor the exit status; if it fails, the log says
+`REFUSED-NIGHT EVIDENCE NOT KEPT` and why. What to do next:
+[v2/afl-api-new-player-runbook.md](v2/afl-api-new-player-runbook.md). `--dry-run`
+always rolls back and keeps nothing. An operator who deliberately omits `--require-complete-source`
 retains the established partial-apply behaviour.
 
 The Brownlow wrapper invokes `--apply --auto-apply --use-fixture-identity`

@@ -164,7 +164,9 @@ echo "acquired label: $label"
 # Builds and re-hashes the observation bundle from the acquired snapshot
 # itself before opening a connection (§ settle-afl-api.ts verifyManifest()).
 # --require-complete-source: an incomplete source refuses the transaction
-# before commit, so no canonical, staging or import-batch row is retained.
+# before commit, so no canonical, staging or import-batch row of the settle is
+# retained. Unresolved players' own rows are then kept separately, for linking at
+# /admin/player-links/afl-api (AFLDB-ISSUE-332). The exit status is still 1.
 echo "[2/2] settle (apply, automatic canonical path)"
 "$NODE" "$TSX" tools/current-season/settle-afl-api.ts \
   --label "$label" --apply --auto-apply --require-complete-source

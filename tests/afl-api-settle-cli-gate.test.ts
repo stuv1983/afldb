@@ -964,7 +964,7 @@ describe('V2-GAP-027 — settle-afl-api --report-out', () => {
   function syntheticResult(over: Partial<AflApiSettleRunResult> = {}): AflApiSettleRunResult {
     return {
       applied: false, batchId: null, counters: syntheticCounters(), halt: null, rollbackReason: 'dry_run',
-      sourceCompleteness: null, absenceFindings: null, refusalEvidence: [], ...over,
+      sourceCompleteness: null, absenceFindings: null, refusedNightEvidence: null, refusalEvidence: [], ...over,
     };
   }
 
