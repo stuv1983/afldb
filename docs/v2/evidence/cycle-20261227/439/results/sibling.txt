@@ -1,0 +1,4 @@
+after the reload the link was made during: linked=False status=implausible decision rows=1
+after the next reload: linked=True status=resolved decision rows=1
+rc 0
+drop-db: afldb_v2_dgsib_test dropped

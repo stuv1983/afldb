@@ -1,0 +1,34 @@
+Sat Dec 26 11:30:09 PM UTC 2026
+rev 2138d0dad4a52015c469f5931bd50cbc5b25e593 dirty 0 db afldb_v2_dgg3_test from old
+ ✓ tests/integration/draftguru-import.test.ts > AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips) 228ms
+ ✓ tests/integration/draftguru-import.test.ts > AFLDB-ISSUE-412: the DraftGuru Stage A snapshot is staged (absence fails, never skips) 0ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > has its reference prerequisites loaded 1ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > imports the accepted Stage A population 32923ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > registers one DraftGuru external identity per person, ordinals intact 8ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > applies every explicit afltables decision to the existing canonical player 4ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > creates exactly one minimal seed per draftguru decision, with nothing private 7ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > leaves the confirmed_unlinked person genuinely unlinked 1ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > leaves every unbridged person unmatched — no automatic fallback 2ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > enforces the frozen column contracts 9ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > first import > reproduces the frozen name_key rule, not the SQL normaliser 55ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > is idempotent over identical inputs 35990ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > records the unbridged matching backlog as one open issue per person, and a re-run adds none (AFLDB-ISSUE-416) 35581ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > resolves the backlog issue when an administrator links the person, in the same transaction (AFLDB-ISSUE-416) 30ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > does not refile a discrepancy accepted while the importer was running 5811ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419) 79614ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > reload behaviour > does not touch an admin-created pick it does not own 44484ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > bridge interface > links a person through an admissible bridge 80550ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > bridge interface > halts and rolls back when a bridge contradicts an explicit decision 16339ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > bridge interface > is idempotent when the same bridge dataset is loaded twice 108861ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > bridge interface > halts and creates no replacement when a bridge names an unregistered afltables target 54407ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > bridge interface > export_person_bridge --resolve-against withholds an unregistered identity, and the filtered deployment dataset imports with 0 HALTs 73885ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > missing afltables target > halts, creates no replacement player, and changes nothing 52434ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > ownership boundary > leaves an admin-owned row sharing a source row's natural key untouched 37749ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > live human decision authority > preserves an admin link across a source reload 74024ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > live human decision authority > halts when one person carries contradictory decisions across two picks 63624ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > live human decision authority > replays a durable admin override after a destructive DraftGuru reload 92310ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > live human decision authority > replays a real selection_facts correction, and leaves every other source field alone 114821ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > live human decision authority > leaves an administrator-created player and selection standing through a reload 43782ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only) 30561ms
+ls: cannot access 'dob.log': No such file or directory
+ls: cannot access 'rel.log': No such file or directory

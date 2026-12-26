@@ -1406,4 +1406,4 @@ unlinked (the decision row itself was kept).
 - **Interrupted or `--dry-run`.** Nothing is written and the locks end with the session. A killed client leaves its
   `import_batches` row at `running`, as before.
 
-Evidence and timings: `docs/v2/evidence/cycle-20261227/439/README.md`.
+Evidence: `docs/v2/evidence/cycle-20261227/439/README.md`.
