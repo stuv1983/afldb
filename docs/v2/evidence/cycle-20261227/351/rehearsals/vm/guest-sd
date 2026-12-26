@@ -1,0 +1,15 @@
+#!/bin/bash
+# PID 1 until systemd takes over: what r7v-host.sh's docker flags and entry.sh prepare (host name, fixed-offset zone, /in/fix), plus the harness's own control
+# sshd on port 2222 (own key, own config, outside /etc/ssh), which stands in for `docker exec`. Nothing under test is changed.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin; mount -t proc proc /proc; mount -t devtmpfs dev /dev 2> /dev/null
+mkdir -p /in /c1227/seed; tar -C /c1227/seed --numeric-owner -xpf /dev/vdb; . /c1227/seed/env
+mv /c1227/seed/fix /in/fix; echo "$SD_HOST" > /etc/hostname; echo "$SD_HOST" > /proc/sys/kernel/hostname; printf '127.0.0.1\tlocalhost\n127.0.1.1\t%s\n' "$SD_HOST" > /etc/hosts
+if [ -n "${FAKE_STDOFF:-}" ]; then printf 'Zone Australia/Melbourne %s - AEDT\n' "$FAKE_STDOFF" > /tmp/fake.zone; zic -d /usr/share/zoneinfo /tmp/fake.zone || echo "zic failed" > /dev/console; fi
+ln -sf /usr/share/zoneinfo/Australia/Melbourne /etc/localtime
+rm -f /etc/machine-id; : > /etc/machine-id
+ssh-keygen -q -t ed25519 -N '' -f /c1227/ctl_host; chown root:root /c1227/seed /c1227/seed/ctl.pub; chmod 0755 /c1227 /c1227/seed; chmod 0600 /c1227/seed/ctl.pub
+printf 'Port 2222\nHostKey /c1227/ctl_host\nPidFile none\nAuthorizedKeysFile /c1227/seed/ctl.pub\nPermitRootLogin prohibit-password\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nUsePAM no\nMaxSessions 20\nMaxStartups 50\n' > /c1227/ctl_config
+printf '[Unit]\nDescription=c1227 harness control channel\nAfter=network.target\n[Service]\nExecStartPre=/bin/mkdir -p /run/sshd\nExecStart=/usr/sbin/sshd -D -e -f /c1227/ctl_config\n' > /etc/systemd/system/c1227-ctl.service
+mkdir -p /etc/systemd/system/multi-user.target.wants
+ln -sf /etc/systemd/system/c1227-ctl.service /etc/systemd/system/multi-user.target.wants/
+umount /proc; exec /sbin/init
