@@ -107,4 +107,6 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 - Recorded only, no WCAG A/AA failure: a heading level skipped (h1 to h3) on `/draft`, `/records` and two admin pages; tables named by the heading or
   region around them rather than a caption; some tables without row headers; two pagination landmarks with one name in admin; the
   draft table marks no column as sorted by default. Browser-drawn checkboxes, radios and file buttons were not measured.
+- With the text spacing of SC 1.4.12 applied, the club list box on `/match-search` (a browser-drawn multiple select) becomes narrower than its
+  longest names on three designs. Recorded, not changed: whether a name is cut there was not looked at by a person.
 - Stats Desk, Footy Record and Club Archive have client-side sort headings only on some tables; the rest are not sortable by design.
