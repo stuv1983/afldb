@@ -313,11 +313,14 @@ describe.skipIf(!canRun)(
           DELETE FROM data_issues
            WHERE issue_type = 'unlinked_player_with_games'
              AND id > ${backlogIssueMark.maxId ?? '0'}::bigint`;
-        for (const row of backlogIssuesBefore) {
-          await sql`
-            UPDATE data_issues SET resolved_at = ${row.resolvedAt}::timestamptz, resolution = ${row.resolution}
-             WHERE id = ${row.id}::bigint`;
-        }
+        // One statement: one per issue (over 3,000) could overrun the hook, which then kept the draft lock and lost
+        // the six ISSUE-348 cases below.
+        await sql`
+          UPDATE data_issues d SET resolved_at = b."resolvedAt", resolution = b.resolution
+            FROM jsonb_to_recordset(${sql.json(backlogIssuesBefore)})
+                   AS b(id bigint, "resolvedAt" timestamptz, resolution text)
+           WHERE d.id = b.id
+             AND (d.resolved_at, d.resolution) IS DISTINCT FROM (b."resolvedAt", b.resolution)`;
       }
     } finally {
       // The advisory lock is session-held; releasing it must not depend on cleanup.
@@ -1763,6 +1766,363 @@ describe.skipIf(!canRun)(
   // B2-6 gate: a failure AFTER the reload has written must roll every source
   // mutation back, and the failed batch must survive that rollback as audit.
   // -----------------------------------------------------------------------
+  /*
+   * AFLDB-ISSUE-439. An administrator decides while the REAL importer runs. The order is fixed by locks the test holds
+   * and sees waited for, never by a sleep: tests/python/draftguru_import_barrier_driver.py stops the importer either
+   * after it has read the live decisions (`apply_authority`) or after it has written every link and before it commits
+   * (`sync_backlog_issues`). The administrator goes through the real page functions. An action that has to wait for
+   * the importer is a valid outcome; a decision that is recorded and then undone is not.
+   */
+  describe.skipIf(!canRun)('administrator decisions made while an import runs (AFLDB-ISSUE-439)', () => {
+    const LABEL = 'annual-html-20260826';
+    const NOTE = 'issue-439 race fixture';
+    type Person = { id: number; url: string; pickId: number };
+    type Bridge = { player_url: string; afltables_external_id: string };
+    let adminId = 0;
+    let people: Person[] = [];
+    let players: { id: number; identity: string }[] = [];
+    let dir = '';
+    let batchFloor = '0';
+    const importer = 'tools/rebuild/draftguru/import_draftguru.py';
+    const barrierDriver = 'tests/python/draftguru_import_barrier_driver.py';
+
+    /** The --link-only arguments with a whole-population child that accepts only `bridges`. */
+    async function linkOnly(bridges: Bridge[] = []): Promise<string[]> {
+      const urls = await sql<{ url: string }[]>`
+        SELECT player_url AS url FROM draft_persons WHERE source_id = ${draftguruSourceId} ORDER BY player_url`;
+      const accepted = new Set(bridges.map((b) => b.player_url));
+      const path = join(dir, `child-${bridges.map((b) => b.afltables_external_id.replace(/\W+/g, '-')).join('_') || 'none'}.json`);
+      writeFileSync(path, JSON.stringify({ kind: 'deployment', target: 'isolated', schema_version: 1, parent_sha256: 'a'.repeat(64),
+        bridges, withheld: urls.filter((u) => !accepted.has(u.url)).map((u) => ({ player_url: u.url, reason: 'issue-439 fixture' })) }), 'utf8');
+      return ['--link-only', '--no-seed', '--label', LABEL, '--bridge', path];
+    }
+
+    function start(args: string[]) {
+      const child = spawn(python, args, { cwd: root,
+        env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
+      const run = { child, output: '', done: Promise.resolve({ status: null as number | null, output: '' }), finished: false };
+      child.stdout.on('data', (chunk) => { run.output += String(chunk); });
+      child.stderr.on('data', (chunk) => { run.output += String(chunk); });
+      run.done = new Promise((resolve) => {
+        child.on('close', (status) => { run.finished = true; resolve({ status, output: run.output }); });
+      });
+      return run;
+    }
+
+    async function until(what: string, ready: () => Promise<boolean>): Promise<void> {
+      for (let i = 0; i < 1200; i += 1) {
+        if (await ready()) return;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      throw new Error(`timed out waiting until ${what}`);
+    }
+
+    const blockedBy = async (pid: number) => (await sql<{ pid: number }[]>`
+      SELECT pid FROM pg_stat_activity WHERE ${pid} = ANY(pg_blocking_pids(pid))`).length;
+
+    /** Start the importer and return once it is stopped at `point`, with the pid of its database session. */
+    async function startStoppedAt(point: 'apply_authority' | 'sync_backlog_issues', args: string[]) {
+      const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      const key = Math.floor(Math.random() * 1_000_000_000);
+      await holder`SELECT pg_advisory_lock(780439, ${key})`;
+      const run = start([barrierDriver, point, String(key), '--', ...args]);
+      const release = () => holder.end({ timeout: 5 });
+      let pid = 0;
+      try {
+        await until(`the importer stops at ${point}`, async () => {
+          if (run.finished) throw new Error(`the importer ended before ${point}:\n${run.output}`);
+          const [waiter] = await sql<{ pid: number }[]>`
+            SELECT pid FROM pg_locks WHERE locktype = 'advisory' AND classid = 780439 AND objid = ${key} AND NOT granted`;
+          pid = waiter?.pid ?? 0;
+          return pid > 0;
+        });
+      } catch (error) {
+        await release();
+        await run.done;
+        throw error;
+      }
+      return { ...run, run, pid, release };
+    }
+
+    /** Start `action` and return once it has either finished or is waiting for the session `pid`. */
+    async function attempt<T>(pid: number, action: () => Promise<T>) {
+      const before = await blockedBy(pid);
+      const state = { waited: false, result: action() };
+      let settled = false;
+      state.result.then(() => { settled = true; }, () => { settled = true; });
+      await until('the action finishes or waits for the importer', async () => {
+        if (settled) return true;
+        state.waited = (await blockedBy(pid)) > before;
+        return state.waited;
+      });
+      return state;
+    }
+
+    /** Hold the row lock of `person`, start a run that has to wait for it, act, and let it go. */
+    async function whileWaitingFor<T>(person: Person, args: string[], act: () => Promise<T>) {
+      const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      const reserved = await holder.reserve();
+      let run: ReturnType<typeof start> | undefined;
+      try {
+        await reserved`BEGIN`;
+        const [{ pid }] = await reserved<{ pid: number }[]>`
+          SELECT pg_backend_pid() AS pid FROM draft_persons WHERE id = ${person.id} FOR UPDATE`;
+        run = start([importer, '--quiet', ...args]);
+        const started = run;
+        await until('the importer waits for the other person', async () => {
+          if (started.finished) throw new Error(`the importer ended early:\n${started.output}`);
+          return (await blockedBy(pid)) > 0;
+        });
+        const result = await act();
+        await reserved`ROLLBACK`;
+        return { result, ...(await run.done) };
+      } finally {
+        await holder.end({ timeout: 5 });
+        await run?.done;
+      }
+    }
+
+    const link = (person: Person, playerId: number) => resolveLink({
+      targetTable: 'draft_picks', targetId: person.pickId, playerId, adminUserId: adminId, note: NOTE });
+    const veto = (person: Person) => confirmUnlinked({
+      targetTable: 'draft_picks', targetId: person.pickId, adminUserId: adminId, note: NOTE });
+    const bridgeTo = (person: Person, player: { identity: string }): Bridge => ({
+      player_url: person.url, afltables_external_id: player.identity });
+
+    async function state(person: Person) {
+      const [row] = await sql<{ player: number | null; status: string; backlog: boolean; picks: (number | null)[]; openIssues: number }[]>`
+        SELECT p.player_id AS player, p.link_status::text AS status, p.is_matching_backlog AS backlog,
+               (SELECT array_agg(DISTINCT k.player_id) FROM draft_picks k WHERE k.draft_person_id = p.id) AS picks,
+               (SELECT count(*)::int FROM data_issues d WHERE d.issue_type = 'unlinked_player_with_games'
+                   AND d.resolved_at IS NULL AND d.issue_key = 'draftguru-person:' || p.player_url) AS "openIssues"
+          FROM draft_persons p WHERE p.id = ${person.id}`;
+      return row;
+    }
+    const linkedTo = (playerId: number) => ({ player: playerId, status: 'resolved', backlog: false, picks: [playerId], openIssues: 0 });
+    const untouched = { player: null, status: 'unmatched', backlog: true, picks: [null], openIssues: 1 };
+    const decisions = () => sql<{ row: string }[]>`
+      SELECT to_jsonb(r)::text AS row FROM player_link_resolutions r WHERE admin_user_id = ${adminId} ORDER BY id`;
+    const linkColumns = async () => (await sql<{ h: string }[]>`
+      SELECT md5(string_agg(t, '' ORDER BY t)) AS h FROM (
+        SELECT to_jsonb(p)::text FROM draft_persons p WHERE source_id = ${draftguruSourceId}
+        UNION ALL SELECT (to_jsonb(k) - 'import_batch_id')::text FROM draft_picks k WHERE source_id = ${draftguruSourceId}
+        UNION ALL SELECT to_jsonb(e)::text FROM external_identities e WHERE source_id = ${draftguruSourceId}
+        UNION ALL SELECT to_jsonb(r)::text FROM player_link_resolutions r) AS x(t)`)[0].h;
+    async function runNow(args: string[]) {
+      const run = await start([importer, '--quiet', ...args]).done;
+      expect(run.status, run.output).toBe(0);
+      return run;
+    }
+
+    beforeAll(async () => {
+      dir = mkdtempSync(join(tmpdir(), 'afldb-dg439-'));
+      const [floor] = await sql<{ id: string }[]>`SELECT coalesce(max(id), 0)::text AS id FROM import_batches`;
+      batchFloor = floor.id;
+      const [admin] = await sql<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i439-race@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      adminId = admin.id;
+      await runNow(await linkOnly());
+      // Backlog people in lock order (id), each with at least two picks.
+      people = await sql<Person[]>`
+        SELECT p.id, p.player_url AS url, min(k.id)::int AS "pickId"
+          FROM draft_persons p JOIN draft_picks k ON k.draft_person_id = p.id
+         WHERE p.source_id = ${draftguruSourceId} AND p.is_matching_backlog
+         GROUP BY p.id, p.player_url HAVING count(*) > 1 ORDER BY p.id LIMIT 2`;
+      players = await sql<{ id: number; identity: string }[]>`
+        SELECT e.player_id AS id, min(e.external_id) AS identity FROM external_identities e
+         WHERE e.source_id = ${afltablesSourceId} AND e.match_method = 'afltables_profile_url'
+           AND e.status IN ('unique', 'resolved') AND e.player_id IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM draft_persons d WHERE d.player_id = e.player_id)
+         GROUP BY e.player_id HAVING count(*) = 1 ORDER BY e.player_id LIMIT 2`;
+      expect(people.length, 'two backlog people with two picks each').toBe(2);
+      expect(players.length, 'two registered players no DraftGuru person holds').toBe(2);
+    }, 600_000);
+
+    async function reset(): Promise<void> {
+      await sql`DELETE FROM player_link_resolutions WHERE admin_user_id = ${adminId}`;
+      await sql`DELETE FROM data_edits WHERE admin_user_id = ${adminId}`;
+      await runNow(await linkOnly());
+      for (const person of people) expect(await state(person)).toEqual(untouched);
+    }
+
+    afterAll(async () => {
+      try {
+        await reset();
+        await sql`DELETE FROM import_batches WHERE id > ${batchFloor}::bigint AND tool = 'import_draftguru.py'
+                    AND NOT EXISTS (SELECT 1 FROM draft_picks k WHERE k.import_batch_id = import_batches.id)`;
+        await sql`DELETE FROM auth_users WHERE id = ${adminId}`;
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }, 600_000);
+
+    for (const mode of ['--link-only', 'full reload'] as const) {
+      it(`keeps a link made after the import has read the decisions, and repeats without a change (${mode})`, async () => {
+        await reset();
+        const [, person] = people;
+        const args = mode === '--link-only' ? await linkOnly() : [];
+        const stopped = await startStoppedAt('apply_authority', args);
+        let admin;
+        try {
+          admin = await attempt(stopped.pid, () => link(person, players[0].id));
+        } finally {
+          await stopped.release();
+        }
+        const run = await stopped.done;
+        expect(run.status, run.output).toBe(0);
+        expect(await admin.result).toEqual({ ok: true });
+        expect(admin.waited, 'the link waits for the import instead of being overwritten by it').toBe(true);
+        expect(await state(person)).toEqual(linkedTo(players[0].id));
+        const recorded = await decisions();
+        expect(recorded).toHaveLength(1);
+
+        // The next import finds the decision made before it; after that, a repeat changes nothing at all.
+        await runNow(args);
+        expect(await state(person)).toEqual(linkedTo(players[0].id));
+        const settled = await linkColumns();
+        await runNow(args);
+        expect(await linkColumns()).toBe(settled);
+        expect(await decisions()).toEqual(recorded);
+      }, 900_000);
+    }
+
+    it('keeps a link committed while the import waits for another person', async () => {
+      await reset();
+      const [first, person] = people;
+      const { result, status, output } = await whileWaitingFor(first,
+        await linkOnly([bridgeTo(first, players[1])]), () => link(person, players[0].id));
+      expect(result).toEqual({ ok: true });
+      expect(status, output).toBe(0);
+      expect(await state(person)).toEqual(linkedTo(players[0].id));
+      expect(await state(first)).toMatchObject({ player: players[1].id, status: 'unique', picks: [players[1].id], openIssues: 0 });
+    }, 600_000);
+
+    it('never leaves a confirmed-unlinked decision beside an automatic link', async () => {
+      await reset();
+      const [first, person] = people;
+      // Decided while the import is between its read and its write.
+      const stopped = await startStoppedAt('apply_authority', await linkOnly([bridgeTo(person, players[0])]));
+      let admin;
+      try {
+        admin = await attempt(stopped.pid, () => veto(person));
+      } finally {
+        await stopped.release();
+      }
+      const run = await stopped.done;
+      expect(run.status, run.output).toBe(0);
+      expect(await admin.result).toMatchObject({ ok: false, error: expect.stringContaining('may already be linked') });
+      expect(await decisions()).toEqual([]);
+      expect(await state(person)).toMatchObject({ player: players[0].id, status: 'unique' });
+
+      // Decided before the import could lock the person: the import must refuse, and change nobody.
+      await reset();
+      const waited = await whileWaitingFor(first,
+        await linkOnly([bridgeTo(first, players[1]), bridgeTo(person, players[0])]), () => veto(person));
+      expect(waited.result).toEqual({ ok: true });
+      expect(waited.status, waited.output).toBe(1);
+      expect(waited.output).toContain('contradicts an explicit human decision');
+      expect(await state(person)).toEqual(untouched);
+      expect(await state(first)).toEqual(untouched);
+      expect(await decisions()).toHaveLength(1);
+    }, 900_000);
+
+    it('refuses, and does not transfer, a player an administrator gave to another person', async () => {
+      await reset();
+      const [first, person] = people;
+      expect(await link(person, players[0].id)).toEqual({ ok: true });
+      const recorded = await decisions();
+      const run = await start([importer, '--quiet', ...(await linkOnly([bridgeTo(first, players[0])]))]).done;
+      expect(run.status, run.output).toBe(1);
+      expect(run.output).toContain('would be claimed by more than one DraftGuru');
+      expect(await state(person)).toEqual(linkedTo(players[0].id));
+      expect(await state(first)).toEqual(untouched);
+      expect(await decisions()).toEqual(recorded);
+    }, 600_000);
+
+    it('runs two imports one after the other, with a link made during the first kept by both', async () => {
+      await reset();
+      const [first, person] = people;
+      const args = await linkOnly([bridgeTo(first, players[1])]);
+      const stopped = await startStoppedAt('apply_authority', args);
+      const second = start([importer, '--quiet', ...args]);
+      let admin;
+      try {
+        await until('the second import waits for the first', async () => second.finished || (await blockedBy(stopped.pid)) > 0);
+        expect(second.output).toContain('waiting for another DraftGuru import to finish');
+        admin = await attempt(stopped.pid, () => link(person, players[0].id));
+      } finally {
+        await stopped.release();
+        await Promise.all([stopped.done, second.done]);
+      }
+      expect((await stopped.done).status, stopped.run.output).toBe(0);
+      expect((await second.done).status, second.output).toBe(0);
+      expect(await admin.result).toEqual({ ok: true });
+      expect(await state(person)).toEqual(linkedTo(players[0].id));
+      expect(await state(first)).toMatchObject({ player: players[1].id, status: 'unique' });
+      expect(await decisions()).toHaveLength(1);
+    }, 600_000);
+
+    it('a killed import and a dry run write nothing and let the waiting link through', async () => {
+      const [first, person] = people;
+      const args = await linkOnly([bridgeTo(first, players[1])]);
+      for (const ending of ['killed', 'dry run'] as const) {
+        await reset();
+        const stopped = await startStoppedAt('sync_backlog_issues', ending === 'dry run' ? [...args, '--dry-run'] : args);
+        let admin;
+        try {
+          admin = await attempt(stopped.pid, () => link(person, players[0].id));
+          if (ending === 'killed') {
+            stopped.child.kill('SIGKILL');
+            await stopped.done;
+          }
+        } finally {
+          await stopped.release();
+        }
+        const run = await stopped.done;
+        expect(run.status, run.output).toBe(ending === 'killed' ? null : 0);
+        expect(await admin.result, ending).toEqual({ ok: true });
+        expect(await state(person), ending).toEqual(linkedTo(players[0].id));
+        expect(await state(first), `${ending}: its own writes are rolled back`).toEqual(untouched);
+
+        await runNow(args);
+        expect(await state(person), `${ending}: recovery`).toEqual(linkedTo(players[0].id));
+        expect(await state(first), `${ending}: recovery`).toMatchObject({ player: players[1].id, status: 'unique' });
+        // A killed client cannot close its own batch row (known, unchanged); later cases count running rows.
+        await sql`UPDATE import_batches SET status = 'failed', error = 'issue-439 fixture: killed'
+                   WHERE id > ${batchFloor}::bigint AND tool = 'import_draftguru.py' AND status = 'running'`;
+      }
+    }, 900_000);
+
+    it('refuses a reviewed reload that deletes the pick a decision was made on while the person stays', async () => {
+      await reset();
+      const [, person] = people;
+      expect(await link(person, players[0].id)).toEqual({ ok: true });
+      const driver = ['tests/python/draftguru_reload_guard_db_driver.py', '--omit-pick', String(person.pickId), '--',
+        '--no-seed', '--dry-run'];
+      const report = join(dir, 'omit-pick-report.json');
+      const guarded = await start([...driver, '--guard-report', report]).done;
+      expect(guarded.status, guarded.output).toBe(1);
+      const { effect_digest, effects } = JSON.parse(readFileSync(report, 'utf8')) as {
+        effect_digest: string; effects: { deleted_picks: { id: number; key: unknown; reasons: string[] }[] } };
+      expect(effects.deleted_picks.map((d) => d.id)).toEqual([person.pickId]);
+      const body = JSON.stringify({
+        format: 'afldb-draftguru-reconciliation/1', stage_a_label: LABEL, effect_digest,
+        acknowledged_deletions: effects.deleted_picks.map((d) => ({
+          id: d.id, key: d.key, acknowledge_audit_orphans: d.reasons.length > 0 })),
+        acknowledged_person_deletions: [], acknowledged_protected_rewrites: [],
+        acknowledged_protected_person_rewrites: [], origin_review: [], owner_rulings: [],
+      });
+      const file = join(dir, 'omit-pick.json');
+      writeFileSync(file, body, 'utf8');
+      const run = await start([...driver, '--reconciliation', file, '--reconciliation-sha256',
+        createHash('sha256').update(body).digest('hex')]).done;
+      expect(run.status, run.output).toBe(1);
+      expect(run.output).toContain('the next import would undo the decision');
+      expect(await state(person)).toEqual(linkedTo(players[0].id));
+    }, 900_000);
+  });
+
   describe.skipIf(!canRun)('failed run: rollback and durable audit', () => {
     const SENTINEL = 'B2-6-ROLLBACK-SENTINEL';
     const FIXTURE_URL_PREFIX = 'https://www.draftguru.com.au/players/b2-6-fixture-';

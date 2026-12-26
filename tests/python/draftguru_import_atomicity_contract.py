@@ -20,6 +20,9 @@ What it proves:
   4. a bridge/human contradiction -- refused before any data statement is sent;
   5. the reload scope -- every UPDATE/INSERT/DELETE against ``draft_persons`` /
      ``draft_picks`` carries the DraftGuru ``source_id`` scope, and no other table is written;
+  5b. AFLDB-ISSUE-439, administrator decisions made during a run (section 5b) -- the one-import lock
+     first, the persons locked before the decisions are read, the decisions re-read last, and a
+     changed or dropped decision refused;
   6. AFLDB-ISSUE-348, the reload guard (section 6) -- before ``apply_authority`` and before the
      ``import_batches`` row, SELECTs only: a reload that would delete an audited pick (the
      D-336-2 shape), renumber an audited person, rewrite an audited pick or change
@@ -350,6 +353,64 @@ check("5.1 only the DraftGuru tables, the reload staging table and the batch row
 check("5.2 every draft_persons / draft_picks write is DraftGuru-scoped", not unscoped, str(unscoped))
 check("5.3 replay_admin_overrides(draft_picks) ran inside the same transaction, before the commit",
       -1 < conn.index_of("FROM data_overrides o") < completed_idx)
+
+# ---------------------------------------------------------------------------
+# 5b. AFLDB-ISSUE-439 -- administrator decisions made while the import runs
+# ---------------------------------------------------------------------------
+#
+# Real sessions racing are proven in tests/integration/draftguru-import.test.ts; this pins the order of the locks and
+# the last check, which a race test can only sample.
+
+section("5b. The person lock precedes the decision read; the decisions are re-read last (AFLDB-ISSUE-439)")
+
+imports_lock = conn.index_of("pg_try_advisory_lock")
+person_lock = conn.index_of("ORDER BY id FOR NO KEY UPDATE")
+first_read = conn.index_of("FROM player_link_resolutions r")
+second_read = conn.index_of("FROM player_link_resolutions r", start=first_read + 1)
+check("5b.1 the one-import lock is the first statement of the run, before the reload guard",
+      imports_lock == min(i for i, (k, _, _) in enumerate(conn.log) if k == "execute"))
+check("5b.2 every DraftGuru person is locked before the live decisions are read, in the data transaction",
+      0 <= person_lock < first_read < first_data
+      and not any(person_lock < c < completed_idx for c in commits), f"{person_lock} {first_read} {first_data}")
+check("5b.3 the decisions are re-read after the last data write and before 'completed'",
+      conn.index_of("WITH backlog AS") < second_read < completed_idx, f"{second_read}")
+
+
+def decisions(*per_call: list) -> list:
+    """The decision query, answered from ``per_call`` in turn (the last answer repeats)."""
+    answers = list(per_call)
+    return [(r"FROM player_link_resolutions r",
+             lambda _sql, _params: list(answers.pop(0) if len(answers) > 1 else answers[0]))]
+
+
+late = fake.FakeConnection(responders(extra=decisions([], [(URL_C, "linked", 1003)])))
+exc_late, _ = run(prepared_frame(), late)
+check("5b.4 a decision that appears during the run refuses it: rolled back, batch row 'failed'",
+      isinstance(exc_late, imp.ImportFailure) and "recorded while this import ran" in str(exc_late)
+      and late.rollbacks == 1 and [p[0] for _, p in batch_updates(late)] == ["failed"], repr(exc_late))
+
+kept = [(URL_B, "linked", 1002)]
+steady = fake.FakeConnection(responders(extra=decisions(kept)))
+exc_steady, _ = run(prepared_frame(), steady)
+check("5b.5 an unchanged decision passes the last check", exc_steady is None, repr(exc_steady))
+
+gone = fake.FakeConnection(responders(extra=decisions(kept, [])))
+exc_gone, _ = run(prepared_frame(), gone)
+check("5b.6 a reload that deletes the pick carrying a decision, while the person stays, is refused",
+      isinstance(exc_gone, imp.ImportFailure) and "next import would undo" in str(exc_gone), repr(exc_gone))
+
+for name, entry, accepted in [
+    ("5b.7 ... unless the tracked ledger records the same decision",
+     {"decision": "linked", "target": {"source": "afltables", "external_id": AFL_B}}, True),
+    ("5b.8 a ledger entry naming another player does not count",
+     {"decision": "linked", "target": {"source": "afltables", "external_id": AFL_A}}, False),
+    ("5b.9 a ledger entry of the other kind does not count",
+     {"decision": "confirmed_unlinked", "target": None}, False),
+]:
+    ledgered = fake.FakeConnection(responders(extra=decisions(kept, [])))
+    exc_l, _ = run(prepared_frame(ledger={URL_B: {"player_url": URL_B, **entry}}, bridges={URL_C: AFL_A}), ledgered)
+    check(name, (exc_l is None) if accepted
+          else (isinstance(exc_l, imp.ImportFailure) and "next import would undo" in str(exc_l)), repr(exc_l))
 
 # ---------------------------------------------------------------------------
 # 6. AFLDB-ISSUE-348 -- the reload guard refuses before anything can be written

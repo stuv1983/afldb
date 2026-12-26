@@ -123,10 +123,10 @@ export const FIXTURE_SOURCE_KEY = 'manual_admin_edit';
 /**
  * The `0xAF1DB` advisory namespace: 1 honour teams, 2 admin lifecycle,
  * 3 Brownlow, 4 the settle/legacy-promotion gate (`SETTLE_PROMOTION_GATE` in
- * `acquisition/settle-core.ts`; AFLDB-ISSUE-265). Fixtures lock per SEASON rather
- * than on a fixed key, so the second argument is the season year itself. Seasons
- * are 1897..2100 and the four fixed keys are 1 to 4, so the two schemes cannot
- * collide.
+ * `acquisition/settle-core.ts`; AFLDB-ISSUE-265), 5 the DraftGuru import
+ * (`import_draftguru.py`; AFLDB-ISSUE-439). Fixtures lock per SEASON rather than
+ * on a fixed key, so the second argument is the season year itself. Seasons are
+ * 1897..2100 and the five fixed keys are 1 to 5, so the two schemes cannot collide.
  */
 export const FIXTURE_LOCK_NAMESPACE = FIXTURE_SEASON_LOCK_NAMESPACE;
 

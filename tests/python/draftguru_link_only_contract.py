@@ -773,6 +773,12 @@ check("7.6 ANALYZE runs only after that commit, under autocommit",
       analyze_idx > min(c for c in commits if c > completed_idx)
       and any(k == "autocommit" and v is True for k, v, _ in conn.log))
 check("7.7 no rollback on the success path", conn.rollbacks == 0)
+decision_read = conn.index_of("FROM player_link_resolutions r")
+check("7.7b every DraftGuru person is locked before the live decisions are read, and the decisions are read again "
+      "after the last write, before 'completed' (AFLDB-ISSUE-439)",
+      0 <= conn.index_of("ORDER BY id FOR NO KEY UPDATE") < decision_read < first_data
+      and conn.index_of("WITH backlog AS") < conn.index_of("FROM player_link_resolutions r", start=decision_read + 1)
+      < completed_idx)
 
 data_statements = [" ".join(str(p).split()) for k, p, _ in conn.log
                    if k in ("execute", "copy") and is_data_write(str(p))]
