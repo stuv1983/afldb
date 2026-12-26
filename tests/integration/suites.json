@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "about": "AFLDB integration suites: which file runs in which profile, its floor of passed tests per profile, and every expected skip by full title. Read by tools/dev/integration-suites.ts and tests/integration-suites.test.ts; see docs/testing.md.",
+  "profiles": [
+    {"id":"tier-p","data":"tier-p","source":"overlay","mode":"per-file","timeoutMinutes":240,"summary":"FULL DATA: every ordinary integration file, each on its own copy of the tier P overlay"},
+    {"id":"seeded","data":"seeded","source":"base","mode":"per-file","timeoutMinutes":240,"summary":"BASIC DATA: the same files, each on its own copy of the seeded base without tier P"},
+    {"id":"schema-only","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"summary":"Coleman publication on a migrated database without reference rows (it refuses a base that holds Coleman 2001 rows)"},
+    {"id":"od5","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"contract":"od5","summary":"settle-afl-api with the OD-5 reinstate case, on an afldb_v2_rb_*_test copy"},
+    {"id":"brownlow-pending-populated","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"contract":"brownlow-pending-populated","summary":"Brownlow pending-acceptance projections on a populated copy"},
+    {"id":"brownlow-policy","data":"seeded","source":"base","mode":"shared","timeoutMinutes":180,"contract":"brownlow-policy-2025","summary":"Brownlow production correction on its dedicated clone, with the re-pinned 2025 sources"},
+    {"id":"brownlow-eligibility","data":"seeded","source":"base","mode":"shared","timeoutMinutes":90,"contract":"brownlow-eligibility-2025","summary":"Brownlow eligibility 2025 rehearsal on its dedicated clone, with the re-pinned 2025 sources"},
+    {"id":"import-role-match-lock","data":"seeded","source":"base","mode":"shared","timeoutMinutes":30,"summary":"row-lock permission of the real afldb_import role"},
+    {"id":"promotion-receipts","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"summary":"receipts promotion, swap and rollback on four afldb_v2_i322_*_test databases"},
+    {"id":"populated-lifecycle","data":"reference-only","source":"migrate-reference","mode":"shared","timeoutMinutes":60,"summary":"capture, reset and reinstatement on a migrated database with reference data"},
+    {"id":"settle-promotion-phase-b","data":"private-cluster","source":"phase-b-script","mode":"shared","timeoutMinutes":90,"summary":"ISSUE-265 Phase B through tools/dev/run-issue265-phase-b.sh on its own private cluster"}
+  ],
+  "optional": [
+    {"id":"gridley-aa-oracle report","reason":"coverage report with no assertion on the corpus","how":"AFLDB_AA_REPORT=<file> with tests/integration/gridley-aa-oracle.test.ts"},
+    {"id":"gridley-height-oracle report","reason":"coverage report with no assertion on the corpus","how":"AFLDB_HEIGHT_REPORT=<file> with tests/integration/gridley-height-oracle.test.ts"},
+    {"id":"brownlow without the 2025 sources","reason":"a weaker variant of brownlow-policy and brownlow-eligibility (5 of 8 and 1 of 3 cases); the full variants are required here","how":"tools/dev/run-dedicated-suite.sh --profile brownlow-policy | brownlow-eligibility"},
+    {"id":"gridley-tierp","reason":"the same file and assertions run inside profile tier-p","how":"tools/dev/run-dedicated-suite.sh --profile gridley-tierp"},
+    {"id":"release rehearsals","reason":"not vitest suites: survival and promotion E2E with a second rebuild, and the code_test_db rehearsals","how":"the db:code-test:* scripts and docs/v2/isolated-rebuild.md"}
+  ],
+  "files": {
+    "tests/fitzroy-core-import.test.ts": {"minPassed":{"tier-p":118,"seeded":118}},
+    "tests/integration/access-codes.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/admin-audit.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/admin-awards.test.ts": {"minPassed":{"tier-p":44,"seeded":44}},
+    "tests/integration/admin-brownlow.test.ts": {"minPassed":{"tier-p":48,"seeded":48}},
+    "tests/integration/admin-club-leadership.test.ts": {"minPassed":{"tier-p":43,"seeded":43}},
+    "tests/integration/admin-coaches.test.ts": {"minPassed":{"tier-p":18,"seeded":18}},
+    "tests/integration/admin-draft.test.ts": {"minPassed":{"tier-p":56,"seeded":56}},
+    "tests/integration/admin-fixtures.test.ts": {"minPassed":{"tier-p":50,"seeded":50}},
+    "tests/integration/admin-lifecycle.test.ts": {"minPassed":{"tier-p":50,"seeded":50}},
+    "tests/integration/admin-season-lists.test.ts": {"minPassed":{"tier-p":43,"seeded":43}},
+    "tests/integration/admin-special-records.test.ts": {"minPassed":{"tier-p":43,"seeded":43}},
+    "tests/integration/admin-upload-route.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
+    "tests/integration/afl-api-c7-observation.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
+    "tests/integration/afl-api-lineup-store.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
+    "tests/integration/afl-api-ownership-census.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
+    "tests/integration/after-siren.test.ts": {"minPassed":{"tier-p":12,"seeded":12}},
+    "tests/integration/auth-audit-jsonb.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/awards-reload-links.test.ts": {"minPassed":{"tier-p":110,"seeded":110}},
+    "tests/integration/b1a-successor.test.ts": {"minPassed":{"tier-p":14,"seeded":14}},
+    "tests/integration/brownlow-pending-coverage.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/brownlow-pending-populated.test.ts": {"minPassed":{"brownlow-pending-populated":4}},
+    "tests/integration/brownlow-pending-projection.test.ts": {"minPassed":{"tier-p":17,"seeded":17}},
+    "tests/integration/brownlow-season-attachment.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/club-coach-records.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
+    "tests/integration/club-comparison-route.test.ts": {"minPassed":{"tier-p":31,"seeded":31}},
+    "tests/integration/club-comparison-view.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
+    "tests/integration/club-comparison.test.ts": {"minPassed":{"tier-p":71,"seeded":71}},
+    "tests/integration/club-crowd-records.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/club-honours.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
+    "tests/integration/club-match-records.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/club-players.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/club-premiership-players.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
+    "tests/integration/club-premierships.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
+    "tests/integration/coach-comparison-route.test.ts": {"minPassed":{"tier-p":32,"seeded":32}},
+    "tests/integration/coach-head-to-head.test.ts": {"minPassed":{"tier-p":15,"seeded":15}},
+    "tests/integration/data-editor.test.ts": {
+      "minPassed": {"tier-p":64,"seeded":64},
+      "expectedSkips": [
+        {"title":"Durable Match Sheet authority: rollback, replay and continuity (AFLDB-ISSUE-257 F-S9-03) (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back","profiles":["tier-p","seeded"],"reason":"D-257-9 needs a collision-free continuity rule, which the seeded base does not hold; a runtime skip with a logged reason (docs/testing.md section 9)"}
+      ]
+    },
+    "tests/integration/database.test.ts": {"minPassed":{"tier-p":76,"seeded":76}},
+    "tests/integration/datasets.test.ts": {"minPassed":{"tier-p":16,"seeded":16}},
+    "tests/integration/db-health.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/db-promotion-receipts.test.ts": {"minPassed":{"promotion-receipts":7}},
+    "tests/integration/derived-rebuild-parity.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
+    "tests/integration/dob-enrichment-issues.test.ts": {"minPassed":{"tier-p":38,"seeded":38}},
+    "tests/integration/draft-linkage.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
+    "tests/integration/draftguru-import.test.ts": {"minPassed":{"tier-p":36,"seeded":36}},
+    "tests/integration/email-intake.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
+    "tests/integration/first-kick-goal-reload-links.test.ts": {"minPassed":{"tier-p":23,"seeded":23}},
+    "tests/integration/fk-indexes.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
+    "tests/integration/grid-solver-investigation.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
+    "tests/integration/grid-solver.test.ts": {"minPassed":{"tier-p":228,"seeded":228}},
+    "tests/integration/gridley-aa-oracle.test.ts": {
+      "minPassed": {"tier-p":72,"seeded":72},
+      "expectedSkips": [
+        {"title":"ISSUE-118 All-Australian oracle compares AFLDB against Gridley answer keys","profiles":["tier-p","seeded"],"reason":"opt-in coverage report (AFLDB_AA_REPORT), listed under \"optional\""}
+      ]
+    },
+    "tests/integration/gridley-corpus.test.ts": {
+      "minPassed": {"tier-p":1223,"seeded":1220},
+      "expectedSkips": [
+        {"title":"Gridley corpus -- criteria has no probed dataset gap, unless run in diagnostic mode","profiles":["seeded"],"deselect":true,"reason":"asserts tier P data (64 GAP-029 labels, 8 Rookie selections), which the basic-data base does not hold","passesIn":{"profile":"tier-p","title":"Gridley corpus -- criteria has no probed dataset gap, unless run in diagnostic mode"}},
+        {"title":"Gridley corpus -- every cell through solveCellSummary writes the run report and has no failing cells beyond the accepted ISSUE-373 residual","profiles":["seeded"],"deselect":true,"reason":"asserts tier P data (64 GAP-029 labels, 8 Rookie selections), which the basic-data base does not hold","passesIn":{"profile":"tier-p","title":"Gridley corpus -- every cell through solveCellSummary writes the run report and has no failing cells beyond the accepted ISSUE-373 residual"}},
+        {"title":"Gridley corpus -- every cell through solveCellSummary conforms to the bounded approved-deferral policy, independently of diagnostic mode","profiles":["seeded"],"deselect":true,"reason":"asserts tier P data (64 GAP-029 labels, 8 Rookie selections), which the basic-data base does not hold","passesIn":{"profile":"tier-p","title":"Gridley corpus -- every cell through solveCellSummary conforms to the bounded approved-deferral policy, independently of diagnostic mode"}}
+      ]
+    },
+    "tests/integration/gridley-height-oracle.test.ts": {
+      "minPassed": {"tier-p":72,"seeded":72},
+      "expectedSkips": [
+        {"title":"ISSUE-118 height oracle measures coverage and compares AFLDB against Gridley answer keys","profiles":["tier-p","seeded"],"reason":"opt-in coverage report (AFLDB_HEIGHT_REPORT), listed under \"optional\""}
+      ]
+    },
+    "tests/integration/home-records.test.ts": {"minPassed":{"tier-p":7,"seeded":7}},
+    "tests/integration/import-role-match-lock.test.ts": {"minPassed":{"import-role-match-lock":1}},
+    "tests/integration/import-role-parity.test.ts": {"minPassed":{"tier-p":2,"seeded":2}},
+    "tests/integration/isolated-populated-lifecycle.test.ts": {"minPassed":{"populated-lifecycle":17}},
+    "tests/integration/join-request-approval.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
+    "tests/integration/match-admin-create.test.ts": {"minPassed":{"tier-p":10,"seeded":10}},
+    "tests/integration/match-admin-delete.test.ts": {"minPassed":{"tier-p":7,"seeded":7}},
+    "tests/integration/match-results-promotion.test.ts": {"minPassed":{"tier-p":46,"seeded":46}},
+    "tests/integration/nl-answer-boundary.test.ts": {"minPassed":{"tier-p":4,"seeded":4}},
+    "tests/integration/nl-answers-after-siren.test.ts": {"minPassed":{"tier-p":20,"seeded":20}},
+    "tests/integration/nl-answers-coaching.test.ts": {"minPassed":{"tier-p":23,"seeded":23}},
+    "tests/integration/nl-answers-cross-domain.test.ts": {"minPassed":{"tier-p":22,"seeded":22}},
+    "tests/integration/nl-answers-first-kick-goal.test.ts": {"minPassed":{"tier-p":20,"seeded":20}},
+    "tests/integration/nl-answers-game-season.test.ts": {"minPassed":{"tier-p":24,"seeded":24}},
+    "tests/integration/nl-answers-relationships.test.ts": {"minPassed":{"tier-p":49,"seeded":49}},
+    "tests/integration/nl-answers-team-club.test.ts": {"minPassed":{"tier-p":36,"seeded":36}},
+    "tests/integration/nl-answers.test.ts": {"minPassed":{"tier-p":33,"seeded":33}},
+    "tests/integration/nl-search-telemetry-clear.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
+    "tests/integration/nl-semantic-mapping.test.ts": {"minPassed":{"tier-p":44,"seeded":44}},
+    "tests/integration/nl-vocab.test.ts": {"minPassed":{"tier-p":5,"seeded":5}},
+    "tests/integration/observation-spine.test.ts": {"minPassed":{"tier-p":13,"seeded":13}},
+    "tests/integration/player-compare.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
+    "tests/integration/player-family-and-coaching.test.ts": {"minPassed":{"tier-p":35,"seeded":35}},
+    "tests/integration/player-honours.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
+    "tests/integration/player-link-concurrency.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/player-matching.test.ts": {"minPassed":{"tier-p":27,"seeded":27}},
+    "tests/integration/privileges.test.ts": {"minPassed":{"tier-p":46,"seeded":46}},
+    "tests/integration/public-fixtures.test.ts": {"minPassed":{"tier-p":12,"seeded":12}},
+    "tests/integration/query-builder.test.ts": {"minPassed":{"tier-p":29,"seeded":29}},
+    "tests/integration/release-gates.test.ts": {"minPassed":{"tier-p":88,"seeded":88}},
+    "tests/integration/sealed-editor-guard.test.ts": {"minPassed":{"tier-p":21,"seeded":21}},
+    "tests/integration/settle-afl-api-brownlow-backtest.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
+    "tests/integration/settle-afl-api-brownlow-reschedule.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
+    "tests/integration/settle-afl-api-brownlow.test.ts": {"minPassed":{"tier-p":21,"seeded":21}},
+    "tests/integration/settle-afl-api-fixtures.test.ts": {"minPassed":{"tier-p":16,"seeded":16}},
+    "tests/integration/settle-afl-api-issue276.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/settle-afl-api-state-b.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
+    "tests/integration/settle-afl-api.test.ts": {
+      "minPassed": {"tier-p":76,"seeded":76,"od5":77},
+      "expectedSkips": [
+        {"title":"AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery) OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection [runs in the dedicated OD-5 step: needs an afldb_v2_rb_*_test copy; docs/testing.md]","profiles":["tier-p","seeded"],"reason":"the OD-5 reinstate precondition admits only an afldb_v2_rb_*_test database name","passesIn":{"profile":"od5","title":"OD-5 reinstate (rolled back, no rebuild)"}}
+      ]
+    },
+    "tests/integration/settle-afltables.test.ts": {"minPassed":{"tier-p":85,"seeded":85}},
+    "tests/integration/settle-promotion-deadlock.test.ts": {"minPassed":{"settle-promotion-phase-b":11}},
+    "tests/integration/special-records-lifecycle.test.ts": {
+      "minPassed": {"tier-p":15,"seeded":15},
+      "expectedSkips": [
+        {"title":"the privilege contract, asked of the real roles reports the restricted importer validation was skipped","profiles":["tier-p","seeded"],"reason":"the complement of the restricted-importer cases: valid only where no restricted importer is configured, and isolated-pg always configures one"}
+      ]
+    },
+    "tests/integration/special-records-public-suppression.test.ts": {"minPassed":{"tier-p":23,"seeded":23}},
+    "tests/integration/submission-promotion.test.ts": {"minPassed":{"tier-p":21,"seeded":21}},
+    "tests/integration/v2-afl-api-settle-findings.test.ts": {"minPassed":{"tier-p":2,"seeded":2}},
+    "tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts": {"minPassed":{"brownlow-eligibility":3}},
+    "tests/integration/v2-brownlow-eligibility.test.ts": {"minPassed":{"tier-p":47,"seeded":47}},
+    "tests/integration/v2-brownlow-production-correction.test.ts": {"minPassed":{"brownlow-policy":8}},
+    "tests/integration/v2-coleman-publication.test.ts": {"minPassed":{"schema-only":28}},
+    "tests/integration/v2-curated-awards.test.ts": {"minPassed":{"tier-p":17,"seeded":17}},
+    "tests/integration/v2-fixture-writer.test.ts": {"minPassed":{"tier-p":114,"seeded":114}},
+    "tests/integration/venue-records.test.ts": {"minPassed":{"tier-p":15,"seeded":15}},
+    "tests/special-records-replay-parity.test.ts": {"minPassed":{"tier-p":19,"seeded":19}}
+  }
+}
