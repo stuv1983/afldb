@@ -467,7 +467,8 @@ sudo systemctl start droplet-agent-update.timer
    * **Still `OD16 RUNNING` after that second pause: STOP. Do not pause a third time.** One update brings the agent up to date, so something else is starting the timer, or the stop
      does not work. The sitting ends; run steps 5 and 6 as usual.
    * **How the limits combine:** two pauses at most in each run of steps 1 to 3, and **steps 1 to 3 may be run again once in a sitting, for any reason**: a reboot, a deferral, or
-     the timer running again at row 0r or 7r. If they would be needed a third time, the sitting ends.
+     the timer running again at row 0r or 7r. If they would be needed a third time, the sitting ends. **After row 8 the new release is already
+     serving by then:** the timer steps end, but the owner must still decide at once, in writing, between row R and finishing rows 9 to 15. Ending the sitting does not make the release accepted.
    * **Only after `OD16 PAUSED`,** run row 0r.
 4. **Before every run of row 7r:** `od16-state` must print `OD16 PAUSED` again.
 5. **Start it again (row Z):** run `od16-restart`.
