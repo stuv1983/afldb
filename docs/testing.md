@@ -545,7 +545,8 @@ Global setup prints the resolved fixtures (`[e2e] lane seeded …`). Without `AF
 The site design is a build input, so `npm run test:e2e` tests whichever design was built. To test all four, run this one
 command from the build clone, on the same kind of disposable copy as above. It applies the E2E seed; then, for each
 design, builds with `AFLDB_SITE_DESIGN`, serves that build on loopback, runs the seeded suite and stops its own server. It
-replaces the clone's `.next`, so never run it in a clone that serves something.
+replaces the clone's `.next`, so never run it in a clone that serves something. The build alone gets a 30 s statement limit
+(`AFLDB_STATEMENT_TIMEOUT_MS`), because prerendering on a busy host can pass the application's 5 s; the server keeps 5 s.
 
 ```bash
 IR create-db $APP --template afldb_v2_<label>base_test

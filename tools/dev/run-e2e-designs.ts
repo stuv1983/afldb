@@ -235,7 +235,10 @@ async function runDesign(design: SiteDesign, options: Options, env: NodeJS.Proce
     say(`${design}: building`);
     rmSync('.next', { recursive: true, force: true });
     rmSync('site-design.build.json', { force: true });
-    step('the build', file('build.log'), 'npm', ['run', 'build'], designEnv);
+    // The build prerenders some 1,500 pages at once: on a busy host one can pass the application's 5 s statement limit
+    // and end the build. The limit is raised for the build only; the server under test keeps the default.
+    step('the build', file('build.log'), 'npm', ['run', 'build'],
+      { ...designEnv, AFLDB_STATEMENT_TIMEOUT_MS: env.AFLDB_STATEMENT_TIMEOUT_MS ?? '30000' });
     run.built = (JSON.parse(readFileSync('site-design.build.json', 'utf8')) as { design: string }).design;
 
     server = await serve(baseURL, options.port, file('server.log'), designEnv);
