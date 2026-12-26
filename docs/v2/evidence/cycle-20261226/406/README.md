@@ -82,7 +82,7 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 | Id | Defect (measured on the base build unless said) | Criterion | After |
 |---|---|---|---|
 | G1 | `/admin/player-links` "Resolve" dialog (`aria-modal`): focus stayed on the button behind it; 40 of 40 Tab stops and 10 of 10 Shift+Tab stops were outside; focus was not given back | 2.4.3, 4.1.2 | Focus on Close; 0 outside; Escape closes and focus returns (Chromium and retail Firefox, 390 and 1440) |
-| G2 | The suggestion chosen with the arrow keys was shown by a fill of about 1.3:1 only | 1.4.11 | 2 px outline, 4.60:1 light, 7.65:1 dark |
+| G2 | The suggestion chosen with the arrow keys was shown by a fill of about 1.3:1 only | 1.4.11 | 2 px outline: Classic 4.60:1 light, 7.65:1 dark; Stats Desk 5.68 and 5.90:1 |
 | G3a | "Yes, delete match" and "Yes, clear search telemetry": white on paper in light, 1.17:1 | 1.4.3 | 5.44:1 light, 6.54:1 dark |
 | G3b | "Clear" link on `/admin/player-links` 4.49:1 light, 3.45:1 dark; upload error in a fixed `crimson` | 1.4.3 | Link 5.50 and 8.16:1; the error takes `--loss` (not displayed in a run; source-tested) |
 | G4a | Count in the current draft tab 4.44:1 light | 1.4.3 | 5.45:1 |
@@ -91,9 +91,9 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 | G4d | Action and status columns were unnamed sort buttons (`/admin/access`, invites, `/brownlow/[year]`) | 4.1.2 | Action columns are plain named headings; the Brownlow status sort has a name |
 | G4e | Tables that scroll sideways and hold no control could not be reached by keyboard in Chromium (`/privacy`, 12 admin pages at 390 px) | 2.1.1 | Named, focusable regions |
 | G4f | Empty draft category tabs 2.49:1 light, 3.54:1 dark (their "0": 2.46, 2.66) | 1.4.3 | 5.38 and 5.53:1 |
-| G5 | **Made by this branch's G4d, found before review:** `/brownlow/[year]` 441 px wide at 320 px | 1.4.10 | 320 px |
-| G6 | Stats Desk `/match-search` fields and `/players/compare` pickers: edge 1.46:1 light, 1.74 to 1.97:1 dark | 1.4.11 | See section 5 |
-| G7 | `/admin/operations/coleman` 377 px and `/awards` 344 px wide at 320 px | 1.4.10 | See section 5 |
+| G5 | **Made by this branch's G4d, found before review:** `/brownlow/[year]` 441 px wide at 320 px in Chromium (retail Firefox stayed at 320) | 1.4.10 | 320 px |
+| G6 | Stats Desk `/match-search` fields and `/players/compare` pickers: edge 1.46:1 light, 1.74 to 1.97:1 dark | 1.4.11 | 3.70:1 light, 5.17 to 5.86:1 dark |
+| G7 | `/admin/operations/coleman` 377 px and `/admin/operations/awards` 344 px wide at 320 px (Chromium; retail Firefox 374 and 336) | 1.4.10 | 320 px in both |
 | names | `/admin/content` file inputs unnamed and four fields sharing one id; empty header cells, placeholder-only search fields, header cells without `scope` in admin | 4.1.2, 1.3.1, 3.3.2 | Named, unique, scoped |
 | status | Admin form results (saved, failed) had no status or alert role | 4.1.3 | `role="status"` or `role="alert"`; the one-time password text itself is not announced |
 
