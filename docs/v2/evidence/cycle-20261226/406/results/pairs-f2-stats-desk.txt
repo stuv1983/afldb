@@ -1,0 +1,48 @@
+f2 390 light G1 focus in dialog true 
+f2 390 light G2 highlighted suggestion contrast 13.52 fill 230,239,233 h 63.6 outline solid 2px (5.68) none 
+f2 390 light G3a Yes, delete match contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none 
+f2 390 light G3a Yes, clear search telemetry contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none disabled false
+f2 390 light G3b Clear link contrast 5.5 fill 232,227,216 h 21.6 outline none 3px (null) none 
+f2 390 light G4a current tab count contrast 8.25 fill 13,90,60 h 16.8 outline none 3px (null) none 
+f2 390 light G4f empty tab contrast 5.9 fill 255,255,255 h 36 outline none 3px (null) none 
+f2 390 light G4f empty tab count contrast 5.9 fill 255,255,255 h 16.8 outline none 3px (null) none 
+f2 390 light G4b name link undefined 
+f2 390 light G4c ledger link contrast 5.45 fill 232,227,216 h 18 outline none 3px (null) underline 
+f2 390 light G4d unnamed sort buttons 0 
+f2 390 dark G1 focus in dialog true 
+f2 390 dark G2 highlighted suggestion contrast 12.42 fill 31,43,37 h 63.6 outline solid 2px (5.9) none 
+f2 390 dark G3a Yes, delete match contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none 
+f2 390 dark G3a Yes, clear search telemetry contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none disabled false
+f2 390 dark G3b Clear link contrast 8.16 fill 9,10,11 h 21.6 outline none 3px (null) none 
+f2 390 dark G4a current tab count contrast 8.07 fill 79,191,139 h 16.8 outline none 3px (null) none 
+f2 390 dark G4f empty tab contrast 6.99 fill 14,21,18 h 36 outline none 3px (null) none 
+f2 390 dark G4f empty tab count contrast 6.99 fill 14,21,18 h 16.8 outline none 3px (null) none 
+f2 390 dark G4b name link undefined 
+f2 390 dark G4c ledger link contrast 9.27 fill 9,10,11 h 18 outline none 3px (null) underline 
+f2 390 dark G4d unnamed sort buttons 0 
+f2 1440 light G1 focus in dialog true 
+f2 1440 light G2 highlighted suggestion contrast 13.52 fill 230,239,233 h 45 outline solid 2px (5.68) none 
+f2 1440 light G3a Yes, delete match contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none 
+f2 1440 light G3a Yes, clear search telemetry contrast 5.44 fill 154,58,45 h 42 outline none 3px (null) none disabled false
+f2 1440 light G3b Clear link contrast 5.5 fill 232,227,216 h 22.3 outline none 3px (null) none 
+f2 1440 light G4a current tab count contrast 8.25 fill 13,90,60 h 16.8 outline none 3px (null) none 
+f2 1440 light G4f empty tab contrast 5.9 fill 255,255,255 h 36 outline none 3px (null) none 
+f2 1440 light G4f empty tab count contrast 5.9 fill 255,255,255 h 16.8 outline none 3px (null) none 
+f2 1440 light G4b name link undefined 
+f2 1440 light G4c ledger link contrast 5.45 fill 232,227,216 h 19 outline none 3px (null) underline 
+f2 1440 light G4d unnamed sort buttons 0 
+f2 1440 dark G1 focus in dialog true 
+f2 1440 dark G2 highlighted suggestion contrast 12.42 fill 31,43,37 h 45 outline solid 2px (5.9) none 
+f2 1440 dark G3a Yes, delete match contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none 
+f2 1440 dark G3a Yes, clear search telemetry contrast 6.54 fill 217,122,104 h 42 outline none 3px (null) none disabled false
+f2 1440 dark G3b Clear link contrast 8.16 fill 9,10,11 h 22.3 outline none 3px (null) none 
+f2 1440 dark G4a current tab count contrast 8.07 fill 79,191,139 h 16.8 outline none 3px (null) none 
+f2 1440 dark G4f empty tab contrast 6.99 fill 14,21,18 h 36 outline none 3px (null) none 
+f2 1440 dark G4f empty tab count contrast 6.99 fill 14,21,18 h 16.8 outline none 3px (null) none 
+f2 1440 dark G4b name link undefined 
+f2 1440 dark G4c ledger link contrast 9.27 fill 9,10,11 h 19 outline none 3px (null) underline 
+f2 1440 dark G4d unnamed sort buttons 0 
+ERR G4e 390 light: TypeError: can't access property "compareDocumentPosition", t is null
+ERR G4e 390 dark: TypeError: can't access property "compareDocumentPosition", t is null
+ERR G4e 1440 light: TypeError: can't access property "compareDocumentPosition", t is null
+ERR G4e 1440 dark: TypeError: can't access property "compareDocumentPosition", t is null

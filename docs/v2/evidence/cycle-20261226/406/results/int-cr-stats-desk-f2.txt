@@ -1,0 +1,5 @@
+int chromium 151.0.7922.34 linux: sort 9/9 open 3/3 dialogs 0/3 errors 0
+  dialog {"r":"/","w":390,"sel":".tab-more","present":false}
+  dialog {"r":"/coaches","w":1440,"sel":".table-expand-toggle","present":false}
+  dialog {"r":"/coaches","w":390,"sel":".table-expand-toggle","present":false}
+  search {"w":1440,"combobox":false}

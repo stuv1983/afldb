@@ -1,0 +1,15 @@
+56 pages classic chromium 151.0.7922.34 390 light
+aria-ref-missing: 5 on 5 [/admin/awards/hall-of-fame/new /admin/awards/honour-teams/new /admin/awards/winners/new /admin/data-editor /admin/season-lists/2028/adelaide] e.g. div>label>div>input#_R_iiinpfiv5uiutb_-input aria-controls=_R_iiinpfiv5uiutb_ (collapsed)
+axe-advice:empty-table-header: 6 on 6 [/admin/admins /admin/fixtures /admin/player-links /admin/season-lists /admin/brownlow/2026 /admin/season-lists/2028] e.g. <th scope="col" aria-label="Actions"></th>
+axe-advice:heading-order: 2 on 2 [/admin/brownlow/2026/1 /admin/audit/entity/hall_of_fame/294] e.g. <h3 style="margin:0">Sydney<!-- --> v <!-- -->Carlton</h3>
+axe-advice:landmark-unique: 8 on 8 [/admin/awards/hall-of-fame /admin/awards/honour-teams /admin/awards/winners /admin/coaches /admin/draft /admin/player-links] e.g. <nav class="section" aria-label="Hall of Fame pages" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+axe-experimental:label-content-name-mismatch: 1 on 1 [/admin/settings] e.g. <span role="button" tabindex="0" aria-label="Reorder Statistics strip. Position 1 of 4." title="Drag, or press ↑ / ↓, to reorder" draggable="true" style="cursor
+axe-experimental:td-has-header: 1 on 1 [/admin] e.g. <table>
+field-unlabelled: 1 on 1 [/admin/settings] e.g. div.admin-section-body>div>div>input  placeholder="S▍" title=""
+heading-skip: 2 on 2 [/admin/brownlow/2026/1 /admin/audit/entity/hall_of_fame/294] e.g. div.admin-main>section#match-16839.section>div>h3 h1 "2026 — Round 1" -> h3 "Sydney v Carlton"
+landmark-same-name: 8 on 8 [/admin/awards/hall-of-fame /admin/awards/honour-teams /admin/awards/winners /admin/coaches /admin/draft /admin/player-links] e.g.  navigation "Hall of Fame pages" div.container>div.admin-shell>div.admin-main>nav.section
+table-name-only-on-region: 28 on 15 [/admin /admin/app-health /admin/audit /admin/current-season /admin/db-health /admin/operations] e.g. section.section>details.table-details>div.table-wrap>table Recent activity
+table-no-row-header: 22 on 15 [/admin/admins /admin/app-health /admin/audit /admin/brownlow /admin/data-editor /admin/db-health] e.g. div.admin-main>details.table-details>div.table-wrap>table 
+table-no-th: 1 on 1 [/admin] e.g. section.section>details.table-details>div.table-wrap>table 
+table-unnamed: 22 on 16 [/admin/access /admin/admins /admin/brownlow /admin/current-season /admin/data-editor /admin/db-health] e.g. details.table-details>div.table-wrap>div.table-wrap>table Label↕,Used↕,Expires↓,State↕,Actions
+th-empty: 1 on 1 [/admin/player-links] e.g. table>thead>tr>th col 0

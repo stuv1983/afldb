@@ -110,3 +110,35 @@ Not reached, so **not checked**: AFLW player, club, match and season pages (the 
 - With the text spacing of SC 1.4.12 applied, the club list box on `/match-search` (a browser-drawn multiple select) becomes narrower than its
   longest names on three designs. Recorded, not changed: whether a name is cut there was not looked at by a person.
 - Stats Desk, Footy Record and Club Archive have client-side sort headings only on some tables; the rest are not sortable by design.
+
+## 5. Results on the final code (`2d8011e1`; later commits on the branch are records only)
+
+All on streamanator unless said, four isolated production builds, each `rc=0`. Text output in `results/`.
+
+| Check | Result | Exit |
+|---|---|---|
+| Full DB-free suite (`npm run test:unit`, Node 22) | 15,190 passed, 0 failed, 25 skipped; 220 files passed, 1 skipped | 0 |
+| `npm run typecheck`; `npm run lint:gate` | clean; clean | 0; 0 |
+| axe and accessibility-tree sweep, Chromium: 45 public pages in four designs, 56 admin pages (Classic), 390 and 1440 px, light and dark (20 sweeps, 944 page checks) | 0 WCAG A/AA violations. Base build: the violations in section 3 | 0 |
+| Page width at 640 and 320 px, every page above | 0 pages scroll sideways | 0 |
+| Forced colours (emulated), 390 px | 2,390 Tab stops, all with an outline | 0 |
+| Interaction, Chromium | Sort headings 107 of 107 (Classic), 9 of 9 in each other design; menus and disclosures all open, close on Escape and give focus back; dialogs 3 of 3 public, 5 of 5 with admin | 0 |
+| Retail Firefox 162.0.2, Windows, first fix build (`05dba7ff`): 15 public pages per design and 9 admin pages | Zoom layouts 24 of 24 without sideways scroll; tables 5 of 5 scroll by keyboard; consent 4 of 4; sort 42 of 42 (Classic), 12 of 12 each other design; reduced motion: Classic dialogs 3 of 3. The only colour failure was G6 | 0 |
+| Retail Firefox 162.0.2, final code: 7 public pages per design at 320, 390, 1440 px, and the declared states | No text, edge, focus or width failure; declared states as in section 3 | 0 |
+
+**First run of the suite, on `6f66eb8b`: exit 1, 22 failed.** 20 failed because the checkout lacked the git-ignored source snapshots
+(then staged; `test:preflight` READY). One was a 30 s timeout under load (`db-test-rebuild`); it passed in the full rerun, and a run
+of that file alone was stopped before it finished. One was caused by this branch: the parity spec found the
+season Brownlow table by its empty third heading, now named "Status"; the spec was updated and still requires the same values.
+
+**Superseded expectations (recorded in the tests):** that heading; the `/admin/content` field id; two source contracts that now allow the
+added attributes. The 11 new unit cases, and the one updated `/admin/content` case, fail on the base code (12 failed, 531 passed).
+
+Status and alert roles, and the upload error colour, are checked in source by the tests; no form was submitted in a browser.
+
+## 6. Captures (`shots/`, retail Firefox except G5, which is Chromium; before on the left of each pair)
+
+`G1-G3-classic-390-*`, `G4-classic-390-*` (before and after), `G1-G4-classic-1440-*-after`, `G5-G7-320-before-after`,
+`G6-G4b-stats-desk-390-` and `-1440-before-after`. Each image was looked at. They show public player names and a synthetic
+administrator only. The 1440 px G4c state was measured, not kept as an image. VISUAL: UNVERIFIED for the upload error (G3b), the unnamed
+sort arrow's absence (G4d) and the focused admin tables (G4e).
