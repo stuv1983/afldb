@@ -280,7 +280,7 @@ for (const mode of ['light', 'dark'] as const) {
         await page.evaluate((t) => { document.documentElement.dataset.siteTheme = t; }, siteTheme);
         for (const width of [390, 1440]) {
           await page.setViewportSize({ width, height: 900 });
-          const more = page.locator('.tab-bar button:visible').first();
+          const more = page.locator('.tab-bar .tab-more:visible').first();
           const states = path === '/' && await more.count() ? ['page', 'phone menu'] : ['page'];
           for (const state of states) {
             if (state === 'phone menu') await more.click();
