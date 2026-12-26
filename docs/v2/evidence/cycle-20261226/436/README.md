@@ -170,15 +170,25 @@ Load average per item: P 5.7 (up to 11.2), T 6.5 (up to 14.3), from other jobs o
 - **Cause (H3).** The rebuild inserts names through a live GIN trigram index, whose entries first wait in a pending list. While 430 pages are pending the
   planner prices that index above a full read of `players`, and picks the full read per name. `ANALYZE` does not merge the list; `VACUUM` does.
   In blocks 2 to 5 the copy was taken before autovacuum had reached `players`; in block 1 autovacuum had been there, and TA matched as fast as TC.
-- Three player-matching tests failed in TA0 and TA in 4 of 5 blocks, and a fourth in TA only, 4 of 5. None of the four failed in TC in any block. TC's two
-  failures are 5 s timeouts of other tests (one each, block 1 and block 5) that also occur in the other arms.
+- Three player-matching tests that only read ("recalls the true player for confirmed links", "raises no contradiction" twice) failed on the 5 s limit in
+  TA0 and TA in 4 of 5 blocks, never in block 1, and never in TC. The conclusion rests on these three and on the plans.
+- The other failures do not follow the arms cleanly and are not used. Some `release-gates` and `club-comparison` statements sit near the 5 s limit and
+  exceed it under disk load, in TC too (one each in blocks 1 and 5). "matches across punctuation" also **writes** to `players`; it failed in TA in 4 of
+  5 blocks, but not in TA0, which has the same index state, and once in TC in W1: cause not established. "leaves the remaining players honestly without a date"
+  (not a timeout) failed only in copies where that writing test had timed out before it; likely its seeded player was left behind, not proven.
 - **H4 holds only for an untouched copy.** A raw copy was never visited by autovacuum in 5 minutes (5 of 5 blocks), pending list intact. A copy that ran its own
   `ANALYZE` was visited in 4 of 5 blocks, and the list was merged: `ANALYZE` reports dead rows, which puts `players` over the vacuum threshold. So the
   recipe's base repairs itself shortly after its `ANALYZE` if autovacuum is on, but clones taken from it before that do not.
 - The importers' own `ANALYZE` has no effect: they run as `afldb_import`, and PostgreSQL answers `permission denied to analyze "players", skipping it`
   (checked on a disposable database). Autovacuum did all of the statistics seen at the end of a rebuild.
 
-### 3.3 The contested point (A7)
+### 3.3 Worst case, W1 (exploratory, one rebuild with autovacuum off, outside the rule)
+
+The rebuild took 818 s and passed its 91 checks. No table had statistics at the end. Batch of 24 names, warm: TA0 1,764 ms, TA 804 ms, TC 78 ms. Failed tests of 186:
+TA0 7, TA 5, TC 4. The three matching tests failed in TA0 and TA and passed in TC; TC's four are those described above. The step took 7.7 s
+(12.1 MB WAL). Table: [results/w.md](results/w.md).
+
+### 3.4 The contested point (A7)
 
 Literally applied, the registered rule finds PD worse than PB on one item: `compare.averages`, cold, timed out in 2 of 7 blocks in PD and in none in PB. R10 repeated the
 cold pass 10 times per arm: PB 98 ms (91 to 272), PD 98 ms (91 to 311), no timeouts, no round with a factor of 2. **Not confirmed.** In R10 PC was
@@ -190,7 +200,7 @@ take the literal result in section 4.
 | Question | Criteria | Result |
 |---|---|---|
 | Restored copy | (1) met: name matching, and restore + step + validation at least 10 % shorter in 6 of 7 blocks. (2) met: no regression of PB or PC against PA. (3) autovacuum over 15 minutes: no (34 s at most). PD worse than the step: literally **yes** (one cold item), after A6 and R10 **no** | **Not justified as a requirement.** Literal reading without A6/A7: justified, as `ANALYZE` |
-| Test base | A test fails in TA and passes in every TC block: met (the four matching tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
+| Test base | A test fails in TA and passes in every TC block: met (the three matching tests). Material improvement: met (name matching, 4 of 5 blocks, 750 ms). No regression. Step at most 10 % of the rebuild: met (0.3 % median, 4.4 % at most) | **Justified** |
 | Which step, test base | `VACUUM (ANALYZE)` is materially better than `ANALYZE`; `ANALYZE` alone does not cure the fault | **`VACUUM (ANALYZE)`** |
 
 **Overall: justified for test bases only.** Change made: the test-base recipe in `docs/testing.md` (`VACUUM (ANALYZE)` instead of `ANALYZE`). Nothing about production was changed; see

@@ -180,7 +180,7 @@
 6 {'PA': {'load': 386.3, 'step': 0.0, 'wait': 0, 'val': 113.8, 'total': 500.1}, 'PB': {'load': 386.3, 'step': 4.3, 'wait': 0, 'val': 60.7, 'total': 451.2}, 'PC': {'load': 386.3, 'step': 88.6, 'wait': 0, 'val': 63.8, 'total': 538.7}, 'PD': {'load': 237.9, 'step': 0.0, 'wait': 34.1, 'val': 31.2, 'total': 303.2}}
 7 {'PA': {'load': 25.6, 'step': 0.0, 'wait': 0, 'val': 122.1, 'total': 147.7}, 'PB': {'load': 25.6, 'step': 3.8, 'wait': 0, 'val': 26.2, 'total': 55.6}, 'PC': {'load': 25.6, 'step': 37.1, 'wait': 0, 'val': 25.3, 'total': 87.9}, 'PD': {'load': 63.3, 'step': 0.0, 'wait': 19.1, 'val': 25.9, 'total': 108.4}}
 8 {'PA': {'load': 50.6, 'step': 0.0, 'wait': 0, 'val': 104.9, 'total': 155.6}, 'PB': {'load': 50.6, 'step': 3.7, 'wait': 0, 'val': 25.6, 'total': 79.9}, 'PC': {'load': 50.6, 'step': 4.1, 'wait': 0, 'val': 25.5, 'total': 80.2}, 'PD': {'load': 27.4, 'step': 0.0, 'wait': 14.1, 'val': 40.1, 'total': 81.7}}
-PB: total >= 10 % shorter than PA in 6 of 7; saving % [22.0, 14.3, 48.9, 50.0, 9.8, 62.3, 48.6] ; step+wait+validation only: median 67 %
-PC: total >= 10 % shorter than PA in 6 of 7; saving % [43.6, 25.5, 53.1, 56.9, -7.7, 40.5, 48.4] ; step+wait+validation only: median 75 %
-PD: total >= 10 % shorter than PA in 6 of 7; saving % [67.3, 64.6, 36.5, -119.9, 39.4, 26.6, 47.5] ; step+wait+validation only: median 48 %
+PB: total >= 10 % shorter than PA in 6 of 7; saving % [22.0, 14.3, 48.9, 50.0, 9.8, 62.3, 48.6]; step+wait+validation only: median 67 %
+PC: total >= 10 % shorter than PA in 6 of 7; saving % [43.6, 25.5, 53.1, 56.9, -7.7, 40.5, 48.4]; step+wait+validation only: median 75 %
+PD: total >= 10 % shorter than PA in 6 of 7; saving % [67.3, 64.6, 36.5, -119.9, 39.4, 26.6, 47.5]; step+wait+validation only: median 48 %
 ```

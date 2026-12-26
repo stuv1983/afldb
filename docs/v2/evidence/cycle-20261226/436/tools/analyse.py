@@ -95,5 +95,5 @@ for a in ["template-at-end", *arms, "TE", "raw-after-wait"]:
     if not r: continue
     g = lambda k: rng([e[k] for e in r])
     print(f"- {a}: size {rng([e['bytes']/1e6 for e in r])} MB; non-empty tables with statistics {g('nonempty_with_stats')} of {g('nonempty')}; reltuples unknown {g('reltuples_unknown')}; "
-          f"relallvisible/relpages {rng([100*e['relallvisible']/e['relpages'] for e in r])} %; last_analyze {g('last_analyze')}, last_autoanalyze {g('last_autoanalyze')}, last_vacuum {g('last_vacuum')}, last_autovacuum {g('last_autovacuum')}; "
+          f"relallvisible/relpages {rng([100*e['relallvisible']/max(e['relpages'], 1) for e in r])} %; last_analyze {g('last_analyze')}, last_autoanalyze {g('last_autoanalyze')}, last_vacuum {g('last_vacuum')}, last_autovacuum {g('last_autovacuum')}; "
           f"GIN pending {sorted({(x['relname'], x['pending_pages']) for e in r for x in e['ginPending']})}")
