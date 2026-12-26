@@ -151,6 +151,10 @@ must not be deletable by the host it protects.
 | B. Object storage (for example DigitalOcean Spaces) | push from production with a write-only key; client-side encryption (`gpg` is installed; `rclone`/`age` are not) | independent failure domain, no home-network dependency; adds a vendor, a key on production, and an encryption key to look after |
 | C. Mounted volume via `AFLDB_OFFHOST_DEST` | the wrapper copies, re-hashes, lists and prunes into a mounted directory (`AFLDB_OFFHOST_REQUIRE_MOUNT=1` refuses an unmounted path) | simplest; a block volume attached to the same droplet does **not** survive droplet loss unless it is detached and re-attachable elsewhere |
 
+An external disk on streamanator is assessed in
+[ARCHITECTURE.md](v2/evidence/cycle-20261227/backup/ARCHITECTURE.md) (27 Dec 2026): one disk adds history and a second copy, and does not
+qualify streamanator as the ISSUE-351 release endpoint.
+
 **Recommendation: A**, with C as a convenience copy. Retention: 14 local, 30 off-host (newest by name), plus the owner's
 per-operation dumps kept as before. Copies are encrypted at rest by the destination's disk encryption or, for B, by
 `gpg` before upload; this repository does not choose the key. Rehearsed on a local stand-in (copy, re-hash, prune,
