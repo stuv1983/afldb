@@ -21,7 +21,11 @@ import { expect, test, type CDPSession, type Locator, type Page } from '@playwri
 
 const SITE_THEMES = ['classic', 'modern', 'editorial', 'data-dense', 'minimal'] as const;
 const WIDTHS = [390, 834, 1440] as const;
-const PAGES = ['/', '/search', '/players', '/players/compare', '/aflw', '/admin/login'] as const;
+const PAGES = ['/', '/search', '/players', '/players/compare', '/match-search', '/aflw', '/admin/login'] as const;
+/** The kinds of field the signed-in staff pages add. Those pages need an account, so their markup is put on the sign-in page. */
+const STAFF_FIELDS = `<div id="staff-fields"><form class="search-form"><input type="search" aria-label="Staff search" placeholder="Player name"></form>
+  <div class="audit-filters"><div class="filter-grid"><div><input type="date" aria-label="From"></div><div><select aria-label="Kind"><option>Any</option></select></div></div></div>
+  <textarea aria-label="Note" placeholder="Reason"></textarea><div style="background: var(--bg-raised)"><input type="number" aria-label="Round" placeholder="Round"></div></div>`;
 const FIELDS = 'input:not([type=hidden], [type=checkbox], [type=radio], [type=submit], [type=button], [type=file]), select, textarea';
 const EVIDENCE = process.env.AFLDB_A11Y_EVIDENCE_DIR;
 
@@ -127,13 +131,17 @@ type Kit = Record<'text' | 'placeholder' | 'caret' | 'edge' | 'ring', (el: Eleme
 type Measure = Exclude<keyof Kit, 'pixels'>;
 const read = (field: Locator, what: Measure): Promise<Reading> => field.evaluate((el, name) => (window as unknown as { kit: Kit }).kit[name](el), what);
 
-/** The first letters of a field's text, from the middle of the line, so that only glyphs and what is behind them are in the clip. */
+/** The first letters of a field's text, from the middle of their line, so that only glyphs and what is behind them are in the clip. */
 async function readPixels(page: Page, field: Locator): Promise<Reading> {
   const clip = await field.evaluate((el) => {
     const s = getComputedStyle(el);
     const b = el.getBoundingClientRect();
     const size = parseFloat(s.fontSize);
-    return { x: b.x + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft) + 1, y: b.y + b.height / 2 - size * 0.3, width: size * 3, height: size * 0.6 };
+    // one line sits in the middle of an input and at the top of a text area
+    const middle = el instanceof HTMLTextAreaElement
+      ? parseFloat(s.borderTopWidth) + parseFloat(s.paddingTop) + (parseFloat(s.lineHeight) || size * 1.2) / 2
+      : b.height / 2;
+    return { x: b.x + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft) + 1, y: b.y + middle - size * 0.3, width: size * 3, height: size * 0.6 };
   });
   const png = (await page.screenshot({ clip, caret: 'hide', animations: 'disabled' })).toString('base64');
   return page.evaluate((data) => (window as unknown as { kit: Kit }).kit.pixels(data), png);
@@ -158,6 +166,8 @@ async function open(page: Page, path: string, mode: 'light' | 'dark', baseURL: s
   expect(response?.status(), path).toBe(200);
   await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
   await page.evaluate(installKit);
+  if (path === '/admin/login') await page.locator('main').evaluate((el, html) => el.insertAdjacentHTML('beforeend', html), STAFF_FIELDS);
+  await page.locator('main').evaluate((el) => el.querySelectorAll('details').forEach((d) => { d.open = true; }));
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
 }
 
@@ -263,7 +273,7 @@ for (const mode of ['light', 'dark'] as const) {
         mkdirSync(EVIDENCE, { recursive: true });
         writeFileSync(join(EVIDENCE, `${served}-${path.replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'home'}-${mode}.json`), `${JSON.stringify(rows)}\n`);
       }
-      if (path !== '/admin/login') expect(searchFields, `search fields measured on ${path}`).toBeGreaterThan(0);
+      if (path !== '/match-search') expect(searchFields, `search fields measured on ${path}`).toBeGreaterThan(0);
       expect(rows.length).toBeGreaterThan(50);
       const low = rows.filter((r) => r.ratio < r.min);
       expect(low.map((r) => `${r.where} ${r.what}: ${r.ratio} < ${r.min} (${r.colours})`), `${served}: below the minimum`).toEqual([]);
