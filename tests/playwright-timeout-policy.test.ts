@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { verifyClaim } from '@/lib/auth/tokens';
 import { SITE_DESIGNS } from '@/lib/site-design-names';
 
+import { designWitness, servingDesignOf } from '../deploy/release.mjs';
 import a11yConfig, { a11yBaseURL } from '../playwright.a11y.config';
 import adminNavConfig from '../playwright.admin-nav.config';
 import ordinaryConfig from '../playwright.config';
@@ -362,12 +363,21 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
 
   it('reads the design from the page, refusing an ambiguous page and any design but the one asked for', () => {
     for (const design of ALL_DESIGNS) {
+      // The same answers as the release tool's witness, which Playwright cannot import.
+      const response = { status: 200, type: 'text/html', body: page(design) };
+      expect(servingDesignOf(response).design).toBe(design);
       expect(witnessDesign(page(design), null, '/')).toBe(design);
-      expect(witnessDesign(page(design), design, '/')).toBe(design);
-      for (const other of ALL_DESIGNS) if (other !== design) expect(() => witnessDesign(page(design), other, '/')).toThrow(/does not render the/);
+      for (const asked of ALL_DESIGNS) {
+        expect(designWitness(response, { expect: asked }).ok).toBe(asked === design);
+        if (asked === design) expect(witnessDesign(page(design), asked, '/')).toBe(design);
+        else expect(() => witnessDesign(page(design), asked, '/')).toThrow(`renders the ${design} design, not ${asked}`);
+      }
     }
-    expect(() => witnessDesign('<html></html>', null, '/')).toThrow(/Cannot tell which site design/);
-    expect(() => witnessDesign('<div data-site-design="retro"></div>', null, '/')).toThrow(/unknown data-site-design/);
+    for (const body of ['<html></html>', '<div data-site-design="retro"></div>', '<html data-site-layout="full"></html>', '<b class="site-header"></b>']) {
+      expect(servingDesignOf({ status: 200, type: 'text/html', body }).design).toBeNull();
+      expect(() => witnessDesign(body, null, '/')).toThrow(/Cannot tell which site design/);
+    }
+    expect(() => witnessDesign(page('stats-desk') + page('footy-record'), null, '/')).toThrow(/"stats-desk", "footy-record"/);
     expect(parseDesign(undefined)).toBeNull();
     expect(parseDesign('stats-desk')).toBe('stats-desk');
     expect(() => parseDesign('Classic')).toThrow(/AFLDB_E2E_DESIGN must be one of/);

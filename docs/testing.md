@@ -540,6 +540,38 @@ IR run $APP -- bash -c "cd $W/app && AFLDB_E2E_BASE_URL=http://127.0.0.1:$PORT n
 Global setup prints the resolved fixtures (`[e2e] lane seeded …`). Without `AFLDB_E2E_BASE_URL` the config starts
 `.next/standalone/server.js` on 127.0.0.1:3100 itself (the runner's environment must then carry the server's too).
 
+### The four site designs (`npm run test:e2e:designs`)
+
+The site design is a build input, so `npm run test:e2e` tests whichever design was built. To test all four, run this one
+command from the build clone, on the same kind of disposable copy as above. It applies the E2E seed; then, for each
+design, builds with `AFLDB_SITE_DESIGN`, serves that build on loopback, runs the seeded suite and stops its own server. It
+replaces the clone's `.next`, so never run it in a clone that serves something.
+
+```bash
+IR create-db $APP --template afldb_v2_<label>base_test
+IR run $APP -- bash -c "cd $W/app && npm run test:e2e:designs -- --with-a11y"
+```
+
+| Option | Meaning |
+|---|---|
+| `--with-a11y` | also run `playwright.a11y.config.ts` (section 11) on each design; needs Firefox |
+| `--designs a,b` | only these designs. Exits 3 when they pass: a partial run is never the four-design result |
+| `--port N` | loopback port (default 3130); refused when in use |
+| `--out DIR` | logs, one JSON report per design and `summary.json` (default `test-results/e2e-designs`, git-ignored) |
+
+It exits 0 only when all four designs were executed and are clean. It exits 1 when, in any design: a test fails or is
+flaky; a test is skipped other than the three below; the build, the server or Playwright does not run; the set of tests
+differs from the other designs; or the rendered design is not the one asked for. Exit 2 is a usage error or a refused target.
+
+**Which design was rendered** is proved four times, from the markers the release tool's `designWitness` uses: the build
+record; `/` before and after the suite; global setup, which refuses a server
+whose design is not `AFLDB_E2E_DESIGN`; and an automatic fixture that checks the last page of every test.
+
+**Writing a journey.** One test runs in every design. State the behaviour in the spec and take whatever a design places or
+names differently from the `site` fixture (`tests/e2e/support/design.ts`), which holds each design's literal expectation
+(its nav labels in order, its notice, its not-recorded mark). Never skip a design. Where a behaviour does not exist in one,
+say why in the spec and assert what its reader gets instead (see the coaches index journey).
+
 **DEV smoke (read-only).** On the DEV host against the service's loopback port, or from the workstation through an SSH
 tunnel. `AFLDB_E2E_BETA_ENV_FILE` names an env file holding `AFLDB_SESSION_SECRET` (and `AFLDB_BETA_EPOCH`); global
 setup reads it in-process and mints a 4-hour beta claim into `.playwright/e2e-state/dev-smoke.json` (0600, git-ignored).
@@ -579,6 +611,12 @@ over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-43
 needs a populated database and `npx playwright install firefox`. A badly overloaded host can fail it falsely: the whole test
 takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
 
+- **Suggestion outline:** `tests/a11y/suggestion-outline.spec.ts` (both widths) checks what axe cannot see: the search
+  suggestion chosen with the arrow keys has a solid 2px outline of at least 3:1, light and dark, with reduced motion on. It
+  reads the style through `settledOutline` (`tests/a11y/support/settled.ts`): no unfinished animation and two identical
+  frames in a row, or it throws after 3 s. The reduced-motion rule shortens transitions to 0.01 ms, so the first frame still
+  has the old value; use the helper, never a delay, for any style read after a state change. Three controls in the
+  spec prove it fails on a low-contrast outline and on one that never settles.
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
   `.next/standalone/server.js` on 127.0.0.1:3100.

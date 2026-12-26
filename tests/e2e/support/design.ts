@@ -1,6 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
 
-import { designWitness, servingDesignOf } from '../../../deploy/release.mjs';
 import { SITE_DESIGNS, type SiteDesign } from '../../../src/lib/site-design-names';
 
 /**
@@ -11,8 +10,7 @@ import { SITE_DESIGNS, type SiteDesign } from '../../../src/lib/site-design-name
  * from src/lib/site-nav-model.ts, so a relabelled, reordered or dropped destination fails here. The Classic values are
  * the selectors the suite used before it knew other designs.
  *
- * The design under test is what the server RENDERS (global-setup.ts reads it from `/` with the release tool's own
- * witness), never an assumption; `AFLDB_E2E_DESIGN` only states what it must be.
+ * The design under test is what the server RENDERS (global-setup.ts reads it from `/`), never an assumption; `AFLDB_E2E_DESIGN` only states what it must be.
  */
 
 export type { SiteDesign };
@@ -27,20 +25,26 @@ export function parseDesign(raw: string | undefined): SiteDesign | null {
   return value as SiteDesign;
 }
 
+const DESIGN_MARKER = /data-site-design="([^"]*)"/g;
+const CLASSIC_HTML_MARKER = /<html\b[^>]*\sdata-site-layout=/;
+const CLASSIC_HEADER_MARKER = /class="(?:[^"]*\s)?site-header(?:\s[^"]*)?"/;
+
 /**
  * The design a page was rendered in, from its HTML; throws when the markers are missing or ambiguous, or when it is
- * not `expected`. The markers are deploy/release.mjs's: `data-site-design="<x>"` for a design, `data-site-layout` plus
- * the Classic masthead and no design marker for Classic.
+ * not `expected`. A design is witnessed by `data-site-design="<x>"`; Classic by `data-site-layout` on <html> and the
+ * Classic masthead with no design marker. These are the rules of `designWitness` in deploy/release.mjs, which
+ * Playwright cannot load (it compiles imports to CommonJS); tests/playwright-timeout-policy.test.ts holds the two to
+ * the same answers.
  */
 export function witnessDesign(html: string, expected: SiteDesign | null, where: string): SiteDesign {
-  const response = { status: 200, type: 'text/html', body: html };
-  const { design, why } = servingDesignOf(response) as { design: SiteDesign | null; why: string | null };
-  if (!design) throw new Error(`Cannot tell which site design ${where} renders: ${why}.`);
-  if (expected) {
-    const { ok, problems } = designWitness(response, { expect: expected }) as { ok: boolean; problems: string[] };
-    if (!ok) throw new Error(`${where} does not render the ${expected} design: ${problems.join('; ')}.`);
+  const marked = [...new Set([...html.matchAll(DESIGN_MARKER)].map((m) => m[1]))];
+  const classic = CLASSIC_HTML_MARKER.test(html) && CLASSIC_HEADER_MARKER.test(html);
+  const found = marked.length === 0 && classic ? 'classic' : marked[0];
+  if (marked.length > 1 || marked[0] === 'classic' || !found || !(E2E_DESIGNS as readonly string[]).includes(found)) {
+    throw new Error(`Cannot tell which site design ${where} renders: ${marked.length ? `data-site-design ${marked.map((m) => `"${m}"`).join(', ')}` : 'no design marker and no Classic masthead'}.`);
   }
-  return design;
+  if (expected && found !== expected) throw new Error(`${where} renders the ${found} design, not ${expected}.`);
+  return found as SiteDesign;
 }
 
 /** The nine AFL sections, by the name Classic gives them. A design may show another word (`SECTION_LABELS`). */
@@ -160,7 +164,7 @@ const DESIGNS: Record<SiteDesign, DesignFacts> = {
     sectionLabels: { Players: 'People', Venues: 'Grounds', Draft: 'Drafts' },
     intro: 'header .ds-ca-lede',
     notice: '.ds-ca-notice',
-    resultNote: '.ds-ca-lede-small',
+    resultNote: '#results .ds-ca-lede-small.ds-ca-line',
     emptyPanel: '.ds-ca-empty',
     figure: '[data-ds-table="career"] dl > div',
     figureValue: 'dd[data-ds-col]',
