@@ -689,7 +689,7 @@ async function cleanup(): Promise<void> {
   // separate statement to keep in sync.
   const matchKeys = [
     ...allMatchKeys(), KEEPALIVE_MATCH_KEY,
-    haMatchKeyFor(HA_INSERT_ID), haMatchKeyFor(HA_CORRECTION_ID),
+    haMatchKeyFor(HA_INSERT_ID), haMatchKeyFor(HA_CORRECTION_ID), haMatchKeyFor(CASE_IDS.issue332Clean),
     identityCorrectedMatchKey(),
     // I244-F030: the seeded canonical fixtures (exact keys only — never a season-wide delete).
     ...f030SeedKeys(),
@@ -4591,8 +4591,9 @@ const I235_LIFECYCLE_PROVIDER = s6ProviderId(1);
  */
 function issue235LifecycleSource(
   providerMatchId: string = CASE_IDS.issue235Lifecycle, providerPlayerId: string = I235_LIFECYCLE_PROVIDER,
+  mutate?: Parameters<typeof unitSourceFor>[1],
 ): AflApiSettleUnitSource {
-  const text = JSON.stringify(unitSourceFor(providerMatchId));
+  const text = JSON.stringify(unitSourceFor(providerMatchId, mutate));
   const quoted = `"${UNBRIDGED_PROVIDER_PLAYER_ID}"`;
   if (!text.includes(quoted)) {
     throw new Error(`The fixture no longer names ${UNBRIDGED_PROVIDER_PLAYER_ID}; the ISSUE-235 lifecycle cannot rename it.`);
@@ -4850,7 +4851,7 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     return runSettleAflApi(sql, {
       bundle: {
         ...bundle,
-        snapshotLabel: `issue332-integration-${matchIds.join('-')}`,
+        snapshotLabel: `issue228-integration-issue332-${matchIds.join('-')}`,
         seasonFeed: {
           ...bundle.seasonFeed, providerMatchIds: matchIds, statusCounts: { CONCLUDED: matchIds.length },
           numEntries: matchIds.length, complete: true, gaps: [],
@@ -4862,8 +4863,8 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
   /** The scheduled wrapper's own flags. */
   const I332_SCHEDULED = { autoApply: true, requireCompleteSource: true };
 
-  async function i332Match(matchId: string): Promise<{ id: number } | undefined> {
-    const [row] = await sql<{ id: number }[]>`SELECT id FROM matches WHERE match_key = ${matchKeyFor(matchId)}`;
+  async function i332Match(matchKey: string): Promise<{ id: number } | undefined> {
+    const [row] = await sql<{ id: number }[]>`SELECT id FROM matches WHERE match_key = ${matchKey}`;
     return row;
   }
 
@@ -4929,11 +4930,11 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     const proposals = autoApply ? [] : ['new match_period_scores', 'new matches'];
     expect(await i332PendingProposals(matchId)).toEqual(proposals);
     if (autoApply) {
-      expect(await i332Match(matchId)).toBeDefined(); // published, without the debutant's row
+      expect(await i332Match(matchKeyFor(matchId))).toBeDefined(); // published, without the debutant's row
     } else {
       expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
       expect(attended.counters.derivedRecomputeRuns).toBe(0);
-      expect(await i332Match(matchId)).toBeUndefined();
+      expect(await i332Match(matchKeyFor(matchId))).toBeUndefined();
     }
     expect((await observe()).verdict).toBe('FAILED_PROCESSING');
     const form = await renderS6Form(provider);
@@ -4947,7 +4948,7 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     expect(resumed.counters.unresolvedIdentityPlayer).toBe(0);
     const [debutantRow] = await sql<{ n: number }[]>`
       SELECT count(*)::int AS n FROM player_match_stats
-       WHERE match_id = ${(await i332Match(matchId))!.id} AND player_id = ${debutant.id}`;
+       WHERE match_id = ${(await i332Match(matchKeyFor(matchId)))!.id} AND player_id = ${debutant.id}`;
     expect(debutantRow.n).toBe(1);
     const report = await observe();
     expect(report.reasons.join('; ')).toContain('1 of 1 CONCLUDED');
@@ -4958,23 +4959,54 @@ describe('AFLDB-ISSUE-235 S6 (I2–I7, I6b–I6d): human afl_api adjudication ag
     expect(await i332PendingProposals(matchId)).toEqual(proposals);
   }, 300_000);
 
-  it('ISSUE-332 — the refusal covers the snapshot, not the season: a match settled earlier stays, and a clean match settles in a strict run whose snapshot leaves the debutant out', async () => {
+  it('ISSUE-332 — the refusal covers the snapshot, not the season: a match settled earlier stays, a clean match settles in a strict run without the debutant\'s match, and a review-first run proposes every settled player row', async () => {
+    const provider = I235_LIFECYCLE_PROVIDER;
+    const debutant = await seedS6Player(sql, refs, { key: 1, givenName: 'Test', surname: 'Forward' });
     const known = await humanLinked(2);
-    const clean = { [CASE_IDS.issue332Clean]: issue235LifecycleSource(CASE_IDS.issue332Clean, known.provider) };
-    const both = { ...clean, [CASE_IDS.issue332Debutant]: issue235LifecycleSource(CASE_IDS.issue332Debutant) };
+    const debutantId = CASE_IDS.issue332Debutant;
+    const cleanId = CASE_IDS.issue332Clean;
+    // Another round as well as another date: two finals between the same clubs would trip the
+    // duplicate-fixture guard (I244-F030), which refuses the night whether or not anyone is a debutant.
+    const clean = { [cleanId]: issue235LifecycleSource(cleanId, known.provider, toHomeAndAwayRound) };
+    const both = { ...clean, [debutantId]: issue235LifecycleSource(debutantId) };
+    const cleanMatch = () => i332Match(haMatchKeyFor(cleanId));
+    const debutantMatch = () => i332Match(matchKeyFor(debutantId));
+    const refusedForTheDebutantOnly = async () => {
+      const refused = await i332Settle(both, I332_SCHEDULED);
+      expect(refused).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
+      expect(refused.counters).toMatchObject({ unresolvedIdentityPlayer: 1, unresolvedIdentityMatch: 0, buildFailures: 0 });
+    };
 
-    expect(await i332Settle(both, I332_SCHEDULED)).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
-    expect(await i332Match(CASE_IDS.issue332Clean)).toBeUndefined();
+    await refusedForTheDebutantOnly();
+    expect(await cleanMatch()).toBeUndefined();
 
     const cleanOnly = await i332Settle(clean, I332_SCHEDULED);
     expect(cleanOnly.sourceCompleteness?.status).toBe('complete');
     expect(cleanOnly.applied).toBe(true);
-    const settled = await i332Match(CASE_IDS.issue332Clean);
+    const settled = await cleanMatch();
     expect(settled).toBeDefined();
 
-    expect(await i332Settle(both, I332_SCHEDULED)).toMatchObject({ applied: false, rollbackReason: 'require_complete_source' });
-    expect(await i332Match(CASE_IDS.issue332Clean)).toEqual(settled);
-    expect(await i332Match(CASE_IDS.issue332Debutant)).toBeUndefined();
+    await refusedForTheDebutantOnly();
+    expect(await cleanMatch()).toEqual(settled);
+    expect(await debutantMatch()).toBeUndefined();
+
+    // The review-first run's cost: every player row of the settled, unchanged match differs from the proposal
+    // in `career_game_no` (never sourced, recompute-owned), so each is proposed. A repeat refreshes them.
+    for (const run of [1, 2]) {
+      const attended = await i332Settle(both, { autoApply: false, requireCompleteSource: false });
+      expect(attended.applied, `run ${run}`).toBe(true);
+      expect(attended.counters.canonicalRowsInserted + attended.counters.canonicalRowsUpdated).toBe(0);
+      expect(await i332PendingProposals(cleanId)).toEqual(['corrected player_match_stats', 'corrected player_match_stats']);
+    }
+
+    // The control: with the debutant linked and nothing else changed, the same snapshot settles whole.
+    const form = await renderS6Form(provider);
+    expect(await link(provider, debutant.id, form.linkFingerprint)).toEqual({ ok: true });
+    const whole = await i332Settle(both, I332_SCHEDULED);
+    expect(whole.applied).toBe(true);
+    expect(whole.counters).toMatchObject({ unresolvedIdentityPlayer: 0, unresolvedIdentityMatch: 0 });
+    expect(await cleanMatch()).toEqual(settled);
+    expect(await debutantMatch()).toBeDefined();
   }, 300_000);
 
   it('I2 (D8 audit shape) — the linked and revoked audit rows store evidence and previous_state as jsonb OBJECTS, not JSON text', async () => {
