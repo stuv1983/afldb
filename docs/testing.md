@@ -595,3 +595,15 @@ The token pairs behind it are computed without a browser in `tests/site-design.t
 ```bash
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
 ```
+
+## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
+
+`tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
+`[real]` or `[simulated]`. The destinations are directories on filesystems in memory, so nothing here is evidence about a physical disk.
+Three more harnesses are run by hand after a change to `tools/maintenance/archive/`:
+
+```bash
+python3 tests/archive/pg_harness.py                 # real pg_dump and restores, a throwaway cluster on a unix socket
+python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
+python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
+```
