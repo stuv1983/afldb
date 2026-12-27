@@ -358,9 +358,9 @@ tests; lower one only in a reviewed change that removes them.
 
 | Profile | Database | Files / floor |
 |---|---|---|
-| `tier-p` (full data) | per-file copies of the tier P overlay | 98 / 3,971 |
-| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 98 / 3,968 |
-| `schema-only` | freshly migrated, no reference rows: Coleman publication | 1 / 28 |
+| `tier-p` (full data) | per-file copies of the tier P overlay | 98 / 3,973 |
+| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 98 / 3,970 |
+| `schema-only` | freshly migrated, no reference rows: Coleman publication, discrepancy decisions under interruption | 2 / 62 |
 | `od5`, `brownlow-pending-populated`, `brownlow-policy`, `brownlow-eligibility` | copies of the seeded base under the "Dedicated steps" contracts above, the Brownlow ones in their strict `-2025` form | 80, 4, 8, 3 |
 | `import-role-match-lock` | a copy of the seeded base | 1 / 1 |
 | `promotion-receipts` | four freshly migrated `afldb_v2_i322_*_test` databases | 1 / 7 |
