@@ -13,6 +13,7 @@ Type=oneshot
 User=afldb-archive
 Group=afldb-archive
 ExecStart=/usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf --wait 1800 %i
+# The program gives each destination up to 2 hours and waits up to 30 minutes for another operation: raise this for a third one.
 TimeoutStartSec=6h
 Nice=10
 IOSchedulingClass=idle
@@ -47,4 +48,5 @@ RestrictRealtime=yes
 RestrictSUIDSGID=yes
 LockPersonality=yes
 SystemCallArchitectures=native
-SystemCallFilter=@system-service
+# @sandbox: the program confines every PostgreSQL program that reads a dump (Landlock).
+SystemCallFilter=@system-service @sandbox

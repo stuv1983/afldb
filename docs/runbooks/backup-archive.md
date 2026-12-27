@@ -9,7 +9,8 @@ Design and facts: `docs/v2/evidence/cycle-20261227/backup-zero/` (inventory, cap
 ## 1. What this is
 
 Every night a second program copies the dumps that the pull has verified to two other physical devices, reads them back and keeps a longer
-history. Each device is a *destination* with its own checks, receipts and result: a failure of one neither stops nor hides the other.
+history. Each device is a *destination* with its own checks, receipts, result and time limit (2 hours; 1 minute for the status): when one
+fails or stops answering, the other is still served and the alarm is still sent.
 
 | | Data SSD | USB SSD: destination `usb` | RAID 5 array: destination `array` |
 |---|---|---|---|
@@ -35,6 +36,9 @@ themselves, but whoever takes a disk can read password hashes and audit history,
 
 ## 2. Check first (READ-ONLY)
 
+**Precondition:** from Phase 3 of the production change on, the pull reads another source directory. Install this archive before that owner
+session or after it, not across it, and check afterwards that `source_dir` in the configuration is still where the pull writes.
+
 Best between 09:00 and 17:00: the household jobs run at 02:00, the pull at 03:10. Not on the day before or of a production release.
 If the ISSUE-428 maintenance change is installed, write a hold first (`docs/dev-host-maintenance.md` section 3): it does not
 recognise this program as running work.
@@ -56,18 +60,20 @@ sudo smartctl -H -A /dev/disk/by-id/THE_USB_SSD                                 
 Record what must stay unchanged. The files stay on the server; they name household directories, so never commit them.
 
 ```bash
-# READ-ONLY except for one file in your home directory
-snapshot() {
+# READ-ONLY except for two files in your home directory
+cat > ~/afldb-archive-snapshot.sh <<'EOF'
   systemctl list-units --type=service --state=running --no-legend --plain | awk '{print $1}' | sort
   docker ps --format '{{.Names}} {{.Image}}' | sort
   findmnt -rno TARGET,SOURCE,FSTYPE,OPTIONS | sort
   crontab -l; systemctl list-timers --all --no-legend --plain | awk '{print $NF}' | grep -v afldb-archive | sort
   sudo find /mnt/backup /mnt/media -mindepth 1 -maxdepth 1 ! -name afldb-archive -printf '%p %u %g %m\n' | sort
-}
-snapshot > ~/afldb-archive-before.txt
+EOF
+bash ~/afldb-archive-snapshot.sh > ~/afldb-archive-before.txt
 ```
 
 ## 3. Key pair (on your workstation; skip it with `encryption = none`)
+
+In **Git Bash**: Windows PowerShell changes a file that is written with `>`.
 
 ```bash
 gpg --quick-generate-key "AFLDB archive" future-default default never      # choose a strong passphrase
@@ -90,7 +96,7 @@ sudo install -d -o root -g root -m 0755 /mnt/ssd/afldb-archive
 sudo install -d -o afldb-archive -g afldb-archive -m 0700 /mnt/ssd/afldb-archive/work
 sudo install -d -o afldb-archive -g afldb-archive -m 0755 /mnt/ssd/afldb-archive/export
 for d in /mnt/backup /mnt/media; do
-  sudo mkdir -m 0700 "$d/afldb-archive" && sudo chown afldb-archive:afldb-archive "$d/afldb-archive" && sudo chmod g-s "$d/afldb-archive"
+  mountpoint -q "$d" && sudo mkdir -m 0700 "$d/afldb-archive" && sudo chown afldb-archive:afldb-archive "$d/afldb-archive" && sudo chmod g-s "$d/afldb-archive"
 done
 stat -c '%U %a %n' /mnt/backup/afldb-archive /mnt/media/afldb-archive      # afldb-archive 700
 ```
@@ -98,6 +104,7 @@ stat -c '%U %a %n' /mnt/backup/afldb-archive /mnt/media/afldb-archive      # afl
 ```bash
 # SYSTEM CHANGE: program and configuration
 sudo install -o root -g root -m 0755 "$SRC/tools/maintenance/archive/afldb_archive.py" /usr/local/lib/afldb-archive/
+sudo install -o root -g root -m 0755 "$SRC/tools/maintenance/archive/afldb-archive" /usr/local/sbin/           # the command for you
 sudo install -o root -g root -m 0644 "$SRC/tools/maintenance/archive/restore-checks.json" /etc/afldb-archive/
 sudo install -o root -g root -m 0644 archive-public-key.asc /etc/afldb-archive/          # not with encryption = none
 sudo install -o root -g root -m 0644 "$SRC/tools/maintenance/archive/archive.conf.example" /etc/afldb-archive/archive.conf
@@ -111,15 +118,15 @@ sudo install -o afldb-archive -g afldb-archive -m 0600 /dev/null /usr/local/lib/
 sudoedit /usr/local/lib/afldb-archive/alarm-smtp.env      # the six KEY=VALUE lines described at the top of alarm-email.sh
 ```
 
-The units can write to no destination until this drop-in names the directories. It also hides every other directory there from the
-program, which needs a capability to read the pull's private directory. Directories that appear later are not hidden: repeat this step then.
+The units can write to no destination until this drop-in names the directories. It also hides everything else at the top of the three disks from
+the program, which needs a capability to read the pull's private directory. What appears there later is not hidden: repeat this step then.
 
 ```bash
 # SYSTEM CHANGE: units (not enabled yet) and their drop-in
 sudo install -o root -g root -m 0644 "$SRC"/deploy/afldb-archive* /etc/systemd/system/
 { echo '[Service]'
   echo 'ReadWritePaths=-/mnt/backup/afldb-archive -/mnt/media/afldb-archive -/mnt/ssd/afldb-archive'
-  sudo find /mnt/backup /mnt/media -mindepth 1 -maxdepth 1 -type d ! -name afldb-archive -printf 'InaccessiblePaths="-%p"\n' | sed 's/%/%%/g'
+  sudo find /mnt/ssd /mnt/backup /mnt/media -mindepth 1 -maxdepth 1 ! -type l ! -name afldb-archive ! -path /mnt/ssd/afldb-offhost-prod -printf 'InaccessiblePaths="-%p"\n' | sed 's/%/%%/g'
 } > ~/destinations.conf; cat ~/destinations.conf
 for u in 'afldb-archive@.service' afldb-archive-status.service; do
   sudo install -D -o root -g root -m 0644 ~/destinations.conf "/etc/systemd/system/$u.d/destinations.conf"
@@ -128,22 +135,17 @@ sudo systemctl daemon-reload
 systemd-analyze verify /etc/systemd/system/afldb-archive@run.service /etc/systemd/system/afldb-archive-status.service
 ```
 
-The `archive` command, for this and every later session. It runs the program with the account and the capability of the service:
+`sudo afldb-archive ...` runs the program by hand with the account, the capability and all restrictions of the installed service:
 
 ```bash
-archive() {
-  sudo systemd-run --quiet --pipe --wait --collect -p User=afldb-archive -p Group=afldb-archive -p PrivateTmp=yes \
-    -p AmbientCapabilities=CAP_DAC_READ_SEARCH -p CapabilityBoundingSet=CAP_DAC_READ_SEARCH \
-    /usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf "$@"
-}
-archive --destination usb init        # checks UUID and physical disks, then writes the directories and the marker
-archive --destination array init
+sudo afldb-archive --destination usb init        # checks UUID and physical disks, then writes the directories and the marker
+sudo afldb-archive --destination array init
 ```
 
 ## 5. First backup and tests
 
 ```bash
-archive run --dry-run                                    # which dumps it would copy to each destination; writes nothing
+sudo afldb-archive run --dry-run                         # which dumps it would copy to each destination; writes nothing
 sudo systemctl start afldb-archive-status.service        # 1. fails, and a mail must ARRIVE: nothing has run yet
 sudo systemctl start afldb-archive@run.service           # 2. the first copies
 sudo systemctl start afldb-archive@verify.service        # 3. re-reads every dump
@@ -157,7 +159,7 @@ sudo du -sh /mnt/backup/afldb-archive /mnt/media/afldb-archive /mnt/ssd/afldb-ar
 ```bash
 sudo find /mnt/backup/afldb-archive /mnt/media/afldb-archive -printf '%p %s %T@\n' | sort > ~/before.txt
 sudo install -m 0644 /etc/afldb-archive/archive.conf /etc/afldb-archive/test.conf && sudoedit /etc/afldb-archive/test.conf
-archive --config /etc/afldb-archive/test.conf run; echo "exit $?"
+sudo afldb-archive --config /etc/afldb-archive/test.conf run; echo "exit $?"
 sudo find /mnt/backup/afldb-archive /mnt/media/afldb-archive -printf '%p %s %T@\n' | sort | diff ~/before.txt - && echo UNCHANGED
 sudo rm /etc/afldb-archive/test.conf
 sudo systemctl start afldb-archive@run.service           # a good run clears the recorded failure
@@ -184,7 +186,7 @@ A missed time is made up after a restart. The result is also in `/var/lib/afldb-
 
 ```bash
 # READ-ONLY
-snapshot | diff ~/afldb-archive-before.txt - && echo UNCHANGED    # explain every line that differs
+bash ~/afldb-archive-snapshot.sh | diff ~/afldb-archive-before.txt - && echo UNCHANGED    # explain every line that differs
 ```
 
 **Do not rely on the archive until every line is true:**
@@ -203,7 +205,7 @@ The off-host pull continues unchanged in any case. Remove the ISSUE-428 hold, if
 
 ## 6. When an alarm arrives
 
-Read `journalctl -u 'afldb-archive*' -n 100` and `archive status`. The message names the destination. The number is the exit code of the first problem.
+Read `journalctl -u 'afldb-archive*' -n 100` and `sudo afldb-archive status`. The message names the destination. The number is the exit code of the first problem.
 
 | Code | Meaning | Do |
 |---|---|---|
@@ -214,9 +216,10 @@ Read `journalctl -u 'afldb-archive*' -n 100` and `archive status`. The message n
 | 13, 15 | read-only, or I/O errors | `dmesg`; the device may be failing. Section 9 |
 | 14 | the free space kept for others would be used | clean up **other** data; nothing was deleted. The other destination still has its copy |
 | 16 | the 20 GiB limit, the limit for one dump (300 MiB) or for the export | find out why it grew, then raise the limit by hand if that is right |
+| 17 | a destination or the source did not answer in time | `dmesg` and `ps -eo pid,stat,args \| grep ' D'`: the device may be hanging. A process that cannot be ended goes with the next restart; it blocks nothing here |
 | 20, 21 | no dump, or no recent dump at the source | the off-host pull or production's backup has failed: that is the real problem |
 | 22 | a source dump failed its checksum or cannot be read | treat it as an incident: compare with production's checksum |
-| 30 | an archived dump was damaged; it is in `quarantine/` | the next run copies it again if the source still has it; suspect the device |
+| 30 | an archived dump was damaged and is in `quarantine/`, or it has disappeared (reported once per run or verify) | the next run copies it again if the source still has it. Damaged: suspect the device. Disappeared: somebody deleted it; find out who |
 | 31 | something in the managed directory was not written by this program | look at it and move it away by hand. Nothing was deleted |
 | 32 | deletion is on hold | find out why so many dumps are due (or read the pull's `.retention-hold`), then `sudo rm /var/lib/afldb-archive/dest-NAME/HOLD` |
 | 40 | the public key is missing or is not the configured one | nothing was written; restore the key file from your copy |
@@ -237,25 +240,36 @@ D=/mnt/backup/afldb-archive; sudo cat $D/latest-verified.json                   
 sudo install -o "$USER" -m 0600 $D/dumps/NAME.dump.gpg ~/
 ```
 
-On the workstation, copy it with `scp`, then, with the private key imported from a **stored copy**:
+On the workstation, in Git Bash, copy it with `scp`. Import the private key from a **stored copy** into an empty keyring, so that the key in your
+ordinary keyring cannot hide a bad copy:
 
 ```bash
+export GNUPGHOME=$(mktemp -d)
+gpg --import /path/to/the/STORED/copy/archive-SECRET-key.asc
 gpg --output NAME.dump --decrypt NAME.dump.gpg
 sha256sum NAME.dump
+gpgconf --kill all; rm -r "$GNUPGHOME"; unset GNUPGHOME
 ```
+
+**Compare the checksum with production's own**, in the `NAME.dump.sha256` beside the dump on production, which keeps it for 14 days. The receipt
+is only this server's word: an altered dump, correctly encrypted, agrees with its receipt. Choose a dump that production still has.
 
 Record it on the server. The program compares the checksum with the receipt and refuses a wrong one:
 
 ```bash
-archive --destination usb decrypt-record --name NAME.dump --sha256 THE_CHECKSUM
+sudo afldb-archive --destination usb decrypt-record --name NAME.dump --sha256 THE_CHECKSUM
 rm ~/NAME.dump.gpg
 ```
 
 For the full rehearsal, restore the decrypted file into a **new** database as in `docs/backup-restore.md` section 6, procedure A steps 3
-to 5, on a machine that is not production. The file holds password hashes and audit history: delete it afterwards.
+to 5, on a machine that is neither production nor streamanator. The file holds password hashes and audit history: delete it afterwards.
 
 **An older generation:** every `dumps/NAME` with a `receipts/NAME.json` is a complete backup. Test one with
-`archive --destination usb restore-check --name NAME.dump`. A file without a receipt is not a backup.
+`sudo afldb-archive --destination usb restore-check --name NAME.dump`. A file without a receipt is not a backup.
+
+**The restore check runs with reduced rights:** the temporary database role has no special rights, and the PostgreSQL programs can reach only
+their workspace. A future migration that needs an extension PostgreSQL does not mark as trusted, or another superuser right, therefore makes
+the check fail (code 50) with "permission denied". Do not loosen the check; have the program changed and reviewed.
 
 ## 8. The export: files for another computer
 
@@ -271,6 +285,10 @@ With `export_dir` every run also places the newest 30 dumps in `/mnt/ssd/afldb-a
 
 - A dump appears under its name only when complete, and its `.sha256` is there before it.
 - A dump never changes. A different content under a known name is an alarm for the taker.
+- One date can have two files, for example a second dump on the day of a release: the time belongs to the name.
+- If the export directory is ever emptied or built again, the same dump is copied from the archive and stays identical, unless that
+  destination encrypted it separately: `usb` and `array` hold different ciphertext of the same dump. The taker then sees other content under a
+  known name and alarms, which is right; the owner decides.
 - When more than `export_keep` (30) dumps are there, the oldest go, dump first, then its `.sha256`. Read the manifest first, and treat a file
   that has gone meanwhile as gone, not as an error.
 - `max_export_gib` limits the directory. An export that fails makes the run a failure, but the archive copies are made.
@@ -303,14 +321,16 @@ either destination. After the SSD is replaced, set up the pull again (`docs/back
 The pull and its copies are not affected.
 
 ```bash
-# SYSTEM CHANGE
+# SYSTEM CHANGE. First wait until nothing runs: this must print nothing
+systemctl list-units 'afldb-archive*.service' --state=activating,active,deactivating --no-legend
 sudo systemctl disable --now afldb-archive-run.timer afldb-archive-verify.timer afldb-archive-restore-check.timer afldb-archive-status.timer
 sudo rm /etc/systemd/system/afldb-archive@.service /etc/systemd/system/afldb-archive-status.service \
   /etc/systemd/system/afldb-archive-run.timer /etc/systemd/system/afldb-archive-verify.timer \
   /etc/systemd/system/afldb-archive-restore-check.timer /etc/systemd/system/afldb-archive-status.timer
 sudo rm -r '/etc/systemd/system/afldb-archive@.service.d' /etc/systemd/system/afldb-archive-status.service.d
+sudo rm /usr/local/sbin/afldb-archive /usr/local/lib/afldb-archive/alarm-smtp.env      # the mail credential does not stay behind
 sudo systemctl daemon-reload
-snapshot | diff ~/afldb-archive-before.txt - && echo UNCHANGED
+bash ~/afldb-archive-snapshot.sh | diff ~/afldb-archive-before.txt - && echo UNCHANGED
 ```
 
 The archived backups remain. Delete them only as a separate decision, by their exact paths:
@@ -324,6 +344,6 @@ sudo rm -r /mnt/ssd/afldb-archive /var/lib/afldb-archive /etc/afldb-archive /usr
 ## 11. What has not been tested
 
 Tested with synthetic and small databases, mostly on filesystems in memory (`docs/testing.md` section 12). **Not tested, because it needs root or a
-change to live storage:** the installed units with their sandbox and drop-in, the `archive` function, writing to these two devices, a device
-that really fails or disappears, a real restart during a copy, and an alarm mail from this account. Section 5 covers the installed parts.
+change to live storage:** the installed units with their sandbox and drop-in, the `afldb-archive` command, writing to these two devices, a device
+that really fails, hangs or disappears, a real restart during a copy, and an alarm mail from this account. Section 5 covers the installed parts.
 If the sandbox is too strict, the services fail and alarm; they do not write elsewhere.

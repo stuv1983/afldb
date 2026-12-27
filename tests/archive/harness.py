@@ -40,7 +40,7 @@ UUID = '11111111-2222-3333-4444-555555555555'
 UUID_B = '99999999-2222-3333-4444-555555555555'
 NOW = int(dt.datetime(2027, 1, 20, 5, 0, tzinfo=dt.timezone.utc).timestamp())  # 16:00 in Melbourne
 TODAY = '20270120'
-STUB = """#!/usr/bin/env python3
+STUB = """#!/usr/bin/python3 -IS
 import sys
 data = open(sys.argv[2], 'rb').read() if len(sys.argv) > 2 else sys.stdin.buffer.read()
 if not (data.startswith(b'PGDMP') and data.endswith(b'END')):
@@ -151,10 +151,11 @@ class Case(unittest.TestCase):
         return path
 
     def go(self, expected, *args):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = tool.main(['--config', self.config(), '--wait', '0', *args], FakeProbe(self.spec))
-        self.output = out.getvalue()
+        with open(f'{self.tmp}/output', 'w+', encoding='utf-8') as out:  # a file: the tool works in processes of its own
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                code = tool.main(['--config', self.config(), '--wait', '0', *args], FakeProbe(self.spec))
+            out.seek(0)
+            self.output = out.read()
         self.assertEqual(code, expected, self.output)
         return self.output
 
@@ -268,7 +269,26 @@ class Normal(Case):
     def test_root_is_refused(self):
         """[simulated] the program does not run as root"""
         with mock.patch.object(tool.os, 'geteuid', lambda: 0):
-            self.go(tool.CONFIG, 'run')
+            self.assertIn('must not run as root', self.go(tool.CONFIG, 'run'))
+
+    def test_dump_is_read_in_confinement(self):
+        """[real] a program that reads a dump reaches neither the archive nor the source or the state, whatever it tries"""
+        old = self.source('20270119-022500')
+        self.go(0, 'run')
+        attempts = [f'os.listdir({self.root!r})', f'open({self.root + "/dumps/" + old!r}, "rb")', f'os.unlink({self.root + "/dumps/" + old!r})',
+                    f'os.truncate({self.root + "/dumps/" + old!r}, 0)', f'open({self.root + "/dumps/new"!r}, "w")',
+                    f'os.rename({self.root + "/dumps/" + old!r}, {self.root + "/x"!r})', f'open({self.tmp + "/state/dest-a/HOLD"!r}, "w")',
+                    f'os.listdir({self.tmp + "/source"!r})', f'open({self.tmp + "/work/x"!r}, "w")', 'os.listdir("/home")']
+        lines = ''.join(f'try:\n    {a}\n    print("1; 0 1 TABLE DATA got through")\nexcept PermissionError: pass\n' for a in attempts)
+        with open(f'{self.tmp}/bin/pg_restore', 'a', encoding='ascii') as f:
+            f.write('import os\n' + lines)
+        before = tree(self.root)
+        new = self.source(f'{TODAY}-022500')
+        self.go(0, 'run')
+        after = tree(self.root)
+        self.assertEqual({k: after[k] for k in before if k != 'latest-verified.json'}, {k: v for k, v in before.items() if k != 'latest-verified.json'})
+        with open(f'{self.root}/receipts/{new}.json', encoding='ascii') as f:
+            self.assertEqual(json.load(f)['tables'], 1, 'an attempt got through')
 
 
 class WrongPlace(Case):
@@ -360,6 +380,37 @@ class WrongPlace(Case):
         """[simulated] the kernel does not say which disk is underneath (network, pooled or memory filesystem): refused"""
         self.spec['disks'] = {str(os.stat(SHM).st_dev): []}
         self.refused(tool.WRONG_DISK)
+
+    def test_member_of_an_array_unknown(self):
+        """[simulated] one member of an array cannot be resolved: the disks under the array count as not known"""
+        fake = f'{self.tmp}/sys'
+        for path, text in (('dev/9:0/slaves/s1/x', ''), ('dev/9:0/slaves/s2/x', ''), ('class/s1/dev', '8:1'), ('class/s2/dev', '8:2'), ('dev/8:1/x', '')):
+            os.makedirs(os.path.dirname(f'{fake}/{path}'), exist_ok=True)
+            with open(f'{fake}/{path}', 'w', encoding='ascii') as f:
+                f.write(text)
+
+        def lead(path):
+            return path.replace('/sys/dev/block', f'{fake}/dev').replace('/sys/class/block', f'{fake}/class')
+        with mock.patch.object(tool.os.path, 'realpath', lead), \
+                mock.patch.object(tool, 'open', lambda path, **k: open(lead(path), **k), create=True):
+            self.assertEqual(tool.Probe().physical_disks(os.makedev(9, 0)), set())
+            os.makedirs(f'{fake}/dev/8:2')
+            self.assertEqual(tool.Probe().physical_disks(os.makedev(9, 0)), {'8:1', '8:2'})
+
+    def test_managed_directory_of_others(self):
+        """[real] a managed directory that others may enter, [simulated] or that belongs to another account"""
+        for path in (self.root, f'{self.root}/dumps'):
+            os.chmod(path, 0o750)
+            self.refused(tool.WRONG_DISK, 'run')
+            os.chmod(path, 0o700)
+        real, dumps = os.fstat, os.stat(f'{self.root}/dumps').st_ino
+
+        def foreign(fd):
+            st = real(fd)
+            return os.stat_result([*st[:4], st.st_uid + 1, *st[5:]], {'st_dev': st.st_dev}) if st.st_ino == dumps else st
+        with mock.patch.object(tool.os, 'fstat', foreign):
+            self.refused(tool.WRONG_DISK, 'run')
+        self.go(0, 'run')
 
     def test_forbidden_path(self):
         """[real] a configured path is on the archive device; a forbidden path that is missing is a refusal too"""
@@ -478,22 +529,34 @@ class Space(Case):
         self.go(tool.OVER_LIMIT, 'status')
 
     def test_dump_grew_too_much(self):
-        """[real] a dump over the limit for one dump is refused before a byte is written; the last good backup stays"""
+        """[real] a dump over the limit for one dump is not copied and alarms; a good newer dump still is"""
         old = self.source('20270119-022500')
         self.go(0, 'run')
         self.settings['max_dump_mib'] = 1
-        self.source(f'{TODAY}-022500', dump_bytes('x', 2 << 20))
-        self.go(tool.OVER_LIMIT, 'run')
+        big = self.source(f'{TODAY}-022500', dump_bytes('x', 2 << 20))
+        self.assertIn(f'{big} has', self.go(tool.OVER_LIMIT, 'run'))
         self.assertEqual((self.names('dumps'), self.names('incoming'), self.pointer()), ([old], [], old))
         self.go(tool.RUN_FAILED, 'status')
+        self.clock += 86400
+        new = self.source('20270121-022500')
+        self.go(tool.OVER_LIMIT, 'run')
+        self.assertEqual((self.names('dumps'), self.pointer()), ([old, new], new))
 
     def test_source_grows_during_the_copy(self):
         """[simulated] a source that never ends cannot write more than its size at the start"""
         self.source(f'{TODAY}-022500')
-        real, written = tool.os.read, []
-        with mock.patch.object(tool.os, 'read', lambda fd, n: real(fd, n) or (written.append(1) or b'x' * 1000 if len(written) < 99 else b'')):
+        real, here, log = tool.os.read, os.getpid(), f'{self.tmp}/written'
+
+        def endless(fd, n):
+            data = real(fd, n)
+            if data or os.getpid() == here:
+                return data
+            with open(log, 'a+', encoding='ascii') as f:
+                f.write('x')
+                return b'x' * 1000 if f.tell() < 99 else b''
+        with mock.patch.object(tool.os, 'read', endless):
             self.go(tool.NO_SPACE, 'run')
-        self.assertEqual(len(written), 1)
+        self.assertEqual(os.path.getsize(log), 1)
         self.assertEqual(self.names('dumps') + self.names('incoming'), [])
 
 
@@ -599,7 +662,7 @@ class Interrupted(Case):
     def kill(self, hook, number=signal.SIGKILL):
         p = self.launch('run', hook=hook)
         p.send_signal(number)
-        p.wait(30)
+        p.communicate(timeout=30)  # until the process that did the work has ended too
         self.assertNotEqual(p.returncode, 0)
         self.assertEqual(self.pointer(), self.old)
 
@@ -625,7 +688,7 @@ class Interrupted(Case):
                 self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
                 p = self.launch('run', hook=hook)
                 p.kill()
-                p.wait(30)
+                p.communicate(timeout=30)
                 self.assertTrue([n for n in self.names('receipts') if n.endswith('.deleting')])
                 self.settings.update(keep_daily=30)
                 self.go(0, 'run')
@@ -651,7 +714,7 @@ class Interrupted(Case):
         with mock.patch.object(tool.Archive, 'contents', side_effect=AssertionError('status looked at files that a run is moving')):
             self.assertNotIn('interrupted', self.go(tool.STALE_VERIFY, 'status'))
         p.kill()
-        p.wait(30)
+        p.communicate(timeout=30)
         self.recovered()
 
     def test_disk_replaced_during_the_copy(self):
@@ -664,13 +727,40 @@ class Interrupted(Case):
                 calls.append(1)
                 os.rename(self.root, self.root + '-moved')
                 shutil.copytree(self.root + '-moved', self.root)
-                self.substitute = tree(self.root)
+                shutil.copytree(self.root, f'{self.tmp}/substitute')
 
         with mock.patch.object(tool, 'write_all', swap):
             self.go(tool.DISK_IO, 'run')
-        self.assertEqual(tree(self.root), self.substitute, 'the run wrote through the path instead of the open directory')
+        self.assertEqual(tree(self.root), tree(f'{self.tmp}/substitute'), 'the run wrote through the path instead of the open directory')
         self.assertEqual(self.pointer(), self.old)
         self.assertEqual(self.state('attempt-run')['result'], 'failed')
+        self.assertEqual(os.listdir(f'{self.root}-moved/dumps'), [self.old], 'the dump was moved into place on a disk that had gone')
+
+    def replaced(self, function):
+        """After the first call of an Archive method another directory is under the path; what was there is at -moved."""
+        real = getattr(tool.Archive, function)
+
+        def swap(*args):
+            result = real(*args)
+            if not os.path.exists(self.root + '-moved'):
+                os.rename(self.root, self.root + '-moved')
+                shutil.copytree(self.root + '-moved', self.root)
+            return result
+        return mock.patch.object(tool.Archive, function, swap)
+
+    def test_disk_replaced_before_a_deletion(self):
+        """[real] the path leads elsewhere just before retention deletes: nothing is deleted"""
+        self.go(0, 'run')
+        self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
+        with self.replaced('protected'):
+            self.go(tool.DISK_IO, 'run')
+        self.assertEqual(sorted(os.listdir(f'{self.root}-moved/dumps')), [self.old, self.name])
+
+    def test_disk_replaced_during_a_verify(self):
+        """[real] the path leads elsewhere while the dumps are read: not a success"""
+        with self.replaced('intact'):
+            self.go(tool.DISK_IO, 'verify')
+        self.assert_no_success('verify')
 
     def test_disk_returns_errors(self):
         """[simulated] the device disappears: every write returns EIO"""
@@ -706,6 +796,28 @@ class Interrupted(Case):
         with mock.patch.object(tool.Archive, 'put', fail):
             self.go(tool.NO_SPACE, 'run')
         self.assert_no_success()
+
+    def test_system_disk_full(self):
+        """[simulated] no state file can be written: no copy and no half-written receipt, and the alarm still has the whole list"""
+        command, sink = f'{self.tmp}/alarm', f'{self.tmp}/sink'
+        with open(command, 'w', encoding='ascii') as f:
+            f.write(f'#!/bin/sh\ncat > {sink}\n')
+        os.chmod(command, 0o755)
+        real, before = tool.write_json, tree(self.root)
+
+        def full(dirfd, name, record, tag, mode=0o600):
+            if tag == 'state':
+                raise OSError(errno.ENOSPC, 'No space left on device')
+            real(dirfd, name, record, tag, mode)
+        with mock.patch.object(tool, 'write_json', full):
+            self.go(tool.NO_SPACE, 'run')
+            self.assertEqual(tree(self.root), before)
+            self.go(tool.STALE_VERIFY, 'status', '--alarm', command)
+        with open(sink, encoding='ascii') as f:
+            text = f.read()
+        self.assertIn('a: no successful verify is recorded', text)
+        self.assertIn('status.json was not written', text)
+        self.recovered()
 
 
 class Damage(Case):
@@ -749,11 +861,22 @@ class Damage(Case):
         self.go(0, 'run')
 
     def test_missing_receipt(self):
-        """[real] a dump without its receipt does not count, and is copied again"""
+        """[real] a dump without its receipt does not count: reported, set aside and copied again"""
         os.unlink(f'{self.root}/receipts/{self.new}.json')
+        self.assertIn('has disappeared', self.go(tool.ARCHIVE_DAMAGED, 'run'))
         self.go(0, 'run')
         self.assertEqual(len(self.names('quarantine')), 1)
         self.assertEqual(self.names('receipts'), [f'{self.old}.json', f'{self.new}.json'])
+
+    def test_dump_and_receipt_disappear(self):
+        """[real] a dump is gone together with its receipt: nothing on the disk shows it, the record on this host does"""
+        for op in ('verify', 'run'):
+            os.unlink(f'{self.root}/dumps/{self.old}')
+            os.unlink(f'{self.root}/receipts/{self.old}.json')
+            self.assertIn(f'{self.old}: it was archived and has disappeared', self.go(tool.ARCHIVE_DAMAGED, 'status'))
+            self.assertIn(f'{self.old}: it was archived and has disappeared', self.go(tool.ARCHIVE_DAMAGED, op))
+            self.go(0, 'run')  # copied again; without a source it would stay away
+            self.assertEqual(self.names('dumps'), [self.old, self.new])
 
     def test_damaged_receipt(self):
         """[real] a receipt that cannot be read, or that belongs to another dump"""
@@ -927,10 +1050,15 @@ class Retention(Case):
             attempt(lambda p=path: open(p, 'w', encoding='ascii').close(), lambda p=path: os.unlink(p))
         attempt(lambda: (os.rename(dump, saved), os.symlink(victim, dump)), lambda: (os.unlink(dump), os.rename(saved, dump)))
         attempt(lambda: os.link(dump, saved), lambda: os.unlink(saved))
+        left = [f'{self.root}/.tmp-20270101T000000Z-1-latest-verified.json', f'{self.root}/restores/.tmp-20270101T000000Z-1-20270101T000000Z-1.json']
+        for path in left:  # of an interrupted run
+            open(path, 'w', encoding='ascii').close()
+        self.go(0, 'run', '--dry-run')
         temp = f'{self.root}/incoming/.tmp-20270101T000000Z-1-x.dump'
         attempt(lambda: os.symlink(victim, temp), lambda: os.unlink(temp))
         self.go(0, 'run')
         self.assertNotIn(due, self.names('dumps'))
+        self.assertFalse([path for path in left if os.path.exists(path)])
 
 
 @unittest.skipUnless(shutil.which('gpg'), 'gpg is not installed')
@@ -1002,7 +1130,7 @@ class Encryption(Case):
         for day in ('20270121', '20270122'):
             self.clock += 86400
             stored.append(self.source(f'{day}-022500') + '.gpg')
-            for left in (f'.tmp-20270120T050000Z-1-{stored[-1]}', f'{stored[-1]}.sha256'):  # an interrupted export
+            for left in (f'.tmp-20270120T050000Z-1-{stored[-1]}', '.tmp-20270120T050000Z-1-MANIFEST.sha256', f'{stored[-1]}.sha256'):  # an interrupted export
                 open(f'{out}/{left}', 'wb').close()
             self.go(0, 'run')
             self.assertEqual(self.names('dumps'), [stored[-1]])
@@ -1016,6 +1144,9 @@ class Encryption(Case):
         """[real] a missing directory, the system disk, a full export and plaintext: the backup is made, the run is a failure"""
         os.mkdir(f'{self.root}-moved')
         real = tool.Archive.export_one
+        system, tmp = os.stat('/').st_dev, os.stat(self.tmp).st_dev
+        if tmp != system:  # TMPDIR is on another disk: say that it is a partition of the system disk
+            self.spec['disks'] = {str(system): ['sda'], str(tmp): ['sda']}
         for directory, code in ((f'{self.root}-movedx', tool.INTERNAL), (self.tmp, tool.WRONG_DISK), (f'{self.root}-moved', tool.OVER_LIMIT)):
             self.settings['export_dir'] = directory
             with mock.patch.object(tool.Archive, 'export_one', lambda a, d, o, r, p: real(a, d, o, {**r, 'stored_bytes': 6 << 30}, p)):
@@ -1023,6 +1154,8 @@ class Encryption(Case):
             self.assertIn('export:', self.output)
             self.assertEqual(self.names('dumps'), [f'{self.name}.gpg'])
             self.assert_no_success()
+        self.spec['disks'] = {str(os.stat(self.root).st_dev): ['sdx'], str(system): []}
+        self.go(tool.WRONG_DISK, 'run')  # the physical disk of one of the two is not known
         self.settings['encryption'] = 'none'
         self.go(tool.CONFIG, 'run')
 
@@ -1090,6 +1223,13 @@ class Status(Case):
         self.assertIn(f'PROBLEM {tool.STALE_VERIFY}', out)
         self.assertIn(f'PROBLEM {tool.STALE_RESTORE}', out)
         self.assertEqual(self.state('status', '')['exit'], tool.SOURCE_STALE)
+
+    def test_time_in_the_future(self):
+        """[real] a success recorded in the future, for example by a clock that was wrong, does not count as recent"""
+        self.healthy()
+        with open(f'{self.tmp}/state/dest-a/ok-verify.json', 'w', encoding='ascii') as f:
+            json.dump({'ended': self.clock + 7200}, f)
+        self.assertIn('last successful verify', self.go(tool.STALE_VERIFY, 'status'))
 
     def test_old_backup_copied_late_is_still_old(self):
         """[simulated] a successful run that found nothing new does not make the newest backup look recent"""
@@ -1212,6 +1352,55 @@ class Several(Case):
         self.assertEqual(self.dumps(), [[self.name], []])
         self.assertEqual({k: v for k, v in tree(self.root).items() if k != 'latest-verified.json'},
                          {k: v for k, v in before.items() if k != 'latest-verified.json'})
+
+    def hang(self, cls, function, when):
+        """The function never returns and the process ignores SIGTERM, like one that waits for a dead device."""
+        real = getattr(cls, function)
+
+        def stuck(this, *args, **kwargs):
+            if when(this, *args):
+                with open(f'{self.tmp}/stuck', 'a', encoding='ascii') as f:
+                    f.write(f'{os.getpid()}\n')
+                signal.signal(signal.SIGTERM, signal.SIG_IGN)
+                time.sleep(120)
+            return real(this, *args, **kwargs)
+        return mock.patch.object(cls, function, stuck)
+
+    def limits(self):
+        return mock.patch.multiple(tool, OPERATION_SECONDS=8, OPERATION_GRACE=0.2, PROBE_SECONDS=2, PROBE_GRACE=0.2)
+
+    def test_one_hangs(self):
+        """[simulated] a destination that never answers: the other gets its backup, both operations end, and the alarm is sent"""
+        command, sink = f'{self.tmp}/alarm', f'{self.tmp}/sink'
+        with open(command, 'w', encoding='ascii') as f:
+            f.write(f'#!/bin/sh\ncat > {sink}\n')
+        os.chmod(command, 0o755)
+        with self.limits(), self.hang(tool.Destination, '__init__', lambda _, cfg, *a: cfg.name == 'a'):
+            out = self.go(tool.NO_ANSWER, 'run')
+            self.assertIn('run b ok', out)
+            self.assertEqual(self.dumps(), [[], [self.name]])
+            self.assertEqual((self.state('attempt-run')['result'], self.state('attempt-run')['exit']), ('failed', tool.NO_ANSWER))
+            self.go(tool.NO_ANSWER, 'status', '--alarm', command)
+            with open(sink, encoding='ascii') as f:
+                text = f.read()
+            self.assertIn(f'PROBLEM {tool.NO_ANSWER} a: not finished', text)
+            self.assertIn('b: no successful verify is recorded', text)
+            os.unlink(sink)
+            with self.hang(tool.Archive, 'sources', lambda *_: True):  # the disk of the source as well
+                self.assertIn(f'PROBLEM {tool.NO_ANSWER} source: ', self.go(tool.NO_ANSWER, 'status', '--alarm', command))
+            self.assertTrue(os.path.exists(sink))
+        self.go(0, 'run')
+
+    def test_hanging_process_cannot_be_killed(self):
+        """[simulated] what is left of a hanging operation does not block the next one"""
+        with self.limits(), self.hang(tool.Destination, '__init__', lambda _, cfg, *a: cfg.name == 'a'), \
+                mock.patch.object(tool.os, 'killpg', lambda *_: None):
+            self.assertIn('left behind', self.go(tool.NO_ANSWER, 'run'))
+            with open(f'{self.tmp}/stuck', encoding='ascii') as f:
+                pid = int(f.readline())
+            self.addCleanup(lambda: (os.kill(pid, signal.SIGKILL), os.waitpid(pid, 0)))
+            os.kill(pid, 0)  # premise: it is still there
+            self.go(0, '--destination', 'b', 'run')
 
     def test_same_physical_disk(self):
         """[simulated] two mounts on one physical disk are not two copies: both are refused"""

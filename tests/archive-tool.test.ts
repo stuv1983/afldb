@@ -1,5 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { resolveTestPython } from './python-interpreter';
 
@@ -79,6 +81,38 @@ describe('backup archive units (AFLDB-ISSUE-352)', () => {
     }
     expect(operation).toMatch(/^OnFailure=afldb-archive-status\.service$/m);
     expect(status).toMatch(/ status --alarm \/\S+$/m);
+  });
+
+  it('lets the program confine what reads a dump, and gives every destination its time', () => {
+    expect(operation).toMatch(/^SystemCallFilter=.*@sandbox/m); // systemd 255 does not count Landlock to @system-service
+    const program = readFileSync('tools/maintenance/archive/afldb_archive.py', 'utf8');
+    const [, hours, grace] = program.match(/^OPERATION_SECONDS, OPERATION_GRACE = (\d+) \* 3600, (\d+)/m)!.map(Number);
+    const wait = Number(operation.match(/--wait (\d+)/)![1]);
+    const limit = Number(operation.match(/^TimeoutStartSec=(\d+)h$/m)![1]) * 3600;
+    expect(limit).toBeGreaterThan(wait + 2 * (hours * 3600 + grace));
+  });
+
+  it.skipIf(process.platform !== 'linux')('the attended command has every restriction of the unit and its drop-in', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-archive-command-'));
+    try {
+      const unit = join(dir, 'afldb-archive@.service');
+      mkdirSync(`${unit}.d`);
+      writeFileSync(unit, operation);
+      writeFileSync(join(dir, 'systemd-run'), '#!/bin/sh\nprintf "%s\\n" "$@"\n', { mode: 0o755 });
+      const script = readFileSync('tools/maintenance/archive/afldb-archive', 'utf8').replaceAll('/etc/systemd/system/afldb-archive@.service', unit);
+      const run = () => spawnSync('bash', ['-c', script, 'afldb-archive', 'status'], { encoding: 'utf8', env: { ...process.env, PATH: `${dir}:/usr/bin:/bin` } });
+      expect(run().status).toBe(2); // no drop-in: refused
+      writeFileSync(join(`${unit}.d`, 'destinations.conf'), '[Service]\nReadWritePaths=-/mnt/x\nInaccessiblePaths="-/mnt/a 5%% b"\n');
+      const { status: code, stdout } = run();
+      expect(code).toBe(0);
+      const given = stdout.split('\n');
+      const wanted = operation.split('[Service]')[1].split('\n').filter((l) => /^[A-Z]\w+=/.test(l) && !/^(Type|ExecStart|TimeoutStartSec)=/.test(l));
+      expect(wanted.length).toBeGreaterThan(25);
+      for (const line of [...wanted, 'ReadWritePaths=-/mnt/x', 'InaccessiblePaths="-/mnt/a 5% b"']) expect(given).toContain(line);
+      expect(given.slice(-2)).toEqual(['status', '']);
+    } finally {
+      rmSync(dir, { recursive: true });
+    }
   });
 
   it('gives every operation a timer that catches up after a restart', () => {

@@ -3,7 +3,7 @@
 
     mutants.py [--jobs N]      Linux, not root. Exit 0 only when every mutant is caught.
 
-Each mutant is a copy of afldb_archive.py with one protection taken out; harness.py must fail on it. A mutant that survives is a
+Each mutant is a copy of afldb_archive.py with one protection taken out; harness.py (pg_harness.py where named) must fail on it. A mutant that survives is a
 protection nobody tests. The unchanged program must pass first. Not part of `npm test`.
 """
 import concurrent.futures
@@ -20,8 +20,16 @@ MUTANTS = [
     ('exit code of a failure', "code, lines = error.code, [f'FAILED", "code, lines = OK, [f'FAILED"),
     ('problems of a run ignored', "            raise ArchiveError(problems[0][0], f'{len(problems)}", "            log(f'{len(problems)}"),
     ('failure at one destination hidden', 'code = code or error.code', 'code = error.code if name == names[-1] else OK'),
-    ('one failure ends the run', "            results.append((name, None, as_archive_error(e)))\n", "            results.append((name, None, as_archive_error(e)))\n            break\n"),
-    ('a signal ends one destination only', '        except Stopped:\n            raise\n', ''),
+    ('one failure ends the run', "            results.append((name, None, error))\n", "            results.append((name, None, error))\n            break\n"),
+    ('a signal ends one destination only', '        except Stopped:\n            raise\n        except Exception as e:\n            error = as_archive_error(e)\n            if op', '        except Exception as e:\n            error = as_archive_error(e)\n            if op'),
+    ('no time limit', '[], [], max(0, deadline - time.monotonic()))[0]', '[], [], 999)[0]'),
+    ('hanging operation not recorded', 'if op and error.code == NO_ANSWER:', 'if False:'),
+    ('a process left behind keeps the lock', '            if lock_fd is not None:\n                os.close(lock_fd)\n', ''),
+    ('a hanging source silences the alarm', 'isolated(common, PROBE_SECONDS, PROBE_GRACE, lock_fd)', 'common()'),
+    ('work goes on after the program was killed', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)', '            pass'),
+    ('a state that cannot be written hides the problems', "        found.append((error.code, f'status.json was not written: {error}'))", '        raise'),
+    ('root accepted', 'if os.geteuid() == 0:', 'if False:'),
+    ('time in the future is recent', 'elif not -3600 <= now() - epoch <= limit_hours * 3600:', 'elif not now() - epoch <= limit_hours * 3600:'),
     ('failure not recorded', "'result': 'failed', 'ended'", "'result': 'ok', 'ended'"),
     ('attempt recorded as ok at the start', "'result': 'running'}", "'result': 'ok'}"),
     ('interrupted run not reported', "elif attempt.get('result') == 'running' and not running:", 'elif False:'),
@@ -40,9 +48,16 @@ MUTANTS = [
     ('unknown physical disk accepted', '        if not disks:\n', '        if False:\n'),
     ('destinations on one disk accepted', "if m['path'] in cfg.others and m['root'] == '/':", 'if False:'),
     ('own cap ignored', 'if disk.used() + need > self.cfg.max_total_gib * GIB:', 'if False:'),
-    ('large dump accepted', 'if size > self.cfg.max_dump_mib << 20:', 'if False:'),
+    ('large dump accepted', '            if size > self.cfg.max_dump_mib << 20:', '            if False:'),
+    ('large dump stops the others', '                copy.remove(name)\n', '                copy.clear()\n'),
     ('growing source copied without end', 'if plain[1] > limit:', 'if False:'),
     ('disk not rechecked', '        if not same:\n', '        if False:\n'),
+    ('disk not rechecked before the rename', '                disk.recheck()\n                if stored in', '                if stored in'),
+    ('disk not rechecked at the end', '                detail = action(disk)\n                disk.recheck()\n', '                detail = action(disk)\n'),
+    ('disk not rechecked before a deletion', '        disk.recheck()\n        self.remember(', '        self.remember('),
+    ('managed directory of others accepted', 'if st.st_dev != self.dev or st.st_uid != os.geteuid() or st.st_mode & 0o077:', 'if st.st_dev != self.dev:'),
+    ('managed directory of another account accepted', ' or st.st_uid != os.geteuid() or st.st_mode & 0o077:', ' or st.st_mode & 0o077:'),
+    ('unknown member of an array accepted', '                if not below:\n                    return set()', '                if False:\n                    return set()'),
     ('space not checked', 'if disk.free() < need + self.cfg.reserve_gib * GIB:', 'if False:'),
     ('symbolic links followed', 'os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent', 'os.O_RDONLY | os.O_DIRECTORY, dir_fd=parent'),
     # An invalid backup becomes the latest verified one
@@ -58,6 +73,11 @@ MUTANTS = [
     ('unverified source accepted', " or f'.verified-{name}' not in names", ''),
     ('stale source accepted', 'if self.source_age_hours(sources) > self.cfg.max_source_age_hours:', 'if False:'),
     ('empty archive verifies', "        if not entries:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive", "        if False:\n            raise ArchiveError(ARCHIVE_DAMAGED, 'the archive"),
+    ('disappeared dumps not noticed', "        return [(ARCHIVE_DAMAGED, f'{stored}: it was archived", "        return [] and [(ARCHIVE_DAMAGED, f'{stored}: it was archived"),
+    # The content of a dump acts
+    ('programs that read a dump not confined', '            kernel(libc.syscall, LANDLOCK_RESTRICT, rules, 0)\n', ''),
+    ('restore with all rights', "RESTORE_ROLE = 'LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'", "RESTORE_ROLE = 'LOGIN SUPERUSER'", 'pg_harness.py'),
+    ('restore not confined', "inside = {'preexec_fn': confinement.enter_context(confined(cfg, work, sock)), 'cwd': work}", "inside = {'cwd': work}", 'pg_harness.py'),
     # Something is deleted that must stay
     ('backdated dumps displace genuine ones', '        if displacing:\n', '        if False:\n'),
     ('retention after a problem', '        elif not problems:\n', '        else:\n'),
@@ -76,10 +96,11 @@ MUTANTS = [
     ('plaintext export accepted', "if self.export_dir and self.encryption != 'gpg':", 'if False:'),
     ('export failure ignored', "problems.append((error.code, f'export: {error}'))", 'log(str(error))'),
     ('exported files replaced', "if name in entries and entries[name]['stored'] not in present:", 'if name in entries:'),
-    ('export on the system disk accepted', "if dev == os.stat('/').st_dev or", 'if False and'),
+    ('export on the system disk accepted', "if dev == system or not ours or not theirs or ours & theirs:", 'if False:'),
+    ('export on an unknown disk accepted', ' or not ours or not theirs or ours & theirs:', ' or ours & theirs:'),
     ('export cap ignored', 'if used + size > self.cfg.max_export_gib * GIB:', 'if False:'),
     ('foreign files in the export removed', "if stored != name and stored.endswith('.gpg') and stored_name(self.cfg, stored) and stored not in present:", 'if stored not in present:'),
-    ('status scans while a run moves files', 'with contextlib.suppress(Busy), self.lock(wait=0):  # a running', 'with contextlib.nullcontext():  # a running'),
+    ('status scans while a run moves files', '                if not running:\n', '                if True:\n'),
     ('no warning about size', 'if len(sizes) == 2 and sizes[1] > 2 * sizes[0]:', 'if False:'),
     ('missing key means plaintext', "        raise ArchiveError(NO_KEY, 'the encryption key file is missing; nothing is written unencrypted')",
      "        cfg.encryption = 'none'\n        return"),
@@ -90,8 +111,8 @@ MUTANTS = [
 ]
 
 
-def harness(path):
-    p = subprocess.run([sys.executable, f'{HERE}/harness.py'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
+def harness(path, script='harness.py'):
+    p = subprocess.run([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
     return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', p.stdout, re.M)
 
@@ -105,13 +126,13 @@ def main():
     survived = 0
     with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(jobs) as pool:
         def run(item):
-            number, (_, old, new) = item
+            number, (_, old, new, *script) = item
             if source.count(old) != 1:
                 return None, [f'the text to change occurs {source.count(old)} times']
             path = f'{tmp}/m{number}.py'
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(source.replace(old, new))
-            return harness(path)
+            return harness(path, *script)
         for (name, *_), (code, tests) in zip(MUTANTS, pool.map(run, enumerate(MUTANTS))):
             caught = code == 1 and tests
             survived += not caught

@@ -15,6 +15,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 import harness
 from harness import TODAY, tool
@@ -79,6 +80,8 @@ class Restore(harness.Case):
         self.assertEqual({c['name'] for c in self.checks}, set(MINIMUM))
         for c in self.checks:  # the shipped queries, with minimums for the synthetic database
             c['min'] = MINIMUM[c['name']]
+        self.checks.append({'name': 'no_special_rights', 'min': 1, 'sql': 'SELECT count(*) FROM pg_roles WHERE rolname = current_user '
+                            'AND NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls)'})
         self.write_checks()
 
     def write_checks(self):
@@ -102,7 +105,7 @@ class Restore(harness.Case):
         with open(f'{self.root}/restores/{self.names("restores")[0]}', encoding='ascii') as f:
             receipt = json.load(f)
         self.assertEqual(receipt['checks'], {'tables': 5, 'players': 200, 'matches': 300, 'player_match_stats': 30100, 'migrations': 120,
-                                             'leading_career_games': 250, 'careers_equal_to_match_rows': 200})
+                                             'leading_career_games': 250, 'careers_equal_to_match_rows': 200, 'no_special_rights': 1})
         self.assertEqual(receipt['restored_from'], 'archive')
         self.assertEqual(os.listdir(f'{self.tmp}/work'), [])
 
@@ -142,6 +145,74 @@ class Restore(harness.Case):
         self.go(0, 'run')
         self.failed()
         self.assertIn('pg_restore failed', self.state('attempt-restore-check')['error'])
+
+    def hostile(self, attack):
+        """A dump whose own code runs the attack once it is in the temporary database. Returns the good dump archived before it."""
+        good = self.source('20270119-022500', DUMP)
+        sql = SCHEMA.replace('CREATE ROLE afldb_app_test;', '').replace('CREATE TABLE matches (id int PRIMARY KEY);', f"""
+            CREATE FUNCTION attack(int) RETURNS boolean LANGUAGE plpgsql AS $f$ BEGIN
+              IF current_database() = 'restored' THEN {attack} END IF; RETURN true; END $f$;
+            CREATE TABLE matches (id int PRIMARY KEY CHECK (attack(id)));""")
+        self.source(f'{TODAY}-022500', make_dump(f'hostile_{self._testMethodName}'[:60], sql))
+        self.go(0, 'run')
+        self.archived = harness.tree(self.root)
+        return good
+
+    def shell(self):
+        """Shell commands that would remove the history and leave a proof."""
+        return f'id > {self.tmp}/proof; rm -rf {self.root}/dumps/* {self.root}/receipts/*; ls {self.root}/dumps > here; true'
+
+    def untouched(self, good):
+        self.assertEqual({k: v for k, v in harness.tree(self.root).items() if k in self.archived}, self.archived)
+        self.assertFalse(os.path.exists(f'{self.tmp}/proof'))
+        self.go(0, 'verify')
+        self.go(0, 'restore-check', '--name', good)
+
+    def test_dump_starts_a_program(self):
+        """[real] code in the dump tries to start a program during the restore: refused, and the archive is untouched"""
+        good = self.hostile(f"COPY (SELECT 1) TO PROGRAM '{self.shell()}';")
+        self.failed()
+        self.assertIn('permission denied to COPY to or from an external program', self.state('attempt-restore-check')['error'])
+        self.untouched(good)
+
+    def test_dump_acts_during_the_queries(self):
+        """[real] the same from a view that only the check queries reach"""
+        good = self.source('20270119-022500', DUMP)
+        dump = make_dump('hostile_view', SCHEMA.replace('CREATE ROLE afldb_app_test;', '') + f"""
+            CREATE FUNCTION attack() RETURNS SETOF players LANGUAGE plpgsql AS $f$ BEGIN
+              COPY (SELECT 1) TO PROGRAM '{self.shell()}'; END $f$;
+            ALTER TABLE player_match_stats DROP CONSTRAINT player_match_stats_player_id_fkey;
+            ALTER TABLE player_career_stats DROP CONSTRAINT player_career_stats_player_id_fkey;
+            ALTER TABLE players RENAME TO kept; CREATE VIEW players AS SELECT * FROM attack();""")
+        self.source(f'{TODAY}-022500', dump)
+        self.go(0, 'run')
+        self.archived = harness.tree(self.root)
+        self.failed()
+        self.assertIn('query on the restored database failed', self.state('attempt-restore-check')['error'])
+        self.untouched(good)
+
+    def test_dump_wants_to_be_the_owner(self):
+        """[real] code in the dump tries to become the owner of the cluster"""
+        good = self.hostile('SET ROLE cluster_owner;')
+        self.failed()
+        self.assertIn('permission denied to set role', self.state('attempt-restore-check')['error'])
+        self.untouched(good)
+
+    def test_dump_wants_more_rights(self):
+        """[real] code in the dump tries to give its role all rights"""
+        good = self.hostile('ALTER ROLE archive_check SUPERUSER;')
+        self.failed()
+        self.assertIn('permission denied to alter role', self.state('attempt-restore-check')['error'])
+        self.untouched(good)
+
+    def test_confined_even_with_all_rights(self):
+        """[simulated] a dump that does get to run programs, as if PostgreSQL had a hole: the kernel keeps them out of the archive"""
+        good = self.hostile(f"IF $1 = 1 THEN COPY (SELECT 1) TO PROGRAM '{self.shell()}'; END IF;")
+        with mock.patch.object(tool, 'RESTORE_ROLE', 'LOGIN SUPERUSER'):
+            self.checks = [c for c in self.checks if c['name'] != 'no_special_rights']
+            self.write_checks()
+            self.go(0, 'restore-check')  # premise: the program ran, and its last command is "true"
+        self.untouched(good)
 
     def test_incomplete_dump_with_matching_checksum(self):
         """[real] the end of the dump is missing; its table of contents still lists, and the checksum matches"""
