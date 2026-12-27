@@ -5,12 +5,24 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { verifyClaim } from '@/lib/auth/tokens';
+import { SITE_DESIGNS } from '@/lib/site-design-names';
 
+import { designWitness, servingDesignOf } from '../deploy/release.mjs';
 import a11yConfig, { a11yBaseURL } from '../playwright.a11y.config';
 import adminComponentsConfig from '../playwright.admin-components.config';
 import adminNavConfig from '../playwright.admin-nav.config';
 import ordinaryConfig from '../playwright.config';
 import nlStressConfig from '../playwright.nl-stress.config';
+import {
+  ALL_DESIGNS,
+  BY_DESIGN_SKIPS,
+  evaluateDesign,
+  evaluateRun,
+  parseOptions,
+  type DesignRun,
+  type JsonReport,
+} from '../tools/dev/run-e2e-designs';
+import { parseDesign, witnessDesign, type SiteDesign } from './e2e/support/design';
 import { betaClaimFromEnvFile } from './e2e/support/global-setup';
 import {
   devSmokeLane,
@@ -87,9 +99,10 @@ describe('Playwright timeout policy', () => {
     expect(a11yConfig.globalTimeout).toBe(30 * 60_000);
     expect(a11yConfig.retries).toBe(0);
     expect(a11yConfig.projects?.map((p) => p.name)).toEqual(['a11y-desktop', 'a11y-mobile', 'long-page-firefox', 'search-fields']);
-    // The axe scan keeps its two projects; the Firefox project runs only the long-page check (AFLDB-ISSUE-435), and
-    // the search-fields project only the field contrast check (AFLDB-ISSUE-441).
-    expect(a11yConfig.projects?.map((p) => p.testMatch)).toEqual(['a11y.spec.ts', 'a11y.spec.ts', 'long-page.spec.ts', 'search-fields.spec.ts']);
+    // The two axe projects also run the suggestion-outline check; the Firefox project runs only the long-page check
+    // (AFLDB-ISSUE-435), and the search-fields project only the field contrast check (AFLDB-ISSUE-441).
+    const scan = ['a11y.spec.ts', 'suggestion-outline.spec.ts'];
+    expect(a11yConfig.projects?.map((p) => p.testMatch)).toEqual([scan, scan, 'long-page.spec.ts', 'search-fields.spec.ts']);
   });
 
   it('the accessibility harness runs only against loopback (its search writes nl_search_log) and aborts the health beacon', () => {
@@ -277,5 +290,107 @@ describe('E2E lanes', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('the four-design E2E run (npm run test:e2e:designs)', () => {
+  const page = (design: SiteDesign) => (design === 'classic'
+    ? '<html lang="en" data-site-layout="full"><body><header class="site-header"></header></body></html>'
+    : `<html lang="en" data-site-layout="full"><body><div class="site-design ds-root ds-${design}" data-site-design="${design}"></div></body></html>`);
+
+  type Status = 'expected' | 'unexpected' | 'flaky' | 'skipped';
+  const report = (extra: { title: string; status: Status }[] = []): JsonReport => ({
+    suites: [{
+      title: 'journeys.spec.ts',
+      specs: [{ title: 'a journey', tests: [{ projectName: 'desktop', status: 'expected' }, { projectName: 'mobile', status: 'expected' }] }],
+      suites: [{ title: 'a group', specs: extra.map((s) => ({ title: s.title, tests: [{ projectName: 'desktop', status: s.status }] })) }],
+    }, {
+      title: 'journeys.spec.ts',
+      specs: BY_DESIGN_SKIPS.map((id) => ({ title: id.split(' › ')[2], tests: [{ projectName: id.split(' › ')[0], status: 'skipped' }] })),
+    }],
+  });
+  const clean = (design: SiteDesign, over: Partial<DesignRun> = {}): DesignRun => ({
+    design, built: design, rendered: [design, design], exitCode: 0, report: report(), problems: [], ...over,
+  });
+  const all = (over: Partial<Record<SiteDesign, Partial<DesignRun>>> = {}) => ALL_DESIGNS.map((d) => clean(d, over[d]));
+
+  it('passes only when all four designs ran the same tests cleanly', () => {
+    expect(ALL_DESIGNS).toEqual(SITE_DESIGNS.map((d) => d.value));
+    expect(ALL_DESIGNS).toHaveLength(4);
+    const { exitCode, summary, verdicts } = evaluateRun(ALL_DESIGNS, all());
+    expect(exitCode).toBe(0);
+    expect(summary).toBe('PASSED in all 4 designs');
+    expect(verdicts.map((v) => [v.passed, v.failed, v.flaky, v.skipped])).toEqual(ALL_DESIGNS.map(() => [2, 0, 0, 3]));
+  });
+
+  it('fails on a failure, a flaky test, an undeclared skip, a missing skip or a Playwright error', () => {
+    for (const status of ['unexpected', 'flaky', 'skipped'] as const) {
+      // Even with exit code 0: Playwright reports a flaky or skipped test as a success.
+      const v = evaluateDesign(clean('stats-desk', { report: report([{ title: 'x', status }]) }));
+      expect(v.ok, status).toBe(false);
+      expect(v.problems.join('\n')).toContain('desktop › journeys.spec.ts › a group › x');
+    }
+    const noSkips = report();
+    noSkips.suites.pop();
+    expect(evaluateDesign(clean('classic', { report: noSkips })).problems[0]).toMatch(/expected skip is absent/);
+    expect(evaluateDesign(clean('classic', { report: { ...report(), errors: [{ message: 'global setup\nstack' }] } })).problems)
+      .toEqual(['Playwright error: global setup']);
+    expect(evaluateDesign(clean('classic', { exitCode: 1 })).ok).toBe(false);
+    expect(evaluateRun(ALL_DESIGNS, all({ 'club-archive': { exitCode: 1 } })).exitCode).toBe(1);
+  });
+
+  it('fails when a design was not executed, whether its run is empty or absent', () => {
+    const empty = evaluateRun(ALL_DESIGNS, all({ 'footy-record': { exitCode: null, report: null, rendered: [], built: null, problems: ['the build exited 1'] } }));
+    expect(empty.exitCode).toBe(1);
+    expect(empty.verdicts[1].problems).toEqual(expect.arrayContaining(['the build exited 1', 'NOT EXECUTED: no Playwright result']));
+    const absent = evaluateRun(ALL_DESIGNS, all().slice(0, 3));
+    expect(absent.exitCode).toBe(1);
+    expect(absent.verdicts[3]).toMatchObject({ design: 'club-archive', ok: false });
+    expect(evaluateRun(ALL_DESIGNS, []).exitCode).toBe(1);
+    expect(evaluateRun([], []).exitCode).toBe(1);
+  });
+
+  it('fails when the build record or the served page is of another design, or was not proved twice', () => {
+    expect(evaluateDesign(clean('stats-desk', { rendered: ['stats-desk', 'classic'] })).problems).toEqual(['the server rendered classic, not stats-desk']);
+    expect(evaluateDesign(clean('stats-desk', { rendered: ['stats-desk', null] })).ok).toBe(false);
+    expect(evaluateDesign(clean('stats-desk', { rendered: ['stats-desk'] })).ok).toBe(false);
+    expect(evaluateDesign(clean('stats-desk', { built: 'classic' })).problems).toEqual(['the build record says classic, not stats-desk']);
+  });
+
+  it('fails when one design ran fewer tests than another, and never calls a subset complete', () => {
+    const fewer = evaluateRun(ALL_DESIGNS, all({ classic: { report: report([{ title: 'only here', status: 'expected' }]) } }));
+    expect(fewer.exitCode).toBe(1);
+    expect(fewer.verdicts[1].problems[0]).toMatch(/different set of tests from classic: 1 missing, 0 extra/);
+    const subset = evaluateRun(['classic'], [clean('classic')]);
+    expect(subset.exitCode).toBe(3);
+    expect(subset.summary).toBe('PARTIAL: classic passed; NOT EXECUTED: footy-record, stats-desk, club-archive');
+  });
+
+  it('refuses unknown arguments and designs', () => {
+    expect(parseOptions([])).toMatchObject({ designs: [...ALL_DESIGNS], withA11y: false });
+    expect(parseOptions(['--designs', 'club-archive,classic', '--port', '3140']).designs).toEqual(['classic', 'club-archive']);
+    for (const argv of [['--designs', 'retro'], ['--designs'], ['--port', '80'], ['--skip']]) expect(() => parseOptions(argv)).toThrow();
+  });
+
+  it('reads the design from the page, refusing an ambiguous page and any design but the one asked for', () => {
+    for (const design of ALL_DESIGNS) {
+      // The same answers as the release tool's witness, which Playwright cannot import.
+      const response = { status: 200, type: 'text/html', body: page(design) };
+      expect(servingDesignOf(response).design).toBe(design);
+      expect(witnessDesign(page(design), null, '/')).toBe(design);
+      for (const asked of ALL_DESIGNS) {
+        expect(designWitness(response, { expect: asked }).ok).toBe(asked === design);
+        if (asked === design) expect(witnessDesign(page(design), asked, '/')).toBe(design);
+        else expect(() => witnessDesign(page(design), asked, '/')).toThrow(`renders the ${design} design, not ${asked}`);
+      }
+    }
+    for (const body of ['<html></html>', '<div data-site-design="retro"></div>', '<html data-site-layout="full"></html>', '<b class="site-header"></b>']) {
+      expect(servingDesignOf({ status: 200, type: 'text/html', body }).design).toBeNull();
+      expect(() => witnessDesign(body, null, '/')).toThrow(/Cannot tell which site design/);
+    }
+    expect(() => witnessDesign(page('stats-desk') + page('footy-record'), null, '/')).toThrow(/"stats-desk", "footy-record"/);
+    expect(parseDesign(undefined)).toBeNull();
+    expect(parseDesign('stats-desk')).toBe('stats-desk');
+    expect(() => parseDesign('Classic')).toThrow(/AFLDB_E2E_DESIGN must be one of/);
   });
 });

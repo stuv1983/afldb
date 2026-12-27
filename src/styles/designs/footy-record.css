@@ -1861,9 +1861,11 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   line-height: 1;
 }
 
-/* The open and shut mark: a small ruled square before the heading. */
+/* The open and shut mark: a small ruled square before the heading. Its empty alternative text keeps it out of the
+   heading's name: a screen reader hears "Ladder, expanded", not "minus Ladder". */
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-fold-head h2::before {
   content: '+';
+  content: '+' / '';
   display: inline-block;
   width: 1.1em;
   height: 1.1em;
@@ -1878,6 +1880,7 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fr-fold[open] > .ds-fr-fold-head h2::before {
   content: '−';
+  content: '−' / '';
   color: var(--bg);
   background: var(--text);
 }

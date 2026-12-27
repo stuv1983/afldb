@@ -58,9 +58,9 @@ export default defineConfig({
     proxy,
   },
   projects: [
-    { name: 'a11y-desktop', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'a11y-desktop', testMatch: ['a11y.spec.ts', 'suggestion-outline.spec.ts'], use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     // Chromium at the 390 px phone width the ISSUE-406 measurements use (the fixed tab bar is shown at 640 px and below).
-    { name: 'a11y-mobile', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
+    { name: 'a11y-mobile', testMatch: ['a11y.spec.ts', 'suggestion-outline.spec.ts'], use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
     // The longest public page opens in Firefox (AFLDB-ISSUE-435); needs `npx playwright install firefox`.
     { name: 'long-page-firefox', testMatch: 'long-page.spec.ts', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
     // Fields, suggestions and text in every site theme, light and dark, at three widths (AFLDB-ISSUE-441); 2x so glyph pixels are solid.
