@@ -7,7 +7,7 @@ from the staged sources. No shared database was written and no real link was dec
 
 | Question | Finding |
 |---|---|
-| Transaction sequence | `import_batches` row `running` (own commit) → one transaction: read decisions, decide in Python, write persons, picks, identities, backlog issues, batch `completed` → commit → `ANALYZE` |
+| Transaction sequence | `import_batches` row `running` (own commit) → one transaction: read decisions, decide in Python, write persons, picks, identities, backlog issues, batch `completed` → commit → `ANALYZE` (since removed, AFLDB-ISSUE-440) |
 | Isolation | READ COMMITTED (the psycopg default); each statement sees what was committed before it began |
 | Locks | none before the first write; then the rows of each `UPDATE`, in table order |
 | Stale read | the decisions were read once. A link committed after that read and before the write was overwritten from the old copy. If the import was already waiting on another person's row, the person kept the link and the pick lost it |
@@ -45,28 +45,40 @@ test holds; "waits" is read from `pg_blocking_pids`. No sleeps decide an outcome
 | Audit history | every race test compares the decision rows |
 | Rebuild and promotion | section 5 |
 
-The table names the test for each case. Results (code revision `2138d0da`; later commits change documents only):
+The table names the test for each case. Results:
 
 | Run | Result | File |
 |---|---|---|
 | Race tests, importer and page code of `b5fcd051` | **red**: 6 failed, 2 passed, exit 1. Two more were run again with the link asserted first: 2 failed, the link is gone | `red.txt` |
 | Race tests, new importer, revision `4f681001` | 7 passed, 1 failed, exit 1. The failure was the wait message, held in Python's output buffer; the clean-up also hit a statement timeout. Both corrected in `af5fd6af` | `race-first-green.txt` |
-| Whole `draftguru-import` file, `2138d0da` | **not finished at hand-back** (23:30Z): 30 of 44 passed, 0 failed, among them the first race test | `full-file.txt` |
+| Whole `draftguru-import` file, `2138d0da` | 44 passed, exit **1**: the clean-up hook of the older ISSUE-348 block met the statement timeout (each deleted `import_batches` row scans `player_match_stats`). Hook corrected in `0b46a299` | `full-file.txt` |
+| The same file, `0b46a299` | 44 passed, 0 failed, 0 skipped, exit 0 | `full-file.txt` |
+| `dob-enrichment-issues`, `player-link-concurrency`, `draft-linkage`, `2138d0da` | 57 passed, exit 0 | `full-file.txt` |
+| `release-gates`, `admin-draft`, `2138d0da` | 144 passed, exit 0 | `full-file.txt` |
 | Two Python contracts, `2138d0da` | passed; each of the 6 calls of the fix removed in turn makes one fail | `mutations.txt` |
-| DB-free suite, `2138d0da` | 15,243 passed, **3 failed**, 25 skipped, exit 1. All three are 30 s timeouts in `db-test-rebuild`. Disk load is the likely cause, not proven: the rerun was not run | `unit.txt` |
+| DB-free suite, `2138d0da` | 15,243 passed, **3 failed**, 25 skipped, exit 1. All three are 30 s timeouts in `db-test-rebuild`. That file alone at `0b46a299`, unchanged: 1,221 passed, 1 skipped, exit 0. Load on the host is the likely cause, not proven | `unit.txt`, `full-file.txt` |
 | Typecheck, lint gate, `2138d0da` | exit 0, exit 0 | `unit.txt` |
 
-Not finished or not run at hand-back: the corrected "two imports" race test on the new code, `dob-enrichment-issues`,
-`player-link-concurrency`, `draft-linkage`, `release-gates`, `admin-draft`. The cluster ran the last runs with `fsync`,
+The branch was then merged with `origin/main` `64011110`, which removes every `ANALYZE` from the importers (AFLDB-ISSUE-440). Both
+contracts and the whole file were run again on the merged tree; those counts are in the pull request, not here.
+
+The cluster ran the last runs with `fsync`,
 `synchronous_commit` and `full_page_writes` off (disposable data; nothing here measures durability).
 
 ## 4. How long an administrator can wait
 
-**Not measured on the new code.** From the person lock to the commit, an administrator's decision on any DraftGuru person waits,
-so the wait is at most the length of the import's transaction.
+Measured once, new importer at `0b46a299`, default durability settings, on a host whose disk was busy with other jobs.
+A second session asked for the page's row lock on one DraftGuru person as soon as the import held it.
 
-Only a decision on a DraftGuru person waits. The site's reads do not. The full reload already updated every person row
-before this change, so administrators already waited there; the wait now starts slightly earlier.
+| Import | Whole run | Person lock held | The administrator waited |
+|---|---|---|---|
+| `--link-only` | 0.39 s | 0.34 s | 0.33 s |
+| full reload | 38.87 s | 18.32 s | 18.31 s |
+
+This is the longest wait: a click later in the import waits less. The old importer was not timed. The full reload
+wrote every person row before this change too, so an administrator could already wait there (by reading only).
+Page queries stop after 5 s by default (`AFLDB_STATEMENT_TIMEOUT_MS`). So a link clicked early in a full reload like this one fails with an
+error and records nothing; the administrator repeats it after the import. A `--link-only` import is short enough to wait for.
 
 ## 5. Rebuild and promotion
 

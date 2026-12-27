@@ -1399,7 +1399,8 @@ unlinked (the decision row itself was kept).
   pick or the issue. The import uses the same order, so they cannot deadlock. A new writer must keep it: person, pick, issue.
 - **Who wins.** A decision committed before the import locks that person is read and applied; an automatic bridge that
   contradicts it refuses the run, as before. A later decision waits for the import to end and is then judged on what the import left.
-- **What an administrator sees.** A decision on a DraftGuru person waits while an import is writing. Editing a pick's
+- **What an administrator sees.** A decision on a DraftGuru person waits while an import is writing. Page queries stop after 5 s, so during a full
+  reload (locks held 18 s when measured) it can fail with an error and record nothing: repeat it after the import. Editing a pick's
   facts and every other page are affected no more than before.
 - **A pick that carries a decision.** A decision is found through the pick it was made on. A reviewed reload that deletes
   that pick while the person keeps another is refused, because the next import would no longer see the decision; record
