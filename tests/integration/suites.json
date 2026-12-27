@@ -24,6 +24,7 @@
   "files": {
     "tests/fitzroy-core-import.test.ts": {"minPassed":{"tier-p":118,"seeded":118}},
     "tests/integration/access-codes.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
+    "tests/integration/afl-api-debutants.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
     "tests/integration/admin-audit.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
     "tests/integration/admin-awards.test.ts": {"minPassed":{"tier-p":44,"seeded":44}},
     "tests/integration/admin-brownlow.test.ts": {"minPassed":{"tier-p":48,"seeded":48}},
@@ -123,7 +124,7 @@
     "tests/integration/player-honours.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
     "tests/integration/player-link-concurrency.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
     "tests/integration/player-matching.test.ts": {"minPassed":{"tier-p":27,"seeded":27}},
-    "tests/integration/privileges.test.ts": {"minPassed":{"tier-p":46,"seeded":46}},
+    "tests/integration/privileges.test.ts": {"minPassed":{"tier-p":47,"seeded":47}},
     "tests/integration/public-fixtures.test.ts": {"minPassed":{"tier-p":12,"seeded":12}},
     "tests/integration/query-builder.test.ts": {"minPassed":{"tier-p":29,"seeded":29}},
     "tests/integration/release-gates.test.ts": {"minPassed":{"tier-p":88,"seeded":88}},
@@ -135,7 +136,7 @@
     "tests/integration/settle-afl-api-issue276.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
     "tests/integration/settle-afl-api-state-b.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
     "tests/integration/settle-afl-api.test.ts": {
-      "minPassed": {"tier-p":76,"seeded":76,"od5":77},
+      "minPassed": {"tier-p":79,"seeded":79,"od5":80},
       "expectedSkips": [
         {"title":"AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery) OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection [runs in the dedicated OD-5 step: needs an afldb_v2_rb_*_test copy; docs/testing.md]","profiles":["tier-p","seeded"],"reason":"the OD-5 reinstate precondition admits only an afldb_v2_rb_*_test database name","passesIn":{"profile":"od5","title":"OD-5 reinstate (rolled back, no rebuild)"}}
       ]

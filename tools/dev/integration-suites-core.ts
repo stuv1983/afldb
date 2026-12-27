@@ -50,6 +50,26 @@ export type SuiteManifest = {
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 
 /** Every structural problem in the manifest, and every integration file it does not assign. Empty means valid. */
+/**
+ * Object keys that occur twice in one object of a JSON text. JSON.parse silently keeps the last one, so a second entry for a
+ * file (two branches adding the same line) could lower its floor unnoticed. The text must already have been parsed.
+ */
+export function duplicateKeys(json: string): string[] {
+  const duplicates: string[] = [];
+  const open: Set<string>[] = [];
+  for (const m of json.matchAll(/("(?:[^"\\]|\\.)*")(\s*:)?|[{}]/g)) {
+    if (m[0] === '{') open.push(new Set());
+    else if (m[0] === '}') open.pop();
+    else if (m[2] !== undefined) {
+      const key = JSON.parse(m[1]) as string;
+      const keys = open[open.length - 1];
+      if (keys.has(key)) duplicates.push(key);
+      keys.add(key);
+    }
+  }
+  return duplicates;
+}
+
 export function manifestProblems(manifest: SuiteManifest, integrationFilesOnDisk: readonly string[], exists: (path: string) => boolean): string[] {
   const problems: string[] = [];
   if (manifest?.version !== 1 || !Array.isArray(manifest.profiles) || !Array.isArray(manifest.optional) || typeof manifest.files !== 'object') {
@@ -226,7 +246,7 @@ export type Outcome = 'verified' | 'failed' | 'refused' | 'not-run';
 export const EXIT = { full: 0, failed: 1, refused: 2, partial: 3 } as const;
 
 /** The command's exit code and headline. Only every profile verified, in a complete selection, is a full pass. */
-export function overallResult(manifest: SuiteManifest, outcomes: Readonly<Record<string, Outcome>>, crossProblems: number): { exit: number; headline: string } {
+export function overallResult(manifest: SuiteManifest, outcomes: Readonly<Record<string, Outcome>>, crossProblems: number, dirty: boolean): { exit: number; headline: string } {
   const of = (o: Outcome) => manifest.profiles.filter((p) => (outcomes[p.id] ?? 'not-run') === o).map((p) => p.id);
   const total = manifest.profiles.length;
   if (of('failed').length || crossProblems) return { exit: EXIT.failed, headline: `FAILED: ${of('failed').join(', ') || 'cross-profile reconciliation'}` };
@@ -234,5 +254,6 @@ export function overallResult(manifest: SuiteManifest, outcomes: Readonly<Record
   const missing = of('not-run');
   if (of('verified').length === 0) return { exit: EXIT.refused, headline: 'REFUSED: no profile ran' };
   if (missing.length) return { exit: EXIT.partial, headline: `PARTIAL: ${total - missing.length} of ${total} profiles verified; NOT the full integration result. Not run: ${missing.join(', ')}` };
+  if (dirty) return { exit: EXIT.partial, headline: `MODIFIED TREE: all ${total} profiles verified, but the result belongs to no revision; NOT the full integration result` };
   return { exit: EXIT.full, headline: `FULL PASS: all ${total} profiles verified` };
 }

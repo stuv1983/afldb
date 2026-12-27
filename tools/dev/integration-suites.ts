@@ -8,7 +8,7 @@
  *
  * Exit status: 0 only when ALL profiles are verified at one revision; 1 a test, floor, skip or process failed;
  * 2 refused (missing prerequisite, wrong database, unassigned file, bad argument); 3 the selected profiles are verified
- * but others did not run (PARTIAL).
+ * but others did not run (PARTIAL), or the tree was modified (--allow-dirty).
  *
  * Only an isolated cluster is ever touched. No DSN is read, built or printed here: isolated-pg supplies them.
  */
@@ -21,15 +21,17 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 
 import { checkDedicatedTargets, DEDICATED_PROFILES, readVitestJsonReport, type VitestJsonReport } from './dedicated-suite-core';
 import {
-  crossProfileProblems, deselectPattern, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems, overallResult,
+  crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems, overallResult,
   PROBE_PREFIX, profileFiles, type DataClass, type Outcome, type ProfileSource, type ProfileVerdict, type SuiteManifest, type SuiteProfile,
 } from './integration-suites-core';
 
 const me = 'integration-suites';
 const ROOT = process.cwd();
 const BROWNLOW_ROOT = 'AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT';
-/** A change under any of these makes a prepared base stale (docs/testing.md section 4), plus the overlay tool itself. */
-const BASE_INPUTS = ['src/db/migrations', 'tools/db', 'tools/migration', 'tools/rebuild', 'tools/records', 'data', 'tools/v2/rebuild-tier-p.ts'];
+/** A change under any of these makes a prepared base stale (docs/testing.md section 4): the rebuild, then what the overlay runs. */
+const BASE_INPUTS = ['src/db/migrations', 'tools/db', 'tools/migration', 'tools/rebuild', 'tools/records', 'data', 'tools/v2/rebuild-tier-p.ts',
+  'tools/v2/apply-gap029-match-events.ts', 'tools/v2/gap029-common.ts', 'tools/v2/gap029-rookie-selections-production.ts', 'src/db/queries/admin-draft.ts',
+  'tests/rookie-relisting-outcomes.ts', 'tests/height-adjudications.ts'];
 /** The only AFLDB_* variables a child inherits; every switch that changes what a suite runs is set per profile, below. */
 const PASS_ENV = new Set(['AFLDB_V2_PG_ROOT', 'AFLDB_V2_PG_PORT', 'AFLDB_V2_PG_BIN', 'AFLDB_PYTHON']);
 
@@ -55,7 +57,7 @@ const USAGE = `usage: npm run test:integration:all -- [options]
   --resume              keep profiles already verified in --out at this exact revision, manifest and base
   --out <dir>           reports and logs (default <AFLDB_V2_PG_ROOT>/integration/<label>)
   --phase-b-port <n>    free port for the ISSUE-265 Phase B private cluster
-  --allow-dirty         run on a modified working tree; the result says so and cannot be resumed
+  --allow-dirty         run on a modified working tree; never exit 0, and the result cannot be resumed
 environment: AFLDB_V2_PG_ROOT, AFLDB_V2_PG_PORT, AFLDB_V2_PG_BIN (a started isolated cluster with roles), ${BROWNLOW_ROOT}`;
 
 type Options = {
@@ -387,7 +389,7 @@ async function main(argv: string[]): Promise<number> {
   if (!existsSync(join(ROOT, MANIFEST_PATH)) || !existsSync(join(ROOT, 'tools/v2/isolated-pg.ts'))) refuse('run from the checkout root');
   const manifestText = readFileSync(join(ROOT, MANIFEST_PATH), 'utf8');
   const manifest = JSON.parse(manifestText) as SuiteManifest;
-  const problems = manifestProblems(manifest, integrationFilesOnDisk(), (p) => existsSync(join(ROOT, p)));
+  const problems = [...duplicateKeys(manifestText).map((k) => `key '${k}' occurs twice in one object`), ...manifestProblems(manifest, integrationFilesOnDisk(), (p) => existsSync(join(ROOT, p)))];
   if (problems.length) refuse(`${MANIFEST_PATH} is not valid:\n  ${problems.join('\n  ')}`);
   if (options.list) {
     for (const p of manifest.profiles) console.log(`${p.id.padEnd(28)} ${String(profileFiles(manifest, p.id).length).padStart(3)} files  ${p.data.padEnd(16)} ${p.summary}`);
@@ -403,7 +405,7 @@ async function main(argv: string[]): Promise<number> {
   const selected = manifest.profiles.filter((p) => !options.only || options.only.includes(p.id));
   const needs = (source: string) => selected.some((p) => p.source === source);
 
-  // Every prerequisite is checked before the first test, so a run that cannot complete is refused now and not hours later.
+  // Every prerequisite is checked (of the Phase B port only that one was given) before the first test, so a run that cannot complete is refused now and not hours later.
   if (process.platform !== 'linux') refuse('Linux is required (docs/testing.md)');
   for (const v of ['AFLDB_V2_PG_ROOT', 'AFLDB_V2_PG_PORT', 'AFLDB_V2_PG_BIN']) if (!process.env[v]) refuse(`${v} must be exported (docs/testing.md section 4)`);
   if (!isAbsolute(process.env.AFLDB_V2_PG_ROOT as string)) refuse('AFLDB_V2_PG_ROOT must be an absolute path');
@@ -431,7 +433,7 @@ async function main(argv: string[]): Promise<number> {
       } else {
         let stamp: Stamp | undefined = readJson<Record<string, Stamp>>(stampsPath(), {})[options.label];
         const problem = stamp && stampProblem(stamp);
-        if (stamp && problem) refuse(`the prepared base '${stamp.base}' ${problem}. Drop it by name and run --prepare again, or prepare under another --label`);
+        if (stamp && problem) refuse(`the prepared base '${stamp.base}' ${problem}. Run --prepare with another --label; the old databases can then be dropped by name with isolated-pg drop-db`);
         if (!stamp && !options.prepare) refuse(`no prepared base for label '${options.label}': run with --prepare, or name a hand-built one (--base, --overlay, --bridge, --trust-base)`);
         stamp ??= await prepare(options.label, out, dbs);
         ({ base, overlay, bridge } = stamp);
@@ -475,7 +477,7 @@ function summarise(ctx: Context, records: Record<string, Record_>, resumed: stri
   const cross = crossProfileProblems(manifest, reports);
   if (git('rev-parse', 'HEAD') !== ctx.head || (git('status', '--porcelain') !== '') !== ctx.dirty) cross.push('the checkout changed while the suites ran');
   const outcomes = Object.fromEntries(Object.values(records).map((r) => [r.profile, r.outcome]));
-  const overall = overallResult(manifest, outcomes, cross.length);
+  const overall = overallResult(manifest, outcomes, cross.length, ctx.dirty);
   const exit = interrupted ? (interrupted === 'SIGINT' ? 130 : 143) : overall.exit;
   const headline = interrupted ? `INTERRUPTED by ${interrupted}: no result` : overall.headline;
 

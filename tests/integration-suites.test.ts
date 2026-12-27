@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { DEDICATED_PROFILES, type VitestJsonReport } from '../tools/dev/dedicated-suite-core';
 import {
-  classifyDatabase, crossProfileProblems, deselectPattern, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems,
+  classifyDatabase, crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems,
   overallResult, profileFiles, type Outcome, type SuiteManifest,
 } from '../tools/dev/integration-suites-core';
 
@@ -28,6 +28,12 @@ describe('integration suite manifest contract', () => {
   it('assigns every integration test file to a profile, and names no file or profile that does not exist', () => {
     expect(onDisk.length).toBeGreaterThan(100);
     expect(manifestProblems(manifest, onDisk, exists)).toEqual([]);
+  });
+
+  it('names every key once: JSON.parse would silently keep the last of two entries for a file', () => {
+    expect(duplicateKeys(readFileSync(join(repo, MANIFEST_PATH), 'utf8'))).toEqual([]);
+    expect(duplicateKeys('{"a":{"x":1,"y":"a\\":{"},"b":[{"x":1},{"x":"x"}],"\\u0061":2}')).toEqual(['a']);
+    expect(duplicateKeys('{"files":{"f":{"n":2,"n":1},"f":{}}}')).toEqual(['n', 'f']);
   });
 
   it('assigns the DB-backed test files outside tests/integration', () => {
@@ -135,7 +141,7 @@ describe('integration suite verdicts', () => {
 
   it('also applies the dedicated contract of a profile', () => {
     const file = DEDICATED_PROFILES.od5.files[0];
-    const v = evaluateProfileReport(manifest, 'od5', rep({ [file]: Array.from({ length: 77 }, (_, i): T => [`t${i}`, 'passed']) }), 0);
+    const v = evaluateProfileReport(manifest, 'od5', rep({ [file]: Array.from({ length: manifest.files[file].minPassed.od5 }, (_, i): T => [`t${i}`, 'passed']) }), 0);
     expect(v.problems).toEqual(['contract od5: required case did not pass exactly once (0): OD-5 reinstate (rolled back, no rebuild)']);
   });
 
@@ -154,9 +160,10 @@ describe('integration suite verdicts', () => {
   });
 
   it('only every profile verified is exit 0; a partial run says PARTIAL and exits 3', () => {
-    const r = (o: Record<string, Outcome>, cross = 0) => overallResult(mini, o, cross);
+    const r = (o: Record<string, Outcome>, cross = 0, dirty = false) => overallResult(mini, o, cross, dirty);
     expect(r({ 'tier-p': 'verified', seeded: 'verified' })).toEqual({ exit: EXIT.full, headline: 'FULL PASS: all 2 profiles verified' });
     expect(r({ 'tier-p': 'verified', seeded: 'verified' }, 1).exit).toBe(EXIT.failed);
+    expect(r({ 'tier-p': 'verified', seeded: 'verified' }, 0, true)).toMatchObject({ exit: EXIT.partial, headline: expect.stringMatching(/^MODIFIED TREE: .*NOT the full integration result/) });
     expect(r({ seeded: 'verified' })).toMatchObject({ exit: EXIT.partial, headline: expect.stringMatching(/^PARTIAL: 1 of 2 .*NOT the full integration result\. Not run: tier-p/) });
     expect(r({ 'tier-p': 'refused', seeded: 'verified' }).exit).toBe(EXIT.refused);
     expect(r({ 'tier-p': 'refused', seeded: 'failed' }).exit).toBe(EXIT.failed);
@@ -189,7 +196,7 @@ describe.skipIf(process.platform !== 'linux')('[requires Linux: process groups, 
     }
   };
   /** A repository with three profiles and a stub isolated-pg that tracks database names and what each one holds. */
-  const setup = (files: Record<string, string> = {}) => {
+  const setup = (files: Record<string, string> = {}, timeoutMinutes = 2) => {
     top = mkdtempSync(join(tmpdir(), 'afldb-itall-'));
     root = join(top, 'repo');
     write('tests/integration/suites.json', JSON.stringify({
@@ -197,7 +204,7 @@ describe.skipIf(process.platform !== 'linux')('[requires Linux: process groups, 
       profiles: [
         { id: 'tier-p', data: 'tier-p', source: 'overlay', mode: 'per-file', timeoutMinutes: 2, summary: 's' },
         { id: 'seeded', data: 'seeded', source: 'base', mode: 'per-file', timeoutMinutes: 2, summary: 's' },
-        { id: 'schema-only', data: 'schema-only', source: 'migrate', mode: 'shared', timeoutMinutes: 2, summary: 's' },
+        { id: 'schema-only', data: 'schema-only', source: 'migrate', mode: 'shared', timeoutMinutes, summary: 's' },
       ],
       optional: [{ id: 'extra', reason: 'why', how: 'how' }],
       files: { 'tests/integration/both.test.ts': { minPassed: { 'tier-p': 2, seeded: 2 } }, 'tests/integration/own.test.ts': { minPassed: { 'schema-only': 2 } } },
@@ -303,6 +310,25 @@ if (cmd === 'run') {
     rmSync(at('tests/integration/new.test.ts'));
     write('tests/integration/own.test.ts', `${PASS}\n`);
     refused(go(), /working tree is modified/);
+    // With --allow-dirty every profile may verify, and the result is still not the full pass.
+    const dirty = go(['--allow-dirty']);
+    expect(dirty.text).toMatch(/MODIFIED TREE: all 3 profiles verified.*\(exit 3\)/);
+    expect(dirty.text).not.toMatch(/FULL PASS/);
+    expect(dirty.status).toBe(3);
+    // A second entry for a file, which JSON.parse would accept.
+    const text = readFileSync(at('tests/integration/suites.json'), 'utf8');
+    write('tests/integration/suites.json', text.replace('"files":{', '"files":{"tests/integration/own.test.ts":{"minPassed":{"schema-only":1}},'));
+    refused(go(), /key 'tests\/integration\/own\.test\.ts' occurs twice/);
+  }, 150_000);
+
+  it('a profile that exceeds its time limit fails, ends its children and drops its database', async () => {
+    setup({ 'tests/integration/own.test.ts': `import { writeFileSync } from 'node:fs';\n${PASS}it('waits', async () => { writeFileSync('../pid', String(process.pid)); await new Promise((r) => setTimeout(r, 60000)); }, 70000);\n` }, 0.4);
+    const r = go(['--only', 'schema-only']);
+    expect(r.text).toMatch(/stopped after 0\.4 minutes/);
+    expect(r.status).toBe(1);
+    expect(databases()).toEqual(ORIGINAL);
+    const worker = Number(readFileSync(at('..', 'pid'), 'utf8'));
+    await expect.poll(() => { try { process.kill(worker, 0); return 'alive'; } catch { return 'gone'; } }, { timeout: 30_000 }).toBe('gone');
   }, 150_000);
 
   it('an interrupted run is non-zero, ends its children and drops its database', async () => {
