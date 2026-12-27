@@ -72,7 +72,7 @@
     "tests/integration/derived-rebuild-parity.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
     "tests/integration/dob-enrichment-issues.test.ts": {"minPassed":{"tier-p":40,"seeded":40}},
     "tests/integration/draft-linkage.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
-    "tests/integration/draftguru-import.test.ts": {"minPassed":{"tier-p":36,"seeded":36}},
+    "tests/integration/draftguru-import.test.ts": {"minPassed":{"tier-p":36,"seeded":44}},
     "tests/integration/email-intake.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
     "tests/integration/first-kick-goal-reload-links.test.ts": {"minPassed":{"tier-p":23,"seeded":23}},
     "tests/integration/fk-indexes.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},

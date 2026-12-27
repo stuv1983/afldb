@@ -1,0 +1,43 @@
+importer and page code: b5fcd051
+rev b5fcd0516cd7d2d546c6a18b120346289f832865 dirty 3 db afldb_v2_dgred_test from old
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only) 22678ms
+   → the link waits for the import instead of being overwritten by it: expected false to be true // Object.is equality
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (full reload) 66429ms
+   → the link waits for the import instead of being overwritten by it: expected false to be true // Object.is equality
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link committed while the import waits for another person 27035ms
+   → expected { player: 1, status: 'resolved', …(3) } to deeply equal { player: 1, status: 'resolved', …(3) }
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > never leaves a confirmed-unlinked decision beside an automatic link 31878ms
+   → expected { ok: true } to match object { ok: false, …(1) }
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > refuses, and does not transfer, a player an administrator gave to another person 11619ms
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > runs two imports one after the other, with a link made during the first kept by both 25561ms
+   → expected 'AFLDB DraftGuru import (AFLDB-ISSUE-2…' to contain 'waiting for another DraftGuru import …'
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > a killed import and a dry run write nothing and let the waiting link through 58728ms
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > refuses a reviewed reload that deletes the pick a decision was made on while the person stays 66392ms
+   → AFLDB DraftGuru import (Stage B2-4/5)
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only)
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (full reload)
+AssertionError: the link waits for the import instead of being overwritten by it: expected false to be true // Object.is equality
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link committed while the import waits for another person
+AssertionError: expected { player: 1, status: 'resolved', …(3) } to deeply equal { player: 1, status: 'resolved', …(3) }
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > never leaves a confirmed-unlinked decision beside an automatic link
+AssertionError: expected { ok: true } to match object { ok: false, …(1) }
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > runs two imports one after the other, with a link made during the first kept by both
+AssertionError: expected 'AFLDB DraftGuru import (AFLDB-ISSUE-2…' to contain 'waiting for another DraftGuru import …'
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > refuses a reviewed reload that deletes the pick a decision was made on while the person stays
+AssertionError: AFLDB DraftGuru import (Stage B2-4/5)
+ Test Files  1 failed (1)
+      Tests  6 failed | 2 passed | 36 skipped (44)
+VITEST_EXIT 1
+--- second red run (link asserted first)
+importer and page code: b5fcd051
+rev b5fcd0516cd7d2d546c6a18b120346289f832865 dirty 3 db afldb_v2_dgredb_test from old
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only) 18805ms
+   → an import that read the decisions before the link must not undo it: expected { player: null, …(4) } to deeply equal { player: 1, status: 'resolved', …(3) }
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (full reload) 54287ms
+   → an import that read the decisions before the link must not undo it: expected { player: null, …(4) } to deeply equal { player: 1, status: 'resolved', …(3) }
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only)
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (full reload)
+AssertionError: an import that read the decisions before the link must not undo it: expected { player: null, …(4) } to deeply equal { player: 1, status: 'resolved', …(3) }
+ Test Files  1 failed (1)
+      Tests  2 failed | 42 skipped (44)
+VITEST_EXIT 1

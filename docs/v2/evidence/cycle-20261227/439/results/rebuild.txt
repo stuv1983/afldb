@@ -1,0 +1,5 @@
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+DraftGuru tables after a rebuild with the old importer (b5fcd051) and with the new one (2138d0da): identical
+persons 5057, linked 3564, md5 e9ce66c0dd917e9cb72ee66427c20385 (both)
+picks 6810, linked 5213, md5 66c3744ee62dd8e092b5c62be86423c2 (both)
+import_draftguru.py batches 2, completed 2 (both)

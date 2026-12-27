@@ -1,0 +1,17 @@
+rev 4f681001f9f909196676f1c1722cf2ea6df427e2 dirty 0 db afldb_v2_dgg2_test from old
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (--link-only) 43764ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link made after the import has read the decisions, and repeats without a change (full reload) 152134ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > keeps a link committed while the import waits for another person 21436ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > never leaves a confirmed-unlinked decision beside an automatic link 36706ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > refuses, and does not transfer, a player an administrator gave to another person 10404ms
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > runs two imports one after the other, with a link made during the first kept by both 30611ms
+   → expected '' to contain 'waiting for another DraftGuru import …'
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > a killed import and a dry run write nothing and let the waiting link through 45003ms
+ ✓ tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > refuses a reviewed reload that deletes the pick a decision was made on while the person stays 62939ms
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439)
+PostgresError: canceling statement due to statement timeout
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > runs two imports one after the other, with a link made during the first kept by both
+AssertionError: expected '' to contain 'waiting for another DraftGuru import …'
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed | 36 skipped (44)
+VITEST_EXIT 1

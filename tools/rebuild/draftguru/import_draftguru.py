@@ -63,6 +63,26 @@ changes are empty or all named by a reviewed ``--reconciliation`` file pinned by
 the file format and the matching rules are in ``reload_guard.py``. ``--link-only`` never deletes
 or rewrites a source-owned row and is unchanged (it refuses the new flags).
 
+Administrator decisions made while an import runs (AFLDB-ISSUE-439, 2026-12-27)
+------------------------------------------------------------------------------
+Both write paths run at READ COMMITTED and hold these locks, in this order:
+
+  1. ``IMPORT_LOCK_KEY``, a session advisory lock taken before anything is read (the reload guard
+     included), so two DraftGuru imports never overlap; the second waits holding nothing else;
+  2. every stored DraftGuru ``draft_persons`` row (``PERSON_LOCK_SQL``), taken BEFORE the live link
+     decisions are read and held to commit or rollback;
+  3. ``draft_picks``, ``external_identities`` and ``data_issues`` rows, as they are written.
+
+Every administrator decision on a DraftGuru person (``src/db/queries/player-links.ts``
+``lockUnresolvedTarget``; ``player-discrepancies.ts``) locks that person first and then the pick or
+the issue, so those actions serialise with the import on the person and cannot deadlock with it.
+That does not cover the draft editor (``admin-draft.ts``), which locks a pick first and in some
+paths then a player: by reading, it and an import can still deadlock, as before; PostgreSQL then
+aborts one side, which rolls back. A decision committed before the person lock is read and applied.
+A later link or confirmed-unlinked decision waits for the import, then re-checks the person the
+import left; accepting or reopening a discrepancy gives up after 5 s and records nothing. ``check_decisions_kept`` re-reads the decisions as the last step and
+refuses the whole run if they are not the ones it applied.
+
 ``--link-only`` (AFLDB-ISSUE-222 Phase 4b, 2026-09-19)
 ------------------------------------------------------
 A second, separate write path that applies ONLY the already-reviewed trusted linkage to a
@@ -266,6 +286,33 @@ def sync_backlog_issues(cur) -> dict[str, int]:
     cur.execute(backlog_issues_sql())
     opened, refreshed, resolved, superseded = cur.fetchone()
     return {"opened": opened, "refreshed": refreshed, "resolved": resolved, "superseded": superseded}
+
+
+# --- AFLDB-ISSUE-439: administrator decisions made while an import runs (see the module docstring) ---
+# The 0xAF1DB (717275) advisory namespace, key 5; keys 1-4 are listed in src/db/queries/admin-fixtures.ts.
+IMPORT_LOCK_KEY = (717275, 5)
+# NO KEY UPDATE is the weakest lock that conflicts with the administrator's FOR UPDATE; unlike FOR UPDATE it does not
+# block another table's foreign-key check on the person.
+PERSON_LOCK_SQL = """SELECT id FROM draft_persons
+ WHERE source_id = %s
+ ORDER BY id FOR NO KEY UPDATE"""
+
+
+def lock_draftguru_imports(pg) -> None:
+    """One DraftGuru import at a time. Session-level: it spans the reload guard's own transaction and import_batch's
+    first commit, and ends with the connection."""
+    with pg.cursor() as cur:
+        cur.execute("SELECT pg_try_advisory_lock(%s, %s)", IMPORT_LOCK_KEY)
+        row = cur.fetchone()
+        if row is None or row[0] is not True:
+            print("  waiting for another DraftGuru import to finish", flush=True)
+            cur.execute("SELECT pg_advisory_lock(%s, %s)", IMPORT_LOCK_KEY)
+
+
+def lock_draft_persons(cur, source_id: int) -> None:
+    """Take the lock every administrator link decision takes first. The next statement's snapshot is newer than the
+    wait, so it sees every decision that committed before this returned."""
+    cur.execute(PERSON_LOCK_SQL, (source_id,))
 
 
 class ImportFailure(RuntimeError):
@@ -1024,6 +1071,46 @@ def apply_authority(cur, rep, persons: dict[str, dict], ledger: dict[str, dict],
     return stats
 
 
+def check_decisions_kept(cur, source_id: int, live: dict[str, dict], ledger: dict[str, dict],
+                         afl_players: dict[str, list[int]], manual_players: dict[str, list[int]],
+                         dg_identities: dict[str, int]) -> None:
+    """AFLDB-ISSUE-439: the last step before the commit. The live decisions must still be the ones this run applied.
+
+    Two things can change them. A decision on a person this run did not lock (a row another writer inserted after the
+    lock) would have been overwritten. And a reviewed reload that deletes the pick a decision was recorded on, while the
+    person keeps another pick, would leave this run's link in place but let the NEXT import drop it: the decision is
+    found through its pick. That one may proceed only if the tracked ledger already records the same decision.
+    """
+    now = read_live_decisions(cur, source_id)
+
+    def in_ledger(url: str) -> bool:
+        entry, decision = ledger.get(url), live[url]
+        if entry is None or entry["decision"] != decision["action"]:
+            return False
+        if entry["target"] is None:
+            return True
+        source, external_id = entry["target"]["source"], entry["target"]["external_id"]
+        if source == AFLTABLES_SOURCE_KEY:
+            players = afl_players.get(external_id, [])
+        elif source == MANUAL_SOURCE_KEY:
+            players = manual_players.get(external_id, [])
+        else:
+            players = [dg_identities[url]] if url in dg_identities else []
+        return players == [decision["player_id"]]
+
+    unapplied = [url for url in now if now[url] != live.get(url)]
+    dropped = [url for url in live if url not in now and not in_ledger(url)]
+    if unapplied:
+        raise ImportFailure(
+            f"{len(unapplied)} administrator link decision(s) were recorded while this import ran and are not in what "
+            "it wrote. Nothing has been written; run the import again.")
+    if dropped:
+        raise ImportFailure(
+            f"this reload deletes the draft pick that carries an administrator's link decision for {len(dropped)} "
+            f"person(s) who stay in the population ({', '.join(sorted(dropped)[:5])}); the next import would undo the "
+            "decision. Nothing has been written. Record it in the tracked ledger (export_link_decisions.py) first.")
+
+
 def reconcile_draftguru_identities(cur, rep, persons: dict[str, dict], source_id: int,
                                    snapshot_label: str, acknowledged: bool) -> None:
     """external_identities(draftguru): one row per DraftGuru person, bridged or not.
@@ -1470,12 +1557,14 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
     dsn = require_env("AFLDB_IMPORT_DATABASE_URL")
     print(f"  target: {safe_dsn(dsn)}")
     pg = connect_pg(dsn)
+    lock_draftguru_imports(pg)
 
     with import_batch(pg, SOURCE_KEY, "import_draftguru.py", "draft_persons",
                       notes=batch_notes(prepared, args.label)) as batch:
         with pg.cursor() as cur:
             source_id = resolve_source_id(cur, SOURCE_KEY)
             afltables_source_id = resolve_source_id(cur, AFLTABLES_SOURCE_KEY)
+            lock_draft_persons(cur, source_id)          # before the decisions are read (AFLDB-ISSUE-439)
             afl_players = resolve_afltables_players(cur, afltables_source_id)
             manual_players = resolve_manual_players(cur)
             live = read_live_decisions(cur, source_id)
@@ -1517,6 +1606,9 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
             rep.result(f"rows updated: {table}", count)
         for name, value in backlog_issues.items():
             rep.result(f"backlog issues: {name}", value)
+
+        with pg.cursor() as cur:
+            check_decisions_kept(cur, source_id, live, prepared["ledger"], afl_players, manual_players, dg_identities)
 
         if args.dry_run:
             raise DryRunComplete()
@@ -1635,6 +1727,7 @@ def run_import(args, prepared: dict, rep) -> int:
     dsn = require_env("AFLDB_IMPORT_DATABASE_URL")
     print(f"  target: {safe_dsn(dsn)}")
     pg = connect_pg(dsn)
+    lock_draftguru_imports(pg)
 
     enforce_reload_guard(pg, rep, args, prepared)
 
@@ -1643,6 +1736,7 @@ def run_import(args, prepared: dict, rep) -> int:
         with pg.cursor() as cur:
             source_id = resolve_source_id(cur, SOURCE_KEY)
             afltables_source_id = resolve_source_id(cur, AFLTABLES_SOURCE_KEY)
+            lock_draft_persons(cur, source_id)          # before the decisions are read (AFLDB-ISSUE-439)
             club_ids = resolve_club_ids(cur)
             afl_players = resolve_afltables_players(cur, afltables_source_id)
             manual_players = resolve_manual_players(cur)
@@ -1755,6 +1849,9 @@ def run_import(args, prepared: dict, rep) -> int:
             rep.result(f"authority: {name}", value)
         for name, value in backlog_issues.items():
             rep.result(f"backlog issues: {name}", value)
+
+        with pg.cursor() as cur:
+            check_decisions_kept(cur, source_id, live, prepared["ledger"], afl_players, manual_players, dg_identities)
 
         if args.dry_run:
             raise DryRunComplete()

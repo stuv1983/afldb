@@ -9,12 +9,13 @@ therefore builds the incoming ``prepared`` frame from the target's own stored Dr
 runs the REAL ``import_draftguru.main`` against the real database as the ``afldb_import`` role
 (``AFLDB_IMPORT_DATABASE_URL``, supplied by the test harness):
 
-    python draftguru_reload_guard_db_driver.py [--omit-url URL]... [--incoming-origin ID=TEXT]...
-           [--incoming-rank URL=N]... -- <importer argv>
+    python draftguru_reload_guard_db_driver.py [--omit-url URL]... [--omit-pick ID]...
+           [--incoming-origin ID=TEXT]... [--incoming-rank URL=N]... -- <importer argv>
     python draftguru_reload_guard_db_driver.py --probe-null-key URL YEAR
 
 ``--omit-url`` leaves every pick and the person of that player_url out of the incoming frame (the
-ING-2 situation: the snapshot does not carry rows the target stores). ``--incoming-origin`` sets
+ING-2 situation: the snapshot does not carry rows the target stores); ``--omit-pick`` leaves out one
+stored pick and keeps the person (AFLDB-ISSUE-439). ``--incoming-origin`` sets
 the incoming ``original_club_raw`` of stored pick ID; ``--incoming-rank`` sets an incoming
 person's ``dg_person_id``. ``--probe-null-key`` calls ``reload_guard.read_surface`` with one
 incoming pick whose reload key has a NULL ``draft_kind`` and prints which stored ids matched
@@ -47,7 +48,7 @@ PERSON_SQL = """SELECT player_url, dg_person_id, display_name_raw, name_key, rep
                   FROM draft_persons WHERE source_id = %s ORDER BY dg_person_id"""
 
 
-def stored_frame(omit: set[str], origins: dict[int, str], ranks: dict[str, int]) -> dict:
+def stored_frame(omit: set[str], omit_picks: set[int], origins: dict[int, str], ranks: dict[str, int]) -> dict:
     pg = common.connect_pg()
     try:
         with pg.cursor() as cur:
@@ -72,7 +73,7 @@ def stored_frame(omit: set[str], origins: dict[int, str], ranks: dict[str, int])
     picks: list[dict] = []
     for (pid, url, year, dtype, kind, number, note, name, club_id, club_name, origin, age,
          height, competition, signing, signing_kind, detail, record) in pick_rows:
-        if url in omit:
+        if url in omit or pid in omit_picks:
             continue
         picks.append({
             "player_url": url, "draft_year": year, "draft_type": dtype, "draft_kind": kind,
@@ -110,6 +111,7 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--probe-null-key"]:
         return probe_null_key(argv[1], int(argv[2]))
     omit: set[str] = set()
+    omit_picks: set[int] = set()
     origins: dict[int, str] = {}
     ranks: dict[str, int] = {}
     i = 0
@@ -117,6 +119,8 @@ def main(argv: list[str]) -> int:
         flag, value = argv[i], argv[i + 1]
         if flag == "--omit-url":
             omit.add(value)
+        elif flag == "--omit-pick":
+            omit_picks.add(int(value))
         elif flag == "--incoming-origin":
             pid, _, text = value.partition("=")
             origins[int(pid)] = text
@@ -127,7 +131,7 @@ def main(argv: list[str]) -> int:
             raise SystemExit(f"unknown driver flag {flag}")
         i += 2
     importer_argv = argv[i + 1:] if i < len(argv) else []
-    frame = stored_frame(omit, origins, ranks)
+    frame = stored_frame(omit, omit_picks, origins, ranks)
     imp.validate = lambda _args: frame               # the guard needs no Stage A snapshot
     return imp.main(importer_argv)
 

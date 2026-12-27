@@ -1,0 +1,11 @@
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: only the ISSUE-316 rehearsal launch installs the guard; no other workflow depends on it
+Error: Test timed out in 30000ms.
+ FAIL  tests/db-test-rebuild.test.ts > AFLDB-ISSUE-324 -- the ordinary child-process boundary (npx tsx / npm run become bound node) > entry-point verification (the real path of the executed tsx stays inside the pinned checkout) > the real checkout (its WHOLE node_modules tree is walked) agrees with a direct lstat of its own node
+Error: Test timed out in 30000ms.
+ FAIL  tests/db-test-rebuild.test.ts > AFLDB-ISSUE-237 — code_test_db rehearsal fixture (DB-free) > the provider/match namespace is absent from every tracked AFL API data file
+Error: Test timed out in 30000ms.
+ Test Files  1 failed | 219 passed | 1 skipped (221)
+      Tests  3 failed | 15243 passed | 25 skipped (15271)
+UNIT_EXIT 1
+TYPECHECK_EXIT 0
+LINT_EXIT 0
