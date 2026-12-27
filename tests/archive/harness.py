@@ -1154,8 +1154,11 @@ class Encryption(Case):
             self.assertIn('export:', self.output)
             self.assertEqual(self.names('dumps'), [f'{self.name}.gpg'])
             self.assert_no_success()
-        self.spec['disks'] = {str(os.stat(self.root).st_dev): ['sdx'], str(system): []}
-        self.go(tool.WRONG_DISK, 'run')  # the physical disk of one of the two is not known
+        other = f'{second_mount()}/{self.managed}'  # another device than the destination, whose own disk is known
+        os.mkdir(other)
+        self.addCleanup(shutil.rmtree, other)
+        self.settings['export_dir'], self.spec['disks'] = other, {str(os.stat(other).st_dev): []}
+        self.assertIn('export: export_dir must be on a known disk', self.go(tool.WRONG_DISK, 'run'))
         self.settings['encryption'] = 'none'
         self.go(tool.CONFIG, 'run')
 
