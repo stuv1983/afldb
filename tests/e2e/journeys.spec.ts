@@ -4,6 +4,13 @@ import { completeSeason, count, formatCount, inProgressSeason, matchId, player }
 import { TAGS } from './support/lane';
 
 /**
+ * Bound for the URL to change after a click on a link (inside the 30 s test timeout). The router changes it only once
+ * the next page is ready to show, and on a busy host that has taken over 5 s although the server had answered in
+ * 0.2 s (cycle 27 Dec 2026, Classic included). `toHaveURL` still returns as soon as the URL is right.
+ */
+const CLIENT_NAVIGATION_MS = 15_000;
+
+/**
  * Core user journeys, run against the production build.
  *
  * Identities and counts come from tests/e2e/support/fixtures.ts, resolved for the lane by global setup: never a
@@ -31,7 +38,7 @@ test('home → search → player', async ({ page, site, isMobile }) => {
   await option.click();
 
   // The first suggestion for "pendlebury" is Scott Pendlebury, whose id this lane resolved independently.
-  await expect(page).toHaveURL(exactPath(player('scottPendlebury').path));
+  await expect(page).toHaveURL(exactPath(player('scottPendlebury').path), { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Scott Pendlebury' })).toBeVisible();
 });
 
@@ -43,11 +50,11 @@ test('home → search form → results → player', { tag: TAGS.writes }, async 
   await form.locator('input[name="q"]').fill('scott pendlebury');
   await form.getByRole('button', { name: 'Search', exact: true }).click();
 
-  await expect(page).toHaveURL((url) => url.pathname === '/search' && url.searchParams.get('q') === 'scott pendlebury');
+  await expect(page).toHaveURL((url) => url.pathname === '/search' && url.searchParams.get('q') === 'scott pendlebury', { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Search', level: 1 })).toBeVisible();
   const { path } = player('scottPendlebury');
   await site.main.locator(`a[href="${path}"]`).first().click();
-  await expect(page).toHaveURL(exactPath(path));
+  await expect(page).toHaveURL(exactPath(path), { timeout: CLIENT_NAVIGATION_MS });
 });
 
 test('players → sort → player profile', async ({ page }) => {
@@ -55,11 +62,11 @@ test('players → sort → player profile', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Players', level: 1 })).toBeVisible();
 
   await page.getByRole('link', { name: 'Goals', exact: true }).click();
-  await expect(page).toHaveURL(/sort=goals/);
+  await expect(page).toHaveURL(/sort=goals/, { timeout: CLIENT_NAVIGATION_MS });
 
   // The all-time leading goalkicker should head a goals-sorted list.
   await page.getByRole('row').nth(1).getByRole('link').first().click();
-  await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/);
+  await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/, { timeout: CLIENT_NAVIGATION_MS });
 });
 
 test('season → match', async ({ page, site }) => {
@@ -80,7 +87,7 @@ test('season → match', async ({ page, site }) => {
   if (!site.facts.roundsStartOpen) await gf.locator('summary').click();
   await gf.locator('a[href^="/matches/"]').first().click();
 
-  await expect(page).toHaveURL(/\/matches\/\d+/);
+  await expect(page).toHaveURL(/\/matches\/\d+/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Quarter by quarter' })).toBeVisible();
 });
 
@@ -92,10 +99,10 @@ test('player search → results → player', async ({ page }) => {
   await page.getByLabel('Games minimum').fill('300');
   await page.getByRole('button', { name: 'Apply filters' }).click();
 
-  await expect(page).toHaveURL(/games_min=300/);
+  await expect(page).toHaveURL(/games_min=300/, { timeout: CLIENT_NAVIGATION_MS });
 
   await page.getByRole('row').nth(1).getByRole('link').first().click();
-  await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/);
+  await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/, { timeout: CLIENT_NAVIGATION_MS });
 });
 
 /** "<n> players" as the subtitle states it, for the oracle's count (not a larger number ending in n). */
@@ -125,7 +132,7 @@ test('records → category', async ({ page }) => {
     .filter({ has: page.getByRole('heading', { name: 'Most Games', exact: true }) })
     .click();
 
-  await expect(page).toHaveURL(/\/records\/most-games/);
+  await expect(page).toHaveURL(/\/records\/most-games/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Most Games', level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Michael Tuck' })).toBeVisible();
 });
@@ -180,7 +187,8 @@ test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, as
   await expect(notice).toBeVisible();
   await expect(notice).toContainText('provisional');
   // No premier may be claimed while the season is still being played.
-  await expect(site.intro).not.toContainText('Premiers:');
+  // Club Archive prints no such line at all until there is a premier, so this counts lines rather than reads one.
+  await expect(site.intro.filter({ hasText: 'Premiers:' })).toHaveCount(0);
 
   // That negative means something only if the label exists: the latest complete season (from the database) names
   // its premier in the same subtitle. Without this, a renamed label (or an opened season with no matches, as 2027
@@ -207,10 +215,10 @@ test('a pending Brownlow reads by season state, never as zero or as an award cla
   const option = page.getByRole('option').filter({ hasText: 'Max Gawn' }).first();
   await expect(option).toBeVisible({ timeout: 10_000 });
   await option.click();
-  await expect(page).toHaveURL(/\/players\/max-gawn-\d+$/);
+  await expect(page).toHaveURL(/\/players\/max-gawn-\d+$/, { timeout: CLIENT_NAVIGATION_MS });
   const seasonTable = page.getByRole('table', { name: /not recorded in that era/ });
   const row2026 = seasonTable.locator('tr').filter({ hasText: '2026' }).first();
-  await expect(row2026.locator(`td[title="${note}"]`)).toHaveText(label);
+  await expect(row2026.locator('td').getByTitle(note, { exact: true }).or(row2026.locator(`td[title="${note}"]`))).toHaveText(label);
   await expect(row2026).not.toContainText(/Not yet awarded|Results not loaded|been awarded/);
 });
 
@@ -302,11 +310,11 @@ test('match search → results → match', async ({ page, site }) => {
   await page.getByLabel('Match type').selectOption('finals');
   await page.getByRole('button', { name: 'Search matches' }).click();
 
-  await expect(page).toHaveURL(/margin_max=3/);
+  await expect(page).toHaveURL(/margin_max=3/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(site.resultNote).toContainText('matches');
 
   await page.getByRole('row').nth(1).getByRole('link').first().click();
-  await expect(page).toHaveURL(/\/matches\/\d+/);
+  await expect(page).toHaveURL(/\/matches\/\d+/, { timeout: CLIENT_NAVIGATION_MS });
 });
 
 test('match search describes the search it actually ran', async ({ page, site }) => {
@@ -346,7 +354,7 @@ test('match search is no longer in primary navigation, but is reachable from the
   const matchSearchTile = browseGrid.locator('a[href="/match-search"]');
   await expect(matchSearchTile).toBeVisible();
   await matchSearchTile.click();
-  await expect(page).toHaveURL(/\/match-search/);
+  await expect(page).toHaveURL(/\/match-search/, { timeout: CLIENT_NAVIGATION_MS });
 });
 
 test('venues is reachable from the primary navigation', async ({ page, site, isMobile }) => {
@@ -412,7 +420,7 @@ test('a merged club is discoverable from the index and names its successor', asy
   await expect(fitzroy).toBeVisible();
 
   await fitzroy.click();
-  await expect(page).toHaveURL(/\/clubs\/fitzroy$/);
+  await expect(page).toHaveURL(/\/clubs\/fitzroy$/, { timeout: CLIENT_NAVIGATION_MS });
   // "counted towards" is unique to the merger notice; it must still name
   // where Fitzroy's record went.
   const notice = site.notice.filter({ hasText: 'counted towards' });
@@ -485,7 +493,7 @@ test('clubs → compare clubs', async ({ page }) => {
   await page.goto('/clubs');
   await page.getByRole('link', { name: /Compare clubs/ }).click();
 
-  await expect(page).toHaveURL(/\/clubs\/compare$/);
+  await expect(page).toHaveURL(/\/clubs\/compare$/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Compare clubs', level: 1 })).toBeVisible();
   // Nothing is chosen for the reader, and no comparison is rendered.
   await expect(page.getByLabel('First club')).toHaveValue('');
@@ -497,7 +505,7 @@ test('a club page seeds a comparison with that club', async ({ page }) => {
   await page.goto('/clubs/adelaide');
   await page.getByRole('link', { name: /Compare with another club/ }).click();
 
-  await expect(page).toHaveURL(/\/clubs\/compare\?club1=adelaide/);
+  await expect(page).toHaveURL(/\/clubs\/compare\?club1=adelaide/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByLabel('First club')).toHaveValue('adelaide');
   await expect(page.getByLabel('Second club')).toHaveValue('');
 });
@@ -613,8 +621,8 @@ test('the match filter and the history page are shareable state', async ({ page 
   await history.locator('summary').click();
   await history.getByRole('link', { name: 'Next →' }).click();
 
-  // A client navigation: the URL changes once the next page's payload has arrived (COMPARE_NAVIGATION_MS).
-  await expect(page).toHaveURL(/page=2/, { timeout: COMPARE_NAVIGATION_MS });
+  // A client navigation: the URL changes once the next page's payload has arrived (CLIENT_NAVIGATION_MS).
+  await expect(page).toHaveURL(/page=2/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page).toHaveURL(/club1=carlton&club2=collingwood/);
   await expect(page.getByText(/Page 2 of/).first()).toBeVisible();
 });
@@ -626,8 +634,6 @@ test('the match filter and the history page are shareable state', async ({ page 
  * to this stage (its own exit note); FR-3 then reordered the page around
  * it. This is that deferred pass, against the finished FR-3 layout.
  */
-/** Bound for a client navigation within /clubs/compare: an era chip or a history page (inside the 30 s test timeout). */
-const COMPARE_NAVIGATION_MS = 15_000;
 
 test('the era explorer narrows rivalry records and match history, resets pagination, and is shareable', async ({ page }) => {
   // Carlton/Collingwood long-history decade witness recorded in the
@@ -645,7 +651,7 @@ test('the era explorer narrows rivalry records and match history, resets paginat
   // A client navigation: the URL changes only once the era's server payload (every rivalry section, re-queried)
   // has arrived, which on a loaded host has taken longer than the 5 s default (stream V 23 Dec, stream E 23 Dec (b)).
   // The bound is the navigation's, not the assertion's: what must hold once it lands is unchanged.
-  await expect(page).toHaveURL(/era=1990/, { timeout: COMPARE_NAVIGATION_MS });
+  await expect(page).toHaveURL(/era=1990/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page).not.toHaveURL(/page=/);
   await expect(eraNav.getByRole('link', { name: /^1990s/ }))
     .toHaveAttribute('aria-current', 'true');
@@ -693,7 +699,7 @@ test('the era explorer narrows rivalry records and match history, resets paginat
 
   // Choosing "All time" again clears the era from the URL and the chips.
   await eraNav.getByRole('link', { name: 'All time', exact: true }).click();
-  await expect(page).not.toHaveURL(/era=/, { timeout: COMPARE_NAVIGATION_MS });
+  await expect(page).not.toHaveURL(/era=/, { timeout: CLIENT_NAVIGATION_MS });
 });
 
 test('era and match type combine, and both are shareable together', async ({ page }) => {
@@ -838,7 +844,7 @@ test('coaches → a coach who also played → coach profile, then his playing ca
   await malthouse.click();
 
   // No redirect: the URL that was linked is the URL that renders.
-  await expect(page).toHaveURL(/\/coaches\/mick-malthouse-\d+$/);
+  await expect(page).toHaveURL(/\/coaches\/mick-malthouse-\d+$/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Mick Malthouse', level: 1 })).toBeVisible();
 
   // Coaching is the primary content, visible without scrolling past a
@@ -855,7 +861,7 @@ test('coaches → a coach who also played → coach profile, then his playing ca
 
   // The other presentation of the same person is one link away, not a redirect.
   await page.getByRole('link', { name: /View playing career/ }).click();
-  await expect(page).toHaveURL(/\/players\/mick-malthouse-\d+$/);
+  await expect(page).toHaveURL(/\/players\/mick-malthouse-\d+$/, { timeout: CLIENT_NAVIGATION_MS });
   await expect(page.getByRole('heading', { name: 'Mick Malthouse', level: 1 })).toBeVisible();
 
   // The player route stays player-centric, with its own primary compare action.
