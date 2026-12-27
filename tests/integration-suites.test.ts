@@ -310,15 +310,25 @@ if (cmd === 'run') {
     rmSync(at('tests/integration/new.test.ts'));
     write('tests/integration/own.test.ts', `${PASS}\n`);
     refused(go(), /working tree is modified/);
-    // With --allow-dirty every profile may verify, and the result is still not the full pass.
+  }, 150_000);
+
+  it('with --allow-dirty every profile may verify, and the result is still not the full pass', () => {
+    setup();
+    write('tests/integration/own.test.ts', `${PASS}\n`);
     const dirty = go(['--allow-dirty']);
     expect(dirty.text).toMatch(/MODIFIED TREE: all 3 profiles verified.*\(exit 3\)/);
     expect(dirty.text).not.toMatch(/FULL PASS/);
     expect(dirty.status).toBe(3);
-    // A second entry for a file, which JSON.parse would accept.
+  }, 150_000);
+
+  it('refuses a second entry for a file, which JSON.parse would accept', () => {
+    setup();
     const text = readFileSync(at('tests/integration/suites.json'), 'utf8');
     write('tests/integration/suites.json', text.replace('"files":{', '"files":{"tests/integration/own.test.ts":{"minPassed":{"schema-only":1}},'));
-    refused(go(), /key 'tests\/integration\/own\.test\.ts' occurs twice/);
+    commit();
+    const r = go(['--only', 'schema-only']);
+    expect(r.text).toMatch(/key 'tests\/integration\/own\.test\.ts' occurs twice/);
+    expect(r.status).toBe(2);
   }, 150_000);
 
   it('a profile that exceeds its time limit fails, ends its children and drops its database', async () => {
