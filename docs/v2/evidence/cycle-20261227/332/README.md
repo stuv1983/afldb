@@ -76,6 +76,34 @@ The replay used the real source data for all rounds of 2026. Other seasons were 
 | Registered, then the link fails (simulated) | integration | the player is offered as a plain link; no duplicate |
 | Changed evidence, changed target or forged row | integration | that row refused, others applied |
 
+## Browser run (revision `dafa8740`)
+
+Page state: the replay stopped after the refused night of round 1 (14 ready, 6 for review). Output:
+[browser-run.txt](browser-run.txt). Pictures: [desktop](page-1440.png), [mobile](page-390.png),
+[dark](page-dark-1440.png), [after confirming two](after-confirm-1440.png).
+
+- Four builds, one per site design. Admin pages always use the Classic frame (`SiteFrame`), so the page is identical in all four.
+- Light, 1440 and 390 pixels: 0 WCAG A/AA violations at rest in all four. No sideways scrolling.
+- **Dark: axe failed, 1 violation (the note field) in all four.** The copy of DEV uses the `data-dense` theme, which keeps
+  fields white in dark mode. That is AFLDB-ISSUE-441; not fixed here, and not re-scanned with its fix.
+- Light, pointer over a row: link contrast 4.36:1 (needs 4.5:1). `data-dense` sets no `--bg-hover`, so the default
+  shows through. It affects every table with links under that theme; not fixed here.
+- Flow: nothing ticked on arrival; the button stays off until a player is ticked and a note is written; one link and one
+  registration confirmed together; a signed-out request gets 307 to the sign-in page.
+
+## Tests
+
+| What | Revision | Result |
+|---|---|---|
+| DB-free suite, Linux | `dafa8740` | 15,280 passed, 0 failed, 26 skipped, exit 0; typecheck exit 0; lint gate passed |
+| Whole AFL API settle suite (OD-5) | settle code as in `27d7a36e` | 80 passed, 0 failed, 0 skipped, exit 0 |
+| List confirmation, integration | `56d4bc31` | 5 passed, exit 0 |
+| Other affected integration files | `56d4bc31` | 131 passed, 0 failed, 17 skipped (the lifecycle suite needs its own environment) |
+| Guards removed one at a time | | rule 20 of 20 caught; server 7 of 7 caught (one only after a test was added) |
+
+The first Linux run of the DB-free suite had 26 failures: 20 from source snapshots not staged, 6 from this change (five
+contract tests that pinned the old page or a single settle transaction, and stale line numbers in the stage map).
+
 ## Limits
 
 - After a settle has used a link, the page cannot undo it. The attended correction (ISSUE-238) is the only route.
