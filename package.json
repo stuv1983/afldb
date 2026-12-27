@@ -68,6 +68,7 @@
     "test:preflight": "tsx tools/dev/preflight.ts --mode test",
     "test:unit": "vitest run --exclude \"tests/integration/**\"",
     "test:integration": "vitest run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts",
+    "test:integration:all": "tsx tools/dev/integration-suites.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:dev-smoke": "playwright test --config playwright.dev-smoke.config.ts",
