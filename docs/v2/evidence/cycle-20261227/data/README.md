@@ -87,3 +87,20 @@ Code revision `568b8e38`, host streamanator, Node 22, unless stated. Only docume
 
 **Not run:** the 26 December killed-writers script (`d-kill.mts`), `draftguru-import`, `privileges` and `release-gates` on a populated base.
 Results: [`durability`](results/durability.txt), [`checks`](results/checks.txt), [`page`](results/page.txt), [`standin`](results/standin.txt), [`mutants`](results/mutants.txt), [`dob run 1`](results/dob-enrichment-run1.txt).
+
+## 7. After the review (27 December)
+
+Main merged up to `0d25c92c`. Streamanator; all output in [`review-fixes`](results/review-fixes.txt).
+
+| Check | Result |
+|---|---|
+| Durability suite twice on ONE database (`451818f5`) | 34 passed, 34 passed. The ledger sequence went 1, 37, 74: it is put back after the digit test |
+| Durability suite on its own copy, the per-file mode of `test:integration:all` (`75173717`) | 34 passed, exit 0 |
+| `dob-enrichment-issues` (`aae00045`) | 40 passed, exit 0 |
+| Control: the stage without its lock on the open issues | only the new case fails: the accepted issue is filed again, against `1990-01-01` |
+| `player-link-mutations`; typecheck; lint gate | 222 passed; exit 0; exit 0 |
+| `integration-suites` (`75173717`) | 40 passed on `83dab04b`; then 39 passed, 1 failed by its 30 s limit under disk load; alone again: exit 0 |
+| First use and rollback, the revised page and script (`451818f5`) | as the page says, now also: a wrong or missing release id refused, a settle job waited for or refused, a failed settle unit noted, the site started again after the way back |
+
+Three attempts at the lock test did not prove the lock. The first could not see the wait. The second passed without the lock, because a player's first evidence row already waits for the player. The third starts from existing evidence, as every
+run after the first does. The suite was also first registered in the profile `schema-only`, where it failed (11 failed, 16 skipped): it needs two `sources` rows. It is now in `tier-p` and `seeded`. **Not run:** those two whole profiles.
