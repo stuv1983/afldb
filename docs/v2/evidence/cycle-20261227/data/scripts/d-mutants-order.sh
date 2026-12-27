@@ -1,0 +1,5 @@
+# mut2.sh <sha>: the digit-boundary test with the old ordering, in the application's query and in the replay, one at a time
+source "$(dirname "$0")/d-env.sh"; [ -d $W/mw ] || { git -C $W/src worktree add -q --detach $W/mw $1; ln -s $W/src/node_modules $W/mw/node_modules; ln -s $W/src/.venv $W/mw/.venv; }
+cd $W/mw; db=afldb_v2_c1227dmuta_test; IR create-db $db --template afldb_v2_rb_c1227d_test > /dev/null
+go() { echo "== $1 as at ae0c8917"; git show ae0c8917:$1 > $1; git diff --stat | tail -1; IR run $db -- node node_modules/vitest/vitest.mjs run tests/integration/player-discrepancy-durability.test.ts --no-color -t 'the latest decision is the highest number' > $L/mut2.log 2>&1; echo "vitest exit $?"; grep -E '^ +(✓|×)|  Tests |^Error|AssertionError' $L/mut2.log | cut -c1-230; git checkout -q -- $1; }
+go src/lib/data-issue-adjudication.ts; go tools/migration/replay_data_issue_adjudications.ts; git status --porcelain -uno; IR drop-db $db --acknowledge-destroy $db > /dev/null; echo MUT2-DONE

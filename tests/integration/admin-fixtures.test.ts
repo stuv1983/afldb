@@ -1213,6 +1213,7 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === 'fixture_identity_uncertain');
       expect(report).toMatchObject([{ severity: 'warning', fixtureKeys: [first] }]);
       expect(report[0].message).toContain(`match ${matchId}`);
+      expect(report[0].message).toContain(`an administrator’s fixture of round ${MARKER_ROUND - 2}, ${seasonNow}-07-18. If it was entered by mistake, void it`);
       expect([await fixtureRow(first), await fixtureRow(second)]).toEqual(before);
       // Unlinked, so not locked: the operator who knows the second entry is wrong voids it, and the link follows.
       expect(await voidFixture({

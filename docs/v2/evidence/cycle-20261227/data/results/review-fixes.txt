@@ -1,0 +1,112 @@
+# After the review fixes and the merges of main. Streamanator, Node 22, own cluster with fsync off
+
+== r2
+staged; status 0 head 451818f5e3d8d99ed5fe17610183e5bf2b67b2f7
+npm-ci rc=0 18s 2026-12-27T03:12:50Z
+pip rc=0 12s 2026-12-27T03:13:11Z
+psycopg 3.3.4
+SETUP-DONE
+typecheck rc=0 146s 2026-12-27T03:15:38Z
+lintgate rc=0 155s 2026-12-27T03:18:13Z
+playerlink rc=0 5s 2026-12-27T03:18:18Z
+      Tests  222 passed (222)
+standin rc=0 809s 2026-12-27T03:31:47Z
+0
+ir-init rc=0 112s 2026-12-27T03:33:46Z
+ir-start rc=0 0s 2026-12-27T03:33:46Z
+ir-roles rc=0 1s 2026-12-27T03:33:47Z
+rb-create rc=0 0s 2026-12-27T03:33:47Z
+rb-run rc=0 746s 2026-12-27T03:46:13Z
+isolated-pg: afldb_v2_rb_c1227d_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+ledger sequence {"last":"1","is_called":false,"rows":0}
+dur1 rc=0 494s 2026-12-27T03:54:27Z
+      Tests  34 passed (34)
+isolated-pg: afldb_v2_rb_c1227d_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+ledger sequence {"last":"37","is_called":true,"rows":0}
+dur2 rc=0 721s 2026-12-27T04:06:29Z
+      Tests  34 passed (34)
+isolated-pg: afldb_v2_rb_c1227d_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+ledger sequence {"last":"74","is_called":true,"rows":0}
+dob rc=1 303s 2026-12-27T04:11:33Z
+       × the stage judges the date stored when it writes, not the date it read when it started (acceptance open) 22325ms
+AssertionError: the stage waits for the open acceptance: expected +0 to be 1 // Object.is equality
+      Tests  1 failed | 39 passed (40)
+== control: reconcile_current_disagreements without its lock
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+nolock rc=1 290s 2026-12-27T04:16:23Z
+       × the stage judges the date stored when it writes, not the date it read when it started (acceptance open) 22706ms
+AssertionError: the stage waits for the open acceptance: expected +0 to be 1 // Object.is equality
+      Tests  1 failed | 1 passed | 38 skipped (40)
+R2-DONE
+
+== r3
+revision 6c5af8b8604a697d0bf930971fe94a69df6de54a
+typecheck2 rc=0 82s 2026-12-27T04:18:20Z
+lintgate2 rc=0 129s 2026-12-27T04:20:29Z
+dob rc=1 50s 2026-12-27T04:21:19Z
+      Tests  40 passed (40)
+== control: reconcile_current_disagreements without its lock
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+nolock rc=1 5s 2026-12-27T04:21:24Z
+      Tests  2 passed | 38 skipped (40)
+R3-DONE
+
+== r4
+revision 83dab04b4519bd66345b1d0c4fadee6b72a9f185 status 0
+typecheck3 rc=0 1423s 2026-12-27T04:45:16Z
+lintgate3 rc=0 124s 2026-12-27T04:47:20Z
+suites rc=0 71s 2026-12-27T04:48:31Z
+      Tests  40 passed (40)
+schemaonly rc=1 299s 2026-12-27T04:53:30Z
+NOT RUN  brownlow-policy: not selected
+NOT RUN  brownlow-eligibility: not selected
+NOT RUN  import-role-match-lock: not selected
+NOT RUN  promotion-receipts: not selected
+NOT RUN  populated-lifecycle: not selected
+NOT RUN  settle-promotion-phase-b: not selected
+NOT RUN (optional) gridley-aa-oracle report: coverage report with no assertion on the corpus. Run it with: AFLDB_AA_REPORT=<file> with tests/integration/gridley-aa-oracle.test.ts
+NOT RUN (optional) gridley-height-oracle report: coverage report with no assertion on the corpus. Run it with: AFLDB_HEIGHT_REPORT=<file> with tests/integration/gridley-height-oracle.test.ts
+NOT RUN (optional) brownlow without the 2025 sources: a weaker variant of brownlow-policy and brownlow-eligibility (5 of 8 and 1 of 3 cases); the full variants are required here. Run it with: tools/dev/run-dedicated-suite.sh --profile brownlow-policy
+NOT RUN (optional) gridley-tierp: the same file and assertions run inside profile tier-p. Run it with: tools/dev/run-dedicated-suite.sh --profile gridley-tierp
+NOT RUN (optional) release rehearsals: not vitest suites: survival and promotion E2E with a second rebuild, and the code_test_db rehearsals. Run it with: the db:code-test:* scripts and docs/v2/isolated-rebuild.md
+
+Totals over the profiles that ran: 35 passed, 11 failed, 16 skipped
+Revision 83dab04b4519bd66345b1d0c4fadee6b72a9f185; base not used
+FAILED: schema-only (exit 1)
+R4-DONE
+
+== r5
+revision aae00045dced3ef66659da4fde68eb5cebc228e1
+typecheck4 rc=0 17s 2026-12-27T04:53:56Z
+lintgate4 rc=0 144s 2026-12-27T04:56:20Z
+dob rc=0 530s 2026-12-27T05:05:10Z
+      Tests  40 passed (40)
+== control: reconcile_current_disagreements without its lock
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+nolock rc=1 75s 2026-12-27T05:06:25Z
+       × the stage judges the date stored when it writes, not the date it read when it started (acceptance open) 833ms
+AssertionError: expected { rc: +0, …(1) } to deeply equal { rc: +0, open_against: [] }
+-   "open_against": [],
++   "open_against": [
++     "1990-01-01",
+      Tests  1 failed | 1 passed | 38 skipped (40)
+R5-DONE
+
+== r6
+revision 75173717afbf05f6c3a03101c89b37f8cf7af036 status 0
+suites2 rc=1 140s 2026-12-27T05:09:08Z
+     × assigns the DB-backed test files outside tests/integration 48477ms
+      Tests  1 failed | 39 passed (40)
+perfile rc=0 558s 2026-12-27T05:18:26Z
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+R6-DONE
+
+== suites2 failed by its 30 s limit (disk about 70 % stalled); the same file alone, again, at 75173717
+suites3 rc=0 80s 2026-12-27T05:20:06Z
+
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+   Start at  16:18:47
+   Duration  78.88s (transform 225ms, setup 210ms, import 143ms, tests 78.15s, environment 0ms)
+

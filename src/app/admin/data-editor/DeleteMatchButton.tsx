@@ -2,6 +2,7 @@
 
 import { CorrectionNoteField } from '@/components/admin/CorrectionNoteField';
 import { keepFormOnSubmit } from '@/components/admin/keep-form-on-submit';
+import { useConfirmationFocus } from '@/components/admin/use-confirmation-focus';
 import { useRouter } from 'next/navigation';
 import { useActionState, useEffect, useState } from 'react';
 
@@ -24,6 +25,7 @@ export function DeleteMatchButton({
   const [isConfirming, setIsConfirming] = useState(false);
   const [reason, setReason] = useState('');
   const [state, formAction, isPending] = useActionState(deleteMatchAction, INITIAL);
+  const { openerRef, panelRef } = useConfirmationFocus(isConfirming);
 
   useEffect(() => {
     if (state.message && !state.warning) {
@@ -34,6 +36,7 @@ export function DeleteMatchButton({
   if (!isConfirming) {
     return (
       <button
+        ref={openerRef}
         type="button"
         onClick={() => setIsConfirming(true)}
         className="btn"
@@ -50,7 +53,7 @@ export function DeleteMatchButton({
   }
 
   return (
-    <div style={{
+    <div ref={panelRef} role="group" aria-labelledby={`delete-match-title-${matchId}`} aria-describedby={`delete-match-text-${matchId}`} style={{
       border: '1px solid var(--color-warn)',
       borderRadius: '6px',
       padding: '0.75rem 1rem',
@@ -59,10 +62,10 @@ export function DeleteMatchButton({
       gap: '0.5rem',
       maxWidth: '30rem',
     }}>
-      <p style={{ margin: 0, fontWeight: 600, color: 'var(--color-warn)', fontSize: '0.85rem' }}>
+      <p id={`delete-match-title-${matchId}`} style={{ margin: 0, fontWeight: 600, color: 'var(--color-warn)', fontSize: '0.85rem' }}>
         ⚠ Confirm Deletion of Match #{matchId}
       </p>
-      <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
+      <p id={`delete-match-text-${matchId}`} className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
         {matchDescription ? `${matchDescription}. ` : ''}
         This will permanently remove the match, lineups, and in-game player statistics, and automatically recalculate career/season statistics for all affected players.
       </p>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- AFLDB-ISSUE-352: Task Scheduler template 1 of 2, the fetch. NOT INSTALLED by this repository; docs/runbooks/backup-archive-workstation.md.
+     __FETCH_ACCOUNT__ (computer\name) is an account of its own that nobody works in; __PROGRAM_DIR__ is the program folder. No password is stored
+     (S4U). It runs without a network too, because a dead server must be noticed. Its alarm is the event log. -->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>AFLDB: fetch the encrypted backup archive to this computer</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-01-01T12:30:00</StartBoundary>
+      <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>
+    </CalendarTrigger>
+    <BootTrigger>
+      <Delay>PT5M</Delay>
+    </BootTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Fetch">
+      <UserId>__FETCH_ACCOUNT__</UserId>
+      <LogonType>S4U</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <ExecutionTimeLimit>PT4H</ExecutionTimeLimit>
+  </Settings>
+  <Actions Context="Fetch">
+    <Exec>
+      <Command>%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
+      <Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "__PROGRAM_DIR__\afldb-archive-fetch.ps1" -Mode Fetch -ConfigPath "__PROGRAM_DIR__\config.json"</Arguments>
+    </Exec>
+  </Actions>
+</Task>

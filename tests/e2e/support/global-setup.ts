@@ -17,6 +17,7 @@ import {
   type PlayerKey,
   type ResolvedFixtures,
 } from './fixtures';
+import { parseDesign, witnessDesign, type SiteDesign } from './design';
 import { parseLane, type E2eLane } from './lane';
 import { storageStatePath } from './state';
 import { seededTargetName, verifySeededServer } from './target';
@@ -40,9 +41,13 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   }
   writeStorageState(storageStatePath(lane), cookies, baseURL);
 
-  const resolved = lane === 'seeded'
-    ? await resolveFromDatabase()
-    : await resolveFromApi(lane, baseURL, cookies);
+  // Which design the server renders, before anything else: a run asked for one design must not test another.
+  const design = await renderedDesign(baseURL, cookies, parseDesign(process.env.AFLDB_E2E_DESIGN));
+
+  const resolved: ResolvedFixtures = {
+    ...(lane === 'seeded' ? await resolveFromDatabase() : await resolveFromApi(lane, baseURL, cookies)),
+    design,
+  };
   if (lane === 'seeded') {
     // The server under test must read the database the fixtures came from: resolve the players again through the
     // server's own API and refuse on any difference (a server on another copy, or DEV on the same loopback port).
@@ -61,14 +66,29 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   console.log(`[e2e] lane ${lane} at ${baseURL}: ${describe(resolved)}`);
 }
 
+/** The design `/` is rendered in; refuses an ambiguous page, and any design other than `expected` when one is given. */
+async function renderedDesign(
+  baseURL: string,
+  cookies: { name: string; value: string }[],
+  expected: SiteDesign | null,
+): Promise<SiteDesign> {
+  const response = await fetch(new URL('/', baseURL), {
+    headers: { cookie: cookies.map((c) => `${c.name}=${c.value}`).join('; ') }, redirect: 'manual',
+  });
+  if (response.status !== 200) {
+    throw new Error(`Reading the site design: / answered ${response.status} (a beta gate without a claim redirects).`);
+  }
+  return witnessDesign(await response.text(), expected, `${baseURL}/`);
+}
+
 function describe(r: ResolvedFixtures): string {
   const players = Object.entries(r.players).map(([k, v]) => `${k}=${v!.path}`).join(' ');
-  return `${players} matches=${JSON.stringify(r.matches)} counts=${JSON.stringify(r.counts)} in-progress=${r.inProgressSeason} complete=${r.completeSeason ?? null}`;
+  return `design=${r.design} ${players} matches=${JSON.stringify(r.matches)} counts=${JSON.stringify(r.counts)} in-progress=${r.inProgressSeason} complete=${r.completeSeason ?? null}`;
 }
 
 /* -------------------------------------------------------------------------------------------- seeded lane */
 
-async function resolveFromDatabase(): Promise<ResolvedFixtures> {
+async function resolveFromDatabase(): Promise<Omit<ResolvedFixtures, 'design'>> {
   // The isolated-target proof, both halves: the server under test writes this database (search logs), so it must
   // be a disposable isolated copy, exactly as for the E2E seed.
   const purpose = 'The seeded E2E lane';
@@ -155,7 +175,7 @@ async function resolveFromApi(
   lane: E2eLane,
   baseURL: string,
   cookies: { name: string; value: string }[],
-): Promise<ResolvedFixtures> {
+): Promise<Omit<ResolvedFixtures, 'design'>> {
   const cookie = cookies.map((c) => `${c.name}=${c.value}`).join('; ');
   const players: ResolvedFixtures['players'] = {};
   for (const key of Object.keys(PLAYERS) as PlayerKey[]) {

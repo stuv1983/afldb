@@ -27,11 +27,11 @@ test.describe('production parity (pinned historic values)', { tag: TAGS.parity }
     await expect(page).toHaveURL(/\/players\/scott-pendlebury-4182$/);
   });
 
-  test('bob-skilton-3702 shows 180 authoritative Brownlow votes and three medals', async ({ page }) => {
+  test('bob-skilton-3702 shows 180 authoritative Brownlow votes and three medals', async ({ page, site }) => {
     await page.goto('/players/bob-skilton-3702');
-    const brownlowStat = page.locator('.stat').filter({ hasText: 'Brownlow votes' });
-    await expect(brownlowStat.locator('.value')).toHaveText('180');
-    await expect(brownlowStat.locator('.note')).toHaveText('3× medallist');
+    const brownlowStat = site.careerFigure('Brownlow votes');
+    await expect(brownlowStat.value).toHaveText('180');
+    await expect(brownlowStat.note).toHaveText('3× medallist');
   });
 
   test('haydn-bunton-1466 renders unrecorded statistics as an em dash', async ({ page }) => {
@@ -40,12 +40,12 @@ test.describe('production parity (pinned historic values)', { tag: TAGS.parity }
     await expect(page.locator('table').filter({ hasText: 'Season' }).first()).toContainText('—');
   });
 
-  test(`the games 200-249 / finals >= 16 player search returns ${COUNTS.playersGames200to249Finals16.production}`, async ({ page }) => {
+  test(`the games 200-249 / finals >= 16 player search returns ${COUNTS.playersGames200to249Finals16.production}`, async ({ page, site }) => {
     const expected = `${formatCount(COUNTS.playersGames200to249Finals16.production)} players`;
     await page.goto('/players?games_min=200&games_max=249&finals_min=16');
-    await expect(page.locator('.subtitle')).toContainText(expected);
+    await expect(site.intro).toContainText(expected);
     await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
-    await expect(page.locator('.subtitle')).toContainText(expected);
+    await expect(site.intro).toContainText(expected);
   });
 
   test(`match ${MATCHES.adelaideStKilda2026.productionId} is described as an Adelaide home win`, async ({ page }) => {

@@ -1,0 +1,18 @@
+== shared DEV, read-only, 2026-12-26T20:57:02Z, serving ef78be21cfed-269cml85JbJifzk4IrNIR
+$ i419-first-use.sh pre
+PRE-OK release ef78be21cfed, ledger 120, no discrepancy and no decision yet
+exit=0
+$ i419-first-use.sh state
+dob_conflict open=0 accepted=0
+ledger accepted=0 reopened=0
+players disputed=0 with birth date=13255
+flags that disagree with the open issues=0
+STATE-OK read at 2026-12-26T20:57:03Z
+exit=0
+$ I426_DB=afldb_dev i426-preserve.sh count
+database afldb_dev read_only on ledger 120_data_issue_adjudications.sql
+players 13365 with_legacy_player_id 0
+internal_open 0 internal_resolved 0 of_which_reopened 0 version_1 0
+internal_players 0 also_open_dob_conflict 0 player_missing 0
+register_evidence_rows 0
+exit=0

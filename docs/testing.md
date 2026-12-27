@@ -345,13 +345,72 @@ every row), never creating a row. Use a fresh pair of clones per run (receipts a
   step (section 4, "Dedicated steps"): a disposable `afldb_v2_rb_<label>od5_test` COPY of the seeded base, running only
   `settle-afl-api`, dropped afterwards.
 
+### The full integration result (`npm run test:integration:all`)
+
+**This is the authoritative integration command.** It runs every integration test file on the database that file needs and
+exits 0 only when all of them are proven to have executed and passed. The other commands in this document stay useful for
+focused work; none of them is the full result.
+
+`tests/integration/suites.json` is the manifest. It assigns every file to one or more profiles, with a floor of passed tests
+per profile, and lists every expected skip by its full title and reason. **A new integration test file must be added there**:
+until it is, `tests/integration-suites.test.ts` (DB-free) fails and the command refuses to start. Raise a floor when you add
+tests; lower one only in a reviewed change that removes them.
+
+| Profile | Database | Files / floor |
+|---|---|---|
+| `tier-p` (full data) | per-file copies of the tier P overlay | 99 / 4,007 |
+| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 99 / 4,004 |
+| `schema-only` | freshly migrated, no reference rows: Coleman publication | 1 / 28 |
+| `od5`, `brownlow-pending-populated`, `brownlow-policy`, `brownlow-eligibility` | copies of the seeded base under the "Dedicated steps" contracts above, the Brownlow ones in their strict `-2025` form | 80, 4, 8, 3 |
+| `import-role-match-lock` | a copy of the seeded base | 1 / 1 |
+| `promotion-receipts` | four freshly migrated `afldb_v2_i322_*_test` databases | 1 / 7 |
+| `populated-lifecycle` | freshly migrated `rb` database with reference data | 1 / 17 |
+| `settle-promotion-phase-b` | the private cluster of `run-issue265-phase-b.sh` | 1 / 11 |
+
+The two per-file profiles run the same files. In `seeded`, the three `gridley-corpus` cases that assert tier P data (G-a, G-b,
+N7) are deselected by title and must have passed in `tier-p`; the other 1,220 tests of that file run in both.
+
+```bash
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+export AFLDB_V2_PG_ROOT=<new dir> AFLDB_V2_PG_PORT=<free port> AFLDB_V2_PG_BIN=/usr/lib/postgresql/16/bin
+export AFLDB_PYTHON=$PWD/.venv/bin/python
+export AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+for c in init start roles; do node --import tsx tools/v2/isolated-pg.ts $c; done
+npm run test:integration:all -- --prepare --phase-b-port <second free port>     # about 3 h 10 min with fsync off, 12 min of it to prepare
+```
+
+`--prepare` builds the seeded base, the bridge child and the overlay exactly as described above and records the revision and
+the database identities; later runs reuse them and refuse them once a commit touches an input; then run `--prepare` with another `--label` (the old
+databases stay until you drop them by name). The recorded inputs are listed in `BASE_INPUTS` in the runner. They do not include
+every shared module the overlay tool imports, so rebuild by hand if you change one of those. A hand-built base needs
+`--base --overlay --bridge --trust-base`, and the result then says its provenance is unrecorded. `--list` prints the
+profiles, `--check` only validates the manifest.
+
+| Exit | Meaning |
+|---|---|
+| 0 | `FULL PASS`: every profile verified at one revision |
+| 1 | a failure: a failed test, a non-zero or killed test process, a missing or short file, a wholly skipped file, a skip not in the manifest, a declared skip whose test is gone, or a case skipped in one profile that did not pass in the profile that owns it |
+| 2 | refused: an unassigned file, a missing prerequisite, the wrong database (the live contents are read before every profile), a stale base, a modified tree, a manifest key that occurs twice. Prerequisites are checked before the first test, except whether the Phase B port is free: a busy port fails the last profile |
+| 3 | `PARTIAL`: the profiles chosen with `--only` are verified and the others did not run; or `MODIFIED TREE`: every profile is verified, but with `--allow-dirty` on a modified tree |
+
+The verdict comes from vitest's JSON report and exit code, not from printed output, and nothing is retried. Reports, logs and
+`summary.json` are kept per attempt under `--out` (default `$AFLDB_V2_PG_ROOT/integration/<label>`). `--resume` keeps a
+profile only if its stored report still verifies at the same revision, manifest and base on an unmodified tree. The command
+drops the profile databases it created, also after a failed profile, SIGINT, SIGTERM or SIGHUP. It leaves databases behind when
+`--prepare` fails, when the command itself is killed with SIGKILL (the next run with the same `--out` drops the profile
+database), and per-file `afldb_v2_pf_*` copies when vitest is killed (it prints their names). Ownership is recorded by name:
+do not reuse a name of a stopped run for a database of your own. Suites that are optional (two assertion-free Gridley
+coverage reports, the unsourced Brownlow variants, the standalone `gridley-tierp` step and the release rehearsals) are
+listed under `optional` with their reason and printed as `NOT RUN (optional)`.
+
 ## 5. Commands
 
 | Run | Command (from the checkout; Linux, Node 22, `.venv`, snapshots staged) |
 |---|---|
 | Preflight | `npm run test:preflight` |
 | DB-free suite | `npm run test:unit` (`vitest run --exclude "tests/integration/**"`) |
-| Integration suite | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
+| **Full integration result** | `npm run test:integration:all -- --prepare --phase-b-port <port>` (section 4, "The full integration result") |
+| Integration files on one base (focused; exits 1 by design, because Coleman refuses a populated base) | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
 | Everything | `npm test` (unchanged: every file; integration files fail at load without a database) |
 
 `npm run test:integration` is the same file list without `isolated-pg run`. The two extra files outside
@@ -384,6 +443,7 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 | the same without the source root (B1, B2 declared blocked) | 220 files, 14,541 passed, **0 failed**, 24 skipped |
 | The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
 | The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,816 passed, **0 failed**, 91 skipped; vitest exits 1 for the one by-design `v2-coleman-publication` refusal below. Identical per test with files shuffled |
+| `npm run test:integration:all` | **exit 0**, `FULL PASS`, 11 of 11 profiles: **8,069 passed, 0 failed, 13 skipped** (tier-p 3,958/0/5, seeded 3,955/0/8, schema-only 28, od5 77, Brownlow 4 + 8 + 3, lock 1, receipts 7, lifecycle 17, Phase B 11). Run at `6378c801` on 26-27 December 2026, BEFORE the merge with the main of that day; the floors were raised afterwards for the tests that main added |
 | OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
 | `v2-coleman-publication` on a schema-only copy | 28/28 |
 | `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
@@ -451,7 +511,7 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 25 skips:**
+**DB-free (`npm run test:unit`), 26 skips** (27 without the ladder witness of section 3: `fitzroy-acquisition` skips its section 8 then)**:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|
@@ -459,6 +519,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -540,6 +601,39 @@ IR run $APP -- bash -c "cd $W/app && AFLDB_E2E_BASE_URL=http://127.0.0.1:$PORT n
 Global setup prints the resolved fixtures (`[e2e] lane seeded …`). Without `AFLDB_E2E_BASE_URL` the config starts
 `.next/standalone/server.js` on 127.0.0.1:3100 itself (the runner's environment must then carry the server's too).
 
+### The four site designs (`npm run test:e2e:designs`)
+
+The site design is a build input, so `npm run test:e2e` tests whichever design was built. To test all four, run this one
+command from the build clone, on the same kind of disposable copy as above. It applies the E2E seed; then, for each
+design, builds with `AFLDB_SITE_DESIGN`, serves that build on loopback, runs the seeded suite and stops its own server. It
+replaces the clone's `.next`, so never run it in a clone that serves something. The build alone gets a 30 s statement limit
+(`AFLDB_STATEMENT_TIMEOUT_MS`), because prerendering on a busy host can pass the application's 5 s; the server keeps 5 s.
+
+```bash
+IR create-db $APP --template afldb_v2_<label>base_test
+IR run $APP -- bash -c "cd $W/app && npm run test:e2e:designs -- --with-a11y"
+```
+
+| Option | Meaning |
+|---|---|
+| `--with-a11y` | also run `playwright.a11y.config.ts` (section 11) on each design; needs Firefox |
+| `--designs a,b` | only these designs. Exits 3 when they pass: a partial run is never the four-design result |
+| `--port N` | loopback port (default 3130); refused when in use |
+| `--out DIR` | logs, one JSON report per design and `summary.json` (default `test-results/e2e-designs`, git-ignored) |
+
+It exits 0 only when all four designs were executed and are clean. It exits 1 when, in any design: a test fails or is
+flaky; a test is skipped other than the three below; the build, the server or Playwright does not run; the set of tests
+differs from the other designs; or the rendered design is not the one asked for. Exit 2 is a usage error or a refused target.
+
+**Which design was rendered** is proved four times, from the markers the release tool's `designWitness` uses: the build
+record; `/` before and after the suite; global setup, which refuses a server
+whose design is not `AFLDB_E2E_DESIGN`; and an automatic fixture that checks the last page of every test.
+
+**Writing a journey.** One test runs in every design. State the behaviour in the spec and take whatever a design places or
+names differently from the `site` fixture (`tests/e2e/support/design.ts`), which holds each design's literal expectation
+(its nav labels in order, its notice, its not-recorded mark). Never skip a design. Where a behaviour does not exist in one,
+say why in the spec and assert what its reader gets instead (see the coaches index journey).
+
 **DEV smoke (read-only).** On the DEV host against the service's loopback port, or from the workstation through an SSH
 tunnel. `AFLDB_E2E_BETA_ENV_FILE` names an env file holding `AFLDB_SESSION_SECRET` (and `AFLDB_BETA_EPOCH`); global
 setup reads it in-process and mints a 4-hour beta claim into `.playwright/e2e-state/dev-smoke.json` (0600, git-ignored).
@@ -561,7 +655,7 @@ A parity failure is a finding for the operator, never a cue to edit the pin. Whe
 `--workers=1`; the read-only fixture applies as in DEV smoke.
 
 **Skips.** Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
-Expected totals (cycle 23 Dec 2026 (b), Linux Node 22): seeded 192 tests = 189 passed, 0 failed, 3 skipped; DEV smoke 178
+Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026); DEV smoke 178
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
 `docs/v2/evidence/cycle-20261223b/e2e/`.
@@ -584,6 +678,12 @@ edge, hover, focus ring, typed and selected text (from pixels), autofill and dis
 sets the site theme in the page, never in the database, answers the suggestions itself and works on an empty migrated database.
 The token pairs behind it are computed without a browser in `tests/site-design.test.ts`.
 
+- **Suggestion outline:** `tests/a11y/suggestion-outline.spec.ts` (both widths) checks what axe cannot see: the search
+  suggestion chosen with the arrow keys has a solid 2px outline of at least 3:1, light and dark, with reduced motion on. It
+  reads the style through `settledOutline` (`tests/a11y/support/settled.ts`): no unfinished animation and two identical
+  frames in a row, or it throws after 3 s. The reduced-motion rule shortens transitions to 0.01 ms, so the first frame still
+  has the old value; use the helper, never a delay, for any style read after a state change. Three controls in the
+  spec prove it fails on a low-contrast outline and on one that never settles.
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
   `.next/standalone/server.js` on 127.0.0.1:3100.
@@ -596,6 +696,14 @@ The token pairs behind it are computed without a browser in `tests/site-design.t
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
 ```
 
+### Admin components on a blank page (`tests/admin-components`)
+
+`npm run test:admin-components` (`playwright.admin-components.config.ts`) renders real admin client components with the
+repository's React and stylesheet, and drives them by keyboard in Chromium and Firefox: where focus goes when a destructive
+confirmation or the player-link dialog opens and closes, and what is announced. It needs the browsers only: no app, build,
+server, database or session. Server actions are stubs, so it says nothing about what an action does. To add a component, render
+it in `page.tsx`.
+
 ## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
 
 `tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
@@ -607,3 +715,17 @@ python3 tests/archive/pg_harness.py                 # real pg_dump and restores,
 python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
+
+## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
+
+`tests/archive-workstation.test.ts` checks the texts everywhere and, **on Windows only**, runs `harness.ps1` in Windows PowerShell 5.1; on Linux those cases
+are skipped, so a green Linux run says nothing about them. The harness replaces the server and both alarm routes; each title says
+what is real and what is simulated. After a change to `tools/maintenance/archive-workstation/` run by hand on Windows:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\harness.ps1     # about half a minute
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\mutants.ps1     # removes each protection in turn; some minutes
+```
+
+`loopback-server.sh` (Linux, an sshd of its own on 127.0.0.1 with throw-away keys and the archive tool's own export code) and `loopback.ps1` (Windows,
+the built-in OpenSSH through `ssh -L`) test the real transfer. Never run `-Mode Fetch` of the program itself in a test: it sends real alarms.
