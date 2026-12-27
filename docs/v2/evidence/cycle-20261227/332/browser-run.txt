@@ -1,0 +1,50 @@
+seeded a synthetic administrator
+build classic exit 0
+classic light 1440: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+classic light 390: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+classic dark 1440: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+classic dark 390: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+scan classic exit 1
+build footy-record exit 0
+footy-record light 1440: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+footy-record light 390: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+footy-record dark 1440: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+footy-record dark 390: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+scan footy-record exit 1
+build stats-desk exit 0
+stats-desk light 1440: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+stats-desk light 390: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+stats-desk dark 1440: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+stats-desk dark 390: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+scan stats-desk exit 1
+build club-archive exit 0
+club-archive light 1440: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+club-archive light 390: theme=light boxes=14 ticked-on-arrival=0 wcag-violations=0 page-overflow=0px table-overflow=0/0px errors=0
+  hovered row, color-contrast: 4 node(s), {"fgColor":"#0055cc","bgColor":"#d8d1c4","contrastRatio":4.36,"fontSize":"10.5pt (14px)","fontWeight":"normal","messageKey":null,"expectedContrastRatio":"4.5:1"}
+club-archive dark 1440: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+club-archive dark 390: theme=dark boxes=14 ticked-on-arrival=0 wcag-violations=1 page-overflow=0px table-overflow=0/0px errors=0
+  color-contrast (serious): 1 node(s), first #debutant-note
+scan club-archive exit 1
+Ready to confirm (14)
+nothing ticked: button disabled true
+two ticked, no note: "Confirm 2 players" disabled true
+Toby Murray: linked, waiting for the next settle
+Daniel Annable: registered and linked, waiting for the next settle
+Ready to confirm (12)
+signed out: 307 /admin/login; page errors 0
+flow club-archive exit 0
+UI3_DONE
