@@ -24,7 +24,7 @@ round	matches	unresolved	ready:link	ready:register	review	after:steps	before:ste
 3	7	7	0	4	3	6	14
 # review CD_I1003520 (registered player): The registered player with this name last played in 2024.
 # review CD_I297907 (registered player): The registered player with this name last played in 2024. Only the name matches; nothing else ties the registered player to this club.
-# review CD_I1033042 (new player): The registered player with this name last played in 1900. Only the name matches; nothing else ties the registered player to this club.
+# review CD_I1033042 (new player): The registered player with this name last played in 1900. Only the name matches; nothing else ties the registered player to this club. A drafted person with this name is not linked to that player and may be someone else.
 # review CD_I1011771 (registered player): The registered player with this name last played in 2023.
 4	8	6	0	2	4	6	10
 # review CD_I296291 (registered player): The registered player with this name last played in 2024. Only the name matches; nothing else ties the registered player to this club.
@@ -60,14 +60,15 @@ round	matches	unresolved	ready:link	ready:register	review	after:steps	before:ste
 # review CD_I1033071 (new player): No registered player has this name. No draft selection has this name.
 18	9	3	0	2	1	3	7
 19	9	4	0	4	0	1	9
-# review CD_I1006143 (registered player): The registered player with this name last played in 2024. Only the name matches; nothing else ties the registered player to this club.
+# review CD_I1006143 (registered player): The registered player with this name last played in 2024. Only the name matches; nothing else ties the registered player to this club. A drafted person with this name is not linked to that player and may be someone else.
 20	9	1	0	0	1	1	2
 21	9	3	0	3	0	1	7
 # review CD_I1017043 (registered player): The registered player with this name last played in 2024. Only the name matches; nothing else ties the registered player to this club.
 # review CD_I1027901 (new player): No registered player has this name. No draft selection has this name.
 22	9	4	0	2	2	4	8
 23	9	2	0	2	0	1	5
-24	9	1	0	1	0	1	3
+# review CD_I1027844 (new player): No registered player has this name. A player with a very similar name is linked to another provider, and the source may have issued a new one.
+24	9	1	0	0	1	2	3
 25	2	0	0	0	0	0	0
 26	4	0	0	0	0	0	0
 27	2	0	0	0	0	0	0
@@ -79,28 +80,27 @@ round	matches	unresolved	ready:link	ready:register	review	after:steps	before:ste
   "refused": 26,
   "unresolved": 114,
   "link": 0,
-  "register": 74,
-  "review": 40,
-  "submissions": 20,
-  "singleLinks": 40,
-  "singleRegistrations": 18,
+  "register": 73,
+  "review": 41,
+  "submissions": 19,
+  "singleLinks": 41,
+  "singleRegistrations": 19,
   "wrong": 0,
-  "stepsAfter": 78,
+  "checkedByDraftPerson": 73,
+  "stepsAfter": 79,
   "stepsBefore": 231
  },
  "reviewReasons": {
   "The registered player with this name last played in YYYY.": 23,
-  "No registered player has this name.": 17,
+  "No registered player has this name.": 18,
   "Only the name matches; nothing else ties the registered player to this club.": 14,
   "No draft selection has this name.": 9,
   "An available player at this club has the same given name, so the surname may have changed.": 5,
   "An available player has a very similar name.": 2,
-  "More than one drafted person has this name.": 1
+  "A drafted person with this name is not linked to that player and may be someone else.": 2,
+  "More than one drafted person has this name.": 1,
+  "A player with a very similar name is linked to another provider, and the source may have issued a new one.": 1
  }
 }
-{"matches":218,"playerRows":10028,"ledgerRows":116,"draftLinks":74,"pendingProposals":0}
+{"matches":218,"playerRows":10028,"ledgerRows":116,"draftLinks":73,"pendingProposals":0}
 {"pageAfterSeason":{"needAPerson":0,"awaitingSettle":0,"anomalous":0}}
-
-real	7m58.347s
-user	1m40.543s
-sys	0m18.482s

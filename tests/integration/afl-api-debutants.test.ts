@@ -17,7 +17,8 @@ import {
 } from './afl-api-adjudication-fixtures';
 
 const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
-const SURNAME = 'Zzdebut';
+/** One surname per fixture player: two at one club would each make the other a possible conflict (rule R2). */
+const surnameOf = (givenName: string) => `Zzdebut${givenName.toLowerCase()}`;
 const NOTE = 'Checked against the club list and the draft record.';
 /** dg_person_id values no real DraftGuru person has. */
 const DRAFT_PERSON_BASE = 332_000_000;
@@ -31,7 +32,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
 
   async function cleanup(): Promise<void> {
     await sql.begin(async (tx) => {
-      const ours = tx`SELECT id FROM players WHERE surname = ${SURNAME}`;
+      const ours = tx`SELECT id FROM players WHERE surname LIKE 'Zzdebut%'`;
       const picks = tx`SELECT dp.id FROM draft_picks dp JOIN draft_persons p ON p.id = dp.draft_person_id WHERE p.dg_person_id >= ${DRAFT_PERSON_BASE}`;
       await tx`DELETE FROM afl_api_identity_adjudications WHERE player_id IN (${ours})`;
       await tx`DELETE FROM player_link_resolutions WHERE player_id IN (${ours}) OR (target_table = 'draft_picks' AND target_id IN (${picks}))`;
@@ -43,7 +44,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
       await tx`DELETE FROM player_career_stats WHERE player_id IN (${ours})`;
       await tx`DELETE FROM player_name_aliases WHERE player_id IN (${ours})`;
       await tx`DELETE FROM data_issues WHERE description = 'i332 fixture'`;
-      await tx`DELETE FROM players WHERE surname = ${SURNAME}`;
+      await tx`DELETE FROM players WHERE surname LIKE 'Zzdebut%'`;
     });
     await cleanupS6Fixtures(sql, refs);
   }
@@ -65,18 +66,18 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
   });
 
   /** An unresolved provider of the fixture club, seen in one match. */
-  async function unresolved(key: number, givenName: string, surname = SURNAME): Promise<string> {
+  async function unresolved(key: number, givenName: string, surname = surnameOf(givenName)): Promise<string> {
     await seedS6PendingEvidence(sql, refs, { providerId: s6ProviderId(key), match: key, givenName, surname });
     return s6ProviderId(key);
   }
   async function registered(key: number, givenName: string): Promise<number> {
-    const { id } = await seedS6Player(sql, refs, { key, givenName, surname: SURNAME });
-    await sql`UPDATE players SET display_name = ${`${givenName} ${SURNAME}`},
-                     search_name = afldb_normalise_name(${`${givenName} ${SURNAME}`}) WHERE id = ${id}`;
+    const { id } = await seedS6Player(sql, refs, { key, givenName, surname: surnameOf(givenName) });
+    await sql`UPDATE players SET display_name = ${`${givenName} ${surnameOf(givenName)}`},
+                     search_name = afldb_normalise_name(${`${givenName} ${surnameOf(givenName)}`}) WHERE id = ${id}`;
     return id;
   }
   async function drafted(key: number, givenName: string, over: { clubId?: number; playerId?: number } = {}): Promise<number> {
-    const name = `${givenName} ${SURNAME}`;
+    const name = `${givenName} ${surnameOf(givenName)}`;
     const playerId = over.playerId ?? null;
     const status = playerId === null ? 'unmatched' : 'unique';
     const url = `/players/issue332-${key}/${DRAFT_PERSON_BASE + key}`;
@@ -91,7 +92,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
   }
 
   async function alias(playerId: number, givenName: string): Promise<void> {
-    const name = `${givenName} ${SURNAME}`;
+    const name = `${givenName} ${surnameOf(givenName)}`;
     await sql`INSERT INTO player_name_aliases (player_id, alias, search_alias, alias_type)
               VALUES (${playerId}, ${name}, afldb_normalise_name(${name}), 'source_string')`;
   }
@@ -115,7 +116,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     SELECT player_id AS "playerId", match_method AS "matchMethod", status::text AS status FROM external_identities
      WHERE source_id = ${refs.aflApiSourceId} AND external_id = ${providerId}`)[0] ?? null;
   const playersNamed = async (givenName: string) => (await sql<{ id: number }[]>`
-    SELECT id FROM players WHERE surname = ${SURNAME} AND given_name = ${givenName}`).map((row) => row.id);
+    SELECT id FROM players WHERE surname = ${surnameOf(givenName)} AND given_name = ${givenName}`).map((row) => row.id);
 
   it('several debutants in one match: a registered one and an unregistered one are confirmed together, audited, and undoable', async () => {
     const known = await registered(1, 'Alpha');
@@ -132,8 +133,8 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     const [created] = await playersNamed('Bravo');
     expect(done).toEqual({
       ok: true, results: [
-        { providerId: alpha, name: `Alpha ${SURNAME}`, registeredPlayerId: null, linkedPlayerId: known, error: null },
-        { providerId: bravo, name: `Bravo ${SURNAME}`, registeredPlayerId: created, linkedPlayerId: created, error: null },
+        { providerId: alpha, name: `Alpha ${surnameOf('Alpha')}`, registeredPlayerId: null, linkedPlayerId: known, error: null },
+        { providerId: bravo, name: `Bravo ${surnameOf('Bravo')}`, registeredPlayerId: created, linkedPlayerId: created, error: null },
       ],
     });
     expect(await identityOf(alpha)).toEqual({ playerId: known, matchMethod: 'afl_api_admin_adjudication', status: 'resolved' });
@@ -200,7 +201,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     await drafted(10, 'India', { playerId: india });
     const [g, h, i] = [await unresolved(8, 'Golf'), await unresolved(9, 'Hotel'), await unresolved(10, 'India')];
     const [cg, ch, ci] = [await confirmation(g), await confirmation(h), await confirmation(i)];
-    await seedS6PendingEvidence(sql, refs, { providerId: h, match: 90, givenName: 'Hotel', surname: SURNAME }); // a later night
+    await seedS6PendingEvidence(sql, refs, { providerId: h, match: 90, givenName: 'Hotel', surname: surnameOf('Hotel') }); // a later night
     const done = await confirm([{ ...cg, targetId: india }, ch, ci]);
     expect(done.ok && done.results.map((r) => [r.providerId, r.linkedPlayerId, r.error !== null]))
       .toEqual([[g, null, true], [h, null, true], [i, india, false]]);
@@ -212,7 +213,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     const k = await unresolved(12, 'Kilo');
     const ck = await confirmation(k);
     expect(ck.group).toBe('register');
-    await seedS6PendingEvidence(sql, refs, { providerId: k, match: 91, givenName: 'Kilo', surname: SURNAME });
+    await seedS6PendingEvidence(sql, refs, { providerId: k, match: 91, givenName: 'Kilo', surname: surnameOf('Kilo') });
     expect(await confirm([ck])).toMatchObject({
       ok: true, results: [{ registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/evidence changed/) }],
     });
@@ -307,8 +308,8 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     await sql.unsafe(`CREATE FUNCTION i332_meanwhile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
       BEGIN
         INSERT INTO players (legacy_player_id, display_name, sort_name, search_name, slug, given_name, surname)
-        SELECT min(legacy_player_id) - 1, 'Romeo ${SURNAME}', '${SURNAME}, Romeo', afldb_normalise_name('Romeo ${SURNAME}'),
-               'i332-meanwhile', 'Romeo', '${SURNAME}' FROM players WHERE surname = '${SURNAME}';
+        SELECT min(legacy_player_id) - 1, 'Romeo ${surnameOf('Romeo')}', '${surnameOf('Romeo')}, Romeo', afldb_normalise_name('Romeo ${surnameOf('Romeo')}'),
+               'i332-meanwhile', 'Romeo', '${surnameOf('Romeo')}' FROM players WHERE surname LIKE 'Zzdebut%';
         INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
         SELECT 'player', NULL, 'afl_api_identity_contradiction', 'warning', 'i332 fixture', jsonb_build_object('external_id', x)
           FROM unnest(ARRAY['${s}', '${t}']) x;
@@ -346,7 +347,7 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     let done;
     try {
       await rival.begin(async (tx) => {
-        await seedS6Player(tx as never, refs, { key: 27, givenName: 'Victor', surname: SURNAME, stable: false }); // uncommitted
+        await seedS6Player(tx as never, refs, { key: 27, givenName: 'Victor', surname: surnameOf('Victor'), stable: false }); // uncommitted
         done = await confirm(asked);
       });
     } finally {

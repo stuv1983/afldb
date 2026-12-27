@@ -28,7 +28,7 @@ The scheduled run never raised these; the attended review-first run did.
 | New players | 92 | First match in 2026; unregistered for the replay |
 | Registered, not linked | 22 | Played before 2025 but not in 2025; their link was hidden for the replay |
 | Repeated decisions | 0 | No provider came back after it was linked (116 ledger rows: 114 links, plus one wrong link and its revoke) |
-| Formatting differences | none seen among the 74 confirmed | Case, accents, hyphens and apostrophes are normalised. A shortened given name goes to review |
+| Formatting differences | none seen among the 73 confirmed | Case, accents, hyphens and apostrophes are normalised. A shortened given name goes to review |
 
 DEV keeps the provider identities of the 22, so in 2027 the unresolved players should be mainly new ones (likely, not
 proven). A provider identity is stable, so a decision is needed once per player.
@@ -49,15 +49,17 @@ Unchanged: D-316-5 (whole-night refusal, no manual settle), the link and revoke 
 Full output: [rehearsal-2026.txt](rehearsal-2026.txt).
 
 - 30 rounds: 25 had an unresolved player. 26 nights were refused: those 25 and one deliberate repeat (56 settle runs in all).
-- 114 players: 74 confirmed from the list in 20 submissions, 40 handled singly.
-- **Manual steps: 78 instead of 231** (3.1 instead of 9.2 per affected round).
-- Afterwards: 218 matches and 10,028 player rows, the same as DEV; **0 wrong links**; 0 leftover proposals; an empty page.
+- 114 players: 73 confirmed from the list in 19 submissions, 41 handled singly.
+- **Manual steps: 79, against a computed 231** (3.2 against 9.2 per affected round). The rule before review gave 78.
+- Afterwards: 218 matches and 10,028 player rows, the same as DEV; 0 leftover proposals; an empty page.
+- **0 wrong links.** All 73 players registered from the list are the drafted person DEV had for that AFL API player before it was
+  hidden. This does not rest on names. The 41 single links were made from the known answers, so they prove nothing about people.
 
 How steps are counted. After: one per list submission, one per single link, one per single registration. Before: one attended
 run per refused round, one registration per new player, one link page per player. "Before" is computed, not performed, and
 the attended run was never approved. Reading the evidence and ticking a row are not counted.
 
-Nobody qualified for "linked to an already registered player" in this replay, because no new player was registered in
+**No real-data evidence for "Linked to".** Nobody qualified for it in this replay, because no new player was registered in
 advance. That path is covered by the integration tests and the browser run.
 
 The replay used the real source data for all rounds of 2026. Other seasons were not replayed.
@@ -76,7 +78,15 @@ The replay used the real source data for all rounds of 2026. Other seasons were 
 | Registered, then the link fails (simulated) | integration | the player is offered as a plain link; no duplicate |
 | Changed evidence, changed target or forged row | integration | that row refused, others applied |
 
-## Browser run (revision `dafa8740`)
+## Changes after independent review (`b19629ac`)
+
+- The rule is checked again inside each row's own transaction, with the `players` table held against other writers. A changed
+  row is refused; the others stand. If another job is changing players, the row is refused after 2 seconds.
+- To review instead of ready: two providers reaching one person by different names; an unlinked drafted person of the same name;
+  the same surname at the club; a near name linked to another AFL API id; a player whose last season is unknown.
+- The page says that a registered player is public at once and is not removed by revoking the link.
+
+## Browser run (revision `dafa8740`, before the review changes; the added sentence is not in the pictures)
 
 Page state: the replay stopped after the refused night of round 1 (14 ready, 6 for review). Output:
 [browser-run.txt](browser-run.txt). Pictures: [desktop](page-1440.png), [mobile](page-390.png),
@@ -97,16 +107,22 @@ Page state: the replay stopped after the refused night of round 1 (14 ready, 6 f
 |---|---|---|
 | DB-free suite, Linux | `dafa8740` | 15,280 passed, 0 failed, 26 skipped, exit 0; typecheck exit 0; lint gate passed |
 | Whole AFL API settle suite (OD-5) | settle code as in `27d7a36e` | 80 passed, 0 failed, 0 skipped, exit 0 |
-| List confirmation, integration | `56d4bc31` | 5 passed, exit 0 |
+| List confirmation, integration | `b19629ac` with corrected fixtures | 9 passed, 0 failed, exit 0 (twice) |
+| Link concurrency, integration | `b19629ac` | 8 passed, 0 failed, exit 0 |
+| Eight affected unit files | `b19629ac` | 651 passed, 0 failed, exit 0; typecheck exit 0; lint gate passed |
+| Guards added or named by the review, removed one at a time | `b19629ac` | 14 of 14 caught |
 | Other affected integration files | `56d4bc31` | 131 passed, 0 failed, 17 skipped (the lifecycle suite needs its own environment) |
-| Guards removed one at a time | | rule 20 of 20 caught; server 7 of 7 caught (one only after a test was added) |
+| Guards removed one at a time, my first list | | rule 20 of 20 caught; server 7 of 7 caught (one only after a test was added). The review found four more that were not |
 
 The first Linux run of the DB-free suite had 26 failures: 20 from source snapshots not staged, 6 from this change (five
 contract tests that pinned the old page or a single settle transaction, and stale line numbers in the stage map).
+The first run of the list suite on `b19629ac` had 5 failures: the fixture players shared one surname at one club, which the new rule
+refuses. The fixtures now differ. The full suites were not repeated after the review changes.
 
 ## Limits
 
 - After a settle has used a link, the page cannot undo it. The attended correction (ISSUE-238) is the only route.
 - A player registered from a draft selection has no birth date until someone adds it.
-- If another administrator registers the same person by hand between the page check and the confirmation, a duplicate
-  player is possible. The draft selection itself is locked, so the same selection cannot be used twice.
+- Between a row's check and its commit no player can be added or changed. A new alias, draft record or contradiction committed
+  in that instant is not seen.
+- The rule does not use birth dates. A wrong or missing date never blocks a ready row.
