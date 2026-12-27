@@ -222,16 +222,11 @@ describe("DraftGuru importer — privileges and transaction", () => {
     expect(importerSource).toContain("'ownership boundary'");
   });
 
-  it("commits the data and the completed batch status together: ANALYZE runs after the batch block", () => {
-    // AFLDB-ISSUE-222 pre-import review: analyze() commits whatever transaction is open before
-    // it toggles autocommit, so calling it INSIDE the import_batch block split the data commit
-    // from batch.finish("completed"). The call must sit after the block, at function level.
-    const block = importerSource.slice(
-      importerSource.indexOf("with import_batch(pg, SOURCE_KEY"),
-      importerSource.indexOf("    analyze(pg, \"draft_persons\""));
-    expect(block).not.toContain("analyze(pg");
-    expect(importerSource).toMatch(/\n    analyze\(pg, "draft_persons", "draft_picks", "external_identities"\)\n\n    return 0/);
-    expect(importerSource).toContain("Deliberately OUTSIDE the batch block");
+  it("sends no ANALYZE and commits nothing itself: the batch block owns the one data commit", () => {
+    // AFLDB-ISSUE-222: a commit inside the import_batch block would split the data commit from
+    // batch.finish("completed"). AFLDB-ISSUE-440: the ANALYZE that used to follow it never took effect.
+    expect(importerCode).not.toMatch(/\banalyze\(|\bANALYZE\b/);
+    expect(importerCode).not.toMatch(/\bpg\.commit\(|autocommit/);
   });
 
   it("describes --dry-run exactly: data rolled back, failed audit row retained", () => {
