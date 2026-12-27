@@ -1396,12 +1396,14 @@ unlinked (the decision row itself was kept).
 | last step | `check_decisions_kept` reads the decisions again and refuses the run if they are not the ones it applied |
 
 - **Lock order.** An administrator's link, confirmed-unlinked decision, acceptance or reopening locks one person first, then the
-  pick or the issue. The import uses the same order, so they cannot deadlock. A new writer must keep it: person, pick, issue.
+  pick or the issue. The import uses the same order, so these actions cannot deadlock with it. A new writer must keep it: person, pick, issue.
+  Not covered: the draft editor (`admin-draft.ts`) locks a pick first and in some paths then a player. By reading (not reproduced) it and
+  an import can still deadlock, as before this change; PostgreSQL then aborts one side, which rolls back.
 - **Who wins.** A decision committed before the import locks that person is read and applied; an automatic bridge that
-  contradicts it refuses the run, as before. A later decision waits for the import to end and is then judged on what the import left.
-- **What an administrator sees.** A decision on a DraftGuru person waits while an import is writing. Page queries stop after 5 s, so during a full
-  reload (locks held 18 s when measured) it can fail with an error and record nothing: repeat it after the import. Editing a pick's
-  facts and every other page are affected no more than before.
+  contradicts it refuses the run, as before. A later link decision waits for the import to end and is then judged on what the import left.
+- **What an administrator sees.** Linking a DraftGuru person, or confirming them unlinked, waits until the import ends (18 s when measured
+  on a full reload) and is then recorded, or refused if the import left the person linked. It has no time limit, so do not assume that a slow click
+  recorded nothing. Only accepting or reopening a discrepancy gives up: after 5 s it says it is busy and records nothing; repeat it after the import.
 - **A pick that carries a decision.** A decision is found through the pick it was made on. A reviewed reload that deletes
   that pick while the person keeps another is refused, because the next import would no longer see the decision; record
   the decision in the tracked ledger first.

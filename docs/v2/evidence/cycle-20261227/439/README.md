@@ -25,7 +25,8 @@ from the staged sources. No shared database was written and no real link was dec
 3. The last step reads the decisions again and refuses the run, writing nothing, if they are not the ones applied. This
    covers a writer that skips the lock, and a reviewed reload that deletes the pick a decision was made on.
 
-The order is person, pick, issue, in the import, the link actions and the discrepancy page, so they do not deadlock.
+The order is person, pick, issue, in the import, the link actions and the discrepancy page, so those actions do not deadlock with the import. The draft
+editor is not covered (section 7).
 
 ## 3. Tests
 
@@ -77,8 +78,10 @@ A second session asked for the page's row lock on one DraftGuru person as soon a
 
 This is the longest wait: a click later in the import waits less. The old importer was not timed. The full reload
 wrote every person row before this change too, so an administrator could already wait there (by reading only).
-Page queries stop after 5 s by default (`AFLDB_STATEMENT_TIMEOUT_MS`). So a link clicked early in a full reload like this one fails with an
-error and records nothing; the administrator repeats it after the import. A `--link-only` import is short enough to wait for.
+The session was a plain connection, not the page's own function. The link, confirm-unlinked, create-and-link and suggestion actions open a connection without a
+time limit: they wait for the import and are then recorded or refused. The independent review measured this with the real `resolveLink`: two links
+still waited after 8 s; after the import one was recorded and the other refused. Only accepting or reopening a discrepancy gives up, after a 5 s
+lock timeout, and records nothing (by reading).
 
 ## 5. Rebuild and promotion
 
@@ -91,11 +94,14 @@ error and records nothing; the administrator repeats it after the import. A `--l
 
 | Writer | State |
 |---|---|
-| `tools/migration/common.py` `reload_keyed()` with `target_table`: award winners, award nominations, hall of fame, honour team members, captaincies | **Reproduced** for `award_winners` (`results/sibling.txt`): the link is undone, the decision row is kept, the next reload restores it |
+| `tools/migration/common.py` `reload_keyed()` with `target_table`: award winners, award nominations, hall of fame, honour team members, captaincies | **Reproduced** for `award_winners` (`results/sibling.txt`): the link is undone, the decision row is kept, the next reload restores it. By reading (review): if the row's key has left the source, the reload deletes the row, skips the link-loss refusal, and the next reload does **not** restore the link |
 | `tools/records/import-first-kick-goal.ts` | by reading only: reads rows and decisions without a lock, then writes |
 
 ## 7. Limits
 
-- An administrator's **data edit** committed between the reload guard and the person lock is not seen by the guard. The override
-  replay still restores it (by reading only).
+- An administrator's **data edit** committed between the reload guard and the person lock is not seen by the guard. If the
+  pick survives, the override replay restores the edit. If the reviewed reload deletes that same pick, the edit is lost from the pick and was not in the
+  reviewed digest. Older than this change; by reading only.
+- **Draft editor:** `admin-draft.ts` locks a pick first and in some paths then a player, while the import can hold a player key lock and wait for the pick.
+  The two can deadlock, as before this change; PostgreSQL aborts one side, which rolls back. By reading only.
 - A killed client leaves its `import_batches` row at `running`, as before.

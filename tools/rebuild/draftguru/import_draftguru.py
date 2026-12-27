@@ -75,9 +75,12 @@ Both write paths run at READ COMMITTED and hold these locks, in this order:
 
 Every administrator decision on a DraftGuru person (``src/db/queries/player-links.ts``
 ``lockUnresolvedTarget``; ``player-discrepancies.ts``) locks that person first and then the pick or
-the issue, so the two sides serialise on the person and cannot deadlock. A decision committed
-before the person lock is read and applied; a later one waits for the import, then re-checks the
-person the import left. ``check_decisions_kept`` re-reads the decisions as the last step and
+the issue, so those actions serialise with the import on the person and cannot deadlock with it.
+That does not cover the draft editor (``admin-draft.ts``), which locks a pick first and in some
+paths then a player: by reading, it and an import can still deadlock, as before; PostgreSQL then
+aborts one side, which rolls back. A decision committed before the person lock is read and applied.
+A later link or confirmed-unlinked decision waits for the import, then re-checks the person the
+import left; accepting or reopening a discrepancy gives up after 5 s and records nothing. ``check_decisions_kept`` re-reads the decisions as the last step and
 refuses the whole run if they are not the ones it applied.
 
 ``--link-only`` (AFLDB-ISSUE-222 Phase 4b, 2026-09-19)
