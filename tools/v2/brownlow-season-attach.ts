@@ -16,7 +16,8 @@
  * checkout and must not already exist. There is no force flag.
  *
  * The import role cannot refresh planner statistics (AFLDB-ISSUE-440): if `brownlow_round_votes` was changed in bulk just
- * before, wait for autovacuum or expect minutes instead of seconds. The result is the same.
+ * before, ask the table owner to run `ANALYZE brownlow_round_votes` first, or expect minutes instead of seconds. One
+ * season is too few rows to make autovacuum analyze the table. The result is the same.
  *
  * It only attaches and mirrors; publication (season totals, coverage, eligibility, winner) stays the
  * Super Admin's audited act at /admin/brownlow/<year>.

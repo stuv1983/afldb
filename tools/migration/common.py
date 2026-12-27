@@ -884,7 +884,8 @@ def scalar(conn: psycopg.Connection, sql: str, params: Sequence[Any] = ()) -> An
 
 # Planner statistics (AFLDB-ISSUE-440): no importer issues ANALYZE on an application table. They
 # connect as afldb_import, which owns none of them, and PostgreSQL 16 then skips the table with
-# only a warning. Autovacuum owns statistics; a test base gets one VACUUM (ANALYZE) as the owner
+# only a warning. (Only `db:test:rebuild --allow-owner-import-dsn` connects them as the table owner;
+# nothing relies on immediate statistics there either.) Autovacuum owns statistics; a test base gets one VACUUM (ANALYZE) as the owner
 # (docs/testing.md section 4). A temporary table is the session's own, so ANALYZE works there.
 
 

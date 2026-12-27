@@ -48,13 +48,19 @@ describe('restricted importer role-parity harness', () => {
 });
 
 describe('planner statistics under the restricted importer role (AFLDB-ISSUE-440)', () => {
+  // Any spelling, except a docstring's quoted ``ANALYZE``.
+  const ANALYZE = /\banalyze\b(?!`).*/gi;
+
+  it.each(['ANALYZE players', 'analyze players', 'VACUUM (ANALYZE) players', 'ANALYZE', 'analyze(pg, "players")'])(
+    'recognises %s', (statement) => expect(statement.match(ANALYZE)).toHaveLength(1));
+
   it('no Python tool analyzes anything but its own temporary table', () => {
     // afldb_import owns no table (tests/integration/privileges.test.ts), so PostgreSQL skips its ANALYZE with a warning.
     const statements = readdirSync('tools', { recursive: true, encoding: 'utf8' })
       .filter((file) => file.endsWith('.py'))
       .flatMap((file) => readFileSync(`tools/${file}`, 'utf8').split('\n')
         .filter((line) => !line.trimStart().startsWith('#'))
-        .flatMap((line) => line.match(/\bANALYZE\s+[\w{"].*|\banalyze\(.*/g) ?? [])
+        .flatMap((line) => line.match(ANALYZE) ?? [])
         .map((statement) => `${file.replaceAll('\\', '/')}: ${statement.trim()}`));
     expect(statements).toEqual(['migration/rebuild_derived.py: ANALYZE pg_ctx;']);
   });

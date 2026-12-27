@@ -42,10 +42,11 @@ Tables: [results/analysis.md](results/analysis.md), raw events beside it, made b
 - **Callers (X0, X1).** DraftGuru, awards, Brownlow season and derived: 17 statements, 17 skipped, nothing in their output. A full rebuild sends 24
   and all 24 are skipped: 0 of 47 non-empty tables had statistics at the end with autovacuum off; 18 with the effective variant. By reading only: `import_legacy_afl.py` (retired path) and
   `tools/aflw/load_staging.py` use the same role. `ANALYZE pg_ctx` in `rebuild_derived.py` works: it is the session's own temporary table. No rebuild stage depends on the step: both arms passed 91 checks.
+  **One exception:** `db:test:rebuild --allow-owner-import-dsn` runs the importers as the table owner, so there the calls did work and 18 tables now wait for autovacuum. The effective variant of X1 approximates that case; no material difference.
 - **Rebuild time (X1, one valid pair):** 767 s against 737 s with an effective step, 4 % (threshold 10 %).
 - **Queries straight after a rebuild (X1, 2 blocks):** no material item. An effective step would not replace the `VACUUM (ANALYZE)` of `docs/testing.md`: matching 24 names still took about a second, because the pending
   index list remains (ISSUE-436).
-- **Routine re-import (X2, 5 blocks):** 49 items, 0 material differences in either direction. Autovacuum had analyzed every due table 16 to 17 s after it was turned on.
+- **Routine re-import (X2, 5 blocks):** 49 items, 0 material differences in either direction. Autovacuum had analyzed every due table 16 to 17 s after it was turned on (with `fsync` off).
 - **ISSUE-427:** its fix does not depend on statistics, and this step ran after that import's commit, so it could not have helped the import that hung. X3 was not run.
 - **Timing failures:** the known ones come from copies taken before autovacuum (ISSUE-436) and from disk load. None was traced to this step.
 - **Brownlow round-vote plan (X4, 3 blocks), the one place it matters.** `refreshBackfillStatistics` is skipped in the same way when the caller is `afldb_import`, the role that

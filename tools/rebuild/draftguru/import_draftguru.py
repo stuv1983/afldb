@@ -45,7 +45,7 @@ Atomicity (AFLDB-ISSUE-222 pre-import review, 2026-09-18)
 Exactly two commits happen on the write path: ``import_batch`` commits the ``running`` batch
 row before any data statement, and ``ImportBatch.finish("completed")`` commits every data
 write **and** the ``completed`` status in one transaction. Nothing follows that commit: no
-``ANALYZE`` runs, because ``afldb_import`` may not analyze these tables (AFLDB-ISSUE-440). Any
+``ANALYZE`` runs, because ``afldb_import`` does not own these tables (AFLDB-ISSUE-440). Any
 exception inside the block, ``--dry-run`` included, rolls the whole data transaction back
 before the ``failed`` batch row is recorded. ``tests/python/draftguru_import_atomicity_contract.py``
 proves this order against a scripted connection without a database.
