@@ -729,6 +729,21 @@ describe('afldb_import is confined to the statistical tables', () => {
     });
   });
 
+  it('owns no table, so it cannot ANALYZE one and no importer may claim to (AFLDB-ISSUE-440)', async () => {
+    // PostgreSQL 16 lets the table owner, the database owner or a superuser analyze a table, and otherwise
+    // skips it with a warning only.
+    const rows = await sql<{ name: string }[]>`
+      SELECT n.nspname || '.' || c.relname AS name
+        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE c.relkind IN ('r', 'p', 'm') AND n.nspname <> 'information_schema' AND n.nspname !~ '^pg_'
+         AND pg_has_role(${IMPORT_ROLE}, c.relowner, 'USAGE')
+       UNION ALL
+      SELECT 'database ' || datname FROM pg_database
+       WHERE datname = current_database() AND pg_has_role(${IMPORT_ROLE}, datdba, 'USAGE')
+    `;
+    expect(rows).toEqual([]);
+  });
+
   it('has no default privilege that would grant it a future table', async () => {
     // The afldb_app half of this was migration 039; the ETL role kept the
     // identical mechanism for six more migrations. While a default

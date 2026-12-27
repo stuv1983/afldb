@@ -44,9 +44,8 @@ Atomicity (AFLDB-ISSUE-222 pre-import review, 2026-09-18)
 ---------------------------------------------------------
 Exactly two commits happen on the write path: ``import_batch`` commits the ``running`` batch
 row before any data statement, and ``ImportBatch.finish("completed")`` commits every data
-write **and** the ``completed`` status in one transaction. ``analyze()`` -- which commits
-whatever is open before it toggles autocommit -- is therefore called only AFTER the batch
-block has closed, so it can never split the data commit from the audit row's status. Any
+write **and** the ``completed`` status in one transaction. Nothing follows that commit: no
+``ANALYZE`` runs, because ``afldb_import`` does not own these tables (AFLDB-ISSUE-440). Any
 exception inside the block, ``--dry-run`` included, rolls the whole data transaction back
 before the ``failed`` batch row is recorded. ``tests/python/draftguru_import_atomicity_contract.py``
 proves this order against a scripted connection without a database.
@@ -1550,7 +1549,7 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
     """The link-only write path. Separate from ``run_import`` on purpose: the full reload's
     behaviour is not branched on a flag, so it cannot drift, and the atomicity contract that
     pins it keeps testing exactly the code it was written against."""
-    from common import analyze, connect_pg, import_batch, require_env, safe_dsn
+    from common import connect_pg, import_batch, require_env, safe_dsn
 
     dsn = require_env("AFLDB_IMPORT_DATABASE_URL")
     print(f"  target: {safe_dsn(dsn)}")
@@ -1611,10 +1610,6 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
         if args.dry_run:
             raise DryRunComplete()
 
-    # Outside the batch block for the same reason the full path is (see "Atomicity" above):
-    # analyze() commits before switching to autocommit, which inside the block would split the
-    # linkage commit from the `completed` status.
-    analyze(pg, "draft_persons", "draft_picks", "external_identities")
     return 0
 
 
@@ -1720,7 +1715,7 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
 
 
 def run_import(args, prepared: dict, rep) -> int:
-    from common import (analyze, connect_pg, import_batch, reload_keyed,
+    from common import (connect_pg, import_batch, reload_keyed,
                         replay_admin_overrides, report_reload, require_env, safe_dsn)
 
     persons: dict[str, dict] = prepared["persons"]
@@ -1857,14 +1852,6 @@ def run_import(args, prepared: dict, rep) -> int:
 
         if args.dry_run:
             raise DryRunComplete()
-
-    # Deliberately OUTSIDE the batch block. analyze() commits any open transaction before it
-    # switches to autocommit; inside the block that commit landed the data BEFORE
-    # batch.finish("completed") ran, leaving a window in which a crash or a failed ANALYZE
-    # left committed data beside a `running` / `failed` batch row. Here the data and the
-    # `completed` status share the single commit issued by import_batch's success path, and
-    # ANALYZE runs on an already-consistent database (planner statistics only; never data).
-    analyze(pg, "draft_persons", "draft_picks", "external_identities")
 
     return 0
 

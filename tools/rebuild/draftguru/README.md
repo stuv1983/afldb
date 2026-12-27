@@ -983,6 +983,7 @@ wrappers: `tests/draftguru-acquisition.test.ts` ("DraftGuru bridge import gate")
 **Importer correction (2026-09-18).** `import_draftguru.py` now calls `analyze()` after the
 `import_batch` block, so the data writes and the `completed` batch status share one commit;
 inside the block, `analyze()`'s own commit landed the data before `batch.finish("completed")`.
+Since AFLDB-ISSUE-440 (2026-12-27) the importer has no `analyze()` call: PostgreSQL skipped it for `afldb_import`.
 
 **Backup before the import:** `tools/maintenance/backup-afldb-test.ps1` (workstation twin of
 `backup.sh`: custom format, compress 6, no-owner, partial-then-rename, `pg_restore --list`
@@ -1137,8 +1138,8 @@ choosing a label.
 ### Atomicity
 
 Identical to the full path. `import_batch` commits the `running` row before any linkage
-statement; the three `UPDATE`s and `batch.finish("completed")` share one commit; `analyze()` runs
-after the block. Any failure rolls the linkage back and records a `failed` batch row; `--dry-run`
+statement; the three `UPDATE`s and `batch.finish("completed")` share one commit; no
+`ANALYZE` runs (AFLDB-ISSUE-440). Any failure rolls the linkage back and records a `failed` batch row; `--dry-run`
 does the same with error `DryRunComplete: `, which is the only row it leaves behind. There is no
 partially linked state.
 

@@ -99,7 +99,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (  # noqa: E402
     Reporter,
-    analyze,
     connect_pg,
     copy_rows,
     import_batch,
@@ -1069,7 +1068,6 @@ def load(pg, rep: Reporter, rows: Sequence[SeasonVoteRow], manifest: dict,
                 f"{round_rows_after}); rolled back")
         pg.commit()
 
-    analyze(pg, TARGET_TABLE)
     rep.result(TARGET_TABLE, written,
                f"({actual['votes_total']:,} votes, {actual['winners']} winners, "
                f"{actual['seasons']} seasons, {actual['players']} players)")

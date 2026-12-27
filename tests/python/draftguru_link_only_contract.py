@@ -768,10 +768,9 @@ check("7.4 NO commit lies between the first linkage statement and the 'completed
       f"commits {commits}, window ({first_data}, {completed_idx})")
 check("7.5 the 'completed' update is followed by a commit (linkage + status land together)",
       any(c > completed_idx for c in commits))
-analyze_idx = conn.index_of("ANALYZE ")
-check("7.6 ANALYZE runs only after that commit, under autocommit",
-      analyze_idx > min(c for c in commits if c > completed_idx)
-      and any(k == "autocommit" and v is True for k, v, _ in conn.log))
+check("7.6 no ANALYZE is sent and autocommit is never switched on (AFLDB-ISSUE-440)",
+      conn.index_of("ANALYZE ") == -1
+      and not any(k == "autocommit" and v is True for k, v, _ in conn.log))
 check("7.7 no rollback on the success path", conn.rollbacks == 0)
 decision_read = conn.index_of("FROM player_link_resolutions r")
 check("7.7b every DraftGuru person is locked before the live decisions are read, and the decisions are read again "
@@ -784,16 +783,15 @@ check("7.7c one DraftGuru import at a time: the import lock is taken first (AFLD
 
 data_statements = [" ".join(str(p).split()) for k, p, _ in conn.log
                    if k in ("execute", "copy") and is_data_write(str(p))]
-non_analyze = [s for s in data_statements if not s.upper().startswith("ANALYZE")]
 # AFLDB-ISSUE-416 OD-G1: the one further write is the tracked backlog-issue statement, sent verbatim, last.
 backlog_text = " ".join(imp.backlog_issues_sql().split())
-backlog_statements = [s for s in non_analyze if s == backlog_text]
-link_statements = [s for s in non_analyze if s != backlog_text]
+backlog_statements = [s for s in data_statements if s == backlog_text]
+link_statements = [s for s in data_statements if s != backlog_text]
 check("7.8 exactly three linkage statements are sent, one per table, all UPDATEs, then exactly one "
       "backlog-issue statement whose text is the tracked backlog_issues.sql",
       len(link_statements) == 3 and all(s.upper().startswith("UPDATE ") for s in link_statements)
-      and len(backlog_statements) == 1 and non_analyze[-1] == backlog_text,
-      str([s[:44] for s in non_analyze]))
+      and len(backlog_statements) == 1 and data_statements[-1] == backlog_text,
+      str([s[:44] for s in data_statements]))
 check("7.8b the backlog-issue statement writes data_issues alone and only unlinked_player_with_games rows",
       imp.BACKLOG_ISSUE_WRITE == {"table": "data_issues", "issue_type": "unlinked_player_with_games"}
       and {t.lower() for t in __import__("re").findall(
@@ -802,17 +800,16 @@ check("7.8b the backlog-issue statement writes data_issues alone and only unlink
 check("7.8c the backlog-issue statement is inside the single commit window, before 'completed'",
       first_data <= conn.index_of("WITH backlog AS") < completed_idx
       and not any(conn.index_of("WITH backlog AS") < c < completed_idx for c in commits))
-non_analyze = link_statements
-written_tables = sorted({s.split()[1].lower() for s in non_analyze})
+written_tables = sorted({s.split()[1].lower() for s in link_statements})
 check("7.9 they write exactly draft_persons, draft_picks and external_identities -- no players, "
       "no data_overrides, no temp table, no other table",
       written_tables == ["draft_persons", "draft_picks", "external_identities"],
       str(written_tables))
 check("7.10 the SET clause actually sent names only the permitted columns",
       all(imp.set_clause_columns(s) == expected
-          for s, expected in zip(non_analyze, (imp.PERSON_LINK_COLUMNS, imp.PICK_LINK_COLUMNS,
+          for s, expected in zip(link_statements, (imp.PERSON_LINK_COLUMNS, imp.PICK_LINK_COLUMNS,
                                                imp.IDENTITY_LINK_COLUMNS))),
-      str([imp.set_clause_columns(s) for s in non_analyze]))
+      str([imp.set_clause_columns(s) for s in link_statements]))
 check("7.11 no statement anywhere in the run mentions replay_admin_overrides' override tables "
       "or the full reload's staging table",
       not any(t in " ".join(str(p) for _k, p, _ in conn.log).lower()
