@@ -93,7 +93,7 @@ Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` 
 | #176 | DB-free | `568b8e38` | 15,245 / **2** / 25: the checkout held links for snapshot files; the two test files with real files 208 / 0 | **1**; 0 |
 | | `player-discrepancy-durability` | `75173717` | 34 / 0 / 0 | 0 |
 | #177 | DB-free, before the review fixes | `bb980118` | 15,261 / 0 / 23 | 0 |
-| | affected tests | `fa4d1efd` | 1,504 / 0 | 0 |
+| | affected tests | `fa4d1efd` | 1,504 / 0 / 1 | 0 |
 | #178 | DB-free | `2138d0da` | 15,243 / **3** / 25 (c) | **1** |
 | | `draftguru-import`, whole file | `88b77717` | 44 / 0 / 0 | 0 |
 | | race tests with the old importer | `b5fcd051` | 2 / **6** / 0, as intended | **1** |
