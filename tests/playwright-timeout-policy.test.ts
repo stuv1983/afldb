@@ -87,11 +87,11 @@ describe('Playwright timeout policy', () => {
     expect(a11yConfig.use?.navigationTimeout).toBe(45_000);
     expect(a11yConfig.globalTimeout).toBe(30 * 60_000);
     expect(a11yConfig.retries).toBe(0);
-    expect(a11yConfig.projects?.map((p) => p.name)).toEqual(['a11y-desktop', 'a11y-mobile', 'long-page-firefox']);
-    // The axe scan keeps its two projects; the Firefox project runs only the long-page check (AFLDB-ISSUE-435).
-    expect(a11yConfig.projects?.map((p) => p.testMatch)).toEqual([
-      ['a11y.spec.ts', 'suggestion-outline.spec.ts'], ['a11y.spec.ts', 'suggestion-outline.spec.ts'], 'long-page.spec.ts',
-    ]);
+    expect(a11yConfig.projects?.map((p) => p.name)).toEqual(['a11y-desktop', 'a11y-mobile', 'long-page-firefox', 'search-fields']);
+    // The two axe projects also run the suggestion-outline check; the Firefox project runs only the long-page check
+    // (AFLDB-ISSUE-435), and the search-fields project only the field contrast check (AFLDB-ISSUE-441).
+    const scan = ['a11y.spec.ts', 'suggestion-outline.spec.ts'];
+    expect(a11yConfig.projects?.map((p) => p.testMatch)).toEqual([scan, scan, 'long-page.spec.ts', 'search-fields.spec.ts']);
   });
 
   it('the accessibility harness runs only against loopback (its search writes nl_search_log) and aborts the health beacon', () => {
@@ -102,7 +102,7 @@ describe('Playwright timeout policy', () => {
     for (const refused of ['https://afldb.com.au', 'https://dev.afldb.example', 'http://10.0.40.100:3100', 'https://127.0.0.1:3100', 'not a url']) {
       expect(() => a11yBaseURL({ AFLDB_E2E_BASE_URL: refused }), refused).toThrow(/only against a loopback build/);
     }
-    for (const name of ['a11y.spec.ts', 'long-page.spec.ts']) {
+    for (const name of ['a11y.spec.ts', 'long-page.spec.ts', 'search-fields.spec.ts']) {
       const spec = readFileSync(join(__dirname, 'a11y', name), 'utf8');
       expect(spec, name).toContain("await page.route('**/api/health-event', (route) => route.abort());");
     }
