@@ -47,10 +47,11 @@ The scripts in `rehearsals/` were corrected afterwards (names, limits, network, 
 |---|---|
 | Trial of the long-lived machine | failed twice: systemd came up, but the harness could not log in. **Cause: Ubuntu's kernel ignores the start option that should have set the network address.** The guest now sets it itself. Third trial 26 December 23:12Z: reachable after 18 s, as expected |
 | `qbs-run`, first try, 22:44 to 23:12Z | **failed in the set-up**, for the same reason, before any gate check ran. It says nothing about the gate |
-| `qbs-run`, second try | started 23:15Z with the corrected machine; **not finished when this was written** |
+| `qbs-run`, second try, 23:13 to 23:49Z (36 minutes) | **PASS: 7 of 7 scenarios** (`c1` to `c4`, `r1` to `r3`), on a day that is no sitting day. Nothing was left behind |
 
-The result will be added in a later commit. **Until then nothing is claimed for `qbs-run`.** The emulators run at low priority (`nice 15`), at most two at a time, each with a time limit, and outside the shared queue since 23:12Z.
-If the emulated route fails, the outstanding procedure is the committed one: `d4p4-run.sh <REV> <RID>` needs `--cap-add SYS_PTRACE`; `qbs-run.sh <REV> <RID>` needs `SYS_ADMIN`, `DAC_READ_SEARCH`, `SYS_PTRACE` and AppArmor off for its two containers. The owner has not authorised that, and it would have to be asked for by name.
+[Output](rehearsals/c1227qbs2-run.txt), [difference from the committed harness](rehearsals/c1227qbs2-derived.diff). The harness printed its PASS line and its clean-up line; the exit code of the outer driver was not captured, because the session was stopped then. **This is a pass in emulated machines, not of the committed form**, whose last pass is 4 December at `d2515d58`. The scripts compared and run are those of `b5fcd051`. In this run the two emulators had low priority (`nice 15`) and a time limit, outside the shared queue.
+
+The committed form of both stays outstanding: `d4p4-run.sh <REV> <RID>` needs `--cap-add SYS_PTRACE`; `qbs-run.sh <REV> <RID>` needs `SYS_ADMIN`, `DAC_READ_SEARCH`, `SYS_PTRACE` and AppArmor off for its two containers. The owner has not authorised that, and it would have to be asked for by name.
 
 **Neither run can prove the dated revision**, which does not exist yet. Both are repeated there.
 
