@@ -21,7 +21,7 @@
  *   - stage_refused: another competition or season, or a record that cannot be placed: no id or status, an unreadable round,
  *     an unmapped club, a club against itself, or a label for a side of a confirmed game;
  *   - mass_unknown_values: too many games held for their own record (`MASS_UNKNOWN_VALUES`), so the feed's own vocabulary
- *     may have changed;
+ *     may have changed; or every game still to be played is malformed, however few;
  *   - feed_untrustworthy: provably truncated, empty, or one provider id listed twice;
  *   - feed_superseded: acquired before a snapshot this season has already settled, so it would undo newer facts;
  *   - feed_from_future: an `acquired_at` later than now would make every correct snapshot look superseded;
@@ -343,10 +343,14 @@ function describeFault(r: AflApiFixtureIsolatedRecord, fault: AflApiFixtureIsola
     : `Provider status ${status} is not known and is never guessed. The hold ends when the provider lists a known status; otherwise AFLDB needs a code change to read it.` };
 }
 
-/** The refusal of a feed with too many unknown values, or null. `readable` counts the other games still to be played. */
+/**
+ * The refusal of a feed with too many unknown values, or null. `readable` counts the other games still to be played. When there
+ * is none and every held record is malformed, the feed gives nothing to settle, however few games are left.
+ */
 export function massUnknownValues(records: readonly AflApiFixtureIsolatedRecord[], readable: number): string | null {
   const n = records.length;
-  if (n < MASS_UNKNOWN_VALUES.atLeast || n <= (n + readable) * MASS_UNKNOWN_VALUES.share) return null;
+  const nothingUsable = n > 0 && readable === 0 && records.every((r) => r.faults.some((f) => f.cause === 'malformed'));
+  if (!nothingUsable && (n < MASS_UNKNOWN_VALUES.atLeast || n <= (n + readable) * MASS_UNKNOWN_VALUES.share)) return null;
   const values = new Map<string, number>();
   for (const r of records) {
     for (const cause of new Set(r.faults.map((f) => f.cause))) {

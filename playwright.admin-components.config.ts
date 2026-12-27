@@ -6,6 +6,10 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests/admin-components',
+  timeout: 30_000,
+  globalTimeout: 10 * 60_000,
+  expect: { timeout: 5_000 },
+  use: { actionTimeout: 10_000, navigationTimeout: 15_000 },
   retries: 0,
   forbidOnly: true,
   reporter: [['list']],

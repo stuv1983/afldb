@@ -1830,7 +1830,7 @@ The season is still refused (exit 1, nothing written) when the feed itself canno
   tell which stored game to protect;
 - `mass_unknown_values`: at least 10 games, and more than a quarter of those still to be played, would be held for one of the
   causes in the table. The provider has probably changed its ids, its words or its format. Map or acknowledge them first; there
-  is no flag to skip this;
+  is no flag to skip this. The same code, exit 1, is used when **every** game still to be played has a malformed record, however few they are;
 - `mass_disappearance` or `mass_club_change` (below).
 
 `--validate-only` reads the snapshot alone. It returns 1 when that snapshot would be refused (one dated in the future included)

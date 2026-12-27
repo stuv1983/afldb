@@ -33,5 +33,5 @@ to the wrong game when its own meeting is not stored as a scheduled fixture, or 
 
 ## Still owed in production
 
-Nothing here is deployed to production. A production release must carry PRs #142, #145, #149 and #151, and this cycle's
-change, **before the first 2027 fixture settle there**. This decision does not authorise that release.
+Nothing here is deployed to production. A production release must carry PRs #142, #145, #149, #151, #156 and #157, and this cycle's change,
+**before the first 2027 fixture settle there**. This decision does not authorise that release.

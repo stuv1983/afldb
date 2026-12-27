@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { verifyClaim } from '@/lib/auth/tokens';
 
 import a11yConfig, { a11yBaseURL } from '../playwright.a11y.config';
+import adminComponentsConfig from '../playwright.admin-components.config';
 import adminNavConfig from '../playwright.admin-nav.config';
 import ordinaryConfig from '../playwright.config';
 import nlStressConfig from '../playwright.nl-stress.config';
@@ -49,6 +50,16 @@ describe('Playwright timeout policy', () => {
     expect(adminNavConfig.use?.navigationTimeout).toBe(60_000);
     expect(adminNavConfig.globalTimeout).toBe(60 * 60_000);
     expect(adminNavConfig.workers).toBe(1);
+  });
+
+  it('bounds the admin component lane at every timeout layer', () => {
+    expect(adminComponentsConfig.testDir).toBe('./tests/admin-components');
+    expect(adminComponentsConfig.timeout).toBe(30_000);
+    expect(adminComponentsConfig.expect?.timeout).toBe(5_000);
+    expect(adminComponentsConfig.use?.actionTimeout).toBe(10_000);
+    expect(adminComponentsConfig.use?.navigationTimeout).toBe(15_000);
+    expect(adminComponentsConfig.globalTimeout).toBe(10 * 60_000);
+    expect(adminComponentsConfig.retries).toBe(0);
   });
 
   it('retains the separate long-running NL stress policy', () => {
@@ -109,7 +120,7 @@ describe('Playwright timeout policy', () => {
   });
 
   it('contains no zero timeout in the imported live configs', () => {
-    for (const config of [ordinaryConfig, adminNavConfig, nlStressConfig, a11yConfig]) {
+    for (const config of [ordinaryConfig, adminNavConfig, nlStressConfig, a11yConfig, adminComponentsConfig]) {
       for (const timeout of [
         config.timeout,
         config.expect?.timeout,

@@ -8,7 +8,7 @@ reopening. "Stream" means another stream of this cycle owns the issue and its re
 
 | Issue | Sev | State against `b5fcd051` | Done now | Still to be met | Waits on |
 |---|---|---|---|---|---|
-| **367** Brownlow vote readers | High | Earlier fixes on `main` and in CAND-M. The club comparison was missed | Missed reader fixed; all public readers pinned by a test; suites re-run; DEV checked | CAND-M sitting rows 3, 4, 11, 14; then this fix in a later release, before the 2027 count | Production release |
+| **367** Brownlow vote readers | High | Earlier fixes on `main` and in CAND-M. The club comparison was missed | Missed reader fixed; the known raw readers pinned by a test; suites re-run; DEV checked | CAND-M sitting rows 3, 4, 11, 14; then this fix in a later release, before the 2027 count | Production release |
 | **332** 2027 season operations | Med | G0 to G0c met | Stream | G1 to G7 | Stream; dates from 17 Mar 2027 |
 | **351** Release readiness | Med | CAND-M frozen; migrations on origin end at 120 | Stream | Stream | Owner; production |
 | **352** Backup and off-host copy | Med | Scheduled copy and restore proof in place | Stream | D-HO-7 at R7 | On or after 7 Jan 2027 |

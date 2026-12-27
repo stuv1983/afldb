@@ -611,8 +611,10 @@ describe('a fault of one game alone is isolated, never mapped or repaired (AFLDB
     ['an unknown venue and a score', unknownVenue((r) => { r.home.score = { totalScore: 1 }; }), ['venue_unresolved', 'record_malformed'], /score block/],
     ['an unknown status and an unknown venue', unknownVenue((r) => { r.status = 'TIME_TBC'; }), ['status_unknown', 'venue_unresolved'], /"TIME_TBC".*"CD_V9999"/],
   ])('%s holds that one game and names every fault', (_, record, codes, why) => {
-    const stage = stageOne(record);
-    expect([stage.scheduled, stage.transitions]).toEqual([[], []]);
+    // With one good game beside it: a feed with nothing usable left is an error (the mass_unknown_values test).
+    const good = mutated(scheduled, (r) => { r.providerId = 'CD_M20269990001'; });
+    const stage = stageAflApiFixtureFeed([record, good], ctx, { season: 2026 });
+    expect([stage.scheduled.map((p) => p.identity.sourceRecordId), stage.transitions]).toEqual([['CD_M20269990001'], []]);
     expect(feedRefusals(stage, undefined)).toEqual([]);
     const reasons = describeIsolated(isolatedRecords(stage)[0]);
     expect(reasons.map((r) => r.code)).toEqual(codes);
@@ -667,6 +669,11 @@ describe('a fault of one game alone is isolated, never mapped or repaired (AFLDB
     expect(massUnknownValues(many(10), 30), 'exactly a quarter').toBeNull();
     expect(massUnknownValues(many(10), 29)).toMatch(/^10 of the 39 games .*status "TIME_TBC": 10/);
     expect(massUnknownValues([], 0)).toBeNull();
+    // A feed in which every game left is malformed gives nothing to settle, however few are left.
+    const malformed = many(3).map((r) => ({ ...r, faults: [{ cause: 'malformed' as const, detail: 'x' }] }));
+    expect(massUnknownValues(malformed, 0)).toMatch(/^3 of the 3 games .*malformed record: 3/);
+    expect(massUnknownValues(malformed, 1), 'one good game is still settled').toBeNull();
+    expect(massUnknownValues([...malformed, ...many(1)], 0), 'an unknown status is resolved by a person: held').toBeNull();
   });
 });
 
