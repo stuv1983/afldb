@@ -451,7 +451,7 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 26 skips:**
+**DB-free (`npm run test:unit`), 26 skips** (27 without the ladder witness of section 3: `fitzroy-acquisition` skips its section 8 then)**:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|

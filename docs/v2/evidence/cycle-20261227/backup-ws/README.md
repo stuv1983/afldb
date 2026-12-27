@@ -5,24 +5,26 @@ or real key was made, and the owner has not approved it.** It satisfies no relea
 
 ## Results
 
-The first version (round 1) got an independent review: merge with fixes, 1 high, 2 medium, 9 low. This is the corrected version (round 2), tested again on
-27 December 2026 in the tree of the commit that adds this file.
+Two independent reviews: round 1 merge with fixes (1 high, 2 medium, 9 low), round 2 merge with fixes (2 low). All are fixed here. 27 December 2026.
 
-| Test | Where | Result |
+| Test | Where, revision | Result |
 |---|---|---|
-| `npx vitest run tests/archive-workstation.test.ts` (74 harness cases, 1 harness check, 8 text contracts) | Windows PowerShell 5.1 | 82 passed, 0 failed, 1 skipped, exit 0 |
-| `mutants.ps1`: 76 single protections removed in turn | Windows PowerShell 5.1 | 73 noticed, 0 survived, 3 equivalent (below), exit 0 |
-| `loopback-server.sh` with `loopback.ps1`: real sftp | the Windows OpenSSH client to an sshd of its own on the Linux host's loopback | 20 passed, 0 failed |
-| typecheck, lint gate | Windows | exit 0, exit 0 (ratchet: 338 known errors, none new) |
-| full DB-free suite, **round 1 only** | Linux, Node 22.23.2 | **exit 1**: 15,231 passed, 20 failed, 28 skipped |
-| the four files with those failures, and this one, with the source snapshots in place, **round 1 only** | Linux, Node 22.23.2 | 387 passed, 0 failed, 3 skipped, exit 0 |
+| `npx vitest run tests/archive-workstation.test.ts` (74 harness cases, 1 harness check, 8 text contracts) | Windows PowerShell 5.1, merged head 38258dd4 | 83 passed, 0 failed, 0 skipped, exit 0 |
+| `mutants.ps1`: 76 single protections removed in turn | Windows PowerShell 5.1, bc58d0e8 | 73 noticed, 0 survived, 3 equivalent (below), exit 0 |
+| `loopback-server.sh` with `loopback.ps1`: real sftp | the Windows OpenSSH client to an sshd of its own on the Linux host's loopback, bc58d0e8 | 20 passed, 0 failed |
+| typecheck, lint gate | Windows, 38258dd4 | exit 0, exit 0 (ratchet: 338 known errors, none new) |
+| full DB-free suite (`npm run test:unit`) | Linux, Node 22.23.2, 38258dd4 | **exit 1**: 15,416 passed, 2 failed, 26 skipped |
+| `db-test-rebuild`, the file with both failures, again | the same | **exit 1**: 1,220 passed, 1 failed, 1 skipped |
+| those two tests alone, a little later, time limit raised to 90 s | the same | 2 passed, exit 0; 0.7 s together |
 
-The 20 failures were all "required git-ignored source snapshot is missing" (`docs/testing.md` section 3) in the fresh checkout. Its skips: the 27 listed there and
-one in `fitzroy-acquisition`, whose witness bytes were not staged. **On Linux nothing was repeated in round 2**: the changes are in this program, its tests and
-its documents only.
+- **The 2 failures** were time limits of 30 seconds, in two tests that walk a whole directory tree (`node_modules`, and the tracked data files), while other work
+  used the disk. No assertion failed. In the rerun one of them timed out again. Both had passed in the earlier run of the same head, in 0.3 and 8.9 seconds, so the
+  likely cause is the disk, not this change. The full suite was not repeated after that, so there is no single green full run.
+- **26 skips**, as listed in `docs/testing.md` section 9. That needs the ladder witness `c2-2026-final-ladder-v1` staged as well; without it `fitzroy-acquisition` skips one more.
+- An earlier full run of the same head does not count: the Python environment had not been built (103 failures, 27 skipped). Round 1 had 20 failures from snapshots that were not staged.
+- The fetch program did not change after the mutants and the sftp run; only the commands for work by hand, one harness case, one contract test and documents did.
 
-The skipped test compares the format with the archive tool's source and runs once both are in one tree. The real transfer used that tool's own export code
-(its commit cdd439f4): names, checksums and manifest agree.
+The real transfer used the archive tool's own export code (its commit cdd439f4): names, checksums and manifest agree.
 
 ## What is real, what is simulated
 
@@ -36,7 +38,7 @@ The skipped test compares the format with the archive tool's source and runs onc
 
 - **Rights of the key:** the runbook's own commands on a throw-away key, to which two other groups had been given rights: refused by OpenSSH before, accepted after,
   exactly three accounts left. The test's account stood for the fetch account; giving the file to Administrators needs an elevated console and was not tested.
-- **The fetch by hand (`ArchiveFetch`):** only its steps, with the Task Scheduler commands replaced. No task was registered.
+- **The fetch by hand (`ArchiveFetch`):** only its steps, with the Task Scheduler commands replaced. That includes a task that Windows never starts, one that does not end, and one left behind. No task was registered.
 
 ## Mutants that no case notices, on purpose
 
