@@ -1,0 +1,16 @@
+[
+  { "name": "players", "min": 13000, "sql": "SELECT count(*) FROM players" },
+  { "name": "matches", "min": 17000, "sql": "SELECT count(*) FROM matches" },
+  { "name": "player_match_stats", "min": 690000, "sql": "SELECT count(*) FROM player_match_stats" },
+  { "name": "migrations", "min": 100, "sql": "SELECT count(*) FROM afldb_meta.schema_migrations" },
+  {
+    "name": "leading_career_games",
+    "min": 400,
+    "sql": "SELECT games FROM (SELECT c.games FROM players p LEFT JOIN player_career_stats c ON c.player_id = p.id ORDER BY c.games DESC NULLS LAST, p.sort_name ASC, p.id ASC LIMIT 1) leader"
+  },
+  {
+    "name": "careers_equal_to_match_rows",
+    "min": 13000,
+    "sql": "SELECT count(*) FROM player_career_stats c JOIN (SELECT player_id, count(*) AS games FROM player_match_stats GROUP BY player_id) m ON m.player_id = c.player_id AND m.games = c.games"
+  }
+]

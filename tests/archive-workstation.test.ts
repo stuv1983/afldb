@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -95,9 +95,9 @@ describe('workstation copy: text contracts (AFLDB-ISSUE-352)', () => {
     expect([config.keep_daily, config.keep_weekly, config.keep_monthly, config.max_age_days, config.max_new_per_day]).toEqual([90, 52, 60, 3, 3]);
   });
 
-  // The archive tool is a separate change (docs/runbooks/backup-archive.md); until both are in one tree this is skipped.
+  // The archive tool is a separate change (docs/runbooks/backup-archive.md).
   const archive = 'tools/maintenance/archive/afldb_archive.py';
-  it.skipIf(!existsSync(archive))('agrees with the export directory of the archive tool on names, checksums and manifest', () => {
+  it('agrees with the export directory of the archive tool on names, checksums and manifest', () => {
     const tool = readFileSync(archive, 'utf8');
     expect(tool).toContain(String.raw`DUMP_RE = re.compile(r'([a-z][a-z0-9_]*)-(\d{8})-(\d{6})\.dump')`);
     expect(tool).toMatch(/f'\{[^}]*sha[^}]*\}  \{stored\}\\n'\.encode\(\)/); // "<sha256>  <name>\\n"

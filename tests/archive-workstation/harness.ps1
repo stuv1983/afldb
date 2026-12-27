@@ -606,16 +606,17 @@ Add-Case 'key-rights' 'the runbook commands leave exactly three accounts on the 
   Assert-Equal ($have -join '; ') ((@('S-1-5-18 FullControl', 'S-1-5-32-544 FullControl', "$($me.User.Value) Read, Synchronize") | Sort-Object) -join '; ') 'accounts'
   Assert-Equal @($list).Count 3 'lines shown to the owner'
 }
-Add-Case 'attended' 'a fetch by hand is a task of the fetch account that is always removed; the console command refuses to fetch [task commands replaced, nothing is registered]' {
+Add-Case 'attended' 'a fetch by hand is a task of the fetch account that is always removed, also when it never starts; one left behind is named; the console command refuses to fetch [task commands replaced, nothing is registered]' {
   $dir = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-  $said = New-Object Collections.ArrayList; $answers = New-Object Collections.Queue; 267011, 267009, 24 | ForEach-Object { $answers.Enqueue($_) }
+  $said = New-Object Collections.ArrayList; $answers = New-Object Collections.Queue; 267011, 267045, 267009, 24 | ForEach-Object { $answers.Enqueue($_) }
   $parse = { param($a) $h = @{}; for ($i = 0; $i -lt $a.Count; $i++) { if ("$($a[$i])" -match '^-(\w+):?$') { $h[$Matches[1]] = $(if ($i + 1 -lt $a.Count) { $a[$i + 1] } else { $true }) } }; $h }
   function New-ScheduledTaskAction { $h = & $parse $args; [void]$said.Add("action $($h.Argument)"); 'A' }
   function New-ScheduledTaskPrincipal { $h = & $parse $args; [void]$said.Add("as $($h.UserId) $($h.LogonType) $($h.RunLevel)"); 'P' }
   function New-ScheduledTaskSettingsSet { 'S' }
   function Register-ScheduledTask { [void]$said.Add('register') }
   function Start-ScheduledTask { [void]$said.Add('start'); if ($T.Fault -eq 'nostart') { throw 'simulated: not started' } }
-  function Get-ScheduledTaskInfo { @{ LastTaskResult = $answers.Dequeue() } }
+  function Get-ScheduledTask { if ($T.Fault -eq 'leftover') { @{ State = 'Ready' } } }
+  function Get-ScheduledTaskInfo { @{ LastTaskResult = $(if ($T.Fault -eq 'never') { $T.Calls++; if ($T.Calls -gt 500) { throw 'waits for ever' }; 267011 } elseif ($T.Fault -eq 'endless') { $T.Calls++; if ($T.Calls -gt 9000) { throw 'waits for ever' }; 267009 } else { $answers.Dequeue() }) } }
   function Unregister-ScheduledTask { [void]$said.Add('unregister') }
   function Start-Sleep { }
   Copy-Item "$dir\tools\maintenance\archive-workstation\afldb-archive-attended.ps1" $T.Base
@@ -626,6 +627,13 @@ Add-Case 'attended' 'a fetch by hand is a task of the fetch account that is alwa
   Assert-Equal ($said[1..4] -join '; ') "as $env:COMPUTERNAME\afldb-fetch S4U Limited; register; start; unregister" 'steps'
   $T.Fault = 'nostart'; $failed = $false; try { $null = ArchiveFetch } catch { $failed = $true }
   Assert-That $failed 'a task that does not start is an error'; Assert-Equal $said[-1] 'unregister' 'removed all the same'
+  foreach ($x in @('never', 'did not start the task within two minutes.*batch job'), @('endless', 'did not end within its time limit')) {
+    $T.Fault = $x[0]; $T.Calls = 0; $said.Clear(); $text = ''; try { $null = ArchiveFetch } catch { $text = "$_" }
+    Assert-That ($text -match $x[1]) "$($x[0]): ends with an error (got '$text')"; Assert-Equal $said[-1] 'unregister' "$($x[0]): removed"
+  }
+  $T.Fault = 'leftover'; $said.Clear(); $text = ''; try { $null = ArchiveFetch } catch { $text = "$_" }
+  Assert-That ($text.Contains("(state: Ready)") -and $text.EndsWith("Unregister-ScheduledTask -TaskName 'AFLDB archive fetch by hand' -Confirm:`$false")) "a task left behind: says how to remove it (got '$text')"
+  Assert-Equal @($said | Where-Object { $_ -match '^(register|start|unregister)$' }).Count 0 'steps with a task left behind'
   $refused = $false; try { Archive -Mode Fetch } catch { $refused = $true }; Assert-That $refused 'no fetch in the console'
 }
 Add-Case 'log-clean' 'text from the server reaches the log as one printable line, and the log names no key or host [simulated server]' {

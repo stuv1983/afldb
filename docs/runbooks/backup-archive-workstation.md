@@ -1,6 +1,6 @@
 # Workstation copy of the backup archive: installation and operation (AFLDB-ISSUE-352)
 
-**Status: prepared and tested, NOT installed, a second review is open. The owner has not approved it.** Do not record here, in an issue or in a commit where a key is
+**Status: prepared and tested, NOT installed, reviewed twice by an independent agent. The owner has not approved it.** Do not record here, in an issue or in a commit where a key is
 kept, how the workstation is secured or connected, or its address. Fill in the `<...>` on paper or in a private file.
 
 ## 1. What it does
@@ -227,6 +227,16 @@ Load the commands (section 4, step 4). `Archive -Mode Status`, then `state\fetch
 | 64 | decryption test due, or only old files tested | section 6 |
 | 75 | another run is active | - |
 
+**"The task 'AFLDB archive fetch by hand' exists already":** the console was closed, or the computer restarted, during an `ArchiveFetch`. The task has no trigger and
+does nothing by itself. When its state is not `Running`, remove it and start again:
+
+```powershell
+(Get-ScheduledTask 'AFLDB archive fetch by hand').State
+Unregister-ScheduledTask -TaskName 'AFLDB archive fetch by hand' -Confirm:$false
+```
+
+**"Windows did not start the task within two minutes":** the right *Log on as a batch job* is missing (section 4, step 2).
+
 **After 32.** Usual cause: a monthly test was late or missed, so more than 45 files expired at once. The number only grows until you act; nothing is lost meanwhile.
 
 1. Compare `keep_daily`, `keep_weekly`, `keep_monthly` in `config.json` with 90, 52, 60. Something else there: put it back, `ArchiveFetch`, done.
@@ -248,7 +258,7 @@ reads every file. Remove the old key's line on the server.
 ```powershell
 # SYSTEM CHANGE (administrator). The files stay
 $Program = '<program folder>'
-Unregister-ScheduledTask 'AFLDB archive fetch', 'AFLDB archive watch' -Confirm:$false
+Get-ScheduledTask 'AFLDB archive *' | Unregister-ScheduledTask -Confirm:$false            # fetch, watch, and 'fetch by hand' if one was left behind
 Remove-Item "$Program\fetch-key", "$Program\fetch-key.pub"; Remove-LocalUser afldb-fetch; Remove-EventLog -Source AFLDB-Archive
 ```
 

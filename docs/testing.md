@@ -451,7 +451,7 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 27 skips:**
+**DB-free (`npm run test:unit`), 26 skips:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|
@@ -460,7 +460,6 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
 | 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
-| 1 | `archive-workstation` export format | compares with the archive tool, until both changes are in one tree | by itself, once they are |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -596,6 +595,18 @@ The token pairs behind it are computed without a browser in `tests/site-design.t
 
 ```bash
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
+```
+
+## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
+
+`tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
+`[real]` or `[simulated]`. The destinations are directories on filesystems in memory, so nothing here is evidence about a physical disk.
+Three more harnesses are run by hand after a change to `tools/maintenance/archive/`:
+
+```bash
+python3 tests/archive/pg_harness.py                 # real pg_dump and restores, a throwaway cluster on a unix socket
+python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
+python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
 
 ## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
