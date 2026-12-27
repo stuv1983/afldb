@@ -1,4 +1,4 @@
-// AFLDB-ISSUE-430 / AFLDB-ISSUE-362, cycle c1227: a super administrator moves to a new address with the application's own screens:
+// AFLDB-ISSUE-430, cycle c1227: a super administrator moves to a new address with the application's own screens:
 // invite, enrol, deactivate the old account, and back again. Synthetic accounts, disposable isolated database, through a proxy.
 //   node move-login.mjs <proxy base url> <state.json> <label>        (under isolated-pg.ts run; the old account made by create-admin.ts)
 // Every secret value it meets is added to state.secrets, for ../../cycle-20261226/430/leaks.mjs to search the logs with.
@@ -38,7 +38,7 @@ const id = async (a) => (await sql`SELECT id FROM auth_users WHERE email = ${a.e
 const lifecycle = async (page, a, button) => { // the control in the account's own card, found by its hidden user id
   await page.goto(`${BASE}/admin/admins`);
   const uid = await id(a);
-  if (button === 'Reactivate') { await page.locator(`form:has(input[name=userId][value="${uid}"]) button:has-text("Reactivate")`).first().click(); return says(page, 'status', 'can sign in again'); }
+  if (button === 'Reactivate') { await page.click(`details:has(input[name=userId][value="${uid}"]) > summary`); await page.locator(`form:has(input[name=userId][value="${uid}"]) button:has-text("Reactivate")`).first().click(); return says(page, 'status', 'can sign in again'); }
   const card = page.locator(`:has(> div form input[name=userId][value="${uid}"])`).last();
   await card.locator('button:text-is("Deactivate")').click();
   await page.fill(`#deactivate-reason-${uid}`, 'moved to a new address'); await page.fill(`#deactivate-confirm-${uid}`, a.email);

@@ -9,8 +9,9 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Accept admin invite',
   robots: { index: false, follow: false },
-  // The URL carries a live credential; send it nowhere, not even to this site's own logs (AFLDB-ISSUE-430).
-  referrer: 'no-referrer',
+  // The URL carries a live credential: a referrer holds the site's origin only (AFLDB-ISSUE-430). Not 'no-referrer': a form
+  // sent before the scripts load would then say `Origin: null`, and Next refuses the server action.
+  referrer: 'strict-origin',
 };
 
 export default async function AcceptInvitePage({

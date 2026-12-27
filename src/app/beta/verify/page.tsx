@@ -10,8 +10,8 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Confirm sign-in | AFLDB Beta',
   robots: { index: false, follow: false },
-  // The URL carries a live credential; send it nowhere.
-  referrer: 'no-referrer',
+  // The URL carries a live credential: a referrer holds the site's origin only. Why not 'no-referrer': see the admin invite page.
+  referrer: 'strict-origin',
 };
 
 /**
