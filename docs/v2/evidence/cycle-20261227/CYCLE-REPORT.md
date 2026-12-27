@@ -4,12 +4,13 @@ Cycle under the owner's two instructions of 27 December 2026. **Production was n
 unchanged, and nothing merged in this cycle is in it. Sources: the stream returns and reviews, checked against the merged repository. Times are UTC;
 dates of owner decisions are Melbourne dates.
 
-**Status: DRAFT.** The consolidated validation (TODO-V) and the DEV deployment (TODO-D) have no result yet. Nothing below claims one.
+**Status:** validated at `8a308a86` and deployed to DEV on 27 December 2026. Clean-up follows the merge of the records PR (section 13).
 
 ## 1. Summary
 
 - **Fifteen PRs** (#164 to #178), each independently reviewed. No migration merged; `main` ends at 120. No package lock change.
-- **ISSUE-439 and ISSUE-440 are resolved,** merge-scoped. **ISSUE-441 is fixed and merged,** open until DEV shows it. Four new issues: 442 (Medium), 443, 444 and 445 (Low). Open issues: 25 to 27.
+- **Resolved:** ISSUE-439 and ISSUE-440, merge-scoped, and ISSUE-441, checked on DEV. Five new issues: 442 (Medium), 443, 444, 445 and 446 (Low). Open issues: 25 to 27.
+- **DEV serves `8a308a86`.** The consolidated validation passed, with one lane at exit 1 for a limit already recorded. Several changes are on DEV but could not be checked there (section 7).
 - **ISSUE-332:** the 2026 season needs 79 manual steps with the new workflow, against a computed 231. Owner acceptance and a production release are still needed before 17 March 2027.
 - **ISSUE-351 is still NOT READY.** The owner buys nothing for backups. No backup policy is adopted and no additional risk is accepted.
 - **ISSUE-367 (High):** one more public page could have shown Brownlow votes before their count is accepted. Fixed on `main`; not in CAND-M.
@@ -20,8 +21,8 @@ dates of owner decisions are Melbourne dates.
 | | Start | End |
 |---|---|---|
 | `origin/main` | `b5fcd0516cd7d2d546c6a18b120346289f832865` (PR #163) | `8a308a86a2b865201e0c41f4aee976ed4db3b8f5` (PR #178), before the records PR; the validation candidate |
-| DEV release | `ef78be21cfed-269cml85JbJifzk4IrNIR` (rollback `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`) | TODO-D |
-| DEV migration ledger; design | 120; Classic | TODO-D |
+| DEV release | `ef78be21cfed-269cml85JbJifzk4IrNIR` (rollback `a654b3836a3d-mDnU2GK8vzyCLKgdwG1p2`) | `8a308a86a2b8-CWSkWhmZHvARdtmLf9OC9` (rollback `ef78be21cfed-269cml85JbJifzk4IrNIR`) |
+| DEV migration ledger; design | 120; Classic | 120; Classic |
 | CAND-M | `3439bb3f` | `3439bb3f` |
 
 `b5fcd051..8a308a86` changes 309 files. Under `deploy/`: the new `afldb-archive*` units, the new production log patch (neither installed) and `afldb-settle-afl-api.sh`.
@@ -100,20 +101,71 @@ Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` 
 
 - **(b)** Neither rehearsal is a pass of its committed form. Each `d4p4` scenario passed once, no run passed all 22. The one failure in emulated machines was a wait of 1 s instead of 0; a slow machine is the likely cause, not proven. Both are owed again at the dated revision.
 - **(c)** Time limits of 30 or 60 s in tests that walk many files (`db-test-rebuild`, `v2-module-boundaries`), under load. Load is the likely cause, not proven. No limit was raised in the repository (ISSUE-445).
-- **No clean full DB-free run exists** for the final heads of #169, #171, #172, #173, #174, #176, #177 and #178. The consolidated run has to supply it.
-- **Never run before the merge:** the integration command on the merged code, and the new durability suite inside it.
+- **No clean full DB-free run exists** for the final heads of #169, #171, #172, #173, #174, #176, #177 and #178. The consolidated run supplied it for the merged code (section 6).
+- **First run after the merge:** the integration command on the merged code, with the new durability suite inside it (section 6).
 
 ## 6. Consolidated validation
 
-**TODO-V.** Candidate `8a308a86a2b865201e0c41f4aee976ed4db3b8f5`. No result yet. To fill in: verdict; every lane with totals and its own exit code; every skip and refusal; what was not run.
-Must include: DB-free on a quiet host, with and without the optional source root; `test:integration:all` on a new base; promotion survival (ISSUE-439 was not rehearsed through one); the four designs with accessibility; the new-player page in dark mode (ISSUE-332, ISSUE-441).
+**PASS at `8a308a86a2b865201e0c41f4aee976ed4db3b8f5`,** 27 December, 06:04Z to 10:08Z, on the DEV host in an isolated workspace, Node 22.23.2; Windows where named.
+No new product fault. **One lane ends with exit 1.** The test database cluster ran with `fsync`, `synchronous_commit` and `full_page_writes` off.
+
+| Lane | Passed / failed / skipped | Exit |
+|---|---|---|
+| Preflight, without and with the optional source root | | 0; 0 |
+| Typecheck; lint gate (338 known errors in 43 files) | | 0; 0 |
+| `evidence:check --all` (0 new, 2,296 baselined; 2,204 files not scanned); `identity:check` (136 commits) | | 0; 0 |
+| DB-free, with the source root; without it | 15,491 / 0 / 24; 15,489 / 0 / 26 | 0; 0 |
+| `test:integration:all --prepare`, new base, ledger 120, 11 of 11 profiles | 8,198 / 0 / 13 | 0 |
+| Release gates alone; ISSUE-433 command-line check | 88 / 0 / 0; 20 / 0 | 0; 0 |
+| Promotion rehearsal with a second real rebuild (91 checks) | 12 of 12 checks | 0 |
+| Browser suite; accessibility; each of four designs | 191 / 0 / 3; 83 / 0 | 0; 0 |
+| Admin components, Chromium and Firefox | 10 / 0 | 0 |
+| ISSUE-406 pages: admin (Classic) and public (four designs) | 0 reflow failures, no script errors | 0 |
+| ISSUE-332 page and note field, five themes, light and dark, 390 and 1440; confirmation | 0 WCAG violations in 20 scans; worked | 0 |
+| ISSUE-411 staged fixture pages, four designs | identical to the last cycle | 0 |
+| ISSUE-429 fixture pages, both phases: first run; second run | **failed (d)**; 0 failed | not reported; 0 |
+| ISSUE-430 gate on, browser and probe: first run; second run | **failed (d)**; 60 / 0 and 7 / 0 | not reported; 0, 0 |
+| ISSUE-430 link forms, scripts off and on: first run; second run | **failed (d)**; 8 of 8 submitted, **4 of 8 as wanted (e)** | not reported; **1** |
+| Archive harness; PostgreSQL harness; two archive test files (Linux) | 95 / 0; 15 / 0; 110 / 0 / 1 | 0 each |
+| Workstation test file (Windows, Node 26) | 83 / 0 / 0 | 0 |
+
+- **(d)** A fault in the validation script: a variable clash stopped the copy of the database, so no application was running. No probe, expectation or limit was changed for the second run.
+- **(e)** Behind the production proxy configuration the proxy's own `Referrer-Policy` replaces the application's. This is the limit already in the [430 record](430/README.md), not a new fault. It closes only with the prepared proxy packets, which are the owner's decision.
+- **Promotion rehearsal:** its 12 checks cover stored discrepancy decisions (ISSUE-421). The changed DraftGuru importer (ISSUE-439) ran in it, but no check covers a draft link made by an administrator.
+- **Skipped, DB-free:** 20 need a database (run in the integration command), 2 the source root (run with it), 2 Windows, 1 another Node major, 1 a file outside the repository. Of the last four, one Windows test ran in the Windows lane; the other three were not run.
+- **Skipped, integration:** 13, all declared; four of the cases ran nowhere: two Gridley reports, the D-257-9 case and the no-restricted-importer case. **Browser:** 3 per design, written for one viewport only.
+- **Not run:** the ISSUE-419 page with a killed writer (the durability suite kills writers); the ISSUE-438 club-panel probes; the backup mutant and container harnesses; a rebuild without Brownlow sources; the separate Gridley step; the `code_test_db` rehearsals; `production-parity.spec.ts`, which needs the owner's authorisation; Safari.
+- **Known gaps, unchanged:** one input without a label on `/admin/settings`; the dialog probe reaches none of the 3 dialogs in the three designs other than Classic.
 
 ## 7. DEV deployment and rollback
 
-**TODO-D.** Not deployed. To fill in: release id and rollback release; backup and restore check; exit codes and times; ledger and design; after-checks; then:
+**Deployed once, exit 0,** 27 December, about 10:10:50Z to 10:19:05Z. The gate and the assessment before it passed (exit 0). No migration to apply. No rollback was needed.
 
-- ISSUE-441: the home search field and the admin note fields in dark mode on DEV; then resolve the issue.
-- ISSUE-419: the release id for the first use. ISSUE-332, 367, 406, 430, 433 and 439: replace "On DEV: TODO-D" in `issues.md`, `IssuesIndex.md` and `CHANGELOG.md`.
+| Check | Result | Exit |
+|---|---|---|
+| Backup of DEV before the deployment | restored into a disposable database; compared counts and ledger equal | 0 |
+| Restart, polled every 100 ms | refused 1.6 s, old build answered 3.2 s, refused 6.1 s: 7.7 s down over 10.9 s (ISSUE-446) | |
+| After-checks, 10:19:51Z to 11:19:10Z; final check 11:21Z | no failure | 0 each |
+| New page checks of this cycle | 161 / 0 (on the old build 115 / 46) | 0 |
+| ISSUE-406 checks; browser smoke | 188 / 0; 175 / 0 / 3 (one-viewport tests) | 0; 0 |
+| Data before and after | 0 of 106 tables differ | 0 |
+
+**On DEV is not the same as checked on DEV:**
+
+| Issue | Checked on DEV | Not checked there |
+|---|---|---|
+| 441 | fields of six public pages, Chromium and Firefox, light and dark, 390 and 1440: 48 / 0 | staff pages; the `minimal` theme |
+| 332 | the redirect without sign-in | the signed-in list and a confirmation |
+| 367 | the comparison page shows its Brownlow section | the withholding of votes: it cannot be seen there |
+| 406 | public pages, 188 / 0 | staff pages, signed in |
+| 419 | the redirect without sign-in | the signed-in page; the first use |
+| 429 | fixture pages; the matching rule, read-only | the administrator's warning, signed in |
+| 430 | the application's rule on both link pages; return paths 17 of 17 | submitting the forms; a sign-in with a real code. The proxy limit stands |
+| 433 | `--validate-only` on four synthetic snapshots | a settle that writes |
+| 439, 440 | nothing | everything: no import was run. Both stay resolved, merge-scoped |
+
+Also not run on DEV: the three designs other than Classic, and the accessibility scan of a search results page.
+The comparison page's rivalry badges at 1440 in light mode now measure 5.55:1 (minimum 4.5); the old release failed the scan there.
 
 ## 8. Prepared, but not installed or activated
 
@@ -125,7 +177,7 @@ Must include: DB-free on a quiet host, with and without the optional source root
 | Proxy log patches for DEV and production (430) | not installed |
 | Repository hooks for the commit-identity check (362) | not installed in the owner's clone |
 | New-player list rule (332) | merged; the owner has not yet accepted it for use |
-| ISSUE-419 first use | not done; DEV holds no decision |
+| ISSUE-419 first use | not done; DEV holds no decision. The release it needs is on DEV |
 | Site designs other than Classic (405) | not activated |
 
 ## 9. Open gates and production releases still owed
@@ -143,9 +195,9 @@ OD-12, the dated revision, Astra's review and the sitting date are open too ([re
 
 ## 10. Issues
 
-**Resolved:** 439, 440. **Pending DEV deployment:** 441. **New:** 442 to 445. **Decision recorded, state unchanged:** 410 and 433 (resolved), 429 (open). The rest is in `issues.md`; the check of every open issue is in the [register](register/README.md).
+**Resolved:** 439, 440, 441. **New:** 442 to 446. **Decision recorded, state unchanged:** 410 and 433 (resolved), 429 (open). The rest is in `issues.md`; the check of every open issue is in the [register](register/README.md).
 
-**Open by severity:** High 1 (367); Medium 12 (332, 351, 352, 357, 376, 419, 428, 429, 430, 432, 441, 442); Low 14 (362, 383, 384, 405, 406, 408, 414, 425, 426, 431, 436, 443, 444, 445). Total 27.
+**Open by severity:** High 1 (367); Medium 11 (332, 351, 352, 357, 376, 419, 428, 429, 430, 432, 442); Low 15 (362, 383, 384, 405, 406, 408, 414, 425, 426, 431, 436, 443, 444, 445, 446). Total 27.
 
 ## 11. Owner decisions still open, by urgency
 
@@ -155,7 +207,7 @@ OD-12, the dated revision, Astra's review and the sitting date are open too ([re
 | Now | 430, 428, 362 | the proxy packets; the attended DEV host installation; the hooks and the e-mail settings |
 | Before 17 Mar 2027 | 332 | accept the list rule and the kept evidence (both recommended) |
 | Before 17 Mar 2027 | 384 | the release with the correction; the reload |
-| After the DEV deployment | 419 | two answers, then the first use |
+| Now that DEV has the release | 419 | two answers, then the first use |
 | Before the first promotion | 436, 426 | runbook option A (recommended), B or C; the production count and export |
 | When convenient | 430, 406, 357, 405 | one sign-in on DEV with a real code; the NVDA and Safari checks; the production journal read; A1 |
 
@@ -169,4 +221,4 @@ OD-12, the dated revision, Astra's review and the sitting date are open too ([re
 
 ## 13. Clean-up
 
-**TODO-D.** To fill in after the deployment: worktrees, branches, host folder, processes.
+Clean-up of worktrees, branches, the host folder and processes follows the merge of the records PR and is reported to the owner. Nothing is claimed here.

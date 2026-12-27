@@ -15,35 +15,35 @@ commit.
 
 ## [Unreleased]
 
-### New AFL API players need far fewer manual steps (ISSUE-332) (27 December 2026; PR #169, merge `38cc768f`; not on production; on DEV: TODO-D)
+### New AFL API players need far fewer manual steps (ISSUE-332) (27 December 2026; PR #169, merge `38cc768f`; not on production; on DEV since 27 December 2026)
 
 - A night refused for unresolved players keeps those players' evidence in a separate transaction (batch tool `settle-afl-api.ts:refused-night-evidence`), so they can be linked before the next run. The refusal and the exit status are unchanged.
 - Admin, AFL API providers: unresolved players are grouped by a documented rule, with evidence. A person can confirm the safe ones together; nothing is ticked in advance.
 - The settle's player proposal no longer names `career_game_no`, which the AFL API never supplies. The C7 observer reports a refused night as `FAILED_PROCESSING` instead of `NO_BATCH`.
 
-### A player link made during a DraftGuru import is kept (ISSUE-439) (27 December 2026; PR #178, merge `8a308a86`; not on production; on DEV: TODO-D)
+### A player link made during a DraftGuru import is kept (ISSUE-439) (27 December 2026; PR #178, merge `8a308a86`; not on production; on DEV since 27 December 2026)
 
 - A link or "confirmed unlinked" decision made while an import runs is no longer written back. It waits for the import and is then recorded, or refused if the import left the person linked. Only one DraftGuru import runs at a time.
 
-### Site themes are readable in dark mode (ISSUE-441) (27 December 2026; PR #168, merge `3aaf9302`; not on production; on DEV: TODO-D)
+### Site themes are readable in dark mode (ISSUE-441) (27 December 2026; PR #168, merge `3aaf9302`; not on production; on DEV since 27 December 2026)
 
 - Search and form fields, suggestions, cards and the phone menu are readable in dark mode in Data Dense and Clean Minimal. Modern and Editorial get dark accent, faint-text or focus colours that meet their contrast minimums.
 - Light-mode hover, badge, muted-text and field-edge colours of the optional themes were adjusted where they did not. The Classic theme is unchanged.
 
-### Interrupted player-discrepancy decisions (ISSUE-419) (27 December 2026; PR #176, merge `9edcf430`; not on production; on DEV: TODO-D)
+### Interrupted player-discrepancy decisions (ISSUE-419) (27 December 2026; PR #176, merge `9edcf430`; not on production; on DEV since 27 December 2026)
 
 - When the connection is lost after a decision was sent for storage, the page always says that the outcome is not known, whatever the kind of connection failure.
 - The birth-date stage compares with the date stored when it writes, so a date corrected and accepted while the stage runs is no longer filed again.
 - Accepting a discrepancy again, or reopening its newest acceptance, is no longer refused when the decision numbers gain a digit (9 to 10, 99 to 100).
 
-### Brownlow votes, fixtures and admin confirmations (ISSUE-367, 433, 429, 406) (27 December 2026; PR #174, merge `e023bab6`; not on production; on DEV: TODO-D)
+### Brownlow votes, fixtures and admin confirmations (ISSUE-367, 433, 429, 406) (27 December 2026; PR #174, merge `e023bab6`; not on production; on DEV since 27 December 2026)
 
 - Fixed: the club comparison no longer shows Brownlow match votes of a season whose count is not accepted (ISSUE-367).
 - Changed: the AFL API fixture settle holds back only the game concerned when a confirmed game's venue is "To Be Confirmed" or its record is incomplete, and reports every fault. `--validate-only` refuses a snapshot dated in the future. When every game still to be played is malformed, the settle ends with exit 1 (ISSUE-433).
 - Changed: Admin > Fixtures names both meetings when a result cannot be told apart (ISSUE-429).
 - Fixed: keyboard focus in "Delete match" and "Clear search telemetry", and the announcement of a finished clear (ISSUE-406).
 
-### One-time links and commit addresses (ISSUE-430, ISSUE-362) (27 December 2026; PR #177, merge `74217c2f`; not on production; on DEV: TODO-D)
+### One-time links and commit addresses (ISSUE-430, ISSUE-362) (27 December 2026; PR #177, merge `74217c2f`; not on production; on DEV since 27 December 2026)
 
 - The admin invite and beta sign-in links work when the page's scripts have not loaded, and allow only the site's origin in a referrer.
 - The error reports redact link credentials.
@@ -54,7 +54,7 @@ commit.
 - `npm run test:integration:all` is the authoritative integration command. `tests/integration/suites.json` assigns every integration file to a database profile with a floor of passed tests. The command exits 0 only when all 11 profiles are verified on an unmodified tree (1 failed, 2 refused, 3 partial or modified tree). A new integration file fails the DB-free suite until it is assigned.
 - `npm run test:e2e:designs` builds, serves and tests all four site designs, and fails on any failure, undeclared skip, or wrong or missing design.
 - `npm run test:admin-components` tests admin components in a browser without an app or database.
-- Footy Record: the open or shut mark of a fold is no longer part of its heading's accessible name (not on production; on DEV: TODO-D).
+- Footy Record: the open or shut mark of a fold is no longer part of its heading's accessible name (not on production; on DEV since 27 December 2026).
 
 ### Import statistics, backup tools and release packet (ISSUE-440, 436, 352, 351) (27 December 2026; PRs #164 to #167, #170, #171 and #173; repository files only)
 
