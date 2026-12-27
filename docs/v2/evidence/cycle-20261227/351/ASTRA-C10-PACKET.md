@@ -6,10 +6,10 @@ the revisions below.
 **This is a request for an external review. Astra has not reviewed or approved anything in 2.1 to 2.5 or 2.8.** One part was passed by Astra earlier: the verify packet, on 4 December (2.6). Every other review
 named below was internal (another agent in this project), and none replaces Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
 
-Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (114 files). In a clone:
+Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (116 files). In a clone:
 
 ```bash
-bash docs/v2/evidence/cycle-20261227/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 114
+bash docs/v2/evidence/cycle-20261227/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 116
 ```
 
 ## 1. The release in short
@@ -115,7 +115,7 @@ Please answer:
 * Option 1: section 4.4 there replaces parts A and B of `ENDPOINT-CHECKLIST.md`. Does it meet Q1 to Q4 without weakening any? The computer would share a house, a router and a public address with streamanator, and the workstation that makes the gate calls would administer it and also hold a key to streamanator.
 * Option 4: is it acceptable to replace the endpoint, for release G0 and row N only and until 30 June 2027, by a hash that the workstation computes itself? Which conditions would you add? What have we missed?
 * Options 2 and 3: is a separately labelled `self-hosted-not-independent` result, with every other check kept, an honest way to record it?
-* Drafts of both are on the unmerged branch `claude/c1227-351-verifier-proposal` (commit `f63f0fefbf8b9276fa39ae49e5950d1124b9f37e`, directory `docs/v2/evidence/cycle-20261227/351-verifier/`). They are not part of this release unless the owner approves one; if that happens it comes to you for a full review
+* Drafts of both are on the unmerged branch `claude/c1227-351-verifier-proposal` (commit `f37eb1f24d7b3b7ff76c0fb5e64f856dc6d1b9db`, directory `docs/v2/evidence/cycle-20261227/351-verifier/`). They are not part of this release unless the owner approves one; if that happens it comes to you for a full review
 
 ### 2.8 Release acceptance
 
@@ -128,7 +128,7 @@ Please answer:
 |---|---|
 | The dated revision | no sitting date exists. It will change exactly seven literals in six scripts, the G0 date rule in `afldb-verify-call.sh`, and the pins that follow |
 | `QUALIFIED-ENDPOINT` and its record, or a policy file for options 2 to 4 | the owner has not chosen a backup policy |
-| `d4p4` and `qbs-run` | they need rights in containers that the owner has not authorised. Without them, `d4p4` passed 17 of 22 scenarios in ordinary containers and 21 of 22 in emulated machines; an emulated `qbs-run` had not finished when this was written. Both must pass at the dated revision (`REHEARSALS.md`, section 2) |
+| `d4p4` and `qbs-run` | they need rights in containers that the owner has not authorised. Without them, `d4p4` passed 17 of 22 scenarios in ordinary containers and 21 of 22 in emulated machines; `qbs-run` passed in emulated machines, 7 of 7. Both must pass at the dated revision (`REHEARSALS.md`, section 2) |
 
 **Dated-revision requirements:** `C8-CHANGE-RECORD.md` §5, as amended by `C8-R3-CHANGE-RECORD.md` §4 and by the 26 December `RELEASE-READINESS.md` section 3, rows 1 to 4. Part 2 will show `git diff f60ee471 <dated SREV4>` with only those seven lines; any fix of the §4b gaps comes first, as its own reviewed revision. If it shows anything else, reject it.
 
@@ -142,7 +142,8 @@ Please answer:
 | Reboot pre-check simulation (`reboot-check-test`) | 195 passed, 0 failed, some of them recording known gaps, and including the printed OD-16 steps |
 | The row scripts against real release tools and a user service (`rehearse-d4`), 26 December | 541 passed, 0 failed. The first run since C8 gave 478 passed, 60 failed, because the harness was out of date; the 26 December `REHEARSALS.md` explains each cause. **Please check that correction** |
 | Access hold and use lease (`d4p4`), 27 December, ordinary containers | 17 of 22 scenarios passed, **5 failed** for want of the `SYS_PTRACE` right, not by a fault found in the scripts. 22 of 22 on 22 December with that right |
-| The same (`d4p4`), 27 December, emulated machines without that right | **21 of 22**: the five above pass; `promote-checks` failed because ending the hold took 1 second instead of 0, likely the slow machine, not proven |
+| The same (`d4p4`), 27 December, emulated machines without that right | **21 of 22**: the five above pass; `promote-checks` failed because ending the hold took 1 second instead of 0, likely the slow machine, not proven. The harness result is FAIL |
+| The G0 gate end to end (`qbs-run`), 26 December, emulated machines, a day that is no sitting day | 7 of 7 scenarios passed. The committed form last passed on 4 December |
 | The G0 wrapper and re-dating rules (`qbs-wrapper-test`, `qbs-redate-export-test`, `zone-rule-check`) | 89 tests, 15 of 15, 1,826 days: all passed |
 
 `rehearse-d4` ran with temporary service units instead of unit files; the difference is committed. `g0date`, named in older records, is superseded and cannot run.
