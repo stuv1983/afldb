@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- AFLDB-ISSUE-352: Task Scheduler template 2 of 2, the watch: it only reads, and shows the owner a notification when something is wrong.
+     NOT INSTALLED by this repository. __OWNER__ (computer\name) is the account the owner is signed in with: only there can a notification be
+     seen. It starts an hour after the fetch, so that a computer that was off has caught up. -->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>AFLDB: warn when the backup archive on this computer is old or damaged</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-01-01T13:30:00</StartBoundary>
+      <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>
+    </CalendarTrigger>
+    <LogonTrigger>
+      <UserId>__OWNER__</UserId>
+      <Delay>PT1H</Delay>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Owner">
+      <UserId>__OWNER__</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
+  </Settings>
+  <Actions Context="Owner">
+    <Exec>
+      <Command>%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
+      <Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "__PROGRAM_DIR__\afldb-archive-fetch.ps1" -Mode Watch -ConfigPath "__PROGRAM_DIR__\config.json"</Arguments>
+    </Exec>
+  </Actions>
+</Task>
