@@ -1,0 +1,62 @@
+# Checks at 568b8e38, streamanator, Node 22
+revision 568b8e381b139ab3422d0fc2f533d575dd7ef50f
+typecheck rc=0 452s 2026-12-26T21:42:28Z
+lintgate rc=0 441s 2026-12-26T21:49:49Z
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+unit rc=1 2494s 2026-12-26T22:31:23Z
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 218 passed | 1 skipped (221)
+      Tests  2 failed | 15245 passed | 25 skipped (15272)
+   Start at  09:13:37
+   Duration  1066.02s (transform 28.77s, setup 14.22s, import 141.96s, tests 852.09s, environment 60ms)
+
+QUAL-DONE
+
+== the two failed files alone, with real copies of the snapshot files instead of links
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261227/data/chk
+
+ ✓ tests/draftguru-acquisition.test.ts (169 tests) 40952ms
+     ✓ canonicalisation is idempotent and rejects trailing slashes and foreign hosts  411ms
+     ✓ refuses a residual input that is short, blank-padded, duplicated or foreign  345ms
+     ✓ completes with fetched + failed = 120 (failed > 0) and writes the manifest LAST  357ms
+     ✓ reuses terminal successes and terminal failures byte-for-byte on resume  365ms
+     ✓ maps every stored filename back to its exact player_url  383ms
+     ✓ rebuilds byte-identically from the accepted Stage A snapshot  610ms
+     ✓ aggregates a fully-fetched population snapshot without crashing (KeyError regression)  377ms
+     ✓ records Stage B3's own provenance in sample_basis, never Stage B1's residual_input  376ms
+     ✓ computes the O-3 crawl_failure_ceiling and failure_concentration fields for a real B3 run  384ms
+     ✓ duplicate-row registration, target_ambiguous/target_not_registered and agreeing human-decision bridge exclusion all hold on the real functions  397ms
+     ✓ every outcome, name-variant table, club-overlap gating, games/birth-year rules, deterministic audit selection, refusals and the no-network/no-database guarantee all hold on the real tool  684ms
+     ✓ pack validation, checkpoint/lock/finalisation, the event-club appearance relationship derivation, its acknowledgement gate, identity-verdict independence and checkpoint schema migration all hold on the real tool  8384ms
+     ✓ lineage hash chain, schema/partition, parent containment, the exact v1 -> v2 transition, fail-closed refusals and the read-only/no-database guarantee all hold on the real tool  408ms
+     ✓ frame derivation, salted ordering, disjointness, the child-validation gate, refusals and the output lifecycle all hold on the real tool  412ms
+     ✓ sample-order review, identity/deployment separation, failure surfacing, refusals, the output lifecycle, the operator-verdict link and the acceptance rule all hold on the real tools  4565ms
+     ✓ queue deduplication, navigation, filters, checkpoint/resume, verdict contract, evidence links, finalisation gating and deterministic rendering all hold on the real tool  2650ms
+     ✓ DSN guard, read-only discipline, hash pins, classification refusals, verify checks and the no-artefact guarantee all hold on the real tool  8908ms
+ ✓ tests/coach-reconciliation.test.ts (39 tests) 32107ms
+     ✓ links a player/coach ONLY through the page profile path, and leaves a coach-only person unlinked with no player  341ms
+     ✓ never binds an ambiguous name: the page profile decides which Ron Barassi, and a same-name player is no substitute for a profile  987ms
+     ✓ folds a renumbered profile through the contract continuity rule, and refuses two pages on one player  722ms
+     ✓ applies a tracked profile-link correction by exact page and href, exactly once, and refuses a rule that no longer matches  1321ms
+     ✓ keeps an unparseable or absent birth date as null without affecting identity  355ms
+     ✓ yields one string per (match, club), keys the match exactly as the fitzRoy import does, and keeps a blank cell as a gap  326ms
+     ✓ refuses two coach strings for one (match, club), and a club that is not in the match  654ms
+     ✓ maps every string to a coach page by exact index name, and refuses any other string  679ms
+     ✓ the recovered bundle replays to the tracked parsed files and the manifest (525ae887…, ec4959a4…)  26472ms
+
+ Test Files  2 passed (2)
+      Tests  208 passed (208)
+   Start at  11:09:00
+   Duration  75.74s (transform 502ms, setup 282ms, import 1.75s, tests 73.06s, environment 1ms)
+
+== dob-enrichment-issues, run 2, alone in a heavy slot
+revision 568b8e381b139ab3422d0fc2f533d575dd7ef50f
+it-dobenrichmentissues rc=0 60s 2026-12-26T23:48:16Z
+dob-enrichment-issues
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+ITEST-DONE

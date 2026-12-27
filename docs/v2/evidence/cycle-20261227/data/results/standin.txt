@@ -1,0 +1,223 @@
+### up 2026-12-26T23:41:19Z
+read-only DEV dump 39255171 bytes
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+app build 269cml85JbJifzk4IrNIR
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+CANDIDATE-OK 20261226t234254 (fingerprint equal, 308 lines)
+{"status":"ok","database":"ok","latencyMs":31}
+STANDIN-UP
+### up ended rc=0
+### first-use 2026-12-26T23:43:55Z
+$ C=/home/arm/projects/afldb/docs/v2/evidence; F=/home/arm/afldb-419-firstuse-27dec; install -d -m 700 $F
+$ cp $C/cycle-20261227/data/419/scripts/i419-first-use.sh $C/cycle-20261224b/data/dev-restore/scripts/dev-restore.sh $F/
+$ D=/home/arm/backups/afldb-419-firstuse-$(date -u +%Y%m%dT%H%MZ); echo $D | tee $F/dir.txt
+W/st/backups/afldb-419-firstuse-20261226T2343Z
+-- negatives before the first run
+$ i419-first-use.sh run W/st/backups/afldb-419-firstuse-20261226T2343Z
+STOP: run `prepare` first
+exit=2
+(the figures differ from the expected ones: FU_FILL=91)
+$ i419-first-use.sh prepare W/st/backups/afldb-419-firstuse-20261226T2343Z-x
+PRE-OK release 568b8e381b13, ledger 120, no discrepancy and no decision yet
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+BACKUP-OK W/st/backups/afldb-419-firstuse-20261226T2343Z-x sha256 <omitted: the dump holds account rows>, restored and compared: 106 tables equal
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+  players reached 13,352: fill 92 (dob NULL), existing agree 13,253, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11043 has 2002-09-19, the club list says 2001-10-22
+    disagree: player 6330 has 1997-03-06, the club list says 1996-03-06
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+DRY-OK nothing written; compare the figures with the procedure
+STOP: the dry run's figures are not the expected ones (fill 92, disagree 2: players 6330 and 11043, page-conflict 0): do not run the stage; ask
+exit=2
+$ i419-first-use.sh run W/st/backups/afldb-419-firstuse-20261226T2343Z-x
+STOP: run `prepare` first
+exit=2
+-- the procedure
+$ bash $F/i419-first-use.sh prepare $D
+PRE-OK release 568b8e381b13, ledger 120, no discrepancy and no decision yet
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+BACKUP-OK W/st/backups/afldb-419-firstuse-20261226T2343Z sha256 <omitted: the dump holds account rows>, restored and compared: 106 tables equal
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+  players reached 13,352: fill 92 (dob NULL), existing agree 13,253, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11043 has 2002-09-19, the club list says 2001-10-22
+    disagree: player 6330 has 1997-03-06, the club list says 1996-03-06
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+DRY-OK nothing written; compare the figures with the procedure
+PREPARE-OK W/st/backups/afldb-419-firstuse-20261226T2343Z
+$ bash $F/i419-first-use.sh run $D
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 2, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 2 player(s)
+  batch 204: evidence rows 13,347, filled 92 (write 0.8s); players with dob 13,347 / 13,365; done in 1.3s
+dob_conflict open=2 accepted=0
+ledger accepted=0 reopened=0
+players disputed=2
+flags that disagree with the open issues=0
+RUN-OK
+$ i419-first-use.sh after W/st/backups/afldb-419-firstuse-20261226T2343Z
+dob_conflict open=2 accepted=0
+ledger accepted=0 reopened=0
+players disputed=2
+flags that disagree with the open issues=0
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+AGAIN-OK nothing filed again
+AFTER-OK nothing decided; nothing was filed again
+exit=0
+seeded synthetic super_admin id=41
+seeded synthetic admin id=42
+ui rc=0
+accept dob: forms offered=2
+whitespace reason -> A resolution reason is required. Nothing was changed.
+issue 2471 left the list; the accepted view names it: false
+console errors=0 off-host requests=0
+shot accept-dob-1280 overflow=0
+console errors=0 off-host requests=0
+shot accept-dob-390 overflow=0
+console errors=0 off-host requests=0
+ui rc=0
+$ bash $F/i419-first-use.sh after $D
+dob_conflict open=1 accepted=1
+ledger accepted=1 reopened=0
+players disputed=1
+flags that disagree with the open issues=0
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s)
+AGAIN-OK nothing filed again
+AFTER-OK one accepted; nothing was filed again
+-- the optional reopen, then after
+reopen dob: forms offered=1
+issue 2471 left the list; the open view names it: true
+console errors=0 off-host requests=0
+shot reopen-dob-1280 overflow=0
+console errors=0 off-host requests=0
+shot reopen-dob-390 overflow=0
+console errors=0 off-host requests=0
+ui rc=0
+$ i419-first-use.sh after W/st/backups/afldb-419-firstuse-20261226T2343Z
+dob_conflict open=2 accepted=1
+ledger accepted=1 reopened=1
+players disputed=2
+flags that disagree with the open issues=0
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+AGAIN-OK nothing filed again
+AFTER-OK one accepted and reopened; nothing was filed again
+exit=0
+-- negatives after it
+$ i419-first-use.sh run W/st/backups/afldb-419-firstuse-20261226T2343Z
+STOP: W/st/backups/afldb-419-firstuse-20261226T2343Z/3-run.txt exists: the stage was already started once. Read `state`; do not start it again here
+exit=2
+$ i419-first-use.sh prepare W/st/backups/afldb-419-firstuse-20261226T2343Z-y
+STOP: discrepancies or decisions already exist: this is not a first use
+STOP: prepare ended at `pre`; nothing was changed in afldb_dev
+exit=2
+$ i419-first-use.sh prepare W/st/backups/afldb-419-firstuse-20261226T2343Z
+STOP: discrepancies or decisions already exist: this is not a first use
+STOP: prepare ended at `pre`; nothing was changed in afldb_dev
+exit=2
+$ i419-first-use.sh state
+dob_conflict open=2 accepted=1
+ledger accepted=1 reopened=1
+players disputed=2 with birth date=13347
+flags that disagree with the open issues=0
+STATE-OK read at 2026-12-26T23:45:14Z
+exit=0
+INJECT one wrong flag, as counts that match no state
+$ i419-first-use.sh after W/st/backups/afldb-419-firstuse-20261226T2343Z
+dob_conflict open=2 accepted=1
+ledger accepted=1 reopened=1
+players disputed=3
+flags that disagree with the open issues=1
+STOP: these counts match no state of the procedure
+exit=2
+-- a settle service is running: every phase that needs quiet refuses
+STOP: afldb-settle-afl-api.service is running: wait until it has finished
+exit=2
+Stopping 'c1227d-afldb-settle-afl-api.service', but its triggering units are still active:
+c1227d-afldb-settle-afl-api.timer
+### first-use ended rc=0
+### rollback 2026-12-26T23:45:16Z
+state: birth dates 13347, dob_conflict rows 3, ledger rows 2
+$ sudo systemctl stop afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer afldb.service
+$ systemctl is-active afldb.service afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service
+inactive
+failed
+inactive
+exit=3
+$ bash $F/dev-restore.sh candidate $D/afldb_dev.dump $(cut -d' ' -f1 $D/SHA256SUMS) $D/facts-before.txt
+candidate afldb_dev_restore_20261226t234521
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+CANDIDATE-OK 20261226t234521 (fingerprint equal, 308 lines)
+stamp=20261226t234521
+$ bash $F/dev-restore.sh swap <stamp>
+SWAP-OK: afldb_dev is now the former afldb_dev_restore_20261226t234521; the former afldb_dev is kept as afldb_dev_replaced_20261226t234521
+$ sudo systemctl start afldb.service
+$ curl -s --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:3100/api/health; echo
+{"status":"ok","database":"ok","latencyMs":26}
+$ sudo systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer
+state: birth dates 13255, dob_conflict rows 0, ledger rows 0
+the app's own sessions on the restored database: t
+GET / 200
+GET /players 200
+GET /admin/login 200
+GET /clubs 200
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+FINGERPRINT EQUAL to the backup's
+-- and back again (unswap)
+UNSWAP-OK: afldb_dev is now the former afldb_dev_replaced_20261226t234521; the former afldb_dev is kept as afldb_dev_restore_20261226t234521
+state: birth dates 13347, dob_conflict rows 3, ledger rows 2
+-- privileged calls made through the shims
+     18 sudo -u postgres psql
+      1 systemctl is-active afldb.service afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service
+      1 systemctl start afldb.service
+      1 systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer
+      1 systemctl stop afldb.service
+      1 systemctl stop afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer afldb.service
+### rollback ended rc=0
+### p426 2026-12-26T23:45:48Z
+$ C=/home/arm/projects/afldb/docs/v2/evidence/cycle-20261224b/data/426/scripts; export I426_DB=afldb_dev
+$ bash $C/i426-preserve.sh count
+database afldb_dev read_only on ledger 120_data_issue_adjudications.sql
+players 13365 with_legacy_player_id 0
+internal_open 0 internal_resolved 0 of_which_reopened 0 version_1 0
+internal_players 0 also_open_dob_conflict 0 player_missing 0
+register_evidence_rows 0
+-- the block for a count above zero, on this database without rows
+$ export TMPDIR=/home/arm/backups/afldb-426-tmp; install -d -m 700 "$TMPDIR" && stat -c '%a %U %n' "$TMPDIR"
+700 arm W/st/backups/afldb-426-tmp
+$ E=/home/arm/backups/afldb-426-dev-$(date -u +%Y%m%dT%H%MZ)
+$ bash $C/i426-preserve.sh export $E
+database afldb_dev read_only on ledger 120_data_issue_adjudications.sql
+players 13365 with_legacy_player_id 0
+internal_open 0 internal_resolved 0 of_which_reopened 0 version_1 0
+internal_players 0 also_open_dob_conflict 0 player_missing 0
+register_evidence_rows 0
+EXPORT-OK W/st/backups/afldb-426-dev-20261226T2345Z (now run verify)
+$ bash $C/i426-preserve.sh verify $E
+VERIFY-OK internal_open 0 internal_resolved 0 of_which_reopened 0 version_1 0
+$ find /home/arm/backups/afldb-426-tmp -mindepth 1 -maxdepth 1 -type d -name 'tmp.??????????' -user arm -print -exec rm -r -- '{}' ';'
+$ ls -A /home/arm/backups/afldb-426-tmp
+INJECT one synthetic open and one synthetic resolved row
+$ export TMPDIR=/home/arm/backups/afldb-426-tmp; install -d -m 700 "$TMPDIR" && stat -c '%a %U %n' "$TMPDIR"
+700 arm W/st/backups/afldb-426-tmp
+$ E=/home/arm/backups/afldb-426-dev-$(date -u +%Y%m%dT%H%MZ)
+$ bash $C/i426-preserve.sh export $E
+database afldb_dev read_only on ledger 120_data_issue_adjudications.sql
+players 13365 with_legacy_player_id 0
+internal_open 1 internal_resolved 1 of_which_reopened 0 version_1 0
+internal_players 2 also_open_dob_conflict 0 player_missing 0
+register_evidence_rows 0
+EXPORT-OK W/st/backups/afldb-426-dev-20261226T2346Z (now run verify)
+$ bash $C/i426-preserve.sh verify $E
+VERIFY-OK internal_open 1 internal_resolved 1 of_which_reopened 0 version_1 0
+RESOLVED DECISIONS EXIST (1): no promotion until `check` passes with the owner's disposition sheet
+exit=3
+$ find /home/arm/backups/afldb-426-tmp -mindepth 1 -maxdepth 1 -type d -name 'tmp.??????????' -user arm -print -exec rm -r -- '{}' ';'
+$ ls -A /home/arm/backups/afldb-426-tmp
+### p426 ended rc=0

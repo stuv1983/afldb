@@ -39,7 +39,7 @@ the whole state: no decision without its ledger row or the reverse, one open iss
 | LOW-1 | The birth-date stage had read the old date; an administrator then corrected it and accepted; the stage filed the accepted issue again (gone on the next run) | The stage reads the stored dates again after it has locked the open issues, and judges those |
 | LOW-2 | A connection **reset** during COMMIT said "could not be recorded" although the decision was stored | Once COMMIT was sent, only an error answered by the server is reported as a failure. Everything else says that the outcome is not known. A refusal stays the refusal |
 
-Both tests fail on the old code ([`results/mutants.txt`](results/mutants.txt)).
+Both tests fail on the old code ([controls](results/mutants.txt)).
 
 ### A new defect, found by the suite: the latest decision was chosen by text
 
@@ -67,3 +67,20 @@ Rehearsed from its own code blocks on a private restore of a fresh DEV dump: [`r
 - **No migration-free correction is left.** A decision of this type cannot be carried across a promotion without a ledger type (a migration) or a new meaning for existing ledger evidence, and after the
   first promotion nothing can file the type. The promotion check already refuses to lose a decision silently and warns with the counts.
 - **Outstanding, unchanged:** the production count and export before the first promotion ([procedure](../../cycle-20261224b/data/426/PRESERVATION-PROCEDURE.md)), on separate owner approval.
+
+## 6. Checks
+
+Code revision `568b8e38`, host streamanator, Node 22, unless stated. Only documents changed after it.
+
+| Check | Result |
+|---|---|
+| `player-discrepancy-durability` | 34 passed, 0 failed, exit 0. Before the ordering fix (`ae0c8917`): 30 passed, 2 failed, exit 1 |
+| `dob-enrichment-issues` | 39 passed, exit 0, alone in a heavy slot. First run (`ae0c8917`) under disk load: 36 passed, 3 failed: two 30 s timeouts and what followed them |
+| Full DB-free suite | 15,245 passed, 2 failed, 25 skipped, exit 1. Both failures came from the test checkout: its snapshot files were links, which the tools refuse. With real files the two test files: 208 passed, exit 0. The full suite was not run again |
+| Typecheck; lint gate | exit 0; exit 0 (existing debt 338, unchanged) |
+| Old code against the new tests | every control fails as intended |
+| The real page, production build | 43 passed, 0 failed. The worker killed at the activity row left one activity row, a permitted outcome. The first attempt did not start: its build hit the 5 s statement timeout on one player page under disk load |
+| First use, reopen, refusals, rollback and back; ISSUE-426 export and verify on synthetic rows | all as the procedure says, on a private restore of a DEV dump with the release DEV serves (`fsync` off there) |
+
+**Not run:** the 26 December killed-writers script (`d-kill.mts`), `draftguru-import`, `privileges` and `release-gates` on a populated base.
+Results: [`durability`](results/durability.txt), [`checks`](results/checks.txt), [`page`](results/page.txt), [`standin`](results/standin.txt), [`mutants`](results/mutants.txt), [`dob run 1`](results/dob-enrichment-run1.txt).
