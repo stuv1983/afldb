@@ -1,0 +1,12 @@
+#!/bin/bash
+# AFLDB-ISSUE-352: runs the archive program by hand, with exactly the account, capability and restrictions of the service: they are
+# read from the installed unit and its drop-in. Install as /usr/local/sbin/afldb-archive (docs/runbooks/backup-archive.md).
+set -euo pipefail
+unit=/etc/systemd/system/afldb-archive@.service
+[[ -r $unit && -r $unit.d/destinations.conf ]] || { echo "afldb-archive: the unit or its drop-in is not installed" >&2; exit 2; }
+settings=()
+while IFS= read -r line; do
+  settings+=(-p "${line//%%/%}")
+done < <(sed -n '/^\[Service\]/,$p' "$unit" "$unit.d/destinations.conf" | grep -E '^[A-Z][A-Za-z]+=' | grep -vE '^(Type|ExecStart|TimeoutStartSec)=')
+exec systemd-run --quiet --pipe --wait --collect "${settings[@]}" \
+  /usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf "$@"
