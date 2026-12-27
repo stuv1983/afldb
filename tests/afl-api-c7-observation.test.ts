@@ -22,7 +22,7 @@ const batch = (over: Partial<C7Batch> = {}): C7Batch => ({
 const none = { matches: 0, withPeriodScores: 0, withPlayerStatsBothClubs: 0, otherSource: 0 };
 const facts = (over: Partial<C7Facts> = {}): C7Facts => ({
   database: 'afldb_prod', season: 2027, since: '2026-11-03T00:00:00.000Z', round: null, expectedConcluded: null,
-  batches: [batch()],
+  batches: [batch()], refusedNights: [],
   canonical: { matches: 9, withPeriodScores: 9, withPlayerStatsBothClubs: 9, otherSource: 0 },
   afltablesBatchesSince: 0, unit: null, ...over,
 });
@@ -32,6 +32,33 @@ describe('classifyC7: five distinct outcomes', () => {
     const r = classifyC7(facts({ batches: [], canonical: none }));
     expect(r.verdict).toBe('NO_BATCH');
     expect(C7_EXIT_CODES[r.verdict]).toBe(13);
+  });
+
+  // AFLDB-ISSUE-332: a refused night now leaves evidence, so the database can say that it was refused, and for whom.
+  it('FAILED_PROCESSING, not NO_BATCH, when the newest run was refused for unresolved players', () => {
+    const night = { id: '82', startedAt: '2027-03-22T18:00:00Z', season: 2027, unresolvedPlayers: 3 };
+    for (const batches of [[], [batch()]]) {
+      const r = classifyC7(facts({ batches, refusedNights: [night] }));
+      expect(r.verdict).toBe('FAILED_PROCESSING');
+      expect(r.reasons.join(' ')).toMatch(/evidence batch 82 keeps 3 unresolved player record/);
+    }
+  });
+
+  it('a refused night that a later run settled does not fail the verdict, but is reported against criterion 1', () => {
+    const r = classifyC7(facts({
+      batches: [batch({ id: '101' })],
+      refusedNights: [{ id: '99', startedAt: '2027-03-20T18:00:00Z', season: 2027, unresolvedPlayers: 1 }],
+      unit: { result: 'success', execMainStatus: '0' },
+    }));
+    expect(r.verdict).toBe('MEASURED_CRITERIA_MET');
+    expect(r.figures.refusedNights).toBe(1);
+    expect(r.notMeasured.join(' ')).toMatch(/criterion 1: 1 night\(s\) were refused whole .*evidence batch\(es\) 99/);
+  });
+
+  it('another season\'s refused night is ignored', () => {
+    const r = classifyC7(facts({ refusedNights: [{ id: '82', startedAt: '2026-09-01T18:00:00Z', season: 2026, unresolvedPlayers: 1 }] }));
+    expect(r.verdict).toBe('MEASURED_CRITERIA_MET');
+    expect(r.figures.refusedNights).toBe(0);
   });
 
   it('NO_CONCLUDED_MATCHES: a clean batch, an empty CONCLUDED count and no canonical match', () => {

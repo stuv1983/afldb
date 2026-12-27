@@ -670,6 +670,8 @@ export async function createPlayerAndResolveLink(input: {
   player: CreatePlayerInput;
   adminUserId: number;
   note?: string | null;
+  /** Runs under the target's lock, before anything is written; a returned reason refuses the whole write. */
+  recheck?: (tx: Tx) => Promise<string | null>;
 }): Promise<CreateAndResolveResult> {
   const importUrl = process.env.AFLDB_IMPORT_DATABASE_URL;
   if (!importUrl) return { ok: false, error: 'AFLDB_IMPORT_DATABASE_URL is not configured.' };
@@ -686,6 +688,9 @@ export async function createPlayerAndResolveLink(input: {
       if (decision.type === 'contradictory') return 'contradictory';
       if (decision.type === 'confirmed_unlinked') return 'stale_unlinked';
       if (decision.type === 'linked') return 'already_resolved';
+
+      const changed = await input.recheck?.(tx) ?? null;
+      if (changed !== null) return { ok: false as const, error: changed };
 
       const player = await createPlayerInTransaction(tx, input.player, {
         adminUserId: input.adminUserId,

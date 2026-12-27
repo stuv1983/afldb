@@ -33,10 +33,10 @@
 
 | Verdict | Exit | Meaning |
 |---|---|---|
-| `NO_BATCH` | 13 | No `settle-afl-api.ts` batch retained since the given instant: the run did not happen or refused and rolled back. The database cannot say which; read the unit result and journal. |
+| `NO_BATCH` | 13 | No `settle-afl-api.ts` batch retained since the given instant: the run did not happen or refused and rolled back. The database cannot say which; read the unit result and journal. From the release containing the ISSUE-332 change, a night refused for unresolved players is `FAILED_PROCESSING` instead. |
 | `NO_CONCLUDED_MATCHES` | 10 | A completed batch exists; the feed shows no CONCLUDED match and no canonical `afl_api` match. Expected before the first round concludes; not a failure. |
 | `INCOMPLETE_ACQUISITION` | 11 | Feed not proven complete, fewer canonical matches than CONCLUDED, or settled matches lack quarter rows or a side's statistics. |
-| `FAILED_PROCESSING` | 12 | A non-completed batch, a refusal or failure counter, AFL Tables batches after the cutover, a failed unit, contradictory counts, or no derived recompute. |
+| `FAILED_PROCESSING` | 12 | The newest run was refused for unresolved players (ISSUE-332 change; the reason names the evidence batch and the count), a non-completed batch, a refusal or failure counter, AFL Tables batches after the cutover, a failed unit, contradictory counts, or no derived recompute. |
 | `MEASURED_CRITERIA_MET` | 0 | Every measurable criterion held. It always lists what it could not measure. The owner accepts. |
 
 - Usage: `node --import tsx tools/v2/c7-observe.ts --season 2027 --since <ISO instant> [--round <code> --expected-concluded <n>] [--unit-result success --unit-exec-status 0] [--dsn-env DATABASE_URL] [--json]` (`--round` requires `--expected-concluded`).
@@ -46,6 +46,8 @@
 ## 3. C6 debutant routine and the round-two review (row 1)
 
 > **Correction, 26 Dec 2026 (ISSUE-332): step 4 cannot be done after a refused night.** The adjudication page lists a player only when a pending `unresolved_identity` candidate exists, and the link is refused without one (`T5_no_evidence`). The nightly's `--require-complete-source` refusal rolls that candidate back with everything else. So the player never appears on the page, the link cannot be made, and **every later night refuses too**, for every match in the snapshot, not only the debutant's (matches settled on earlier nights stay). Registering the player beforehand does not help. The refusal log gives counts only; the snapshot on the host names the player. Production's current release behaves this way. Proof and options: [332-DEBUTANT-ROUTINE.md](evidence/cycle-20261226/register/332-DEBUTANT-ROUTINE.md). The recommended way out, one attended review-first run (`--apply` alone, which publishes nothing) before step 4, amends step 5 and **is not approved**. Until the owner decides, treat steps 4 and 5 as not workable.
+
+> **Change prepared, 27 Dec 2026 (ISSUE-332): steps 4 and 5 work as written, with no attended run, once a release containing it is accepted and deployed.** The night is still refused whole (D-316-5 unchanged) and nobody starts a settle. What changes: a refused night keeps the unresolved players' own rows, so step 4's page lists them, and it lets a person confirm several players at once when each meets a strict rule. That last part replaces ISSUE-235 D9 and D12 ("no bulk, no name-based suggestion") for those players only. Steps for the owner: [afl-api-new-player-runbook.md](afl-api-new-player-runbook.md). Measurements and rehearsal: [cycle-20261227/332](evidence/cycle-20261227/332/README.md). **Not in production:** the correction above still describes the deployed release.
 
 Each round from Opening Round, owner-run:
 
@@ -122,7 +124,7 @@ ISSUE-332 stays **open** until every row below has occurred and its evidence is 
 
 | # | Date / trigger | Gate | Who acts | Evidence that closes the row |
 |---|---|---|---|---|
-| G1 | From 2027-03-17 (Opening Round), every round | C6 debutant routine (section 3): register and adjudicate debutants before the 05:00 run. **Not workable as written after a refused night; owner decision needed first (correction in section 3)** | Operator (registration and adjudication are admin acts under D-316-5) | A per-round note of any whole-night refusal and its resumption. Nothing is due if there are no debutants. |
+| G1 | From 2027-03-17 (Opening Round), every round | C6 debutant routine (section 3): register and adjudicate debutants before the 05:00 run. **Not workable as written after a refused night on the deployed release (correction in section 3); workable once the 27 Dec 2026 change is released** | Operator (registration and adjudication are admin acts under D-316-5) | A per-round note of any whole-night refusal and its resumption. Nothing is due if there are no debutants. |
 | G2 | First concluded round, March 2027 | **C7 acceptance** against criteria 1–7 and the replaced criterion 8 (section 4), with the observed ISR delay and measurement limits reported (D-316-10) | **Owner** (acceptance is the owner's act), using the observer read by the operator | `tools/v2/c7-observe.ts` output for the round, plus the owner's written PASS or FAIL in the ledger |
 | G3 | After round 2 has settled (follows the fixture) | D-316-5 and D-316-9 reviews: debutant handling, and 2027 coach coverage and back-fill | **Owner** | A review note in the ledger. Commissioning per-unit refusal or a back-fill is a separate approval. |
 | G4 | June 2027 | Open the Brownlow successor, "Brownlow season totals without AFL Tables profile paths" (D-316-7 action, approved 2026-11-04) | Owner approves; any session records it | A new issue ID in `issues.md`, cross-referenced here |

@@ -44,7 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import psycopg  # noqa: E402
 
-from common import Reporter, analyze, connect_pg, load_env, require_env, safe_dsn, scalar  # noqa: E402
+from common import Reporter, connect_pg, load_env, require_env, safe_dsn, scalar  # noqa: E402
 from brownlow_readiness import accepted_sql, status_sql  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -564,9 +564,6 @@ def main() -> int:
             continue
         rebuild(pg, target, rep)
 
-    analyze(pg, "player_career_stats", "player_season_stats",
-            "player_club_season_stats", "player_clubs", "club_seasons",
-            "players", "seasons")
     print(f"\nCompleted in {time.time() - started:.1f}s")
     pg.close()
     return 0
