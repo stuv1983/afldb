@@ -1,0 +1,5 @@
+{"at":"2026-12-26T23:40:09.183Z","load":8.5,"ev":"before","rows":320861,"mapped":320861}
+{"at":"2026-12-26T23:42:53.567Z","load":8.7,"ev":"plan","role":"import","seasons":"2025","refreshMs":37,"planMs":155906,"nullRows":9522,"repairable":9522,"digest":"439e3d21921d","notices":["01000 permission denied to analyze \"brownlow_round_votes\", skipping it"]}
+{"at":"2026-12-26T23:42:59.348Z","load":9,"ev":"plan","role":"owner","seasons":"2025","refreshMs":197,"planMs":602,"nullRows":9522,"repairable":9522,"digest":"439e3d21921d","notices":[]}
+{"at":"2026-12-26T23:48:09.336Z","load":5.6,"ev":"plan","role":"import","seasons":"all","refreshMs":526,"planMs":300010,"error":"57014","notices":["01000 permission denied to analyze \"brownlow_round_votes\", skipping it"]}
+{"at":"2026-12-26T23:48:16.877Z","load":5.6,"ev":"plan","role":"owner","seasons":"all","refreshMs":194,"planMs":4610,"nullRows":320861,"repairable":320861,"digest":"e9bf5dfe8dd9","notices":[]}

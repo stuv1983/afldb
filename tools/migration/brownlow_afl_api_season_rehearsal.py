@@ -65,7 +65,7 @@ JOURNAL. ``<E>/journal.json`` is written before every write step and after it co
 separate ``restore`` invocation recovers from it alone: it knows whether the fixture seed, the
 setup rows and each load committed.
 
-Planner statistics written by the loader's ``ANALYZE`` and ``pg_stat_*`` counters are not
+Planner statistics (written by autovacuum, not the loader) and ``pg_stat_*`` counters are not
 restorable; they are excluded from the fingerprint and the evidence says so.
 """
 

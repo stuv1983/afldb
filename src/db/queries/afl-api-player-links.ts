@@ -115,6 +115,28 @@ async function readPlayerStableIdentity(db: Sql | Tx, playerId: number): Promise
 }
 
 /**
+ * AFLDB-ISSUE-332: the T7 rule for many players in one read. Two AFL Tables paths count as NO stable
+ * identity here even when a continuity rule names the pair: such a player goes to individual review,
+ * where `readPlayerStableIdentity()` decides.
+ */
+export async function readPlayersWithStableIdentity(playerIds: readonly number[]): Promise<ReadonlySet<number>> {
+  if (playerIds.length === 0) return new Set();
+  const rows = await sql<{ playerId: number; externalId: string; sourceKey: string }[]>`
+    SELECT ei.player_id AS "playerId", ei.external_id AS "externalId", s.key AS "sourceKey"
+      FROM external_identities ei
+      JOIN sources s ON s.id = ei.source_id
+     WHERE ((s.key = 'afltables' AND ei.match_method = 'afltables_profile_url')
+            OR (s.key = 'manual_admin_edit' AND ei.match_method = 'manual_admin_edit'))
+       AND ei.status IN ('unique', 'resolved')
+       AND ei.player_id = ANY(${[...playerIds]})
+  `;
+  const classified = classifyAflApiForwardIdentityRows({
+    playerIds, rows, continuityRules: [] as unknown as ValidatedFitzroyProfileContinuityRules,
+  });
+  return new Set([...classified].filter(([, result]) => result.ok).map(([playerId]) => playerId));
+}
+
+/**
  * The identity string for a REVOKE's ledger row. Undoing a link must stay possible even when
  * the player has since gained a second path, and `player_identity` is NOT NULL, so this keeps
  * the forward identity when there is one and otherwise the deterministic first accepted row.
@@ -668,6 +690,8 @@ export type LinkAflApiProviderInput = {
   note: string;
   surnameAcknowledged: boolean;
   fingerprint: string;
+  /** Runs under the identity locks, after T2-T9 and before anything is written; a returned reason refuses the link. */
+  recheck?: (tx: Tx) => Promise<string | null>;
 };
 
 export type LinkAflApiProviderResult =
@@ -767,6 +791,8 @@ export async function linkAflApiProvider(input: LinkAflApiProviderInput): Promis
         surnameAcknowledged: input.surnameAcknowledged,
       });
       if (!decision.allow) return { ok: false, error: decision.message, code: decision.code };
+      const changed = await input.recheck?.(tx) ?? null;
+      if (changed !== null) return { ok: false, error: changed };
 
       const evidence = reduceAdjudicationEvidence({
         providerId: input.providerId,

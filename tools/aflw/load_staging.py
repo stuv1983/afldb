@@ -540,8 +540,6 @@ def load(conn, data: dict[str, list[dict]]) -> None:
                         for column in columns])
             print(f"  staging_aflw.{name:<22} {len(rows):>7,} rows")
             total += len(rows)
-        cur.execute("ANALYZE staging_aflw.player_match_stats")
-        cur.execute("ANALYZE staging_aflw.scoring_events")
     print(f"  {'':<22} {total:>7,} rows total")
 
 

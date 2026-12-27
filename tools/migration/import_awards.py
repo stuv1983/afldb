@@ -54,7 +54,6 @@ from common import (  # noqa: E402
     LinkDecisionLoss,
     ReloadOwnershipCollision,
     Reporter,
-    analyze,
     clean_text,
     connect_legacy,
     connect_pg,
@@ -3024,9 +3023,6 @@ def main() -> int:
                 elif key == "captaincies":
                     import_captaincies(pg, rep, batch, clubs, sources,
                                        allow_link_loss=args.allow_link_loss)
-
-        analyze(pg, "awards", "award_winners", "award_nominations", "hall_of_fame",
-                "honour_team_members", "captaincies")
 
         if clubs.unresolved:
             # Expected: the pre-1979 All-Australian teams and the Hall of

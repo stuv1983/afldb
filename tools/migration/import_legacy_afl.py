@@ -26,7 +26,6 @@ import psycopg  # noqa: E402
 
 from common import (  # noqa: E402
     Reporter,
-    analyze,
     clean_text,
     connect_legacy,
     connect_pg,
@@ -677,7 +676,6 @@ def import_player_match_stats(pg: psycopg.Connection, lite, rep: Reporter, batch
     pg.commit()
     count = scalar(pg, "SELECT count(*) FROM player_match_stats")
     rep.result("player_match_stats", count, f"({time.time() - started:.1f}s)")
-    analyze(pg, "player_match_stats")
 
 
 # The legacy Brownlow writer (import_brownlow) was retired under AFLDB-ISSUE-113.
@@ -1009,7 +1007,6 @@ def main() -> int:
     finally:
         lite.close()
 
-    analyze(pg, "players", "matches", "clubs", "venues")
     print(f"\nCompleted in {time.time() - started:.1f}s")
 
     rejected = scalar(pg, "SELECT count(*) FROM import_rejections")

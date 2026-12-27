@@ -40,8 +40,8 @@ OUTCOMES (gap029_common.py). An apply ends in exactly one of: REFUSED_BEFORE_MUT
 ROLLED_BACK (2: the importer failed and a fresh read-only session PROVES the pre-run state), COMMITTED_VERIFIED / NOTHING_WRITTEN (0),
 COMMITTED_VERIFICATION_FAILED (3) or COMMITTED_VERIFICATION_UNAVAILABLE (4) (the importer committed; the independent gate VERIFY failed or could
 not run) and OUTCOME_UNDETERMINED (5: the importer failed and the live state could not be classified). An importer exit code is NOT evidence about
-the transaction: the importer commits its linkage and its `completed` audit row in one transaction and then runs ANALYZE, so a non-zero exit can
-follow a COMMIT. Only the read-only probe decides.
+the transaction: the importer commits its linkage and its `completed` audit row in one transaction, and a failure after it (a lost reply, a
+killed process) still exits non-zero after a COMMIT. Only the read-only probe decides.
 
 COMMITTED-STATE RECOVERY LIMIT. The importer owns its transaction and exposes no pre-commit hook, so the gate VERIFY cannot run INSIDE it. The
 checks that can run inside (stored-population preconditions, authority order, the link-only write set) are the importer's own and do run there;

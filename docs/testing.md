@@ -578,6 +578,11 @@ pick it up. The same config's `long-page-firefox` project runs `tests/a11y/long-
 over 1,000 table rows must load in Firefox at 390 px within 30 s (AFLDB-ISSUE-435: 65 to 89 s before, 2 to 6 s after). It
 needs a populated database and `npx playwright install firefox`. A badly overloaded host can fail it falsely: the whole test
 takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
+The `search-fields` project runs `tests/a11y/search-fields.spec.ts` (16 tests, AFLDB-ISSUE-441): every kind of field on
+seven pages, and the suggestion list, in all five site themes, light and dark, at 390, 834 and 1440 px: text, placeholder, caret,
+edge, hover, focus ring, typed and selected text (from pixels), autofill and disabled, plus axe's text contrast in each theme. It
+sets the site theme in the page, never in the database, answers the suggestions itself and works on an empty migrated database.
+The token pairs behind it are computed without a browser in `tests/site-design.test.ts`.
 
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
@@ -589,4 +594,16 @@ takes 3.7 to 5.4 s normally, but 25 to 29 s with 48 busy loops on 24 cores.
 
 ```bash
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
+```
+
+## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
+
+`tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
+`[real]` or `[simulated]`. The destinations are directories on filesystems in memory, so nothing here is evidence about a physical disk.
+Three more harnesses are run by hand after a change to `tools/maintenance/archive/`:
+
+```bash
+python3 tests/archive/pg_harness.py                 # real pg_dump and restores, a throwaway cluster on a unix socket
+python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
+python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```

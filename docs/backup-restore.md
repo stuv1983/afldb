@@ -151,11 +151,29 @@ must not be deletable by the host it protects.
 | B. Object storage (for example DigitalOcean Spaces) | push from production with a write-only key; client-side encryption (`gpg` is installed; `rclone`/`age` are not) | independent failure domain, no home-network dependency; adds a vendor, a key on production, and an encryption key to look after |
 | C. Mounted volume via `AFLDB_OFFHOST_DEST` | the wrapper copies, re-hashes, lists and prunes into a mounted directory (`AFLDB_OFFHOST_REQUIRE_MOUNT=1` refuses an unmounted path) | simplest; a block volume attached to the same droplet does **not** survive droplet loss unless it is detached and re-attachable elsewhere |
 
+An external disk on streamanator is assessed in
+[ARCHITECTURE.md](v2/evidence/cycle-20261227/backup/ARCHITECTURE.md) (27 Dec 2026): one disk adds history and a second copy, and does not
+qualify streamanator as the ISSUE-351 release endpoint. The owner has since decided to
+buy nothing: the current proposal, not installed, uses existing equipment
+([backup-zero](v2/evidence/cycle-20261227/backup-zero/ARCHITECTURE.md)).
+
 **Recommendation: A**, with C as a convenience copy. Retention: 14 local, 30 off-host (newest by name), plus the owner's
 per-operation dumps kept as before. Copies are encrypted at rest by the destination's disk encryption or, for B, by
 `gpg` before upload; this repository does not choose the key. Rehearsed on a local stand-in (copy, re-hash, prune,
 quarantine of a corrupted dump, no-op second pull): see the evidence README. Not rehearsed: the SSH transport itself
 (`rsync` over a forced-command key) and any object store.
+
+## 4a. Archive on two more devices (prepared, not installed)
+
+`tools/maintenance/archive/afldb_archive.py` copies the dumps that the off-host pull has verified to a directory of its own on two other physical
+devices of the same host, reads them back, and keeps 30 daily, 12 weekly, 12 monthly and 5 yearly copies, with a weekly re-read
+and a weekly restore check at each. It is an addition: the pull (§4) and the production schedule (§3) are unchanged and **stay the
+backup in force** until every acceptance line in section 5 of [the runbook](runbooks/backup-archive.md) is true. It does not
+protect against root on its host, so a copy that this host cannot change is needed as well, and it satisfies no production release gate.
+
+**A history kept by a pulling machine must outlast 30 files.** `offhost-pull.sh --keep 30` keeps the newest 30 verified dumps, and a dump is
+"verified" when it matches the checksum its source gave it. A source that turns bad can therefore push every good copy out within about ten
+nights, without an alarm. The archive takes at most one daily place per calendar day; any other long-term copy needs a rule by time as well.
 
 ## 5. What is not backed up
 

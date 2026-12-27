@@ -1,0 +1,11 @@
+#!/bin/bash
+# PID 1 of a disposable emulated machine: what `docker run --network none --hostname afldb-prod` prepares, then one unchanged d4p4 scenario as real root.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/root DEBIAN_FRONTEND=noninteractive HOSTNAME=afldb-prod
+mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t devtmpfs dev /dev 2> /dev/null; mkdir -p /dev/pts /dev/shm; mount -t devpts devpts /dev/pts; mount -t tmpfs shm /dev/shm
+for l in "fd /proc/self/fd" "stdin /proc/self/fd/0" "stdout /proc/self/fd/1" "stderr /proc/self/fd/2"; do set -- $l; [ -e "/dev/$1" ] || ln -s "$2" "/dev/$1"; done
+echo afldb-prod > /proc/sys/kernel/hostname; printf '127.0.0.1\tlocalhost\n::1\tlocalhost ip6-localhost ip6-loopback\n127.0.1.1\tafldb-prod\n' > /etc/hosts; echo afldb-prod > /etc/hostname
+perl -e 'socket(S,2,2,0) or die; $r=pack("a16sx22","lo",0x1); ioctl(S,0x8914,$r) or die "lo: $!"' || echo "loopback failed" > /dev/console
+S=$(sed -n 's/.*c1227\.scen=\([a-z0-9-]*\).*/\1/p' /proc/cmdline); stty -F /dev/ttyS1 raw -echo -opost
+mkdir -m 700 /root/p4 && tar -C /root/p4 -xf /dev/vdb && chown -R root:root /root/p4
+/bin/bash /root/p4/d4p4-scen.sh "$S" < /dev/null > /dev/ttyS1 2>&1; rc=$?
+printf '\nC1227 SCEN-EXIT %s\n' "$rc" > /dev/ttyS1; stty -F /dev/ttyS1 raw 2> /dev/null; sync; sleep 1; echo o > /proc/sysrq-trigger; sleep 60

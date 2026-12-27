@@ -63,6 +63,8 @@ export default defineConfig({
     { name: 'a11y-mobile', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
     // The longest public page opens in Firefox (AFLDB-ISSUE-435); needs `npx playwright install firefox`.
     { name: 'long-page-firefox', testMatch: 'long-page.spec.ts', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
+    // Fields, suggestions and text in every site theme, light and dark, at three widths (AFLDB-ISSUE-441); 2x so glyph pixels are solid.
+    { name: 'search-fields', testMatch: 'search-fields.spec.ts', use: { ...devices['Desktop Chrome'], deviceScaleFactor: 2 } },
   ],
   webServer: process.env.AFLDB_E2E_BASE_URL ? undefined : {
     command: 'node .next/standalone/server.js',
