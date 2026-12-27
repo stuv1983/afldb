@@ -1596,8 +1596,8 @@ held[0].close()
               let waiting = 0;
               for (let i = 0; i < 2_000 && waiting === 0; i += 1) {
                 [{ waiting }] = await sql<{ waiting: number }[]>`
-                  SELECT count(*)::int AS waiting FROM pg_stat_activity
-                   WHERE datname = current_database() AND usename = 'afldb_import' AND wait_event_type = 'Lock'`;
+                  SELECT count(DISTINCT l.pid)::int AS waiting FROM pg_locks l JOIN pg_stat_activity a USING (pid)
+                   WHERE NOT l.granted AND a.datname = current_database() AND a.usename = 'afldb_import'`;
                 if (waiting === 0) await new Promise((resolve) => setTimeout(resolve, 10));
               }
               commit();
