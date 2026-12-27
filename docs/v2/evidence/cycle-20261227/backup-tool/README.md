@@ -33,6 +33,10 @@ destination UUID there is made up**. A failing or disappearing device, a power c
 | full restore and functional validation | PostgreSQL harness `test_restore_and_query`; real schema below | real |
 | several destinations: one fails, the other is served, the exit code says so | `Several.*` | real |
 | missing or wrong key | `Encryption.*` | real |
+| a destination, or the source, that never answers | `Several.test_one_hangs`, `test_hanging_process_cannot_be_killed` | simulated |
+| full system disk (no state file can be written) | `test_system_disk_full`: refused, no receipt, the alarm has the whole list | simulated |
+| a dump and its receipt disappear | `test_dump_and_receipt_disappear` | real |
+| code inside a dump | `test_dump_is_read_in_confinement`; PostgreSQL harness: four cases, and `test_confined_even_with_all_rights` | real; the last simulated |
 
 | Required proof | How |
 |---|---|
@@ -55,4 +59,6 @@ This is not a restore of a production dump.
 
 The key commands were run in a throwaway keyring, and a file encrypted by the tool decrypted to the same bytes. `systemd-analyze verify` had no
 message about the units. The runbook has no command that formats, partitions, mounts or unmounts; `tests/archive-tool.test.ts` checks that.
-Not run, because they need root: the installation, the units with their sandbox and drop-in, and the `archive` function.
+The settings that `afldb-archive` passes on were accepted by `systemd-run` in the user manager, except five that need root to apply; the
+confinement works under the unit's system call filter there. Not run, because they need root: the installation, the units with their sandbox
+and drop-in, and the `afldb-archive` command.
