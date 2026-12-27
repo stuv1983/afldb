@@ -7,12 +7,15 @@ passed) in an isolated cluster with `fsync`, `synchronous_commit` and `full_page
 
 | Design | Suite at `b5fcd051` (before) | Suite at `0fbe63f5` (first full run with the fold fix) | Final command run |
 |---|---|---|---|
-| Classic | 188 / 1 / 3 | 191 / 0 / 3 | @FC@ |
-| Footy Record | 131 / 58 / 3 | 187 / 4 / 3 | @FF@ |
-| Stats Desk | 133 / 56 / 3 | 187 / 4 / 3 | @FS@ |
-| Club Archive | 135 / 54 / 3 | 183 / 8 / 3 | @FA@ |
+| Classic | 188 / 1 / 3 | 191 / 0 / 3 | 191 / 0 / 3 |
+| Footy Record | 131 / 58 / 3 | 187 / 4 / 3 | 191 / 0 / 3 |
+| Stats Desk | 133 / 56 / 3 | 187 / 4 / 3 | 191 / 0 / 3 |
+| Club Archive | 135 / 54 / 3 | 183 / 8 / 3 | 191 / 0 / 3 |
 
-@FINAL@
+Final run: `npm run test:e2e:designs -- --with-a11y` at `bd2c5398` (`origin/main` `3aaf9302` merged in), finished 04:15Z, exit 0,
+"PASSED in all 4 designs": 194 tests each, 0 flaky, each design rendered as asked. The accessibility config passed 83 of 83 in
+each design. Database-free suite at the same commit: 15,272 passed, 0 failed, 25 skipped, exit 0; lint gate passed (ratchet).
+Later commits change documentation only.
 
 All 192 earlier tests keep their titles; one journey is new (home search form, 2 projects), so 194. The three skips are the
 declared ones (`docs/testing.md` section 10). No test is skipped in a design.
@@ -37,7 +40,7 @@ is under "Other findings".
 | an unfinished season is provisional; a merger is a link; match search describes the search | FR SD CA | selector | `.notice`, `.subtitle` | The design's notice and season line |
 | a pending Brownlow reads by season state | FR SD CA | selector | Home search box, then a `td[title]` and a caption only Classic has | Search as above; the titled text in the season's row |
 | match search → results; match search shows every club filter | FR SD CA | selector | `.section-note` | The design's result note |
-| a merged club is discoverable | FR SD CA | selector | The entry's name starts with a tag (FR) or a label (CA); `.notice` | The exact entry name per design. The Port Melbourne style "no merger notice" check now also requires the notice that is there |
+| a merged club is discoverable | FR SD CA | selector | The entry's name starts with a tag (FR) or a label (CA); `.notice` | The exact entry name per design. The "no merger notice" check now also requires the notice that is there |
 | venues, clubs, the AFLW landing reachable from navigation; match search not in navigation | FR SD CA, some (d) or (m) | classic | Nav names, labels and the "More" sheet are Classic's | Page-object layer: each design's nav and menu |
 | the eight `responsive-nav` journeys | FR SD CA (quick bar: FR CA) | classic | As above | Exact labels in order per design; FR and CA have no quick bar, so its test asserts the menu alone covers every section |
 | the Coaches table expands and sorts | FR SD CA | design | No expand or sort control, by the ISSUE-388 P3 decision | Written reason in the spec; name order, no such control, keyboard-focusable region, last row reachable, no page overflow |
