@@ -2633,6 +2633,14 @@ describe('AFLDB-ISSUE-362 commit identity', () => {
       const onTop = run('push', 'origin', 'other');
       expect(onTop.ok, onTop.out).toBe(true);
       expect(onTop.out).toContain('1 commit(s) in this push');
+      // A first push to a new remote is not refused for what origin has already published, only for what is new.
+      git(target, 'init', '-q', '--bare', '../copy.git');
+      git(target, 'remote', 'add', 'copy', '../copy.git');
+      git(target, 'fetch', '-q', 'origin');
+      const copied = run('push', 'copy', 'other');
+      expect(copied.ok, copied.out).toBe(true);
+      as(personal, () => { git(target, 'commit', '-q', '--allow-empty', '--no-verify', '-m', 'new and personal'); });
+      expect(run('push', 'copy', 'other').ok).toBe(false);
       expect(run('push', 'origin', ':other').ok).toBe(true);
     });
 

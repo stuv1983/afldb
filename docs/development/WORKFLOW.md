@@ -232,12 +232,16 @@ without printing it, and never writes git configuration.
 | `preflight --mode implementation` and `--mode merge` | FAIL | FAIL |
 | `merge:ready` | WARN (a merge follows, not a commit) | FAIL |
 | pre-commit and pre-merge-commit hooks, if installed | commit or merge refused; not run by cherry-pick, rebase or `--no-verify` | not checked |
-| pre-push hook, if installed | not checked | push refused: every commit and annotated tag this remote does not have yet |
+| pre-push hook, if installed | not checked | push refused: every commit that neither this remote nor `origin` has yet, and every annotated tag |
 
 Install the hooks once per clone with `npm run hooks:install`; `preflight` WARNs while git does not run them. An address in the author or
 committer name counts too, and so does one in a tagger or a `Co-Authored-By:`-style message line. Published history never fails. Accepted: `<name>@users.noreply.github.com`, GitHub's own merge address,
 `noreply@anthropic.com`, and reserved test domains. The check cannot tell whether a no-reply address is the right
 account. Other message text belongs to `evidence:check`.
+After a refused merge Git keeps the merge open: correct the identity and run `git commit`, or `git merge --abort`.
+
+Git runs the hook files of the branch that is checked out. In a clone with the hooks installed, do not check out a branch you do not trust;
+review it in a separate clone without them.
 
 Not covered, so also do the two things below:
 

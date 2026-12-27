@@ -166,8 +166,9 @@ export function pushIdentityProblems(root, remote, stdin) {
     if (object.type === 'commit') tips.push(object.sha);
   }
   if (tips.length) {
-    const named = git(root, ['remote']).stdout.split('\n').includes(remote) ? remote : 'origin';
-    for (const o of readObjects(root, revList(root, [...tips, '--not', ...known, `--remotes=${named}`]))) objects.set(o.sha, o);
+    // What origin has is published already, so a first push to another remote (a backup copy) is not refused for it.
+    const named = git(root, ['remote']).stdout.split('\n').includes(remote) ? [remote] : [];
+    for (const o of readObjects(root, revList(root, [...tips, '--not', ...known, ...new Set(['origin', ...named].map((r) => `--remotes=${r}`))]))) objects.set(o.sha, o);
   }
   return objectIdentityProblems([...objects.values()]);
 }
