@@ -305,33 +305,63 @@ vi.mock('@/db/queries/afl-api-player-links', () => ({
   readAflApiProviderEvidence: aflApiMocks.readAflApiProviderEvidence,
   readAflApiAdjudicationHistory: aflApiMocks.readAflApiAdjudicationHistory,
 }));
+const debutantMocks = vi.hoisted(() => ({ readDebutantQueue: vi.fn() }));
+vi.mock('@/db/queries/afl-api-debutants', () => ({
+  readDebutantQueue: debutantMocks.readDebutantQueue, confirmDebutants: vi.fn(),
+}));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/app/admin/player-links/afl-api/AflApiAdjudicationForm', () => ({
   AflApiAdjudicationForm: () => null,
 }));
 
+const debutantRow = (providerId: string, outcome: Record<string, unknown>) => ({
+  providerId, givenName: 'Matt', surname: 'Taberner', clubNames: ['Fremantle'], jumperNumbers: [23],
+  fingerprint: 'f'.repeat(64), outcome,
+});
+const debutantQueue = (rows: ReturnType<typeof debutantRow>[]) => ({
+  rows, players: new Map(), awaitingSettle: [], anomalous: [],
+  selections: new Map([[9, { name: 'Matt Taberner', draftYear: 2025, draftType: 'National Draft' }]]),
+});
+
 describe('AFLDB-ISSUE-235: AFL API admin pages', () => {
   it('B2 — the list page empty state renders', async () => {
     const { default: AflApiPlayerLinksPage } = await import('@/app/admin/player-links/afl-api/page');
-    aflApiMocks.listAflApiUnresolvedProviders.mockResolvedValueOnce([]);
+    debutantMocks.readDebutantQueue.mockResolvedValueOnce(debutantQueue([]));
     const html = renderToStaticMarkup(await AflApiPlayerLinksPage());
-    expect(html).toContain('No unresolved');
+    expect(html).toContain('No players are ready to confirm together.');
+    expect(html).toContain('Needs individual review (0)');
+    expect(html).not.toMatch(/<(form|button|input)/);
   });
 
-  it('B1, B4 — the list page renders no bulk/suggestion/confirm-unlinked control, and never names an honours table', async () => {
+  // AFLDB-ISSUE-332 replaced D9 on this page, for players that meet the rule and for nobody else.
+  it('B1, B4 — a player who needs individual review gets a reason and no control to confirm them', async () => {
     const { default: AflApiPlayerLinksPage } = await import('@/app/admin/player-links/afl-api/page');
-    aflApiMocks.listAflApiUnresolvedProviders.mockResolvedValueOnce([{
-      providerId: 'CD_I700', pendingCount: 3, seasons: [2026], existing: null, state: 'U1',
-    }]);
+    debutantMocks.readDebutantQueue.mockResolvedValueOnce(debutantQueue([debutantRow('CD_I700', {
+      group: 'review', reasons: ['2 registered players have this name.'], possiblePlayerIds: [],
+    })]));
     const html = renderToStaticMarkup(await AflApiPlayerLinksPage());
-    // The page's own explanatory prose NAMES "bulk"/"suggestion"/"confirmed-unlinked" to
-    // say they don't exist here (D9) -- that is the point, not a violation. What must be
-    // absent is any INTERACTIVE control for them: a button, a form, a checkbox.
-    expect(html).not.toMatch(/<(button|form|input)\b[^>]*(bulk|suggest|confirm)/i);
-    expect(html).not.toContain('<form');
-    expect(html).not.toContain('<button');
+    expect(html).toContain('2 registered players have this name.');
+    expect(html).toContain('href="/admin/player-links/afl-api/CD_I700"');
+    expect(html).not.toMatch(/<(form|button|input)/);
     for (const table of ['award_winners', 'award_nominations', 'hall_of_fame', 'honour_team_members', 'captaincies', 'draft_picks']) {
       expect(html).not.toContain(table);
     }
+  });
+
+  it('AFLDB-ISSUE-332 — a ready player arrives unticked, with evidence, and nothing can be submitted yet', async () => {
+    const { default: AflApiPlayerLinksPage } = await import('@/app/admin/player-links/afl-api/page');
+    debutantMocks.readDebutantQueue.mockResolvedValueOnce(debutantQueue([
+      debutantRow('CD_I701', { group: 'register', draftPickId: 9, because: ['drafted by this club in 2025'] }),
+      debutantRow('CD_I702', { group: 'review', reasons: ['Not sure.'], possiblePlayerIds: [] }),
+    ]));
+    const html = renderToStaticMarkup(await AflApiPlayerLinksPage());
+    expect(html).toContain('drafted by this club in 2025');
+    expect(html).toContain('adds a new player, who is public at once. Revoking the link later does not');
+    const boxes = html.match(/<input[^>]*type="checkbox"[^>]*>/g);
+    expect(boxes).toHaveLength(1); // the ready row only, and no "select all"
+    expect(boxes![0]).not.toContain('checked');
+    expect(html).toContain('name="confirmations" value="[]"');
+    expect(html.match(/<button[^>]*>/g)).toEqual([expect.stringContaining('disabled')]);
   });
 
   it('B1 — the detail page renders no bulk/suggestion/confirm-unlinked control', async () => {
@@ -391,19 +421,27 @@ describe('AFLDB-ISSUE-235: AFL API admin pages', () => {
     ]);
   });
 
-  it('A6, A8 — both actions call requireCapability first and never call revalidatePath', () => {
+  it('A6, A8 — every action calls requireCapability first and never calls revalidatePath', () => {
     const source = readFileSync(
       join(process.cwd(), 'src', 'app', 'admin', 'player-links', 'afl-api', 'actions.ts'), 'utf8',
     );
     const withoutLineComments = source.split('\n').filter((l) => !l.trim().startsWith('*') && !l.trim().startsWith('//')).join('\n');
-    expect(withoutLineComments).not.toMatch(/revalidatePath/);
+    expect(withoutLineComments).not.toMatch(/revalidatePath|revalidatePublicLinkPages|next\/cache/);
     const linkFn = source.slice(source.indexOf('export async function linkAflApiPlayer'));
     expect(linkFn.indexOf('requireCapability')).toBeLessThan(linkFn.indexOf('linkAflApiProvider('));
     const revokeFn = source.slice(source.indexOf('export async function revokeAflApiPlayerLink'));
     expect(revokeFn.indexOf('requireCapability')).toBeLessThan(revokeFn.indexOf('revokeAflApiLink('));
+    // AFLDB-ISSUE-332: the list confirmation has its own guard, and its registrations refresh the public
+    // pages through the browser follow-up of AFLDB-ISSUE-308.
+    const listFn = source.slice(source.indexOf('export async function confirmAflApiDebutants'));
+    expect(listFn).toMatch(/^[^{]*\{\s*const admin = await requireCapability\('data\.playerLinks'\);/);
+    const form = readFileSync(
+      join(process.cwd(), 'src', 'app', 'admin', 'player-links', 'afl-api', 'DebutantConfirmForm.tsx'), 'utf8',
+    );
+    expect(form).toMatch(/result\.registered\)\) void postPublicRevalidate\(\);\s*router\.refresh\(\);\s*\}, \[state, router\]\);/);
   });
 
-  it('A7 — the actions read only providerId/playerId/note/surnameAcknowledged/fingerprint from the posted form', () => {
+  it('A7 — the actions read only providerId/playerId/note/surnameAcknowledged/fingerprint, and the ticked rows, from the posted form', () => {
     const source = readFileSync(
       join(process.cwd(), 'src', 'app', 'admin', 'player-links', 'afl-api', 'actions.ts'), 'utf8',
     );
@@ -413,8 +451,10 @@ describe('AFLDB-ISSUE-235: AFL API admin pages', () => {
     const direct = [...source.matchAll(/formData\.get\('([a-zA-Z]+)'\)/g)].map((m) => m[1]);
     const viaHelper = [...source.matchAll(/stringField\(formData, '([a-zA-Z]+)'\)/g)].map((m) => m[1]);
     expect([...new Set([...direct, ...viaHelper])].sort()).toEqual([
-      'fingerprint', 'note', 'playerId', 'providerId', 'surnameAcknowledged',
+      'confirmations', 'fingerprint', 'note', 'playerId', 'providerId', 'surnameAcknowledged',
     ]);
+    // Of each ticked row, only these (AFLDB-ISSUE-332): no name, score or reason from the browser.
+    expect(source).toContain('const { providerId, group, targetId, fingerprint } = entry;');
     expect(source).not.toMatch(/(formData\.get|stringField\(formData,) ?\(?'(name|score|status|observedName|observedSurname)'\)/);
   });
 });

@@ -347,6 +347,9 @@ const zeroExclusions = (): Record<BackfillExclusion, number> => ({
  * ANALYZE changes no table data. {@link applyRoundVoteMatchBackfill} and
  * {@link reverseRoundVoteMatchBackfill} run it themselves; a caller that plans on a table changed
  * recently by something else should run it first, on a writable connection.
+ *
+ * ONLY AS THE TABLE OWNER (AFLDB-ISSUE-440). As `afldb_import` PostgreSQL skips the statement with a warning, and the
+ * plan stays correct but slow: 148 s against 0.6 s for one season, with the same digest.
  */
 export async function refreshBackfillStatistics(executor: SqlExecutor): Promise<void> {
   await executor.query('ANALYZE brownlow_round_votes');

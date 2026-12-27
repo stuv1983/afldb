@@ -211,7 +211,7 @@ export type S6PendingEvidence = { candidateId: number; versionSeq: number; exter
  * `readAflApiProviderEvidence()` and the link's server-side surname check read.
  */
 export async function seedS6PendingEvidence(
-  db: Db, refs: S6Refs, input: { providerId: string; match: number; surname?: string },
+  db: Db, refs: S6Refs, input: { providerId: string; match: number; givenName?: string; surname?: string },
 ): Promise<S6PendingEvidence> {
   const externalRecordId = `${s6MatchId(input.match)}|CD_T20|${input.providerId}`;
   const { batchId, versionSeq } = await seedS6SpineVersion(db, refs, {
@@ -222,7 +222,7 @@ export async function seedS6PendingEvidence(
       playerStats: {
         player: {
           playerId: input.providerId, playerJumperNumber: 25,
-          playerName: { givenName: 'Test', surname: input.surname ?? 'Forward' },
+          playerName: { givenName: input.givenName ?? 'Test', surname: input.surname ?? 'Forward' },
         },
         stats: { kicks: 7, handballs: 5, marks: 3 },
       },

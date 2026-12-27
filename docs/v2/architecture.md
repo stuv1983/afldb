@@ -144,7 +144,7 @@ a test fails if this table and the code disagree (every cited `path:line` must h
 | validate_stage | `src/lib/acquisition/afl-api-bundle.ts:966` | `emitAflApiBrownlowLeaderboard` | staging |
 | validate_stage | `src/lib/acquisition/afl-api-bundle.ts:1218` | `buildAflApiMatchBundle` | staging |
 | validate_stage | `src/lib/acquisition/afl-api-bundle.ts:1334` | `buildAflApiSettleRecords` | staging |
-| validate_stage | `src/lib/acquisition/settle-afl-api.ts:241` | `buildAflApiSettleBundle` | staging |
+| validate_stage | `src/lib/acquisition/settle-afl-api.ts:254` | `buildAflApiSettleBundle` | staging |
 | validate_stage | `src/lib/acquisition/afl-api-season-enumeration.ts:156` | `assessAflApiSeasonEnumeration` | staging |
 | validate_stage | `src/lib/acquisition/observations.ts:128` | `canonicalJson` | staging |
 | validate_stage | `src/lib/acquisition/observation-store.ts:60` | `persistSourceObservation` | staging |
@@ -162,13 +162,13 @@ a test fails if this table and the code disagree (every cited `path:line` must h
 | reconcile | `packages/acquisition/src/reconciliation-report.ts:136` | `buildAflApiReconciliationReport` | nothing |
 | reconcile | `packages/acquisition/src/reconciliation-report.ts:248` | `validateAflApiReconciliationReport` | nothing |
 | promote | `tools/current-season/settle-afl-api.ts:152` | `loadAflApiSettleBundle` | canonical |
-| promote | `tools/current-season/settle-afl-api.ts:357` | `runAflApiSettleCli` | canonical |
+| promote | `tools/current-season/settle-afl-api.ts:380` | `runAflApiSettleCli` | canonical |
 | promote | `tools/current-season/settle-season-seal.ts:30` | `refuseSealedSeasonForSettle` | canonical |
 | promote | `packages/domain/src/season-seal.ts:124` | `evaluateSeasonWrite` | canonical |
 | promote | `packages/domain/src/season-seal.ts:170` | `assertSeasonWritable` | canonical |
 | promote | `src/lib/acquisition/settle-core.ts:392` | `acquireSettlePromotionGate` | canonical |
-| promote | `src/lib/acquisition/settle-afl-api.ts:1976` | `runSettleAflApi` | canonical |
-| promote | `src/lib/acquisition/settle-afl-api.ts:1972` | `normaliseAflApiCountersAfterFullRollback` | canonical |
+| promote | `src/lib/acquisition/settle-afl-api.ts:2028` | `runSettleAflApi` | canonical |
+| promote | `src/lib/acquisition/settle-afl-api.ts:2024` | `normaliseAflApiCountersAfterFullRollback` | canonical |
 | promote | `src/lib/acquisition/afl-api-brownlow.ts:1502` | `runSettleAflApiBrownlow` | canonical |
 | promote | `src/lib/acquisition/canonical-apply.ts:1041` | `applyCanonicalUnit` | canonical |
 | derive | `src/lib/acquisition/settle-core.ts:297` | `runDerivedRecomputeWithDeadlockRetry` | derived |

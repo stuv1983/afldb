@@ -232,6 +232,29 @@ export function counterLines(counters: AflApiSettleCounters): string[] {
   return lines;
 }
 
+/** AFLDB-ISSUE-332: what a refused night kept for the adjudication page, or that it kept nothing and why. */
+export function refusedNightEvidenceLines(evidence: AflApiSettleRunResult['refusedNightEvidence']): string[] {
+  if (evidence === null) return [];
+  const named = evidence.players.map((player) => {
+    const name = [player.givenName, player.surname].filter(Boolean).join(' ') || '(no name published)';
+    return `  UNRESOLVED PLAYER ${player.providerPlayerId} ${name} [${player.externalRecordId}]`;
+  });
+  if (!evidence.kept) {
+    return [
+      `REFUSED-NIGHT EVIDENCE NOT KEPT (AFLDB-ISSUE-332): ${evidence.error}`,
+      'The refusal above stands. These players cannot be linked until a later refused night keeps their evidence.',
+      ...named,
+    ];
+  }
+  return [
+    `Refused-night evidence kept (AFLDB-ISSUE-332, separate transaction, batch ${evidence.batchId}): `
+      + `${evidence.candidatesCreated} unresolved player record(s) queued, ${evidence.candidatesRefreshed} already queued, `
+      + `${evidence.alreadyLinked.length} linked meanwhile. Nothing canonical was written.`,
+    ...named,
+    'Link each player at /admin/player-links/afl-api. The next scheduled run then settles the night.',
+  ];
+}
+
 /* ------------------------------------------------------------------ *
  * V2-GAP-027: the reconciliation report (packages/acquisition/src/reconciliation-report.ts)
  * ------------------------------------------------------------------ */
@@ -507,9 +530,10 @@ export async function runAflApiSettleCli(
       log('');
       log(
         `COMPLETENESS GATE REFUSED COMMIT: ${sourceCompleteness.headline} `
-        + 'The entire transaction was rolled back: no canonical rows, source observations, projections, '
-        + 'or import_batches row were retained.',
+        + 'The entire settle transaction was rolled back: no canonical rows, source observations, projections, '
+        + 'or import_batches row were retained from it.',
       );
+      for (const line of refusedNightEvidenceLines(result.refusedNightEvidence)) log(line);
       return finished({ args, result, report: null, sourceCompleteness });
     }
 
