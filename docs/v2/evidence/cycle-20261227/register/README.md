@@ -80,3 +80,16 @@ The 24 skips: `special-records-replay-parity` 19 (the whole file), `v2-brownlow-
 
 After `82a6b6c1` only that test file and records changed; typecheck and lint gate were run again (Windows, exit 0), the DB-free suite was not. The database was a
 disposable cluster with `fsync`, `synchronous_commit` and `full_page_writes` off. No timing or durability is claimed.
+
+### After review rev-register and the merge of `main` `ecb195e3`
+
+| What | Revision | Result |
+|---|---|---|
+| Typecheck; lint gate | `103ffb90` | exit 0; exit 0 |
+| DB-free suite | `103ffb90` | 15,317 passed, **1 failed**, 25 skipped; exit 1. A 60 s limit in `v2-module-boundaries`; that file alone: 54 passed, exit 0 (the test took 2.4 s) |
+| `v2-fixture-writer` | `103ffb90` | 119 passed, 0 failed; exit 0 |
+| `public-fixtures`, `admin-fixtures`, `settle-afl-api-fixtures`, `brownlow-pending-projection`, `club-comparison`, `club-comparison-route` | `36c3170b` | 198 passed, 0 failed |
+
+At `36c3170b` the writer suite had 1 failure: the new case for "every remaining game is malformed" left the Grand Final usable. The test data was corrected. An earlier
+DB-free run there had 20 failures in 4 files (`draftguru-acquisition`, `draftguru-import`, `fitzroy-core-import`, `coach-reconciliation`), because the source snapshots were not in the workspace. With them, all 20 passed.
+`main` was merged again after this (PRs #171 and #172: archive tool and integration runner; the only conflict was in `docs/testing.md`, where both sections are kept).
