@@ -692,6 +692,8 @@ foreach ($name in @($cases.Keys)) {
     $outcomes[$name] = @('passed', '')
   } catch { $outcomes[$name] = @('failed', "$($_.Exception.Message) ($($_.InvocationInfo.ScriptLineNumber))") }
   finally {
+    # The case key-rights leaves this account with Read only; without more it could not remove the file.
+    if ([IO.File]::Exists("$($T.Base)\fetch-key")) { & icacls.exe "$($T.Base)\fetch-key" /grant "*$([Security.Principal.WindowsIdentity]::GetCurrent().User.Value):F" | Out-Null }
     # Links first, as links: a recursive removal must not go through them.
     Get-ChildItem -LiteralPath $T.Base -Recurse -Directory -Attributes ReparsePoint -ErrorAction SilentlyContinue | ForEach-Object { [IO.Directory]::Delete($_.FullName) }
     Remove-Item -LiteralPath $T.Base -Recurse -Force -ErrorAction SilentlyContinue
