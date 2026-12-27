@@ -69,6 +69,12 @@ export default async function AflApiPlayerLinksPage() {
           Each has one possible match, and something besides the name ties that match to the club.
           Check the evidence, then tick the ones you agree with.
         </p>
+        {choices.some((choice) => choice.group === 'register') && (
+          <p className="section-note">
+            &ldquo;Registered from&rdquo; adds a new player, who is public at once. Revoking the link later does not
+            remove that player. A link can be revoked only until a settle has used it.
+          </p>
+        )}
         {choices.length === 0 && <p>No players are ready to confirm together.</p>}
         <DebutantConfirmForm choices={choices} />
       </section>

@@ -356,6 +356,7 @@ describe('AFLDB-ISSUE-235: AFL API admin pages', () => {
     ]));
     const html = renderToStaticMarkup(await AflApiPlayerLinksPage());
     expect(html).toContain('drafted by this club in 2025');
+    expect(html).toContain('adds a new player, who is public at once. Revoking the link later does not');
     const boxes = html.match(/<input[^>]*type="checkbox"[^>]*>/g);
     expect(boxes).toHaveLength(1); // the ready row only, and no "select all"
     expect(boxes![0]).not.toContain('checked');

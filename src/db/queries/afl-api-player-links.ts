@@ -690,6 +690,8 @@ export type LinkAflApiProviderInput = {
   note: string;
   surnameAcknowledged: boolean;
   fingerprint: string;
+  /** Runs under the identity locks, after T2-T9 and before anything is written; a returned reason refuses the link. */
+  recheck?: (tx: Tx) => Promise<string | null>;
 };
 
 export type LinkAflApiProviderResult =
@@ -789,6 +791,8 @@ export async function linkAflApiProvider(input: LinkAflApiProviderInput): Promis
         surnameAcknowledged: input.surnameAcknowledged,
       });
       if (!decision.allow) return { ok: false, error: decision.message, code: decision.code };
+      const changed = await input.recheck?.(tx) ?? null;
+      if (changed !== null) return { ok: false, error: changed };
 
       const evidence = reduceAdjudicationEvidence({
         providerId: input.providerId,

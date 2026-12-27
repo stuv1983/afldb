@@ -1,5 +1,7 @@
 import 'server-only';
 
+import type postgres from 'postgres';
+
 import aflApiIdentitiesJson from '../../../data/reference/afl-api-identities.json';
 
 import { authSql } from '@/db/authClient';
@@ -23,7 +25,7 @@ import {
  * AFLDB-ISSUE-332: the facts behind `/admin/player-links/afl-api`, and the confirmation of several
  * providers in one step.
  *
- * The rule itself is `afl-api-debutant-rule.ts`. Nothing here writes: a confirmation runs the two
+ * The rule itself is `afl-api-debutant-rule.ts`. Nothing here writes a row: a confirmation runs the two
  * existing audited writes, `createPlayerAndResolveLink()` (register from a draft selection) and
  * `linkAflApiProvider()` (which re-checks T2-T9 under its own locks), once per provider.
  */
@@ -132,7 +134,7 @@ async function readPlayerFacts(
       LEFT JOIN player_career_stats pcs ON pcs.player_id = p.id
      WHERE p.search_name = ANY(${[...names.full]})
         OR p.id IN (SELECT a.player_id FROM player_name_aliases a WHERE a.search_alias = ANY(${[...names.full]}))
-        OR ((coalesce(pcs.games, 0) = 0 OR p.final_season >= ${season - AVAILABLE_SEASONS})
+        OR ((coalesce(pcs.games, 0) = 0 OR p.final_season IS NULL OR p.final_season >= ${season - AVAILABLE_SEASONS})
             AND (afldb_normalise_name(p.surname) = ANY(${[...names.surnames]})
                  OR afldb_normalise_name(p.given_name) = ANY(${[...names.given]})))
      ORDER BY p.id
@@ -161,7 +163,7 @@ async function readPlayerFacts(
 
 type SelectionRow = {
   id: number; personId: number | null; name: string; nameKey: string; status: string;
-  clubId: number | null; draftYear: number; draftType: string;
+  playerId: number | null; clubId: number | null; draftYear: number; draftType: string;
 };
 
 /** Every drafted person carrying one of the names, with all of that person's selections considered. */
@@ -170,7 +172,7 @@ async function readDraftFacts(fullNames: readonly string[]): Promise<{
 }> {
   const picks = await sql<SelectionRow[]>`
     SELECT id, draft_person_id AS "personId", player_name_raw AS name, afldb_normalise_name(player_name_raw) AS "nameKey",
-           link_status_value::text AS status, club_id AS "clubId", draft_year::int AS "draftYear", draft_type AS "draftType"
+           link_status_value::text AS status, player_id AS "playerId", club_id AS "clubId", draft_year::int AS "draftYear", draft_type AS "draftType"
       FROM draft_picks
      WHERE afldb_normalise_name(player_name_raw) = ANY(${[...fullNames]})
         OR draft_person_id IN (SELECT draft_person_id FROM draft_picks
@@ -194,6 +196,7 @@ async function readDraftFacts(fullNames: readonly string[]): Promise<{
     for (const nameKey of new Set(own.map((p) => p.nameKey))) {
       facts.push({
         draftPersonId, nameKey, open, draftPickId: latest.id,
+        playerId: own.every((p) => p.playerId === latest.playerId) ? latest.playerId : null,
         clubId: latestClubs.size === 1 ? latest.clubId : null, draftYear: latest.draftYear,
       });
     }
@@ -288,6 +291,19 @@ export async function readDebutantQueue(): Promise<DebutantQueue> {
   return { rows, ...rest, players: await readPlayerSummaries(sql, playerIds), selections };
 }
 
+const CHANGED = 'The evidence changed after this page was loaded; review this player again.';
+
+/** No other transaction may add or change a player until this one ends. Refuses rather than waits behind a long job. */
+async function holdPlayers(tx: postgres.TransactionSql): Promise<void> {
+  await tx`SELECT set_config('lock_timeout', '2s', true)`;
+  try {
+    await tx`LOCK TABLE players IN SHARE ROW EXCLUSIVE MODE`;
+  } catch (error) {
+    if ((error as { code?: string }).code !== '55P03') throw error;
+    throw new Error('player records are being changed by another job; try this player again shortly');
+  }
+}
+
 export type DebutantConfirmation = {
   providerId: string;
   group: 'link' | 'register';
@@ -306,12 +322,16 @@ export type DebutantConfirmationResult = {
 };
 
 /**
- * Apply the rows a person ticked. The rule is evaluated again on the server and a row is applied only
- * when it still gives the same group and the same target the page showed; everything else is refused by
- * name. Each provider has its own transactions, so one refusal never undoes another provider's link.
+ * Apply the rows a person ticked. A row is applied only when the rule, evaluated again INSIDE that row's own
+ * transaction, still gives the group, the target and the evidence the page showed; everything else is refused
+ * by name. Each provider has its own transactions, so one refusal never undoes another provider's link.
  *
  * A registration and its link are two transactions. If the second is refused the player stays registered
  * with the draft selection linked, and the page then offers the same provider as a plain link.
+ *
+ * The check holds the `players` table against other writers until the row commits, so no player can be added or
+ * changed between the check and the write. Aliases, draft records and contradictions are read fresh but not
+ * held: one committed in the instant between that read and the commit is not seen.
  */
 export async function confirmDebutants(input: {
   confirmations: readonly DebutantConfirmation[]; adminUserId: number; note: string;
@@ -342,7 +362,7 @@ export async function confirmDebutants(input: {
     const outcome = row?.outcome;
     const target = outcome?.group === 'link' ? outcome.playerId : outcome?.group === 'register' ? outcome.draftPickId : null;
     if (!row || !outcome || outcome.group !== asked.group || target !== asked.targetId || row.fingerprint !== asked.fingerprint) {
-      result.error = 'The evidence changed after this page was loaded; review this player again.';
+      result.error = CHANGED;
       continue;
     }
     const recorded = `${note} [Confirmed from the list under rule ${DEBUTANT_RULE_VERSION}: ${outcome.because.join('; ')}.]`;
@@ -351,11 +371,24 @@ export async function confirmDebutants(input: {
       continue;
     }
 
+    const same = (row: DebutantQueueRow | undefined) => row?.fingerprint === asked.fingerprint;
     let playerId = target!;
     if (outcome.group === 'register') {
       const created = await createPlayerAndResolveLink({
         targetTable: 'draft_picks', targetId: outcome.draftPickId, adminUserId, note: recorded,
         player: { displayName: queue.selections.get(outcome.draftPickId)!.name, givenName: row.givenName, surname: row.surname },
+        recheck: async (tx) => {
+          await holdPlayers(tx);
+          const [namesake] = await tx`
+            SELECT 1 FROM players p
+             WHERE p.search_name = afldb_normalise_name(${result.name})
+                OR EXISTS (SELECT 1 FROM player_name_aliases a
+                            WHERE a.player_id = p.id AND a.search_alias = afldb_normalise_name(${result.name}))
+             LIMIT 1`;
+          if (namesake) return 'A player with this name was added after this page was loaded; review this player again.';
+          const now = (await readDebutantQueue()).rows.find((r) => r.providerId === asked.providerId);
+          return same(now) && now!.outcome.group === 'register' && now!.outcome.draftPickId === asked.targetId ? null : CHANGED;
+        },
       });
       if (!created.ok) {
         result.error = created.error;
@@ -367,6 +400,11 @@ export async function confirmDebutants(input: {
     const linked = await linkAflApiProvider({
       providerId: asked.providerId, playerId, adminUserId, note: recorded,
       surnameAcknowledged: false, fingerprint: asked.fingerprint,
+      recheck: async (tx) => {
+        await holdPlayers(tx);
+        const now = (await readDebutantQueue()).rows.find((r) => r.providerId === asked.providerId);
+        return same(now) && now!.outcome.group === 'link' && now!.outcome.playerId === playerId ? null : CHANGED;
+      },
     });
     if (linked.ok) result.linkedPlayerId = playerId;
     else result.error = linked.error;

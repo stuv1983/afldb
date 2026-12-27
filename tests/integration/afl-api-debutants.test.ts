@@ -41,6 +41,8 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
         SELECT 'manual_admin_edit:' || external_id FROM external_identities WHERE player_id IN (${ours}))`;
       await tx`DELETE FROM external_identities WHERE player_id IN (${ours})`;
       await tx`DELETE FROM player_career_stats WHERE player_id IN (${ours})`;
+      await tx`DELETE FROM player_name_aliases WHERE player_id IN (${ours})`;
+      await tx`DELETE FROM data_issues WHERE description = 'i332 fixture'`;
       await tx`DELETE FROM players WHERE surname = ${SURNAME}`;
     });
     await cleanupS6Fixtures(sql, refs);
@@ -86,6 +88,16 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
       INSERT INTO draft_picks (draft_year, draft_type, player_name_raw, link_status_value, player_id, club_id, draft_person_id)
       VALUES (${S6_SEASON - 1}, 'National Draft', ${name}, ${status}, ${playerId}, ${over.clubId ?? clubId}, ${person.id}) RETURNING id`;
     return pick.id;
+  }
+
+  async function alias(playerId: number, givenName: string): Promise<void> {
+    const name = `${givenName} ${SURNAME}`;
+    await sql`INSERT INTO player_name_aliases (player_id, alias, search_alias, alias_type)
+              VALUES (${playerId}, ${name}, afldb_normalise_name(${name}), 'source_string')`;
+  }
+  async function contradict(providerId: string): Promise<void> {
+    await sql`INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+              VALUES ('player', NULL, 'afl_api_identity_contradiction', 'warning', 'i332 fixture', ${sql.json({ external_id: providerId })})`;
   }
 
   const rowOf = async (providerId: string) => (await readDebutantQueue()).rows.find((row) => row.providerId === providerId)!;
@@ -232,6 +244,118 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     const recovered = await confirm([await confirmation(provider)]);
     expect(recovered).toMatchObject({ ok: true, results: [{ registeredPlayerId: null, linkedPlayerId: created, error: null }] });
     expect(await playersNamed('Juliet')).toEqual([created]);
+  }, 120_000);
+
+  it('reads a contradiction, an alias, a decided selection and an unlinked namesake from the draft (each sends the row to review)', async () => {
+    const clear = await registered(13, 'Lima');
+    await drafted(13, 'Lima', { playerId: clear });
+    const lima = await unresolved(13, 'Lima');
+    expect((await rowOf(lima)).outcome.group).toBe('link');
+    await contradict(lima);
+    expect((await rowOf(lima)).outcome).toMatchObject({ group: 'review', reasons: [expect.stringMatching(/open contradiction/)] });
+
+    const mike = await registered(14, 'Mike');
+    await drafted(14, 'Mike', { playerId: mike });
+    await alias(mike, 'Michel');
+    const michel = await unresolved(14, 'Michel');
+    expect((await rowOf(michel)).outcome).toMatchObject({ group: 'link', playerId: mike });
+    const other = await unresolved(15, 'Mike'); // the same player by the other name: neither is safe
+    for (const id of [michel, other]) {
+      expect((await rowOf(id)).outcome).toMatchObject({ group: 'review', reasons: [expect.stringMatching(/could be the same person/)] });
+    }
+
+    const pick = await drafted(16, 'November');
+    const november = await unresolved(16, 'November');
+    expect((await rowOf(november)).outcome.group).toBe('register');
+    await sql`INSERT INTO player_link_resolutions (target_table, target_id, action, previous_status, admin_user_id, note)
+              VALUES ('draft_picks', ${pick}, 'confirmed_unlinked', 'unmatched', ${actorId}, ${NOTE})`;
+    expect((await rowOf(november)).outcome).toMatchObject({ group: 'review', reasons: expect.arrayContaining([expect.stringMatching(/linked or decided/)]) });
+
+    const oscar = await registered(17, 'Oscar');
+    await drafted(17, 'Oscar', { playerId: oscar });
+    const provider = await unresolved(17, 'Oscar');
+    expect((await rowOf(provider)).outcome.group).toBe('link');
+    await drafted(18, 'Oscar'); // a second, unlinked drafted person of the name
+    expect((await rowOf(provider)).outcome).toMatchObject({ group: 'review', reasons: [expect.stringMatching(/may be someone else/)] });
+  }, 120_000);
+
+  it('refuses a submission that names the wrong kind of match for the row', async () => {
+    await drafted(19, 'Papa');
+    const papa = await unresolved(19, 'Papa');
+    const asked = await confirmation(papa);
+    expect(asked.group).toBe('register');
+    expect(await confirm([{ ...asked, group: 'link' }])).toMatchObject({
+      ok: true, results: [{ registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/evidence changed/) }],
+    });
+    expect(await playersNamed('Papa')).toEqual([]);
+  }, 120_000);
+
+  it('checks the rule again inside each row\'s own transaction: what changed while an earlier row was written is refused', async () => {
+    const first = await registered(20, 'Quebec');
+    await drafted(20, 'Quebec', { playerId: first });
+    await drafted(21, 'Romeo');
+    await drafted(22, 'Sierra');
+    const tango = await registered(23, 'Tango');
+    await drafted(23, 'Tango', { playerId: tango });
+    await drafted(24, 'Uniform');
+    const ids = [await unresolved(20, 'Quebec'), await unresolved(21, 'Romeo'), await unresolved(22, 'Sierra'),
+      await unresolved(23, 'Tango'), await unresolved(24, 'Uniform')];
+    const [q, r, s, t, u] = ids;
+    const asked = [];
+    for (const id of ids) asked.push(await confirmation(id));
+    // While row 1 commits: a namesake of row 2 is registered, and rows 3 and 4 get an open contradiction.
+    await sql.unsafe(`CREATE FUNCTION i332_meanwhile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+      BEGIN
+        INSERT INTO players (legacy_player_id, display_name, sort_name, search_name, slug, given_name, surname)
+        SELECT min(legacy_player_id) - 1, 'Romeo ${SURNAME}', '${SURNAME}, Romeo', afldb_normalise_name('Romeo ${SURNAME}'),
+               'i332-meanwhile', 'Romeo', '${SURNAME}' FROM players WHERE surname = '${SURNAME}';
+        INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+        SELECT 'player', NULL, 'afl_api_identity_contradiction', 'warning', 'i332 fixture', jsonb_build_object('external_id', x)
+          FROM unnest(ARRAY['${s}', '${t}']) x;
+        RETURN NULL;
+      END $$`);
+    await sql.unsafe(`CREATE TRIGGER i332_meanwhile AFTER INSERT ON external_identities FOR EACH ROW
+      WHEN (NEW.external_id = '${q}') EXECUTE FUNCTION i332_meanwhile()`);
+    let done;
+    try {
+      done = await confirm(asked);
+    } finally {
+      await sql.unsafe('DROP TRIGGER i332_meanwhile ON external_identities');
+      await sql.unsafe('DROP FUNCTION i332_meanwhile()');
+    }
+    const [uniform] = await playersNamed('Uniform');
+    expect(done).toMatchObject({ ok: true, results: [
+      { providerId: q, linkedPlayerId: first, error: null },
+      { providerId: r, registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/player with this name was added/) },
+      { providerId: s, registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/evidence changed/) },
+      { providerId: t, registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/evidence changed/) },
+      { providerId: u, registeredPlayerId: uniform, linkedPlayerId: uniform, error: null },
+    ] });
+    expect(await playersNamed('Romeo')).toHaveLength(1); // the one added meanwhile, and no second
+    expect(await playersNamed('Sierra')).toEqual([]);
+    for (const id of [r, s, t]) expect(await identityOf(id)).toBeNull();
+  }, 120_000);
+
+  it('writes nothing while another job is adding a player it cannot see yet', async () => {
+    await drafted(25, 'Victor');
+    const whiskey = await registered(26, 'Whiskey');
+    await drafted(26, 'Whiskey', { playerId: whiskey });
+    const [v, w] = [await unresolved(25, 'Victor'), await unresolved(26, 'Whiskey')];
+    const asked = [await confirmation(v), await confirmation(w)];
+    const rival = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+    let done;
+    try {
+      await rival.begin(async (tx) => {
+        await seedS6Player(tx as never, refs, { key: 27, givenName: 'Victor', surname: SURNAME, stable: false }); // uncommitted
+        done = await confirm(asked);
+      });
+    } finally {
+      await rival.end({ timeout: 5 });
+    }
+    expect(done).toMatchObject({ ok: true, results: [v, w].map((providerId) => ({
+      providerId, registeredPlayerId: null, linkedPlayerId: null, error: expect.stringMatching(/changed by another job/),
+    })) });
+    for (const id of [v, w]) expect(await identityOf(id)).toBeNull();
   }, 120_000);
 
   it('refuses an empty, oversized, duplicated or unexplained submission before reading anything', async () => {

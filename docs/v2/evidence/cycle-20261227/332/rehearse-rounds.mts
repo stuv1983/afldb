@@ -41,7 +41,7 @@ const sql = postgres(importUrl, { max: 1, onnotice: () => {}, connection: { appl
 const one = async (query: Promise<Record<string, unknown>[]>) => (await query)[0];
 
 /* ---------------- preparation ---------------- */
-type Truth = { providerId: string; playerId: number; name: string; debutant: boolean; hidden: boolean };
+type Truth = { providerId: string; playerId: number; name: string; debutant: boolean; hidden: boolean; draftPersons: number[] };
 const truth = new Map<string, Truth>();
 let adminId = 0;
 
@@ -49,11 +49,12 @@ if (victimRound === undefined) await own.begin(async (tx) => {
   for (const r of await tx`
     WITH seen AS (SELECT s.player_id, min(m.season) AS first, bool_or(m.season = 2025) AS in2025, bool_or(m.season = 2026) AS in2026
                     FROM player_match_stats s JOIN matches m ON m.id = s.match_id GROUP BY 1)
-    SELECT ei.external_id, p.id, p.display_name, seen.first = 2026 AS debutant, NOT seen.in2025 AS hidden
+    SELECT ei.external_id, p.id, p.display_name, seen.first = 2026 AS debutant, NOT seen.in2025 AS hidden,
+           ARRAY(SELECT d.id::int FROM draft_persons d WHERE d.player_id = p.id) AS "draftPersons"
       FROM seen JOIN players p ON p.id = seen.player_id
       JOIN external_identities ei ON ei.player_id = p.id AND ei.source_id = (SELECT id FROM sources WHERE key = 'afl_api')
      WHERE seen.in2026`) {
-    truth.set(r.external_id, { providerId: r.external_id, playerId: r.id, name: r.display_name, debutant: r.debutant, hidden: r.hidden });
+    truth.set(r.external_id, { providerId: r.external_id, playerId: r.id, name: r.display_name, debutant: r.debutant, hidden: r.hidden, draftPersons: r.draftPersons });
   }
   const debutants = [...truth.values()].filter((t) => t.debutant).map((t) => t.playerId);
   const hidden = [...truth.values()].filter((t) => t.hidden).map((t) => t.providerId);
@@ -116,7 +117,7 @@ const kept = () => one(own`
          (SELECT count(*) FROM promotion_candidates WHERE status = 'pending')::int AS candidates,
          (SELECT count(*) FROM staging.source_records WHERE source_id = (SELECT id FROM sources WHERE key = 'afl_api'))::int AS records`);
 const NOTE = 'Rehearsal: checked against the club list and the draft record.';
-const total = { nights: 0, refused: 0, unresolved: 0, link: 0, register: 0, review: 0, submissions: 0, singleLinks: 0, singleRegistrations: 0, wrong: 0, stepsAfter: 0, stepsBefore: 0 };
+const total = { nights: 0, refused: 0, unresolved: 0, link: 0, register: 0, review: 0, submissions: 0, singleLinks: 0, singleRegistrations: 0, wrong: 0, checkedByDraftPerson: 0, stepsAfter: 0, stepsBefore: 0 };
 const reviewReasons = new Map<string, number>();
 const since = String((await one(own`SELECT now()::text AS t`)).t);
 
@@ -251,12 +252,16 @@ for (const round of rounds) {
 /* ---------------- proof ---------------- */
 for (const row of await own`
   SELECT ei.external_id, ei.player_id, p.display_name,
-         (SELECT count(DISTINCT dp.draft_person_id) FROM draft_picks dp WHERE dp.player_id = p.id)::int AS persons
+         ARRAY(SELECT DISTINCT dp.draft_person_id::int FROM draft_picks dp WHERE dp.player_id = p.id AND dp.draft_person_id IS NOT NULL) AS persons
     FROM external_identities ei JOIN players p ON p.id = ei.player_id
    WHERE ei.source_id = (SELECT id FROM sources WHERE key = 'afl_api') AND ei.external_id = ANY(${prepared.map((t) => t.providerId)})`) {
   const real = truth.get(row.external_id)!;
-  const same = real.debutant ? row.display_name.toLowerCase().replace(/[^a-z]/g, '') === real.name.toLowerCase().replace(/[^a-z]/g, '') : row.player_id === real.playerId;
-  if (!same || row.persons > 1) { total.wrong += 1; console.log(`# CHECK ${row.external_id}: debutant ${real.debutant}`); }
+  // A player registered from the list is judged by the drafted person DEV had for that provider before it was
+  // hidden, not by the name the rule itself selects on. A singly registered player has only the name to compare.
+  const persons = row.persons as number[];
+  if (real.debutant && persons.length > 0) total.checkedByDraftPerson += 1;
+  const same = real.debutant && persons.length > 0 ? persons.every((id) => real.draftPersons.includes(id)) : real.debutant ? row.display_name.toLowerCase().replace(/[^a-z]/g, '') === real.name.toLowerCase().replace(/[^a-z]/g, '') : row.player_id === real.playerId;
+  if (!same || persons.length > 1) { total.wrong += 1; console.log(`# CHECK ${row.external_id}: debutant ${real.debutant}`); }
 }
 console.log(JSON.stringify({ total, reviewReasons: Object.fromEntries([...reviewReasons].sort((a, b) => b[1] - a[1])) }, null, 1));
 console.log(JSON.stringify(await one(own`

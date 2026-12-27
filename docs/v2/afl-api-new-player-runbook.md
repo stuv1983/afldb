@@ -40,11 +40,17 @@ Rule `afl-api-debutant/1`, in `src/lib/acquisition/afl-api-debutant-rule.ts`. No
 - that player has a stable identity, no AFL API link, and a career that can include this season;
 - something besides the name ties them to the club: this season's club list, a match for the club this season or last,
   or the club's own draft selection within four years. Nothing ties them to another club this season;
-- no other available player has a very similar name, and no other unplaced player has the same name.
+- no other available player has a very similar name;
+- no other drafted person has the name: every draft record with it already belongs to that player;
+- no other unplaced player has the name, or any other name that player is known by.
+
+The rule does not use birth dates. It is checked again for each player at the moment of writing. If anything changed, that
+player is refused with a message and the others are unaffected.
 
 **Registered from** needs the same first and last conditions, and:
 
-- nobody in AFLDB, of any era, has the name, and no available player has a very similar name or the same given name at
-  that club (a changed surname);
+- nobody in AFLDB, of any era, has the name;
+- no available player has a very similar name, or the same given name or the same surname at that club;
+- no player still active with a very similar name is linked to another AFL API id;
 - exactly one drafted person has the name, nobody has decided about them, and their latest selection was by that club
   within four years.

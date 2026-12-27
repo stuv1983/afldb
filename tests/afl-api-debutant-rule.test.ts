@@ -17,7 +17,7 @@ const player = (over: Partial<DebutantPlayerFacts> = {}): DebutantPlayerFacts =>
   aflApiProviderId: null, games: 0, finalSeason: null, clubs: [{ kind: 'draft', clubId: CLUB, season: 2026 }], ...over,
 });
 const draft = (over: Partial<DebutantDraftFacts> = {}): DebutantDraftFacts => ({
-  draftPersonId: 70, nameKey: 'sam example', open: true, draftPickId: 700, clubId: CLUB, draftYear: 2026, ...over,
+  draftPersonId: 70, nameKey: 'sam example', open: true, playerId: null, draftPickId: 700, clubId: CLUB, draftYear: 2026, ...over,
 });
 const one = (p: DebutantProviderFacts, players: DebutantPlayerFacts[], drafts: DebutantDraftFacts[] = []) =>
   classifyDebutants({ providers: [p], players, drafts }).get(p.providerId)!;
@@ -89,6 +89,26 @@ describe('rule L: link to a registered player', () => {
     });
     expect([...outcomes.values()].map((o) => o.group)).toEqual(['review', 'review']);
   });
+
+  it('L8 confirms neither when two providers reach one player by its name and its alias', () => {
+    const aliased = player({ nameKeys: ['sam example', 'samuel example'] });
+    const other = provider({ providerId: 'CD_I2', nameKeys: ['samuel example'], givenKey: 'samuel' });
+    expect(one(other, [aliased]).group).toBe('link'); // either alone would qualify
+    const outcomes = classifyDebutants({ providers: [provider(), other], players: [aliased], drafts: [] });
+    expect([...outcomes.values()].map((o) => o.group)).toEqual(['review', 'review']);
+  });
+
+  it('L9 refuses while a drafted person of the name is not linked to that player', () => {
+    expect(one(provider(), [player()], [draft({ open: false, playerId: 10 })]).group).toBe('link'); // the player's own record
+    for (const person of [draft(), draft({ open: false }), draft({ open: false, playerId: 11 })]) {
+      expect(reasonsOf(one(provider(), [player()], [draft({ draftPersonId: 71, open: false, playerId: 10 }), person])))
+        .toMatch(/drafted person with this name is not linked/);
+    }
+  });
+
+  it('never links a player whose last season is unknown', () => {
+    expect(one(provider(), [player({ games: 3, finalSeason: null })]).group).toBe('review');
+  });
 });
 
 describe('rule R: register from the club\'s own draft selection', () => {
@@ -114,12 +134,36 @@ describe('rule R: register from the club\'s own draft selection', () => {
     expect(near).toMatchObject({ group: 'review', possiblePlayerIds: [10] });
   });
 
+  it.each<[string, Partial<DebutantPlayerFacts>, RegExp]>([
+    ['another given name with the same surname at the club', { givenKey: 'ted' }, /same surname/],
+    ['a near name linked to another provider', { givenKey: 'samuel', aflApiProviderId: 'CD_I9', clubs: [] }, /linked to another provider/],
+    ['a near name with games but no known last season', { givenKey: 'samuel', games: 3, finalSeason: null, clubs: [] }, /very similar name/],
+  ])('refuses %s, and shows the player', (_, over, reason) => {
+    const outcome = one(provider(), [player({ nameKeys: ['other example'], ...over })], [draft()]);
+    expect(outcome).toMatchObject({ group: 'review', possiblePlayerIds: [10] });
+    expect(reasonsOf(outcome)).toMatch(reason);
+  });
+
+  it('still registers beside a same-surname player of another club, and a linked near name long retired', () => {
+    const elsewhere = player({ nameKeys: ['ted example'], givenKey: 'ted', clubs: [{ kind: 'draft', clubId: OTHER_CLUB, season: 2026 }] });
+    const retired = player({ playerId: 11, nameKeys: ['samuel example'], givenKey: 'samuel', aflApiProviderId: 'CD_I9', games: 9, finalSeason: 2001 });
+    expect(one(provider(), [elsewhere, retired], [draft()]).group).toBe('register');
+  });
+
   it('never registers over a retired namesake', () => {
     expect(one(provider(), [player({ games: 90, finalSeason: 1961, clubs: [] })], [draft()]).group).toBe('review');
   });
 
   it('R4 registers for neither of two providers with the name', () => {
     const outcomes = classifyDebutants({ providers: [provider(), provider({ providerId: 'CD_I2' })], players: [], drafts: [draft()] });
+    expect([...outcomes.values()].map((o) => o.group)).toEqual(['review', 'review']);
+  });
+
+  it('R4 registers for neither when two providers reach one drafted person by two names', () => {
+    const both = [draft(), draft({ nameKey: 'samuel example' })];
+    const other = provider({ providerId: 'CD_I2', nameKeys: ['samuel example'], givenKey: 'samuel' });
+    expect(one(other, [], both).group).toBe('register');
+    const outcomes = classifyDebutants({ providers: [provider(), other], players: [], drafts: both });
     expect([...outcomes.values()].map((o) => o.group)).toEqual(['review', 'review']);
   });
 });

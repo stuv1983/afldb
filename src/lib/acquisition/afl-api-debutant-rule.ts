@@ -21,17 +21,21 @@
  *      match for the club this season or last, or the player's latest draft selection being the club's own
  *      within `DRAFT_EVIDENCE_SEASONS`; and nothing this season ties the player to another club;
  *   L7 no other available player could be the same person under a near name (same surname, same initial);
- *   L8 no other unresolved provider points at the same player.
+ *   L8 no other unresolved provider has the name, or any other name of that player;
+ *   L9 no other drafted person has the name: every draft person with it is already linked to that player.
  *
  * RULE R. L1 and L2, and:
  *   R1 no registered player of any era has the name;
- *   R2 no available registered player has a near name, or the same given name at the same club (a changed surname);
+ *   R2 no available registered player has a near name, the same given name at the same club (a changed surname)
+ *      or the same surname at the same club (another form of the given name); and no player still active with a
+ *      near name is linked to another provider (the source may have issued a new id);
  *   R3 exactly one draft person has the name, it is unlinked and undecided, and its latest selection is the
  *      club's own within `DRAFT_EVIDENCE_SEASONS`;
- *   R4 no other unresolved provider points at the same selection.
+ *   R4 no other unresolved provider has the name, or any other name of that drafted person.
  *
  * "Available" means: no `afl_api` identity, and no games yet or a last season within `AVAILABLE_SEASONS`.
- * It is wider than L5 on purpose: a player who missed a season still counts as a possible conflict.
+ * It is wider than L5 on purpose: a player who missed a season, or whose last season is unknown, still counts
+ * as a possible conflict.
  */
 export const DEBUTANT_RULE_VERSION = 'afl-api-debutant/1';
 
@@ -76,6 +80,8 @@ export type DebutantDraftFacts = {
   nameKey: string;
   /** Unlinked, and no recorded decision about it. */
   open: boolean;
+  /** The one player every selection of this person is linked to; null when any is not. */
+  playerId: number | null;
   /** The person's latest selection: the row a registration links. */
   draftPickId: number;
   clubId: number | null;
@@ -89,6 +95,11 @@ export type DebutantOutcome =
 
 function playedWithin(player: DebutantPlayerFacts, season: number, seasons: number): boolean {
   return player.games === 0 || (player.finalSeason !== null && player.finalSeason >= season - seasons);
+}
+
+/** Wider than `playedWithin`: games with no known last season are a possible conflict, never a reason to link. */
+function couldConflict(player: DebutantPlayerFacts, season: number): boolean {
+  return playedWithin(player, season, AVAILABLE_SEASONS) || player.finalSeason === null;
 }
 
 function draftYearCounts(draftYear: number, season: number): boolean {
@@ -129,10 +140,13 @@ function classifyOne(
 ): DebutantOutcome {
   const { season } = provider;
   const named = players.filter((p) => p.nameKeys.some((key) => provider.nameKeys.includes(key)));
-  const available = players.filter((p) => p.aflApiProviderId === null && playedWithin(p, season, AVAILABLE_SEASONS));
-  const near = available.filter((p) => !named.includes(p)
+  const possible = players.filter((p) => couldConflict(p, season));
+  const available = possible.filter((p) => p.aflApiProviderId === null);
+  const isNear = (p: DebutantPlayerFacts) => !named.includes(p)
     && p.surnameKey !== '' && p.surnameKey === provider.surnameKey
-    && p.givenKey !== '' && p.givenKey[0] === provider.givenKey[0]);
+    && p.givenKey !== '' && p.givenKey[0] === provider.givenKey[0];
+  const near = available.filter(isNear);
+  const persons = drafts.filter((d) => provider.nameKeys.includes(d.nameKey));
 
   const blockers: string[] = [];
   if (provider.adjudicatedBefore) blockers.push('This provider already has a decision in its history.');
@@ -168,18 +182,29 @@ function classifyOne(
     const because = clubEvidence(player, clubId, season);
     if (because.length === 0) reasons.push('Only the name matches; nothing else ties the registered player to this club.');
     if (near.length > 0) reasons.push('Another available player has a very similar name.');
+    if (persons.some((d) => d.playerId !== player.playerId)) {
+      reasons.push('A drafted person with this name is not linked to that player and may be someone else.');
+    }
     if (reasons.length > 0) return review(reasons, [...named, ...near]);
     return { group: 'link', playerId: player.playerId, because: ['only registered player with this name', ...because] };
   }
 
   const sameGivenAtClub = available.filter((p) => p.givenKey !== '' && p.givenKey === provider.givenKey
     && clubEvidence(p, clubId, season).length > 0);
-  const others = [...near, ...sameGivenAtClub];
-  const persons = drafts.filter((d) => provider.nameKeys.includes(d.nameKey));
+  const sameSurnameAtClub = available.filter((p) => !near.includes(p)
+    && p.surnameKey !== '' && p.surnameKey === provider.surnameKey && clubEvidence(p, clubId, season).length > 0);
+  const nearLinked = possible.filter((p) => p.aflApiProviderId !== null && isNear(p));
+  const others = [...near, ...sameGivenAtClub, ...sameSurnameAtClub, ...nearLinked];
   const reasons = ['No registered player has this name.'];
   if (near.length > 0) reasons.push('An available player has a very similar name.');
   if (sameGivenAtClub.length > 0) {
     reasons.push('An available player at this club has the same given name, so the surname may have changed.');
+  }
+  if (sameSurnameAtClub.length > 0) {
+    reasons.push('An available player at this club has the same surname, so the given name may be another form.');
+  }
+  if (nearLinked.length > 0) {
+    reasons.push('A player with a very similar name is linked to another provider, and the source may have issued a new one.');
   }
   const [person] = persons;
   if (persons.length === 0) reasons.push('No draft selection has this name.');
@@ -205,17 +230,19 @@ export function classifyDebutants(input: {
   const outcomes = new Map(input.providers.map((provider) =>
     [provider.providerId, classifyOne(provider, input.players, input.drafts)] as const));
 
-  // L8 / R4: a target named by two unresolved providers is confirmed for neither. Every provider whose
-  // name could reach the target counts, whether or not its own outcome was a ready one.
+  // L8 / R4: a target two unresolved providers could mean is confirmed for neither. Rivals are found by the
+  // target's names (aliases included) as well as the provider's own, whether or not they were ready themselves.
   for (const [providerId, outcome] of outcomes) {
     if (outcome.group === 'review') continue;
     const own = input.providers.find((p) => p.providerId === providerId)!;
-    const rivals = input.providers.filter((p) => p.providerId !== providerId
-      && p.nameKeys.some((key) => own.nameKeys.includes(key)));
+    const names = new Set([...own.nameKeys, ...(outcome.group === 'link'
+      ? input.players.filter((p) => p.playerId === outcome.playerId).flatMap((p) => p.nameKeys)
+      : input.drafts.filter((d) => d.draftPickId === outcome.draftPickId).map((d) => d.nameKey))]);
+    const rivals = input.providers.filter((p) => p.providerId !== providerId && p.nameKeys.some((key) => names.has(key)));
     if (rivals.length === 0) continue;
     outcomes.set(providerId, {
       group: 'review',
-      reasons: [`Another unresolved provider has the same name (${rivals.map((r) => r.providerId).join(', ')}).`],
+      reasons: [`Another unresolved provider could be the same person (${rivals.map((r) => r.providerId).join(', ')}).`],
       possiblePlayerIds: outcome.group === 'link' ? [outcome.playerId] : [],
     });
   }
