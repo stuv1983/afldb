@@ -2303,12 +2303,17 @@ describe.skipIf(!canRunGuard)(`DraftGuru reload guard, AFLDB-ISSUE-348 (afldb_te
   afterAll(async () => {
     try {
       await cleanup();
-      await sql`DELETE FROM import_batches WHERE id > ${batchFloor}::bigint AND tool = 'import_draftguru.py'`;
+      // Each deleted batch is checked against every table that names one (no index on that column), which can pass the
+      // client's statement timeout on a loaded host.
+      await sql.begin(async (tx) => {
+        await tx.unsafe('SET LOCAL statement_timeout = 0');
+        await tx`DELETE FROM import_batches WHERE id > ${batchFloor}::bigint AND tool = 'import_draftguru.py'`;
+      });
       if (workDir) rmSync(workDir, { recursive: true, force: true });
     } finally {
       await unlockDraftTables();
     }
-  }, 120_000);
+  }, 600_000);
 
   it('an identity reload that carries the audited pick (NULL pick_number) unchanged is not refused',
     async () => {
