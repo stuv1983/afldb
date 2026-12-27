@@ -187,14 +187,13 @@ test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, as
   await expect(notice).toBeVisible();
   await expect(notice).toContainText('provisional');
   // No premier may be claimed while the season is still being played.
-  // Club Archive prints no such line at all until there is a premier, so this counts lines rather than reads one.
-  await expect(site.intro.filter({ hasText: 'Premiers:' })).toHaveCount(0);
+  await expect(site.seasonIntro).not.toContainText('Premiers:');
 
   // That negative means something only if the label exists: the latest complete season (from the database) names
   // its premier in the same subtitle. Without this, a renamed label (or an opened season with no matches, as 2027
   // is on the seeded base) would let the check above pass vacuously.
   await page.goto(`/seasons/${completeSeason()}`);
-  await expect(site.intro).toContainText('Premiers:');
+  await expect(site.seasonIntro).toContainText('Premiers:');
 });
 
 test('a pending Brownlow reads by season state, never as zero or as an award claim', { tag: TAGS.seededOnly }, async ({ page, site, isMobile }) => {
@@ -216,9 +215,8 @@ test('a pending Brownlow reads by season state, never as zero or as an award cla
   await expect(option).toBeVisible({ timeout: 10_000 });
   await option.click();
   await expect(page).toHaveURL(/\/players\/max-gawn-\d+$/, { timeout: CLIENT_NAVIGATION_MS });
-  const seasonTable = page.getByRole('table', { name: /not recorded in that era/ });
-  const row2026 = seasonTable.locator('tr').filter({ hasText: '2026' }).first();
-  await expect(row2026.locator('td').getByTitle(note, { exact: true }).or(row2026.locator(`td[title="${note}"]`))).toHaveText(label);
+  const row2026 = site.playerSeasons.locator('tr').filter({ hasText: '2026' }).first();
+  await expect(row2026.getByTitle(note, { exact: true })).toHaveText(label);
   await expect(row2026).not.toContainText(/Not yet awarded|Results not loaded|been awarded/);
 });
 

@@ -74,6 +74,8 @@ type DesignFacts = {
   resultNote: string;
   /** The panel shown instead of an empty table. */
   emptyPanel: string;
+  /** The line under a season's h1 that names its premiers, where that is not `intro`. */
+  seasonIntro?: string;
   /** One figure of a player's career strip, its value and its note. */
   figure: string;
   figureValue: string;
@@ -163,6 +165,7 @@ const DESIGNS: Record<SiteDesign, DesignFacts> = {
     aflHome: 'AFL',
     sectionLabels: { Players: 'People', Venues: 'Grounds', Draft: 'Drafts' },
     intro: 'header .ds-ca-lede',
+    seasonIntro: 'header .ds-ca-lede-small',
     notice: '.ds-ca-notice',
     resultNote: '#results .ds-ca-lede-small.ds-ca-line',
     emptyPanel: '.ds-ca-empty',
@@ -192,8 +195,16 @@ export class SiteView {
 
   get main(): Locator { return this.page.locator('#main'); }
   get intro(): Locator { return this.page.locator(this.facts.intro); }
+  get seasonIntro(): Locator { return this.page.locator(this.facts.seasonIntro ?? this.facts.intro); }
   get notice(): Locator { return this.page.locator(this.facts.notice); }
   get resultNote(): Locator { return this.page.locator(this.facts.resultNote); }
+
+  /** A player's season-by-season table: Classic names it in its caption, the other designs by its table id. */
+  get playerSeasons(): Locator {
+    return this.isClassic
+      ? this.page.getByRole('table', { name: /not recorded in that era/ })
+      : this.page.locator('[data-ds-table="seasons"] table');
+  }
 
   /** The empty-state panel headed `title`. */
   emptyPanel(title: string): Locator {
