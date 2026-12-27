@@ -116,7 +116,13 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['postgres', 'nodemailer'],
 
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    // The last match wins. A page's own `referrer` metadata is read too late for the fonts, styles and scripts requested first.
+    const originOnly = [{ key: 'Referrer-Policy', value: 'strict-origin' }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/admin/invite/:path*', headers: originOnly },
+      { source: '/beta/verify', headers: originOnly },
+    ];
   },
 
   /**

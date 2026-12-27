@@ -305,6 +305,28 @@ which is how anyone notices a reset that was issued and never used.
 Audited as `admin.password_reset`, `admin.password_changed` and
 `admin.password_change_failed`.
 
+### Moving an administrator to a new address
+
+An account's address cannot be edited, on purpose: portable records (manual registrations, identity decisions) name their author by address,
+and a rebuild re-creates a disabled account for an address it no longer finds. So a move is **a second account, then a deactivation**, with
+the screens above. The old account keeps its id, its edits and its audit history, and can be reactivated. Needs a super admin session.
+
+1. **Check who you are.** On `/admin/admins`, confirm which account is yours and that another active super admin exists or will (the new account).
+2. **Invite the new address** with the same role (and delegation). Open the link yourself at once, in a private window: choose a new password
+   and enrol a new authenticator entry. A used link is dead.
+3. **Sign in with the new account in the private window**, open `/admin/admins`, and keep the old session open until this works. Until step 4
+   both accounts work, so nothing can be locked out.
+4. **From the new account, deactivate the old one.** It asks for the old address and a reason; write "moved to account <new id>". This signs
+   the old account out everywhere. Do not demote it: a replay expects the role it had. (Its browser may still pass the beta gate for up to 12 hours; `/admin` is closed at once.)
+5. **Check:** the old address can no longer sign in; the audit page shows `admin.invited`, `admin.invite_accepted`, `admin.deactivated`.
+
+**Rollback:** from the new account, reactivate the old one (its password and authenticator still work), sign in with it, and deactivate the new
+one. **Recovery if neither works:** `tools/admin/create-admin.ts` from the server shell (above); it writes no audit row, so note the use.
+
+Do each environment separately: accounts are not shared. Afterwards use the new address wherever a tool asks for `--actor-email`, and never
+in a commit, an evidence file or a screenshot: `npm run evidence:check` refuses it in text, not in an image. Rehearsed with synthetic accounts:
+`docs/v2/evidence/cycle-20261227/430/README.md`.
+
 ### Getting around the admin area
 
 Navigation is a sidebar (`src/app/admin/AdminNav.tsx`), grouped Overview /

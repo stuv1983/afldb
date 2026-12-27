@@ -1,0 +1,40 @@
+claude/on-414 2aa0635e18b8a87fc93ce7ead2e220ccf2242cb0
+  -> claude/c1227-remade-on-414 2d686da8f24cd87c8ef4a21ec3cae81d85d2f5a6
+     commits identical apart from the address: 5 of 5
+     tip tree: EQUAL
+     git diff: empty
+     refused identities: 5 before, 0 after
+     source unmoved: yes
+     migrations: none
+claude/c24-426 bf3d09efb2f303425b39af03531cf15a3e7e0988
+  -> claude/c1227-remade-c24-426 dadd689a6d8b693ce94ba1a8d042b682b52d6668
+     commits identical apart from the address: 4 of 4
+     tip tree: EQUAL
+     git diff: empty
+     refused identities: 4 before, 0 after
+     source unmoved: yes
+     migrations: none
+claude/c24-425 f8290d193b694eac3b8a1a49e0194ebc7395b045
+  -> claude/c1227-remade-c24-425-local-only 2d2b69f471a83ca7ae8d184a9df2122c64ceb80f
+     commits identical apart from the address: 11 of 11
+     tip tree: EQUAL
+     git diff: empty
+     refused identities: 11 before, 0 after
+     source unmoved: yes
+     migrations: 121_narrow_app_read_curator_decisions.sql
+claude/c24-426-schema f90f591cc3d1b69903209416baeaf4850833045f
+  -> claude/c1227-remade-c24-426-schema-local-only 6fc88b555a4569ffc0a8d0cdc1dfc22e8e40508d
+     commits identical apart from the address: 12 of 12
+     tip tree: EQUAL
+     git diff: empty
+     refused identities: 12 before, 0 after
+     source unmoved: yes
+     migrations: 122_data_issue_adjudications_internal_dob.sql
+claude/enh-season-rounds-player-h2h-20261116 2d83738d83b53883b5543762755b8d3f3616050f
+  -> claude/c1227-remade-enh-season-rounds-player-h2h b975ad485af2dfcf3cf05292d223a64c37b9bcf1
+     commits identical apart from the address: 11 of 11
+     tip tree: EQUAL
+     git diff: empty
+     refused identities: 11 before, 0 after
+     source unmoved: yes
+     migrations: none

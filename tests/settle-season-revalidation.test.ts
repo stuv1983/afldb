@@ -1289,6 +1289,17 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     ]);
   });
 
+  it('the prepared production patch only adds log rules that deploy/Caddyfile.production has', () => {
+    const lines = read('deploy/host-policy/prod-caddy-log-filter.patch').split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
+    const snippet = read('deploy/Caddyfile.production').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0];
+    const hunks = lines.join('\n').split(/^@@.*@@$/m).slice(1);
+    expect(hunks).toHaveLength(2);
+    // Each hunk, applied, is a piece of the repository's own filter; nothing is removed.
+    for (const hunk of hunks) expect(snippet).toContain(hunk.replace(/^\n/, '').trimEnd().split('\n').map((l) => l.slice(1)).join('\n'));
+    expect(lines.filter((l) => l.startsWith('-'))).toEqual([]);
+    expect(lines.filter((l) => l.startsWith('+')).join('\n')).toMatch(/Next-Router-State-Tree delete[\s\S]*Next-Url delete[\s\S]*X-Action-Redirect/);
+  });
+
   // AFLDB-ISSUE-357 O-1. Behaviour is proven against a real Caddy (2.11.4 and 2.11.9) in
   // docs/v2/evidence/remediation-20261114/run2/caddy357/; this keeps the source from regressing.
   describe('path-shape deny keeps non-canonical ISR paths out of Next (AFLDB-ISSUE-357)', () => {

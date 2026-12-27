@@ -163,7 +163,8 @@ afterwards (with the redaction's owner approval as the reference) so stale pins 
 
 ## Hooks (optional)
 
-`.githooks/pre-commit` refuses a personal commit identity, then runs the staged check, and `.githooks/commit-msg` checks the message. Enable them with
+`.githooks/pre-commit` refuses a personal commit identity, then runs the staged check, and `.githooks/commit-msg` checks the message.
+`.githooks/pre-merge-commit` and `.githooks/pre-push` run the identity check only ([WORKFLOW.md](WORKFLOW.md#commit-identity)). Enable them with
 
 ```bash
 npm run hooks:install        # git config core.hooksPath .githooks   (repository config, never global)

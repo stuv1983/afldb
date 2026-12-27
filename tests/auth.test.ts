@@ -154,6 +154,7 @@ import type postgres from 'postgres';
 
 import { createInvite } from '@/app/admin/admins/invite-actions';
 import { beginEnrolment, confirmEnrolment } from '@/app/admin/invite/[token]/actions';
+import { metadata as invitePageMetadata } from '@/app/admin/invite/[token]/page';
 import {
   INVITE_REDEMPTION_STATEMENT_TIMEOUT_MS,
   type InviteRedemptionRefusal,
@@ -2659,5 +2660,18 @@ describe('the beta gate holds admin claims to the beta epoch (AFLDB-ISSUE-362 SE
     const written = requestCookie.written.find((c) => c.name === 'afldb_admin');
     const claim = await verifyClaim(written!.value, SECRET, { kind: 'admin' });
     expect(claim?.epoch).toBe(1);
+  });
+});
+
+describe('the invite page sends its address nowhere (AFLDB-ISSUE-430)', () => {
+  // 'no-referrer' would make an unscripted form post say `Origin: null`, which Next refuses for a server action.
+  it('puts only the origin in a referrer, in the page and in the response header, as the e-mailed sign-in page does', async () => {
+    const { metadata: verifyPageMetadata } = await import('../src/app/beta/verify/page');
+    const { default: config } = await import('../next.config');
+    expect([invitePageMetadata.referrer, verifyPageMetadata.referrer]).toEqual(['strict-origin', 'strict-origin']);
+    const rules = await config('phase-development-server').headers!();
+    expect(rules[0].source).toBe('/:path*');
+    expect(rules.slice(1)).toEqual(['/admin/invite/:path*', '/beta/verify'].map((source) => (
+      { source, headers: [{ key: 'Referrer-Policy', value: 'strict-origin' }] })));
   });
 });
