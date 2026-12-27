@@ -1737,9 +1737,9 @@ describe('a fault of one game holds one fixture, not the season (AFLDB-ISSUE-433
       const settled = await rows();
       // Every game still to be played is malformed: an error, not a settled season with games held back.
       for (const mode of ['--validate-only', '--dry-run', '--apply']) {
-        const none = await run('exit-all-malformed', records().map((r) => (r.providerId === GF ? r : { ...r, utcStartTime: null })), mode);
+        const none = await run('exit-all-malformed', records().map((r) => ({ ...r, utcStartTime: null })), mode);
         expect(none.status, none.text).toBe(1);
-        expect(none.text).toMatch(/mass_unknown_values: 2 of the 2 games still to be played .*malformed record: 2/);
+        expect(none.text).toMatch(/mass_unknown_values: 3 of the 3 games still to be played .*malformed record: 3/);
         expect(await rows()).toEqual(settled);
       }
       const refused = await run('exit-refused', mixed((r) => ({ ...r, away: r.home })), '--apply');
