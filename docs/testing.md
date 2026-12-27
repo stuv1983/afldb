@@ -511,7 +511,7 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 25 skips:**
+**DB-free (`npm run test:unit`), 26 skips** (27 without the ladder witness of section 3: `fitzroy-acquisition` skips its section 8 then)**:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|
@@ -519,6 +519,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -667,3 +668,17 @@ python3 tests/archive/pg_harness.py                 # real pg_dump and restores,
 python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
+
+## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
+
+`tests/archive-workstation.test.ts` checks the texts everywhere and, **on Windows only**, runs `harness.ps1` in Windows PowerShell 5.1; on Linux those cases
+are skipped, so a green Linux run says nothing about them. The harness replaces the server and both alarm routes; each title says
+what is real and what is simulated. After a change to `tools/maintenance/archive-workstation/` run by hand on Windows:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\harness.ps1     # about half a minute
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\mutants.ps1     # removes each protection in turn; some minutes
+```
+
+`loopback-server.sh` (Linux, an sshd of its own on 127.0.0.1 with throw-away keys and the archive tool's own export code) and `loopback.ps1` (Windows,
+the built-in OpenSSH through `ssh -L`) test the real transfer. Never run `-Mode Fetch` of the program itself in a test: it sends real alarms.
