@@ -46,13 +46,17 @@ side on a confirmed game. AFLDB cannot then tell which stored game to protect, o
 **One limit is new and stricter.** When every game still to be played is malformed, however few, the settle is refused with exit 1
 (`mass_unknown_values`). Before, fewer than 10 such games would have ended as settled with exit 3.
 
-**Held by the code, but not named in the confirmation.** New on this branch:
+**Three more cases, confirmed the same day.** The first question did not name them, so the coordinator listed them and asked again:
 
 1. a time zone or start that is present but unusable: not a real zone, not in the provider's format, or not a real date;
 2. the declared "To Be Confirmed" venue id under another name;
 3. an unknown venue together with one of the faults above.
 
-Already held by the record of 26 December: an unknown venue id, an unknown or unacknowledged status, and an acknowledged status on a game with an undecided side.
+The owner answered, 27 December 2026 (relayed by the coordinator):
+
+> yes, hold back only the affected game in those too
+
+Held before, by the reviewed record of 26 December, and described to the owner as unchanged: an unknown venue id, an unknown or unacknowledged status, and an acknowledged status on a game with an undecided side.
 
 **First load of a season.** The window tool `afl-api-fixture-window.ts` stops at any non-zero exit, so there one held game still stops the
 whole first load. Only the regular settle keeps the other games moving.

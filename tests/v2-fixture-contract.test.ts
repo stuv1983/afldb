@@ -612,7 +612,10 @@ describe('a fault of one game alone is isolated, never mapped or repaired (AFLDB
     ['an unknown status and an unknown venue', unknownVenue((r) => { r.status = 'TIME_TBC'; }), ['status_unknown', 'venue_unresolved'], /"TIME_TBC".*"CD_V9999"/],
   ])('%s holds that one game and names every fault', (_, record, codes, why) => {
     // With one good game beside it: a feed with nothing usable left is an error (the mass_unknown_values test).
-    const good = mutated(scheduled, (r) => { r.providerId = 'CD_M20269990001'; });
+    const good = mutated(scheduled, (r) => {
+      r.providerId = 'CD_M20269990001';
+      r.utcStartTime = '2026-05-14T09:30:00.000+0000'; // another date: the same clubs on one date are a collision
+    });
     const stage = stageAflApiFixtureFeed([record, good], ctx, { season: 2026 });
     expect([stage.scheduled.map((p) => p.identity.sourceRecordId), stage.transitions]).toEqual([['CD_M20269990001'], []]);
     expect(feedRefusals(stage, undefined)).toEqual([]);
