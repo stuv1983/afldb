@@ -1,0 +1,10 @@
+# bash devro.sh dev367.sql, shared DEV, read only, as the application role. Copied from the session's tool output; exit status not recorded.
+2026-12-26T20:50:13.325Z
+┌─────────┬──────────┬──────────────────┬─────────┬──────┬──────┬────────────┐
+│ (index) │ accepted │ match_votes      │ seasons │ min  │ max  │ voted_rows │
+├─────────┼──────────┼──────────────────┼─────────┼──────┼──────┼────────────┤
+│ 0       │ false    │ 'not_applicable' │ '31'    │ 1897 │ 1945 │ '0'        │
+│ 1       │ true     │ 'complete'       │ '43'    │ 1984 │ 2026 │ '22860'    │
+│ 2       │ true     │ 'partial'        │ '4'     │ 1931 │ 1934 │ '1247'     │
+│ 3       │ true     │ 'not_collected'  │ '52'    │ 1924 │ 1983 │ '0'        │
+└─────────┴──────────┴──────────────────┴─────────┴──────┴──────┴────────────┘

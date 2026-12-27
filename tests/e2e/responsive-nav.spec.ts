@@ -1,5 +1,6 @@
-import { expect, test, type Page } from './support/test';
+import { expect, test } from './support/test';
 
+import type { SiteView } from './support/design';
 import { player } from './support/fixtures';
 import { TAGS } from './support/lane';
 
@@ -17,6 +18,12 @@ import { TAGS } from './support/lane';
  * Expectations are derived from what the wide layout actually renders, not
  * from a copied list, so a destination added to the masthead in future
  * fails here until it is reachable on a phone too.
+ *
+ * The contract holds in every site design; how each one presents it differs
+ * (support/design.ts): Classic has a masthead, a phone bar and a "More" sheet;
+ * Stats Desk a section rail, a phone bar and a "More" panel; Footy Record a
+ * section bar and one phone "Menu"; Club Archive an archive nav and one phone
+ * "Menu". "The sheet" below is whichever of those lists every section.
  */
 
 const PHONE = { width: 375, height: 667 };
@@ -30,24 +37,24 @@ function norm(labels: string[]): string[] {
   return labels.map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
 
-async function mastheadLabels(page: Page): Promise<string[]> {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  const nav = page.getByRole('navigation', { name: 'Primary' });
-  await expect(nav.getByRole('link').first()).toBeVisible();
+async function mastheadLabels(site: SiteView): Promise<string[]> {
+  await site.page.setViewportSize({ width: 1280, height: 800 });
+  await site.page.goto('/');
+  const nav = await site.revealWideNav();
+  await expect(nav.getByRole('link').last()).toBeVisible();
   return norm(await nav.getByRole('link').allInnerTexts());
 }
 
-async function openMoreSheet(page: Page) {
-  const more = page.getByRole('button', { name: 'More' });
-  await expect(more).toBeVisible();
-  await more.click();
-  return page.getByRole('dialog', { name: 'All sections' });
+async function openMoreSheet(site: SiteView) {
+  await expect(site.menuButton).toBeVisible();
+  const sheet = await site.openMenu();
+  await expect(sheet).toBeVisible();
+  return sheet;
 }
 
 test.describe('primary navigation is the same set on phone and desktop', () => {
-  test('every masthead destination is reachable from the phone "More" sheet', async ({ page }) => {
-    const wide = await mastheadLabels(page);
+  test('every masthead destination is reachable from the phone "More" sheet', async ({ page, site }) => {
+    const wide = await mastheadLabels(site);
     expect(wide).toContain('clubs');
     expect(wide.length).toBeGreaterThanOrEqual(9);
 
@@ -55,10 +62,10 @@ test.describe('primary navigation is the same set on phone and desktop', () => {
     await page.goto('/');
 
     // The masthead nav must not be reachable on a phone...
-    await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden();
+    await expect(site.wideNav).toBeHidden();
 
     // ...its destinations are, via the sheet.
-    const sheet = await openMoreSheet(page);
+    const sheet = await openMoreSheet(site);
     const sheetLabels = norm(await sheet.getByRole('link').allInnerTexts());
 
     for (const label of wide) {
@@ -66,55 +73,70 @@ test.describe('primary navigation is the same set on phone and desktop', () => {
     }
   });
 
-  test('the quick bar plus the sheet cover every destination, Clubs included', async ({ page }) => {
+  test('the quick bar plus the sheet cover every destination, Clubs included', async ({ page, site }) => {
     await page.setViewportSize(PHONE);
     await page.goto('/');
 
     const quickBar = page.getByRole('navigation', { name: 'Sections' });
-    expect(norm(await quickBar.getByRole('link').allInnerTexts()))
-      .toEqual(['home', 'players', 'clubs', 'seasons']);
+    if (site.facts.quickBar === null) {
+      // Footy Record and Club Archive have no quick bar: one Menu button opens every section in the design's own
+      // order, so the list alone must cover what the bar and the sheet cover together elsewhere, Clubs included.
+      await expect(quickBar).toHaveCount(0);
+      const sections = (await openMoreSheet(site)).locator('[data-ds-nav="primary"]');
+      expect(norm(await sections.getByRole('link').allInnerTexts())).toEqual(norm(site.facts.wideLabels));
+      await sections.getByRole('link', { name: site.label('Clubs'), exact: true }).click();
+      await expect(page).toHaveURL(/\/clubs$/);
+      return;
+    }
+    expect(norm(await quickBar.getByRole('link').allInnerTexts())).toEqual(norm(site.facts.quickBar));
 
     // Clubs has a one-tap slot now; following it lands on the index.
     await quickBar.getByRole('link', { name: 'Clubs' }).click();
     await expect(page).toHaveURL(/\/clubs$/);
   });
 
-  test('the desktop masthead still carries the full set on one screen', async ({ page }) => {
+  test('the desktop masthead still carries the full set on one screen', async ({ page, site }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/players');
-    const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const label of ['Players', 'Clubs', 'Seasons', 'Venues', 'Records', 'Coaches', 'Awards', 'Draft', 'AFLW']) {
+    const nav = await site.revealWideNav();
+    for (const label of site.facts.wideLabels) {
       await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible();
     }
+    // The nine sections in every design, under the design's own words and in its own order, and nothing else.
+    for (const section of ['Players', 'Clubs', 'Seasons', 'Venues', 'Records', 'Coaches', 'Awards', 'Draft', 'AFLW'] as const) {
+      expect(site.facts.wideLabels).toContain(site.label(section));
+    }
+    expect(norm(await nav.getByRole('link').allInnerTexts())).toEqual(norm(site.facts.wideLabels));
     // Match Search and Brownlow are deliberately NOT top-level items
     // (AFLDB-ISSUE-172): Match Search overlaps the Players filter set, and
     // Brownlow is reachable from Awards instead. Both routes stay live.
     await expect(nav.getByRole('link', { name: 'Match Search', exact: true })).toHaveCount(0);
     await expect(nav.getByRole('link', { name: 'Brownlow', exact: true })).toHaveCount(0);
-    // No bottom bar on the desktop layout.
+    // No bottom bar, and no phone menu button, on the desktop layout.
     await expect(page.getByRole('navigation', { name: 'Sections' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
   });
 
-  test('under /aflw the sheet carries the AFLW set, not the AFL one', async ({ page }) => {
+  test('under /aflw the sheet carries the AFLW set, not the AFL one', async ({ page, site }) => {
     await page.setViewportSize(PHONE);
     await page.goto('/aflw');
-    const sheet = await openMoreSheet(page);
+    const sheet = await openMoreSheet(site);
     const labels = norm(await sheet.getByRole('link').allInnerTexts());
     expect(labels).toContain('venues');
     expect(labels).toContain('match search');
-    expect(labels).toContain('afl');
+    expect(labels).toContain(site.facts.aflHome.toLowerCase());
     expect(labels).not.toContain('brownlow');
   });
 });
 
 test.describe('the "More" sheet behaves as a dialog', () => {
-  test('opens, traps nothing, closes on Escape, backdrop and link', async ({ page }) => {
+  test('opens, traps nothing, closes on Escape, backdrop and link', async ({ page, site }) => {
     await page.setViewportSize(PHONE);
     await page.goto('/');
-    const more = page.getByRole('button', { name: 'More' });
+    const more = site.menuButton;
 
     await more.click();
-    const sheet = page.getByRole('dialog', { name: 'All sections' });
+    const sheet = site.menuPanel;
     await expect(sheet).toBeVisible();
     await expect(more).toHaveAttribute('aria-expanded', 'true');
 
@@ -127,7 +149,7 @@ test.describe('the "More" sheet behaves as a dialog', () => {
     // Backdrop click closes.
     await more.click();
     await expect(sheet).toBeVisible();
-    await page.mouse.click(5, 5); // top-left: backdrop, well clear of the panel
+    await page.mouse.click(5, 5); // top-left: backdrop (or the page outside the panel), well clear of the panel
     await expect(sheet).toBeHidden();
 
     // A link inside navigates and the sheet is gone on the next page.
@@ -136,13 +158,13 @@ test.describe('the "More" sheet behaves as a dialog', () => {
     await more.click();
     await sheet.getByRole('link', { name: 'Awards', exact: true }).click();
     await expect(page).toHaveURL(/\/awards$/);
-    await expect(page.getByRole('dialog', { name: 'All sections' })).toBeHidden();
+    await expect(sheet).toBeHidden();
   });
 
-  test('the sheet scrolls when it is taller than the screen', async ({ page }) => {
+  test('the sheet scrolls when it is taller than the screen', async ({ page, site }) => {
     await page.setViewportSize({ width: 320, height: 480 }); // deliberately short
     await page.goto('/');
-    const sheet = await openMoreSheet(page);
+    const sheet = await openMoreSheet(site);
     const last = sheet.getByRole('link').last();
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
@@ -184,12 +206,12 @@ test.describe('representative pages stay inside the viewport on a phone', () => 
 });
 
 test.describe('data and controls stay reachable on a phone', () => {
-  test('a wide table scrolls inside its own region, not the page', async ({ page }) => {
+  test('a wide table scrolls inside its own region, not the page', async ({ page, site }) => {
     await page.setViewportSize(SMALL_PHONE);
     await page.goto('/players', { waitUntil: 'networkidle' });
 
-    const state = await page.evaluate(() => {
-      const wrap = document.querySelector('.table-wrap') as HTMLElement | null;
+    const state = await page.evaluate((region) => {
+      const wrap = document.querySelector(region) as HTMLElement | null;
       if (!wrap) return null;
       const de = document.documentElement;
       wrap.scrollLeft = wrap.scrollWidth; // drive it to the far end
@@ -198,7 +220,7 @@ test.describe('data and controls stay reachable on a phone', () => {
         landedRight: wrap.scrollLeft > 0,
         pageStill: de.scrollWidth - de.clientWidth,
       };
-    });
+    }, site.facts.playersTable);
     expect(state).not.toBeNull();
     expect(state!.regionScrolls, 'the players table region does not scroll').toBe(true);
     expect(state!.landedRight, 'scrolling the region had no effect').toBe(true);

@@ -659,7 +659,7 @@ describe.skipIf(!canRun)(
                (SELECT count(*)::int FROM players) AS players`;
       const issueRows = () => sql<{ id: string; open: boolean; resolution: string | null; resolvedAt: string | null; details: Record<string, unknown> }[]>`
         SELECT id::text AS id, resolved_at IS NULL AS open, resolution, resolved_at::text AS "resolvedAt", details
-          FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+          FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY data_issues.id`;
       const [before] = await identity();
       // The person may already carry resolved rows from earlier cases in this file; they are history and must not move.
       const prior = await issueRows();
@@ -696,7 +696,7 @@ describe.skipIf(!canRun)(
         // writer's stable issue key and the accepted figure, attributed to the administrator.
         const ledger = () => sql<{ id: string; decision: string; reason: string; adminUserId: number; evidence: unknown; supersedesId: string | null }[]>`
           SELECT id::text AS id, decision, reason, admin_user_id AS "adminUserId", evidence, supersedes_id::text AS "supersedesId"
-            FROM data_issue_adjudications WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY id`;
+            FROM data_issue_adjudications WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY data_issue_adjudications.id`;
         expect(await ledger()).toEqual([{ id: adjudicationId, decision: 'accepted', reason, adminUserId: admin.id,
           evidence: { reported_games: person.games }, supersedesId: null }]);
         expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('already resolved') });
@@ -749,7 +749,7 @@ describe.skipIf(!canRun)(
             const [result] = await tx.unsafe(writer);
             const rows = await tx<{ open: boolean; resolution: string | null }[]>`
               SELECT resolved_at IS NULL AS open, resolution FROM data_issues
-               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY data_issues.id`;
             changed = { run: result, rows };
             throw new Rollback('always rolled back');
           });
@@ -775,7 +775,7 @@ describe.skipIf(!canRun)(
             await tx.unsafe('SET LOCAL statement_timeout = 0');
             const rowsNow = () => tx<{ open: boolean; resolution: string | null; acceptance: Record<string, unknown> | null }[]>`
               SELECT resolved_at IS NULL AS open, resolution, details -> 'acceptance' AS acceptance FROM data_issues
-               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY data_issues.id`;
             const audit = async () => (await tx<{ n: number }[]>`
               SELECT (SELECT count(*) FROM auth_audit_log)::int + (SELECT count(*) FROM data_edits)::int
                      + (SELECT count(*) FROM data_issue_adjudications)::int AS n`)[0].n;
@@ -854,10 +854,10 @@ describe.skipIf(!canRun)(
               issueType: 'unlinked_player_with_games', issueId: person.issueId, reason: reopenReason, adminUserId: admin.id });
             const rows = await tx<{ open: boolean; resolution: string | null; reopened: unknown }[]>`
               SELECT resolved_at IS NULL AS open, resolution, details -> 'reopened' AS reopened FROM data_issues
-               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY data_issues.id`;
             const ledgerRows = await tx<{ decision: string; supersedesId: string | null }[]>`
               SELECT decision, supersedes_id::text AS "supersedesId" FROM data_issue_adjudications
-               WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY id`;
+               WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY data_issue_adjudications.id`;
             // The real writer takes the reopened row over unchanged: no duplicate, no needless refresh.
             const [writerRun] = await tx.unsafe(writer);
             const outcome = await replayFor(tx);
@@ -907,7 +907,7 @@ describe.skipIf(!canRun)(
             const outcome = await replayFor(tx);
             const rows = await tx<{ open: boolean; resolution: string | null }[]>`
               SELECT resolved_at IS NULL AS open, resolution FROM data_issues
-               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY data_issues.id`;
             race = { outcome, rows };
             throw new Rollback('always rolled back');
           }).catch((error) => { if (!(error instanceof Rollback)) throw error; });

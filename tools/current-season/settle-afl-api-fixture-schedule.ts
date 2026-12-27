@@ -28,7 +28,8 @@
  * season's fixture diagnostics in Admin). A held row returns 3 on every run until it is resolved; its line says whether
  * the hold is new since the last recorded settle. `--dry-run` returns
  * the same status and prints the same lines as `--apply`. `--validate-only` returns 1 when the snapshot alone would refuse
- * the season, and 3 when it holds a game with an unknown venue or status; stored fixtures can add more.
+ * the season (a snapshot dated in the future included), and 3 when a settle would hold back a game for its own record;
+ * stored fixtures can add more.
  *
  * NOT `settle-afl-api-fixtures.ts`: that tool records match-identity evidence for the Brownlow vote settle, and it never
  * reads or writes `fixtures`.
@@ -36,8 +37,9 @@
  * `--acknowledge-unobserved-status` is a per-run operator statement that the named provider
  * strings, never observed before, mean what the lifecycle maps them to. Without it each such game is
  * held back (D-229-3: nothing maps automatically to cancelled). So is a game with any other unknown
- * status, or with a provider venue that AFLDB does not map; the rest of the season settles
- * (AFLDB-ISSUE-433 L-14). Too many such games refuse the season (`mass_unknown_values`).
+ * status, with a provider venue that AFLDB does not map or that is still "To Be Confirmed" on a confirmed game, or with a
+ * missing or unusable venue, time zone, start or score; the rest of the season settles (AFLDB-ISSUE-433). Too many such
+ * games refuse the season (`mass_unknown_values`).
  *
  * The two `--acknowledge-mass-` flags let one run past the refusal of that name (AFLDB-ISSUE-433). The refusal prints the
  * exact value: the number it found, and the first 12 digits of the manifest sha256. Any other number or feed refuses.
@@ -68,6 +70,8 @@ import {
   feedRefusals,
   isolatedRecords,
   needsAttention,
+  printable,
+  reportedStatusCounts,
   settleAflApiFixtureStage,
   type AflApiFixtureAcknowledgement,
   type AflApiFixtureAcknowledgements,
@@ -194,12 +198,12 @@ export function stageFixtureSnapshot(projectRoot: string, args: FixtureScheduleC
 }
 
 export function describeStage(stage: AflApiFixtureStage): string[] {
-  const unknown = isolatedRecords(stage).length;
+  const isolated = isolatedRecords(stage).length;
   const lines = [
     `Season ${stage.season} (${stage.compSeasonProviderId}): ${stage.scheduled.length} scheduled, `
       + `${stage.transitions.length} transition(s), ${stage.completed.length} completed, ${stage.deferred.length} deferred, `
-      + `${stage.refused.length - unknown} refused, ${unknown} with an unknown venue or status.`,
-    `Observed statuses: ${Object.entries(stage.statusCounts).sort().map(([s, n]) => `${s}=${n}`).join(', ') || '(none)'}`,
+      + `${stage.refused.length - isolated} refused, ${isolated} to hold back for their own record.`,
+    `Observed statuses: ${Object.entries(reportedStatusCounts(stage.statusCounts)).sort().map(([s, n]) => `${s}=${n}`).join(', ') || '(none)'}`,
     `Scheduled by confirmation: ${stage.scheduled.filter((p) => p.confirmation === 'confirmed').length} confirmed, `
       + `${stage.scheduled.filter((p) => p.confirmation === 'unconfirmed').length} unconfirmed `
       + `(${stage.scheduled.filter((p) => p.homeClubHist === null || p.awayClubHist === null).length} with a provider-label participant, `
@@ -207,13 +211,13 @@ export function describeStage(stage: AflApiFixtureStage): string[] {
   ];
   for (const r of stage.refused) {
     if (r.isolated !== undefined) {
-      const { code, detail } = describeIsolated(r.isolated);
-      lines.push(`  UNKNOWN VALUE ${r.isolated.providerId} ${code}: ${detail}`);
+      for (const { code, detail } of describeIsolated(r.isolated)) lines.push(`  HOLD ${r.isolated.providerId} ${code}: ${detail}`);
       continue;
     }
     for (const x of r.refusals) lines.push(`  REFUSED ${r.providerId ?? '(no id)'} [${r.providerStatus ?? '?'}] ${x.code}: ${x.detail}`);
   }
-  return lines;
+  // Provider text is printed as sent, but never as a line of its own.
+  return lines.map(printable);
 }
 
 export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
@@ -250,7 +254,7 @@ export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
       + `${c.kind === 'same_pair' ? 'Two scheduled fixtures hold this pair in the round' : 'A club has two scheduled fixtures in the round'}; `
       + `both are kept. This feed ${c.otherListed ? 'lists' : 'does not list'} ${c.other}.${c.isNew ? ' New in this run.' : ''}`);
   }
-  return lines;
+  return lines.map(printable);
 }
 
 /** The exit status for a settle that was not refused. */
@@ -289,12 +293,12 @@ export async function runFixtureScheduleCli(
   if (args.mode === 'validate-only') {
     const refusals = feedRefusals(stage, feed);
     // The records outside the contract are listed above.
-    for (const r of refusals) if (r.code !== 'stage_refused') log(`  REFUSED ${r.code}: ${r.detail}`);
+    for (const r of refusals) if (r.code !== 'stage_refused') log(printable(`  REFUSED ${r.code}: ${r.detail}`));
     if (refusals.length > 0) throw new Error('--validate-only: a settle of this snapshot would be refused. No connection opened.');
-    const unknown = isolatedRecords(stage).length;
-    log(unknown === 0 ? '--validate-only: manifest, season feed and fixture contract verified. No connection opened.'
-      : `--validate-only: NEEDS REVIEW: a settle would hold back ${unknown} fixture(s) with an unknown venue or status. No connection opened. Exit status ${EXIT_NEEDS_REVIEW}.`);
-    return { stage, outcome: null, needsReview: unknown > 0 };
+    const toHold = isolatedRecords(stage).length;
+    log(toHold === 0 ? '--validate-only: manifest, season feed and fixture contract verified. No connection opened.'
+      : `--validate-only: NEEDS REVIEW: a settle would hold back ${toHold} fixture(s) for their own record. No connection opened. Exit status ${EXIT_NEEDS_REVIEW}.`);
+    return { stage, outcome: null, needsReview: toHold > 0 };
   }
 
   refuseSealedSeasonForSettle(projectRoot, stage.season);
@@ -338,15 +342,26 @@ export async function runFixtureScheduleCli(
   }
 }
 
+/** The command's exit status: 0 settled, 1 refused or failed, `EXIT_NEEDS_REVIEW` settled but a person must look. */
+export async function fixtureScheduleExitStatus(
+  argv: readonly string[], deps: FixtureScheduleCliDeps = {}, logError: (message: unknown) => void = console.error,
+): Promise<number> {
+  try {
+    return (await runFixtureScheduleCli(argv, deps)).needsReview ? EXIT_NEEDS_REVIEW : 0;
+  } catch (error) {
+    logError(error instanceof Error ? error.message : error);
+    return 1;
+  }
+}
+
 const invokedDirectly = process.argv[1] !== undefined
   && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
 
 if (invokedDirectly) {
   loadEnv(DEFAULT_PROJECT_ROOT);
-  runFixtureScheduleCli(process.argv.slice(2)).then(({ needsReview }) => {
-    if (needsReview) process.exitCode = EXIT_NEEDS_REVIEW;
-  }).catch((error) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exit(1);
+  void fixtureScheduleExitStatus(process.argv.slice(2)).then((status) => {
+    // A failure ends at once, as before, even if something still holds the process open.
+    if (status === 1) process.exit(1);
+    process.exitCode = status;
   });
 }

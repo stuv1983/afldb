@@ -358,8 +358,8 @@ tests; lower one only in a reviewed change that removes them.
 
 | Profile | Database | Files / floor |
 |---|---|---|
-| `tier-p` (full data) | per-file copies of the tier P overlay | 98 / 3,971 |
-| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 98 / 3,976 |
+| `tier-p` (full data) | per-file copies of the tier P overlay | 99 / 4,007 |
+| `seeded` (basic data) | per-file copies of the seeded base; the overlay is refused here | 99 / 4,012 |
 | `schema-only` | freshly migrated, no reference rows: Coleman publication | 1 / 28 |
 | `od5`, `brownlow-pending-populated`, `brownlow-policy`, `brownlow-eligibility` | copies of the seeded base under the "Dedicated steps" contracts above, the Brownlow ones in their strict `-2025` form | 80, 4, 8, 3 |
 | `import-role-match-lock` | a copy of the seeded base | 1 / 1 |
@@ -511,7 +511,7 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 25 skips:**
+**DB-free (`npm run test:unit`), 26 skips** (27 without the ladder witness of section 3: `fitzroy-acquisition` skips its section 8 then)**:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|
@@ -519,6 +519,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -600,6 +601,39 @@ IR run $APP -- bash -c "cd $W/app && AFLDB_E2E_BASE_URL=http://127.0.0.1:$PORT n
 Global setup prints the resolved fixtures (`[e2e] lane seeded …`). Without `AFLDB_E2E_BASE_URL` the config starts
 `.next/standalone/server.js` on 127.0.0.1:3100 itself (the runner's environment must then carry the server's too).
 
+### The four site designs (`npm run test:e2e:designs`)
+
+The site design is a build input, so `npm run test:e2e` tests whichever design was built. To test all four, run this one
+command from the build clone, on the same kind of disposable copy as above. It applies the E2E seed; then, for each
+design, builds with `AFLDB_SITE_DESIGN`, serves that build on loopback, runs the seeded suite and stops its own server. It
+replaces the clone's `.next`, so never run it in a clone that serves something. The build alone gets a 30 s statement limit
+(`AFLDB_STATEMENT_TIMEOUT_MS`), because prerendering on a busy host can pass the application's 5 s; the server keeps 5 s.
+
+```bash
+IR create-db $APP --template afldb_v2_<label>base_test
+IR run $APP -- bash -c "cd $W/app && npm run test:e2e:designs -- --with-a11y"
+```
+
+| Option | Meaning |
+|---|---|
+| `--with-a11y` | also run `playwright.a11y.config.ts` (section 11) on each design; needs Firefox |
+| `--designs a,b` | only these designs. Exits 3 when they pass: a partial run is never the four-design result |
+| `--port N` | loopback port (default 3130); refused when in use |
+| `--out DIR` | logs, one JSON report per design and `summary.json` (default `test-results/e2e-designs`, git-ignored) |
+
+It exits 0 only when all four designs were executed and are clean. It exits 1 when, in any design: a test fails or is
+flaky; a test is skipped other than the three below; the build, the server or Playwright does not run; the set of tests
+differs from the other designs; or the rendered design is not the one asked for. Exit 2 is a usage error or a refused target.
+
+**Which design was rendered** is proved four times, from the markers the release tool's `designWitness` uses: the build
+record; `/` before and after the suite; global setup, which refuses a server
+whose design is not `AFLDB_E2E_DESIGN`; and an automatic fixture that checks the last page of every test.
+
+**Writing a journey.** One test runs in every design. State the behaviour in the spec and take whatever a design places or
+names differently from the `site` fixture (`tests/e2e/support/design.ts`), which holds each design's literal expectation
+(its nav labels in order, its notice, its not-recorded mark). Never skip a design. Where a behaviour does not exist in one,
+say why in the spec and assert what its reader gets instead (see the coaches index journey).
+
 **DEV smoke (read-only).** On the DEV host against the service's loopback port, or from the workstation through an SSH
 tunnel. `AFLDB_E2E_BETA_ENV_FILE` names an env file holding `AFLDB_SESSION_SECRET` (and `AFLDB_BETA_EPOCH`); global
 setup reads it in-process and mints a 4-hour beta claim into `.playwright/e2e-state/dev-smoke.json` (0600, git-ignored).
@@ -621,7 +655,7 @@ A parity failure is a finding for the operator, never a cue to edit the pin. Whe
 `--workers=1`; the read-only fixture applies as in DEV smoke.
 
 **Skips.** Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
-Expected totals (cycle 23 Dec 2026 (b), Linux Node 22): seeded 192 tests = 189 passed, 0 failed, 3 skipped; DEV smoke 178
+Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026); DEV smoke 178
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
 `docs/v2/evidence/cycle-20261223b/e2e/`.
@@ -644,6 +678,12 @@ edge, hover, focus ring, typed and selected text (from pixels), autofill and dis
 sets the site theme in the page, never in the database, answers the suggestions itself and works on an empty migrated database.
 The token pairs behind it are computed without a browser in `tests/site-design.test.ts`.
 
+- **Suggestion outline:** `tests/a11y/suggestion-outline.spec.ts` (both widths) checks what axe cannot see: the search
+  suggestion chosen with the arrow keys has a solid 2px outline of at least 3:1, light and dark, with reduced motion on. It
+  reads the style through `settledOutline` (`tests/a11y/support/settled.ts`): no unfinished animation and two identical
+  frames in a row, or it throws after 3 s. The reduced-motion rule shortens transitions to 0.01 ms, so the first frame still
+  has the old value; use the helper, never a delay, for any style read after a state change. Three controls in the
+  spec prove it fails on a low-contrast outline and on one that never settles.
 - **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
   `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
   `.next/standalone/server.js` on 127.0.0.1:3100.
@@ -656,6 +696,14 @@ The token pairs behind it are computed without a browser in `tests/site-design.t
 AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
 ```
 
+### Admin components on a blank page (`tests/admin-components`)
+
+`npm run test:admin-components` (`playwright.admin-components.config.ts`) renders real admin client components with the
+repository's React and stylesheet, and drives them by keyboard in Chromium and Firefox: where focus goes when a destructive
+confirmation or the player-link dialog opens and closes, and what is announced. It needs the browsers only: no app, build,
+server, database or session. Server actions are stubs, so it says nothing about what an action does. To add a component, render
+it in `page.tsx`.
+
 ## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
 
 `tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says
@@ -667,3 +715,17 @@ python3 tests/archive/pg_harness.py                 # real pg_dump and restores,
 python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
+
+## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
+
+`tests/archive-workstation.test.ts` checks the texts everywhere and, **on Windows only**, runs `harness.ps1` in Windows PowerShell 5.1; on Linux those cases
+are skipped, so a green Linux run says nothing about them. The harness replaces the server and both alarm routes; each title says
+what is real and what is simulated. After a change to `tools/maintenance/archive-workstation/` run by hand on Windows:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\harness.ps1     # about half a minute
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\mutants.ps1     # removes each protection in turn; some minutes
+```
+
+`loopback-server.sh` (Linux, an sshd of its own on 127.0.0.1 with throw-away keys and the archive tool's own export code) and `loopback.ps1` (Windows,
+the built-in OpenSSH through `ssh -L`) test the real transfer. Never run `-Mode Fetch` of the program itself in a test: it sends real alarms.

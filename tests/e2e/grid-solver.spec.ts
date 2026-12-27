@@ -3,7 +3,7 @@ import { test, expect } from './support/test';
 /** Bound for a Solve to render the new board (inside the 30 s test timeout). */
 const GRID_SOLVE_MS = 15_000;
 
-test('Grid Solver Validation', async ({ page }) => {
+test('Grid Solver Validation', async ({ page, site }) => {
   await page.goto('/grid-solver');
   
   // 1. Board loading
@@ -48,5 +48,5 @@ test('Grid Solver Validation', async ({ page }) => {
 
   // Cell selection on the No Answer cell
   await archieCell.locator('a').click();
-  await expect(page.locator('.empty h2:has-text("No answer")')).toBeVisible();
+  await expect(site.emptyPanel('No answer')).toBeVisible();
 });

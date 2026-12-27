@@ -4734,6 +4734,27 @@ print(json.dumps(cases, sort_keys=True, default=list))
       .toEqual({ ok: false, error: 'The acceptance could not be recorded: write CONNECT_TIMEOUT' });
   });
 
+  it('after COMMIT was sent, only an ERROR answered by the server is reported as a failure (LOW-2)', async () => {
+    // The driver sends COMMIT once the callback has returned: fail there, whatever the code of the failure.
+    const committing = (tx: unknown, failure: object) => {
+      installImportClient(tx).begin.mockImplementation(async (callback) => { await callback(tx); throw failure; });
+    };
+    const accept = () => acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 });
+    for (const failure of [{ code: 'ECONNRESET' }, { code: 'EPIPE' }, { code: 'ETIMEDOUT' }, { code: 'CONNECTION_CLOSED' }, {},
+      { code: '57P01', severity: 'FATAL' }]) {
+      committing(backlogTx().tx, Object.assign(new Error('lost'), failure));
+      expect(await accept(), JSON.stringify(failure)).toEqual({ ok: false, error: ACCEPTANCE_UNKNOWN });
+    }
+    committing(backlogTx().tx, Object.assign(new Error('canceling statement due to lock timeout'), { code: '55P03', severity: 'ERROR' }));
+    expect(await accept()).toEqual({ ok: false, error: ACCEPTANCE_BUSY });
+    committing(backlogTx().tx, Object.assign(new Error('violates a constraint'), { code: '23505', severity: 'ERROR' }));
+    expect(await accept()).toEqual({ ok: false, error: 'The acceptance could not be recorded: violates a constraint' });
+    // A refusal wrote nothing, so a connection lost while it ends changes nothing about it.
+    const unknown = fakeTransaction(() => []);
+    committing(unknown.tx, Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }));
+    expect(await accept()).toEqual({ ok: false, error: 'Unknown issue. Nothing was changed.' });
+  });
+
   const form = (fields: Record<string, string>) => {
     const f = new FormData();
     for (const [k, v] of Object.entries(fields)) f.set(k, v);

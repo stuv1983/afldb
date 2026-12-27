@@ -131,12 +131,12 @@ async function alreadyApplied(tx: TransactionSql, head: Head, playerId: number |
         SELECT id::text AS id FROM data_issues
          WHERE issue_type = ${BACKLOG_ISSUE_TYPE} AND issue_key = ${head.subjectKey} AND resolved_at IS NOT NULL
            AND details -> 'acceptance' ->> 'adjudication_id' = ${head.id}
-         ORDER BY id DESC LIMIT 1`
+         ORDER BY data_issues.id DESC LIMIT 1`
     : await tx<{ id: string }[]>`
         SELECT id::text AS id FROM data_issues
          WHERE issue_type = ${DOB_ISSUE_TYPE} AND entity_type = 'player' AND entity_id = ${playerId}
            AND resolved_at IS NOT NULL AND details -> 'acceptance' ->> 'adjudication_id' = ${head.id}
-         ORDER BY id DESC LIMIT 1`;
+         ORDER BY data_issues.id DESC LIMIT 1`;
   return rows[0]?.id ?? null;
 }
 
@@ -217,12 +217,13 @@ async function replayDob(tx: TransactionSql, head: Head): Promise<ReplaySubjectR
 
 /** Replay every subject's latest decision, inside the caller's transaction. Writes only as described above. */
 export async function replayDataIssueAdjudications(tx: TransactionSql): Promise<Omit<ReplayReport, 'applied'>> {
+  // `data_issue_adjudications.id`: a bare `id` in ORDER BY is the text output column, and '9' sorts after '10'.
   const heads = await tx<Head[]>`
     SELECT DISTINCT ON (issue_type, subject_key)
            id::text AS id, issue_type AS "issueType", subject_key AS "subjectKey", decision, reason,
            admin_user_id AS "adminUserId", created_at::text AS "createdAt", evidence_fingerprint AS fingerprint
       FROM data_issue_adjudications
-     ORDER BY issue_type, subject_key, id DESC`;
+     ORDER BY issue_type, subject_key, data_issue_adjudications.id DESC`;
   const results: ReplaySubjectResult[] = [];
   for (const head of heads) {
     if (head.decision === 'reopened') {

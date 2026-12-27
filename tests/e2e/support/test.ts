@@ -1,5 +1,7 @@
-import { test as base, type APIRequestContext, type TestInfo } from '@playwright/test';
+import { expect, test as base, type APIRequestContext, type TestInfo } from '@playwright/test';
 
+import { SiteView } from './design';
+import { siteDesign } from './fixtures';
 import { laneIsReadOnly, parseLane, readOnlyVerdict } from './lane';
 
 export { expect } from '@playwright/test';
@@ -14,8 +16,28 @@ export type { Locator, Page } from '@playwright/test';
  * the `request` fixture refuses the same. A blocked attempt fails the test, naming it, so an untagged writing test
  * cannot pass quietly against DEV or production. A Next router prefetch of a search link is aborted without failing:
  * the page issues it by itself. The seeded lane is not restricted: it writes only to its own disposable copy.
+ *
+ * `site` is the page seen through the design under test (design.ts). `designProof` runs with every test: whatever page
+ * the test ends on must carry the markers of that design, so no test can pass on another design's page.
  */
-export const test = base.extend<{ readOnlyGuard: void }>({
+export const test = base.extend<{ readOnlyGuard: void; designProof: void; site: SiteView }>({
+  site: async ({ page }, provide) => {
+    await provide(new SiteView(page, siteDesign()));
+  },
+
+  designProof: [async ({ context }, provide, testInfo) => {
+    await provide();
+    if (testInfo.status !== testInfo.expectedStatus) return; // the test's own failure is the one to report
+    const design = siteDesign();
+    for (const page of context.pages()) {
+      if (!/^https?:/.test(page.url())) continue;
+      const where = `${page.url()} is rendered in the ${design} design`;
+      await expect(page.locator('[data-site-design]'), where).toHaveCount(design === 'classic' ? 0 : 1);
+      if (design === 'classic') await expect(page.locator('html[data-site-layout] .site-header'), where).toHaveCount(1);
+      else await expect(page.locator(`.site-design[data-site-design="${design}"]`), where).toHaveCount(1);
+    }
+  }, { auto: true }],
+
   readOnlyGuard: [async ({ context }, provide, testInfo) => {
     if (!laneIsReadOnly(laneOf(testInfo))) {
       await provide();

@@ -1,0 +1,136 @@
+# player-discrepancy-durability, streamanator, copies of the rebuilt base, fsync on
+## run at ae0c8917, before the ordering fix: 30 passed, 2 failed, exit 1
+isolated-pg: afldb_v2_c1227dtplayerdiscrepancydurabil_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261227/data/foc
+
+ ❯ tests/integration/player-discrepancy-durability.test.ts (32 tests | 2 failed) 179575ms
+   ✓ AFLDB-ISSUE-419: the restricted import and auth DSNs are configured (absence fails, never skips) 4ms
+       ✓ autocommit, new statement, waiting in Parse: not stored  9771ms
+       ✓ autocommit, prepared statement: stored after the client is dead  1258ms
+       ✓ autocommit, new statement, waiting at its commit: stored after the client is dead  2436ms
+       ✓ explicit transaction, new statement: not stored  526ms
+       ✓ explicit transaction, prepared statement: executed, then rolled back  923ms
+       ✓ explicit transaction, COMMIT already sent: stored after the client is dead  2070ms
+       ✓ accept: killed at any statement before COMMIT, nothing is stored  2400ms
+       ✓ accept: killed while the server works on COMMIT, the whole decision is stored without an activity row  3712ms
+       ✓ reopen: killed at any statement before COMMIT, nothing is stored  2277ms
+       ✓ reopen: killed while the server works on COMMIT, the whole decision is stored without an activity row  6356ms
+       ✓ accept: killed at the activity row (new statement), the decision stands and the row is missing  2155ms
+       ✓ reopen: killed at the activity row (prepared statement), the decision stands and the row is stored  3198ms
+       × accept: killed at the activity row (prepared statement), the decision stands and the row is stored 1011ms
+       × reopen: killed at the activity row (new statement), the decision stands and the row is missing 1270ms
+       ✓ accept: killed at any statement before COMMIT, nothing is stored  1104ms
+       ✓ accept: killed while the server works on COMMIT, the whole decision is stored without an activity row  7335ms
+       ✓ reopen: killed at any statement before COMMIT, nothing is stored  1141ms
+       ✓ reopen: killed while the server works on COMMIT, the whole decision is stored without an activity row  4875ms
+       ✓ accept: killed at the activity row (new statement), the decision stands and the row is missing  3309ms
+       ✓ reopen: killed at the activity row (prepared statement), the decision stands and the row is stored  3060ms
+       ✓ accept: killed at the activity row (prepared statement), the decision stands and the row is stored  1820ms
+       ✓ reopen: killed at the activity row (new statement), the decision stands and the row is missing  1237ms
+       ✓ dob, reset during COMMIT: the decision is stored and the answer says that the outcome is not known  14480ms
+       ✓ dob, close during COMMIT: the decision is stored and the answer says that the outcome is not known  12907ms
+       ✓ backlog, reset during COMMIT: the decision is stored and the answer says that the outcome is not known  12894ms
+       ✓ backlog, close during COMMIT: the decision is stored and the answer says that the outcome is not known  15311ms
+       ✓ dob, reset before COMMIT: nothing is stored, and the same decision then succeeds  7140ms
+       ✓ dob, close before COMMIT: nothing is stored, and the same decision then succeeds  6693ms
+       ✓ backlog, reset before COMMIT: nothing is stored, and the same decision then succeeds  6604ms
+       ✓ backlog, close before COMMIT: nothing is stored, and the same decision then succeeds  6316ms
+       ✓ an ERROR the server answers to COMMIT is a proven rollback: busy, nothing stored  11638ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/player-discrepancy-durability.test.ts > a discrepancy decision interrupted at each point (AFLDB-ISSUE-419) > dob: the process is killed > accept: killed at the activity row (prepared statement), the decision stands and the row is stored
+Error: AssertionError: a session waits for {"table":"auth_audit_log"}: expected undefined to be defined
+child output: READY
+{"ok":false,"error":"The acceptance could not be recorded: duplicate key value violates unique constraint \"uq_data_issue_adjudications_supersedes\""}
+
+ ❯ killedAt tests/integration/player-discrepancy-durability.test.ts:293:13
+    291|       });
+    292|     } catch (error) {
+    293|       throw new Error(`${String(error)}\nchild output: ${out.stdout}${…
+       |             ^
+    294|     } finally {
+    295|       if (child.exitCode === null && child.signalCode === null) child.…
+ ❯ tests/integration/player-discrepancy-durability.test.ts:363:17
+
+Caused by: AssertionError: a session waits for {"table":"auth_audit_log"}: expected undefined to be defined
+ ❯ interrupted tests/integration/player-discrepancy-durability.test.ts:247:69
+ ❯ killedAt tests/integration/player-discrepancy-durability.test.ts:288:14
+ ❯ tests/integration/player-discrepancy-durability.test.ts:363:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/player-discrepancy-durability.test.ts > a discrepancy decision interrupted at each point (AFLDB-ISSUE-419) > dob: the process is killed > reopen: killed at the activity row (new statement), the decision stands and the row is missing
+Error: AssertionError: a session waits for {"table":"auth_audit_log"}: expected undefined to be defined
+child output: READY
+{"ok":false,"error":"This acceptance has already been reopened. Nothing was changed."}
+
+ ❯ killedAt tests/integration/player-discrepancy-durability.test.ts:293:13
+    291|       });
+    292|     } catch (error) {
+    293|       throw new Error(`${String(error)}\nchild output: ${out.stdout}${…
+       |             ^
+    294|     } finally {
+    295|       if (child.exitCode === null && child.signalCode === null) child.…
+ ❯ tests/integration/player-discrepancy-durability.test.ts:363:17
+
+Caused by: AssertionError: a session waits for {"table":"auth_audit_log"}: expected undefined to be defined
+ ❯ interrupted tests/integration/player-discrepancy-durability.test.ts:247:69
+ ❯ killedAt tests/integration/player-discrepancy-durability.test.ts:288:14
+ ❯ tests/integration/player-discrepancy-durability.test.ts:363:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 30 passed (32)
+   Start at  08:19:34
+   Duration  181.26s (transform 378ms, setup 180ms, import 409ms, tests 179.58s, environment 0ms)
+
+
+## run at 568b8e38, after it: 34 passed, exit 0
+isolated-pg: afldb_v2_c1227dtplayerdiscrepancydurabil_test verified (cluster afldb_v2_isolated, 127.0.0.1:55750); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261227/data/foc
+
+ ✓ tests/integration/player-discrepancy-durability.test.ts (34 tests) 221082ms
+       ✓ autocommit, new statement, waiting in Parse: not stored  13470ms
+       ✓ autocommit, prepared statement: stored after the client is dead  3438ms
+       ✓ autocommit, new statement, waiting at its commit: stored after the client is dead  4114ms
+       ✓ explicit transaction, new statement: not stored  556ms
+       ✓ explicit transaction, prepared statement: executed, then rolled back  903ms
+       ✓ explicit transaction, COMMIT already sent: stored after the client is dead  2527ms
+       ✓ accept: killed at any statement before COMMIT, nothing is stored  2316ms
+       ✓ accept: killed while the server works on COMMIT, the whole decision is stored without an activity row  3581ms
+       ✓ reopen: killed at any statement before COMMIT, nothing is stored  2472ms
+       ✓ reopen: killed while the server works on COMMIT, the whole decision is stored without an activity row  4084ms
+       ✓ accept: killed at the activity row (new statement), the decision stands and the row is missing  1417ms
+       ✓ reopen: killed at the activity row (prepared statement), the decision stands and the row is stored  8304ms
+       ✓ accept: killed at the activity row (prepared statement), the decision stands and the row is stored  12223ms
+       ✓ reopen: killed at the activity row (new statement), the decision stands and the row is missing  1261ms
+       ✓ accept: killed at any statement before COMMIT, nothing is stored  1107ms
+       ✓ accept: killed while the server works on COMMIT, the whole decision is stored without an activity row  3809ms
+       ✓ reopen: killed at any statement before COMMIT, nothing is stored  1113ms
+       ✓ reopen: killed while the server works on COMMIT, the whole decision is stored without an activity row  2035ms
+       ✓ accept: killed at the activity row (new statement), the decision stands and the row is missing  1050ms
+       ✓ reopen: killed at the activity row (prepared statement), the decision stands and the row is stored  2665ms
+       ✓ accept: killed at the activity row (prepared statement), the decision stands and the row is stored  1350ms
+       ✓ reopen: killed at the activity row (new statement), the decision stands and the row is missing  1063ms
+     ✓ dob: the latest decision is the highest number, also when the ledger ids gain a digit  2607ms
+     ✓ backlog: the latest decision is the highest number, also when the ledger ids gain a digit  4867ms
+       ✓ dob, reset during COMMIT: the decision is stored and the answer says that the outcome is not known  13805ms
+       ✓ dob, close during COMMIT: the decision is stored and the answer says that the outcome is not known  29676ms
+       ✓ backlog, reset during COMMIT: the decision is stored and the answer says that the outcome is not known  15954ms
+       ✓ backlog, close during COMMIT: the decision is stored and the answer says that the outcome is not known  16033ms
+       ✓ dob, reset before COMMIT: nothing is stored, and the same decision then succeeds  11322ms
+       ✓ dob, close before COMMIT: nothing is stored, and the same decision then succeeds  22714ms
+       ✓ backlog, reset before COMMIT: nothing is stored, and the same decision then succeeds  9440ms
+       ✓ backlog, close before COMMIT: nothing is stored, and the same decision then succeeds  7577ms
+       ✓ an ERROR the server answers to COMMIT is a proven rollback: busy, nothing stored  7177ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  08:33:35
+   Duration  227.38s (transform 2.34s, setup 1.60s, import 1.69s, tests 221.08s, environment 0ms)
+

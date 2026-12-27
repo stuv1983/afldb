@@ -73,6 +73,10 @@ export {
  * against, and auditing it against `draft_picks` would make the DraftGuru reload guard treat the
  * picks as administrator-edited). The Server Actions add the administrative activity row
  * (`auth_audit_log`, `data_issue.accepted`) on the auth pool, as every player-links action does.
+ * What survives a killed process (tests/integration/player-discrepancy-durability.test.ts): before COMMIT is
+ * sent, nothing; once it is sent, the whole decision with its ledger row (and, for a birth date, its
+ * `data_edits` row), or nothing, never a part. The activity row is a second transaction after that: at most
+ * one, never without the decision, and it can be missing, because the ledger is the required audit.
  *
  * DURABILITY (AFLDB-ISSUE-421). `data_issues` is import-writable and REBUILT: a rebuild and promotion
  * replace it, and its writers file every discrepancy open again. So every decision is also appended,
@@ -1297,13 +1301,23 @@ async function withImportTransaction<T extends { ok: boolean }>(
   const importUrl = process.env.AFLDB_IMPORT_DATABASE_URL;
   if (!importUrl) return { ok: false, error: 'AFLDB_IMPORT_DATABASE_URL is not configured.' };
   const importSql = postgres(importUrl, { max: 1, onnotice: () => {} });
+  // Set when the callback has returned, which is when the driver sends COMMIT and not before.
+  let decided: T | { ok: false; error: string } | null = null;
   try {
     return (await importSql.begin(async (tx) => {
       await tx`SELECT set_config('lock_timeout', ${ACCEPTANCE_LOCK_TIMEOUT}, true),
                       set_config('statement_timeout', ${ACCEPTANCE_STATEMENT_TIMEOUT}, true)`;
-      return run(tx);
+      const result = await run(tx);
+      decided = result;
+      return result;
     })) as T | { ok: false; error: string };
   } catch (error) {
+    // After COMMIT was sent only an ERROR answered by the server proves a rollback. Anything else (a closed or reset
+    // connection whatever its code, a FATAL shutdown) leaves the outcome unknown. A refusal had written nothing.
+    const sent = decided as T | { ok: false; error: string } | null;
+    if (sent !== null && (error as { severity?: unknown } | null)?.severity !== 'ERROR') {
+      return sent.ok ? { ok: false, error: ACCEPTANCE_UNKNOWN } : sent;
+    }
     // 55P03 lock_not_available (lock_timeout), 57014 query_canceled (statement_timeout) and 40P01 deadlock_detected
     // (review RE round 2, R2-I2): a clean, retryable refusal. The transaction rolled back before this runs.
     const code = (error as { code?: unknown } | null)?.code;
