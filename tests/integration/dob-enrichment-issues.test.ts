@@ -1555,7 +1555,7 @@ held[0].close()
           child.stdin.end('\n');
           await resumed?.();
         } finally {
-          child.stdin.end('\n');
+          if (!child.stdin.writableEnded) child.stdin.end('\n');
           await exit;
         }
         expect(await exit, output).toBe(0);
@@ -1573,6 +1573,11 @@ held[0].close()
           UPDATE players SET dob_evidence_id = e.id FROM e WHERE players.id = ${pid}`;
 
         if (acceptance === 'open') {
+          // As on every run but the first: the page's evidence row exists. A new one would wait for the player row (its foreign key)
+          // before the stage reaches the issues, and the lock under test would not be needed.
+          await sql`
+            INSERT INTO player_birth_evidence (player_id, source_id, external_id, dob, evidence_type, confidence, occurrences)
+            SELECT ${pid}, id, ${path}, '1990-02-02', 'club_all_time_list', 'sourced', 1 FROM sources WHERE key = 'afltables'`;
           let commit!: () => void;
           const gate = new Promise<void>((resolve) => { commit = resolve; });
           let decided!: () => void;
