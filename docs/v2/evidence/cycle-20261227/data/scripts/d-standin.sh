@@ -7,10 +7,10 @@ EV=$SV/docs/v2/evidence; F=$R/F; REL=ef78be21cfed-269cml85JbJifzk4IrNIR
 SU() { env -i PATH=/usr/bin PGHOST=$R/sock PGPORT=55751 PGUSER=postgres /usr/bin/psql -X -q -At -v ON_ERROR_STOP=1 "$@"; }
 devenv() { sed -E 's/@[^/]*\//@127.0.0.1:55751\//' ; }
 # run block <n> of a procedure: its own lines, printed, then executed one at a time. Substituted, and nothing else: the paths, the port, <stamp>
-sub() { sed -E "s#/home/arm/projects/afldb/docs/v2/evidence#$W/ev#g; s#/home/arm/projects/afldb#$R/dev#g; s#/home/arm/afldb-419-firstuse-27dec#$F#; s#/home/arm/backups#$R/backups#; s#127.0.0.1:3100#127.0.0.1:3700#; s#<stamp>#${STAMP:-}#"; }
+sub() { sed -E "s#/home/arm/projects/afldb/docs/v2/evidence#$W/ev#g; s#/home/arm/projects/afldb#$R/dev#g; s#/home/arm/afldb-419-firstuse-27dec#$F#; s#/home/arm/backups#$R/backups#; s#127.0.0.1:3100#127.0.0.1:3700#; s#<stamp>#${STAMP:-}#; s#ID=FILL-IN#ID=$(basename $(readlink -f $R/current))#"; }
 block() { python3 -I -c 'import re,sys; print(re.findall(r"```bash\n(.*?)```", open(sys.argv[1],encoding="utf-8").read(), re.S)[int(sys.argv[2])])' "$1" "$2"; }
 play() { local l; while IFS= read -r l; do [[ -z $l || $l = \#* ]] && continue; l=$(sed -E 's/ +# .*//; s/ +<- .*//' <<< "$l"); echo "\$ $l"; eval "$(sub <<< "$l")" 2>&1 < /dev/null | grep -viE 'postgres(ql)?://|password=' | sed "s#$W#W#g"; local rc=${PIPESTATUS[0]}; [ $rc = 0 ] || echo "exit=$rc"
-    eval "$(grep -oE '^(C|F|D|E)=[^;|]*|export I426_DB=[a-z_]*|; F=[^;]*' <<< "$l" | sed 's/^; //' | sub)" 2>/dev/null; done; }
+    eval "$(grep -oE '^(C|F|D|E|ID)=[^;|]*|export I426_DB=[a-z_]*|; F=[^;]*' <<< "$l" | sed 's/^; //' | sub)" 2>/dev/null; done; }
 prep() { export FU_DEV=$R/dev FU_SERVING=$R/current DR_ENV=$R/dev/.env DR_APP=$R/dev PATH=$SHIM:$PATH I426_ENV=$R/dev/.env; mkdir -p $R/backups; }
 UI() { ( . $R/dev.env; export AFLDB_OWNER_DATABASE_URL; NODE_PATH=$SV/node_modules node $W/scripts/d419-ui.cjs "$@" ); echo "ui rc=$?"; }
 FU419=$W/ev/cycle-20261227/data/419/FIRST-USE-DEV.md FU426=$W/ev/cycle-20261226/data/426/FIRST-USE-DEV.md
@@ -19,20 +19,22 @@ all) R0=0; for x in up first-use rollback p426; do echo "### $x $(date -u +%FT%T
 first-use) prep; sed "s/55931/55751/g; s/3816/3700/g; s/afldb_v2_isolated/c1227d_standin/" $W/ev/cycle-20261224b/data/419/scripts/d419-ui.cjs > $W/scripts/d419-ui.cjs
   play < <(block $FU419 0); D=$(cat $F/dir.txt)
   try() { echo "\$ i419-first-use.sh ${*//$W/W}"; bash $F/i419-first-use.sh "$@" 2>&1 | sed "s#$W#W#g"; echo "exit=${PIPESTATUS[0]}"; }
-  echo "-- negatives before the first run"; try run $D; echo "(the figures differ from the expected ones: FU_FILL=91)"; FU_FILL=91 try prepare $D-x; try run $D-x
+  echo "-- negatives before the first run"; try run $D; echo "(the figures differ from the expected ones: FU_FILL=91)"; FU_FILL=91 try prepare $D-x $ID; echo "(another release id, and none)"; try prepare $D-w ef78be21cfed-269cml85JbJifzk4IrNIR; try prepare $D-w FILL-IN; try prepare $D-w; try run $D-x
   echo "-- the procedure"; play < <(block $FU419 1); try after $D; UI seed $R/ui; UI accept $R/ui http://127.0.0.1:3700 dob; play < <(block $FU419 2)
   echo "-- the optional reopen, then after"; UI reopen $R/ui http://127.0.0.1:3700 dob; try after $D
-  echo "-- negatives after it"; try run $D; try prepare $D-y; try prepare $D; try state
+  echo "-- negatives after it"; try run $D; try prepare $D-y $ID; try prepare $D $ID; try state
   echo "INJECT one wrong flag, as counts that match no state"; SU -d afldb_dev -c "UPDATE players SET dob_disputed = true WHERE id = (SELECT min(id) FROM players WHERE NOT dob_disputed)"; try after $D; SU -d afldb_dev -c "UPDATE players p SET dob_disputed = false WHERE dob_disputed AND NOT EXISTS (SELECT 1 FROM data_issues d WHERE d.entity_id = p.id AND d.issue_type = 'dob_conflict' AND d.resolved_at IS NULL)"
   bash "$0" quiet ;;
 quiet) prep; D=$(cat $F/dir.txt)
-  echo "-- a settle service is running: every phase that needs quiet refuses"; /usr/bin/systemctl --user start --no-block ${P}afldb-settle-afl-api.service; sleep 1; bash $F/i419-first-use.sh again $D; echo "exit=$?"; /usr/bin/systemctl --user stop ${P}afldb-settle-afl-api.service ;;
+  SV1=${P}afldb-settle-afl-api.service; echo "-- a settle service that does not end in time: refused before the step starts"; /usr/bin/systemctl --user start --no-block $SV1; sleep 1; FU_WAIT=5 bash $F/i419-first-use.sh after $D; echo "exit=$?"
+  echo "-- the same service ends while the script waits"; bash $F/i419-first-use.sh after $D; echo "exit=$?"
+  echo "-- its last run failed"; /usr/bin/systemctl --user start --no-block $SV1; sleep 1; /usr/bin/systemctl --user kill $SV1; sleep 1; bash $F/i419-first-use.sh after $D; echo "exit=$?"; /usr/bin/systemctl --user reset-failed $SV1 ;;
 rollback) prep; D=$(cat $F/dir.txt); A="SELECT 'state: birth dates '||count(dob)||', dob_conflict rows '||(SELECT count(*) FROM data_issues WHERE issue_type='dob_conflict')||', ledger rows '||(SELECT count(*) FROM data_issue_adjudications) FROM players"
   SU -d afldb_dev -c "$A"; : > $R/shim.log; mapfile -t L4 < <(block $FU419 3 | grep .)
   play < <(printf '%s\n' "${L4[@]:0:3}") | tee $R/rb.log; STAMP=$(grep -oP 'CANDIDATE-OK \K\S+' $R/rb.log); echo "stamp=$STAMP"; play < <(printf '%s\n' "${L4[@]:3:3}")
   play < <(printf '%s\n' "${L4[@]:6}"); SU -d afldb_dev -c "$A"; echo "the app's own sessions on the restored database: $(SU -d postgres -c "SELECT count(*)>0 FROM pg_stat_activity WHERE datname='afldb_dev' AND usename='afldb_app'")"
   for p in / /players /admin/login /clubs; do echo "GET $p $(curl -s -m 20 -o /dev/null -w '%{http_code}' http://127.0.0.1:3700$p)"; done; bash $F/dev-restore.sh facts afldb_dev $R/facts-restored.txt; cmp $R/facts-restored.txt $D/facts-before.txt && echo "FINGERPRINT EQUAL to the backup's"
-  echo "-- and back again (unswap)"; sudo systemctl stop afldb.service; bash $F/dev-restore.sh unswap $STAMP; SU -d afldb_dev -c "$A"; echo "-- privileged calls made through the shims"; sort $R/shim.log | uniq -c ;;
+  echo "-- and back again (unswap), then the start block"; sudo systemctl stop afldb.service; bash $F/dev-restore.sh unswap $STAMP; play < <(block $FU419 4); SU -d afldb_dev -c "$A"; echo "-- privileged calls made through the shims"; sort $R/shim.log | uniq -c ;;
 extra) prep; STAMP=$(grep -oP 'CANDIDATE-OK \K\S+' $R/rb.log); H="curl -s --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:3700/api/health"   # after rollback, which leaves the restored candidate in place
   echo "-- a swap is refused while the site is up"; sudo systemctl start afldb.service; $H; echo; bash $F/dev-restore.sh swap $STAMP; echo "exit=$?"
   echo "-- the 24 Dec form of the health line (no retry), straight after a start"; for n in 1 2 3; do sudo systemctl stop afldb.service; sudo systemctl start afldb.service && curl -s http://127.0.0.1:3700/api/health; echo "curl exit=$?"; $H; echo; done; sudo systemctl stop afldb.service ;;

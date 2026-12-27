@@ -375,8 +375,9 @@ describe.skipIf(!importDsn || !authDsn)('a discrepancy decision interrupted at e
   // Found by this suite on 27 Dec 2026: the head was chosen by `id::text`, so after 9 and 10 the decision 9 was "the latest".
   it.each(['dob', 'backlog'] as const)('%s: the latest decision is the highest number, also when the ledger ids gain a digit', async (kind) => {
     const s = await subject(kind);
-    const [{ last }] = await sql<{ last: string }[]>`SELECT last_value::text AS last FROM data_issue_adjudications_id_seq`;
-    const nines = 10 ** last.length - 1;                                    // the acceptance gets 99, the reopen 100
+    const [sequence] = await sql<{ last: string; called: boolean }[]>`
+      SELECT last_value::text AS last, is_called AS called FROM data_issue_adjudications_id_seq`;
+    const nines = 10 ** String(Number(sequence.last) + 1).length - 1;       // the acceptance gets 99, the reopen 100
     await sql`SELECT setval('data_issue_adjudications_id_seq', ${nines - 1}::bigint, true)`;
     const replayed = async () => {
       let outcome: unknown;
@@ -387,10 +388,20 @@ describe.skipIf(!importDsn || !authDsn)('a discrepancy decision interrupted at e
       }).catch((error: Error) => { if (error.message !== 'rollback') throw error; });
       return outcome;
     };
-    for (const [i, op] of (['accept', 'reopen', 'accept', 'reopen'] as const).entries()) {
-      expect(await act(s, op, await issueFor(s, op)), `${op}, ledger id ${nines + i}`).toMatchObject({ ok: true, adjudicationId: String(nines + i) });
-      expect(await replayed()).toEqual([[nines + i, op === 'accept' ? 'already_applied' : 'reopened']]);
-      expectWhole(s, await state(s));
+    try {
+      for (const [i, op] of (['accept', 'reopen', 'accept', 'reopen'] as const).entries()) {
+        expect(await act(s, op, await issueFor(s, op)), `${op}, ledger id ${nines + i}`).toMatchObject({ ok: true, adjudicationId: String(nines + i) });
+        expect(await replayed()).toEqual([[nines + i, op === 'accept' ? 'already_applied' : 'reopened']]);
+        expectWhole(s, await state(s));
+      }
+    } finally {
+      // The high numbers go, and the sequence returns to where it was: a database used again must not run out of digits.
+      await sql.begin(async (tx) => {
+        await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+        await tx`DELETE FROM data_issue_adjudications WHERE subject_key = ${s.key}`;
+        await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+        await tx`SELECT setval('data_issue_adjudications_id_seq', ${sequence.last}::bigint, ${sequence.called})`;
+      });
     }
   }, 60_000);
 

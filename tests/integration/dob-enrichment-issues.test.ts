@@ -1530,14 +1530,16 @@ with held[0].cursor() as cur:
 held[0].rollback()
 held[0].close()
 `;
-    it('the stage judges the date stored when it writes, not the date it read when it started', async () => {
+    // `open`: the correction and its acceptance are not committed yet when the stage arrives, so the stage must wait for them on
+    // the issue row BEFORE it reads the dates. Without that lock it reads the old date and files the accepted issue again.
+    it.each(['finished', 'open'] as const)('the stage judges the date stored when it writes, not the date it read when it started (acceptance %s)', async (acceptance) => {
       const [admin] = await sql<{ id: number }[]>`
         INSERT INTO auth_users (email, role) VALUES ('i419-dob-stale@example.invalid', 'super_admin')
         ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
       const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
       const path = 'players/I/I419_S.html';
       const { pid } = stage('file', null, path, 'S');
-      const paused = async (meanwhile: () => Promise<unknown>) => {
+      const paused = async (meanwhile: () => Promise<unknown>, resumed?: () => Promise<unknown>) => {
         const child = spawn(python, ['-c', PAUSED_MAIN, path, String(pid)], { cwd: root,
           env: { ...process.env, AFLDB_IMPORT_DATABASE_URL: process.env.AFLDB_TEST_IMPORT_DATABASE_URL } });
         let output = '';
@@ -1550,6 +1552,8 @@ held[0].close()
           await Promise.race([read, exit]);
           expect(output).toContain('DATES-READ');
           await meanwhile();
+          child.stdin.end('\n');
+          await resumed?.();
         } finally {
           child.stdin.end('\n');
           await exit;
@@ -1567,6 +1571,45 @@ held[0].close()
                      SELECT ${pid}, id, ${path}, '1990-01-01', 'i419_fixture', 'sourced', 1 FROM sources WHERE key = 'manual_admin_edit'
                      RETURNING id)
           UPDATE players SET dob_evidence_id = e.id FROM e WHERE players.id = ${pid}`;
+
+        if (acceptance === 'open') {
+          let commit!: () => void;
+          const gate = new Promise<void>((resolve) => { commit = resolve; });
+          let decided!: () => void;
+          const isDecided = new Promise<void>((resolve) => { decided = resolve; });
+          let deciding: Promise<unknown> = Promise.resolve();
+          try {
+            expect(await paused(async () => {
+              deciding = sql.begin(async (tx) => {
+                await tx`UPDATE players SET dob = '1990-01-05' WHERE id = ${pid}`;
+                const [{ id }] = await tx<{ id: string }[]>`
+                  SELECT id::text AS id FROM data_issues WHERE entity_type = 'player' AND entity_id = ${pid} AND resolved_at IS NULL`;
+                const token = (await readBirthDateEvidenceToken(tx, id))!;
+                expect(await acceptBirthDateDiscrepancyLocked(tx, {
+                  issueId: id, evidenceToken: token, reason: 'Reviewed: the corrected date is kept (fixture).', adminUserId: admin.id }))
+                  .toMatchObject({ ok: true });
+                decided();
+                await gate;
+              });
+              await Promise.race([isDecided, deciding]);
+            }, async () => {
+              let waiting = 0;
+              for (let i = 0; i < 2_000 && waiting === 0; i += 1) {
+                [{ waiting }] = await sql<{ waiting: number }[]>`
+                  SELECT count(*)::int AS waiting FROM pg_stat_activity
+                   WHERE datname = current_database() AND usename = 'afldb_import' AND wait_event_type = 'Lock'`;
+                if (waiting === 0) await new Promise((resolve) => setTimeout(resolve, 10));
+              }
+              commit();
+              await deciding;
+              expect(waiting, 'the stage waits for the open acceptance').toBe(1);
+            })).toEqual({ rc: 0, open_against: [] });
+          } finally {
+            commit();
+            await Promise.allSettled([deciding]);
+          }
+          return;
+        }
 
         // The administrator corrects the date and accepts the issue after the stage read the old date: nothing is filed.
         expect(await paused(async () => {

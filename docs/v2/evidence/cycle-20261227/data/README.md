@@ -39,15 +39,18 @@ the whole state: no decision without its ledger row or the reverse, one open iss
 | LOW-1 | The birth-date stage had read the old date; an administrator then corrected it and accepted; the stage filed the accepted issue again (gone on the next run) | The stage reads the stored dates again after it has locked the open issues, and judges those |
 | LOW-2 | A connection **reset** during COMMIT said "could not be recorded" although the decision was stored | Once COMMIT was sent, only an error answered by the server is reported as a failure. Everything else says that the outcome is not known. A refusal stays the refusal |
 
+The stage's lock on the open issues has its own case: an acceptance that is not committed yet when the stage arrives.
+
 Both tests fail on the old code ([controls](results/mutants.txt)).
 
 ### A new defect, found by the suite: the latest decision was chosen by text
 
 `SELECT id::text AS id ... ORDER BY id DESC` sorts by the **output** column, so ledger decision 9 came after 10, and 99 after 100. When the decisions on one subject crossed such a number, the application took
-the older one as the latest. Effect: a further acceptance of that subject was refused ("could not be recorded", from the unique index of migration 120) on every try, and the replay after a promotion read a
-superseded decision as the current one. Nothing wrong could be stored: the unique index and the replay's own check on superseded decisions both refuse it. First seen as 2 failures of 32 on the rebuilt base; an earlier 32 of 32 on another
+the older one as the latest. Effect: a further acceptance of that subject was refused ("could not be recorded", from the unique index of migration 120) on every try, reopening its newest acceptance was refused
+too ("a later decision has been recorded"; by reading), and the replay after a promotion read a superseded decision as the current one: it could report a newer, standing acceptance as `reopened` or `superseded` and leave its issue open.
+The promotion check, which orders correctly, would have shown that. Nothing wrong could be stored: the unique index and the replay's own check on superseded decisions both refuse it. First seen as 2 failures of 32 on the rebuilt base; an earlier 32 of 32 on another
 database had simply not crossed such a number. Now fixed in the application's query and in three queries of the replay tool, by naming the table's column (no migration). A test
-moves the id sequence to the boundary on purpose, for both kinds. **The release DEV serves now (`ef78be21`) has the defect**; the first use makes decisions 1 to 3 and is not affected. The frozen candidate
+moves the id sequence to the boundary on purpose, for both kinds, and puts it back. **The release DEV served on 27 December (`ef78be21`) has the defect**; the first use makes decisions 1 to 3 and is not affected. The frozen candidate
 `3439bb3f` does not contain this code.
 
 **Noted, not changed.** When the server closes the connection in the middle of a transaction, postgres.js 3.4.9 still writes its ROLLBACK to the closed socket and throws outside every promise. Next logs
@@ -57,7 +60,7 @@ The two legacy birth-date passes still use the dates they read at the start; the
 ## 4. First use on DEV
 
 [`419/FIRST-USE-DEV.md`](419/FIRST-USE-DEV.md): three commands (`prepare`, `run`, `after`) and one decision, instead of seven. The script now compares the dry run and the counts with the expected
-figures itself. DEV, read-only, 26 Dec 20:50Z, release `ef78be21`: `pre` passes; 0 issues, 0 decisions ([`results/dev-readonly.txt`](results/dev-readonly.txt)).
+figures itself. DEV, read-only, 26 Dec 20:50Z, release `ef78be21`: the 26 December checks pass (the script now refuses that release: it lacks this cycle's fixes); 0 issues, 0 decisions ([`results/dev-readonly.txt`](results/dev-readonly.txt)).
 Rehearsed from its own code blocks on a private restore of a fresh DEV dump: [`results/standin.txt`](results/standin.txt).
 
 ## 5. ISSUE-426
@@ -80,7 +83,7 @@ Code revision `568b8e38`, host streamanator, Node 22, unless stated. Only docume
 | Typecheck; lint gate | exit 0; exit 0 (existing debt 338, unchanged) |
 | Old code against the new tests | every control fails as intended |
 | The real page, production build | 43 passed, 0 failed. The worker killed at the activity row left one activity row, a permitted outcome. The first attempt did not start: its build hit the 5 s statement timeout on one player page under disk load |
-| First use, reopen, refusals, rollback and back; ISSUE-426 export and verify on synthetic rows | all as the procedure says, on a private restore of a DEV dump with the release DEV serves (`fsync` off there) |
+| First use, reopen, refusals, rollback and back; ISSUE-426 export and verify on synthetic rows | all as the procedure says, on a private restore of a DEV dump (`fsync` off there). The page was the build DEV served, `ef78be21`; the checkout, and so the stage, was `568b8e38` |
 
 **Not run:** the 26 December killed-writers script (`d-kill.mts`), `draftguru-import`, `privileges` and `release-gates` on a populated base.
 Results: [`durability`](results/durability.txt), [`checks`](results/checks.txt), [`page`](results/page.txt), [`standin`](results/standin.txt), [`mutants`](results/mutants.txt), [`dob run 1`](results/dob-enrichment-run1.txt).

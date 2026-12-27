@@ -2,10 +2,10 @@
 # AFLDB-ISSUE-419, first use of the birth-date discrepancy workflow on DEV. OWNER-RUN; the procedure is ../FIRST-USE-DEV.md. Each phase ends in one line,
 # `<PHASE>-OK …`, or stops with `STOP: …` and exit 2. Only `run` and `again` write to afldb_dev, through the repository's own birth-date stage.
 # The owner uses three phases:
-#   prepare <new dir>   pre + backup + dry, then the dry run's figures against the expected ones. Changes nothing in afldb_dev
+#   prepare <new dir> <release id>   pre + backup + dry, then the dry run's figures against the expected ones. Changes nothing in afldb_dev
 #   run <dir>           the stage, once; refuses unless `prepare` passed and nothing changed since; then the counts
 #   after <dir>         after the decision: the counts, then the stage again, which must file nothing
-# and, when something is unclear, `state` (counts, read-only). The parts of `prepare` and `after` can be run alone: pre, backup <new dir>, dry <dir>, again <dir>.
+# and, when something is unclear, `state` (counts, read-only). The parts of `prepare` and `after` can be run alone: pre <release id>, backup <new dir>, dry <dir>, again <dir>.
 # Passwords travel only in the environment. The FU_ variables exist for the rehearsal.
 set -u -o pipefail; umask 077
 DEV=${FU_DEV:-/home/arm/projects/afldb}; LABEL=${FU_LABEL:-club-lists-20260905}; BIN=/usr/lib/postgresql/16/bin; HERE=$(cd "$(dirname "$0")" && pwd)
@@ -16,7 +16,16 @@ as_backup() { local d re='^postgres(ql)?://([^:/@]+):([^@]*)@([^:/]+):?([0-9]*)/
   [ "${BASH_REMATCH[6]}" = afldb_dev ] || stop "the backup DSN does not name afldb_dev"
   ( printf -v PGPASSWORD '%b' "${BASH_REMATCH[3]//\%/\\x}"; export PGPASSWORD PGUSER="${BASH_REMATCH[2]}" PGHOST="${BASH_REMATCH[4]}" PGPORT="${BASH_REMATCH[5]:-5432}" PGDATABASE=afldb_dev PGOPTIONS='-c default_transaction_read_only=on'; "$@" ); }
 q() { as_backup "$BIN/psql" -X -q -At -v ON_ERROR_STOP=1 -c "$1"; }
-quiet() { local s; for s in afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service; do [ "$(systemctl is-active $s)" = inactive ] || stop "$s is running: wait until it has finished"; done; }
+# No settle job may be running. The Brownlow timer starts one every 5 minutes for a moment, so wait up to 2 minutes. `failed` is not running: its last run failed.
+quiet() { local s a n; for s in afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service; do n=0
+  while a=$(systemctl is-active $s); [ "$a" != inactive ] && [ "$a" != failed ]; do n=$((n+5)); [ $n -le ${FU_WAIT:-120} ] || stop "$s is still running ($a). This step has not started: wait, then give the same command again"; sleep 5; done
+  [ "$a" != failed ] || echo "NOTE $s is not running; its last run failed. That is a separate matter"; done; }
+# DEV serves exactly the release the owner named, the checkout is at its commit, and that commit holds this cycle's stage
+release() { local now; now=$(basename "$(readlink -f "$SERVING")"); [[ $1 =~ ^[0-9a-f]{12}-.+$ ]] || stop "give the release id you were told, in the form <12 characters>-<build>"
+  [ "$now" = "$1" ] || stop "DEV serves $now, not $1: do not go on; ask"
+  [ "${1:0:12}" = "$(git -C "$DEV" rev-parse --short=12 HEAD)" ] || stop "the DEV checkout is not at the serving release's commit"
+  [ -z "$(git -C "$DEV" --no-optional-locks status --porcelain -uno)" ] || stop "the DEV checkout has tracked changes"
+  grep -q 'def reconcile_current_disagreements' "$DEV/tools/migration/enrich_birth_dates_afltables.py" || stop "this release does not hold the 27 Dec fixes: deploy them first"; }
 stage() { ( unset AFLDB_IMPORT_DATABASE_URL; set -a && . "$DEV/.env" && set +a; cd "$DEV" && PYTHONDONTWRITEBYTECODE=1 .venv/bin/python tools/migration/enrich_birth_dates_afltables.py --label "$LABEL" "$@" ) 2>&1; }
 target() { grep -qE '^ *target: afldb_import@[^ ]+/afldb_dev$' "$1" || stop "the stage did not name afldb_dev as its target"; }
 figures() { grep -E '^ +(paths resolved|players reached|disagree: |disagreements to record)' "$1"; }
@@ -29,13 +38,11 @@ MARK="SELECT (SELECT md5(string_agg(id||'|'||coalesce(dob::text,'-')||'|'||dob_d
 counts() { q "$STATE" | sed -E 's/ with birth date=[0-9]+$//'; }
 want() { printf 'dob_conflict open=%s accepted=%s\nledger accepted=%s reopened=%s\nplayers disputed=%s\nflags that disagree with the open issues=0\n' "$@"; }
 case "${1:-}" in
-prepare) D=${2:?prepare <new dir>}; for p in pre "backup $D" "dry $D"; do bash "$0" $p || stop "prepare ended at \`${p%% *}\`; nothing was changed in afldb_dev"; done
+prepare) D=${2:?prepare <new dir> <release id>}; ID=${3:?prepare <new dir> <release id>}; for p in "pre $ID" "backup $D" "dry $D"; do bash "$0" $p || stop "prepare ended at \`${p%% *}\`; nothing was changed in afldb_dev"; done
   F=$D/2-dry.txt; grep -qE "fill ${FU_FILL:-92} \(dob NULL\)" "$F" && grep -qE 'existing disagree 2 \(' "$F" && grep -qE 'page-conflict players 0 ' "$F" && [ "$(grep -oE '^ +disagree: player [0-9]+' "$F" | grep -oE '[0-9]+$' | sort -n | tr '\n' ' ')" = '6330 11043 ' ] \
     || stop "the dry run's figures are not the expected ones (fill 92, disagree 2: players 6330 and 11043, page-conflict 0): do not run the stage; ask"
-  touch "$D/prepared"; echo "PREPARE-OK $D" ;;
-pre) [ "$(readlink -f "$SERVING" | xargs basename | cut -c1-12)" = "$(git -C "$DEV" rev-parse --short=12 HEAD)" ] || stop "the DEV checkout is not at the serving release's commit"
-  [ -z "$(git -C "$DEV" --no-optional-locks status --porcelain -uno)" ] || stop "the DEV checkout has tracked changes"
-  grep -q 'def adjudicated_fingerprints' "$DEV/tools/migration/enrich_birth_dates_afltables.py" || stop "this release does not hold the 26 Dec fixes: deploy them first"
+  echo "$ID" > "$D/prepared"; echo "PREPARE-OK $D" ;;
+pre) release "${2:?pre <release id>}"
   [ "$(q "SELECT max(name) FROM afldb_meta.schema_migrations")" = 120_data_issue_adjudications.sql ] || stop "the ledger is not at migration 120"
   [ "$(q "SELECT count(*) FROM players WHERE dob IS NOT NULL AND dob_evidence_id IS NULL")" = 0 ] || stop "a player has a birth date with no evidence row: the stage would refuse to commit"
   [ "$(q "SELECT (SELECT count(*) FROM data_issues WHERE issue_type IN ('dob_conflict','dob_internal_conflict'))+(SELECT count(*) FROM data_issue_adjudications)")" = 0 ] || stop "discrepancies or decisions already exist: this is not a first use"
@@ -55,7 +62,7 @@ backup) D=${2:?backup <new dir>}; [[ $D = /* ]] && [ ! -e "$D" ] || stop "give a
 dry) D=${2:?dry <dir>}; [ -s "$D/SHA256SUMS" ] || stop "no backup in $D"; quiet; stage --validate-only > "$D/1-validate.txt"; rc=$?; [ $rc = 0 ] || { tail -5 "$D/1-validate.txt"; stop "validate-only exit $rc"; }
   stage --dry-run > "$D/2-dry.txt"; rc=$?; [ $rc = 0 ] || { tail -5 "$D/2-dry.txt"; stop "dry run exit $rc"; }; target "$D/2-dry.txt"; figures "$D/2-dry.txt" | tee "$D/figures.txt"
   [ "$(q "$MARK")" = "$(cat "$D/mark.txt")" ] || stop "afldb_dev changed since the backup: take a new one"; echo "DRY-OK nothing written; compare the figures with the procedure" ;;
-run) D=${2:?run <dir>}; [ -e "$D/prepared" ] || stop "run \`prepare\` first"; [ ! -e "$D/3-run.txt" ] || stop "$D/3-run.txt exists: the stage was already started once. Read \`state\`; do not start it again here"; quiet
+run) D=${2:?run <dir>}; [ -e "$D/prepared" ] || stop "run \`prepare\` first"; [ ! -e "$D/3-run.txt" ] || stop "$D/3-run.txt exists: the stage was already started once. Read \`state\`; do not start it again here"; release "$(cat "$D/prepared")"; quiet
   [ "$(q "$MARK")" = "$(cat "$D/mark.txt")" ] || stop "afldb_dev changed since the backup and the dry run: start again at \`prepare\` with a new directory"
   stage > "$D/3-run.txt"; rc=$?; grep -E 'dob_conflict \(|batch ' "$D/3-run.txt"; [ $rc = 0 ] || { tail -5 "$D/3-run.txt"; stop "the stage ended with exit $rc: read \`state\`, do not run it again"; }
   target "$D/3-run.txt"; diff "$D/figures.txt" <(figures "$D/3-run.txt") || stop "the real run's figures differ from the dry run's"

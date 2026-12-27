@@ -15,6 +15,12 @@ unit rc=1 2494s 2026-12-26T22:31:23Z
 
 QUAL-DONE
 
+The two failed tests of that run:
+  coach-reconciliation: "the recovered bundle replays to the tracked parsed files and the manifest"
+    ERROR: coaches-20260905: AFLDB-COACH-RAW-REPLAY REFUSED: the raw bundle coaches-20260905-raw.tar is not a regular file; nothing was loaded
+  draftguru-acquisition: "rebuilds byte-identically from the accepted Stage A snapshot"
+    AssertionError: expected 1 to be +0 (exit status of the sample tool)
+
 == the two failed files alone, with real copies of the snapshot files instead of links
 
  RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261227/data/chk
