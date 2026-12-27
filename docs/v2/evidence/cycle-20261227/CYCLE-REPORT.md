@@ -4,7 +4,7 @@ Cycle under the owner's two instructions of 27 December 2026. **Production was n
 unchanged, and nothing merged in this cycle is in it. Sources: the stream returns and reviews, checked against the merged repository. Times are UTC;
 dates of owner decisions are Melbourne dates.
 
-**Status:** validated at `8a308a86` and deployed to DEV on 27 December 2026. Clean-up follows the merge of the records PR (section 13).
+**Status:** validated at `8a308a86` and deployed to DEV on 27 December 2026. The rest of the clean-up follows the merge of the records PR (section 13).
 
 ## 1. Summary
 
@@ -55,6 +55,7 @@ The merged head is the merge's second parent. Counts are CRIT / HIGH / MED / LOW
 the theme intends (#168); a database name used again under one label is not noticed by the integration command, which its documentation warns about (#172); a browser navigation of 5 to 15 s passes without a
 message, and one production-parity check still expects Classic's dash (#175). When every game still to be played is malformed, even a single last one, the fixture settle
 ends with exit 1 and leaves no entry in Admin > Fixtures (#174).
+Also open: one LOW each of #171 (free space is checked only before a restore check) and #177 (optional, a documentation sentence). None of the four of #165 remains: #166 corrected the one in the merged text, and the other three concerned private files, since corrected.
 
 ## 4. Owner decisions of 27 December 2026
 
@@ -69,7 +70,7 @@ None of them authorises a production release.
 
 ## 5. Validation of the streams
 
-Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` on Linux, Node 22.23.2. Failed runs are included.
+Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` on Linux, Node 22.23.2. The main runs, failed ones included; other failed first runs are in each stream's record.
 
 | PR | Check | Revision | Result | Exit |
 |---|---|---|---|---|
@@ -81,6 +82,7 @@ Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` 
 | #170 | `d4p4`, ordinary containers; emulated machines | undated revision | 17 of 22, **FAIL**; 21 of 22, **FAIL** | see (b) |
 | | `qbs-run`, emulated: first try; second | undated revision | **failed in the set-up**; 7 of 7 | not captured (b) |
 | #171 | archive harness; PostgreSQL harness | `4169c191`; `7dba70ee` | 95 / 0 / 0; 15 / 0 / 0 | 0; 0 |
+| | `mutants.py`; the survivor was a gap in the tests, closed in `4169c191` | `7dba70ee` | **82 of 83** caught | **1** |
 | #172 | `test:integration:all`, 11 of 11 profiles | `6378c801` | 8,069 / 0 / 13 | 0 |
 | | DB-free | `bd925c6d` | 15,347 / **1** / 25 (c) | **1** |
 | #173 | DB-free | `38258dd4` | 15,416 / **2** / 26 (c) | **1** |
@@ -101,7 +103,7 @@ Totals are passed / failed / skipped. "DB-free" is the full `npm run test:unit` 
 
 - **(b)** Neither rehearsal is a pass of its committed form. Each `d4p4` scenario passed once, no run passed all 22. The one failure in emulated machines was a wait of 1 s instead of 0; a slow machine is the likely cause, not proven. Both are owed again at the dated revision.
 - **(c)** Time limits of 30 or 60 s in tests that walk many files (`db-test-rebuild`, `v2-module-boundaries`), under load. Load is the likely cause, not proven. No limit was raised in the repository (ISSUE-445).
-- **No clean full DB-free run exists** for the final heads of #169, #171, #172, #173, #174, #176, #177 and #178. The consolidated run supplied it for the merged code (section 6).
+- **No clean full DB-free run exists** for the final heads of #167, #169, #171, #172, #173, #174, #176, #177 and #178. The consolidated run supplied it for the merged code (section 6).
 - **First run after the merge:** the integration command on the merged code, with the new durability suite inside it (section 6).
 
 ## 6. Consolidated validation
@@ -130,7 +132,7 @@ No new product fault. **One lane ends with exit 1.** The test database cluster r
 | Workstation test file (Windows, Node 26) | 83 / 0 / 0 | 0 |
 
 - **(d)** A fault in the validation script: a variable clash stopped the copy of the database, so no application was running. No probe, expectation or limit was changed for the second run.
-- **(e)** Behind the production proxy configuration the proxy's own `Referrer-Policy` replaces the application's. This is the limit already in the [430 record](430/README.md), not a new fault. It closes only with the prepared proxy packets, which are the owner's decision.
+- **(e)** Behind the production proxy configuration the proxy's own `Referrer-Policy` replaces the application's. This is the limit already in the [430 record](430/README.md), not a new fault. The prepared proxy packets change logging only. The header itself needs a separate, small proxy change that is not prepared ([430 record](430/README.md)). Both are the owner's decision.
 - **Promotion rehearsal:** its 12 checks cover stored discrepancy decisions (ISSUE-421). The changed DraftGuru importer (ISSUE-439) ran in it, but no check covers a draft link made by an administrator.
 - **Skipped, DB-free:** 20 need a database (run in the integration command), 2 the source root (run with it), 2 Windows, 1 another Node major, 1 a file outside the repository. Of the last four, one Windows test ran in the Windows lane; the other three were not run.
 - **Skipped, integration:** 13, all declared; four of the cases ran nowhere: two Gridley reports, the D-257-9 case and the no-restricted-importer case. **Browser:** 3 per design, written for one viewport only.
@@ -204,7 +206,7 @@ OD-12, the dated revision, Astra's review and the sitting date are open too ([re
 | When | Issue | Decision |
 |---|---|---|
 | Now | 351, 352 | the backup policy ([paper](backup-zero/OWNER-DECISION-PAPER.md)); whether a spare computer exists; send Astra part 1; OD-12 |
-| Now | 430, 428, 362 | the proxy packets; the attended DEV host installation; the hooks and the e-mail settings |
+| Now | 430, 428, 362 | the proxy packets (logging only) and the separate header change, not prepared; the attended DEV host installation; the hooks and the e-mail settings |
 | Before 17 Mar 2027 | 332 | accept the list rule and the kept evidence (both recommended) |
 | Before 17 Mar 2027 | 384 | the release with the correction; the reload |
 | Now that DEV has the release | 419 | two answers, then the first use |
@@ -217,8 +219,11 @@ OD-12, the dated revision, Astra's review and the sitting date are open too ([re
 - **#170:** the emulated rehearsals ran outside the shared job queue, at low priority and at most two at once, on the coordinator's instruction.
 - **#176 and #178:** some focused runs were outside the queue. **#167:** two planned measurements were not run, to reduce usage.
 - **DEV host:** 17 old DEV releases were deleted with the owner's approval. Four were kept, and the service stayed healthy.
+- **#177:** an early branch was pushed after a failed `evidence:check`. The match was an expression that generates a synthetic password, no real secret, and the branch was deleted from origin.
 - The cycle paused at a usage limit from 23:35Z on 26 December to 01:21Z on 27 December. Work that was running was resumed or repeated.
 
 ## 13. Clean-up
 
-Clean-up of worktrees, branches, the host folder and processes follows the merge of the records PR and is reported to the owner. Nothing is claimed here.
+**Done:** the worktrees and branches of the merged streams are removed: 14 worktrees, 16 branches on origin, 15 local ones.
+**Kept:** the unmerged gate proposal (ISSUE-351) and other unmerged local branches.
+**Still there:** the records branch and its worktree, the shared dependencies and the cycle folder on the DEV host. Their clean-up follows the merge of the records PR and is reported to the owner.

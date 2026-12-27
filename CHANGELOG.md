@@ -45,7 +45,7 @@ commit.
 
 ### One-time links and commit addresses (ISSUE-430, ISSUE-362) (27 December 2026; PR #177, merge `74217c2f`; not on production; on DEV since 27 December 2026)
 
-- The admin invite and beta sign-in links work when the page's scripts have not loaded, and allow only the site's origin in a referrer.
+- The admin invite and beta sign-in links work when the page's scripts have not loaded, and allow only the site's origin in a referrer (the application's rule; a proxy that sets its own header replaces it).
 - The error reports redact link credentials.
 - With the repository hooks installed, a push or a local merge that would publish a personal address in an author, committer, trailer or tag is refused.
 
