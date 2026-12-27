@@ -1695,6 +1695,8 @@ describe('a fault of one game holds one fixture, not the season (AFLDB-ISSUE-433
   });
 
   it('the command returns 0 when all is settled, 3 when a game is held, and 1 when nothing is written (L-5)', async () => {
+    /** The command refuses an id that is not of the provider's form, so this suite's marked ids are written in that form. */
+    const real = (id: string) => id.replace(PREFIX, 'CD_M2026999');
     const projectRoot = mkdtempSync(join(tmpdir(), 'v2-fx-exit-'));
     try {
       mkdirSync(join(projectRoot, 'data', 'reference'), { recursive: true });
@@ -1709,7 +1711,7 @@ describe('a fault of one game holds one fixture, not the season (AFLDB-ISSUE-433
       const run = async (label: string, matches: Json[], mode: string) => {
         const dir = join(projectRoot, 'data', 'sources', 'afl_api', 'fixtures', label);
         mkdirSync(dir, { recursive: true });
-        const bytes = JSON.stringify({ matches });
+        const bytes = JSON.stringify({ matches: matches.map((m) => ({ ...m, providerId: real(m.providerId) })) });
         writeFileSync(join(dir, '00-season-matches.json'), bytes);
         writeFileSync(join(dir, 'manifest.json'), JSON.stringify({
           source_key: 'afl_api', acquisition_kind: 'afl_api_fixture_snapshot', season: SEASON,
@@ -1721,15 +1723,16 @@ describe('a fault of one game holds one fixture, not the season (AFLDB-ISSUE-433
         }, (m) => lines.push(String(m)));
         return { status, text: lines.join('\n') };
       };
-      expect(await run('exit-clean', records(), '--apply')).toMatchObject({ status: 0 });
+      const clean = await run('exit-clean', records(), '--apply');
+      expect(clean.status, clean.text).toBe(0);
       const before = await rows();
       expect(before).toHaveLength(3);
       for (const mode of ['--dry-run', '--apply']) {
         const held = await run('exit-held', mixed(toBeConfirmed), mode);
         expect(held.status, held.text).toBe(3);
-        expect(held.text).toMatch(/REVIEW HELD CD_MV2FX0001 venue_to_be_confirmed: .*Its stored fixture is unchanged\. New in this run\./);
-        expect(await byId(R1)).toEqual(before[0]);
-        expect((await byId(R2))!.matchDate).toBe(mode === '--apply' ? '2026-05-15' : before[1].matchDate);
+        expect(held.text).toMatch(new RegExp(`REVIEW HELD ${real(R1)} venue_to_be_confirmed: .*Its stored fixture is unchanged\\. New in this run\\.`));
+        expect(await byId(real(R1))).toEqual(before[0]);
+        expect((await byId(real(R2)))!.matchDate).toBe(mode === '--apply' ? '2026-05-15' : before[1].matchDate);
       }
       const settled = await rows();
       const refused = await run('exit-refused', mixed((r) => ({ ...r, away: r.home })), '--apply');
