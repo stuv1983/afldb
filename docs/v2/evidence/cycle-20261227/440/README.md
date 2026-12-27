@@ -25,3 +25,43 @@ least 2 blocks that the other arm never has; for a rebuild or an importer, at le
 - X1, X2 or X3 material and autovacuum does not close the gap by itself within 15 minutes: make the step effective where the connection owns the tables.
 - Otherwise: remove the calls that cannot work and correct the comments.
 - X4 is judged separately, because those callers say they need the statistics inside the transaction.
+
+## 2. Deviations
+
+- The host's disk was saturated. `fsync` was turned **off** on these disposable clusters, on cluster A in the middle of the first rebuild of X1 (arm N, block 1). Block 1's
+  rebuild **times** are therefore not comparable and are not used.
+- X1 block 3 and all of X3 were **not run**, because the owner asked for less usage. So the rebuild time rests on one pair, and the registered three-pair test was not completed.
+- X4's `before` state is an artificial reset of every `match_id`, the same preparation as `tools/dev/prepare-brownlow-clean-clone.ts` without its `ANALYZE`.
+
+## 3. Results
+
+Tables: [results/analysis.md](results/analysis.md), raw events beside it, made by `tools/analyse440.py`.
+
+- **Cause.** The importers connect as `afldb_import`, which owns no table. PostgreSQL 16 lets only the table owner, the database owner or a superuser analyze a table; otherwise it
+  skips it with a warning (SQLSTATE 01000) and reports success. No importer shows server messages.
+- **Callers (X0, X1).** DraftGuru, awards, Brownlow season and derived: 17 statements, 17 skipped, nothing in their output. A full rebuild sends 24
+  and all 24 are skipped: 0 of 47 non-empty tables had statistics at the end with autovacuum off; 18 with the effective variant. By reading only: `import_legacy_afl.py` (retired path) and
+  `tools/aflw/load_staging.py` use the same role. `ANALYZE pg_ctx` in `rebuild_derived.py` works: it is the session's own temporary table. No rebuild stage depends on the step: both arms passed 91 checks.
+- **Rebuild time (X1, one valid pair):** 767 s against 737 s with an effective step, 4 % (threshold 10 %).
+- **Queries straight after a rebuild (X1, 2 blocks):** no material item. An effective step would not replace the `VACUUM (ANALYZE)` of `docs/testing.md`: matching 24 names still took about a second, because the pending
+  index list remains (ISSUE-436).
+- **Routine re-import (X2, 5 blocks):** 49 items, 0 material differences in either direction. Autovacuum had analyzed every due table 16 to 17 s after it was turned on.
+- **ISSUE-427:** its fix does not depend on statistics, and this step ran after that import's commit, so it could not have helped the import that hung. X3 was not run.
+- **Timing failures:** the known ones come from copies taken before autovacuum (ISSUE-436) and from disk load. None was traced to this step.
+- **Brownlow round-vote plan (X4, 3 blocks), the one place it matters.** `refreshBackfillStatistics` is skipped in the same way when the caller is `afldb_import`, the role that
+  `tools/v2/brownlow-season-attach.ts` documents. After a bulk change of `match_id`:
+
+| Scope | as `afldb_import` | as `afldb_owner` |
+|---|---|---|
+| One season | 148, 167, 156 s | 0.6 s each |
+| All seasons | stopped at 300 s, 3 of 3 | 4.6 to 5.4 s |
+
+  The one-season result is identical (same digest): slow, not wrong. Normal use of the attachment tool was not reproduced.
+
+## 4. Decision and change
+
+**Removed**, not made effective: no material benefit was measured, and making it work needs a new grant or an owner credential in the importers. The comments now say that autovacuum owns statistics.
+Two tests hold it: no Python tool may analyze anything but its own temporary table (DB-free), and `afldb_import` owns no table (integration). For X4 only the comments were corrected; the query was not changed.
+
+After the change (`6ab7ada0`, Node 22, streamanator): derived, awards (2 groups), Brownlow season and DraftGuru imports each exit 0 with no refusal logged; `privileges.test.ts` 47 passed / 0 failed / 0 skipped, exit 0;
+full DB-free suite 15,249 / 0 / 23, exit 0; typecheck and lint gate exit 0. No full rebuild and no full integration suite was run on the changed code.
