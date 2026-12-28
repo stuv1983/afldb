@@ -13,6 +13,9 @@ unlinked new player stops the whole night. "Linking" is an administrator's decis
 >    AFLDB holds exactly one person with that name, not linked to another id, and nobody with a very similar name who could be meant. And that person is tied to this club:
 >    - a player already in AFLDB, who last played this season or last or has never played, and is not at another club this season: on the club's list this season, played for it this season or last, or drafted by it within four years; or
 >    - a drafted person not yet in AFLDB as a player: drafted by this club within four years. Confirming also adds the player to AFLDB.
+>
+>    No other player waiting on the page has the name. For a drafted person not yet a player: no unlinked player tied to the club has the same first name or the same surname, and nobody has decided
+>    about that draft record.
 > 2. Every other player is held back and decided singly on the player's own page.
 > 3. Nothing is ticked in advance and there is no "select all". A tick is my decision about that one player, after reading the evidence beside the name.
 > 4. The conditions are checked again when the link is written. If anything changed, that player is refused.
@@ -20,7 +23,7 @@ unlinked new player stops the whole night. "Linking" is an administrator's decis
 >    with something outside AFLDB, such as the club's announcement of the debut: is this the person drafted in that year, of that age, or a new signing? If unsure, I leave the player unticked.
 > 6. I check the day's links again before the next 05:00 run. The page lists them by id only, so I open each one. Until that run I can take a link back; afterwards I cannot do so on a page.
 > 7. If the AFL API later changes a linked player's name, nothing tells me. Birth dates are not used.
-> 8. Any change to the conditions in point 1 needs my acceptance again.
+> 8. Any change to the conditions in point 1 (rule version `afl-api-debutant/1`) needs my acceptance again.
 >
 > This replaces, for the players on this list only, the earlier decision that every id is decided alone and without a suggestion. A night with an unlinked player is still refused as a whole.
 
