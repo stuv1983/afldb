@@ -81,7 +81,9 @@ def inside(names):
             return mock.patch.object(tool.Workspace, 'begin', begin)
 
         def elsewhere(self):
-            """Bytes used outside the workspace: the destination, and the source, state and temporary files."""
+            """MiB used outside the workspace: the destination, and the source, state and temporary files."""
+            # The harness's own database is there too. It writes what it still has in memory now, and not at a moment of its own during an attack.
+            subprocess.run([f'{pg_harness.BIN}/psql', '-X', '-q', '-h', pg_harness.SOCK, '-U', 'harness', '-d', 'postgres', '-c', 'CHECKPOINT'], env=pg_harness.ENV, check=True)
             return [tool.Probe().space(p)[1] >> 20 for p in ('/dev/shm', '/tmp')]
 
         def gone(self, seconds=5):

@@ -52,7 +52,7 @@ def setUpModule():
     subprocess.run([f'{BIN}/initdb', '-D', f'{BASE}/data', '-U', 'harness', '-A', 'trust', '-E', 'UTF8', '--locale=C.UTF-8'],
                    env=ENV, check=True, capture_output=True)
     with open(f'{BASE}/log', 'wb') as log:
-        SERVER = subprocess.Popen([f'{BIN}/postgres', '-D', f'{BASE}/data', '-k', SOCK, '-c', 'listen_addresses=', '-c', 'fsync=off',
+        SERVER = subprocess.Popen([f'{BIN}/postgres', '-D', f'{BASE}/data', '-k', SOCK, '-c', 'listen_addresses=', '-c', 'fsync=off', '-c', 'autovacuum=off',
                                    '-c', 'max_wal_size=64MB', '-c', 'min_wal_size=32MB'],
                                   env=ENV, stdout=log, stderr=log)
     while subprocess.run([f'{BIN}/pg_isready', '-q', '-h', SOCK], env=ENV, check=False).returncode:
