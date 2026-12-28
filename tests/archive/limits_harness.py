@@ -154,7 +154,10 @@ def inside(names):
             codes = {'run': {}, 'restore-check': {}}
             for room in (*range(1, 16), 40):
                 for operation, seen in codes.items():
-                    more = number('pids.max') - number('pids.current') - room - 1
+                    before = None  # ended processes of the case before still count until they are collected
+                    while before != (before := number('pids.current')):
+                        time.sleep(0.5)
+                    more = number('pids.max') - before - room - 1
                     with subprocess.Popen(['/usr/bin/python3', '-c', hold, str(more)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as other:
                         self.assertEqual(other.stdout.readline(), b'ready\n')
                         self.assertEqual(number('pids.max') - number('pids.current'), room)  # premise

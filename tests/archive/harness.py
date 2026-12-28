@@ -547,6 +547,10 @@ time.sleep(0.2)
             # the stub is the only program with this path in its command line
             found = subprocess.run(['pgrep', '-f', f'{self.tmp}/bin/pg_restore'], capture_output=True, text=True, check=False).stdout.split()
             return [p for p in found if os.path.exists(f'/proc/{p}')]
+        # What the program ends after an operation that was killed would hide a gap here (pg_harness.py: test_operation_killed_while_a_dump_computes).
+        orphans = mock.patch.object(tool, 'end_orphans', lambda _: None)
+        orphans.start()
+        self.addCleanup(orphans.stop)
         self.stub(runaway + 'print("1; 0 1 TABLE DATA x")\n')
         self.go(0, 'run')
         self.assertEqual(left(), [])

@@ -130,7 +130,7 @@ MUTANTS = [
     ('memory dumps written', '            resource.setrlimit(resource.RLIMIT_CORE, (core, core))\n', ''),
     ('children outlive an operation', '            end_descendants(os.getpid())\n            write_all(w,', '            write_all(w,'),
     ('children get out from under it', '            kernel(libc.prctl, 36, 1, 0, 0, 0)', '            pass'),
-    ('children outlive a killed operation', '    reaped(pid, 5)\n    end_orphans({*known, pid})\n', '    reaped(pid, 5)\n', 'pg_harness.py'),
+    ('children outlive a killed operation', '    while (left := set(', '    while False and (left := set(', 'pg_harness.py'),
     ('children outlive a stopped operation', '            end_descendants(pid, 5)\n', ''),
     ('PostgreSQL outlives the program', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: end with this program\n', '', 'pg_harness.py'),
     ('anything removed from the workspace', "if not re.fullmatch(r'restore-\\d{8}T\\d{6}Z-\\d+|gpg-\\w{8}', d) or", 'if'),
