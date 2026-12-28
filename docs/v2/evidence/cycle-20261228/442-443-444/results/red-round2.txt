@@ -1,26 +1,45 @@
 # red3.sh: tests of the head on the code of 5f8f2d43, then two mutations. Reduced from the raw log.
 RED3 code 5f8f2d43, tests of the head
+ × 'All-Australian': the next import restores a decision whose row an older import undid 2773ms
    → expected { id: 6, player: null, …(1) } to deeply equal { id: 6, player: null, …(1) }
+ × '22 Under 22': the next import restores a decision whose row an older import undid 122451ms
    → expected { id: 1245, player: 10741, …(1) } to deeply equal { id: 1245, player: 1, …(1) }
+ × 'club best and fairest': the next import restores a decision whose row an older import undid 1903ms
    → expected { id: 1646, player: null, …(1) } to deeply equal { id: 1646, player: null, …(1) }
+ × 'named medals': the next import restores a decision whose row an older import undid 2513ms
    → expected { id: 2439, player: null, …(1) } to deeply equal { id: 2439, player: null, …(1) }
+ × 'Rising Star nominations': the next import restores a decision whose row an older import undid 2140ms
    → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+ × 'Hall of Fame': the next import restores a decision whose row an older import undid 1710ms
    → expected { id: 3, player: null, …(1) } to deeply equal { id: 3, player: null, …(1) }
+ × 'honour teams': the next import restores a decision whose row an older import undid 1513ms
    → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+ × 'captaincies': the next import restores a decision whose row an older import undid 3702ms
    → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+ ✓ 'first-kick goals': the next import restores a decision whose row an older import undid 3804ms
+ × 22 Under 22: a changed name under a decided key still refuses, whatever the row says 116731ms
+ × after-the-siren records: a row whose source key has gone, suppressed while the loader runs > the page waits, and records nothing on a row that has gone 1159ms
    → expected { ok: true, …(4) } to match object { ok: false }
+ × after-the-siren records: a row whose source key has gone, suppressed while the loader runs > saved after the first check, while the loader waits for its rows: the loader refuses and keeps the row 1071ms
+ × a Brownlow finalisation that starts between the round-vote loader check and its delete waits, and its votes stay 739ms
    → expected false to be true // Object.is equality
+ × a promoted award file > 'all_australian': keeps the player an administrator chose, and a confirmed-unlinked decision 359ms
    → expected [] to deeply equal [ StringContaining{…} ]
+ × a promoted award file > 'rising_star': keeps the player an administrator chose, and a confirmed-unlinked decision 360ms
    → expected [] to deeply equal [ StringContaining{…} ]
+ × a promoted award file > the promotion returns what it did not apply, and keeps it with the batch 381ms
    → expected { ok: true, applied: 1, batchId: '51' } to match object { ok: true, applied: 1, …(1) }
       Tests  15 failed | 1 passed | 25 skipped (41)
 VITEST_EXIT 1
 MUT1 definition locks off
+ ✓ voiding a winner while its award is reloaded does not deadlock with the import (before its first winner) 1638ms
+ × voiding a winner while its award is reloaded does not deadlock with the import (after it wrote the award) 2650ms
    → expected '{"ok":false,"error":"The record could…' not to match /deadlock/
 "{\"ok\":false,\"error\":\"The record could not be changed: deadlock detected\",\"reason\":\"failed\"}"
       Tests  1 failed | 1 passed | 39 skipped (41)
 VITEST_EXIT 1
 MUT2 picks out of the digest
+ × the state the reload guard compares under its locks changes with every kind of row the guard reads 7463ms
    → expected AssertionError: a pick alone: expected '[… { …(4) } to be Error: undo // Object.is equality
       Tests  1 failed | 48 skipped (49)
 VITEST_EXIT 1

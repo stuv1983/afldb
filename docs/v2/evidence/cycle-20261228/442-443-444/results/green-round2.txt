@@ -36,7 +36,7 @@ FILE tests/integration/admin-brownlow.test.ts
 node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
       Tests  48 passed (48)
 VITEST_EXIT 0
--- digest
+-- digest case (reads the guard state), whole file filtered to it
 node v22.23.2 rev 2d030ba2f2ecf7e92230d5d2359731c21ed3c313 dirty 0 db afldb_v2_lkd4_test
       Tests  1 passed | 48 skipped (49)
 VITEST_EXIT 0
