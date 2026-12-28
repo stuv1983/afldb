@@ -425,6 +425,9 @@ sections 1 to 3, each named once); **exit 1** when vitest succeeded but no test 
 load every DB-free test file and, on Linux, may skip only what `tests/unit-skips.json` declares (section 9). Arguments after `--` go to
 vitest; a selection needs no prerequisite. `npm run test:unit -- --no-preflight` starts the full suite without them, for example on Windows.
 
+**A signal to a runner alone** (SIGINT, SIGTERM, SIGHUP) stops what it started and ends it with 130, 143 or 129: `test:unit`, `test:integration:all`,
+`test:e2e:designs` and `test:proxy-links` (`tools/dev/own-children.mjs`). `isolated-pg.ts run` does not pass a signal on: signal the runner, not it.
+
 **Both scripts honour `.env`** (`tests/setup.ts` loads it in every worker). `test:unit` is DB-free only when
 `AFLDB_TEST_DATABASE_URL` is unset in the shell **and** in `.env`; otherwise its 20 DB-backed tests write to whatever
 `.env` names. `test:integration` outside `isolated-pg run` is shared mode against that same database. Never leave a

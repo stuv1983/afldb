@@ -9,15 +9,19 @@
  * application. Synthetic rows only, so it refuses to run outside `tools/v2/isolated-pg.ts run <disposable migrated database> --`.
  * No system service is touched: the private Caddy has no admin endpoint, no certificates and its own log folder.
  *
- * Exit 0: every check ran and passed. 1: a check failed or did not run. 2: usage error or refused target.
+ * Exit 0: every check ran and passed. 1: a check failed or did not run. 2: usage error or refused target. 129, 130, 143: ended by a
+ * signal; its server, Caddy and browser are stopped first.
  */
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawnSync, type ChildProcess } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { closeSync, mkdirSync, openSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createServer as createTcpServer } from 'node:net';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { markTestRun } from '../../tests/test-run';
+import { OwnChildren } from './own-children.mjs';
 
 export const STRICT = 'strict-origin';
 export const DEFAULT_POLICY = 'strict-origin-when-cross-origin';
@@ -107,6 +111,7 @@ async function portIsFree(port: number): Promise<boolean> {
 async function main(): Promise<number> {
   const options = parseArgs(process.argv.slice(2));
   if (process.env.AFLDB_V2_ISOLATED_PG !== '1') throw new Refusal('not under tools/v2/isolated-pg.ts run');
+  markTestRun(process.env);
   const [app, proxy, outside] = [options.portBase, options.portBase + 1, options.portBase + 2];
   for (const port of [app, proxy, outside]) if (!await portIsFree(port)) throw new Refusal(`port ${port} is in use`);
   const out = resolve(options.out);
@@ -127,25 +132,21 @@ async function main(): Promise<number> {
   });
   await new Promise<void>((done) => { outsideServer.listen(outside, '127.0.0.1', done); });
 
-  const checks: Check[] = [], secrets: string[] = [], children: ChildProcess[] = [];
+  const checks: Check[] = [], secrets: string[] = [], own = new OwnChildren();
   const newToken = () => { const t = randomBytes(24).toString('hex'); secrets.push(t); return t; };
   const hide = (text: string) => secrets.reduce((t, s) => t.replaceAll(s, 'TOKEN'), text);
   const start = (command: string, args: string[], cwd: string, log: string, env: NodeJS.ProcessEnv) => {
     const fd = openSync(log, 'a', 0o600);
-    const child = spawn(command, args, { cwd, env, stdio: ['ignore', fd, fd] });
-    closeSync(fd); children.push(child);
+    const child = own.start(command, args, { cwd, env, stdio: ['ignore', fd, fd] });
+    closeSync(fd);
     child.on('error', (e) => console.log(`${command}: ${e.message}`));
     return child;
   };
-  const stop = async (child: ChildProcess) => {
-    if (child.pid === undefined || child.exitCode !== null || child.signalCode !== null) return;
-    const gone = new Promise((done) => { child.once('exit', done); });
-    child.kill('SIGTERM');
-    const timer = setTimeout(() => child.kill('SIGKILL'), 15_000);
-    await gone; clearTimeout(timer);
-  };
+  const stop = (child: ChildProcess) => own.stop(child, 15_000);
 
-  const browser = await chromium.launch();
+  // Playwright's own handlers would end this process on SIGINT and swallow SIGTERM. The browser ends when its pipe to this process closes.
+  const browser = await chromium.launch({ handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false });
+  own.stopOnSignals((line) => console.log(line));
   try {
     const [{ id: issuer }] = await sql<{ id: number }[]>`INSERT INTO auth_users (email, role, disabled_at)
       VALUES (${`zqby-${randomBytes(4).toString('hex')}@example.invalid`}, 'super_admin', now()) RETURNING id`;
@@ -396,7 +397,7 @@ async function main(): Promise<number> {
     }
   } finally {
     await browser.close();
-    for (const child of children) await stop(child);
+    await own.stopAll();
     outsideServer.close();
     await sql.end({ timeout: 5 });
   }

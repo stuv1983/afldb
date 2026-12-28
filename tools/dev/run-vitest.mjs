@@ -18,6 +18,8 @@ import { constants } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { OwnChildren } from './own-children.mjs';
+
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UNIT = ['--exclude', 'tests/integration/**'];
 const REAL_CHANNELS = /^AFLDB_(ALARM_CMD|FAILURE_TRANSPORT|SMTP_\w+)$/; // as tests/test-run.ts, for vitest's own main process
@@ -54,7 +56,12 @@ export function judge({ status, signal, result, full, platform }) {
   return { code, problems, summary: `${passed} passed, ${failed} failed, ${skipped} skipped in ${files.length} files; vitest exit ${status ?? signal}` };
 }
 
-export function main(argv, { root = process.cwd(), run = spawnSync, version = process.version, platform = process.platform, say = console.error } = {}) {
+/**
+ * `run` starts the preflight; `runTests` starts vitest, and must let a signal through while it waits.
+ * @param {string[]} argv
+ * @param {{ root?: string, run?: any, runTests?: any, version?: string, platform?: string, say?: (line: string) => void }} [options]
+ */
+export async function main(argv, { root = process.cwd(), run = spawnSync, runTests, version = process.version, platform = process.platform, say = console.error } = {}) {
   const refuse = (why) => { say(`run-vitest: REFUSED, no test was started: ${why}`); return 2; };
   const wrong = nodeProblem(version);
   if (wrong) return refuse(wrong);
@@ -73,7 +80,10 @@ export function main(argv, { root = process.cwd(), run = spawnSync, version = pr
 
   const out = join(root, 'test-results', 'vitest', `${new Date().toISOString().replace(/[:.]/g, '')}-${process.pid}.json`);
   const reporters = [...(args.some((a) => a.startsWith('--reporter')) ? [] : ['--reporter=default']), `--reporter=${join(HERE, 'vitest-result-reporter.mjs')}`];
-  const r = run(process.execPath, [join(root, 'node_modules', 'vitest', 'vitest.mjs'), 'run', ...args, ...reporters], { cwd: root, env: { ...env, AFLDB_VITEST_RESULT: out }, stdio: 'inherit' });
+  const own = new OwnChildren();
+  if (!runTests) own.stopOnSignals((line) => say(`run-vitest: ${line}`));
+  const start = runTests ?? ((command, args, options) => own.run(command, args, options, false)); // vitest keeps the terminal
+  const r = await start(process.execPath, [join(root, 'node_modules', 'vitest', 'vitest.mjs'), 'run', ...args, ...reporters], { cwd: root, env: { ...env, AFLDB_VITEST_RESULT: out }, stdio: 'inherit' });
   if (r.error) return refuse(`vitest could not be started: ${r.error.message}`);
   let result = null;
   let unreadable = '';
@@ -90,4 +100,4 @@ export function main(argv, { root = process.cwd(), run = spawnSync, version = pr
   return code;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = await main(process.argv.slice(2));

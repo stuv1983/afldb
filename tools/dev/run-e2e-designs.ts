@@ -16,7 +16,7 @@
  * The verdict is the exported `evaluateDesign` / `evaluateRun` (tests/playwright-timeout-policy.test.ts); `main()` runs
  * only when this file is the script being executed.
  */
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import type { ChildProcess } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -26,6 +26,7 @@ import { SITE_DESIGNS, isSiteDesign, type SiteDesign } from '../../src/lib/site-
 import { witnessDesign } from '../../tests/e2e/support/design';
 import { assertSeededTarget, BY_DESIGN_SKIPS } from '../../tests/e2e/support/lane';
 import { markTestRun } from '../../tests/test-run';
+import { OwnChildren } from './own-children.mjs';
 
 export const ALL_DESIGNS: readonly SiteDesign[] = SITE_DESIGNS.map((d) => d.value);
 
@@ -201,6 +202,7 @@ export function parseOptions(argv: readonly string[]): Options {
 
 /* ------------------------------------------------------------------------------------------------ the I/O */
 
+const own = new OwnChildren();
 const say = (line: string) => process.stdout.write(`[e2e:designs] ${line}\n`);
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -213,9 +215,9 @@ function portIsFree(port: number): Promise<boolean> {
 }
 
 /** Runs one step with its output in `log`; throws on a non-zero exit. */
-function step(name: string, log: string, command: string, args: string[], env: NodeJS.ProcessEnv): void {
+async function step(name: string, log: string, command: string, args: string[], env: NodeJS.ProcessEnv): Promise<void> {
   const fd = openSync(log, 'w');
-  const r = spawnSync(command, args, { env, stdio: ['ignore', fd, fd] });
+  const r = await own.run(command, args, { env, stdio: ['ignore', fd, fd] });
   closeSync(fd);
   if (r.status !== 0) throw new Error(`${name} exited ${r.status ?? r.signal ?? message(r.error)} (${log})`);
 }
@@ -223,7 +225,7 @@ function step(name: string, log: string, command: string, args: string[], env: N
 async function serve(baseURL: string, port: number, log: string, env: NodeJS.ProcessEnv): Promise<ChildProcess> {
   if (!(await portIsFree(port))) throw new Error(`port ${port} is in use; the tests could reach another server`);
   const fd = openSync(log, 'w');
-  const server = spawn(process.execPath, ['server.js'], {
+  const server = own.start(process.execPath, ['server.js'], {
     cwd: resolve('.next/standalone'),
     env: { ...env, NODE_ENV: 'production', HOSTNAME: '127.0.0.1', PORT: String(port) },
     stdio: ['ignore', fd, fd],
@@ -236,18 +238,8 @@ async function serve(baseURL: string, port: number, log: string, env: NodeJS.Pro
     if (ok) return server;
     await new Promise((next) => { setTimeout(next, 250); });
   }
-  await stop(server);
+  await own.stop(server);
   throw new Error(`the server was not healthy within 60 s (${log})`);
-}
-
-/** Stops the server this run started, by its own process handle, and waits until it is gone. */
-async function stop(server: ChildProcess): Promise<void> {
-  if (server.exitCode !== null || server.signalCode !== null) return;
-  const gone = new Promise<void>((done) => { server.once('exit', () => done()); });
-  server.kill('SIGTERM');
-  const force = setTimeout(() => server.kill('SIGKILL'), 10_000);
-  await gone;
-  clearTimeout(force);
 }
 
 async function rendered(baseURL: string): Promise<string | null> {
@@ -256,9 +248,9 @@ async function rendered(baseURL: string): Promise<string | null> {
   try { return witnessDesign(await response.text(), null, `${baseURL}/`); } catch { return null; }
 }
 
-function playwright(args: string[], log: string, env: NodeJS.ProcessEnv): number {
+async function playwright(args: string[], log: string, env: NodeJS.ProcessEnv): Promise<number> {
   const fd = openSync(log, 'w');
-  const r = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { env, stdio: ['ignore', fd, fd] });
+  const r = await own.run(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { env, stdio: ['ignore', fd, fd] });
   closeSync(fd);
   return r.status ?? 1;
 }
@@ -281,7 +273,7 @@ async function runDesign(design: SiteDesign, options: Options, env: NodeJS.Proce
     rmSync('site-design.build.json', { force: true });
     // The build prerenders some 1,500 pages at once: on a busy host one can pass the application's 5 s statement limit
     // and end the build. The limit is raised for the build only; the server under test keeps the default.
-    step('the build', file('build.log'), 'npm', ['run', 'build'],
+    await step('the build', file('build.log'), 'npm', ['run', 'build'],
       { ...designEnv, AFLDB_STATEMENT_TIMEOUT_MS: env.AFLDB_STATEMENT_TIMEOUT_MS ?? '30000' });
     run.built = (JSON.parse(readFileSync('site-design.build.json', 'utf8')) as { design: string }).design;
 
@@ -292,14 +284,14 @@ async function runDesign(design: SiteDesign, options: Options, env: NodeJS.Proce
     const testEnv = { ...designEnv, AFLDB_E2E_BASE_URL: baseURL, AFLDB_E2E_DESIGN: design };
     const json = file('report.json');
     rmSync(json, { force: true });
-    run.exitCode = playwright(['--reporter=list,json', `--output=${file('artifacts')}`], file('e2e.log'),
+    run.exitCode = await playwright(['--reporter=list,json', `--output=${file('artifacts')}`], file('e2e.log'),
       { ...testEnv, PLAYWRIGHT_JSON_OUTPUT_NAME: resolve(json) });
     run.report = readReport(json, run.exitCode, file('e2e.log'));
     if (options.withA11y) {
       const a11yJson = file('a11y-report.json');
       rmSync(a11yJson, { force: true });
       run.a11y = { exitCode: null, report: null };
-      run.a11y.exitCode = playwright(['--config', 'playwright.a11y.config.ts', '--reporter=list,json', `--output=${file('a11y-artifacts')}`], file('a11y.log'),
+      run.a11y.exitCode = await playwright(['--config', 'playwright.a11y.config.ts', '--reporter=list,json', `--output=${file('a11y-artifacts')}`], file('a11y.log'),
         { ...testEnv, PLAYWRIGHT_JSON_OUTPUT_NAME: resolve(a11yJson) });
       say(`${design}: accessibility config exited ${run.a11y.exitCode}`);
       run.a11y.report = readReport(a11yJson, run.a11y.exitCode, file('a11y.log'));
@@ -308,7 +300,7 @@ async function runDesign(design: SiteDesign, options: Options, env: NodeJS.Proce
   } catch (error) {
     run.problems.push(message(error));
   } finally {
-    if (server) await stop(server);
+    if (server) await own.stop(server);
   }
   return run;
 }
@@ -321,6 +313,7 @@ async function main(): Promise<number> {
     const missing = await missingBrowsers(options.withA11y);
     if (missing.length) throw new Error(`browser not installed: ${missing.join(', ')} (npx playwright install ${missing.join(' ')})`);
     markTestRun(process.env);
+    own.stopOnSignals(say);
   } catch (error) {
     process.stderr.write(`test:e2e:designs: REFUSED. ${message(error)}\n`);
     return 2;
@@ -339,7 +332,7 @@ async function main(): Promise<number> {
 
   const runs: DesignRun[] = [];
   try {
-    step('the E2E seed', join(options.out, 'seed.log'), 'npm', ['run', 'e2e:seed'], env);
+    await step('the E2E seed', join(options.out, 'seed.log'), 'npm', ['run', 'e2e:seed'], env);
     for (const design of options.designs) {
       const run = await runDesign(design, options, env);
       runs.push(run);

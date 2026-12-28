@@ -8,7 +8,7 @@ The last cycle's link run ended with 4 of 8 forms as wanted behind the proxy. Th
 the application has answered, and an unmarked `Referrer-Policy` line **replaced** the stricter value of the one-time link pages.
 
 `deploy/Caddyfile` and `deploy/Caddyfile.production` now say `?Referrer-Policy`: set only when the response has none. Every other response
-keeps the value it had. Caddy's own 502 has no such header, before and after; browsers then use the same default. The application, authentication and access rules are unchanged.
+keeps the value it had. Caddy's own 502, the apex 404 and the `www` redirect have no such header, before and after; browsers then use the same default. The application, authentication and access rules are unchanged.
 
 ## The run is now a repository command
 

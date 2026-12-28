@@ -1,7 +1,8 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { judge, main, nodeProblem } from '../tools/dev/run-vitest.mjs';
@@ -48,28 +49,28 @@ describe('run-vitest: the verdict', () => {
 
 describe('run-vitest: the command', () => {
   const UNIT = ['--exclude', 'tests/integration/**'];
-  const go = (args: string[], run: (...a: never[]) => unknown, version = 'v22.23.2') => {
+  const go = async (args: string[], run: (...a: never[]) => unknown, version = 'v22.23.2') => {
     const said: string[] = [];
-    return { code: main(args, { root: repo, run: run as never, version, say: (l: string) => { said.push(l); } }), text: said.join('\n') };
+    return { code: await main(args, { root: repo, run: run as never, runTests: run as never, version, say: (l: string) => { said.push(l); } }), text: said.join('\n') };
   };
 
-  it('refuses an old Node before anything is started', () => {
+  it('refuses an old Node before anything is started', async () => {
     const run = vi.fn();
-    const r = go(UNIT, run, 'v18.19.1');
+    const r = await go(UNIT, run, 'v18.19.1');
     expect(r).toEqual({ code: 2, text: expect.stringContaining('REFUSED, no test was started: Node v18.19.1') });
     expect(run).not.toHaveBeenCalled();
     expect(['v22.23.2', 'v26.13.1', 'v20.1.0', 'nonsense'].map((v) => nodeProblem(v) === null)).toEqual([true, true, false, false]);
   });
 
-  it('names a missing prerequisite of the full DB-free suite once and starts no test; a selection needs none', () => {
+  it('names a missing prerequisite of the full DB-free suite once and starts no test; a selection needs none', async () => {
     const run = vi.fn(() => ({ status: 1, stdout: 'PASS a\nFAIL source snapshot x is missing\n', stderr: '' }));
-    const r = go(UNIT, run);
+    const r = await go(UNIT, run);
     expect(r.code).toBe(2);
     expect(r.text).toMatch(/npm run test:preflight says more[\s\S]*FAIL source snapshot x is missing/);
     expect(run).toHaveBeenCalledOnce();
     for (const args of [[...UNIT, 'tests/a.test.ts'], ['--no-preflight', ...UNIT]]) {
       const child = vi.fn((_node: string, _args: string[], _options: { env: NodeJS.ProcessEnv }) => ({ status: 0, signal: null }));
-      const started = go(args, child as never);
+      const started = await go(args, child as never);
       expect(child.mock.calls[0][1]).toEqual(expect.arrayContaining(['run', ...UNIT]));
       expect(child.mock.calls[0][1]).not.toContain('--no-preflight');
       expect(child.mock.calls[0][2].env.AFLDB_TEST_RUN).toBe('1');
@@ -98,4 +99,27 @@ describe('run-vitest: the command', () => {
       expect(readdirSync(join(root, 'test-results/vitest'))).toHaveLength(1); // the evidence is kept
     }, 60_000);
   });
+});
+
+describe.skipIf(process.platform === 'win32')('a signal to a runner alone (tools/dev/own-children.mjs) [requires POSIX signals]', () => {
+  const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+
+  it.each([['SIGINT', 130], ['SIGTERM', 143]] as const)('%s stops its children and theirs, also one that ignores SIGTERM, and exits %i', async (signal, code) => {
+    // The child starts a grandchild, prints both ids and ignores SIGTERM; the runner stops it with a short grace.
+    const grandchild = `setInterval(() => {}, 1000)`;
+    const child = `process.on('SIGTERM', () => {}); const g = require('node:child_process').spawn(process.execPath, ['-e', ${JSON.stringify(grandchild)}]);
+      console.log(process.pid + ' ' + g.pid); setInterval(() => {}, 1000)`;
+    const runner = spawn(process.execPath, ['--input-type=module', '-e', `
+      import { OwnChildren } from ${JSON.stringify(pathToFileURL(join(repo, 'tools/dev/own-children.mjs')).href)};
+      const own = new OwnChildren(); own.stopOnSignals(console.error);
+      const r = await own.run(process.execPath, ['-e', ${JSON.stringify(child)}], { stdio: ['ignore', 'inherit', 'inherit'] });
+      process.exit(0); // what the runner would have said must not win`], { stdio: ['ignore', 'pipe', 'ignore'] });
+    const ids = await new Promise<number[]>((done) => { runner.stdout.once('data', (d: Buffer) => done(String(d).trim().split(' ').map(Number))); });
+    expect(ids).toHaveLength(2);
+    expect(ids.every(alive)).toBe(true);
+    const ended = new Promise((done) => { runner.once('exit', done); });
+    runner.kill(signal);
+    expect(await ended).toBe(code);
+    await vi.waitFor(() => expect(ids.filter(alive)).toEqual([]), { timeout: 5_000 });
+  }, 40_000);
 });
