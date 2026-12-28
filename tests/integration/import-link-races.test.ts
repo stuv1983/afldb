@@ -62,11 +62,11 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
   const digest = async (table: Table) => (await sql<{ h: string }[]>`
     SELECT md5(string_agg((to_jsonb(t) - 'import_batch_id' - 'updated_at')::text, '' ORDER BY t.id)) AS h FROM ${sql(table)} t`)[0].h;
 
+  const awardsJoin = (table: Table) => (table.startsWith('award_') ? 'JOIN awards a ON a.id = t.award_id' : '');
   /** A row the importer owns that nobody has decided, put back in the review queue if its source links it. */
   async function undecided(family: { table: Table; rows: string }): Promise<Row> {
-    const join = family.table.startsWith('award_') ? 'JOIN awards a ON a.id = t.award_id' : '';
     const [row] = await sql.unsafe<Row[]>(`
-      SELECT t.id::int AS id, t.player_id AS player, t.link_status_value::text AS status FROM ${family.table} t ${join}
+      SELECT t.id::int AS id, t.player_id AS player, t.link_status_value::text AS status FROM ${family.table} t ${awardsJoin(family.table)}
        WHERE ${family.rows} AND t.source_id IS DISTINCT FROM (SELECT id FROM sources WHERE key = 'manual_admin_edit')
          AND NOT EXISTS (SELECT 1 FROM player_link_resolutions r WHERE r.target_table = '${family.table}' AND r.target_id = t.id)
        ORDER BY (t.player_id IS NOT NULL), t.id DESC LIMIT 1`);
@@ -162,7 +162,8 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
   }, 900_000);
 
   const hallOfFame = FAMILIES.find((f) => f.table === 'hall_of_fame')!;
-  const lowest = async (table: Table) => (await sql<{ id: number }[]>`SELECT min(id)::int AS id FROM ${sql(table)}`)[0].id;
+  const lowest = async (family: { table: Table; rows: string }) => (await sql.unsafe<{ id: number }[]>(`
+    SELECT min(t.id)::int AS id FROM ${family.table} t ${awardsJoin(family.table)} WHERE ${family.rows}`))[0].id;
   /** A row the loader owns and its source no longer names: the next reload deletes it. */
   async function departed(): Promise<number> {
     const [row] = await sql<{ id: number }[]>`
@@ -176,7 +177,7 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     const family = FAMILIES.find((f) => f.name === name)!;
     await runNow(family.run);
     const row = await undecided(family);
-    const { result, waited, status, output } = await races.whileWaitingFor(family.table, await lowest(family.table), family.run,
+    const { result, waited, status, output } = await races.whileWaitingFor(family.table, await lowest(family), family.run,
       () => confirmUnlinked({ targetTable: family.table, targetId: row.id, adminUserId: adminId, note: NOTE }));
     expect(waited, 'the import holds no later row while it waits for the first').toBe(false);
     expect(result).toEqual({ ok: true });
@@ -205,7 +206,7 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
   it('a row the import would delete, decided while it waits: the import refuses and changes nothing', async () => {
     const id = await departed();
     const before = await digest('hall_of_fame');
-    const { result, status, output } = await races.whileWaitingFor('hall_of_fame', await lowest('hall_of_fame'), hallOfFame.run,
+    const { result, status, output } = await races.whileWaitingFor('hall_of_fame', await lowest(hallOfFame), hallOfFame.run,
       () => confirmUnlinked({ targetTable: 'hall_of_fame', targetId: id, adminUserId: adminId, note: NOTE }));
     expect(result).toEqual({ ok: true });
     expect(status, output).not.toBe(0);
