@@ -752,8 +752,9 @@ python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind m
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
 
-Let them end, or stop them with Ctrl-C. After `kill -9` the PostgreSQL of `pg_harness.py` ends with it, but folders named `afldb-*` stay in `/tmp` and in
-`/dev/shm`, which is memory: remove those of your own run by name.
+Each case fails when a process that works in its folder is left, and ends it. Let the harnesses end, or stop them with Ctrl-C. After `kill -9` the PostgreSQL
+of `pg_harness.py` ends with it, but one that computes at that moment may go on, and folders named `afldb-*` stay in `/tmp` and in `/dev/shm`, which is memory:
+end and remove those of your own run, by number and by name.
 
 ## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
 

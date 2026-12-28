@@ -1813,13 +1813,26 @@ def end_descendants(root, seconds=10):
         time.sleep(0.02)
 
 
+def end_orphans(known, seconds=5):
+    """End what an operation left behind. When it is killed itself (lack of memory), it ends nothing: a PostgreSQL process that computes
+    and never waits does not notice that its server is gone. Such processes come to this program, which is their next subreaper."""
+    deadline = time.monotonic() + seconds
+    while (left := set(descendants(os.getpid())) - known) and time.monotonic() < deadline:
+        for pid in left:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.kill(pid, signal.SIGKILL)
+        time.sleep(0.02)
+    kernel(libc.prctl, 36, 0, 0, 0, 0)  # set in isolated(), for the duration of one operation
+
+
 def isolated(action, seconds, grace, lock_fd=None):
     """The value of action(), which runs in a process of its own with a time limit.
 
     A process that waits for a hanging device cannot even be killed. It is then left behind, which is harmless: it does not hold the
     lock, and with SIGKILL pending it never runs again.
     """
-    parent, (r, w) = os.getpid(), os.pipe()
+    kernel(libc.prctl, 36, 1, 0, 0, 0)  # PR_SET_CHILD_SUBREAPER, for end_orphans()
+    parent, known, (r, w) = os.getpid(), set(descendants(os.getpid())), os.pipe()
     pid = os.fork()
     if pid == 0:
         try:
@@ -1862,10 +1875,12 @@ def isolated(action, seconds, grace, lock_fd=None):
                 os.killpg(pid, signal.SIGKILL)
             if not reaped(pid, 2):
                 log(f'process {pid} does not end; it is left behind')
+        end_orphans({*known, pid})
         raise
     finally:
         os.close(r)
     reaped(pid, 5)
+    end_orphans({*known, pid})
     if not data:
         raise ArchiveError(INTERNAL, 'the process of this operation ended without a result')
     answer = json.loads(data)

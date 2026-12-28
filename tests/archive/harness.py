@@ -116,6 +116,31 @@ def tree(path):
     return out
 
 
+def left_behind(folder, seconds=5):
+    """Processes that work in this folder or name it in their command, whatever their parent is; those that end by themselves have some time."""
+    deadline = time.monotonic() + seconds
+    while True:
+        found = {}
+        for pid in filter(str.isdigit, os.listdir('/proc')):
+            with contextlib.suppress(OSError):  # it ended, or belongs to another account
+                with open(f'/proc/{pid}/cmdline', 'rb') as f:
+                    text = f.read().replace(b'\0', b' ').decode('utf-8', 'replace')
+                if int(pid) != os.getpid() and f'{folder}/' in f'{os.readlink(f"/proc/{pid}/cwd")}/ {text}/':
+                    found[int(pid)] = text
+        if not found or time.monotonic() > deadline:
+            return found
+        time.sleep(0.05)
+
+
+def end_left_behind(folder):
+    """The same, and they are ended: nothing of a test stays on the host."""
+    found = left_behind(folder)
+    for pid in found:
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(pid, signal.SIGKILL)
+    return found
+
+
 class Case(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix='afldb-archive-test-')
@@ -149,6 +174,7 @@ class Case(unittest.TestCase):
         self.go(0, '--destination', 'a', 'init')
 
     def clean(self):
+        left = end_left_behind(self.tmp)
         neighbour = f'{SHM}/{self.managed}-neighbour'
         theirs = tree(neighbour)
         shutil.rmtree(neighbour)
@@ -157,6 +183,7 @@ class Case(unittest.TestCase):
                 os.chmod(d, 0o700)
             shutil.rmtree(p, ignore_errors=True)
         self.assertEqual(theirs, {'theirs.dump': (stat.S_IFREG, b'not ours')}, 'files of a neighbour were touched')
+        self.assertEqual(left, {}, 'processes were left behind')
 
     # -- helpers
     def config(self):

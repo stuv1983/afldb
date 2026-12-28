@@ -146,7 +146,8 @@ sudo systemctl daemon-reload
 systemd-analyze verify /etc/systemd/system/afldb-archive@run.service /etc/systemd/system/afldb-archive-{status,watch}.service
 ```
 
-`sudo afldb-archive ...` runs the program by hand with the account, the capability and all restrictions of the installed service:
+`sudo afldb-archive ...` runs the program by hand with the account, the capability and all restrictions of the installed service. **Never start
+`afldb_archive.py` itself:** only in a service does the kernel end everything when the program is killed (`kill -9`); otherwise a PostgreSQL process that is busy with a dump can go on without end.
 
 ```bash
 sudo afldb-archive --destination usb init        # checks UUID and physical disks, then writes the directories and the marker

@@ -69,8 +69,10 @@ def setUpModule():
 def tearDownModule():
     SERVER.send_signal(signal.SIGINT)
     SERVER.wait(60)
+    left = harness.end_left_behind(BASE)
     shutil.rmtree(BASE)
     shutil.rmtree(SOCK)
+    assert not left, f'processes were left behind: {left}'
 
 
 def make_dump(name, sql):
@@ -386,6 +388,23 @@ class Restore(harness.Case):
         self.assertEqual(len(os.listdir(self.settings['work_dir'])), 1)
         self.assertIn('removed the workspace', self.go(0, 'restore-check'))
         self.assertEqual(os.listdir(self.settings['work_dir']), [])
+
+    def test_operation_killed_while_a_dump_computes(self):
+        """[real] SIGKILL of the process that does the restore, as for lack of memory: the program ends the PostgreSQL process that computes on"""
+        self.hostile('LOOP END LOOP;')
+        p = self.launch('restore-check')
+        busy, deadline = [], time.monotonic() + 60
+        while not busy:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.05)
+            busy = [pid for pid, text in harness.left_behind(self.settings['work_dir'], 0).items() if 'archive_check restored' in text and 'COPY' in text]
+        operation = subprocess.run(['pgrep', '-P', str(p.pid)], capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(len(operation), 1)
+        os.kill(int(operation[0]), signal.SIGKILL)
+        out, _ = p.communicate(timeout=60)
+        self.assertEqual(p.returncode, tool.INTERNAL, out)
+        self.assertIn('ended without a result', out)
+        self.assertFalse(os.path.exists(f'/proc/{busy[0]}/cwd'), 'it still computes')
 
     def test_earlier_server_still_runs(self):
         """[simulated] a process that still uses an old workspace is neither adopted nor ended, and its files stay"""

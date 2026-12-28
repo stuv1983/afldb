@@ -15,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 
+from harness import end_left_behind
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, '../../tools/maintenance/archive/afldb_archive.py')
 MUTANTS = [
@@ -128,6 +130,7 @@ MUTANTS = [
     ('memory dumps written', '            resource.setrlimit(resource.RLIMIT_CORE, (core, core))\n', ''),
     ('children outlive an operation', '            end_descendants(os.getpid())\n            write_all(w,', '            write_all(w,'),
     ('children get out from under it', '            kernel(libc.prctl, 36, 1, 0, 0, 0)', '            pass'),
+    ('children outlive a killed operation', '    reaped(pid, 5)\n    end_orphans({*known, pid})\n', '    reaped(pid, 5)\n', 'pg_harness.py'),
     ('children outlive a stopped operation', '            end_descendants(pid, 5)\n', ''),
     ('PostgreSQL outlives the program', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: end with this program\n', '', 'pg_harness.py'),
     ('anything removed from the workspace', "if not re.fullmatch(r'restore-\\d{8}T\\d{6}Z-\\d+|gpg-\\w{8}', d) or", 'if'),
@@ -196,14 +199,17 @@ MUTANTS = [
 
 def harness(path, script='harness.py'):
     """(exit code, failed tests). A mutant without a time limit hangs: that is caught too."""
-    p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
-                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-    try:
-        output = p.communicate(timeout=600)[0]
-    except subprocess.TimeoutExpired:
-        os.killpg(p.pid, signal.SIGKILL)
-        p.communicate()
-        return 1, ['(hangs)']
+    with tempfile.TemporaryDirectory(prefix='am-', ignore_cleanup_errors=True) as tmp:  # short: a socket path has a limit
+        p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path, 'TMPDIR': tmp}, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            output = p.communicate(timeout=600)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+            return 1, ['(hangs)']
+        finally:
+            end_left_behind(tmp)
     return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', output, re.M)
 
 
