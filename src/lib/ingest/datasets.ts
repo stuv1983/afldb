@@ -111,13 +111,23 @@ function updateOutcome(rows: readonly unknown[]): PromotedRowOutcome {
 
 /**
  * AFLDB-ISSUE-442: the rows a promotion may write over, locked in ascending id before the first write (the lock order in
- * `tools/migration/common.py`), so a link an administrator makes meanwhile either is read below or waits.
+ * `tools/migration/common.py`), so a link an administrator makes meanwhile either is read below or waits. The wait is
+ * bounded like the match writers' (`withLegacyLockTimeout`), without their settle gate: no settle writes these rows.
  */
 async function lockAwardRows(sql: Sql, table: 'award_winners' | 'award_nominations', awardSlug: string): Promise<void> {
-  await sql`
-    SELECT t.id FROM ${sql(table)} t JOIN awards a ON a.id = t.award_id
-     WHERE a.slug = ${awardSlug} ORDER BY t.id FOR NO KEY UPDATE OF t
-  `;
+  const [{ previous }] = await sql<{ previous: string }[]>`SELECT current_setting('lock_timeout') AS previous`;
+  await sql`SELECT set_config('lock_timeout', ${LEGACY_LOCK_TIMEOUT}, true)`;
+  try {
+    await sql`
+      SELECT t.id FROM ${sql(table)} t JOIN awards a ON a.id = t.award_id
+       WHERE a.slug = ${awardSlug} ORDER BY t.id FOR NO KEY UPDATE OF t
+    `;
+  } catch (error) {
+    if (legacyPromotionRetryableRefusal(error) === null) throw error;
+    throw new Error('An awards import or an administrator is changing the award rows this file writes to. '
+      + 'Nothing was promoted; promote this submission again in a moment.', { cause: error });
+  }
+  await sql`SELECT set_config('lock_timeout', ${previous}, true)`;
 }
 
 /**
@@ -191,7 +201,7 @@ export type DatasetSpec = {
    * before anything is written and before the first `promoteRow`. Throwing
    * refuses the whole submission (it is rolled back and marked failed). Locks
    * it takes are held until the promotion commits, so a hook that takes any
-   * bounds its wait with `withLegacyLockTimeout` and takes them in ascending
+   * bounds its wait with `withLegacyLockTimeout` (award rows: `lockAwardRows`) and takes them in ascending
    * match id (AFLDB-ISSUE-264 F-002). `withLegacyLockTimeout` also takes the
    * exclusive settle/promotion gate before `work()`, so every hook that writes
    * matches goes through it (AFLDB-ISSUE-265).

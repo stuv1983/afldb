@@ -99,7 +99,7 @@
       ]
     },
     "tests/integration/home-records.test.ts": {"minPassed":{"tier-p":7,"seeded":7}},
-    "tests/integration/import-link-races.test.ts": {"minPassed":{"tier-p":25,"seeded":25}},
+    "tests/integration/import-link-races.test.ts": {"minPassed":{"tier-p":26,"seeded":26}},
     "tests/integration/import-role-match-lock.test.ts": {"minPassed":{"import-role-match-lock":1}},
     "tests/integration/import-role-parity.test.ts": {"minPassed":{"tier-p":2,"seeded":2}},
     "tests/integration/isolated-populated-lifecycle.test.ts": {"minPassed":{"populated-lifecycle":17}},

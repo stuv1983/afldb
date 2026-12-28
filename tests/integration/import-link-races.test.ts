@@ -352,6 +352,20 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
       }
     }, 60_000);
 
+    it('gives up after its lock limit, writing nothing, when an import or a page holds the rows', async () => {
+      const [c] = CASES;
+      const { id, promote } = await stored(c);
+      const holder = postgres(dsn, { max: 1, onnotice: () => {} });
+      try {
+        await holder`BEGIN`;
+        await holder`SELECT 1 FROM award_winners WHERE id = ${id} FOR UPDATE`;
+        await expect(sql.begin((tx) => promote(tx))).rejects.toThrow(/Nothing was promoted; promote this submission again/);
+      } finally {
+        await holder.end({ timeout: 5 });
+      }
+      expect(await rowOf(c.table, id)).toEqual({ id, player: null, status: 'unmatched' });
+    }, 60_000);
+
     it.each(CASES)('$key: a link made during the promotion waits for it', async (c) => {
       const { id, other, promote } = await stored(c);
       const [chosen] = await sql<{ id: number }[]>`SELECT id FROM players WHERE id <> ${other} ORDER BY id DESC LIMIT 1`;
