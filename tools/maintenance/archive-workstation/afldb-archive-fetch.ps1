@@ -8,23 +8,25 @@ AFLDB-ISSUE-352: the owner's workstation takes its own copy of the encrypted bac
   -Mode Verify       hash every kept file again
   -Mode Status       read only: say what is kept, whether it is good and whether the last run worked
   -Mode Watch        the same, and show a notification when something is wrong (the second scheduled task, in the owner's session)
-  -Mode RecordTest   after the owner decrypted and restored a kept file elsewhere: record that. -TestedFile NAME, -TestedSha256 of the
+  -Mode Check        the owner's decryption check (attended, administrator console): opens every file that is newer than the last proved one
+                     with a copy of the recovery key and compares it with production's checksums; the dump itself is never written to a disk
+  -Mode RecordTest   the same for one file that was decrypted elsewhere: after the owner decrypted and restored a kept file elsewhere: record that. -TestedFile NAME, -TestedSha256 of the
                      encrypted file, -DecryptedSha256 of the dump, -ProductionSha256 as production gives it (without it: not proof)
-  -Mode TestAlarm    send a test alarm by both routes, and check that every AFLDB archive task passes -Operational
+  -Mode TestAlarm    send a test alarm by both routes, and check that every AFLDB archive task passes -Operational and, after the first check, that both exist
   -Operational       a real alarm may leave; the installed tasks and the Archive command pass it. Without it an alarm is refused, and Fetch and
                      Watch do not start: exit code 4 every time
   -HashForGate PATH  read only: "<sha256>  <name>" of one local file, for a comparison by the release tooling
 
 The server holds nothing that reaches this computer. It is not trusted: a new name is taken only when complete and encrypted, one per
 calendar date, not dated back or ahead; a known name is never replaced; nothing here is deleted because the server deleted it.
-Retention only counts and deletes files up to the last one proved good by a decryption test: files nobody could open push nothing out.
+Retention deletes nothing newer than the last file proved good by a decryption test, and only a proved file can take the place of a proved one.
 
 A file counts only when its receipt exists, and the receipt is written last. Dot-source this file to use its functions; nothing runs.
 Setup, rollback, restore: docs/runbooks/backup-archive-workstation.md.
 #>
 [CmdletBinding(DefaultParameterSetName = 'Mode')]
 param(
-  [Parameter(ParameterSetName = 'Mode')][ValidateSet('Initialize', 'Fetch', 'Verify', 'Status', 'Watch', 'RecordTest', 'TestAlarm')][string] $Mode = 'Status',
+  [Parameter(ParameterSetName = 'Mode')][ValidateSet('Initialize', 'Fetch', 'Verify', 'Status', 'Watch', 'Check', 'RecordTest', 'TestAlarm')][string] $Mode = 'Status',
   [Parameter(ParameterSetName = 'Mode')][string] $ConfigPath = '',
   # Attended only: accept up to this many new files in this run, for the first fetch or after a long absence. Back-dated ones too,
   # when they fill a gap and push nothing out.
@@ -47,11 +49,11 @@ $script:Exit = @{
   OK = 0; INTERNAL = 1; CONFIG = 2; ALARM_FAILED = 4
   WRONG_DESTINATION = 12; NO_SPACE = 14; DISK_IO = 15; OVER_LIMIT = 16
   NO_CONNECTION = 20; SOURCE_INVALID = 22; CHANGED = 23; BURST = 24; UNENCRYPTED = 25; HOST_KEY = 26; REFUSED_LOGIN = 27; REFUSED_NAME = 28
-  DAMAGED = 30; UNEXPECTED = 31; HOLD = 32; RUN_FAILED = 60; STALE = 61; TEST_DUE = 64; LOCKED = 75
+  DAMAGED = 30; UNEXPECTED = 31; HOLD = 32; WRONG_KEY = 40; UNUSABLE = 50; RUN_FAILED = 60; STALE = 61; TEST_DUE = 64; KEY_DUE = 65; NOT_PROVED = 66; LOCKED = 75
 }
 # With several problems the first of these is the exit code. All of them are logged and in the alarm.
-$script:Priority = @('INTERNAL', 'CHANGED', 'REFUSED_NAME', 'BURST', 'UNENCRYPTED', 'HOST_KEY', 'DAMAGED', 'WRONG_DESTINATION', 'SOURCE_INVALID',
-  'UNEXPECTED', 'HOLD', 'DISK_IO', 'NO_SPACE', 'OVER_LIMIT', 'STALE', 'RUN_FAILED', 'TEST_DUE', 'REFUSED_LOGIN', 'NO_CONNECTION', 'CONFIG', 'LOCKED')
+$script:Priority = @('INTERNAL', 'CHANGED', 'UNUSABLE', 'REFUSED_NAME', 'BURST', 'UNENCRYPTED', 'WRONG_KEY', 'HOST_KEY', 'DAMAGED', 'WRONG_DESTINATION', 'SOURCE_INVALID',
+  'UNEXPECTED', 'HOLD', 'DISK_IO', 'NO_SPACE', 'OVER_LIMIT', 'STALE', 'NOT_PROVED', 'RUN_FAILED', 'TEST_DUE', 'KEY_DUE', 'REFUSED_LOGIN', 'NO_CONNECTION', 'CONFIG', 'LOCKED')
 # Not alarmed on their own: the computer may be away from home. STALE follows when it lasts.
 $script:Quiet = @('NO_CONNECTION', 'LOCKED')
 
@@ -61,6 +63,7 @@ $script:TempPattern = '^tmp-\d{8}T\d{6}Z-\d+-[A-Za-z0-9_.-]+$'
 $script:Utf8 = New-Object Text.UTF8Encoding($false)
 $script:LogFile = $null
 $script:Tag = ''
+$script:Reminder = ''
 
 # --------------------------------------------------------------------------------------------- small helpers
 function Get-UtcNow { [DateTime]::UtcNow }
@@ -119,9 +122,9 @@ function Read-Config([string] $Path) {
   if (-not [IO.File]::Exists($Path)) { Stop-Archive CONFIG 'the configuration file does not exist' }
   try { $raw = [IO.File]::ReadAllText($Path) | ConvertFrom-Json } catch { Stop-Archive CONFIG 'the configuration is not valid JSON' }
   if ($raw -isnot [Management.Automation.PSCustomObject]) { Stop-Archive CONFIG 'the configuration is not a JSON object' }
-  $text = 'destination', 'database', 'host', 'user', 'remote_dir', 'identity_file', 'known_hosts_file', 'sftp_path', 'ssh_path'
-  $ints = @{ port = 1; reserve_gib = 1; max_total_gib = 1; max_dump_mib = 1; keep_daily = 1; keep_weekly = 0; keep_monthly = 0
-    max_age_days = 1; max_test_age_days = 1; max_new_per_day = 1; max_absence_days = 1; verify_every_days = 1 }
+  $text = 'destination', 'database', 'host', 'user', 'remote_dir', 'identity_file', 'known_hosts_file', 'sftp_path', 'ssh_path', 'gpg_path', 'encryption_key_id'
+  $ints = @{ port = 1; reserve_gib = 1; max_total_gib = 1; max_unproven_gib = 1; max_dump_mib = 1; keep_daily = 1; keep_weekly = 0; keep_monthly = 0
+    max_age_days = 1; check_every_days = 1; max_test_age_days = 1; max_key_copy_age_days = 1; max_new_per_day = 1; max_absence_days = 1; verify_every_days = 1 }
   $config = @{}
   foreach ($p in $raw.PSObject.Properties) {
     if ($p.Name -like '_*') { continue }  # a comment
@@ -140,6 +143,7 @@ function Read-Config([string] $Path) {
   if ($config.host -notmatch '^[A-Za-z0-9][A-Za-z0-9.:-]*$') { Stop-Archive CONFIG 'unusable value for host' }
   if ($config.user -notmatch '^[a-z_][a-z0-9_-]*$') { Stop-Archive CONFIG 'unusable value for user' }
   if ($config.remote_dir -notmatch '^/[A-Za-z0-9._/-]*$') { Stop-Archive CONFIG 'unusable value for remote_dir' }
+  if ($config.encryption_key_id -cnotmatch '^[0-9A-F]{16}$') { Stop-Archive CONFIG 'encryption_key_id must be the 16 characters of the encryption subkey' }
   $config
 }
 
@@ -263,6 +267,28 @@ function Test-Encrypted($Facts) {
   $false
 }
 
+# The key ids that an OpenPGP message names as its recipients: the public-key packets at its start (RFC 9580, 5.1). It says for whom the
+# file claims to be; only a decryption shows that it is true.
+function Get-Recipients([string] $Path) {
+  $f = New-Object IO.FileStream($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+  try { $b = New-Object byte[] 8192; $n = $f.Read($b, 0, $b.Length) } finally { $f.Dispose() }
+  $at = 0; $ids = @()
+  while ($at + 16 -lt $n) {
+    $c = $b[$at]
+    if (($c -band 0xC0) -eq 0xC0) {
+      if (($c -band 0x3F) -ne 1) { break }
+      $l = $b[$at + 1]
+      if ($l -lt 192) { $head = 2; $length = $l } elseif ($l -lt 224) { $head = 3; $length = (($l - 192) -shl 8) + $b[$at + 2] + 192 } else { break }
+    } elseif (($c -band 0xFC) -eq 0x84) {
+      if (($c -band 3) -eq 0) { $head = 2; $length = $b[$at + 1] } elseif (($c -band 3) -eq 1) { $head = 3; $length = ([int]$b[$at + 1] -shl 8) + $b[$at + 2] } else { break }
+    } else { break }
+    if ($length -lt 10 -or $b[$at + $head] -ne 3) { break }
+    $ids += [BitConverter]::ToString($b, $at + $head + 1, 8) -replace '-', ''
+    $at += $head + $length
+  }
+  , $ids
+}
+
 <#
 .SYNOPSIS
 Read only. The SHA-256 of one local file, for a comparison made by the release tooling.
@@ -290,6 +316,8 @@ function Get-NameTime([string] $Database, [string] $Name) {
 }
 
 function Get-NameDate([string] $Name) { $Name.Substring($Name.Length - 24, 8) }
+
+function Get-MelbourneDate([DateTime] $Utc) { [TimeZoneInfo]::ConvertTimeFromUtc($Utc, [TimeZoneInfo]::FindSystemTimeZoneById('AUS Eastern Standard Time')).Date }
 
 function Get-NameUtc([DateTime] $Local) {
   $zone = [TimeZoneInfo]::FindSystemTimeZoneById('AUS Eastern Standard Time')
@@ -322,15 +350,23 @@ function Get-Retained($Config, $Names, $Proved = @{}) {
   $keep
 }
 
+# What the rule keeps: the proved files by themselves, as if there were no others, and beside them one schedule over everything. So an
+# unproven or useless file never costs a proved one its place, and there are at most twice as many files as the rule has places.
+function Get-Keepers($Config, $Names, $Proved) {
+  $keep = Get-Retained $Config $Names $Proved
+  foreach ($name in (Get-Retained $Config @($Names | Where-Object { $Proved.ContainsKey($_) }) $Proved).Keys) { $keep[$name] = $true }
+  $keep
+}
+
 # A file newer than everything here is wanted. An older one only if it fills a gap and pushes nothing out.
 function Test-Wanted($Config, $Held, [string] $Name, $Proved) {
   $all = @($Held.Keys)
   if (-not $all.Count) { return $true }
   $newest = (Get-SortedNames $all)[-1]
   if ([string]::CompareOrdinal($Name, $newest) -gt 0) { return $true }
-  $after = Get-Retained $Config ($all + $Name) $Proved
+  $after = Get-Keepers $Config ($all + $Name) $Proved
   if (-not $after.ContainsKey($Name)) { return $false }
-  foreach ($kept in (Get-Retained $Config $all $Proved).Keys) { if (-not $after.ContainsKey($kept)) { return $false } }
+  foreach ($kept in (Get-Keepers $Config $all $Proved).Keys) { if (-not $after.ContainsKey($kept)) { return $false } }
   $true
 }
 
@@ -367,6 +403,15 @@ function Write-SshConfig($Config) {
   $path
 }
 
+function Get-Seconds($Clock) { $Clock.Elapsed.TotalSeconds }
+
+# In a console set to UTF-8, .NET puts a byte order mark before the first byte it sends to a program: the first command of sftp becomes
+# unknown and a right passphrase wrong. The same encoding without the mark.
+function Start-Program($Info) {
+  if ([Console]::InputEncoding.GetPreamble().Length) { [Console]::InputEncoding = $script:Utf8 }
+  [Diagnostics.Process]::Start($Info)
+}
+
 # One sftp session in the incoming folder. Stops it (only the process started here) at the time limit, when it writes more than
 # MaxBytes to WatchFile, or when it prints more than 4 MiB. Returns the exit code and both outputs.
 function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] $MaxBytes, [int] $TimeoutSeconds) {
@@ -378,7 +423,7 @@ function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] 
   $info.UseShellExecute = $false
   $info.CreateNoWindow = $true
   $info.RedirectStandardInput = $info.RedirectStandardOutput = $info.RedirectStandardError = $true
-  $p = [Diagnostics.Process]::Start($info)
+  $p = Start-Program $info
   $stopped = ''
   try {
     $streams = @($p.StandardOutput.BaseStream, $p.StandardError.BaseStream)
@@ -386,8 +431,12 @@ function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] 
     $buffers = @((New-Object byte[] 65536), (New-Object byte[] 65536))
     $reads = @($streams[0].ReadAsync($buffers[0], 0, 65536), $streams[1].ReadAsync($buffers[1], 0, 65536))
     try { $p.StandardInput.Write(($Commands -join "`n") + "`n"); $p.StandardInput.Close() } catch { Write-Verbose 'sftp closed its input early' }
-    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $clock = [Diagnostics.Stopwatch]::StartNew(); $before = 0.0; $asleep = 0.0
     while ($reads[0] -or $reads[1]) {
+      # This loop turns five times a second. A long gap means that the computer slept: that time does not count. If the connection did not
+      # survive it, ssh ends by itself (ServerAlive...) and this is an ordinary lost connection.
+      $gap = (Get-Seconds $clock) - $before; $before += $gap
+      if ($gap -gt 30) { $asleep += $gap }
       $waiting = @($reads | Where-Object { $_ })
       [void][Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]$waiting, 200)
       foreach ($i in 0, 1) {
@@ -398,7 +447,7 @@ function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] 
           $reads[$i] = $streams[$i].ReadAsync($buffers[$i], 0, 65536)
         }
       }
-      if ($clock.Elapsed.TotalSeconds -gt $TimeoutSeconds) { $stopped = 'time limit' }
+      if ($before - $asleep -gt $TimeoutSeconds) { $stopped = 'time limit' }
       elseif ($text[0].Length + $text[1].Length -gt 4194304) { $stopped = 'too much output' }
       elseif ($WatchFile -and [IO.File]::Exists($WatchFile) -and (New-Object IO.FileInfo($WatchFile)).Length -gt $MaxBytes) { $stopped = 'more data than announced' }
       if ($stopped) { break }
@@ -617,6 +666,7 @@ function Receive-File($Config, [string] $Name, [long] $Size, [string] $Sum) {
     if ($facts.Bytes -ne $Size) { Stop-Archive SOURCE_INVALID "${Name}: $($facts.Bytes) of $Size bytes arrived" }
     if ($facts.Sha256 -cne $Sum) { Stop-Archive SOURCE_INVALID "$Name does not match the manifest" }
     if (-not (Test-Encrypted $facts)) { Stop-Archive UNENCRYPTED "$Name is not an encrypted message; refused and removed" }
+    if ((Get-Recipients $path) -cnotcontains $Config.encryption_key_id) { Stop-Archive WRONG_KEY "$Name is not encrypted to the configured key; refused and removed" }
     Assert-Destination $Config
     Move-Durable $path (Join-Path $root "files\$Name")
     $receipt = Write-Receipt $Config $Name $facts
@@ -682,12 +732,17 @@ function Receive-New($Config, $Held, $State, [int] $AcceptNew, $Proved) {
   $State.taken = $now
   foreach ($name in $new) {
     if (-not (Test-Wanted $Config $Held $name $Proved)) { continue }
+    # Files that no check has proved have a budget of their own: they cannot use up the room of the whole archive.
+    $unproven = [long]0; foreach ($n in $Held.Keys) { if (-not $Proved.ContainsKey($n)) { $unproven += [long]$Held[$n].bytes } }
+    if ($unproven + $offer.Files[$name] -gt $Config.max_unproven_gib * 1GB) {
+      Add-Problem OVER_LIMIT "the files that no decryption check has proved reach max_unproven_gib; nothing more is taken. Check them now: Archive -Mode Check"; break
+    }
     try { $Held[$name] = Receive-File $Config $name $offer.Files[$name] $offer.Sums[$name]; $script:Fetched++; $State.recent += $now.ToString('yyyy-MM-ddTHH:mm:ssZ') }
     catch {
       $code = Get-FailureCode $_
       if ($code -ceq 'GONE') { Write-Log $_.Exception.Message; continue }
       Add-Problem $code $_.Exception.Message
-      if (@('SOURCE_INVALID', 'UNENCRYPTED', 'OVER_LIMIT') -notcontains $code) { break }  # the next one would fail the same way
+      if (@('SOURCE_INVALID', 'UNENCRYPTED', 'WRONG_KEY', 'OVER_LIMIT') -notcontains $code) { break }  # the next one would fail the same way
     }
   }
 }
@@ -709,15 +764,25 @@ function Test-Held($Config, $Held, $Names) {
 }
 
 # The owner's decryption tests: @{ Proved = names as keys; Name = the newest of them, ''; Last = when a file was last proved for the
-# first time, $null }: a second record of the same file is not a new test.
+# first time, $null; Plain = name -> SHA-256 of the dump; Check = the last check, $null; Copies = when each copy of the key was last
+# used in a check }: a second record of the same file is not a new test.
 # Proved good = decrypted, and the plain dump had the SHA-256 that production gives for it. Other records are kept for the reader only.
 function Get-Tests($Config) {
   $root = $Config.destination
-  $result = @{ Proved = @{}; Name = ''; Last = $null }
+  $result = @{ Proved = @{}; Name = ''; Last = $null; Plain = @{}; Check = $null; Copies = @{} }
   $first = @{}
   foreach ($path in [IO.Directory]::GetFileSystemEntries((Join-Path $root 'tests'))) {
     $record = $null
     if (-not (Test-Reparse $path) -and [IO.File]::Exists($path)) { try { $record = [IO.File]::ReadAllText($path) | ConvertFrom-Json } catch { $record = $null } }
+    if ([IO.Path]::GetFileName($path) -clike 'check-*') {
+      $time = Read-Time (Get-Field $record 'ended'); $copy = Get-Field $record 'key_copy'
+      if ((Get-Field $record 'format') -cne 'afldb-check/1' -or -not $time -or $script:KeyCopies -cnotcontains $copy -or -not $record.PSObject.Properties['unusable']) {
+        Add-Problem UNEXPECTED "in tests, not a record of a check: $(Format-Safe ([IO.Path]::GetFileName($path)) 80)"; continue
+      }
+      if (-not $result.Check -or $time -gt $result.Check.Ended) { $result.Check = @{ Ended = $time; Unusable = @($record.unusable | Where-Object { $_ }) } }
+      if (-not $result.Copies.ContainsKey($copy) -or $time -gt $result.Copies[$copy]) { $result.Copies[$copy] = $time }
+      continue
+    }
     $name = Get-Field $record 'name'; $time = Read-Time (Get-Field $record 'recorded'); $compared = Get-Field $record 'compared_with'
     if ((Get-Field $record 'format') -cne 'afldb-decryption-test/1' -or -not $time -or -not (Get-NameTime $Config.database $name) -or
       (Get-Field $record 'plain_sha256') -cnotmatch '^[0-9a-f]{64}$' -or @('production', 'none') -cnotcontains $compared) {
@@ -726,12 +791,16 @@ function Get-Tests($Config) {
     $receipt = $null
     foreach ($folder in 'receipts', 'deleted', 'quarantine') { if (-not $receipt) { $receipt = Read-Receipt (Join-Path $root $folder) $name } }
     if (-not $receipt -or $receipt.sha256 -cne (Get-Field $record 'sha256')) { Add-Problem UNEXPECTED "a test record does not match the receipt of $name"; continue }
+    $result.Plain[$name] = Get-Field $record 'plain_sha256'
     if ($compared -cne 'production') { continue }
     $result.Proved[$name] = $true
     if ([string]::CompareOrdinal($name, $result.Name) -gt 0) { $result.Name = $name }
     if (-not $first.ContainsKey($name) -or $time -lt $first[$name]) { $first[$name] = $time }
   }
   foreach ($time in $first.Values) { if (-not $result.Last -or $time -gt $result.Last) { $result.Last = $time } }
+  if ($result.Check -and $result.Check.Unusable.Count) {
+    Add-Problem UNUSABLE "the last decryption check found $($result.Check.Unusable.Count) unusable files, the newest $($result.Check.Unusable[-1]): treat the server as suspect"
+  }
   $result
 }
 
@@ -747,28 +816,43 @@ function Add-TestRecord($Config, $Tested) {
     Stop-Archive DAMAGED '-TestedSha256 is not the SHA-256 of the encrypted file kept here; nothing recorded'
   }
   if ($production -and $production -cne $plain) { Stop-Archive CHANGED 'the decrypted dump is NOT the one production has; nothing recorded. Find out why before anything else' }
-  $value = [ordered]@{ format = 'afldb-decryption-test/1'; name = $name; sha256 = $sha; plain_sha256 = $plain
-    compared_with = $(if ($production) { 'production' } else { 'none' }); recorded = (Get-UtcNow).ToString('yyyy-MM-ddTHH:mm:ssZ') }
-  # Written in place, not in "incoming": it takes the access rights of "tests". A record cut short is reported and counts for nothing.
-  $path = Join-Path $root "tests\$name.$($script:Tag).json"
-  $f = New-Object IO.FileStream($path, [IO.FileMode]::CreateNew)
-  try { $b = $script:Utf8.GetBytes(($value | ConvertTo-Json -Compress) + "`n"); $f.Write($b, 0, $b.Length); $f.Flush($true) } finally { $f.Dispose() }
-  Write-Log "recorded: decryption test of $name, compared with: $($value.compared_with)"
+  Write-TestRecord $root $name $sha $plain ([bool]$production)
+}
+
+# Written in place, not in "incoming": it takes the access rights of "tests". A record cut short is reported and counts for nothing.
+function Write-Record([string] $Root, [string] $Name, $Value) {
+  $f = New-Object IO.FileStream((Join-Path $Root "tests\$Name"), [IO.FileMode]::CreateNew)
+  try { $b = $script:Utf8.GetBytes(($Value | ConvertTo-Json -Compress) + "`n"); $f.Write($b, 0, $b.Length); $f.Flush($true) } finally { $f.Dispose() }
+}
+
+function Write-TestRecord([string] $Root, [string] $Name, [string] $Sha, [string] $Plain, [bool] $Compared) {
+  $value = [ordered]@{ format = 'afldb-decryption-test/1'; name = $Name; sha256 = $Sha; plain_sha256 = $Plain
+    compared_with = $(if ($Compared) { 'production' } else { 'none' }); recorded = (Get-UtcNow).ToString('yyyy-MM-ddTHH:mm:ssZ') }
+  Write-Record $Root "$Name.$($script:Tag).json" $value
+  Write-Log "recorded: decryption test of $Name, compared with: $($value.compared_with)"
 }
 
 function Test-TestAge($Config, $Tests) {
-  $since = $Tests.Last
-  if (-not $since) {
-    $since = Read-Time (Get-Field ([IO.File]::ReadAllText((Join-Path $Config.destination $script:Marker)) | ConvertFrom-Json) 'created')
-  }
+  $created = Read-Time (Get-Field ([IO.File]::ReadAllText((Join-Path $Config.destination $script:Marker)) | ConvertFrom-Json) 'created')
+  $since = if ($Tests.Last) { $Tests.Last } else { $created }
   $days = if ($since) { ((Get-UtcNow) - $since).TotalDays } else { -9 }
   if ($days -gt $Config.max_test_age_days -or $days -lt -1) {
     Add-Problem TEST_DUE "no new decryption test was recorded in the last $($Config.max_test_age_days) days; retention deletes nothing newer than the last tested file"
   } elseif ($Tests.Name) {
     # Tests of old files only say nothing about what arrives now.
-    $limit = $Config.max_test_age_days + 15
+    $limit = $Config.max_test_age_days + $Config.max_age_days
     if (((Get-UtcNow) - (Get-NameUtc (Get-NameTime $Config.database $Tests.Name))).TotalDays -gt $limit) {
       Add-Problem TEST_DUE "the newest file proved good is more than $limit days old: test a new one"
+    }
+  }
+  # By the calendar, not by the hour: a check in the evening is asked for again at midday of the third day, not of the fourth.
+  $asked = if ($since) { ((Get-MelbourneDate (Get-UtcNow)) - (Get-MelbourneDate $since)).Days } else { 0 }
+  if ($asked -ge $Config.check_every_days) { $script:Reminder = "The decryption check is due: the last one was $asked days ago. It takes a few minutes: Archive -Mode Check" }
+  # The two copies kept for an emergency, not the one used every time: a copy nobody has tried may be unreadable when it is needed.
+  foreach ($copy in 'first', 'second') {
+    $last = if ($Tests.Copies.ContainsKey($copy)) { $Tests.Copies[$copy] } else { $created }
+    if (-not $last -or ((Get-UtcNow) - $last).TotalDays -gt $Config.max_key_copy_age_days) {
+      Add-Problem KEY_DUE "the $copy stored copy of the recovery key was not used in a check for $($Config.max_key_copy_age_days) days: use it in the next one"
     }
   }
 }
@@ -782,7 +866,7 @@ function Remove-Expired($Config, $Held, [string] $NewestVerified, $Tests, [int] 
   if (-not $tested) { return }
   $old = @($Held.Keys | Where-Object { [string]::CompareOrdinal($_, $tested) -le 0 })
   if (-not $old.Count) { return }
-  $keep = Get-Retained $Config $old $Tests.Proved
+  $keep = Get-Keepers $Config $old $Tests.Proved
   $expired = @(Get-SortedNames $old | ForEach-Object { $_ } | Where-Object { -not $keep.ContainsKey($_) -and $_ -cne $NewestVerified -and $_ -cne $tested })
   # A test recorded after a month releases about thirty files at once. More is a mistake in the settings, or a month without a test: only
   # a person can tell. Whatever the number, the files above stay: newer than the last proved one, or kept by the rule.
@@ -819,6 +903,8 @@ function Test-Stale($Config, $Held) {
   if (-not $Held.Count) { Add-Problem STALE 'there is no good copy here'; return }
   $newest = (Get-SortedNames $Held.Keys)[-1]
   $age = ((Get-UtcNow) - (Get-NameUtc (Get-NameTime $Config.database $newest))).TotalDays
+  # A date in the future would hide for as long that nothing new arrives: this clock was wrong, now or when the file was taken.
+  if ($age -lt -1) { Add-Problem STALE "the newest copy has a date in the future, $newest`: compare this computer's clock with the real time" }
   if ($age -gt $Config.max_age_days) { Add-Problem STALE ('the newest copy is {0:N1} days old: {1}' -f $age, $newest) }
 }
 
@@ -888,12 +974,226 @@ function Invoke-Status($Config) {
   if (-not $ended -or $ended -gt $now.AddDays(1) -or ($now - $ended).TotalDays -gt $Config.max_age_days) {
     Add-Problem RUN_FAILED "no run ended in the last $($Config.max_age_days) days"
   } else {
-    $bad = @($raw.problems | Where-Object { $_ -and $script:Quiet -notcontains $_ -and @('STALE', 'TEST_DUE') -notcontains $_ })
+    $bad = @($raw.problems | Where-Object { $_ -and $script:Quiet -notcontains $_ -and @('STALE', 'TEST_DUE', 'KEY_DUE', 'UNUSABLE') -notcontains $_ })
     if ($bad.Count) { Add-Problem RUN_FAILED "the last run reported $(($bad | Select-Object -Unique) -join ', '); see state\fetch.log" }
   }
   $names = Get-SortedNames $held.Keys
   Write-Log "$($held.Count) files$(if ($held.Count) { ", $($names[0]) to $($names[-1])" })"
+  if ($script:Reminder) { Write-Log $script:Reminder }
   Write-Log "last run without a problem: $(Get-Field $raw 'ok_ended'); last file that passed a decryption test: $($tests.Name)"
+}
+
+# A computer that was off or asleep starts the fetch and the watch together. The watch waits for the fetch, up to half an hour, or it
+# would complain about a copy that is just being made. When the fetch does not run at all, it goes on and reports that.
+function Wait-ForFetch($Config) {
+  foreach ($i in 1..60) {
+    $ended = $null
+    try { $ended = Read-Time (Get-Field ([IO.File]::ReadAllText((Join-Path $Config.destination 'state\run.json')) | ConvertFrom-Json) 'ended') } catch { $ended = $null }
+    if ($ended -and -not (Test-RunActive $Config.destination) -and [Math]::Abs(((Get-UtcNow) - $ended).TotalHours) -lt 5) { return }
+    Start-Pause 30
+  }
+}
+
+function Start-Pause([int] $Seconds) { Start-Sleep -Seconds $Seconds }
+
+# --------------------------------------------------------------------------------------------- the owner's decryption check
+$script:KeyCopies = @('daily', 'first', 'second')
+
+function Test-Elevated {
+  (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Read-Answer([string] $Question) { Read-Host $Question }
+
+# UTF-8 bytes with a line feed, for gpg. The caller overwrites them.
+function Read-Passphrase {
+  $secure = Read-Host 'Passphrase of the recovery key' -AsSecureString
+  $p = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+  try { $bytes = $script:Utf8.GetBytes([Runtime.InteropServices.Marshal]::PtrToStringBSTR($p) + "`n"); , $bytes }
+  finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($p); $secure.Dispose() }
+}
+
+# Lines as in production's *.dump.sha256 files, until an empty line. name of the dump -> SHA-256
+function Read-ProductionSums($Config) {
+  $sums = @{}
+  while ($true) {
+    $line = ([string](Read-Answer "Production's checksum lines, then an empty line")).Trim()
+    if (-not $line) { return $sums }
+    if ($line -cnotmatch "^([0-9a-f]{64}) [ *](?:\S*/)?($([regex]::Escape($Config.database))-\d{8}-\d{6}\.dump)$") { Stop-Archive CONFIG 'a line is not "<sha256>  <name>.dump"; nothing was checked' }
+    if ($sums.ContainsKey($Matches[2]) -and $sums[$Matches[2]] -cne $Matches[1]) { Stop-Archive CONFIG 'two different checksums for one dump; nothing was checked' }
+    $sums[$Matches[2]] = $Matches[1]
+  }
+}
+
+# The gpg of Git for Windows wants /c/folder, another one C:/folder.
+function Get-GpgPath($Config, [string] $Path) {
+  $plain = $Path -replace '\\', '/'
+  if ([IO.File]::Exists((Join-Path ([IO.Path]::GetDirectoryName($Config.gpg_path)) 'msys-2.0.dll'))) { "/$($plain.Substring(0, 1).ToLowerInvariant())$($plain.Substring(2))" } else { $plain }
+}
+
+# One gpg command. Its standard output is only hashed, never stored: @{ ExitCode; Stopped; Said; Bytes; Sha256; First; Read }
+function Invoke-Gpg($Config, [string] $KeyHome, [string] $Arguments, [byte[]] $Secret, [long] $MaxBytes = 1MB, [int] $TimeoutSeconds = 120) {
+  $info = New-Object Diagnostics.ProcessStartInfo
+  $info.FileName = $Config.gpg_path
+  $info.Arguments = "--homedir `"$(Get-GpgPath $Config $KeyHome)`" --no-options --batch --no-tty --status-fd 2 --pinentry-mode loopback --passphrase-fd 0 " +
+    "--trust-model always --no-auto-key-retrieve --disable-dirmngr $Arguments"
+  $info.WorkingDirectory = $KeyHome
+  $info.UseShellExecute = $false; $info.CreateNoWindow = $true
+  $info.RedirectStandardInput = $info.RedirectStandardOutput = $info.RedirectStandardError = $true
+  $p = Start-Program $info
+  $sha = [Security.Cryptography.SHA256]::Create()
+  try {
+    try { if ($Secret) { $p.StandardInput.BaseStream.Write($Secret, 0, $Secret.Length) }; $p.StandardInput.Close() } catch { Write-Verbose 'gpg closed its input early' }
+    $streams = @($p.StandardOutput.BaseStream, $p.StandardError.BaseStream)
+    $buffers = @((New-Object byte[] 1048576), (New-Object byte[] 65536))
+    $reads = @($streams[0].ReadAsync($buffers[0], 0, 1048576), $streams[1].ReadAsync($buffers[1], 0, 65536))
+    $said = New-Object IO.MemoryStream; $first = New-Object byte[] 5; $got = 0; $bytes = [long]0; $stopped = ''
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    while ($reads[0] -or $reads[1]) {
+      $waiting = @($reads | Where-Object { $_ })
+      [void][Threading.Tasks.Task]::WaitAny([Threading.Tasks.Task[]]$waiting, 200)
+      foreach ($i in 0, 1) {
+        if (-not $reads[$i] -or -not $reads[$i].IsCompleted) { continue }
+        $n = $reads[$i].Result
+        if ($n -eq 0) { $reads[$i] = $null; continue }
+        if ($i) { if ($said.Length -lt 262144) { $said.Write($buffers[1], 0, $n) } }
+        else {
+          $take = [Math]::Min(5 - $got, $n); if ($take -gt 0) { [Array]::Copy($buffers[0], 0, $first, $got, $take); $got += $take }
+          [void]$sha.TransformBlock($buffers[0], 0, $n, $null, 0); $bytes += $n
+        }
+        $reads[$i] = $streams[$i].ReadAsync($buffers[$i], 0, $buffers[$i].Length)
+      }
+      if ($clock.Elapsed.TotalSeconds -gt $TimeoutSeconds) { $stopped = 'time limit' } elseif ($bytes -gt $MaxBytes) { $stopped = 'more data than a dump can have' }
+      if ($stopped) { break }
+    }
+    if (-not $stopped -and -not $p.WaitForExit(30000)) { $stopped = 'time limit' }
+    if ($stopped -and -not $p.HasExited) { $p.Kill(); [void]$p.WaitForExit(10000) }
+    [void]$sha.TransformFinalBlock((New-Object byte[] 0), 0, 0)
+    @{ ExitCode = $p.ExitCode; Stopped = $stopped; Said = $script:Utf8.GetString($said.ToArray()); Bytes = $bytes; First = [Text.Encoding]::ASCII.GetString($first)
+      Sha256 = ([BitConverter]::ToString($sha.Hash) -replace '-', '').ToLowerInvariant() }
+  } finally {
+    if (-not $p.HasExited) { $p.Kill(); [void]$p.WaitForExit(10000) }
+    $p.Dispose(); $sha.Dispose()
+  }
+}
+
+# A keyring of its own for this check, closed to everybody but administrators, with the one key in it. Refuses before any file is looked at
+# when the key file, its key or the passphrase is not right: from then on a failure is the fault of the file.
+function New-KeyHome($Config, [string] $KeyFile, [byte[]] $Secret) {
+  $keyHome = Join-Path ([IO.Path]::GetTempPath()) "afldb-check-$($script:Tag)"
+  # gpg puts sockets there, whose path may have 107 characters; without this check it would look like a bad key file.
+  if ($keyHome.Length -gt 85) { Stop-Archive CONFIG 'the path of the temporary folder is too long for gpg: set TMP and TEMP to a short one in this console' }
+  $acl = New-Object Security.AccessControl.DirectorySecurity
+  $acl.SetAccessRuleProtection($true, $false)
+  foreach ($sid in Get-KeyHomeAccounts) {
+    $acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule((New-Object Security.Principal.SecurityIdentifier $sid), 'FullControl', 'ContainerInherit, ObjectInherit', 'None', 'Allow')))
+  }
+  [void][IO.Directory]::CreateDirectory($keyHome, $acl)
+  $script:KeyHome = $keyHome
+  $r = Invoke-Gpg $Config $keyHome "--import `"$(Get-GpgPath $Config $KeyFile)`"" $Secret
+  if ($r.ExitCode -ne 0 -or $r.Said -notmatch '\[GNUPG:\] IMPORT_OK 17 ') { Stop-Archive CONFIG 'the key file cannot be read or holds no private key; nothing was checked' }
+  $probe = Join-Path $keyHome 'probe'
+  [IO.File]::WriteAllText($probe, $script:Tag, $script:Utf8)
+  $probePath = Get-GpgPath $Config $probe
+  $r = Invoke-Gpg $Config $keyHome "--recipient $($Config.encryption_key_id)! --output `"$probePath.gpg`" --encrypt `"$probePath`"" $Secret
+  if ($r.ExitCode -ne 0) { Stop-Archive CONFIG 'the key file does not hold the key of encryption_key_id; nothing was checked' }
+  $r = Invoke-Gpg $Config $keyHome "--output - --decrypt `"$probePath.gpg`"" $Secret
+  if ($r.ExitCode -ne 0 -or $r.Sha256 -cne (Get-FileFacts $probe).Sha256) { Stop-Archive CONFIG 'the key does not open what is encrypted to it: wrong passphrase, or a damaged copy of the key. Nothing was checked' }
+}
+
+# SYSTEM and Administrators: programs of the daily account cannot read the key, although this console belongs to the same person.
+function Get-KeyHomeAccounts { 'S-1-5-18', 'S-1-5-32-544' }
+
+# The key in there is still protected by its passphrase. Files first, then the empty folders, never through a link.
+function Remove-KeyHome($Config) {
+  $keyHome = $script:KeyHome
+  $script:KeyHome = ''
+  if (-not $keyHome -or -not [IO.Directory]::Exists($keyHome)) { return }
+  try {
+    # Ends the gpg-agent of this keyring only.
+    $end = New-Object Diagnostics.ProcessStartInfo((Join-Path ([IO.Path]::GetDirectoryName($Config.gpg_path)) 'gpgconf.exe'), "--homedir `"$(Get-GpgPath $Config $keyHome)`" --kill all")
+    $end.UseShellExecute = $false; $end.CreateNoWindow = $true
+    $p = [Diagnostics.Process]::Start($end); try { if (-not $p.WaitForExit(20000)) { $p.Kill() } } finally { $p.Dispose() }
+  } catch { Write-Log 'the key agent could not be asked to end' }
+  foreach ($try in 1..20) {
+    try {
+      $folders = @([IO.Directory]::GetDirectories($keyHome) | Where-Object { -not (Test-Reparse $_) }) + $keyHome
+      foreach ($folder in $folders) {
+        foreach ($path in [IO.Directory]::GetFiles($folder)) { [IO.File]::Delete($path) }
+        [IO.Directory]::Delete($folder)
+      }
+      return
+    } catch { Start-Sleep -Milliseconds 250 }
+  }
+  Add-Problem INTERNAL "the temporary keyring could not be removed: delete the folder $([IO.Path]::GetFileName($keyHome)) in the temporary folder by hand"
+}
+
+function Invoke-Check($Config) {
+  $root = $Config.destination
+  if (-not (Test-Elevated)) { Stop-Archive CONFIG 'the check needs an administrator console' }
+  if (-not [IO.File]::Exists($Config.gpg_path)) { Stop-Archive CONFIG 'gpg_path is not an existing file' }
+  $held = Get-Held $Config
+  $tests = Get-Tests $Config
+  # The verdict of the last check is replaced by this one.
+  foreach ($old in @($script:Problems | Where-Object { $_[0] -ceq 'UNUSABLE' })) { $script:Problems.Remove($old) }
+  if (-not $held.Count) { Stop-Archive STALE 'there is no copy here to check' }
+  $newest = (Get-SortedNames $held.Keys)[-1]
+  $names = @(Get-SortedNames $held.Keys | ForEach-Object { $_ } | Where-Object { [string]::CompareOrdinal($_, $tests.Name) -gt 0 -or $_ -ceq $newest })
+  Write-Log "to open: $($names.Count) files, $($names[0]) to $($names[-1])"
+  $copy = ([string](Read-Answer "Which copy of the recovery key is this: $($script:KeyCopies -join ', ')")).Trim()
+  if ($script:KeyCopies -cnotcontains $copy) { Stop-Archive CONFIG "answer one of: $($script:KeyCopies -join ', ')" }
+  $keyFile = ([string](Read-Answer 'Full path of its file')).Trim().Trim('"')
+  if ($keyFile -notmatch '^[A-Za-z]:\\[^"%<>|?*:]+$' -or -not [IO.File]::Exists($keyFile)) { Stop-Archive CONFIG 'no such key file' }
+  $sums = Read-ProductionSums $Config
+  if (-not $sums.Count) { Write-Log 'without checksums of production nothing will count as proved' }
+  $opened = 0; $unusable = @(); $secret = [byte[]]@()
+  try {
+    $secret = Read-Passphrase
+    New-KeyHome $Config $keyFile $secret
+    Test-Held $Config $held $names
+    foreach ($name in $names) {
+      if (-not $held.ContainsKey($name)) { continue }  # damaged on this disk: reported, and not the fault of the server
+      $plainName = $name.Substring(0, $name.Length - 4)
+      # The dump is compressed already: decrypted it has about the size of the file.
+      $limit = [long]$held[$name].bytes * 2 + 1MB
+      $r = Invoke-Gpg $Config $script:KeyHome "--max-output $($limit + 1MB) --output - --decrypt `"$(Get-GpgPath $Config (Join-Path $root "files\$name"))`"" $secret $limit 900
+      $wrong = ''
+      if ($r.Stopped) { $wrong = "stopped: $($r.Stopped)" }
+      elseif ($r.ExitCode -ne 0 -or $r.Said -notmatch '\[GNUPG:\] DECRYPTION_OKAY') { $wrong = 'your key does not open it' }
+      elseif ($r.First -cne 'PGDMP') { $wrong = 'it opens, but holds no database dump' }
+      else {
+        $same = @($tests.Plain.Keys | Where-Object { $_ -cne $name -and $tests.Plain[$_] -ceq $r.Sha256 })
+        if ($sums.ContainsKey($plainName) -and $sums[$plainName] -cne $r.Sha256) { $wrong = 'it opens, but is NOT the dump that production has' }
+        elseif ($same.Count) { $wrong = "it holds the same dump as $($same[0]): an old backup under a new name" }
+        elseif ($tests.Plain.ContainsKey($name) -and $tests.Plain[$name] -cne $r.Sha256) { $wrong = 'it opens, but gives another dump than in an earlier test' }
+      }
+      if ($wrong) { $unusable += $name; Write-Log "UNUSABLE ${name}: $wrong"; continue }
+      $opened++
+      $known = $tests.Plain.ContainsKey($name)
+      $tests.Plain[$name] = $r.Sha256
+      if ($sums.ContainsKey($plainName) -and -not $tests.Proved.ContainsKey($name)) { Write-TestRecord $root $name $held[$name].sha256 $r.Sha256 $true; $tests.Proved[$name] = $true }
+      elseif (-not $known) { Write-TestRecord $root $name $held[$name].sha256 $r.Sha256 $false }
+    }
+    Write-Record $root "check-$($script:Tag).json" ([ordered]@{ format = 'afldb-check/1'; ended = (Get-UtcNow).ToString('yyyy-MM-ddTHH:mm:ssZ'); key_copy = $copy; opened = $opened; unusable = @($unusable) })
+  } finally {
+    [Array]::Clear($secret, 0, $secret.Length)
+    Remove-KeyHome $Config
+  }
+  $tests = Get-Tests $Config
+  # The newest file, and every other one of the days for which production's lines were given, must now be proved. A renamed file, or a
+  # line that was left out, is no success.
+  $from = if ($sums.Count) { (Get-SortedNames $sums.Keys)[0] } else { '' }
+  $open = @($names | Where-Object { $held.ContainsKey($_) -and -not $tests.Proved.ContainsKey($_) -and $unusable -cnotcontains $_ -and
+      ($_ -ceq $newest -or ($from -and [string]::CompareOrdinal($_, $from) -gt 0)) })
+  if ($open.Count) {
+    Add-Problem NOT_PROVED "the key opens $($open -join ', '), but no line of production has the name: not proved. Were all lines given? If production has no such dump, treat the server as suspect"
+  }
+  # Older than the last proved one: no later check opens these. Production may not have their lines any more, so this is no failure.
+  $left = @($names | Where-Object { $held.ContainsKey($_) -and -not $tests.Proved.ContainsKey($_) -and $unusable -cnotcontains $_ -and [string]::CompareOrdinal($_, $tests.Name) -lt 0 })
+  foreach ($name in $left) { Write-Log "opened, NOT PROVED, and no later check opens it: $name, encrypted $($held[$name].sha256), dump $($tests.Plain[$name]). With production's checksum: RecordTest" }
+  Test-Stale $Config $held
+  Test-TestAge $Config $tests
+  Write-Log "check ended: $opened of $($names.Count) opened, $($unusable.Count) unusable; $($left.Count) opened but not proved, and no later check opens them; the newest file proved good is $(if ($tests.Name) { $tests.Name } else { '(none)' })"
 }
 
 # --------------------------------------------------------------------------------------------- the alarm
@@ -916,18 +1216,18 @@ function Send-EventLogAlarm([string] $Text) {
   [Diagnostics.EventLog]::WriteEntry($source, $Text, [Diagnostics.EventLogEntryType]::Error, 352)
 }
 
-function New-ToastXml([string] $Text) {
+function New-ToastXml([string] $Text, [string] $Title = 'AFLDB backup copy: problem') {
   $body = [Security.SecurityElement]::Escape((Format-Safe $Text 250))
-  "<toast scenario=`"reminder`"><visual><binding template=`"ToastGeneric`"><text>AFLDB backup copy: problem</text><text>$body</text></binding></visual>" +
+  "<toast scenario=`"reminder`"><visual><binding template=`"ToastGeneric`"><text>$Title</text><text>$body</text></binding></visual>" +
   '<actions><action activationType="system" arguments="dismiss" content="Dismiss"/></actions></toast>'
 }
 
-function Send-Toast([string] $Text) {
+function Send-Toast([string] $Text, [string] $Title = 'AFLDB backup copy: problem') {
   Assert-RealChannel
   $null = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
   $null = [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom, ContentType = WindowsRuntime]
   $xml = New-Object Windows.Data.Xml.Dom.XmlDocument
-  $xml.LoadXml((New-ToastXml $Text))
+  $xml.LoadXml((New-ToastXml $Text $Title))
   $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
   [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show((New-Object Windows.UI.Notifications.ToastNotification($xml)))
 }
@@ -954,6 +1254,8 @@ function Deny-Unattended([string] $Mode, [string] $ConfigPath) {
 function Invoke-Main([string] $Mode, [string] $ConfigPath, [int] $AcceptNew, $Tested = @{}, [int] $AllowDelete = 0) {
   $script:Problems = New-Object Collections.ArrayList
   $script:Fetched = 0
+  $script:Reminder = ''
+  $script:KeyHome = ''
   $script:LogFile = $null
   $script:Tag = '{0}-{1}' -f (Get-UtcNow).ToString('yyyyMMddTHHmmssZ'), $PID
   $lock = $null
@@ -964,7 +1266,14 @@ function Invoke-Main([string] $Mode, [string] $ConfigPath, [int] $AcceptNew, $Te
       $tasks = @(Get-TaskArguments); $mute = @($tasks | Where-Object { $_ -notmatch '\s-Operational(\s|$)' })
       Write-Log "$($tasks.Count) AFLDB archive tasks looked at"
       foreach ($task in $mute) { Write-Log "a task without -Operational does nothing and raises no alarm; register it again from its file: $task" }
-      if ($sent -and -not $mute.Count) { return 0 }
+      # Before the tasks are registered a missing one is right; after the first decryption check the installation has them.
+      $missing = @('fetch', 'watch' | Where-Object { $n = $_; -not @($tasks | Where-Object { $_ -like "AFLDB archive ${n}: *" }).Count })
+      $complete = $false
+      if ($missing.Count) {
+        Write-Log "WARNING: no task here for: $($missing -join ', '). Right only before the tasks are registered, or in a console that may not see them"
+        try { $complete = [bool]@([IO.Directory]::GetFiles((Join-Path (Read-Config $ConfigPath).destination 'tests'), '*.json')).Count } catch { $complete = $false }
+      }
+      if ($sent -and -not $mute.Count -and -not $complete) { return 0 }
       return $script:Exit.ALARM_FAILED
     }
     $config = Read-Config $ConfigPath
@@ -972,19 +1281,31 @@ function Invoke-Main([string] $Mode, [string] $ConfigPath, [int] $AcceptNew, $Te
     $script:Incoming = Join-Path $config.destination 'incoming'
     if ($Mode -eq 'Initialize') { $null = Initialize-Destination $config; return 0 }
     Assert-Destination $config
-    if (@('Status', 'Watch') -contains $Mode) { $null = Invoke-Status $config }
+    if (@('Status', 'Watch') -contains $Mode) {
+      if ($Mode -eq 'Watch') { Wait-ForFetch $config }
+      $null = Invoke-Status $config
+    }
     else {
       $lock = Open-Lock $config.destination
       $script:LogFile = Join-Path $config.destination 'state\fetch.log'
       if ($Mode -eq 'RecordTest') { $null = Add-TestRecord $config $Tested; return 0 }
-      $null = Invoke-Fetch $config $AcceptNew $AllowDelete -VerifyOnly:($Mode -eq 'Verify')
+      if ($Mode -eq 'Check') { $null = Invoke-Check $config }
+      else {
+        $null = Invoke-Fetch $config $AcceptNew $AllowDelete -VerifyOnly:($Mode -eq 'Verify')
+      }
     }
   } catch {
     Add-Problem (Get-FailureCode $_) $_.Exception.Message
   } finally {
     if ($lock) { $lock.Dispose() }
   }
-  if (-not $script:Problems.Count) { return 0 }
+  if (-not $script:Problems.Count) {
+    # Not an alarm: a request, once a day, in the session of the owner only.
+    if ($Mode -eq 'Watch' -and $script:Reminder) {
+      try { Send-Toast $script:Reminder 'AFLDB backup copy: check due' } catch { Write-Log "the notification failed: $($_.Exception.Message)"; return $script:Exit.ALARM_FAILED }
+    }
+    return 0
+  }
   $codes = @($script:Problems | ForEach-Object { $_[0] })
   $result = @($script:Priority | Where-Object { $codes -contains $_ })[0]
   # The other modes are run by a person, who reads the answer.
