@@ -73,7 +73,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres, { type TransactionSql } from 'postgres';
@@ -211,6 +211,7 @@ import {
   resolveAflApiPlayerIdentities,
   resolveAflApiPlayerIdentity,
 } from './replay_afl_api_adjudications';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..', '..');
@@ -5468,8 +5469,7 @@ export async function closeCorrectionConnection(sql: Db, afterCommit: boolean): 
   }
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main(process.argv.slice(2))

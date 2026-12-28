@@ -90,7 +90,7 @@ export default defineConfig({
   timeout: 15 * 60_000,
   expect: { timeout: 5_000 },
   globalTimeout: 60 * 60_000,
-  reporter: [['list']],
+  reporter: [['list'], ['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]],
   use: {
     baseURL,
     actionTimeout: 60_000,

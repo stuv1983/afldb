@@ -2,18 +2,18 @@ import type { FullConfig, FullResult, Reporter, Suite } from '@playwright/test/r
 
 /**
  * AFLDB-ISSUE-445: Playwright exits 0 when tests are skipped, even when all of them are. With this reporter in a config, a run fails
- * when a test was skipped that `allowed` does not name (`project › file › title`), or when no test passed. `--reporter` on the command
+ * when a test was skipped that `allowed` does not name (`project › file › title`; 'any' for a lane that skips by its settings), or when no test passed. `--reporter` on the command
  * line replaces it; tools/dev/run-e2e-designs.ts does that and judges the JSON report itself.
  */
-export function skipProblems(tests: readonly { id: string; outcome: string }[], allowed: readonly string[]): string[] {
-  const problems = tests.filter((t) => t.outcome === 'skipped' && !allowed.includes(t.id)).map((t) => `skipped or did not run: ${t.id}`);
+export function skipProblems(tests: readonly { id: string; outcome: string }[], allowed: readonly string[] | 'any'): string[] {
+  const problems = tests.filter((t) => t.outcome === 'skipped' && allowed !== 'any' && !allowed.includes(t.id)).map((t) => `skipped or did not run: ${t.id}`);
   if (!tests.some((t) => t.outcome === 'expected' || t.outcome === 'flaky')) problems.push('no test passed');
   return problems;
 }
 
 export default class NoSilentSkipReporter implements Reporter {
   private suite?: Suite;
-  constructor(private options: { allowed?: readonly string[] } = {}) {}
+  constructor(private options: { allowed?: readonly string[] | 'any' } = {}) {}
   onBegin(_config: FullConfig, suite: Suite): void { this.suite = suite; }
   printsToStdio(): boolean { return false; }
   async onEnd(result: FullResult): Promise<{ status: FullResult['status'] } | undefined> {

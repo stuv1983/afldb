@@ -18,10 +18,10 @@ import { closeSync, mkdirSync, openSync, readdirSync, readFileSync, writeFileSyn
 import { createServer } from 'node:http';
 import { createServer as createTcpServer } from 'node:net';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import { markTestRun } from '../../tests/test-run';
 import { OwnChildren } from './own-children.mjs';
+import { startedDirectly } from '../started-directly.mjs';
 
 export const STRICT = 'strict-origin';
 export const DEFAULT_POLICY = 'strict-origin-when-cross-origin';
@@ -408,7 +408,7 @@ async function main(): Promise<number> {
   return result.ok ? 0 : 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (startedDirectly(import.meta.url)) {
   main().then((code) => process.exit(code), (error: unknown) => {
     console.error(error instanceof Refusal ? `REFUSED: ${error.message}` : error);
     process.exit(error instanceof Refusal ? 2 : 1);

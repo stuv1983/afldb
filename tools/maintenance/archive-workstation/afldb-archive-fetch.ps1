@@ -10,8 +10,9 @@ AFLDB-ISSUE-352: the owner's workstation takes its own copy of the encrypted bac
   -Mode Watch        the same, and show a notification when something is wrong (the second scheduled task, in the owner's session)
   -Mode RecordTest   after the owner decrypted and restored a kept file elsewhere: record that. -TestedFile NAME, -TestedSha256 of the
                      encrypted file, -DecryptedSha256 of the dump, -ProductionSha256 as production gives it (without it: not proof)
-  -Mode TestAlarm    send a test alarm by both routes
-  -Operational       a real alarm may leave; the installed tasks and the Archive command pass it. Without it an alarm is refused, exit code 4
+  -Mode TestAlarm    send a test alarm by both routes, and check that every AFLDB archive task passes -Operational
+  -Operational       a real alarm may leave; the installed tasks and the Archive command pass it. Without it an alarm is refused, and Fetch and
+                     Watch do not start: exit code 4 every time
   -HashForGate PATH  read only: "<sha256>  <name>" of one local file, for a comparison by the release tooling
 
 The server holds nothing that reaches this computer. It is not trusted: a new name is taken only when complete and encrypted, one per
@@ -940,6 +941,15 @@ function Send-Alarm([string] $Text, [bool] $Toast) {
   $ok
 }
 
+function Get-TaskArguments { Get-ScheduledTask -TaskName 'AFLDB archive *' -ErrorAction SilentlyContinue | ForEach-Object { "$($_.TaskName): $($_.Actions[0].Arguments)" } }
+
+# A Fetch or Watch that could raise no alarm does nothing and fails, also when all is well. The log is the one of the archive, when that can be found.
+function Deny-Unattended([string] $Mode, [string] $ConfigPath) {
+  try { $c = Read-Config $ConfigPath; Assert-LocalDisk $c.destination; Assert-Destination $c; $script:LogFile = Join-Path $c.destination 'state\fetch.log' } catch { $script:LogFile = $null }
+  Write-Log "refused: $Mode needs -Operational, without it no alarm could be raised. Nothing was done. Register the task again from its file"
+  $script:Exit.ALARM_FAILED
+}
+
 # --------------------------------------------------------------------------------------------- entry
 function Invoke-Main([string] $Mode, [string] $ConfigPath, [int] $AcceptNew, $Tested = @{}, [int] $AllowDelete = 0) {
   $script:Problems = New-Object Collections.ArrayList
@@ -949,7 +959,12 @@ function Invoke-Main([string] $Mode, [string] $ConfigPath, [int] $AcceptNew, $Te
   $lock = $null
   try {
     if ($Mode -eq 'TestAlarm') {
-      if (Send-Alarm 'This is a test. Nothing is wrong.' $true) { Write-Log 'test alarm sent by both routes; check that you saw it'; return 0 }
+      $sent = Send-Alarm 'This is a test. Nothing is wrong.' $true
+      if ($sent) { Write-Log 'test alarm sent by both routes; check that you saw it' }
+      $tasks = @(Get-TaskArguments); $mute = @($tasks | Where-Object { $_ -notmatch '\s-Operational(\s|$)' })
+      Write-Log "$($tasks.Count) AFLDB archive tasks looked at"
+      foreach ($task in $mute) { Write-Log "a task without -Operational does nothing and raises no alarm; register it again from its file: $task" }
+      if ($sent -and -not $mute.Count) { return 0 }
       return $script:Exit.ALARM_FAILED
     }
     $config = Read-Config $ConfigPath
@@ -986,6 +1001,7 @@ if ($MyInvocation.InvocationName -ne '.') {
     try { $g = Get-AfldbGateHash $HashForGate; Write-Output "$($g.Sha256)  $($g.Name)"; exit 0 }
     catch { [Console]::Error.WriteLine("HashForGate: $($_.Exception.Message)"); exit $script:Exit[(Get-FailureCode $_)] }
   }
+  if (@('Fetch', 'Watch') -contains $Mode -and -not $Operational) { exit (Deny-Unattended $Mode $ConfigPath) }
   $tested = @{ File = $TestedFile; Sha256 = $TestedSha256; Decrypted = $DecryptedSha256; Production = $ProductionSha256 }
   exit (Invoke-Main $Mode $ConfigPath $AcceptNew $tested $AllowDelete)
 }

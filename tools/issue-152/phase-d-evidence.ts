@@ -57,13 +57,12 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
 
 import { redact } from '../db/psql';
+import { startedDirectly } from '../started-directly.mjs';
 
 /** The only database this tool will run evidence against, unless overridden to another _test. */
 const DEFAULT_DATABASE = 'afldb_test';
@@ -484,8 +483,7 @@ function stripQuotes(text: string): string {
 
 // Same guard as tools/current-season/*.ts: importing this module (to test the
 // parser, say) must not open a connection or read argv.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main()

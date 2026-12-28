@@ -1,5 +1,5 @@
-import { writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { existsSync, realpathSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const out = 'tmp-nl-ui-expanded-v23.csv';
 
@@ -150,7 +150,7 @@ export function writeExpandedUiCorpus(path = out) {
   return rows.length - 1;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
   const count = writeExpandedUiCorpus();
   console.log(`${count} rows -> ${out}`);
 }

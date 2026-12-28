@@ -61,7 +61,7 @@ export default defineConfig({
   expect: { timeout: 5_000 },
   globalTimeout: 2 * 60 * 60_000,
 
-  reporter: [['list'], ['json', { outputFile: 'nl-ui-out/playwright.json' }]],
+  reporter: [['list'], ['json', { outputFile: 'nl-ui-out/playwright.json' }], ['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]],
 
   /**
    * Modest by default. Every worker is a browser AND a concurrent

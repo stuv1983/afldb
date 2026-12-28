@@ -63,6 +63,13 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
   });
 
   // The shell checks have no channel of their own: they run what AFLDB_ALARM_CMD or AFLDB_FAILURE_TRANSPORT names, and the mark removes both.
+  it('tests/setup.ts marks the run after it has read .env, which may name real channels', () => {
+    const setup = read('tests/setup.ts');
+    const at = ["readFileSync(join(root, '.env')", '\nmarkTestRun(process.env);\n', 'if (perFileAppliesTo('].map((s) => setup.indexOf(s));
+    expect(at[0]).toBeGreaterThan(0);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
   it('a new program that can notify a person must join this list and be put behind the mark', () => {
     const channel = /AFLDB_ALARM_CMD|AFLDB_FAILURE_TRANSPORT|WriteEntry\(|ToastNotif|Register-ScheduledTask|createTransport\(|smtplib|\bmailx?\s+-s|\bsendmail\b|\/usr\/bin\/logger|\bmsg\.exe|send_alarm/;
     const comment = /^\s*(#|\/\/|\*|<!--).*$/gm;

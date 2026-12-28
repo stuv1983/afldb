@@ -16,12 +16,21 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { constants } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 import { OwnChildren } from './own-children.mjs';
+import { startedDirectly } from '../started-directly.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UNIT = ['--exclude', 'tests/integration/**'];
+const SELECTS = /^(-t|--(testNamePattern|exclude|shard|changed|related|project|dir|root|config))(=|$)/;
+
+/** `test:unit` without a file or filter. An option such as `--maxWorkers=2` or `--reporter dot` leaves it full; its value is not a file. */
+export function isFullUnitRun(args) {
+  const rest = args.slice(UNIT.length);
+  return UNIT.every((a, i) => args[i] === a)
+    && !rest.some((a, i) => SELECTS.test(a) || (!a.startsWith('-') && !/^--[^=]+$/.test(rest[i - 1] ?? '')));
+}
 const REAL_CHANNELS = /^AFLDB_(ALARM_CMD|FAILURE_TRANSPORT|SMTP_\w+)$/; // as tests/test-run.ts, for vitest's own main process
 
 export function nodeProblem(version) {
@@ -47,8 +56,8 @@ export function judge({ status, signal, result, full, platform }) {
     for (const file of full.files) if (!seen.has(file)) problems.push(`not run: ${file}`);
     if (platform === 'linux') {
       for (const f of files) {
-        const allowed = full.skips[f.file]?.max ?? 0;
-        if (f.skipped.length > allowed) problems.push(`${f.file}: ${f.skipped.length} skipped, ${allowed} declared in tests/unit-skips.json: ${f.skipped.slice(0, 5).join(' | ')}`);
+        const undeclared = f.skipped.filter((title) => !full.skips[f.file]?.titles.includes(title));
+        if (undeclared.length) problems.push(`${f.file}: ${undeclared.length} skipped, not declared in tests/unit-skips.json: ${undeclared.slice(0, 5).join(' | ')}`);
       }
     }
   }
@@ -66,7 +75,7 @@ export async function main(argv, { root = process.cwd(), run = spawnSync, runTes
   const wrong = nodeProblem(version);
   if (wrong) return refuse(wrong);
   const args = argv.filter((a) => a !== '--no-preflight');
-  const isFull = args.length === UNIT.length && UNIT.every((a, i) => args[i] === a);
+  const isFull = isFullUnitRun(args);
 
   const env = { ...process.env, AFLDB_TEST_RUN: '1' };
   for (const name of Object.keys(env)) if (REAL_CHANNELS.test(name)) delete env[name];
@@ -100,4 +109,4 @@ export async function main(argv, { root = process.cwd(), run = spawnSync, runTes
   return code;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = await main(process.argv.slice(2));
+if (startedDirectly(import.meta.url)) process.exitCode = await main(process.argv.slice(2));

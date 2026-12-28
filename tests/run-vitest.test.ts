@@ -3,9 +3,10 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 
-import { judge, main, nodeProblem } from '../tools/dev/run-vitest.mjs';
+import { repositoryFiles, repositoryText } from './repository-files';
+import { isFullUnitRun, judge, main, nodeProblem } from '../tools/dev/run-vitest.mjs';
 
 /** AFLDB-ISSUE-445: `npm test`, `test:unit` and `test:integration` cannot report success for a run in which nothing ran. */
 const repo = join(__dirname, '..');
@@ -30,19 +31,19 @@ describe('run-vitest: the verdict', () => {
   });
 
   it('a full DB-free run must load every file and, on Linux, skip only what is declared', () => {
-    const full = { files: ['tests/a.test.ts', 'tests/b.test.ts'], skips: { 'tests/b.test.ts': { max: 1 } } };
+    const full = { files: ['tests/a.test.ts', 'tests/b.test.ts'], skips: { 'tests/b.test.ts': { titles: ['x'] } } };
     const run = (b: ReturnType<typeof file>[], platform = 'linux') => verdict({ full, platform, result: result(file('a.test.ts', 1), ...b) });
     expect(run([file('b.test.ts', 1, ['x'])]).code).toBe(0);
     expect(run([]).problems).toEqual(['not run: tests/b.test.ts']);
-    expect(run([file('b.test.ts', 1, ['x', 'y'])]).problems).toEqual(['tests/b.test.ts: 2 skipped, 1 declared in tests/unit-skips.json: x | y']);
+    expect(run([file('b.test.ts', 1, ['x', 'y'])]).problems).toEqual(['tests/b.test.ts: 1 skipped, not declared in tests/unit-skips.json: y']);
     expect(run([file('b.test.ts', 1, ['x', 'y'])], 'win32').code).toBe(0);
   });
 
   it('declares skips only for files that exist', () => {
-    const { linux } = JSON.parse(readFileSync(join(repo, 'tests/unit-skips.json'), 'utf8')) as { linux: Record<string, { max: number; reason: string }> };
-    for (const [path, { max, reason }] of Object.entries(linux)) {
+    const { linux } = JSON.parse(readFileSync(join(repo, 'tests/unit-skips.json'), 'utf8')) as { linux: Record<string, { titles: string[]; reason: string }> };
+    for (const [path, { titles, reason }] of Object.entries(linux)) {
       expect(existsSync(join(repo, path)), path).toBe(true);
-      expect(max > 0 && reason.length > 0, path).toBe(true);
+      expect(titles.length > 0 && reason.length > 0, path).toBe(true);
     }
   });
 });
@@ -53,6 +54,12 @@ describe('run-vitest: the command', () => {
     const said: string[] = [];
     return { code: await main(args, { root: repo, run: run as never, runTests: run as never, version, say: (l: string) => { said.push(l); } }), text: said.join('\n') };
   };
+
+  it('stays a full run with an option that selects nothing', () => {
+    for (const more of [[], ['--maxWorkers=2'], ['--maxWorkers', '2'], ['--reporter', 'dot', '--bail=1']]) expect(isFullUnitRun([...UNIT, ...more]), more.join(' ')).toBe(true);
+    for (const more of [['tests/a.test.ts'], ['-t', 'x'], ['--testNamePattern=x'], ['--shard=1/2'], ['--bail=1', 'like']]) expect(isFullUnitRun([...UNIT, ...more]), more.join(' ')).toBe(false);
+    expect(isFullUnitRun([])).toBe(false);
+  });
 
   it('refuses an old Node before anything is started', async () => {
     const run = vi.fn();
@@ -98,6 +105,39 @@ describe('run-vitest: the command', () => {
       expect(r.status).toBe(code);
       expect(readdirSync(join(root, 'test-results/vitest'))).toHaveLength(1); // the evidence is kept
     }, 60_000);
+  });
+});
+
+describe('a program reached through a link (tools/started-directly.mjs)', () => {
+  let base = '';
+  // Each link by itself first: nothing recursive may follow one.
+  afterAll(() => { for (const l of ['link', 'work/node_modules']) unlinkSync(join(base, l)); rmSync(base, { recursive: true, force: true }); });
+
+  it('run-vitest still runs, and a failing test gives a non-zero exit', () => {
+    base = mkdtempSync(join(tmpdir(), 'afldb-link-'));
+    symlinkSync(repo, join(base, 'link'), 'junction');
+    mkdirSync(join(base, 'work/tests'), { recursive: true });
+    symlinkSync(join(repo, 'node_modules'), join(base, 'work/node_modules'), 'junction');
+    writeFileSync(join(base, 'work/tests/a.test.ts'), "import { it } from 'vitest';\nit('a', () => { throw new Error('x'); });\n");
+    const start = (args: string[]) => spawnSync(process.execPath, args, { cwd: join(base, 'work'), encoding: 'utf8', env: { ...process.env, VITEST: undefined } });
+    const r = start([join(base, 'link/tools/dev/run-vitest.mjs'), 'tests/a.test.ts']);
+    expect(r.stderr).toMatch(/0 passed, 1 failed/);
+    expect(r.status).toBe(1);
+    // Programs with their own copy of the guard, and a TypeScript one with the shared one.
+    for (const program of ['deploy/release.mjs', 'tools/dev/evidence-check.mjs', 'tools/dev/commit-identity.mjs', 'tools/v2/rehearsal-package.mjs']) {
+      const p = start([join(base, 'link', program), '--no-such-option']);
+      expect(p.status, program).not.toBe(0);
+      expect(p.stdout + p.stderr, program).not.toBe('');
+    }
+    const ts = spawnSync(process.execPath, ['--import', 'tsx', join(base, 'link/tools/v2/isolated-pg.ts'), 'no-such-command'], { cwd: repo, encoding: 'utf8', env: { ...process.env, AFLDB_V2_PG_ROOT: '' } });
+    expect(ts.status).not.toBe(0);
+    expect(ts.stdout + ts.stderr).toContain('AFLDB_V2_PG_ROOT');
+  }, 90_000);
+
+  it('no program compares the started path as text', () => {
+    const text = repositoryFiles('tools', 'deploy').filter((f) => /\.[cm]?[jt]s$/.test(f) && f !== 'tools/started-directly.mjs')
+      .filter((f) => /(?:resolve|samePath|pathToFileURL)\(\s*process\.argv\[1\]|[=!]==\s*process\.argv\[1\]/.test(repositoryText(f)));
+    expect(text).toEqual([]);
   });
 });
 

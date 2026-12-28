@@ -409,6 +409,9 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
     expect(skipProblems([passed, { id: 'desktop › a.spec.ts › y', outcome: 'skipped' }], BY_DESIGN_SKIPS)).toEqual(['skipped or did not run: desktop › a.spec.ts › y']);
     expect(skipProblems([{ id: BY_DESIGN_SKIPS[0], outcome: 'skipped' }], BY_DESIGN_SKIPS)).toEqual(['no test passed']);
     expect(skipProblems([], [])).toEqual(['no test passed']);
+    expect(skipProblems([passed, { id: 'x', outcome: 'skipped' }], 'any')).toEqual([]);
+    expect(skipProblems([{ id: 'x', outcome: 'skipped' }], 'any')).toEqual(['no test passed']);
+    for (const config of ['admin-nav', 'nl-stress', 'telemetry-clear']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]");
     for (const config of ['a11y', 'admin-components']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts']");
     expect(readFileSync('tests/e2e/support/config.ts', 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }]");
   });

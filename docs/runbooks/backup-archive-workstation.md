@@ -199,7 +199,8 @@ An alarm (64) comes when no file was newly proved good for 35 days, or when the 
    It refuses when a value does not fit. Without `-ProductionSha256` the test is recorded, but proves nothing: nothing is released for deletion and the
    alarm stays. **The program compares typed values, it does not see the test:** someone with administrator rights can record a test that never took place.
 5. **Look at the watcher too: nothing reports that the `Watch` task itself has stopped** (disabled, not signed in, notifications off). `Archive -Mode Status` must exit 0,
-   `(Get-ScheduledTaskInfo 'AFLDB archive watch').LastRunTime` must be of the last day, and `Archive -Mode TestAlarm` must show a notification.
+   `(Get-ScheduledTaskInfo 'AFLDB archive watch').LastRunTime` must be of the last day, `LastTaskResult` of both
+   tasks must be 0, and `Archive -Mode TestAlarm` must show a notification and exit 0: it also fails, and names the task, when one lacks `-Operational`.
 6. **Delete the decrypted dump** and remove the private key from where it was imported. The dump holds password hashes and audit history.
 
 ## 7. When an alarm arrives
@@ -208,7 +209,7 @@ Load the commands (section 4, step 4). `Archive -Mode Status`, then `state\fetch
 
 | Exit | Meaning | Do |
 |---|---|---|
-| 4 | an alarm could not be delivered | look at the log; then `TestAlarm`. "refused" there means a start without `-Operational`, which the tasks, `Archive` and `ArchiveFetch` pass, or a console with `AFLDB_TEST_RUN` |
+| 4 | an alarm could not be delivered | look at the log; then `TestAlarm`. "refused" there means a start without `-Operational`, which the tasks, `Archive` and `ArchiveFetch` pass, or a console with `AFLDB_TEST_RUN`. A task without the switch does nothing and ends with 4 every time: register it again from its file |
 | 12 | the destination is not the prepared one (drive, link, marker) | nothing was written; find out what changed |
 | 14, 16 | free-space reserve or own size limit | make room or raise the limit; the tool never deletes to make room |
 | 15 | this disk is full or gave an error | make room; check the disk |

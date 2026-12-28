@@ -104,6 +104,7 @@ import {
   AFL_API_BRIDGE_IDENTITY_REFUSAL_FIELD,
 } from '../../src/lib/acquisition/afl-api-bridge-identity';
 import { readAflApiForwardIdentities } from '../migration/replay_afl_api_adjudications';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -1025,8 +1026,7 @@ async function main(): Promise<void> {
   await runEmitAflApiPlayerBridgeCli(process.argv.slice(2));
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main().catch((error) => {

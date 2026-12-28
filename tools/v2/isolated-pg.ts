@@ -49,6 +49,7 @@ import {
   checkIsolatedTestServer,
   type IsolatedTargetFinding,
 } from '@afldb/domain';
+import { startedDirectly } from '../started-directly.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SUPERUSER = 'afldb_v2_super';
@@ -483,7 +484,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (startedDirectly(import.meta.url)) {
   main(process.argv.slice(2)).then(
     (code) => { process.exitCode = code; },
     (err: unknown) => { console.error(err instanceof Error ? err.message : String(err)); process.exitCode = 2; },

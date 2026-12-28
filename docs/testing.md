@@ -421,12 +421,14 @@ that skip without a test database.
 **An empty run is not a success (AFLDB-ISSUE-445).** `npm test`, `test:unit` and `test:integration` go through
 `tools/dev/run-vitest.mjs`. It passes vitest's output and exit code on, keeps a list of what ran, failed and was skipped in
 `test-results/vitest/`, and adds: **exit 2**, no test started (a Node older than 22; for a full `test:unit` also a missing prerequisite of
-sections 1 to 3, each named once); **exit 1** when vitest succeeded but no test passed or no result was written. A full `test:unit` must also
-load every DB-free test file and, on Linux, may skip only what `tests/unit-skips.json` declares (section 9). Arguments after `--` go to
+sections 1 to 3, each named once); **exit 1** when vitest succeeded but no test passed or no result was written. A full `test:unit`, also with an option such as
+`--maxWorkers=2`, must load every DB-free test file and, on Linux, may skip only the titles in `tests/unit-skips.json` (section 9). `npm test` and
+`test:integration` do not check single skips; `test:integration:all` does, against its own manifest. Arguments after `--` go to
 vitest; a selection needs no prerequisite. `npm run test:unit -- --no-preflight` starts the full suite without them, for example on Windows.
 
 **A signal to a runner alone** (SIGINT, SIGTERM, SIGHUP) stops what it started and ends it with 130, 143 or 129: `test:unit`, `test:integration:all`,
 `test:e2e:designs` and `test:proxy-links` (`tools/dev/own-children.mjs`). `isolated-pg.ts run` does not pass a signal on: signal the runner, not it.
+`test:integration:all` gives 143 for SIGHUP too. `test:unit` ends vitest, but a program that a test itself had started may go on.
 
 **Both scripts honour `.env`** (`tests/setup.ts` loads it in every worker). `test:unit` is DB-free only when
 `AFLDB_TEST_DATABASE_URL` is unset in the shell **and** in `.env`; otherwise its 20 DB-backed tests write to whatever
@@ -532,7 +534,7 @@ A full run enforces this table from `tests/unit-skips.json`: a new skip must be 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
-| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 78 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -687,7 +689,7 @@ A parity failure is a finding for the operator, never a cue to edit the pin. Whe
 `--workers=1`; the read-only fixture applies as in DEV smoke.
 
 **Skips.** `npm run test:e2e`, `test:e2e:dev-smoke`, `test:a11y` and `test:admin-components` fail on any skip that is not declared and when no
-test passed (`tests/no-silent-skip-reporter.ts`; Playwright itself exits 0). `--reporter` on the command line switches that off. Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
+test passed; the `admin-nav`, `nl-stress` and `telemetry-clear` configs, which skip by their settings, only when no test passed (`tests/no-silent-skip-reporter.ts`; Playwright itself exits 0). `--reporter` on the command line switches that off. Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
 Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026); DEV smoke 178
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
@@ -777,7 +779,7 @@ that this was a test. Now the two are separate:
   workstation copy, which also needs `-Operational`: only its installed tasks and the `Archive` and `ArchiveFetch` commands pass that.
 - **The mark cannot quietly silence production.** Nothing installed sets it, units and scheduled tasks do not inherit it from a console, and the
   workstation program ignores one that Windows keeps for the account or the computer. A refusal is a **failed** alarm: exit code 4 and a line in the
-  log, or a failed delivery on the administrator's "send a test" button.
+  log (without the switch the workstation's `Fetch` and `Watch` do not even start, also when all is well), or a failed delivery on the administrator's "send a test" button.
 
 A test sets its stand-in after the mark. Prove a refusal with a copy whose channel is replaced, never with the real program (case `real-channel` in
 `tests/archive-workstation/harness.ps1`). `tests/test-run.test.ts` lists every file that can notify somebody; a new one must be added there.
