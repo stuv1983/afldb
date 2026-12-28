@@ -10,6 +10,9 @@ User=afldb-archive
 Group=afldb-archive
 ExecStart=/usr/bin/python3 -I /usr/local/lib/afldb-archive/afldb_archive.py --config /etc/afldb-archive/archive.conf status --alarm /usr/local/lib/afldb-archive/alarm-email.sh
 TimeoutStartSec=10min
+MemoryMax=512M
+MemorySwapMax=0
+TasksMax=50
 
 AmbientCapabilities=CAP_DAC_READ_SEARCH
 CapabilityBoundingSet=CAP_DAC_READ_SEARCH

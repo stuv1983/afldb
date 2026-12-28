@@ -6,7 +6,8 @@ physical disks of this host, which they may share with other data.
 
     run [--dry-run]                      copy new verified dumps, verify them, apply retention
     verify                               re-hash every archived dump
-    restore-check [--name DUMP]          restore one dump into a throwaway PostgreSQL and query it
+    restore-check [--name DUMP]          restore one dump into a throwaway PostgreSQL, query it, compare it with earlier ones
+                  [--accept-change]      attended, with --name: it is right that this dump holds less than earlier ones
     status [--alarm COMMAND]             is every destination healthy? (exit code, status.json, optional alarm)
     init                                 attended, once per destination: directories and marker (needs --destination)
     decrypt-record --name DUMP --sha256 HEX
@@ -24,7 +25,7 @@ How a write can only land in the right place:
     filesystem mounted there, is treated as "not mounted";
   * its device must be the one /dev/disk/by-uuid names for the configured UUID;
   * the PHYSICAL disks under it, through partitions, LVM, RAID and LUKS, must be known and must include none that lies under /,
-    the source, the state, the work or any configured path, nor any under another destination;
+    the source, the state or any configured path, nor any under another destination;
   * the marker file in the managed directory must name the same destination and UUID;
   * the managed directory is opened ONCE. Every later access is relative to that descriptor with O_NOFOLLOW, so when the
     filesystem goes away writes fail; they cannot fall through to the directory underneath the mount point;
@@ -38,6 +39,10 @@ hashes, rename into dumps/, and only then write the receipt. No receipt = not a 
 The content of a dump is not trusted. The restore check restores and queries it as a database role without special rights, and every
 PostgreSQL program that touches it is confined by the kernel (Landlock) to its own workspace: it can neither read nor write an
 archive, the export, the source or the state.
+
+What a dump can use up is limited by the kernel, not by watching it: the only place those programs can write to is a filesystem in memory
+of a fixed size, in a control group with a memory, swap and process limit. The units provide both (TemporaryFileSystem=, MemoryMax=,
+TasksMax=). The program does not assume them: it asks the kernel, and without them it refuses to read a dump at all.
 
 Python standard library only. Must not run as root. There is no environment variable or option that relaxes a check.
 """
@@ -54,7 +59,9 @@ import json
 import mmap
 import os
 import re
+import resource
 import select
+import selectors
 import shutil
 import signal
 import socket
@@ -87,6 +94,8 @@ UNEXPECTED = 31         # an object in the managed directory that this tool did 
 HOLD = 32               # retention is on hold
 NO_KEY = 40             # encryption is configured and cannot be performed
 RESTORE_FAILED = 50
+LIMITED = 51            # stopped at a limit for space, memory, output or time: says nothing about whether the dump is good
+SHRUNK = 52             # the dump restores, but holds much less than earlier ones
 RUN_FAILED = 60         # status: the last operation failed or was interrupted
 STALE_ARCHIVE = 61
 STALE_VERIFY = 62
@@ -108,6 +117,9 @@ GIB = 1 << 30
 # Time limits per destination, in seconds. Together with --wait they must fit into TimeoutStartSec= of the units.
 OPERATION_SECONDS, OPERATION_GRACE = 2 * 3600, 75  # stopping the PostgreSQL of a restore check takes up to 60
 PROBE_SECONDS, PROBE_GRACE = 60, 5                 # status
+STDERR_KEPT, STDOUT_KEPT = 64 << 10, 64 << 20      # what is kept of the output of a child process
+WORK_FULL = 0.9                                    # a restore is stopped when this much of the workspace is used
+MAX_BYTES_DROP = 20                                # percent; how much smaller than earlier ones the dump file may be
 RESTORE_ROLE = 'LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'
 
 
@@ -136,11 +148,13 @@ def log(message):
 # ------------------------------------------------------------------------------------------------ configuration
 class Config:
     INTS = {  # key: (default, minimum)
-        'work_reserve_gib': (10, 0), 'max_dump_mib': (300, 1),
+        'export_reserve_gib': (10, 0), 'max_dump_mib': (300, 1), 'max_expanded_mib': (4096, 1),
+        'max_work_mib': (4096, 64), 'max_memory_mib': (6144, 64), 'memory_reserve_mib': (4096, 0), 'max_restore_minutes': (30, 1),
+        'max_drop_percent': (2, 0),
         'export_keep': (30, 1), 'max_export_gib': (5, 1), 'keep_daily': (30, 1), 'keep_weekly': (12, 0),
         'keep_monthly': (12, 0),
         'keep_yearly': (5, 0), 'max_delete_per_run': (7, 1), 'max_source_age_hours': (30, 1),
-        'max_archive_age_hours': (30, 1), 'max_verify_age_hours': (216, 1), 'max_restore_age_hours': (216, 1),
+        'max_archive_age_hours': (30, 1), 'max_verify_age_hours': (30, 1), 'max_restore_age_hours': (36, 1),
         'max_decrypt_age_days': (100, 1),
     }
     PATHS = ('source_dir', 'state_dir', 'work_dir', 'pg_bindir', 'restore_checks')
@@ -307,16 +321,62 @@ def clean_env(**extra):
     return {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', **extra}
 
 
-def command(argv, what, code, timeout=3600, **kwargs):
+def plain(text):
+    """Text that a dump may have had a hand in, fit for a log line, a record or a mail."""
+    return re.sub(r'[^ -~]', '?', text)[:300]
+
+
+def command(argv, what, code, timeout=3600, space=None, limit=STDOUT_KEPT, sink=None, stdin=subprocess.DEVNULL, data=None, **kwargs):
+    """Standard output of a child process, or with sink nothing: each block goes to sink() instead.
+
+    Whatever the child does, this process keeps a bounded amount of its output, and space.check() is asked several times a second.
+    """
+    deadline, total, out, err = time.monotonic() + timeout, 0, [], b''
     try:
-        p = subprocess.run(argv, env=clean_env(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, **kwargs)
+        p = subprocess.Popen(argv, env=clean_env(), stdin=subprocess.PIPE if data else stdin, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, **kwargs)
     except (OSError, subprocess.SubprocessError) as e:
         raise ArchiveError(code, f'{what}: {e}') from None
+    try:
+        with selectors.DefaultSelector() as ready:
+            if data:  # a few lines, less than a pipe holds
+                with contextlib.suppress(BrokenPipeError), p.stdin:
+                    p.stdin.write(data)
+            for stream in (p.stdout, p.stderr):
+                ready.register(stream, selectors.EVENT_READ)
+            while ready.get_map() or p.poll() is None:
+                if time.monotonic() > deadline:
+                    raise ArchiveError(LIMITED, f'{what}: not finished within {timeout} s')
+                if space:
+                    space.check()
+                if not ready.get_map():
+                    time.sleep(0.02)
+                for key, _ in ready.select(0.1):
+                    block = os.read(key.fd, CHUNK)
+                    if not block:
+                        ready.unregister(key.fileobj)
+                    elif key.fileobj is p.stderr:  # the start, and the end
+                        err += block
+                        err = err if len(err) <= STDERR_KEPT else err[:STDERR_KEPT // 2] + err[-STDERR_KEPT // 2:]
+                    else:
+                        total += len(block)
+                        if total > limit:
+                            raise ArchiveError(LIMITED, f'{what}: more than {limit} bytes of output')
+                        (sink or out.append)(block)
+    finally:
+        if p.poll() is None:
+            p.kill()
+        p.wait()
+        p.stdout.close()
+        p.stderr.close()
     if p.returncode != 0:
-        lines = p.stderr.decode('utf-8', 'replace').strip().splitlines()
+        text = err.decode('utf-8', 'replace')
+        lines = text.strip().splitlines()
         lines = [line for line in lines if 'error' in line.lower()][:3] or lines[-3:]
-        raise ArchiveError(code, f'{what} failed (exit {p.returncode}): {" | ".join(lines)}')
-    return p.stdout.decode('utf-8', 'replace')
+        said = f'{what} failed (exit {p.returncode}): {" | ".join(map(plain, lines))}'
+        cause = space and space.cause(text)
+        raise ArchiveError(LIMITED if cause else code, f'{said} [{cause}]' if cause else said)
+    return b''.join(out).decode('utf-8', 'replace')
 
 
 libc = ctypes.CDLL(None, use_errno=True)
@@ -363,6 +423,9 @@ def confined(cfg, *writable):
             raise ArchiveError(CONFIG, f'this kernel cannot confine the programs that read a dump: {e}') from None
 
         def enter():
+            core = 0 if resource.getrlimit(resource.RLIMIT_CORE)[1] == 0 else 1  # 1 also stops a dump to the crash reporter
+            resource.setrlimit(resource.RLIMIT_CORE, (core, core))
+            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: end with this program
             kernel(libc.prctl, 38, 1, 0, 0, 0)  # PR_SET_NO_NEW_PRIVS
             kernel(libc.prctl, 47, 4, 0, 0, 0)  # PR_CAP_AMBIENT, PR_CAP_AMBIENT_CLEAR_ALL
             kernel(libc.syscall, LANDLOCK_RESTRICT, rules, 0)
@@ -372,17 +435,18 @@ def confined(cfg, *writable):
             os.close(rules)
 
 
-def table_data_entries(cfg, fd, code):
+def table_data_entries(cfg, fd, code, space):
     """How many tables the dump says it holds data for.
 
-    The table of contents is at the START of a dump, so listing it does not notice a missing end. Writing the whole dump out as
-    SQL to nowhere reads and decompresses every block.
+    The table of contents is at the START of a dump, so listing it does not notice a missing end. Turning the whole dump into SQL,
+    which goes nowhere, reads and decompresses every block. It is counted: a small file can expand to almost anything.
     """
     with confined(cfg) as enter:
         os.lseek(fd, 0, os.SEEK_SET)
-        command([f'{cfg.pg_bindir}/pg_restore', '--file=/dev/null'], 'reading the whole dump', code, stdin=fd, preexec_fn=enter)
+        command([f'{cfg.pg_bindir}/pg_restore', '--file=-'], 'reading the whole dump', code, space=space, limit=cfg.max_expanded_mib << 20,
+                sink=len, stdin=fd, preexec_fn=enter)
         os.lseek(fd, 0, os.SEEK_SET)
-        listing = command([f'{cfg.pg_bindir}/pg_restore', '--list'], 'pg_restore --list', code, stdin=fd, preexec_fn=enter)
+        listing = command([f'{cfg.pg_bindir}/pg_restore', '--list'], 'pg_restore --list', code, space=space, stdin=fd, preexec_fn=enter)
     return sum(1 for line in listing.splitlines() if re.match(r'\d+; \d+ \d+ TABLE DATA ', line))
 
 
@@ -428,6 +492,91 @@ class Probe:
         return {os.path.basename(node)}
 
 
+    def space(self, path):
+        """(size, used) in bytes of the filesystem at path. Size 0 = a filesystem in memory without a limit."""
+        v = os.statvfs(path)
+        return v.f_blocks * v.f_frsize, (v.f_blocks - v.f_bfree) * v.f_frsize
+
+    def limits(self):
+        """The smallest memory, swap and process limit of this control group and those above it. None = no limit."""
+        found = {'memory.max': None, 'memory.swap.max': None, 'pids.max': None}
+        for group in self._groups():
+            for name in found:
+                with contextlib.suppress(FileNotFoundError), open(f'{group}/{name}', encoding='ascii') as f:
+                    value = f.read().strip()
+                    if value != 'max':
+                        found[name] = int(value) if found[name] is None else min(found[name], int(value))
+        return tuple(found.values())
+
+    def out_of_memory(self):
+        """How many processes of this control group the kernel has ended because its memory limit was reached."""
+        for group in self._groups()[:1]:
+            with contextlib.suppress(FileNotFoundError), open(f'{group}/memory.events', encoding='ascii') as f:
+                return sum(int(line.split()[1]) for line in f if line.startswith('oom_kill '))
+        return 0
+
+    def available(self):
+        with open('/proc/meminfo', encoding='ascii') as f:
+            return next(int(line.split()[1]) << 10 for line in f if line.startswith('MemAvailable:'))
+
+    @staticmethod
+    def _groups():
+        with open('/proc/self/cgroup', encoding='utf-8') as f:
+            path = next((line.strip()[3:] for line in f if line.startswith('0::/')), None)
+        if path is None:
+            return []
+        parts = [p for p in path.split('/') if p]
+        return ['/'.join(['/sys/fs/cgroup', *parts[:n]]) for n in range(len(parts), -1, -1)]
+
+
+class Workspace:
+    """The only place that the programs which read a dump can write to, and what they can use up.
+
+    The bound is the kernel's: a full filesystem gives ENOSPC, a full control group ends a process of that group, and neither
+    reaches another filesystem. check() comes second. It stops earlier, says why, and keeps the time limit.
+    """
+
+    def __init__(self, cfg, probe):
+        self.cfg, self.probe, self.peak = cfg, probe, 0
+        here = [m for m in probe.mounts() if m['path'] == cfg.work_dir]
+        if not here or here[-1]['root'] != '/' or here[-1]['fstype'] != 'tmpfs':
+            raise ArchiveError(CONFIG, f'{cfg.work_dir} is not a filesystem in memory of its own: no dump is read without that limit')
+        self.size = probe.space(cfg.work_dir)[0]
+        if not 0 < self.size <= cfg.max_work_mib << 20:
+            raise ArchiveError(CONFIG, f'the filesystem at {cfg.work_dir} has {self.size} bytes; it needs a limit of at most max_work_mib')
+        memory, swap, processes = probe.limits()
+        if memory is None or memory > cfg.max_memory_mib << 20 or swap != 0 or processes is None:
+            raise ArchiveError(CONFIG, 'this process needs a control group with a memory limit of at most max_memory_mib, no swap and a limit '
+                               f'for processes; it has {memory}, {swap}, {processes}')
+        self.memory, self.ended = memory, probe.out_of_memory()
+        self.begin()
+
+    def begin(self):
+        self.deadline = time.monotonic() + self.cfg.max_restore_minutes * 60
+
+    def room(self, need):
+        if need > self.size * WORK_FULL - self.probe.space(self.cfg.work_dir)[1]:
+            raise ArchiveError(LIMITED, f'the restore needs about {need} bytes, the workspace has {self.size}: raise its limits')
+        if self.probe.available() < self.memory + (self.cfg.memory_reserve_mib << 20):
+            raise ArchiveError(LIMITED, 'this host has too little free memory for a restore now; nothing was started')
+
+    def check(self):
+        self.peak = max(self.peak, self.probe.space(self.cfg.work_dir)[1])
+        if self.peak > self.size * WORK_FULL:
+            raise ArchiveError(LIMITED, f'{self.peak} of {self.size} bytes of the workspace were used')
+        if self.probe.available() < self.cfg.memory_reserve_mib << 19:  # half: the restore itself has taken its share
+            raise ArchiveError(LIMITED, 'this host is running out of memory')
+        if time.monotonic() > self.deadline:
+            raise ArchiveError(LIMITED, f'not finished within {self.cfg.max_restore_minutes} minutes')
+
+    def cause(self, text):
+        """Why a failure was the limit and not the dump, or None. The dump can put these words there itself; it fails either way."""
+        if self.probe.out_of_memory() > self.ended:
+            return 'the memory limit was reached'
+        said = re.search('No space left on device|exceeds temp_file_limit|out of (shared )?memory', text)
+        return said and f'a limit was reached: {said[0]}'
+
+
 class Destination:
     """The managed directory on the identified filesystem, held open by descriptor."""
 
@@ -451,7 +600,7 @@ class Destination:
         if self.dev != mount['dev']:
             raise ArchiveError(WRONG_DISK, f'{cfg.mount_point} is not on the device that is mounted there')
         ours = self._physical(self.dev, cfg.mount_point)
-        for path in ('/', cfg.source_dir, cfg.state_dir, cfg.work_dir, *cfg.forbid):
+        for path in ('/', cfg.source_dir, cfg.state_dir, *cfg.forbid):
             try:
                 other = os.stat(path).st_dev
             except OSError as e:
@@ -600,6 +749,18 @@ class Destination:
                 raise ArchiveError(UNEXPECTED, 'unexpected object in dumps/')
         return good, problems
 
+    def proofs(self, entries):
+        """({name: record} of dumps that were restored, the same of dumps that the owner decrypted), each for the bytes archived now."""
+        found = {'afldb-archive-restore/1': {}, 'afldb-archive-decrypt/1': {}}
+        for file in sorted(os.listdir(self['restores'])):
+            if not file.endswith('.json') or TEMP_RE.fullmatch(file):
+                continue
+            with contextlib.suppress(OSError, ValueError, KeyError, TypeError):  # a record that cannot be read proves nothing
+                r = read_json(self['restores'], file)
+                if entries[r['name']]['source_sha256'] == r['source_sha256']:
+                    found[r['format']][r['name']] = r
+        return tuple(found.values())
+
     def pointer(self, name):
         try:
             return read_json(self.root, name) or {}
@@ -643,18 +804,47 @@ def retained(cfg, names):
 
 # ------------------------------------------------------------------------------------------------ encryption
 @contextlib.contextmanager
-def gpg_home():
-    path = tempfile.mkdtemp(prefix='afldb-archive-gpg-')
+def gpg_home(where=None):
+    path = tempfile.mkdtemp(prefix='gpg-', dir=where)
     try:
         yield path
     finally:
         shutil.rmtree(path, ignore_errors=True)
 
 
+class OneTimeKey:
+    """A key pair that exists for one dump, in memory only: the second recipient of its encryption.
+
+    With it the encrypted file can be decrypted here once, from the destination, and compared with the dump. The owner's private key is
+    not needed and not present. Afterwards the pair is gone, and the file can be opened with the owner's key alone. While it
+    exists it gives access to nothing that this account cannot read anyway: the dump itself.
+    """
+
+    def __init__(self, home):
+        self.home, self.file = home, f'{home}/one-time.asc'
+        self.gpg = ['gpg', '--batch', '--no-tty', '--homedir', home]
+        command([*self.gpg, '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'one-time check', 'future-default',
+                 'default', 'never'], 'making the one-time key', NO_KEY, 300)
+        command([*self.gpg, '--armor', '--output', self.file, '--export', 'one-time check'], 'making the one-time key', NO_KEY, 60)
+
+    def prove(self, fd, expected, recipients):
+        """Refuse unless the encrypted file gives back exactly the dump and names the owner's key as its other recipient."""
+        digest = hashlib.sha256()
+        with open(f'{self.home}/status', 'w+', encoding='utf-8') as status:
+            command([*self.gpg, '--status-fd', str(status.fileno()), '--output', '-', '--decrypt'], 'decrypting the new archive file',
+                    NO_KEY, limit=1 << 40, sink=digest.update, stdin=fd, pass_fds=(status.fileno(),))
+            status.seek(0)
+            named = re.findall(r'^\[GNUPG:\] ENC_TO ([0-9A-F]{16}) ', status.read(), re.M)
+        if digest.hexdigest() != expected:
+            raise ArchiveError(NO_KEY, 'the new archive file does not decrypt to the dump')
+        if len(named) != 2 or not recipients & set(named):
+            raise ArchiveError(NO_KEY, 'the new archive file is not encrypted to the configured key')
+
+
 def check_key(cfg):
-    """Refuse unless the key file holds exactly the configured PUBLIC key."""
+    """The ids of its encryption keys. Refuses unless the key file holds exactly the configured PUBLIC key."""
     if cfg.encryption == 'none':
-        return
+        return set()
     if not os.path.isfile(cfg.gpg_key_file):
         raise ArchiveError(NO_KEY, 'the encryption key file is missing; nothing is written unencrypted')
     with gpg_home() as home:
@@ -667,9 +857,10 @@ def check_key(cfg):
     first = next((r[9] for r in rows if r[0] == 'fpr'), '')
     if kinds.count('pub') != 1 or first != cfg.gpg_fingerprint:
         raise ArchiveError(NO_KEY, 'the key file does not hold exactly the configured key')
+    return {r[4] for r in rows if r[0] in ('pub', 'sub') and 'e' in r[11]}
 
 
-def transfer(cfg, src, out, limit):
+def transfer(cfg, src, out, limit, key):
     """Copy src to out, encrypting when configured. Returns (source sha256, source bytes, stored sha256, stored bytes)."""
     plain, stored = [hashlib.sha256(), 0], [hashlib.sha256(), 0]
 
@@ -690,9 +881,9 @@ def transfer(cfg, src, out, limit):
         for chunk in source_chunks():
             store(chunk)
     else:
-        with gpg_home() as home, tempfile.TemporaryFile() as err:
-            argv = ['gpg', '--batch', '--no-tty', '--homedir', home, '--trust-model', 'always', '--compress-algo', 'none',
-                    '--recipient-file', cfg.gpg_key_file, '--output', '-', '--encrypt']
+        with tempfile.TemporaryFile() as err:
+            argv = [*key.gpg, '--trust-model', 'always', '--compress-algo', 'none', '--recipient-file', cfg.gpg_key_file,
+                    '--recipient-file', key.file, '--output', '-', '--encrypt']
             with subprocess.Popen(argv, env=clean_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err) as p:
                 failure = []
 
@@ -869,14 +1060,16 @@ class Archive:
 
     def plan_only(self, disk):
         _, entries, problems, copy, held = self.plan(disk)
-        delete = sorted(entries.keys() - self.protected(disk, entries.keys() | set(copy)))
+        delete = sorted(entries.keys() - self.protected(disk, entries, copy))
         log(f'DRY RUN {disk.name}: {len(entries)} archived; would copy {copy}; would delete {delete}; '
             f'hold={held}; problems={[p for _, p in problems]}')
         if problems:
             raise ArchiveError(*problems[0])
 
     def do_run(self, disk):
-        check_key(self.cfg)
+        self.recipients = check_key(self.cfg)
+        self.space = Workspace(self.cfg, self.probe)
+        self.clear_work()
         disk.tidy(self.tag)
         sources, entries, problems, copy, held = self.plan(disk)
         if not sources:
@@ -893,7 +1086,7 @@ class Archive:
                 entries[name] = self.store(disk, name, sources[name])
                 fresh.add(name)
             except ArchiveError as e:
-                if e.code != SOURCE_INVALID:
+                if e.code not in (SOURCE_INVALID, LIMITED):  # these concern this dump; the others are still copied
                     raise
                 problems.append((e.code, str(e)))
         if self.source_age_hours(sources) > self.cfg.max_source_age_hours:
@@ -949,29 +1142,34 @@ class Archive:
                 raise ArchiveError(SOURCE_INVALID, f'{name}: {e.strerror}') from None
         finally:
             os.close(src_dir)
+        self.space.begin()
         try:
-            out = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=disk['incoming'])
-            try:
+            with contextlib.ExitStack() as stack:
+                key = OneTimeKey(stack.enter_context(gpg_home(self.cfg.work_dir))) if stored != name else None
+                out = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=disk['incoming'])
                 try:
                     source_sha, source_bytes, stored_sha, stored_bytes = transfer(
-                        self.cfg, src, out, min(os.fstat(src).st_size, self.cfg.max_dump_mib << 20))
+                        self.cfg, src, out, min(os.fstat(src).st_size, self.cfg.max_dump_mib << 20), key)
                     os.fsync(out)
                 finally:
                     os.close(out)
-                if source_sha != expected:
-                    raise ArchiveError(SOURCE_INVALID, f'{name}: the source does not match its checksum')
-                tables = table_data_entries(self.cfg, src, SOURCE_INVALID)
                 back_sha, back_bytes, method = read_back(disk['incoming'], temp)
                 if (back_sha, back_bytes) != (stored_sha, stored_bytes):
                     raise ArchiveError(DISK_IO, f'{name}: the disk returned other bytes than were written')
-                disk.recheck()
-                if stored in os.listdir(disk['dumps']):
-                    raise ArchiveError(UNEXPECTED, f'dumps/{stored} already exists')
-                os.rename(temp, stored, src_dir_fd=disk['incoming'], dst_dir_fd=disk['dumps'])
-            except BaseException:
-                with contextlib.suppress(OSError):
-                    os.unlink(temp, dir_fd=disk['incoming'])
-                raise
+                if key:
+                    with os.fdopen(open_regular(disk['incoming'], temp), 'rb') as f:
+                        key.prove(f.fileno(), source_sha, self.recipients)
+            if source_sha != expected:
+                raise ArchiveError(SOURCE_INVALID, f'{name}: the source does not match its checksum')
+            tables = table_data_entries(self.cfg, src, SOURCE_INVALID, self.space)
+            disk.recheck()
+            if stored in os.listdir(disk['dumps']):
+                raise ArchiveError(UNEXPECTED, f'dumps/{stored} already exists')
+            os.rename(temp, stored, src_dir_fd=disk['incoming'], dst_dir_fd=disk['dumps'])
+        except BaseException:
+            with contextlib.suppress(OSError):
+                os.unlink(temp, dir_fd=disk['incoming'])
+            raise
         finally:
             os.close(src)
         os.fsync(disk['dumps'])
@@ -980,6 +1178,7 @@ class Archive:
             'format': 'afldb-archive-receipt/1', 'name': name, 'stored': stored, 'source_sha256': source_sha,
             'source_bytes': source_bytes, 'stored_sha256': stored_sha, 'stored_bytes': stored_bytes,
             'encryption': f'gpg:{self.cfg.gpg_fingerprint}' if stored != name else 'none', 'tables': tables,
+            'decrypted_here': 'once, with a one-time key; not with the owner\'s key' if stored != name else 'not encrypted',
             'readback': method, 'destination': disk.name, 'run': self.tag, 'completed': iso(now()),
         }
         write_json(disk['receipts'], f'{stored}.json', receipt, self.tag)
@@ -1000,12 +1199,21 @@ class Archive:
             write_json(disk.root, LATEST, {'name': receipt['name'], 'stored': receipt['stored'], 'verified': iso(now()),
                                            'stored_sha256': receipt['stored_sha256']}, self.tag)
 
-    def protected(self, disk, names):
-        """What retention must not delete: its own keep set and every dump a pointer names."""
-        return retained(self.cfg, names) | {max(names)} | {disk.pointer(p).get('name') for p in (LATEST, RESTORED)}
+    def protected(self, disk, entries, copy=()):
+        """What retention must not delete: its keep set, the same set for the proven dumps alone, and every dump a pointer names.
+
+        So a proven dump is only ever displaced by newer proven ones, however many others arrive. Dumps that were restored and dumps that
+        the owner decrypted count separately. Until a first dump has been restored, nothing is deleted.
+        """
+        names = entries.keys() | set(copy)
+        restored, decrypted = disk.proofs(entries)
+        if not restored:
+            return names
+        return (retained(self.cfg, names) | retained(self.cfg, restored) | retained(self.cfg, decrypted)
+                | {max(names)} | {disk.pointer(p).get('name') for p in (LATEST, RESTORED)})
 
     def retain(self, disk, entries):
-        delete = sorted(entries.keys() - self.protected(disk, entries.keys()))
+        delete = sorted(entries.keys() - self.protected(disk, entries))
         # After days without a successful run there is that much more to catch up on. The allowance grows with this host's clock,
         # never with the number of dumps the source offers.
         seen = (self.get('ok-run') or {}).get('ended', now())
@@ -1071,7 +1279,7 @@ class Archive:
         if used + size > self.cfg.max_export_gib * GIB:
             raise ArchiveError(OVER_LIMIT, 'max_export_gib would be exceeded')
         v = os.fstatvfs(out)
-        if v.f_bavail * v.f_frsize < size + self.cfg.work_reserve_gib * GIB:
+        if v.f_bavail * v.f_frsize < size + self.cfg.export_reserve_gib * GIB:
             raise ArchiveError(NO_SPACE, 'too little space at export_dir')
         temp = f'.tmp-{self.tag}-{stored}'
         src = open_regular(disk['dumps'], stored)
@@ -1119,12 +1327,14 @@ class Archive:
         return {'destination': disk.name, 'verified': len(entries), 'newest': max(entries)}
 
     # -- restore-check -------------------------------------------------------------------------------------
-    def restore_check(self, name=None):
-        self.recorded('restore-check', lambda disk: self.do_restore_check(disk, name))
+    def restore_check(self, name=None, accept=False):
+        self.recorded('restore-check', lambda disk: self.do_restore_check(disk, name, accept))
 
-    def do_restore_check(self, disk, name):
+    def do_restore_check(self, disk, name, accept):
         cfg = self.cfg
         checks = load_checks(cfg.restore_checks)
+        space = Workspace(cfg, self.probe)
+        self.clear_work()
         entries, _ = disk.entries()
         name = name or disk.pointer(LATEST).get('name')
         if name not in entries:
@@ -1133,17 +1343,13 @@ class Archive:
         if not self.intact(disk, receipt):
             raise ArchiveError(ARCHIVE_DAMAGED, f'{name}: the archived bytes differ from the receipt')
         encrypted = receipt['stored'] != name
-        self.clear_work()
-        v = os.statvfs(cfg.work_dir)
-        need = receipt['source_bytes'] * 30 + cfg.work_reserve_gib * GIB  # measured expansion is about 17 times
-        if v.f_bavail * v.f_frsize < need:
-            raise ArchiveError(NO_SPACE, f'restore workspace: {need} bytes needed in {cfg.work_dir}')
+        space.room(receipt['source_bytes'] * 30 + (100 << 20))  # measured expansion is about 17 times; a new cluster has 60 MiB
         work = f'{cfg.work_dir}/restore-{self.tag}'
         os.mkdir(work, 0o700)
         started = time.monotonic()
         try:
             # With encryption there is no key here to decrypt with: the source copy, proven identical to what was encrypted, is
-            # restored instead, and the receipt says so. The owner's offline decryption test covers the rest.
+            # restored instead, and the receipt says so. The encrypted file gave back these bytes when it was made (OneTimeKey).
             src_dir = os.open(cfg.source_dir, os.O_RDONLY | os.O_DIRECTORY) if encrypted else disk['dumps']
             try:
                 src = open_regular(src_dir, name)
@@ -1152,37 +1358,62 @@ class Archive:
             finally:
                 if encrypted:
                     os.close(src_dir)
-            digest = hashlib.sha256()
+            digest, left = hashlib.sha256(), receipt['source_bytes'] + 1  # one more than it may have
             with os.fdopen(src, 'rb') as f, open(f'{work}/dump', 'xb') as copy:
-                while chunk := f.read(CHUNK):
+                while left and (chunk := f.read(min(CHUNK, left))):
                     digest.update(chunk)
                     copy.write(chunk)
+                    left -= len(chunk)
             if digest.hexdigest() != receipt['source_sha256']:
                 raise ArchiveError(RESTORE_FAILED, f'{name}: the bytes to restore are not the archived dump')
-            values = restore_and_query(cfg, work, checks)
+            values = restore_and_query(cfg, work, checks, space)
         finally:
             shutil.rmtree(work)
+        less = [] if accept else self.shrunk(disk, entries, name, values)
+        if less:
+            raise ArchiveError(SHRUNK, f'{name} holds much less than earlier dumps ({"; ".join(less)}). It does not count as proven and '
+                               'displaces nothing that is')
         record = {'format': 'afldb-archive-restore/1', 'name': name, 'source_sha256': receipt['source_sha256'],
+                  'source_bytes': receipt['source_bytes'], 'stored_sha256': receipt['stored_sha256'], 'change_accepted': accept,
                   'restored_from': 'source copy with the archived checksum' if encrypted else 'archive',
                   'decryption_tested': False if encrypted else 'not encrypted', 'checks': values,
+                  'workspace_peak_percent': 100 * space.peak // space.size,
                   'seconds': round(time.monotonic() - started, 1), 'run': self.tag, 'completed': iso(now())}
         write_json(disk['restores'], f'{self.tag}.json', record, self.tag)
-        write_json(disk.root, RESTORED, {'name': name, 'receipt': f'{self.tag}.json', 'verified': iso(now())}, self.tag)
-        return {'destination': disk.name, 'name': name, 'checks': values, 'restored_from': record['restored_from']}
+        newest = max(disk.proofs(entries)[0])  # an older dump, checked by hand, does not make the newest proof look recent
+        write_json(disk.root, RESTORED, {'name': newest, 'verified': iso(now())}, self.tag)
+        return {'destination': disk.name, 'name': name, 'checks': values, 'restored_from': record['restored_from'],
+                'workspace_peak_percent': record['workspace_peak_percent'], 'newest': newest, 'newest_epoch': stamp_epoch(newest)}
+
+    def shrunk(self, disk, entries, name, values):
+        """What this dump holds less of than the proven dumps before it: a source that lost or withholds data still makes valid dumps.
+
+        Compared with the most that any of them had, so that many small steps do not pass either. An accepted change starts anew.
+        """
+        most = {}
+        for _, r in sorted((n, r) for n, r in disk.proofs(entries)[0].items() if n < name):
+            if r.get('change_accepted'):
+                most = {}
+            for key, value in {**r['checks'], 'bytes': r['source_bytes']}.items():
+                most[key] = max(value, most.get(key, 0))
+        allowed = {'bytes': MAX_BYTES_DROP}
+        return [f'{key}: {value}, before {most[key]}' for key, value in {**values, 'bytes': entries[name]['source_bytes']}.items()
+                if value * 100 < most.get(key, 0) * (100 - allowed.get(key, self.cfg.max_drop_percent))]
 
     def clear_work(self):
-        """Remove what a killed restore check left behind, unless its PostgreSQL still runs."""
+        """Remove what a killed operation left behind, unless its PostgreSQL still runs. In the units the kernel has done it already."""
         for d in os.listdir(self.cfg.work_dir):
-            if not re.fullmatch(r'restore-\d{8}T\d{6}Z-\d+', d):
-                continue
             path = f'{self.cfg.work_dir}/{d}'
+            st = os.lstat(path)
+            if not re.fullmatch(r'restore-\d{8}T\d{6}Z-\d+|gpg-\w{8}', d) or not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid():
+                continue
             with contextlib.suppress(FileNotFoundError, ValueError, ProcessLookupError):
                 with open(f'{path}/data/postmaster.pid', encoding='ascii') as f:
                     pid = abs(int(f.readline()))  # negative in single-user mode
                 if os.path.realpath(f'/proc/{pid}/cwd') == os.path.realpath(f'{path}/data'):
                     raise ArchiveError(RESTORE_FAILED, f'the PostgreSQL of an earlier restore check still runs (pid {pid})')
             shutil.rmtree(path)
-            log(f'removed the workspace of an interrupted restore check: {d}')
+            log(f'removed the workspace of an interrupted operation: {d}')
 
     # -- status --------------------------------------------------------------------------------------------
     def common_problems(self):
@@ -1241,13 +1472,17 @@ class Archive:
             found.append((HOLD, 'retention is on hold: an operator must decide'))
         for op, limit, code, since in (('run', cfg.max_archive_age_hours, STALE_ARCHIVE, 'newest_epoch'),
                                        ('verify', cfg.max_verify_age_hours, STALE_VERIFY, 'ended'),
-                                       ('restore-check', cfg.max_restore_age_hours, STALE_RESTORE, 'ended')):
+                                       ('restore-check', cfg.max_restore_age_hours, STALE_RESTORE, 'newest_epoch')):
             attempt = self.get(f'attempt-{op}') or {}
             if attempt.get('result') == 'failed':
                 found.append((RUN_FAILED, f'the last {op} failed (exit {attempt.get("exit")}): {attempt.get("error")}'))
             elif attempt.get('result') == 'running' and not running:
                 found.append((RUN_FAILED, f'the last {op} was interrupted (started {iso(attempt.get("started", 0))})'))
-            self.age(found, code, f'successful {op}', (self.get(f'ok-{op}') or {}).get(since), limit)
+            what = 'restored dump' if op == 'restore-check' else f'successful {op}'
+            self.age(found, code, what, (self.get(f'ok-{op}') or {}).get(since), limit)
+        used = (self.get('ok-restore-check') or {}).get('workspace_peak_percent')
+        if isinstance(used, int) and used > 70:
+            found.append((UNUSUAL, f'the last restore used {used} % of its workspace: raise its limits (runbook, section 6)'))
         return found
 
     @staticmethod
@@ -1267,10 +1502,12 @@ class Archive:
     def record_decrypt(self, name, sha):
         with contextlib.closing(self.open_disk()) as disk:
             entries, _ = disk.entries()
-        if name not in entries or entries[name]['stored'] == name:
-            raise ArchiveError(CONFIG, 'no encrypted dump of that name is archived there')
-        if sha.lower() != entries[name]['source_sha256']:
-            raise ArchiveError(RESTORE_FAILED, f'{name}: the decrypted file is NOT the dump that was archived')
+            if name not in entries or entries[name]['stored'] == name:
+                raise ArchiveError(CONFIG, 'no encrypted dump of that name is archived there')
+            if sha.lower() != entries[name]['source_sha256']:
+                raise ArchiveError(RESTORE_FAILED, f'{name}: the decrypted file is NOT the dump that was archived')
+            write_json(disk['restores'], f'decrypt-{self.tag}.json', {'format': 'afldb-archive-decrypt/1', 'name': name,
+                       'source_sha256': sha.lower(), 'completed': iso(now())}, self.tag)  # retention keeps it: protected()
         write_json(self.base, 'ok-decrypt.json', {'name': name, 'sha256': sha.lower(), 'ended': now()}, 'state', 0o644)
         log(f'decryption test recorded for {name}')
 
@@ -1287,73 +1524,76 @@ def load_checks(path):
     return checks
 
 
-def restore_and_query(cfg, work, checks):
+def restore_and_query(cfg, work, checks, space):
     """Restore work/dump into a new cluster that only this account can reach, query it, and stop it.
 
     What the dump contains runs in there: as a role without special rights, in confined processes. The owner of the cluster is used
     only before the dump comes in, in single-user mode; afterwards nobody can connect as it.
     """
-    bindir, data = cfg.pg_bindir, f'{work}/data'
+    bindir, data, sock = cfg.pg_bindir, f'{work}/data', f'{work}/s'
+    if len(sock) > 90:
+        raise ArchiveError(CONFIG, 'work_dir is too long a path for a PostgreSQL socket')
+    space.begin()
     with open(f'{work}/dump', 'rb') as f:
-        tables = table_data_entries(cfg, f.fileno(), RESTORE_FAILED)
-    # A socket path has a limit of about 100 bytes, so the socket gets a short directory of its own.
-    sock = tempfile.mkdtemp(prefix='afldb-rc-')
+        tables = table_data_entries(cfg, f.fileno(), RESTORE_FAILED, space)
+    os.mkdir(sock, 0o700)
     server = None
-    confinement = contextlib.ExitStack()
-    try:
-        inside = {'preexec_fn': confinement.enter_context(confined(cfg, work, sock)), 'cwd': work}
-        # Thrown away afterwards, hence no sync, which took minutes on a busy disk. Shared memory in files: /dev/shm is out of reach.
-        command([f'{bindir}/initdb', '-D', data, '-U', 'cluster_owner', '-A', 'reject', '-E', 'UTF8', '--locale=C.UTF-8', '--no-sync',
-                 '-c', 'dynamic_shared_memory_type=mmap', '-c', 'fsync=off'], 'initdb', RESTORE_FAILED, 600, **inside)
-        command([f'{bindir}/postgres', '--single', '-D', data, '-c', 'exit_on_error=on', 'postgres'], 'preparing the temporary PostgreSQL',
-                RESTORE_FAILED, 300, input=f'CREATE ROLE archive_check {RESTORE_ROLE}\n'
-                'CREATE DATABASE restored OWNER archive_check TEMPLATE template0\n'.encode(), **inside)
-        with open(f'{data}/pg_hba.conf', 'w', encoding='ascii') as f:
-            f.write('local restored archive_check trust\n')
-        with open(f'{work}/server.log', 'xb') as server_log:
-            server = subprocess.Popen([f'{bindir}/postgres', '-D', data, '-k', sock, '-c', 'listen_addresses='], env=clean_env(),
-                                      stdin=subprocess.DEVNULL, stdout=server_log, stderr=server_log, **inside)
-        for _ in range(120):
-            ready = subprocess.run([f'{bindir}/pg_isready', '-q', '-h', sock], env=clean_env(), check=False).returncode == 0
-            if ready or server.poll() is not None:
-                break
-            time.sleep(0.5)
-        if not ready:
-            raise ArchiveError(RESTORE_FAILED, 'the temporary PostgreSQL did not start')
-        to = ['-h', sock, '-U', 'archive_check']
-        # The dump's roles do not exist here, hence no owners or grants. Any other error fails the check, also when the dump needs
-        # rights that this role does not have. pg_trgm and unaccent are trusted extensions: the owner of a database may create them.
-        command([f'{bindir}/pg_restore', *to, '-d', 'restored', '--exit-on-error', '--no-owner', '--no-acl', f'{work}/dump'],
-                'pg_restore', RESTORE_FAILED, **inside)
+    with confined(cfg, work) as enter:
+        inside = {'preexec_fn': enter, 'cwd': work, 'space': space}
+        try:
+            # Thrown away afterwards, hence no sync. Shared memory in files: /dev/shm is out of reach. The limits come from the
+            # command line, where the role of the dump cannot change them. They only keep an honest restore small and stop a simple
+            # excess early: what cannot be got round is the size of the workspace and the memory limit.
+            command([f'{bindir}/initdb', '-D', data, '-U', 'cluster_owner', '-A', 'reject', '-E', 'UTF8', '--locale=C.UTF-8', '--no-sync',
+                     '-c', 'dynamic_shared_memory_type=mmap', '-c', 'fsync=off'], 'initdb', RESTORE_FAILED, 600, **inside)
+            command([f'{bindir}/postgres', '--single', '-D', data, '-c', 'exit_on_error=on', 'postgres'], 'preparing the temporary PostgreSQL',
+                    RESTORE_FAILED, 300, data=f'CREATE ROLE archive_check {RESTORE_ROLE}\n'
+                    'CREATE DATABASE restored OWNER archive_check TEMPLATE template0\n'.encode(), **inside)
+            with open(f'{data}/pg_hba.conf', 'w', encoding='ascii') as f:
+                f.write('local restored archive_check trust\n')
+            limits = {'listen_addresses': '', 'max_connections': 10, 'autovacuum': 'off', 'wal_level': 'minimal', 'max_wal_senders': 0,
+                      'max_wal_size': '256MB', 'min_wal_size': '32MB', 'temp_file_limit': f'{space.size >> 12}kB'}  # a quarter
+            with open(f'{work}/server.log', 'xb') as server_log:
+                options = [x for k, v in limits.items() for x in ('-c', f'{k}={v}')]
+                server = subprocess.Popen([f'{bindir}/postgres', '-D', data, '-k', sock, *options], env=clean_env(),
+                                          stdin=subprocess.DEVNULL, stdout=server_log, stderr=server_log, preexec_fn=enter, cwd=work)
+            for _ in range(120):
+                ready = subprocess.run([f'{bindir}/pg_isready', '-q', '-h', sock], env=clean_env(), check=False).returncode == 0
+                if ready or server.poll() is not None:
+                    break
+                time.sleep(0.5)
+            if not ready:
+                raise ArchiveError(RESTORE_FAILED, 'the temporary PostgreSQL did not start')
+            to = ['-h', sock, '-U', 'archive_check']
+            # The dump's roles do not exist here, hence no owners or grants. Any other error fails the check, also when the dump needs
+            # rights that this role does not have. pg_trgm and unaccent are trusted extensions: the owner of a database may create them.
+            command([f'{bindir}/pg_restore', *to, '-d', 'restored', '--exit-on-error', '--no-owner', '--no-acl', f'{work}/dump'],
+                    'pg_restore', RESTORE_FAILED, **inside)
 
-        def query(sql):
-            text = command([f'{bindir}/psql', *to, '-d', 'restored', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-c', sql],
-                           'query on the restored database', RESTORE_FAILED, 600, **inside).strip()
-            if not re.fullmatch(r'\d+', text):
-                raise ArchiveError(RESTORE_FAILED, f'a check returned "{text[:40]}", not a whole number')
-            return int(text)
+            def query(sql):
+                text = command([f'{bindir}/psql', *to, '-d', 'restored', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-c', sql],
+                               'query on the restored database', RESTORE_FAILED, 600, **inside).strip()
+                if not re.fullmatch(r'\d{1,18}', text):
+                    raise ArchiveError(RESTORE_FAILED, f'a check returned "{plain(text[:40])}", not a whole number')
+                return int(text)
 
-        restored = query("""SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-            WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema')
-              AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid AND d.deptype = 'e')""")
-        if restored != tables or not tables:
-            raise ArchiveError(RESTORE_FAILED, f'{restored} tables were restored, the dump lists {tables}')
-        values = {'tables': restored}
-        for c in checks:
-            values[c['name']] = query(c['sql'])
-            if values[c['name']] < c['min']:
-                raise ArchiveError(RESTORE_FAILED, f'check "{c["name"]}": {values[c["name"]]}, expected at least {c["min"]}')
-        return values
-    finally:
-        if server and server.poll() is None:
-            server.send_signal(signal.SIGINT)  # fast shutdown
-            try:
-                server.wait(60)
-            except subprocess.TimeoutExpired:
-                server.send_signal(signal.SIGQUIT)
-                server.wait(60)
-        confinement.close()
-        shutil.rmtree(sock, ignore_errors=True)
+            restored = query("""SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+                  AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid AND d.deptype = 'e')""")
+            if restored != tables or not tables:
+                raise ArchiveError(RESTORE_FAILED, f'{restored} tables were restored, the dump lists {tables}')
+            values = {'tables': restored}
+            for c in checks:
+                values[c['name']] = query(c['sql'])
+                if values[c['name']] < c['min']:
+                    raise ArchiveError(RESTORE_FAILED, f'check "{c["name"]}": {values[c["name"]]}, expected at least {c["min"]}')
+            return values
+        finally:
+            if server and server.poll() is None:
+                server.send_signal(signal.SIGQUIT)  # at once: nothing in there is wanted any more
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    server.wait(10)
+            end_descendants(os.getpid())  # what does not obey, or has left its process group
 
 
 def send_alarm(program, code, lines):
@@ -1421,6 +1661,36 @@ def reaped(pid, seconds):
     return True
 
 
+def descendants(root):
+    """Process ids of everything below a process. A process whose parent ended is below the operation that started it (isolated())."""
+    parents = {}
+    for pid in filter(str.isdigit, os.listdir('/proc')):
+        with contextlib.suppress(OSError), open(f'/proc/{pid}/stat', encoding='utf-8', errors='replace') as f:
+            state, parent = f.read().rpartition(')')[2].split()[:2]
+            if state != 'Z':
+                parents[int(pid)] = int(parent)
+    found, look = [], [root]
+    while look:
+        below = [pid for pid, parent in parents.items() if parent == look[-1]]
+        look.pop()
+        found += below
+        look += below
+    return found
+
+
+def end_descendants(root, seconds=10):
+    """End everything below a process with SIGKILL, until nothing new appears. In the units, systemd does the same once more."""
+    deadline = time.monotonic() + seconds
+    while pids := descendants(root):
+        for pid in pids:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.kill(pid, signal.SIGKILL)
+        if time.monotonic() > deadline:
+            log(f'{len(pids)} process(es) do not end; they are left behind')
+            return
+        time.sleep(0.02)
+
+
 def isolated(action, seconds, grace, lock_fd=None):
     """The value of action(), which runs in a process of its own with a time limit.
 
@@ -1433,6 +1703,7 @@ def isolated(action, seconds, grace, lock_fd=None):
         try:
             os.setsid()
             kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: the lock is the parent's, so end with it
+            kernel(libc.prctl, 36, 1, 0, 0, 0)  # PR_SET_CHILD_SUBREAPER: nothing that it starts can get out from under it
             if os.getppid() != parent:
                 os._exit(1)
             os.close(r)
@@ -1443,6 +1714,7 @@ def isolated(action, seconds, grace, lock_fd=None):
             except BaseException as e:
                 error = as_archive_error(e)
                 answer = {'error': str(error), 'code': error.code, 'stopped': isinstance(e, Stopped)}
+            end_descendants(os.getpid())
             write_all(w, json.dumps(answer).encode())
         finally:
             os._exit(1)  # the answer says how it went, not this
@@ -1460,6 +1732,7 @@ def isolated(action, seconds, grace, lock_fd=None):
         with contextlib.suppress(ProcessLookupError):
             os.kill(pid, signal.SIGTERM)
         if not reaped(pid, grace):
+            end_descendants(pid, 5)
             with contextlib.suppress(ProcessLookupError):
                 os.killpg(pid, signal.SIGKILL)
             if not reaped(pid, 2):
@@ -1540,7 +1813,9 @@ def main(argv=None, probe=None):
     sub = parser.add_subparsers(dest='op', required=True)
     sub.add_parser('run').add_argument('--dry-run', action='store_true')
     sub.add_parser('verify')
-    sub.add_parser('restore-check').add_argument('--name')
+    restore = sub.add_parser('restore-check')
+    restore.add_argument('--name')
+    restore.add_argument('--accept-change', action='store_true')
     sub.add_parser('status').add_argument('--alarm', metavar='COMMAND')
     sub.add_parser('init')
     decrypt = sub.add_parser('decrypt-record')
@@ -1559,6 +1834,8 @@ def main(argv=None, probe=None):
             raise ArchiveError(CONFIG, f'no [destination:{args.destination}] in the configuration')
         if args.op in ('init', 'decrypt-record') and not args.destination:
             raise ArchiveError(CONFIG, f'{args.op} needs --destination')
+        if args.op == 'restore-check' and args.accept_change and not args.name:
+            raise ArchiveError(CONFIG, '--accept-change needs --name')
         names = [args.destination] if args.destination else list(cfg.destinations)
         if args.op == 'status':
             code, lines = status(cfg, probe, names)
@@ -1566,7 +1843,7 @@ def main(argv=None, probe=None):
                 log(line)
         else:
             action = {'run': lambda a: a.run(args.dry_run), 'verify': Archive.verify, 'init': Archive.init,
-                      'restore-check': lambda a: a.restore_check(args.name),
+                      'restore-check': lambda a: a.restore_check(args.name, args.accept_change),
                       'decrypt-record': lambda a: a.record_decrypt(args.name, args.sha256)}[args.op]
             op = args.op if args.op in ('run', 'verify', 'restore-check') and not getattr(args, 'dry_run', False) else None
             with lock(cfg, args.wait) as lock_fd:

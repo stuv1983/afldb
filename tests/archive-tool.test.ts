@@ -10,7 +10,7 @@ import { resolveTestPython } from './python-interpreter';
  *
  * The cases are Python (tests/archive/harness.py): they need file descriptors, mount information, signals and resource limits
  * of the process under test. Each is reported here as a test of its own; its title says whether the condition is real or
- * simulated. Linux only. Restores with a real PostgreSQL, small filesystems and mutants have harnesses of their own in the same
+ * simulated. Linux only. Restores with a real PostgreSQL, dumps that exhaust resources, small filesystems and mutants have harnesses of their own in the same
  * directory (docs/testing.md section 12); they are not part of this suite.
  */
 const HARNESS = 'tests/archive/harness.py';
@@ -37,7 +37,7 @@ describe.skipIf(!supported)('backup archive tool (AFLDB-ISSUE-352) [Linux, not r
   }, 900_000); // about 25 s; the many fsyncs take minutes on a busy disk
 
   it('runs every listed case and agrees with the exit code of the harness', () => {
-    expect(cases.length).toBeGreaterThanOrEqual(70);
+    expect(cases.length).toBeGreaterThanOrEqual(110);
     expect(Object.keys(outcomes).sort()).toEqual(cases.map((c) => c.name).sort());
     expect(status).toBe(Object.values(outcomes).some(([state]) => state === 'failed') ? 1 : 0);
   });
@@ -92,6 +92,30 @@ describe('backup archive units (AFLDB-ISSUE-352)', () => {
     expect(limit).toBeGreaterThan(wait + 2 * (hours * 3600 + grace));
   });
 
+  it('gives a dump no more than the program accepts, on a filesystem in memory that never reaches a disk', () => {
+    const template = readFileSync('tools/maintenance/archive/archive.conf.example', 'utf8');
+    const setting = (key: string) => template.match(new RegExp(`^${key} = (.+)$`, 'm'))![1];
+    const [, path, size] = operation.match(/^TemporaryFileSystem=([^:]+):size=(\d+)G,nr_inodes=\d+k,mode=1777$/m)!;
+    const memory = Number(operation.match(/^MemoryMax=(\d+)G$/m)![1]);
+    expect(path).toBe(setting('work_dir'));
+    expect(Number(size) * 1024).toBeLessThanOrEqual(Number(setting('max_work_mib')));
+    expect(memory * 1024).toBeLessThanOrEqual(Number(setting('max_memory_mib')));
+    expect(memory).toBeGreaterThan(Number(size)); // a full workspace is reported as such, not as a lack of memory
+    for (const line of [/^MemorySwapMax=0$/m, /^TasksMax=\d+$/m, /^OOMPolicy=continue$/m, /^LimitFSIZE=1G$/m, /^CPUQuota=\d+%$/m, /^PrivateIPC=yes$/m]) {
+      expect(operation).toMatch(line);
+    }
+    expect(operation).not.toMatch(/^(KillMode|SendSIGKILL)=/m); // systemd ends everything that is left in the unit
+  });
+
+  it('checks and restores every day, and looks for silence with a timer of its own', () => {
+    for (const [timer, at] of [['run', '04:10'], ['verify', '07:10'], ['restore-check', '07:40'], ['watch', '12:00']]) {
+      expect(readFileSync(`deploy/afldb-archive-${timer}.timer`, 'utf8')).toContain(`\nOnCalendar=*-*-* ${at}\n`);
+    }
+    const watch = readFileSync('deploy/afldb-archive-watch.service', 'utf8');
+    expect(watch).toMatch(/^ExecStart=\S+afldb-archive-watch\.sh \/var\/lib\/afldb-archive\/status\.json 14 \S+alarm-email\.sh$/m);
+    expect(watch).not.toContain('afldb_archive.py');
+  });
+
   it.skipIf(process.platform !== 'linux')('the attended command has every restriction of the unit and its drop-in', () => {
     const dir = mkdtempSync(join(tmpdir(), 'afldb-archive-command-'));
     try {
@@ -121,6 +145,7 @@ describe('backup archive units (AFLDB-ISSUE-352)', () => {
       ['verify', 'afldb-archive@verify.service'],
       ['restore-check', 'afldb-archive@restore-check.service'],
       ['status', 'afldb-archive-status.service'],
+      ['watch', 'afldb-archive-watch.service'],
     ]) {
       const text = readFileSync(`deploy/afldb-archive-${timer}.timer`, 'utf8');
       expect(text).toContain(`\nUnit=${unit}\n`);

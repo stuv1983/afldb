@@ -8,6 +8,9 @@ tests/archive-tool.test.ts runs it in the DB-free suite. Every case says what it
     [real]       the kernel, the filesystem, a signal or gpg produced the condition
     [simulated]  the harness replaced an answer (which UUID a device has, an I/O error, the clock)
 
+The workspace is an ordinary directory here, and the harness says that it is a filesystem in memory with every limit in place.
+limits_harness.py has the real one, with dumps that try to use up everything.
+
 The destination is a directory in /dev/shm: a real mount and a real other device than the OS disk, but memory. Its UUID and the
 name of its physical disk are made up. Nothing here is evidence about a physical disk. pg_restore is a stub that checks a header
 and a trailer; restores are tested by pg_harness.py, small and read-only filesystems by container_harness.py.
@@ -67,6 +70,7 @@ class FakeProbe(tool.Probe):
 
     def mounts(self):
         rows = super().mounts()
+        rows += [{'dev': 0, 'root': '/', 'path': p, 'fstype': 'tmpfs'} for p in self.spec.get('work', [])]
         if 'root' in self.spec:
             for r in rows:
                 if r['path'] == SHM:
@@ -80,6 +84,16 @@ class FakeProbe(tool.Probe):
         if str(dev) in self.spec.get('disks', {}):
             return set(self.spec['disks'][str(dev)])
         return super().physical_disks(dev) or {f'memory-{dev}'}
+
+    # Made up unless the workspace is real (limits_harness.py).
+    def space(self, path):
+        return super().space(path) if 'real' in self.spec else self.spec.get('space', (1 << 30, 0))
+
+    def limits(self):
+        return super().limits() if 'real' in self.spec else self.spec.get('limits', (1 << 30, 0, 100))
+
+    def available(self):
+        return super().available() if 'real' in self.spec else self.spec.get('available', 1 << 40)
 
 
 def dump_bytes(seed, size=5000):
@@ -114,12 +128,12 @@ class Case(unittest.TestCase):
             f.write('[{"name": "players", "sql": "SELECT count(*) FROM players", "min": 1}]')
         self.settings = {
             'database': 'afldb_prod', 'source_dir': f'{self.tmp}/source', 'state_dir': f'{self.tmp}/state', 'work_dir': f'{self.tmp}/work', 'pg_bindir': f'{self.tmp}/bin',
-            'restore_checks': f'{self.tmp}/checks.json', 'encryption': 'none', 'work_reserve_gib': 0, 'keep_yearly': 0,
+            'restore_checks': f'{self.tmp}/checks.json', 'encryption': 'none', 'export_reserve_gib': 0, 'keep_yearly': 0,
             'max_source_age_hours': 40, 'max_archive_age_hours': 40,  # yesterday's dump is still fresh
         }
         self.a = {'mount_point': SHM, 'managed_dir': self.managed, 'fstype': 'tmpfs', 'uuid': UUID, 'reserve_gib': 1, 'max_total_gib': 1}
         self.destinations = {'a': self.a}
-        self.spec = {'uuids': {UUID: os.stat(SHM).st_dev}}
+        self.spec = {'uuids': {UUID: os.stat(SHM).st_dev}, 'work': [f'{self.tmp}/work']}
         self.clock = NOW
         patcher = mock.patch.object(tool, 'now', lambda: self.clock)
         patcher.start()
@@ -216,6 +230,16 @@ class Case(unittest.TestCase):
             f.seek(100)
             f.write(bytes([byte[0] ^ 1]))
 
+    def prove(self, *names, kind='restore', checks=None, **extra):
+        """What a successful restore check, or a decryption test by the owner, leaves on the destination. Real ones: pg_harness.py."""
+        for name in names:
+            stored = name if os.path.exists(f'{self.root}/receipts/{name}.json') else f'{name}.gpg'
+            with open(f'{self.root}/receipts/{stored}.json', encoding='ascii') as f:
+                receipt = json.load(f)
+            with open(f'{self.root}/restores/{kind}-{name}.json', 'w', encoding='ascii') as f:
+                json.dump({'format': f'afldb-archive-{kind}/1', 'name': name, 'source_sha256': receipt['source_sha256'],
+                           'source_bytes': receipt['source_bytes'], 'checks': checks or {}, **extra}, f)
+
     def days(self, count, end=dt.date(2027, 1, 20)):
         return [f'{end - dt.timedelta(days=i):%Y%m%d}-022500' for i in range(count)]
 
@@ -281,7 +305,7 @@ class Normal(Case):
                     f'os.listdir({self.tmp + "/source"!r})', f'open({self.tmp + "/work/x"!r}, "w")', 'os.listdir("/home")']
         lines = ''.join(f'try:\n    {a}\n    print("1; 0 1 TABLE DATA got through")\nexcept PermissionError: pass\n' for a in attempts)
         with open(f'{self.tmp}/bin/pg_restore', 'a', encoding='ascii') as f:
-            f.write('import os\n' + lines)
+            f.write('import os, resource\n' + lines + 'if resource.getrlimit(resource.RLIMIT_CORE)[1] not in (0, 1): print("1; 0 1 TABLE DATA core")\n')
         before = tree(self.root)
         new = self.source(f'{TODAY}-022500')
         self.go(0, 'run')
@@ -289,6 +313,220 @@ class Normal(Case):
         self.assertEqual({k: after[k] for k in before if k != 'latest-verified.json'}, {k: v for k, v in before.items() if k != 'latest-verified.json'})
         with open(f'{self.root}/receipts/{new}.json', encoding='ascii') as f:
             self.assertEqual(json.load(f)['tables'], 1, 'an attempt got through')
+
+
+class Limits(Case):
+    """What stands between a dump and the resources of the host. The real exhaustion cases: limits_harness.py."""
+
+    def setUp(self):
+        super().setUp()
+        self.name = self.source(f'{TODAY}-022500')
+
+    def test_no_limits_no_reading(self):
+        """[real] this host's own answers: an ordinary directory, a memory filesystem that is too large, no memory limit: refused"""
+        fake = self.spec.pop('work')
+        for op in ('run', 'restore-check'):
+            self.assertIn('is not a filesystem in memory of its own', self.go(tool.CONFIG, op))
+            self.assert_no_success(op)
+        self.settings['work_dir'] = SHM
+        with mock.patch.object(FakeProbe, 'space', tool.Probe.space):
+            self.settings['max_work_mib'] = 64
+            self.assertIn('it needs a limit of at most max_work_mib', self.go(tool.CONFIG, 'run'))
+        self.settings.update(work_dir=f'{self.tmp}/work', max_work_mib=4096)
+        self.spec['work'] = fake
+        with mock.patch.object(tool.Probe, '_groups', staticmethod(lambda: [])), mock.patch.object(FakeProbe, 'limits', tool.Probe.limits):
+            self.assertIn('it has None, None, None', self.go(tool.CONFIG, 'run'))
+        self.assertEqual(self.names('dumps') + self.names('incoming'), [])
+        self.go(0, 'run')
+
+    def test_each_limit_is_required(self):
+        """[simulated] one limit at a time is missing or too high, a bind mount, a disk: refused"""
+        for spec in ({'limits': (None, 0, 100)}, {'limits': (7 << 30, 0, 100)}, {'limits': (1 << 30, None, 100)}, {'limits': (1 << 30, 1 << 20, 100)},
+                     {'limits': (1 << 30, 0, None)}, {'space': (0, 0)}, {'space': (5 << 30, 0)}):
+            with self.subTest(spec), mock.patch.dict(self.spec, spec):
+                self.go(tool.CONFIG, 'run')
+        real = tool.Probe.mounts
+        for change in ({'root': '/x'}, {'fstype': 'ext4'}):
+            fake = {'dev': 0, 'root': '/', 'path': f'{self.tmp}/work', 'fstype': 'tmpfs', **change}
+            with self.subTest(change), mock.patch.dict(self.spec, {'work': []}), mock.patch.object(tool.Probe, 'mounts', lambda p, fake=fake: [*real(p), fake]):
+                self.go(tool.CONFIG, 'run')
+        self.assertEqual(self.names('dumps'), [])
+
+    def test_control_group_limits(self):
+        """[real files] the smallest limit of a control group and those above it counts"""
+        for path, files in (('a/b', {'memory.max': 'max', 'memory.swap.max': '0', 'pids.max': '50', 'memory.events': 'low 0\noom_kill 3\n'}),
+                            ('a', {'memory.max': '1000', 'pids.max': '70'}), ('', {})):
+            os.makedirs(f'{self.tmp}/group/{path}', exist_ok=True)
+            for file, text in files.items():
+                with open(f'{self.tmp}/group/{path}/{file}', 'w', encoding='ascii') as f:
+                    f.write(text + '\n')
+        groups = [f'{self.tmp}/group/{p}' for p in ('a/b', 'a', '')]
+        with mock.patch.object(tool.Probe, '_groups', staticmethod(lambda: groups)):
+            self.assertEqual((tool.Probe().limits(), tool.Probe().out_of_memory()), ((1000, 0, 50), 3))
+
+    def stub(self, body):
+        with open(f'{self.tmp}/bin/pg_restore', 'w', encoding='ascii') as f:
+            f.write('#!/usr/bin/python3 -IS\nimport os, sys, time\n' + body)
+
+    def test_dump_expands_without_end(self):
+        """[real] a small dump that becomes an endless amount of SQL, or of table of contents: stopped at the limit; a good newer one is copied"""
+        self.settings['max_expanded_mib'] = 8
+        block = 'b = b"x" * 65536\nwhile True: os.write(1, b)\n'
+        for body, said in ((block, 'reading the whole dump: more than 8388608 bytes'),
+                           ('if "--list" in sys.argv:\n    ' + block.replace('\n', '\n    '), 'pg_restore --list: more than')):
+            self.stub(body)
+            self.assertIn(said, self.go(tool.LIMITED, 'run'))
+            self.assertEqual(self.names('dumps') + self.names('incoming'), [])
+            self.assert_no_success()
+        self.stub('if len(sys.stdin.buffer.read()) > 6000:\n    ' + block.replace('\n', '\n    ') + '\nprint("1; 0 1 TABLE DATA x")\n')
+        self.source('20270119-022500', dump_bytes('x', 9000))
+        self.go(tool.LIMITED, 'run')
+        self.assertEqual(self.names('dumps'), [self.name])
+
+    def test_dump_that_never_ends(self):
+        """[real] reading takes for ever: stopped by the time limit for one dump"""
+        self.stub('time.sleep(600)\n')
+        real = tool.Workspace.begin
+
+        def short(space):
+            real(space)
+            space.deadline -= 30 * 60 - 1
+        with mock.patch.object(tool.Workspace, 'begin', short):
+            self.assertIn('not finished within 30 minutes', self.go(tool.LIMITED, 'run'))
+        self.assertEqual(self.names('dumps') + self.names('incoming'), [])
+
+    def test_messages_are_bounded(self):
+        """[real] a program that floods its error output with control characters: a short, printable message, and the archive's own code"""
+        self.stub('for _ in range(400): os.write(2, b"\\x1b[2Jerror " + b"y" * 65536)\nsys.exit(1)\n')
+        real = tool.plain
+
+        def plain(text):
+            self.assertLess(len(text), 70000, 'all of it was kept')
+            return real(text)
+        with mock.patch.object(tool, 'plain', plain):
+            self.go(tool.SOURCE_INVALID, 'run')
+        error = self.state('attempt-run')['error']
+        self.assertLess(len(error), 1500)
+        self.assertRegex(error, r'^[ -~]+$')
+
+    def test_running_out(self):
+        """[simulated] the workspace fills up, or the host has no memory left: stopped, and the result says which"""
+        self.stub('time.sleep(600)\n')
+        for spec, said in (({'space': (1 << 30, 1 << 30)}, 'bytes of the workspace were used'), ({'available': 1 << 30}, 'running out of memory')):
+            with mock.patch.dict(self.spec, spec):
+                self.assertIn(said, self.go(tool.LIMITED, 'run'))
+        self.assertEqual(self.names('dumps') + self.names('incoming'), [])
+
+    def test_no_restore_without_room(self):
+        """[simulated] too little free memory on the host, or a dump too large for the workspace: nothing is started"""
+        self.go(0, 'run')
+        for spec, said in (({'available': 4 << 30}, 'too little free memory'), ({'space': (100 << 20, 0)}, 'the restore needs about')):
+            with mock.patch.dict(self.spec, spec), mock.patch.object(tool, 'restore_and_query', side_effect=AssertionError('started')):
+                self.assertIn(said, self.go(tool.LIMITED, 'restore-check'))
+            self.assert_no_success('restore-check')
+            self.assertIn(f'exit {tool.LIMITED}', self.go(tool.RUN_FAILED, 'status'))
+
+    def test_failure_at_a_limit_is_not_a_bad_dump(self):
+        """[simulated] the kernel ended the program, or it says that a limit stopped it: LIMITED; without that evidence: a bad dump"""
+        for body, ended, code in (('os.kill(os.getpid(), 9)', 1, tool.LIMITED), ('os.kill(os.getpid(), 9)', 0, tool.SOURCE_INVALID),
+                                  ('sys.exit("error: No space left on device")', 0, tool.LIMITED), ('sys.exit("error: bad block")', 0, tool.SOURCE_INVALID)):
+            self.stub(body + '\n')
+            answers = iter([0])
+            with mock.patch.object(tool.Probe, 'out_of_memory', lambda _, a=answers, e=ended: next(a, e)):
+                self.go(code, 'run')
+
+    def test_nothing_outlives_the_operation(self):
+        """[real] programs that ignore SIGTERM, leave their group and lose their parent are gone when the operation ends, by itself or by force"""
+        runaway = f"""import signal
+if os.fork() == 0:
+    os.setsid()
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    if os.fork() == 0:
+        os.write(1, b'')
+        for fd in (0, 1, 2): os.close(fd)
+        while True: time.sleep(0.01)
+    os._exit(0)
+time.sleep(0.2)
+"""
+        def left():
+            # the stub is the only program with this path in its command line
+            found = subprocess.run(['pgrep', '-f', f'{self.tmp}/bin/pg_restore'], capture_output=True, text=True, check=False).stdout.split()
+            return [p for p in found if os.path.exists(f'/proc/{p}')]
+        self.stub(runaway + 'print("1; 0 1 TABLE DATA x")\n')
+        self.go(0, 'run')
+        self.assertEqual(left(), [])
+        self.source(f'{TODAY}-030000')
+        self.stub(runaway + 'open("/dev/null"); time.sleep(600)\n')
+        with mock.patch.multiple(tool, OPERATION_SECONDS=3, OPERATION_GRACE=0.2), \
+                mock.patch.object(tool, 'as_archive_error', side_effect=lambda e, real=tool.as_archive_error: real(e)), \
+                mock.patch.object(tool.signal, 'signal', lambda *_: None):
+            self.go(tool.NO_ANSWER, 'run')
+        self.assertEqual(left(), [])
+
+    def test_leftovers(self):
+        """[real] only a directory of this account with exactly the tool's own kind of name is removed from the workspace"""
+        work = f'{self.tmp}/work'
+        os.mkdir(f'{self.tmp}/elsewhere')
+        with open(f'{self.tmp}/elsewhere/theirs', 'w', encoding='ascii') as f:
+            f.write('x')
+        for d in ('restore-20270119T050000Z-123', 'gpg-abcd_123', 'restore-x', 'gpg-abcd_1234', 'other'):
+            os.mkdir(f'{work}/{d}')
+        os.symlink(f'{self.tmp}/elsewhere', f'{work}/restore-20270119T050000Z-124')
+        os.symlink(f'{self.tmp}/elsewhere', f'{work}/restore-20270119T050000Z-123/link')
+        self.go(0, 'run')
+        self.assertEqual(sorted(os.listdir(work)), ['gpg-abcd_1234', 'other', 'restore-20270119T050000Z-124', 'restore-x'])
+        self.assertEqual(os.listdir(f'{self.tmp}/elsewhere'), ['theirs'])
+
+
+class Shrunk(Case):
+    """A source that lost data, or withholds it, still makes dumps that restore."""
+
+    def check(self, code, stamp, *args, **values):
+        name = self.source(stamp, dump_bytes(stamp, values.pop('size', 5000)))
+        self.go(0, 'run')
+        with mock.patch.object(tool, 'restore_and_query', lambda *_: {'tables': 100, 'players': 1000, **values}):
+            self.go(code, 'restore-check', *args)
+        return name
+
+    def test_held_back(self):
+        """[simulated restore] far fewer rows, tables or bytes than before: not proven, reported, and the history stays pinned"""
+        self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0, max_source_age_hours=999)
+        good = self.check(0, '20270110-022500')
+        for day, less in ((11, {'players': 979}), (12, {'tables': 97}), (13, {'size': 3900})):
+            name = self.check(tool.SHRUNK, f'202701{day}-022500', **less)
+            self.assertIn(f'{name} holds much less', self.output)
+        self.assertEqual(self.pointer('latest-restore-verified'), good)
+        self.assertIn(f'exit {tool.SHRUNK}', self.go(tool.RUN_FAILED, 'status'))
+        self.assertIn(good, self.names('dumps'))
+        better = self.check(0, '20270114-022500', players=981)
+        self.go(0, 'run')
+        self.assertEqual((self.names('dumps'), self.pointer('latest-restore-verified')), ([better], better))
+
+    def test_small_steps(self):
+        """[simulated restore] two percent less every day passes once, not again and again"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500')
+        self.check(0, '20270111-022500', players=985)
+        self.check(tool.SHRUNK, '20270112-022500', players=970)
+
+    def test_accepted(self):
+        """[simulated restore] the owner accepts one smaller dump by name; it is the measure from then on"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500')
+        name = self.check(tool.SHRUNK, '20270111-022500', players=500)
+        self.go(tool.CONFIG, 'restore-check', '--accept-change')
+        self.check(0, '20270111-022500', '--name', name, '--accept-change', players=500)
+        self.check(0, '20270112-022500', players=500)
+        self.check(tool.SHRUNK, '20270113-022500', players=480)
+
+    def test_older_dump_by_hand(self):
+        """[simulated restore] checking an older dump does not make the newest proof look recent, or the pointer go back"""
+        self.settings['max_source_age_hours'] = 999
+        old = self.check(0, '20270110-022500')
+        new = self.check(0, '20270112-022500')
+        self.check(0, '20270112-022500', '--name', old)
+        self.assertEqual(self.pointer('latest-restore-verified'), new)
+        self.assertEqual(self.state('ok-restore-check')['newest_epoch'], tool.stamp_epoch(new))
 
 
 class WrongPlace(Case):
@@ -483,6 +721,8 @@ class Space(Case):
         self.assertEqual(self.names('dumps'), old)
         self.a['reserve_gib'] = 1
         self.go(0, 'run')
+        self.prove(self.names('dumps')[-1])
+        self.go(0, 'run')
         self.assertEqual(len(self.names('dumps')), 1)
 
     def test_warnings(self):
@@ -630,6 +870,8 @@ class BadSource(Case):
             self.source(stamp)
         self.assertIn('20270119-235959', self.go(0, 'run'))
         self.assertEqual(before, [self.good, f'afldb_prod-{TODAY}-022500.dump'])
+        self.prove(f'afldb_prod-{TODAY}-120000.dump')
+        self.go(0, 'run')
         # today's earlier dump is no longer the last of its day, which is retention as designed
         self.assertEqual(self.names('dumps'), ['afldb_prod-20270118-022500.dump', self.good, f'afldb_prod-{TODAY}-120000.dump'])
 
@@ -683,6 +925,8 @@ class Interrupted(Case):
 
     def test_killed_during_a_deletion(self):
         """[real] SIGKILL between the two halves of a retention deletion, on either side"""
+        self.go(0, 'run')
+        self.prove(self.name)
         for hook in ('delete-before', 'delete-after'):
             with self.subTest(hook):
                 self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
@@ -751,6 +995,7 @@ class Interrupted(Case):
     def test_disk_replaced_before_a_deletion(self):
         """[real] the path leads elsewhere just before retention deletes: nothing is deleted"""
         self.go(0, 'run')
+        self.prove(self.name)
         self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
         with self.replaced('protected'):
             self.go(tool.DISK_IO, 'run')
@@ -927,9 +1172,13 @@ class Retention(Case):
         new = self.source(f'{TODAY}-022500')
         source = tree(f'{self.tmp}/source')
         self.go(0, 'run')
+        self.assertEqual(len(self.names('dumps')), 4, 'something was deleted before any dump was restored')
+        self.prove(*self.names('dumps'))
+        before = self.names('restores')
+        self.go(0, 'run')
         self.assertEqual(self.names('dumps'), [f'afldb_prod-202701{d}-022500.dump' for d in (18, 19)] + [new])
         self.assertEqual(self.names('receipts'), [n + '.json' for n in self.names('dumps')])
-        self.assertEqual(self.names('quarantine') + self.names('restores'), ['keep-me', 'keep-me'])
+        self.assertEqual((self.names('quarantine'), self.names('restores')), (['keep-me'], before))
         self.assertEqual(tree(f'{self.tmp}/source'), source)
 
     def test_last_known_good_survives(self):
@@ -944,12 +1193,39 @@ class Retention(Case):
         self.source('20270119-022500')
         new = self.source(f'{TODAY}-022500')
         self.go(0, 'run')
+        self.prove(new)
+        self.go(0, 'run')
         self.assertEqual(self.names('dumps'), [old, new])
+
+    def test_unproven_dumps_displace_nothing_proven(self):
+        """[simulated clock, real files] forty newer dumps that were never restored: every proven dump is still there; proven ones do replace them"""
+        self.settings.update(keep_daily=3, keep_weekly=0, keep_monthly=0)
+        restored, decrypted = self.source('20270118-022500'), self.source('20270119-022500')
+        self.go(0, 'run')
+        self.prove(restored)
+        self.prove(decrypted, kind='decrypt')
+        for day in range(40):
+            self.clock += 86400
+            newest = self.source(f'{dt.date(2027, 1, 20) + dt.timedelta(days=day):%Y%m%d}-022500')
+            self.go(0, 'run')
+        self.assertEqual(self.names('dumps')[:2], [restored, decrypted])
+        self.assertEqual(len(self.names('dumps')), 5)
+        with open(f'{self.root}/restores/restore-{newest}.json', 'w', encoding='ascii') as f:  # a proof of other bytes, and half a record
+            json.dump({'format': 'afldb-archive-restore/1', 'name': newest, 'source_sha256': '0' * 64}, f)
+        with open(f'{self.root}/restores/x.json', 'w', encoding='ascii') as f:
+            f.write('{')
+        self.go(0, 'run')
+        self.assertIn(restored, self.names('dumps'))
+        self.prove(*self.names('dumps')[-3:])
+        self.go(0, 'run')
+        self.assertEqual(self.names('dumps')[0], decrypted, 'only decrypted dumps displace a decrypted one')
+        self.assertEqual(len(self.names('dumps')), 4)
 
     def test_no_deletion_after_a_problem(self):
         """[real] a new dump is bad: retention does not run, although old dumps are due"""
         old, good = self.source('20270118-022500'), self.source('20270119-022500')
         self.go(0, 'run')
+        self.prove(good)
         self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0)
         self.source(f'{TODAY}-022500', sidecar='0' * 64 + f'  afldb_prod-{TODAY}-022500.dump\n')
         self.go(tool.SOURCE_INVALID, 'run')
@@ -964,6 +1240,7 @@ class Retention(Case):
         for s in self.days(6):
             self.source(s)
         self.go(0, 'run')
+        self.prove(self.names('dumps')[-1])
         self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0, max_delete_per_run=3)
         self.go(tool.HOLD, 'run')
         self.go(tool.HOLD, 'run')
@@ -979,6 +1256,7 @@ class Retention(Case):
         for s in self.days(6):
             self.source(s)
         self.go(0, 'run')
+        self.prove(self.names('dumps')[-1])
         self.settings.update(keep_daily=1, keep_weekly=0, keep_monthly=0, max_delete_per_run=1, max_source_age_hours=999)
         self.clock += 10 * 86400
         self.go(0, 'run')
@@ -994,6 +1272,8 @@ class Retention(Case):
         new = self.source(f'{TODAY}-022500')
         open(f'{self.tmp}/source/.retention-hold', 'w', encoding='ascii').close()
         self.go(tool.HOLD, 'run')
+        self.prove(new)
+        self.go(tool.HOLD, 'run')
         self.assertEqual(len(self.names('dumps')), 2)
         self.assertEqual(self.pointer(), new)
 
@@ -1004,6 +1284,8 @@ class Retention(Case):
         for s in self.days(100):  # not further back: on the first Sunday of October 02:25 does not exist
             self.source(s)
         self.go(0, 'run')
+        self.prove(*self.names('dumps'))
+        self.go(0, 'run')
         good = set(self.names('dumps'))
         self.settings['max_delete_per_run'] = 7
         pulled = sorted(f'afldb_prod-{s}.dump' for s in self.days(30))
@@ -1011,12 +1293,16 @@ class Retention(Case):
             self.drop_source(f'afldb_prod-{s}.dump')
         for night in range(1, 11):
             self.clock = start + night * 86400
+            held = set(self.names('dumps'))
             day, old = (dt.date(2027, 1, 20) + dt.timedelta(days=d) for d in (night, -night))
             for stamp in (f'{old:%Y%m%d}-235959', f'{day:%Y%m%d}-022500', f'{day:%Y%m%d}-120000'):
                 pulled.append(self.source(stamp, dump_bytes('bad' + stamp)))
             for name in pulled[:3]:
                 self.drop_source(name)
             pulled = pulled[3:]
+            self.go(0, 'run')
+            self.assertLessEqual(held, set(self.names('dumps')), 'a dump that nobody has restored displaced a proven one')
+            self.prove(*(set(self.names('dumps')) - held))  # worse: they do restore
             self.go(0, 'run')
         self.assertFalse(good & set(pulled), 'premise: the pull has lost every good dump')
         left = set(self.names('dumps'))
@@ -1056,6 +1342,8 @@ class Retention(Case):
         self.go(0, 'run', '--dry-run')
         temp = f'{self.root}/incoming/.tmp-20270101T000000Z-1-x.dump'
         attempt(lambda: os.symlink(victim, temp), lambda: os.unlink(temp))
+        self.go(0, 'run')
+        self.prove(f'afldb_prod-{TODAY}-022500.dump')
         self.go(0, 'run')
         self.assertNotIn(due, self.names('dumps'))
         self.assertFalse([path for path in left if os.path.exists(path)])
@@ -1107,11 +1395,41 @@ class Encryption(Case):
         plain = self.gpg('--decrypt', f'{self.root}/dumps/{self.name}.gpg')
         with open(f'{self.tmp}/source/{self.name}', 'rb') as f:
             self.assertEqual(plain, f.read())
+        self.assertEqual(os.listdir(f'{self.tmp}/work'), [], 'the one-time key was left behind')
+        listing = subprocess.run(['gpg', '--batch', '--list-packets', f'{self.root}/dumps/{self.name}.gpg'], env=self.env, capture_output=True, check=False)
+        self.assertEqual(listing.stdout.count(b':pubkey enc packet:'), 2)
         self.go(0, 'verify')
         self.assertIn(f'PROBLEM {tool.STALE_RESTORE}', self.go(tool.STALE_DECRYPT, 'status'))
         self.go(tool.RESTORE_FAILED, '--destination', 'a', 'decrypt-record', '--name', self.name, '--sha256', '0' * 64)
         self.go(0, '--destination', 'a', 'decrypt-record', '--name', self.name, '--sha256', hashlib.sha256(plain).hexdigest())
         self.assertNotIn(f'PROBLEM {tool.STALE_DECRYPT}', self.go(tool.STALE_RESTORE, 'status'))
+        with open(f'{self.root}/restores/{self.names("restores")[0]}', encoding='ascii') as f:
+            record = json.load(f)
+        self.assertEqual((record['format'], record['name']), ('afldb-archive-decrypt/1', self.name))
+
+    def test_encrypted_file_is_useless(self):
+        """[simulated] gpg reports success but the file holds other data, or is for another key only: noticed at once, without the private key"""
+        other = self.make_key('other-test', 'never')
+        real = tool.transfer
+        with open(f'{self.tmp}/other-data', 'wb') as f:
+            f.write(b'PGDMP' + b'0' * 999)
+
+        def other_data(cfg, src, out, limit, key):
+            result = real(cfg, src, out, limit, key)
+            os.ftruncate(out, 0)
+            os.lseek(out, 0, os.SEEK_SET)
+            with open(f'{self.tmp}/other-data', 'rb') as f:
+                return (*result[:2], *real(cfg, f.fileno(), out, limit, key)[2:])
+
+        def other_key(cfg, src, out, limit, key):
+            wrong = tool.copy.copy(cfg)
+            wrong.gpg_key_file = f'{self.keys}/other-test.asc'
+            return real(wrong, src, out, limit, key)
+        for transfer, message in ((other_data, 'does not decrypt to the dump'), (other_key, 'not encrypted to the configured key')):
+            with mock.patch.object(tool, 'transfer', transfer):
+                self.refused()
+            self.assertIn(message, self.output)
+        self.assertNotEqual(other, self.fpr)
 
     def test_export(self):
         """[real] ciphertext with checksums that another program can check; a file never changes, and goes by the export's own rule"""
@@ -1132,6 +1450,8 @@ class Encryption(Case):
             stored.append(self.source(f'{day}-022500') + '.gpg')
             for left in (f'.tmp-20270120T050000Z-1-{stored[-1]}', '.tmp-20270120T050000Z-1-MANIFEST.sha256', f'{stored[-1]}.sha256'):  # an interrupted export
                 open(f'{out}/{left}', 'wb').close()
+            self.go(0, 'run')
+            self.prove(stored[-1].removesuffix('.gpg'))
             self.go(0, 'run')
             self.assertEqual(self.names('dumps'), [stored[-1]])
             check = subprocess.run(['sha256sum', '--strict', '-c', 'MANIFEST.sha256'], cwd=out, capture_output=True, text=True, check=False)
@@ -1200,7 +1520,7 @@ class Status(Case):
         self.go(0, 'run')
         self.go(0, 'verify')
         with open(f'{self.tmp}/state/dest-a/ok-restore-check.json', 'w', encoding='ascii') as f:  # restores: pg_harness.py
-            json.dump({'ended': self.clock}, f)
+            json.dump({'ended': self.clock, 'newest_epoch': tool.stamp_epoch(self.name)}, f)
         self.go(0, 'status')
 
     def absent(self):
@@ -1220,6 +1540,7 @@ class Status(Case):
         self.clock += 30 * 3600
         out = self.go(tool.SOURCE_STALE, 'status')
         self.assertIn(f'PROBLEM {tool.STALE_ARCHIVE}', out)
+        self.assertIn(f'PROBLEM {tool.STALE_RESTORE}', out)  # by the age of the dump, not of the check
         self.assertNotIn(f'PROBLEM {tool.STALE_VERIFY}', out)
         self.clock += 10 * 86400
         out = self.go(tool.SOURCE_STALE, 'status')
@@ -1253,6 +1574,36 @@ class Status(Case):
         self.go(tool.RUN_FAILED, 'status')
         self.go(0, 'run')
         self.go(0, 'status')
+
+    def test_workspace_nearly_used(self):
+        """[real] a restore that needed most of its workspace is a warning before it becomes a failure"""
+        self.healthy()
+        with open(f'{self.tmp}/state/dest-a/ok-restore-check.json', 'w', encoding='ascii') as f:
+            json.dump({'ended': self.clock, 'newest_epoch': tool.stamp_epoch(self.name), 'workspace_peak_percent': 71}, f)
+        self.assertIn('71 % of its workspace', self.go(tool.UNUSUAL, 'status'))
+
+    def test_silence(self):
+        """[real] the watch alarms when the health check left no result, an old one or one from the future; a failed alarm has its own code"""
+        watch = os.path.join(HERE, '../../tools/maintenance/archive/afldb-archive-watch.sh')
+        sink, command, result = (f'{self.tmp}/{n}' for n in ('sink', 'alarm', 'state/status.json'))
+        with open(command, 'w', encoding='ascii') as f:
+            f.write(f'#!/bin/sh\n{{ echo "$AFLDB_ALARM_SUBJECT"; cat; }} > {sink}\n')
+        os.chmod(command, 0o755)
+
+        def look(alarm=command):
+            with contextlib.suppress(FileNotFoundError):
+                os.unlink(sink)
+            code = subprocess.run(['/bin/sh', watch, result, '14', alarm], capture_output=True, check=False).returncode
+            return code, os.path.exists(sink)
+        self.assertEqual(look(), (61, True))
+        with open(sink, encoding='ascii') as f:
+            self.assertIn('has left no result', f.read())
+        self.go(tool.STALE_ARCHIVE, 'status')
+        self.assertEqual(look(), (0, False))
+        for hours, expected in ((-13, (0, False)), (-14.1, (61, True)), (2, (61, True))):
+            os.utime(result, (time.time() + hours * 3600,) * 2)
+            self.assertEqual(look(), expected, hours)
+        self.assertEqual(look('/bin/false'), (4, False))
 
     def test_unmounted(self):
         """[real] an unmounted destination is an alarm"""

@@ -11,7 +11,8 @@ source_dir = /mnt/ssd/afldb-offhost-prod
 # work_dir are always checked, and the destinations against each other.
 forbid_devices_of =
 
-# Local state (small; also status.json for monitoring), and the workspace of the restore check, which is not on the system disk.
+# Local state (small; also status.json for monitoring). work_dir is the only place that a program which reads a dump can write to. It must be a
+# filesystem in memory of its own, with a size limit: the units make it (TemporaryFileSystem=), and nothing reaches a disk.
 state_dir = /var/lib/afldb-archive
 work_dir = /mnt/ssd/afldb-archive/work
 pg_bindir = /usr/lib/postgresql/16/bin
@@ -31,10 +32,23 @@ gpg_fingerprint = <40 hexadecimal digits>
 # export_keep = 30
 # max_export_gib = 5
 
-# Free space that must remain at work_dir during a restore check, and at export_dir.
-work_reserve_gib = 50
+# Free space that must remain at export_dir.
+export_reserve_gib = 50
 # A larger dump is refused with an alarm. Dumps have about 30 MB; find out why one grew before raising this.
 max_dump_mib = 300
+
+# What the content of a dump can use up. These are UPPER limits for what the units grant: without a limit from the kernel, or with a higher
+# one, the program refuses to read a dump. To raise one, change the unit as well: size= of TemporaryFileSystem= and MemoryMax=.
+# A restore needed about 1 GB in December 2026. Status warns when one uses more than 70 % of the workspace.
+max_work_mib = 4096
+max_memory_mib = 6144
+# Memory that must stay available to the rest of the host before a restore starts (it stops when half of that is left).
+memory_reserve_mib = 4096
+# The size of a dump as SQL, and the time for one dump.
+max_expanded_mib = 4096
+max_restore_minutes = 30
+# A dump with this much less in any table count or check than an earlier proven dump does not count as proven (code 52).
+max_drop_percent = 2
 
 # Retention: the last dump of each of the newest N days, ISO weeks, months and years that have one (Melbourne dates).
 # One file can fill several places: about 50 files in all.
@@ -48,8 +62,9 @@ max_delete_per_run = 7
 # Alarm limits.
 max_source_age_hours = 30
 max_archive_age_hours = 30
-max_verify_age_hours = 216
-max_restore_age_hours = 216
+max_verify_age_hours = 30
+# The age of the newest dump that was restored, not of the last check.
+max_restore_age_hours = 36
 max_decrypt_age_days = 100
 
 # One section per destination, each on another physical disk. The filesystem is shared with other data: the tool uses only

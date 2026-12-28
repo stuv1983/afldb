@@ -30,6 +30,8 @@ CREATE INDEX players_name ON players USING gin (display_name gin_trgm_ops);
 CREATE TABLE matches (id int PRIMARY KEY);
 CREATE TABLE player_match_stats (player_id int REFERENCES players, match_id int REFERENCES matches, disposals int);
 CREATE TABLE player_career_stats (player_id int PRIMARY KEY REFERENCES players, games int NOT NULL);
+CREATE TABLE auth_audit_log (id int PRIMARY KEY);
+INSERT INTO auth_audit_log SELECT i FROM generate_series(1, 7) i;
 CREATE SCHEMA afldb_meta;
 CREATE TABLE afldb_meta.schema_migrations (name text PRIMARY KEY);
 GRANT SELECT ON players TO afldb_app_test;
@@ -39,7 +41,8 @@ INSERT INTO player_match_stats SELECT p, m, NULLIF(m % 30, 0) FROM generate_seri
 INSERT INTO player_career_stats SELECT player_id, count(*) FROM player_match_stats GROUP BY 1;
 INSERT INTO afldb_meta.schema_migrations SELECT i::text FROM generate_series(1, 120) i;
 """
-MINIMUM = {'players': 200, 'matches': 300, 'player_match_stats': 20000, 'migrations': 120, 'leading_career_games': 250,
+DISPOSALS = sum(m % 30 for p in range(1, 201) for m in range(1, min(p + 50, 300) + 1))
+MINIMUM = {'players': 200, 'matches': 300, 'player_match_stats': 20000, 'disposals': 1, 'audit_entries': 7, 'migrations': 120, 'leading_career_games': 250,
            'careers_equal_to_match_rows': 200}
 
 
@@ -49,7 +52,8 @@ def setUpModule():
     subprocess.run([f'{BIN}/initdb', '-D', f'{BASE}/data', '-U', 'harness', '-A', 'trust', '-E', 'UTF8', '--locale=C.UTF-8'],
                    env=ENV, check=True, capture_output=True)
     with open(f'{BASE}/log', 'wb') as log:
-        SERVER = subprocess.Popen([f'{BIN}/postgres', '-D', f'{BASE}/data', '-k', SOCK, '-c', 'listen_addresses=', '-c', 'fsync=off'],
+        SERVER = subprocess.Popen([f'{BIN}/postgres', '-D', f'{BASE}/data', '-k', SOCK, '-c', 'listen_addresses=', '-c', 'fsync=off',
+                                   '-c', 'max_wal_size=64MB', '-c', 'min_wal_size=32MB'],
                                   env=ENV, stdout=log, stderr=log)
     while subprocess.run([f'{BIN}/pg_isready', '-q', '-h', SOCK], env=ENV, check=False).returncode:
         time.sleep(0.2)
@@ -93,7 +97,7 @@ class Restore(harness.Case):
         self.assert_no_success('restore-check')
         self.assertIsNone(self.pointer('latest-restore-verified'))
         self.assertEqual(self.names('restores'), [])
-        self.assertEqual(os.listdir(f'{self.tmp}/work'), [], 'the restored data was left behind')
+        self.assertEqual(os.listdir(self.settings['work_dir']), [], 'the restored data was left behind')
         self.go(tool.RUN_FAILED, 'status')
 
     def test_restore_and_query(self):
@@ -104,10 +108,10 @@ class Restore(harness.Case):
         self.assertEqual(self.pointer('latest-restore-verified'), name)
         with open(f'{self.root}/restores/{self.names("restores")[0]}', encoding='ascii') as f:
             receipt = json.load(f)
-        self.assertEqual(receipt['checks'], {'tables': 5, 'players': 200, 'matches': 300, 'player_match_stats': 30100, 'migrations': 120,
+        self.assertEqual(receipt['checks'], {'tables': 6, 'audit_entries': 7, 'disposals': DISPOSALS, 'players': 200, 'matches': 300, 'player_match_stats': 30100, 'migrations': 120,
                                              'leading_career_games': 250, 'careers_equal_to_match_rows': 200, 'no_special_rights': 1})
         self.assertEqual(receipt['restored_from'], 'archive')
-        self.assertEqual(os.listdir(f'{self.tmp}/work'), [])
+        self.assertEqual(os.listdir(self.settings['work_dir']), [])
 
     def test_previous_generation(self):
         """[real] the newest backup is damaged: the one before it becomes the latest, restores and answers the queries"""
@@ -233,39 +237,53 @@ class Restore(harness.Case):
         self.failed(tool.ARCHIVE_DAMAGED)
 
     def test_killed_during_a_restore(self):
-        """[real] SIGKILL: the orphaned server is noticed, never adopted or killed; once it is gone the workspace is cleaned"""
+        """[real] SIGKILL: the temporary PostgreSQL ends with the program; the next restore check removes what is left"""
         self.source(f'{TODAY}-022500', DUMP)
         self.go(0, 'run')
         p = self.launch('restore-check')
         pidfile, deadline = None, time.monotonic() + 60
         while not pidfile and time.monotonic() < deadline:
-            for d in os.listdir(f'{self.tmp}/work'):
-                path = f'{self.tmp}/work/{d}/data/postmaster.pid'
+            for d in os.listdir(self.settings['work_dir']):
+                path = f'{self.settings["work_dir"]}/{d}/data/postmaster.pid'
                 if os.path.exists(path) and len(open(path, encoding='ascii').readlines()) >= 8:
                     pidfile = path
             time.sleep(0.01)
-        p.kill()
-        p.wait(30)
         with open(pidfile, encoding='ascii') as f:
             lines = f.read().splitlines()
         self.assertEqual(lines[5], '', 'the restore server listens on a network address')
-        self.assertIn('was interrupted', self.go(tool.RUN_FAILED, 'status'))
-        self.assertIn('still runs', self.go(tool.RESTORE_FAILED, 'restore-check'))
-        pid = int(lines[0])
-        self.assertTrue(os.path.realpath(f'/proc/{pid}/cwd').startswith(self.tmp))
-        os.kill(pid, signal.SIGQUIT)
-        while os.path.exists(f'/proc/{pid}'):
+        p.kill()
+        p.wait(30)
+        deadline = time.monotonic() + 30
+        while os.path.exists(f'/proc/{lines[0]}') and time.monotonic() < deadline:
             time.sleep(0.05)
-        shutil.rmtree(lines[4])
-        self.go(0, 'restore-check')
-        self.assertEqual(os.listdir(f'{self.tmp}/work'), [])
+        self.assertFalse(os.path.exists(f'/proc/{lines[0]}'), 'the temporary PostgreSQL outlived the program')
+        self.assertIn('was interrupted', self.go(tool.RUN_FAILED, 'status'))
+        self.assertEqual(len(os.listdir(self.settings['work_dir'])), 1)
+        self.assertIn('removed the workspace', self.go(0, 'restore-check'))
+        self.assertEqual(os.listdir(self.settings['work_dir']), [])
 
-    def test_workspace_too_small(self):
-        """[real] free space of the workspace against a reserve it cannot meet"""
+    def test_earlier_server_still_runs(self):
+        """[simulated] a process that still uses an old workspace is neither adopted nor ended, and its files stay"""
         self.source(f'{TODAY}-022500', DUMP)
         self.go(0, 'run')
-        self.settings['work_reserve_gib'] = 900000
-        self.failed(tool.NO_SPACE)
+        old = f'{self.settings["work_dir"]}/restore-20270119T050000Z-1'
+        os.makedirs(f'{old}/data')
+        with subprocess.Popen(['sleep', '60'], cwd=f'{old}/data') as other:
+            with open(f'{old}/data/postmaster.pid', 'w', encoding='ascii') as f:
+                f.write(f'{other.pid}\n')
+            self.assertIn('still runs', self.go(tool.RESTORE_FAILED, 'restore-check'))
+            self.assertIsNone(other.poll())
+            self.assertTrue(os.path.exists(f'{old}/data/postmaster.pid'))
+            other.kill()
+        self.go(0, 'restore-check')
+        self.assertEqual(os.listdir(self.settings['work_dir']), [])
+
+    def test_workspace_too_small(self):
+        """[simulated] a workspace that is too small for this dump"""
+        self.source(f'{TODAY}-022500', DUMP)
+        self.go(0, 'run')
+        self.spec['space'] = (100 << 20, 0)
+        self.failed(tool.LIMITED)
 
 
 class EncryptedRestore(harness.Encryption):
