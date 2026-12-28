@@ -85,7 +85,7 @@ release: no migration numbered 121 or above on any `origin` branch.
 
 ### 2.7 Backup endpoint: the owner's direction, nothing accepted
 
-**The owner will buy no machine, disk or storage subscription.** On 28 December the owner named **option 4 as the preferred architecture "for continued engineering, preparation and isolated qualification"**. The owner has **not accepted** the account
+`streamanator` is the owner's server at home: it pulls production's dump every night, and it is the development host. **The owner will buy no machine, disk or storage subscription.** On 28 December the owner named **option 4 as the preferred architecture "for continued engineering, preparation and isolated qualification"**. The owner has **not accepted** the account
 compromise risk you identified or any other additional risk, has signed no policy, and has not approved merging a changed acceptance rule. D-R2, OD-1 and G0 are open. The four options:
 
 | Option | Effect on the gate |
@@ -101,12 +101,11 @@ remains the record of options 1 to 3 (its section 4 has their risks): with those
 
 What you should know before you judge it:
 
-* **The nine conditions are unchanged since 27 December. Preparation d changed: a decryption check in the last 7 days, not 35.** The workstation is asked every 3 days, with an alarm after 7, to open each new file with the recovery key and compare it with production. After a takeover of streamanator combined with a loss of production, the loss was up to about 100 days with only
-  the quarterly test of the server's runbook. It is now about 5 days when the check is done when asked, about 9 when only at the alarm, and one more for each day it is skipped. No program can force the check.
-* **These figures, and the protection against streamanator as a whole, hold only once production's administration key is replaced and removed from streamanator, and only if production was not already changed before.** This is preparation c. No program checks it.
+* **The nine conditions are unchanged since 27 December. Preparation d changed: a decryption check in the last 7 days, not 35.** The workstation is asked every 3 days, with an alarm after 7, to open each new file with the recovery key and compare it with production. **Nothing of this is installed, so it changes nothing today.** For a takeover of streamanator combined with a loss of production, the design of 27 December would have allowed a loss of up to about 100 days with only
+  the quarterly test of the server's runbook. Once installed, it would be about 5 days when the check is done when asked, about 9 when only at the alarm, and one more for each day it is skipped. No program can force the check.
+* **These figures, and the protection against streamanator as a whole, would hold only once production's administration key is replaced and removed from streamanator, and only if production was not already changed before.** This is preparation c. No program checks it.
 * The workstation can make the gate say PASS. Conditions 5 to 8 rest on the owner's record, not on a program. The disk check cannot tell an external Thunderbolt or eSATA enclosure from an internal disk.
-* Wording A approves the installation only and leaves the gate as it is. Wording B adopts the policy and approves the class; it has no effect until A's installation is accepted and the reviewed change is merged with a separate approval.
-* Nothing is installed.
+* Wording A approves the installation, accepts risks 5, 6, 8 and 9 for the backups, and leaves the gate as it is. Wording B adopts the policy and approves the class; it has no effect until A's installation is accepted and the reviewed change is merged with a separate approval.
 
 Please answer:
 
@@ -120,7 +119,7 @@ Please answer:
 
 * Do rows 10 to 15 and the next morning's row N prove the release is good, and are the rollback triggers right?
 * `RELEASE-READINESS.md` (28 December) lists what is left. Is anything missing?
-* `main` now holds a correction of the supervisor's stop (ISSUE-446) that CAND-M does not hold; `SUP_NEW` pins CAND-M's own file and is right. The recommendation is to keep CAND-M (`RELEASE-READINESS.md`, section 4a, which also names a start check that CAND-M's `release.mjs` lacks). Do you agree?
+* `main` now holds a correction of the supervisor's stop (ISSUE-446) that CAND-M does not hold; `SUP_NEW` pins CAND-M's own file and is right. The recommendation is to keep CAND-M (`RELEASE-READINESS.md`, section 4a, which also names a start check that CAND-M's `release.mjs` lacks: with a linked `/tmp` on production a rollback would do nothing and stop, so the owner checks that beforehand). Do you agree?
 
 ## 3. What cannot be reviewed yet (part 2)
 
@@ -156,7 +155,7 @@ Please answer:
 Internal reviews, for context only: the re-pin (PASS-WITH-MED, fixed); the full release delta (READY-WITH-CONDITIONS, 0 critical, high or medium, 11 low); C8 r1 (MERGE-WITH-FIXES, fixed) and r2 (MERGE). C8 r3's reboot check
 was MERGE-WITH-FIXES (2 medium, 7 low; all fixed in C8 r4). C8 r4 was MERGE-WITH-FIXES again (1 medium, 4 low), all in the RUNBOOK and records; they were
 fixed and passed a third internal round (MERGE). The OD-16 steps were added after that; their review (round 4) was
-MERGE-WITH-FIXES (1 medium, 4 low), fixed and passed in round 5 (MERGE, 3 low). Those three and the `rehearse-d4` correction were done on 26 December and reviewed internally (MERGE, 2 low; both corrected). The changes of 27 December were reviewed in three rounds (3 medium and 6 low, then MERGE with none). The changes of 28 December, the `d4p4` correction included, were reviewed once (MERGE-WITH-FIXES: 2 medium, 5 low). **The corrections after that review, 2.7 in its present form included, had not been reviewed when this was written.** One low is left for the next RUNBOOK revision: the words "the timer steps end" in §4c do not mean that starting the timer again (steps 5 and 6) is dropped.
+MERGE-WITH-FIXES (1 medium, 4 low), fixed and passed in round 5 (MERGE, 3 low). Those three and the `rehearse-d4` correction were done on 26 December and reviewed internally (MERGE, 2 low; both corrected). The changes of 27 December were reviewed in three rounds (3 medium and 6 low, then MERGE with none). The changes of 28 December, the `d4p4` correction included, were reviewed in two rounds (MERGE-WITH-FIXES, 2 medium and 5 low; then MERGE, 7 low). **The text corrections after the second round had not been reviewed when this was written.** One low is left for the next RUNBOOK revision: the words "the timer steps end" in §4c do not mean that starting the timer again (steps 5 and 6) is dropped.
 
 ## 5. The answer we need
 
