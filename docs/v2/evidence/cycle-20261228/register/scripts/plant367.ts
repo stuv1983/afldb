@@ -4,9 +4,17 @@
  *   totals     synthetic brownlow_season_votes rows as well, still not accepted
  *   accept     removes those rows and publishes the season through the application's own writer (the control)
  *   show       prints the acceptance state
+ * Second run (derived tables):
+ *   sentinel   writes wrong vote numbers into the career and season rows of every 2026 player, so that a recompute which does not run is seen
+ *   settle     runs the recompute of a settle for every 2026 player (recomputePlayerDerivedStats, then recomputeSeasonBrownlowStatus), and checks
+ *   check      checks only: no wrong number is left (used after tools/migration/rebuild_derived.py, the recompute of an import)
+ *   flip       marks the season accepted and changes nothing else
+ *   inprogress sets the season to in_progress
+ *   seasonrow  prints the season's status
  */
 import postgres from 'postgres';
 import { finaliseBrownlowMatch, publishBrownlowSeason } from '../src/db/queries/admin-brownlow';
+import { recomputePlayerDerivedStats, recomputeSeasonBrownlowStatus } from '../src/db/queries/player-derived';
 
 const db = process.env.AFLDB_TEST_DATABASE_URL as string;
 if (process.env.AFLDB_V2_ISOLATED_PG !== '1' || !/\/afldb_v2_reg367\w*_test(\?|$)/.test(db)) throw new Error('refused: not the disposable copy');
@@ -24,6 +32,19 @@ async function show() {
     (SELECT count(*)::int FROM brownlow_season_votes WHERE season = ${S}) AS season_rows,
     (SELECT published_revision FROM brownlow_season_authority WHERE season = ${S}) AS published,
     (SELECT count(*)::int FROM brownlow_vote_entry_state WHERE season = ${S} AND status = 'final') AS finalised`)[0]));
+}
+async function check(strict: boolean) {
+  const [r] = await sql`SELECT
+    (SELECT count(*)::int FROM player_season_stats WHERE season = ${S} AND brownlow_votes = 98) AS wrong_season_rows,
+    (SELECT count(*)::int FROM player_career_stats WHERE brownlow_votes = 3998) AS wrong_career_rows,
+    (SELECT count(*)::int FROM player_season_stats WHERE season = ${S} AND brownlow_votes > 0) AS season_rows_with_votes,
+    (SELECT string_agg(DISTINCT brownlow_status::text, ',') FROM player_season_stats WHERE season = ${S}) AS season_status,
+    (SELECT sum(brownlow_votes)::int FROM player_career_stats) AS all_career_votes,
+    (SELECT sum(brownlow_medals)::int FROM player_career_stats) AS all_career_medals,
+    (SELECT md5(string_agg(player_id || ':' || brownlow_votes || ':' || brownlow_medals, '|' ORDER BY player_id)) FROM player_career_stats) AS career_md5,
+    (SELECT md5(string_agg(player_id || ':' || season || ':' || brownlow_status || ':' || coalesce(brownlow_votes::text, '~'), '|' ORDER BY season, player_id)) FROM player_season_stats) AS season_md5`;
+  console.log('DERIVED ' + JSON.stringify(r));
+  if (strict && (r.wrong_season_rows || r.wrong_career_rows)) throw new Error('the recompute did not reach every 2026 player');
 }
 async function main() {
   const mode = process.argv[2];
@@ -49,6 +70,22 @@ async function main() {
     await sql`DELETE FROM brownlow_season_votes WHERE season = ${S} AND source_record_id LIKE 'issue367-%'`;
     const [a] = await sql`SELECT revision::int AS revision FROM brownlow_season_authority WHERE season = ${S}`;
     console.log(JSON.stringify(await publishBrownlowSeason({ season: S, ineligiblePlayerIds: [], expectedRevision: a?.revision ?? 0, actorId: id, note: NOTE })).slice(0, 400));
+  } else if (mode === 'sentinel') {
+    const a = await sql`UPDATE player_season_stats SET brownlow_status = 'complete', brownlow_votes = 98 WHERE season = ${S}`;
+    const b = await sql`UPDATE player_career_stats SET brownlow_votes = 3998, brownlow_medals = 9 WHERE player_id IN (SELECT player_id FROM player_season_stats WHERE season = ${S})`;
+    console.log(`wrong numbers written: season rows ${a.count}, career rows ${b.count}`);
+  } else if (mode === 'settle') {
+    const ids = (await sql`SELECT player_id::int AS id FROM player_season_stats WHERE season = ${S}`).map((x) => x.id as number);
+    await sql.begin(async (tx) => { await recomputePlayerDerivedStats(tx, ids, S); await recomputeSeasonBrownlowStatus(tx, S); });
+    console.log(`settle recompute ran for ${ids.length} players`); await check(true);
+  } else if (mode === 'check') { await check(true);
+  } else if (mode === 'flip') {
+    const id = await actor();
+    const f = await sql`INSERT INTO brownlow_season_authority (season, revision, published_revision, published_by, published_at, updated_by) VALUES (${S}, 1, 1, ${id}, now(), ${id})
+      ON CONFLICT (season) DO UPDATE SET published_revision = brownlow_season_authority.revision, published_by = ${id}, published_at = now()`;
+    console.log(`accepted rows ${f.count}`); await check(false);
+  } else if (mode === 'inprogress') { await sql`UPDATE seasons SET status = 'in_progress' WHERE year = ${S}`; console.log(JSON.stringify((await sql`SELECT year, status::text FROM seasons WHERE year = ${S}`)[0]));
+  } else if (mode === 'seasonrow') { console.log(JSON.stringify((await sql`SELECT year, status::text FROM seasons WHERE year = ${S}`)[0]));
   } else if (mode !== 'show') throw new Error('finalise|totals|accept|show');
   await show(); await sql.end();
 }

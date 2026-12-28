@@ -57,6 +57,19 @@ async function main() {
   for (const s of Q) add(q('/search', { q: s }), q('/search/qualifying-matches', { q: s }));
   for (const s of ['brownlow', 'brownlow 2026', p0.name, p1.name, 'medal', '2026']) add(q('/api/search/autocomplete', { q: s }));
   add('/api/health');
+  // Second run: pages that read the career and season tables. Every 2026 player's profile; lists, records, advanced search and questions on totals.
+  if (process.argv[3] === 'derived') {
+    for (const p of ps) add(playerPath(p.slug, p.id));
+    const f: Record<string, string>[] = [{ brownlow_votes_min: '1' }, { brownlow_votes_min: '10' }, { brownlow_votes_min: '100' }, { brownlow_votes_max: '5' }, { brownlow_votes_min: '1', debut_min: '2020' }, { brownlow_votes_min: '1', debut_min: String(S) }, { brownlow_medals_min: '1', final_min: String(S) },
+      { sort: 'brownlow_votes', debut_min: '2015' }, { sort: 'brownlow_votes', final_min: String(S) }, { sort: 'brownlow_votes', final_min: String(S), page: '2' }, { sort: 'brownlow_votes', final_min: String(S), page: '5' }, { sort: 'brownlow_votes', page: '2' }];
+    for (const x of f) add(q('/players', x), q('/advanced-search', x));
+    for (const c of clubs) add(q('/players', { club: c.slug, sort: 'brownlow_votes', final_min: String(S) }));
+    for (let n = 3; n <= 8; n++) add(`/records/most-brownlow-votes?page=${n}`);
+    for (const x of ['most brownlow votes in a career', 'fewest brownlow votes in a career', 'least brownlow votes in a career', 'most brownlow votes without winning a brownlow', 'top 10 players by brownlow votes with no medal', 'players who won 1 brownlow medal', 'players who won 2 brownlow medals', 'most brownlow votes after 2025', 'most brownlow votes after 2010',
+      'players with over 50 brownlow votes', 'players with 100+ brownlow votes', 'players with 5+ brownlow votes in 2026', 'players with 20+ brownlow votes in a season since 2025', 'top 10 brownlow votes in 2026', 'top 20 players by brownlow votes in 2026', 'most brownlow votes and most goals in 2026', `most career brownlow votes for ${c0}`, ...ps.slice(0, 20).map((p) => `${p.name} career brownlow votes`), ...ps.slice(20, 40).map((p) => `${p.name} brownlow votes in 2026`)]) add(q('/search', { q: x }));
+    for (const p of ps.slice(0, 30)) add(q('/api/search/autocomplete', { q: p.name }));
+    for (const c of await sql`SELECT id FROM coaches ORDER BY id DESC LIMIT 5`) add(`/api/coaches/${c.id}/opponent-record`);
+  }
   writeFileSync(process.argv[2], JSON.stringify([...U])); console.log('urls', U.size, 'players 2026', ps.length, 'taken', some.length, 'clubs', clubs.length);
   await sql.end();
 }
