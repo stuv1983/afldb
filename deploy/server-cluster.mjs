@@ -164,6 +164,35 @@ if (cluster.isPrimary) {
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));
 } else {
+  // --------------------------------------------------------------- draining
+  //
+  // AFLDB-ISSUE-446: Next's handler stops new connections and closes the idle
+  // ones once. A connection that Caddy holds open and is using at that moment
+  // stays, and for as long as requests keep coming on it this worker of the
+  // old release answers them, up to the primary's DRAIN_MS, while every other
+  // client is refused. So a stopping worker says `Connection: close` on each
+  // further response and closes connections as they fall idle.
+  //
+  // The signal listeners are added at the first request, when Next's own are
+  // in place: a listener here during boot would switch off the default action
+  // and leave a worker that is still starting deaf to the stop.
+  const { subscribe } = await import('node:diagnostics_channel');
+  let httpServer = null;
+  let draining = false;
+  const drain = () => {
+    if (draining) return;
+    draining = true;
+    setInterval(() => httpServer.closeIdleConnections(), 100).unref();
+  };
+  subscribe('http.server.request.start', ({ response, server }) => {
+    if (httpServer === null) {
+      httpServer = server;
+      process.on('SIGTERM', drain);
+      process.on('SIGINT', drain);
+    }
+    if (draining) response.shouldKeepAlive = false;
+  });
+
   // ------------------------------------------------------ request tracing
   //
   // OPT-IN, via AFLDB_TRACE_REQUESTS=on. Off, this branch is a no-op and

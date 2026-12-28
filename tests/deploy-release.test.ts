@@ -2661,8 +2661,10 @@ describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a c
     const mode = process.env.STUB_MODE ?? '';
     console.log('[stub] up ' + process.pid + ' ordinal ' + process.env.AFLDB_WORKER_ID);
     if (mode === 'crash-at-boot') process.exit(1);
+    if (mode === 'slow-boot') await new Promise((r) => setTimeout(r, 10_000));
     const server = http.createServer((req, res) => {
-      if (req.url === '/slow') { console.log('[stub] slow'); setTimeout(() => res.end('slow ' + process.pid), 1500); } else res.end(String(process.pid));
+      if (req.url === '/slow') { console.log('[stub] slow'); setTimeout(() => res.end('slow ' + process.pid), 1500); }
+      else if (req.url === '/quick') setTimeout(() => res.end('quick'), 10); else res.end(String(process.pid));
     });
     server.listen(Number(process.env.PORT), '127.0.0.1', () => console.log('[stub] listening ' + process.pid));
     const end = (code) => () => { if (mode !== 'ignore') server.close(() => process.exit(code)); };
@@ -2712,8 +2714,9 @@ describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a c
     const ordinalOf = (pid: number) => new RegExp(`up ${pid} ordinal (\\d+)`).exec(out)?.[1];
     // Its own connection each time: a kept-alive one would not show whether the port is open.
     const ask = async (path = '/') => (await fetch(`http://127.0.0.1:${port}${path}`, { headers: { connection: 'close' } })).text();
-    if (mode !== 'crash-at-boot') await until('every worker', () => pids().length === workers);
-    return { child, exited, until, count, pids, ordinalOf, ask, out: () => out, forks: () => count('[stub] up ') };
+    if (mode === 'slow-boot') await until('every worker to be started', () => count('[stub] up ') === workers);
+    else if (mode !== 'crash-at-boot') await until('every worker', () => pids().length === workers);
+    return { port, child, exited, until, count, pids, ordinalOf, ask, out: () => out, forks: () => count('[stub] up ') };
   }
 
   it.each([['SIGTERM'], ['SIGINT']] as const)('%s: no replacement, status 0, and the primary leaves with its last worker', async (signal) => {
@@ -2742,6 +2745,47 @@ describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a c
     await expect(c.ask()).rejects.toThrow();
     expect(await c.exited).toMatchObject({ code: 0, signal: null });
     expect(c.count('stopping workers')).toBe(1);
+    expect(c.forks()).toBe(2);
+  }, 30_000);
+
+  it('a kept-alive connection in use does not keep the old release answering until the bound', async () => {
+    const c = await cluster(2);
+    const { Agent, get } = await import('node:http');
+    const agents = [new Agent({ keepAlive: true, maxSockets: 1 }), new Agent({ keepAlive: true, maxSockets: 1 })];
+    const via = (agent: InstanceType<typeof Agent>, path: string) => new Promise<{ body: string; connection?: string }>((done, fail) => {
+      get({ host: '127.0.0.1', port: c.port, path, agent }, (res) => {
+        let body = ''; res.on('data', (d) => { body += d; }); res.on('end', () => done({ body, connection: res.headers.connection })); res.on('error', fail);
+      }).on('error', fail);
+    });
+    // One connection is never idle (a proxy under load); the other falls idle only after the stop has begun.
+    const answers: { at: number; connection?: string }[] = [];
+    let busy = true;
+    const loop = (async () => { while (busy) { try { answers.push({ ...(await via(agents[0], '/quick')), at: Date.now() }); } catch { busy = false; } } })();
+    await c.until('traffic', () => answers.length > 20);
+    const slow = via(agents[1], '/slow');
+    await c.until('the slow request', () => c.count('[stub] slow') === 1);
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    const end = await c.exited;
+    busy = false;
+    await loop;
+    expect((await slow).body).toMatch(/^slow /);
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(3000); // the slow answer takes 1.5 s; the bound is 5 s
+    expect(answers.filter((a) => a.at > at + 500)).toEqual([]);
+    expect(answers[0].connection).toBe('keep-alive');
+    expect(c.forks()).toBe(2);
+    for (const agent of agents) agent.destroy();
+  }, 30_000);
+
+  it('a stop during a worker boot is not ignored', async () => {
+    const c = await cluster(2, 'slow-boot');
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    const end = await c.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(2500);
+    expect(c.pids()).toEqual([]);
     expect(c.forks()).toBe(2);
   }, 30_000);
 
