@@ -1,0 +1,27 @@
+== ordinary container, 2026-12-28T05:19:03Z to 05:20:42Z
+bash 5.2.21(1)-release; kernel 6.8.0-163-generic; afldb-phase4.sh cbb44183f5732023; 8 rounds per row; ms = typing to DRAINED, smallest-largest
+ROW free typed-at-ms=20   waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=10-13
+ROW free typed-at-ms=250  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=10-13
+ROW free typed-at-ms=500  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=8-12
+ROW free typed-at-ms=750  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=8-10
+ROW free typed-at-ms=900  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=9-12
+ROW free typed-at-ms=960  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=9-10
+ROW free typed-at-ms=980  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=9-12
+ROW free typed-at-ms=990  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=9-10
+ROW free typed-at-ms=997  waited-s=[1 1 1 1 1 1 1 1] RELEASING-lines=0 ms=9-10
+ROW held typed-at-ms=170  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=8 ms=155-155
+REPRO DONE
+
+== emulated machine, 2026-12-28T05:20:54Z to 05:31:53Z
+bash 5.2.21(1)-release; kernel 6.8.0-163-generic; afldb-phase4.sh cbb44183f5732023; 8 rounds per row; ms = typing to DRAINED, smallest-largest
+ROW free typed-at-ms=20   waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=444-490
+ROW free typed-at-ms=250  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=394-546
+ROW free typed-at-ms=500  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=467-529
+ROW free typed-at-ms=750  waited-s=[1 1 1 1 1 1 1 1] RELEASING-lines=0 ms=455-1231
+ROW free typed-at-ms=900  waited-s=[1 1 1 1 1 1 1 1] RELEASING-lines=0 ms=459-907
+ROW free typed-at-ms=960  waited-s=[1 1 1 1 1 1 1 1] RELEASING-lines=0 ms=380-488
+ROW free typed-at-ms=980  waited-s=[1 1 1 1 1 1 1 1] RELEASING-lines=0 ms=363-499
+ROW free typed-at-ms=990  waited-s=[1 1 1 1 0 1 1 1] RELEASING-lines=0 ms=451-516
+ROW free typed-at-ms=997  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=447-492
+ROW held typed-at-ms=170  waited-s=[0 0 0 0 0 0 0 0] RELEASING-lines=0 ms=464-558
+REPRO DONE
