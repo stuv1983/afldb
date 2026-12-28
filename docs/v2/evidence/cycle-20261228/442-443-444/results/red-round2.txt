@@ -1,0 +1,27 @@
+# red3.sh: tests of the head on the code of 5f8f2d43, then two mutations. Reduced from the raw log.
+RED3 code 5f8f2d43, tests of the head
+   → expected { id: 6, player: null, …(1) } to deeply equal { id: 6, player: null, …(1) }
+   → expected { id: 1245, player: 10741, …(1) } to deeply equal { id: 1245, player: 1, …(1) }
+   → expected { id: 1646, player: null, …(1) } to deeply equal { id: 1646, player: null, …(1) }
+   → expected { id: 2439, player: null, …(1) } to deeply equal { id: 2439, player: null, …(1) }
+   → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+   → expected { id: 3, player: null, …(1) } to deeply equal { id: 3, player: null, …(1) }
+   → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+   → expected { id: 2, player: null, …(1) } to deeply equal { id: 2, player: null, …(1) }
+   → expected { ok: true, …(4) } to match object { ok: false }
+   → expected false to be true // Object.is equality
+   → expected [] to deeply equal [ StringContaining{…} ]
+   → expected [] to deeply equal [ StringContaining{…} ]
+   → expected { ok: true, applied: 1, batchId: '51' } to match object { ok: true, applied: 1, …(1) }
+      Tests  15 failed | 1 passed | 25 skipped (41)
+VITEST_EXIT 1
+MUT1 definition locks off
+   → expected '{"ok":false,"error":"The record could…' not to match /deadlock/
+"{\"ok\":false,\"error\":\"The record could not be changed: deadlock detected\",\"reason\":\"failed\"}"
+      Tests  1 failed | 1 passed | 39 skipped (41)
+VITEST_EXIT 1
+MUT2 picks out of the digest
+   → expected AssertionError: a pick alone: expected '[… { …(4) } to be Error: undo // Object.is equality
+      Tests  1 failed | 48 skipped (49)
+VITEST_EXIT 1
+RED3 DONE

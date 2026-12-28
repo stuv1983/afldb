@@ -21,10 +21,12 @@ No link-bearing table is locked with `LOCK TABLE`: a page locks a row first and 
 | Writer | Before | Now |
 |---|---|---|
 | `reload_keyed()` with `target_table`: All-Australian, club best and fairest, named medals, Rising Star (both tables), Hall of Fame, honour teams, captaincies, Coleman loader, legacy awards | read decisions, then wrote, no lock; definitions written before winners | key 6 and all rows first; decisions read again after the last write |
-| `import_under_22` (its own upsert) | the same, and deleted a decided row whose key left the manifest | same locks and last check; refuses that delete unless `--allow-link-loss` |
+| `import_under_22` (its own upsert) | the same, and deleted a decided row whose key left the manifest | same locks and last check; refuses that delete unless `--allow-link-loss`; the stored decision governs whatever the row says (section 9) |
 | `import-first-kick-goal.ts` | the same | same locks and last check |
+| After-siren loader (`after_siren.py load`) | refused to delete a row that holds a correction or suppression, but checked before its transaction | key 6 and all rows, then the check again |
+| Brownlow round-vote loader (`import_fitzroy_core.py`) | refused to delete administrator-finalised votes, with no lock between the check and the delete | `(717275, 3)` first, the lock every finalisation takes |
 | Coleman publication (`coleman-award-winners.ts`) | read overrides and decisions, then wrote | the season's rows first |
-| Promoted award files, All-Australian and Rising Star (`datasets.ts`) | never read link decisions: a corrected file replaced the administrator's player, with no race needed | the award's rows first; the decision is kept; another name under a decided key is refused |
+| Promoted award files, All-Australian and Rising Star (`datasets.ts`) | never read link decisions: a corrected file replaced the administrator's player, with no race needed | the award's rows first; the decision is kept; another name under a decided key is refused; a file that resolves to another player is reported. No page or tool reaches this code today: `/admin/submissions` refuses promotion as retired |
 | DraftGuru full reload | persons locked; picks locked as written; reload guard ran once, before any lock | persons, then every pick, then the guard again if a stored row it judged has changed |
 | DraftGuru `--link-only` | persons, then picks | unchanged |
 | Link actions (`player-links.ts`) | person, pick; or the target row | unchanged; they already follow the order |
@@ -39,7 +41,9 @@ No link-bearing table is locked with `LOCK TABLE`: a page locks a row first and 
 ## 3. What kind of problem each was
 
 - **442:** application race. Transactions are READ COMMITTED, so a decision committed between the importer's read and its write was overwritten.
-  The decision row was kept, so the next import repaired the link, except where the row itself was deleted.
+  The decision row was kept, so for most families the next import put the link back. Three cases were not repaired: a deleted row; a
+  22 Under 22 row, whose loader looked at the row's status first; and a confirmed-unlinked row, which lost its player again but kept a linked
+  status, so the review page did not list it. Section 9 has the correction.
 - **443:** application race and transaction visibility, not a slow test or a readiness problem. (a) The guard's check and the reload are
   two transactions: an edit between them was not in the reviewed digest, and was deleted with its pick. (b) The import and the editor
   took pick, person and player locks in different orders.
@@ -126,8 +130,12 @@ judged has changed. The old and new importers leave the same rows: digests of th
 
 ## 7. Rebuild and promotion
 
-A rebuild and a promotion candidate run the same loaders and `replay_admin_overrides` on a database nobody else uses, so the locks are free
-there. The equal digests above and the existing reload, replay and override suites (section 5) are the evidence. A full rebuild with the new
+A rebuild and a promotion candidate run the same loaders on a database nobody else uses, so the locks are free there. The override replay in
+`docs/production-promotion.md` is different: it runs after the application has started again, and takes no row locks. It handles players before draft
+picks, so locking there would break the order in section 1. The runbook now says that nobody edits until that loop has committed, and
+that running it again puts back a correction that was saved meanwhile.
+
+The equal digests above and the existing reload, replay and override suites (section 5) are the evidence. A full rebuild with the new
 importers was not run.
 
 ## 8. Deadlock risk that remains
@@ -140,3 +148,39 @@ importers was not run.
   deadlock back. The order is in `common.py` for that reason; nothing enforces it.
 - All of this assumes READ COMMITTED, which every caller uses today.
 - A decision by a writer that takes no row lock, committed between the last check and the commit, is not seen. No such writer exists in the application.
+
+## 9. After the independent review of `5f8f2d43`
+
+| Finding | Correction |
+|---|---|
+| M1: the 22 Under 22 loader did not restore a link that an older import had undone | The latest stored decision is applied first, whatever the row's status, and each restored row is reported. The changed-name refusal stays. The same question for the other families: a restored confirmed-unlinked row now gets `unmatched` instead of a linked status (`reload_keyed`) |
+| L1: the after-siren loader checked, then deleted | The check is repeated with the rows locked. Of the other loaders read for this shape, the Brownlow round-vote loader had it too, and is corrected. `enrich_birth_dates*.py`, `import_match_coaches.py`, the player match statistics reload and the first-kick-goal importer do not have it, by reading |
+| L2: the promoted-file refusal pointed at a page that cannot help; a file for another player was overruled in silence | The message says what to change in the file. The overruled player is returned as a notice and kept in the batch's `validation_result` |
+| L3: two protections had no test | Voiding a winner after the import wrote its award; and the reload guard's stored state, one change for each kind of row it reads |
+| L4: the replay after a promotion | Documented (section 7) |
+| I1: the kind of an edit record was not in the stored state | Added |
+
+`scripts/count-decision-differences.sql` counts, read-only, the rows whose latest decision differs from the stored link. On `afldb_dev` (28 Dec, 10:05Z,
+`default_transaction_read_only=on`): 54 rows carry a decision, 0 differ, 0 are missing; 5 active special-record decisions, 0 without a row. It was not run on
+production; that is for the owner.
+
+Results (passed / failed / skipped, inner exit; `results/red-round2.txt`, `results/green-round2.txt`). The branch has origin/main `b2f7189a` merged in.
+
+| Run | Revision | Result |
+|---|---|---|
+| New and changed cases, code before this round | code `5f8f2d43`, tests `2d030ba2` | **red**: 1 / 15 / 25, exit 1. First-kick goals was already right |
+| Winner voided after the import wrote its award, definition locks taken out | `2d030ba2` + mutation | **red**: `deadlock detected`, exit 1 |
+| Reload guard state, `draft_picks` taken out | `2d030ba2` + mutation | **red**, exit 1 |
+| `import-link-races` | `03eb9265` | 41 / 0 / 0, exit 0 |
+| `awards-reload-links`, `admin-brownlow`, `first-kick-goal-reload-links` | `03eb9265` | 110, 48, 23 passed, 0 failed, exit 0 |
+| `after-siren`, `special-records-replay-parity`, `special-records-lifecycle` | `03eb9265` | 12 / 0 / 0, 19 / 0 / 0, 15 / 0 / 1, exit 0 |
+| `submission-promotion` | `03eb9265` | 19 passed, 2 expected failures (older than this change), exit 0 |
+| `draftguru-import`, whole file | `03eb9265` | 48 / 1 / 0, exit 1: the new guard-state case read five columns of one name as one. A fault of the test |
+| That case, corrected | `2d030ba2` | 1 / 0 / 48, exit 0. The whole file was not run again |
+| DB-free suite (`npm run test:unit`), all snapshots staged | `6f3d1ab6` | **15497 / 0 / 26, exit 0**; typecheck and lint gate exit 0 |
+
+A first DB-free run at `03eb9265` gave 15496 / 1 / 26, exit 1: a contract test reads the text of the promote result's type. The type was reordered and the
+suite run again. `6f3d1ab6` changes only that type; `2d030ba2` changes only the one test.
+
+What the Brownlow case shows on the old code is that the finalisation does not wait. The lost vote needs a commit between two adjacent statements, which the test
+cannot hold open; that part is by reading.
