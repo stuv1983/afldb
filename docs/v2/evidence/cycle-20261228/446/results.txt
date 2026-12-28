@@ -1,0 +1,73 @@
+## run 1: old = 59b22cdb, new = e6e16fc8 (first correction only)
+n phase how link status downMs windowMs gaps firstNewMs oldCaddyLastMs oldAnswersAfterGap oldAfterFirstNew oldAfterAccepted oldWrites200AfterGap writes200NotInDb writesInDbWithout200 workersNew reforksAnnounced starts caddyWindowMs caddyCodes
+# old/old started; R
+1 old/old kill rollback PASS 7036 10594 2 10637 - 70 0 0 34 0 0 4 4 1 10594 502
+2 old/old kill promote PASS 7010 10530 2 10598 - 70 0 0 34 0 0 4 4 1 35258 502/503
+3 old/old kill rollback PASS 7170 10659 2 10736 - 69 0 0 34 0 0 4 3 1 5694 502
+4 old/old kill promote PASS 7019 10554 2 10605 - 70 0 0 34 0 0 4 4 1 10553 502
+5 old/old kill rollback PASS 7207 10733 2 10788 - 70 0 0 34 0 0 4 4 1 10733 502
+6 old/old systemctl promote PASS 2069 5600 2 5621 - 70 0 0 34 0 0 4 4 1 5600 502
+7 old/old systemctl rollback PASS 1972 5503 3 5558 - 70 0 0 35 0 0 4 3 1 506 502
+8 old/old systemctl promote PASS 2017 5513 3 5567 - 69 0 0 35 0 0 4 4 1 5512 502
+# old/new started; R
+9 old/new kill rollback PASS 5605 5605 1 5658 - 0 0 0 0 0 0 4 0 1 5606 502
+10 old/new kill promote PASS 7259 10736 3 10791 - 69 0 0 35 0 0 4 4 1 10737 502
+11 old/new kill rollback PASS 5601 5601 1 5656 - 0 0 0 0 0 0 4 0 1 5601 502
+12 old/new kill promote PASS 7204 10738 2 10809 - 70 0 0 34 0 0 4 4 1 10738 502
+13 old/new kill rollback PASS 5638 5638 1 5692 - 0 0 0 0 0 0 4 0 1 5639 502
+14 old/new kill promote PASS 7014 10549 2 10602 - 70 0 0 34 0 0 4 4 1 38342 502/503
+# new/new started; R
+15 new/new kill rollback PASS 5704 5704 1 5757 - 0 0 0 0 0 0 4 0 1 5705 502
+16 new/new kill promote PASS 5699 5699 1 5753 - 0 0 0 0 0 0 4 0 1 34766 502/503
+17 new/new kill rollback PASS 5689 5689 1 5742 - 0 0 0 0 0 0 4 0 1 5689 502
+18 new/new kill promote PASS 5639 5639 1 5692 - 0 0 0 0 0 0 4 0 1 35099 502/503
+19 new/new kill rollback PASS 5596 5596 1 5649 - 0 0 0 0 0 0 4 0 1 5596 502
+20 new/new kill promote PASS 5658 5658 1 5711 - 0 0 0 0 0 0 4 0 1 34919 502/503
+21 new/new kill rollback PASS 5649 5649 1 5703 - 0 0 0 0 0 0 4 0 1 5648 502
+22 new/new kill promote PASS 5634 5634 1 5687 - 0 0 0 0 0 0 4 0 1 35146 502/503
+23 new/new kill rollback PASS 5695 5695 1 5748 - 0 0 0 0 0 0 4 0 1 5695 502
+24 new/new kill promote PASS 5596 5596 1 5649 - 0 0 0 0 0 0 4 0 1 34838 502/503
+25 new/new kill rollback PASS 5650 5650 1 5703 - 0 0 0 0 0 0 4 0 1 5649 502
+26 new/new kill promote PASS 5646 5646 1 5699 - 0 0 0 0 0 0 4 0 1 35112 502/503
+27 new/new systemctl rollback PASS 5494 5494 1 5547 - 0 0 0 0 0 0 4 0 1 506 502
+28 new/new systemctl promote PASS 555 555 1 608 - 0 0 0 0 0 0 4 0 1 556 502
+29 new/new systemctl rollback PASS 555 555 1 608 - 0 0 0 0 0 0 4 0 1 555 502
+30 new/new systemctl promote PASS 554 554 1 608 - 0 0 0 0 0 0 4 0 1 554 502
+REHEARSAL rc=0 restarts=30
+
+## run 2: old = 59b22cdb, mid = e6e16fc8, new = b37d3516 (final); four requests per tick through Caddy
+n phase how link status downMs windowMs gaps firstNewMs oldCaddyLastMs oldAnswersAfterGap oldAfterFirstNew oldAfterAccepted oldWrites200AfterGap writes200NotInDb writesInDbWithout200 workersNew reforksAnnounced starts caddyWindowMs caddyCodes
+# old/old started; R
+1 old/old kill rollback PASS 7229 10693 3 10751 5003 68 0 0 34 0 0 4 4 1 10693 502
+2 old/old kill promote PASS 7349 10796 3 10859 5026 68 0 0 35 0 0 4 4 1 10795 502
+3 old/old systemctl rollback PASS 2036 5581 2 5591 4979 70 0 0 34 0 0 4 4 1 5581 502
+4 old/old systemctl promote PASS 2032 5580 2 5594 4984 70 0 0 34 0 0 4 4 1 5580 502
+# mid/mid started; R
+5 mid/mid kill rollback PASS 5674 5674 1 5727 4 0 0 0 0 0 0 4 0 1 34751 502/503
+6 mid/mid kill promote PASS 5574 5574 1 5628 3 0 0 0 0 0 0 4 0 1 5574 502
+7 mid/mid systemctl rollback PASS 608 608 1 626 0 0 0 0 0 0 0 4 0 1 608 502
+8 mid/mid systemctl promote PASS 5529 5529 1 5583 4972 0 0 0 0 0 0 4 0 1 561 502
+# old/new started; R
+9 old/new kill rollback PASS 5619 5619 1 5673 4 0 0 0 0 0 0 4 0 1 5619 502
+10 old/new kill promote PASS 7088 10629 2 10683 5011 70 0 0 34 0 0 4 4 1 39336 502/503
+11 old/new kill rollback PASS 5563 5563 1 5616 2 0 0 0 0 0 0 4 0 1 5563 502
+12 old/new kill promote PASS 7101 10545 3 10599 4967 68 0 0 35 0 0 4 4 1 35237 502/503
+# new/new started; R
+13 new/new kill rollback PASS 5682 5682 1 5736 3 0 0 0 0 0 0 4 0 1 5682 502
+14 new/new kill promote PASS 5670 5670 1 5724 4 0 0 0 0 0 0 4 0 1 34226 502/503
+15 new/new kill rollback PASS 5675 5675 1 5729 4 0 0 0 0 0 0 4 0 1 5675 502
+16 new/new kill promote PASS 5580 5580 1 5634 3 0 0 0 0 0 0 4 0 1 34742 502/503
+17 new/new kill rollback PASS 5667 5667 1 5722 5 0 0 0 0 0 0 4 0 1 5667 502
+18 new/new kill promote PASS 5668 5668 1 5722 3 0 0 0 0 0 0 4 0 1 34399 502/503
+19 new/new kill rollback PASS 5735 5735 1 5789 3 0 0 0 0 0 0 4 0 1 5735 502
+20 new/new kill promote PASS 5671 5671 1 5724 53 0 0 0 0 0 0 4 0 1 34611 502/503
+21 new/new kill rollback PASS 5576 5576 1 5628 3 0 0 0 0 0 0 4 0 1 5575 502
+22 new/new kill promote PASS 5668 5668 1 5721 3 0 0 0 0 0 0 4 0 1 34613 502/503
+23 new/new kill rollback PASS 5726 5726 1 5779 3 0 0 0 0 0 0 4 0 1 5726 502
+24 new/new kill promote PASS 5672 5672 1 5724 3 0 0 0 0 0 0 4 0 1 34479 502/503
+25 new/new systemctl rollback PASS 560 560 1 615 55 0 0 0 0 0 0 4 0 1 509 502
+26 new/new systemctl promote PASS 611 611 1 666 55 0 0 0 0 0 0 4 0 1 560 502
+27 new/new systemctl rollback PASS 560 560 1 614 54 0 0 0 0 0 0 4 0 1 560 502
+28 new/new systemctl promote PASS 608 608 1 661 104 0 0 0 0 0 0 4 0 1 557 502
+REHEARSAL rc=0 restarts=28
+final rc=0
