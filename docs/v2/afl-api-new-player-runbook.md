@@ -28,9 +28,10 @@ Open the player's row and choose **Revoke this link**. This works only until a s
 until the next 05:00 run. After that the page refuses. Check the links you made on the same day.
 
 After a settle has used the link there is one other tool, the attended identity correction (AFLDB-ISSUE-238). It works
-**only when both players came from AFL Tables**. It refuses when either of them was added in AFLDB, and that includes
-every player "Registered from" a draft selection and every player added in the Data Editor. For those players there is
-no tested way back today. Do not try to repair the rows by hand; keep the note, the provider id and the match, and report it.
+**only when both players came from AFL Tables**, and it was refused once the season's Brownlow votes were loaded. It
+refuses when either player was added in AFLDB: every player "Registered from" a draft selection and every player added
+in the Data Editor. For those players there is no tested way back today. Do not try to repair the rows by hand; keep the
+note, the provider id and the match, and report it.
 
 A player registered by mistake is not removed by a revoke. The draft selection stays linked to that player, which is
 normally right: the player is the drafted person, who has not played yet.

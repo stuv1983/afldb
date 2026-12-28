@@ -89,8 +89,12 @@ No id was reused between the two seasons, and no player had two. No published na
 |---|---|---|
 | Registered in AFLDB / from AFL Tables | refused | **refused (O-2)** |
 | From AFL Tables / registered in AFLDB | refused | **refused (O-2)** |
-| Both from AFL Tables, season running (no Brownlow votes) | refused | @@B@@ |
-| Both from AFL Tables, Brownlow votes loaded | refused | refused (BG2) |
+| Both from AFL Tables, season running (no Brownlow votes) | refused | **works**: planned, applied, the row moved to the right player |
+| Both from AFL Tables, Brownlow votes loaded | refused | refused (BG2, SV-2a) |
+
+## Tests
+
+Focused files only, because no application code changed; the full DB-free suite, the integration suites and the browser run were not repeated. Result: @@T@@.
 
 ## Safe reductions, proposed and not built
 
