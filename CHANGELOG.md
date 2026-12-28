@@ -15,6 +15,36 @@ commit.
 
 ## [Unreleased]
 
+### Administrator links and edits made during an import are kept (ISSUE-442, 443, 444) (28 December 2026; PR #182, merge `615c7415`; not on production; on DEV since 28 December 2026)
+
+- A player link, "confirmed unlinked" decision or award correction made while an awards, honours or records import runs is no longer written back. It waits, then is recorded, or refused if the import changed the row. One awards, honours or first-kick-goal import runs at a time.
+- A 22 Under 22 import puts back an administrator's link that an earlier import had undone, and says so. It refuses to delete a decided row unless `--allow-link-loss` is given. A row confirmed as unlinked no longer keeps a linked status.
+- A suppression or correction of an after-the-siren record, or a finalised Brownlow vote, saved while its importer starts is no longer deleted.
+- An edit of a draft pick made during a reviewed DraftGuru reload is no longer lost with the pick: the import refuses. The draft editor, the player editor and the AFL API confirmation no longer deadlock.
+- The promotion runbook says that nobody edits until the corrections have been replayed.
+
+### A restart no longer brings the old release back (ISSUE-446) (28 December 2026; PRs #181 and #184, merges `ee6649f0` and `23d30c7e`; not on production; on DEV since 28 December 2026)
+
+- The server cluster starts no replacement worker while it is stopping, so the old release does not answer again for a few seconds, and a restart is about 5 s shorter. The first restart that installs this still behaves as before.
+- A worker that a signal ends while the site is serving is replaced.
+
+### One-time links behind the proxy (ISSUE-430) (28 December 2026; PR #180, merge `b2f7189a`; configuration, not installed on any host)
+
+- `Referrer-Policy` is only a default in both Caddyfiles, so the stricter value of the invite and sign-in link pages reaches the browser. It takes effect on a host when its configuration is installed.
+- `npm run test:proxy-links` checks the one-time links behind the real proxy configurations.
+
+### Tests cannot raise real alarms or pass without running (ISSUE-445) (28 December 2026; PR #183, merge `f0274daf`; tooling)
+
+- A test run is marked and cannot send mail, run an alarm command, write to the Windows event log or show a notification.
+- Test commands fail when nothing ran. The full DB-free command also refuses a missing prerequisite and fails on a skip that is not declared. The four-design browser command has a floor of passed tests and counts accessibility tests.
+- Command-line tools no longer do nothing, with exit 0, when started through a symlink or junction.
+
+### Backup archive: limits, daily proof and checks on the workstation (ISSUE-352) (28 December 2026; PRs #186, #187 and #190, merges `f319610a`, `3bb32686` and `153df69c`; prepared, **not installed**)
+
+- A dump can no longer exhaust disk, memory or processes of the host during a restore check. Such a stop, or a shortage of the host itself, has its own result code (51) and is not reported as a bad backup.
+- Every archive file is read again and the newest dump restored daily. New encrypted files are proven to decrypt when written. Lost or emptied tables are held back until an attended command accepts them; it prints and keeps the whole list. Proven dumps cannot be displaced by unproven ones.
+- The workstation asks for a decryption check of the new files every third day, with an alarm after seven days, and sends an alarm only when started with `-Operational`. Server and workstation watch each other. There is one installation runbook.
+
 ### New AFL API players need far fewer manual steps (ISSUE-332) (27 December 2026; PR #169, merge `38cc768f`; not on production; on DEV since 27 December 2026)
 
 - A night refused for unresolved players keeps those players' evidence in a separate transaction (batch tool `settle-afl-api.ts:refused-night-evidence`), so they can be linked before the next run. The refusal and the exit status are unchanged.

@@ -13,6 +13,8 @@
 --
 -- Zero everywhere in other_player, other_status and linked_anyway means that nothing needs repair. A count above zero does not say why:
 -- the next import of that family restores the decision, or refuses and names the row.
+-- One case needs nothing: a manual draft pick that was relinked later in the draft editor counts as a difference here, but the newer link is
+-- right and no import changes it.
 \pset footer off
 BEGIN TRANSACTION READ ONLY;
 SET LOCAL statement_timeout = '60s';

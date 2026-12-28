@@ -7,7 +7,7 @@ staged sources. No shared database was written and no real link was decided. No 
 
 Written once, above `LINK_IMPORT_LOCK_KEY` in `tools/migration/common.py`. A writer skips the steps it does not need.
 
-1. Advisory locks: `(717275, 6)` awards, honours and special-record imports (new) or `(717275, 5)` DraftGuru; then `(717275, 1)`
+1. Advisory locks: `(717275, 6)` awards, honours and first-kick-goal imports (new; the after-siren loader does not take it) or `(717275, 5)` DraftGuru; then `(717275, 1)`
    honour teams; then the AFL API identity locks.
 2. The `draft_persons` row.
 3. The target rows, ascending id. An import locks the whole table, because the override replay rewrites rows outside its scope.
@@ -23,7 +23,7 @@ No link-bearing table is locked with `LOCK TABLE`: a page locks a row first and 
 | `reload_keyed()` with `target_table`: All-Australian, club best and fairest, named medals, Rising Star (both tables), Hall of Fame, honour teams, captaincies, Coleman loader, legacy awards | read decisions, then wrote, no lock; definitions written before winners | key 6 and all rows first; decisions read again after the last write |
 | `import_under_22` (its own upsert) | the same, and deleted a decided row whose key left the manifest | same locks and last check; refuses that delete unless `--allow-link-loss`; the stored decision governs whatever the row says (section 9) |
 | `import-first-kick-goal.ts` | the same | same locks and last check |
-| After-siren loader (`after_siren.py load`) | refused to delete a row that holds a correction or suppression, but checked before its transaction | key 6 and all rows, then the check again |
+| After-siren loader (`after_siren.py load`) | refused to delete a row that holds a correction or suppression, but checked before its transaction | all rows of its table first, then the check again; it does not take key 6, so it does not wait for another awards or records import |
 | Brownlow round-vote loader (`import_fitzroy_core.py`) | refused to delete administrator-finalised votes, with no lock between the check and the delete | `(717275, 3)` first, the lock every finalisation takes |
 | Coleman publication (`coleman-award-winners.ts`) | read overrides and decisions, then wrote | the season's rows first |
 | Promoted award files, All-Australian and Rising Star (`datasets.ts`) | never read link decisions: a corrected file replaced the administrator's player, with no race needed | the award's rows first; the decision is kept; another name under a decided key is refused; a file that resolves to another player is reported. No page or tool reaches this code today: `/admin/submissions` refuses promotion as retired |
