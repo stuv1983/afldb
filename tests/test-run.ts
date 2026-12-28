@@ -6,8 +6,8 @@
  *   1. it removes the settings that name a real channel, so a test that forgets its stand-in has nothing to send to. A test that
  *      wants an alarm command sets its own afterwards;
  *   2. it sets AFLDB_TEST_RUN. The programs with a channel of their own, or one given as an argument, refuse while it is set:
- *      src/lib/email/send.ts (except a relay in `.invalid`, which cannot exist), tools/maintenance/archive/afldb_archive.py and
- *      tools/maintenance/archive-workstation/.
+ *      src/lib/email/send.ts (except a relay in `.invalid`, which cannot exist), tools/maintenance/archive/ (afldb_archive.py and the
+ *      watch script) and tools/maintenance/archive-workstation/.
  *
  * In production the mark cannot hide an alarm: nothing under deploy/ sets it (tests/test-run.test.ts), and a refusal counts as a
  * FAILED delivery, with its own exit code and message. docs/testing.md section 14.
