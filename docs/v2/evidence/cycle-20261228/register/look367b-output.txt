@@ -1,0 +1,151 @@
+# Second run, 28 Dec 2026, 28ed8828. Lines of the two logs that carry results; paths shortened.
+
+## look2.log
+== 28ed88288765417330ac1ec68bc7a3dd6143cc83 node v22.23.2 2026-12-28T16:22:20Z
+{"year":2026,"status":"complete"}
+urls 2002 players 2026 669 taken 110 clubs 18
+build exit=0
+-- 1 base: no votes, both recomputes run
+wrong numbers written: season rows 669, career rows 669
+import recompute (rebuild_derived.py) ran
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look2/base done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl base exit=0
+look2/base2 done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl base2 exit=0
+-- 2 planted, NOT accepted, settle recompute
+matches 207 finalised 207 refused 0
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look2/unaccepted-settle done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl unaccepted-settle exit=0
+-- 3 the same, import recompute
+wrong numbers written: season rows 669, career rows 669
+import recompute (rebuild_derived.py) ran
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look2/unaccepted-import done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl unaccepted-import exit=0
+-- 4 control: accepted, no recompute yet
+accepted rows 1
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look2/flip done 2002 of 2002 {"200":1894,"307":1,"308":15,"404":92}
+crawl flip exit=0
+-- 5 control: accepted, the same settle recompute
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":369,"season_status":"complete","all_career_votes":80355,"all_career_medals":113,"career_md5":"5051d0417fdfbbb6221ad343c4efe071","season_md5":"efe300d9167fb8b5734cc874d67d295f"}
+look2/accepted done 2002 of 2002 {"200":1894,"307":1,"308":15,"404":92}
+crawl accepted exit=0
+-- 6 control: accepted, the same import recompute (numbers only)
+wrong numbers written: season rows 669, career rows 669
+import recompute (rebuild_derived.py) ran
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":369,"season_status":"complete","all_career_votes":80355,"all_career_medals":113,"career_md5":"5051d0417fdfbbb6221ad343c4efe071","season_md5":"efe300d9167fb8b5734cc874d67d295f"}
+-- 7 season in progress, no votes
+{"year":2026,"status":"in_progress"}
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look2/ip-base done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl ip-base exit=0
+-- 8 season in progress, planted, NOT accepted
+matches 207 finalised 207 refused 0
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+{"year":2026,"status":"in_progress"}
+look2/ip-unaccepted done 2002 of 2002 {"200":1893,"307":1,"308":15,"404":93}
+crawl ip-unaccepted exit=0
+-- 9 control: in progress, accepted
+accepted rows 1
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":369,"season_status":"complete","all_career_votes":80355,"all_career_medals":113,"career_md5":"5051d0417fdfbbb6221ad343c4efe071","season_md5":"efe300d9167fb8b5734cc874d67d295f"}
+look2/ip-accepted done 2002 of 2002 {"200":1894,"307":1,"308":15,"404":92}
+crawl ip-accepted exit=0
+-- compare
+STATE base: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+STATE base2: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+COMPARE base : base2  same 2001  different 1
+  / 1/1
+  /
+STATE unaccepted-settle: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+COMPARE base : unaccepted-settle  same 2000  different 2
+  / 1/1, /seasons 1/10
+  /
+  /seasons/2025
+STATE unaccepted-import: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+COMPARE base : unaccepted-import  same 2000  different 2
+  / 1/1, /seasons 1/10
+  /
+  /seasons/2025
+STATE flip: 2002 URLs {"200":1894,"307":1,"308":15,"404":92}
+COMPARE base : flip  same 534  different 1468
+  / 1/1, /clubs 1/19, /seasons 2/10, /brownlow 2/4, /clubs/compare 125/126, /sitemap 1/12, /brownlow? 7/24, /matches 207/218, /players/x 668/669, /players/x/matches 439/440, /grid-solver? 8/8, /search? 7/129
+STATE accepted: 2002 URLs {"200":1894,"307":1,"308":15,"404":92}
+COMPARE flip : accepted  same 1189  different 813
+  /players 1/1, / 1/1, /seasons 1/10, /brownlow 1/4, /players/compare 36/49, /records/most-brownlow-votes 8/8, /players? 63/63, /brownlow? 24/24, /players/x 669/669, /grid-solver? 4/8, /search? 5/129
+COMPARE base : accepted  same 404  different 1598
+  /players 1/1, / 1/1, /clubs 1/19, /seasons 1/10, /brownlow 2/4, /players/compare 36/49, /clubs/compare 125/126, /sitemap 1/12, /records/most-brownlow-votes 8/8, /players? 63/63, /brownlow? 24/24, /matches 207/218, /players/x 669/669, /players/x/matches 439/440, /grid-solver? 8/8, /search? 12/129
+STATE ip-base: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+STATE ip-unaccepted: 2002 URLs {"200":1893,"307":1,"308":15,"404":93}
+COMPARE ip-base : ip-unaccepted  same 2001  different 1
+  / 1/1
+  /
+STATE ip-accepted: 2002 URLs {"200":1894,"307":1,"308":15,"404":92}
+COMPARE ip-base : ip-accepted  same 404  different 1598
+  /players 1/1, /clubs 1/19, / 1/1, /seasons 1/10, /brownlow 2/4, /players/compare 36/49, /clubs/compare 125/126, /sitemap 1/12, /records/most-brownlow-votes 8/8, /brownlow? 24/24, /players? 63/63, /matches 207/218, /players/x/matches 439/440, /players/x 669/669, /grid-solver? 8/8, /search? 12/129
+FED-BY-DERIVED: changed by the recompute alone (flip:accepted) 813; of these not changed at all by acceptance before it 131
+  {"/players":1,"/":1,"/brownlow":1,"/seasons":1,"/records/most-brownlow-votes":8,"/players?":63,"/brownlow?":24,"/players/x":669,"/players/compare":36,"/grid-solver?":4,"/search?":5}
+  of those 813, different in base:unaccepted-settle: 2 ["/","/seasons/2025"]
+  of those 813, different in base:unaccepted-import: 2 ["/","/seasons/2025"]
+analyse exit=0
+LOOK367B-DONE 2026-12-28T16:51:34Z
+
+## look3.log
+== 28ed88288765417330ac1ec68bc7a3dd6143cc83 node v22.23.2 2026-12-28T17:00:25Z
+questions 93
+-- base
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look3/base done 93 of 93 {"200":93}
+crawl base exit=0
+-- planted, NOT accepted, settle recompute
+matches 207 finalised 207 refused 0
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look3/unaccepted-settle done 93 of 93 {"200":93}
+crawl unaccepted-settle exit=0
+-- the same, import recompute
+wrong numbers written: season rows 669, career rows 669
+import recompute (rebuild_derived.py) ran
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+look3/unaccepted-import done 93 of 93 {"200":93}
+crawl unaccepted-import exit=0
+-- control: accepted, the same settle recompute
+accepted rows 1
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":0,"season_status":"pending","all_career_votes":79113,"all_career_medals":112,"career_md5":"d47258399ef25d64e3180d0306b6fed4","season_md5":"9de324bb851e7c30832b9a29f8d62c30"}
+wrong numbers written: season rows 669, career rows 669
+settle recompute ran for 669 players
+DERIVED {"wrong_season_rows":0,"wrong_career_rows":0,"season_rows_with_votes":369,"season_status":"complete","all_career_votes":80355,"all_career_medals":113,"career_md5":"5051d0417fdfbbb6221ad343c4efe071","season_md5":"efe300d9167fb8b5734cc874d67d295f"}
+look3/accepted done 93 of 93 {"200":93}
+crawl accepted exit=0
+STATE base: 93 URLs {"200":93}
+STATE unaccepted-settle: 93 URLs {"200":93}
+COMPARE base : unaccepted-settle  same 91  different 2
+  /search? 2/93
+  /search?q=fewest+brownlow+votes+in+a+career
+  /search?q=least+brownlow+votes+in+a+career
+STATE unaccepted-import: 93 URLs {"200":93}
+COMPARE base : unaccepted-import  same 93  different 0
+STATE accepted: 93 URLs {"200":93}
+COMPARE base : accepted  same 41  different 52
+  /search? 52/93
+analyse exit=0
+LOOK367C-DONE 2026-12-28T17:17:13Z
