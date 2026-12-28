@@ -42,6 +42,11 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
     readBy: ['tests/draftguru-acquisition.test.ts', 'tests/draftguru-import.test.ts'],
   },
   {
+    path: 'data/sources/draftguru/annual-html-20260826/parsed/rows.jsonl',
+    provenance: 'the parsed half of the DraftGuru Stage A pages; a copy with raw/ alone fails 6 tests',
+    readBy: ['tests/draftguru-acquisition.test.ts'],
+  },
+  {
     path: 'data/sources/draftguru/person-html-20260826/raw/persons',
     provenance: 'DraftGuru frozen Stage B1 person sample, 247 files incl. sample.json and 120 raw pages (each pinned '
       + 'in issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json)',
