@@ -38,7 +38,7 @@ Production was not contacted. CAND-M `3439bb3f`, `SREV4` `f60ee471`, its manifes
 |---|---|
 | G0, the verifier, the option 4 draft, `SREV4`, CAND-M | **no.** The gate reads one plain file on the workstation and compares its checksum with production's answer. It runs nothing of the archive tool and believes none of its receipts. The nine conditions are word for word those of 27 December |
 | Preparation d | **yes:** 7 days instead of 35, so the check has to be a routine before a sitting is named |
-| Loss after a takeover of streamanator and loss of production | up to about 100 days with only the quarterly test of the server's runbook (about 5 weeks with a monthly test on the workstation); with the new check **about 5 days when it is done when asked, about 9 at the alarm, one more for each day it is skipped**. The server's own tests do not lower this figure; only the check on the workstation does. **It holds only once production's administration key is replaced and gone from streamanator, and only if production was not already changed before** |
+| Loss after a takeover of streamanator and loss of production | **Nothing is installed, so nothing has improved yet:** "until then every copy outside production is in the care of one computer" (OWNER-DECISION section 10, no. 1). The design of 27 December would have given about 5 weeks with a monthly test on the workstation, up to about 100 days with only the quarterly test. **Once installed, with the new check, it would be** about 5 days when the check is done when asked, about 9 at the alarm, one more for each day it is skipped. The server's own tests do not lower this figure; only the check on the workstation does. **These figures would hold only once production's administration key is replaced and gone from streamanator, and only if production was not already changed before** |
 | The text the owner signs, and the Astra packet | **yes:** both name OWNER-DECISION by commit and SHA-256. If that file changes again, take both anew before anyone signs or sends |
 
 ## 3. Every outstanding blocker
@@ -47,7 +47,7 @@ Numbers as on 27 December. X = the first working day after the owner has signed 
 
 | # | Item | Who | Needs | State on 28 Dec |
 |---|---|---|---|---|
-| 1 | **Backup policy** (D-R2, OD-1): wording B of OWNER-DECISION section 9 | owner | the current revision | **open.** Option 4 preferred for engineering only. Wording A (installation only) can be given first; B has no effect without it |
+| 1 | **Backup policy** (D-R2, OD-1): wording B of OWNER-DECISION section 9 | owner | the current revision | **open.** Option 4 preferred for engineering only. Wording A (installation; it accepts risks 5, 6, 8 and 9 for the backups) can be given first; B has no effect without it |
 | 1b | Gate change for option 4: section 2 | coordinator, Astra, then the owner's separate approval to merge | preparation: nothing. Merge: 1 | verifier part written; row scripts not |
 | 2a | Before the installation: the transfer step of the nightly pull bounded **and its running copy replaced** (OWNER-DECISION section 10, no. 7); the five low findings of the archive tool closed | coordinator, then owner | the owner's yes to no. 7 | open |
 | 2 | Archive and workstation copy installed by the runbook, whole dumps opened with the real key, **seven accepted nights** (option 1: the endpoint ready) | owner, two attended sessions | wording A, 2a, 4b | not installed |
@@ -60,12 +60,12 @@ Numbers as on 27 December. X = the first working day after the owner has signed 
 | 8 | OD-7, OD-7a (application-tree pin; DEV evidence for Classic) | owner | nothing | open |
 | 9 | Early read-only reboot check on production (B22) | owner | nothing | prepared, simulated only |
 | 10 | Sitting date and window (OD-2) | owner | a view of 1 to 6 | open |
-| 11a | Script gaps of RUNBOOK §4b, in their own reviewed `SREV4`; one wording fix in §4c goes with it | coordinator | OD-6 answer on whether they can wait | not started. Best made together with 1b: one new `SREV4` instead of two |
+| 11a | Script gaps of RUNBOOK §4b, in their own reviewed `SREV4`; with it one wording fix in §4c and the `/tmp` check of section 4a | coordinator | OD-6 answer on whether they can wait | not started. Best made together with 1b: one new `SREV4` instead of two |
 | 11b | Dated revision: seven literals, the G0 date rule, new pins | coordinator | 10, 11a, 1b | not started |
 | 12 | All harnesses at the dated revision, `d4p4` and `qbs` included | coordinator | 11b | see [REHEARSALS](REHEARSALS.md) for how each runs; measured: about an hour and a half for those two, no special rights |
-| 13 | **Astra's review (C10)**, parts 1 and 2 | Astra, asked by the owner (OD-6) | part 1: nothing | [packet](ASTRA-C10-PACKET.md) and [message](ASTRA-HANDOFF-MESSAGE.md) current, **not sent**. The changes of 28 December were reviewed internally (MERGE-WITH-FIXES, 2 medium and 5 low; corrected) |
+| 13 | **Astra's review (C10)**, parts 1 and 2 | Astra, asked by the owner (OD-6) | part 1: nothing | [packet](ASTRA-C10-PACKET.md) and [message](ASTRA-HANDOFF-MESSAGE.md) current, **not sent**. The changes of 28 December were reviewed internally in two rounds (MERGE-WITH-FIXES, then MERGE with 7 low; corrected) |
 | 14 | Approval file, merge commit, tag move, `main` frozen (OD-15) | owner | 5 to 8, 11 to 13 | open |
-| 15 | Free disk and memory reading the day before (OD-14) | owner | – | open |
+| 15 | The day before: free disk and memory reading (OD-14), **and the `/tmp` check of section 4a** | owner | – | open |
 | 16, 17 | The sitting; row N the next morning; deletion of the plain dumps recorded | owner and Claude | all above | none scheduled |
 | 18 | Afterwards: OD-11-F1 (ISSUE-410 on production), D-R4 records, data steps under their own approvals | coordinator, owner | 17 | open |
 
@@ -92,12 +92,23 @@ and rated the risk low. **Production's own service, with 2 workers, was not rehe
 
 | Choice | Consequence |
 |---|---|
-| **Keep CAND-M** (recommended) | nothing is redone. The restart of the sitting, a rollback from CAND-M and any restart until the next release show the old behaviour: the old build may answer for about 3.5 s in the restart, 5 s on a kept connection. That is no failed deployment and no rollback trigger; an old answer **after** the first new one would be. P5 judges after the restart, by the running process. The correction ships with the next production release, which ISSUE-332 and ISSUE-384 need anyway |
+| **Keep CAND-M** (recommended) | nothing is redone. The restart of the sitting, a rollback from CAND-M and any restart until the next release show the old behaviour: the old build may answer for about 3.5 s in the restart, 5 s on a kept connection. That is no failed deployment and no rollback trigger; an old answer **after** the first new one would be. P5 judges after the restart, by the running process. Caddy may go on answering 503 for up to about 40 s after a restart (17 of 58 in the rehearsal). The correction ships with the next production release, which ISSUE-332 and ISSUE-384 need anyway |
 | New candidate from today's `main` | the correction and 92 more merges; migration 120 ships as well. All candidate pins (`SUP_NEW` in three row scripts, `rehearse-d4.sh` and PINS among them), a new `SREV4`, every harness, the internal review of the whole difference and Astra's part 1 start again |
 | New candidate: CAND-M with only the restart correction | a small difference, but a build that no host has served, a new branch beside `main`, and the same pins, harnesses and reviews again |
 
 **Not in CAND-M either: the start check of PR #183.** CAND-M's `deploy/release.mjs` does nothing and exits 0 when it is started through a path that contains a symbolic link (tried on the DEV host, 28 December). `r1-p5-accept.sh` and `r1-rollback.sh` start it from a private directory under `/tmp`. If `/tmp` or `TMPDIR` were a link on
-production, P5 would print `PASS 1` without a check. Its check 2 repeats the same status in a form that works, and the rollback reads the links itself, so nothing false would be accepted. **Low.** Before the sitting: `readlink -f /tmp` must print `/tmp`, and `TMPDIR` must be empty, in the day-before reading (row 15).
+production:
+
+* **A rollback would not happen.** Its `verify` and `rollback` steps would do nothing and exit 0; the script then sees that the links have not moved and stops. The new release would go on serving, and the owner would meet this in an emergency.
+* P5 would print `PASS 1` without a check. Its check 2 repeats the same status in a form that works.
+
+So nothing false would be accepted, but the way back would be blocked. A linked `/tmp` is unusual, but production's has not been read. **The owner checks it the day before (row 15), and again before row 5 on the day,** signed in to production as `arm` in the same way as the rows are run:
+
+```bash
+readlink -f /tmp; echo "TMPDIR=${TMPDIR:-none}"      # READ-ONLY. Go on only if it prints exactly /tmp and TMPDIR=none
+```
+
+Anything else: no sitting until it is understood. The RUNBOOK does not have this check yet; it goes in with row 11a.
 
 ## 5. Timeline: ranges, not dates
 
@@ -107,17 +118,18 @@ production, P5 would print `PASS 1` without a check. Its check 2 repeats the sam
 |---|---|---|
 | A. Row scripts for option 4 and the §4b gaps, one new `SREV4`, internal review | nothing; can start now | 3 to 6, before X |
 | B. Astra part 1 | the owner sends it; can start now | unknown; 3 assumed at best, 8 with a round of findings, before X |
-| C. From X: key replacement, two installation sessions, seven accepted nights, then Phases 0 to 4 and a new dump | wordings A and B, 2a done, the owner's presence | 8 to 13 |
+| C. From X: key replacement, two installation sessions, seven accepted nights, then Phases 0 to 4 and a new dump | wordings A and B, 2a done, the owner's presence | 10 to 13 |
 | D. Dated revision, all harnesses, internal review | A, C, a chosen date | 1 to 3 |
 | E. Astra part 2 | D | 3 to 8 |
 | F. Approval, freeze, then the sitting; row N the next morning | E | 1 to 3 |
 
-**From X to the sitting: about 13 to 27 working days** (this morning's figure, 8 to 20, did not contain the seven nights), if A, B and 2a are finished before X. If they are not, add what is left of them. For a signature that takes effect on Monday 4 January, that is **from about 20 January to about 9 February 2027**. Each week without a signature moves both ends by a week.
+**From X to the sitting: about 15 to 27 working days**, if A, B and 2a are finished before X. If they are not, add what is left of them. The lower end of block C: key on day 1 (the replaced key must first survive a nightly pull), server on day 2, workstation on day 3, the seven nights end on day 8, Phases 0 to 3 on day 9, the new dump and Phase 4 on day 10.
+(The document of 27 December and the first version of this one did not count the seven nights.) For a signature that takes effect on Monday 4 January, that is **from about 22 January to about 10 February 2027**; 26 January is a holiday. Each week without a signature moves both ends by a week.
 
 What this rests on: Astra answers within the assumed time; the root console works the first time; the seven nights are not set back to zero by a failure; no reboot of production falls in the window. Option 1 with a ready computer takes about as long. Options 2 and 3 are not faster.
 
 **Two later limits make a long delay costly:**
-* ISSUE-332 and ISSUE-384 need **another** production release, after CAND-M, before 17 March 2027. Under option 4 each sitting needs its own policy file, and the class ends on 30 June 2027.
+* ISSUE-332 and ISSUE-384 need **another** production release, after CAND-M, before Round 1 on 17 March 2027. That is the date that counts; ISSUE-350 is closed and sets no limit (2027 is open on production since 21 December). Under option 4 each sitting needs its own policy file, and the class ends on 30 June 2027.
 * So if no policy is signed by about the middle of January, two sittings before 17 March become doubtful. **Then the choice of CAND-M itself should be put to the owner again.** Today the recommendation stays: keep CAND-M.
 
 ## 6. Owner decisions, most urgent first
@@ -125,7 +137,7 @@ What this rests on: Astra answers within the assumed time; the root console work
 | Decision | Options | Recommendation | If deferred |
 |---|---|---|---|
 | **Replace production's administration key** (OWNER-DECISION section 10, no. 6) | now; or later | now. It needs no policy and costs nothing | no figure for a takeover holds, and the installation waits |
-| **OD-1 with D-R2:** the policy | options 1 to 4 | first answer whether a spare, separate computer exists: option 1 gives up nothing. Otherwise option 4: wording A, later wording B, both from OWNER-DECISION at its current commit. A installs only and changes no gate; B also accepts the ten risks | no sitting is possible; both ends of the range move |
+| **OD-1 with D-R2:** the policy | options 1 to 4 | first answer whether a spare, separate computer exists: option 1 gives up nothing. Otherwise option 4: wording A, later wording B, both from OWNER-DECISION at its current commit. **A changes no gate, but it does accept four risks for the backups:** 5 (every copy of the recovery key or its passphrase lost: the encrypted copies are useless), 6 (personal data in three more places, on a release day unencrypted on the workstation for up to 3 days), 8 (the recovery key is used often on the workstation) and 9 (the check opens files from streamanator with administrator rights). It also states that 3, 4, 7 and 10 remain and are known. B accepts all ten, for the gate | no sitting is possible; both ends of the range move |
 | **OD-6:** send Astra part 1 | now; or everything later | after this branch is merged with a merge commit, and while OWNER-DECISION still has the SHA-256 that the packet names | findings arrive late, when they cost most |
 | **OD-3, OD-4:** production Phases 0 to 4 | name days; or not | try the root console and the reboot check first; neither needs a policy | C cannot start |
 | **OD-12:** migration 119 | accept with a required revoke; or decline and replace the candidate | accept | no approval, tag or sitting |

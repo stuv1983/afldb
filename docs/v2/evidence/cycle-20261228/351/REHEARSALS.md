@@ -3,7 +3,7 @@
 Disposable data, no contact with production. **Tested commit T: `e7de7cfd397b89ee3a280f394fd4df4841ef77e4`.** Release scripts: `SREV4` `f60ee471`, unchanged. Containers as on 27 December ([what they may do](../../cycle-20261227/351/REHEARSALS.md), section 1): no `--privileged`, no added
 capability, no device, no docker socket, no network. The drivers are last cycle's, with this cycle's names and queue ([run.py](rehearsals/run.py)); every line that differs from the committed harness is in the `-derived.diff` files.
 
-**About `a484ce82` in the evidence files.** The `d4p4` runs and the reproduction were made at that commit. It was only ever local: it held a private address, so the work was published again in new commits. Nothing tested was lost: `d4p4` takes only its own harness, the packet's scripts and pinned
+**About `a484ce82` in the evidence files.** The `d4p4` runs, the first `qbs` run and the reproduction were made at that commit. It was only ever local and cannot be fetched: it held a private address, so the work was published again in new commits. Nothing tested was lost: `d4p4` takes only its own harness, the packet's scripts and pinned
 older commits, and those are the same bytes at T (`d4p4-scen.sh` is blob `cfdd0a1b46f73aa78401b5e74ebc8f875e3d8a72` in both). `main` at the time was `59b22cdb`; only the stand-in for "the reviewed `main`" in the test repository would differ. In the two check listings the account's group list was removed from line 2.
 
 ## 1. Why `d4p4` gave 21 of 22 on 26 December
