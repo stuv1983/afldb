@@ -251,8 +251,11 @@ async function main(): Promise<number> {
           try {
             await tab.goto(base + pages[page].path(token), { waitUntil: 'load' });
             await tab.goto(`${base}/beta`, { waitUntil: 'load' });
+            // goBack() can return before the page's response is reported, so wait for that: none in 10 s is a failure.
             await tab.goBack({ waitUntil: 'load' });
-            const seen = documents.filter((d) => d.url.includes(token));
+            const loads = () => documents.filter((d) => d.url.includes(token));
+            for (let i = 0; i < 40 && loads().length < 2; i += 1) await pause(250);
+            const seen = loads();
             return [tab.url().includes(token) && seen.length === 2 && !seen.some((d) => d.cached), `${seen.length} loads, ${seen.filter((d) => d.cached).length} from a cache`];
           } finally { await context.close(); }
         });
@@ -341,20 +344,27 @@ async function main(): Promise<number> {
         const text = rows.map((x) => x.row).join('\n');
         return [r.status === 204 && text.includes(navigationId) && text.includes('REDACTED') && linesHolding(text, secrets).length === 0, `${r.status}, ${rows.length} rows, ${linesHolding(text, secrets).length} with a token`];
       });
-      await check('search log | holds no token', async () => {
-        const rows = await sql<{ row: string }[]>`SELECT to_jsonb(l)::text AS row FROM nl_search_log l`;
-        const hits = linesHolding(rows.map((x) => x.row).join('\n'), secrets).length;
-        return [hits === 0, `${rows.length} rows, ${hits} with a token`];
+      await check('search log | holds what was typed, no token from the address', async () => {
+        const marker = `zq${randomBytes(6).toString('hex')}`, { context, tab } = await open(true);
+        try {
+          await tab.goto(base + pages['sign-in'].path(await signIn()), { waitUntil: 'load' });
+          await Promise.all([tab.waitForURL(`${base}/`), tab.click('form button[type=submit]')]);
+          await tab.goto(`${base}/search?q=${marker}+most+goals&token=${newToken()}`, { waitUntil: 'load' });
+          await tab.waitForTimeout(1500);
+        } finally { await context.close(); }
+        const rows = await sql<{ row: string }[]>`SELECT to_jsonb(l)::text AS row FROM nl_search_log l`, text = rows.map((x) => x.row).join('\n');
+        const hits = linesHolding(text, secrets).length;
+        return [text.includes(marker) && hits === 0, `${rows.length} rows, this search ${text.includes(marker) ? 'logged' : 'NOT LOGGED'}, ${hits} with a token`];
       });
 
       if (file) {
-        await check('proxy | its own 404 carries the default policy', async () => {
+        await check('proxy | an address with a doubled slash gets the default policy', async () => {
           // fetch() would clean the doubled slash, which is what the proxy refuses.
           const { request } = await import('node:http');
           const r = await new Promise<{ status?: number; policy?: string }>((done, no) => {
             request({ host: '127.0.0.1', port: proxy, path: '//zq' }, (m) => { m.resume(); done({ status: m.statusCode, policy: String(m.headers['referrer-policy']) }); }).on('error', no).end();
           });
-          // DEV's live file has no path rules: there the application answers, with the same policy.
+          // The proxy's own 404. DEV's live file has no path rules: there the application redirects.
           return [[404, 307, 308].includes(r.status ?? 0) && r.policy === DEFAULT_POLICY, `${r.status}, ${r.policy}`];
         });
       }
