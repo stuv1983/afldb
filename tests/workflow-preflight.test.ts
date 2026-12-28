@@ -507,6 +507,13 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     }
   });
 
+  it('accepts --db-free in test mode only, and never together with an expected base (AFLDB-ISSUE-445)', () => {
+    expect(parsePreflightArgs(['--mode', 'test', '--db-free']).dbFree).toBe(true);
+    for (const args of [['--mode', 'deploy', '--db-free'], ['--mode', 'test', '--db-free', '--expect-base', 'seeded']]) {
+      expect(() => parsePreflightArgs(args), args.join(' ')).toThrow(/--db-free is only valid/);
+    }
+  });
+
   it('the real test preflight is BLOCKED on an unsupported major before anything else is probed (AFLDB-ISSUE-414)', () => {
     // Runs on every major and asserts what THIS runtime must report: on Node 22 the Node line passes; on any other
     // major it is the first line and a blocker, and the opt-in turns it into a labelled warning. The rest of the

@@ -328,6 +328,7 @@ function usage(): void {
   --expect-role NAME                               optional exact PostgreSQL role
   --ssh-host HOST                                  require a read-only BatchMode SSH probe
   --expect-base seeded|schema-only|tier-p|any      --mode test only: integration base tier (default any); tier-p = seeded + overlay
+  --db-free                                        --mode test only: skip the database checks (npm run test:unit)
   --allow-unsupported-node                         --mode test only: a Node major other than 22 is a WARN, not a
                                                    blocker (non-authoritative quick feedback; AFLDB-ISSUE-414)
 
