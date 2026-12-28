@@ -2151,7 +2151,7 @@ describe.skipIf(!canRun)(
           SELECT k.draft_year::int AS "draftYear", k.draft_kind AS "draftKind", k.draft_type AS "draftType", c.slug AS club
             FROM draft_picks k JOIN clubs c ON c.id = k.club_id WHERE k.id = ${person.pickId}`;
         const fields = { draftYear: event.draftYear, draftKind: event.draftKind, draftType: event.draftType,
-          clubSlug: event.club, pickNumber: null, adminUserId: adminId, note: NOTE, confirmed: true };
+          clubSlug: event.club, pickNumber: null, pickNote: MANUAL, adminUserId: adminId, note: NOTE, confirmed: true };
         const made = await createManualPick({ ...fields, playerId: players[0].id, detail: MANUAL });
         if (!made.ok) throw new Error(JSON.stringify(made));
         return { id: made.pickId, fields };
