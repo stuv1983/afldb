@@ -1206,12 +1206,11 @@ class Retention(Case):
         self.prove(decrypted, kind='decrypt')
         for day in range(40):
             self.clock += 86400
-            newest = self.source(f'{dt.date(2027, 1, 20) + dt.timedelta(days=day):%Y%m%d}-022500')
+            self.source(f'{dt.date(2027, 1, 20) + dt.timedelta(days=day):%Y%m%d}-022500')
             self.go(0, 'run')
         self.assertEqual(self.names('dumps')[:2], [restored, decrypted])
         self.assertEqual(len(self.names('dumps')), 5)
-        with open(f'{self.root}/restores/restore-{newest}.json', 'w', encoding='ascii') as f:  # a proof of other bytes, and half a record
-            json.dump({'format': 'afldb-archive-restore/1', 'name': newest, 'source_sha256': '0' * 64}, f)
+        self.prove(*self.names('dumps')[-3:], source_sha256='0' * 64)  # proofs of other bytes, and half a record
         with open(f'{self.root}/restores/x.json', 'w', encoding='ascii') as f:
             f.write('{')
         self.go(0, 'run')
