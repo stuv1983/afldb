@@ -13,7 +13,7 @@
 | **429** Cross-round fixture links | Med | Rules on `main` and DEV match the owner's decision | A production release with #142, #145, #149, #151, #156, #157, #174 | Owner; production | Before the first 2027 fixture settle there |
 | **432** Withdrawn or replaced fixture | Med | Local branch only (a migration numbered 121); deferred | Merge, renumber if needed, rehearse, release | Owner, then a stream | After the CAND-M release |
 | **332, 351, 352, 430, 442** | Med | Stream | Stream | Stream | Stream |
-| **362** Auth and log hygiene | Low | Prevention merged; the hooks are not installed in the owner's clone | `npm run hooks:install` and the Git and GitHub e-mail settings (`docs/development/WORKFLOW.md`, Commit identity); then D-362-4, D-362-5, evidence tiers B4 and B5; R5 disposal review | Owner | Hooks and settings: today. R5: not before 7 Jan 2027 |
+| **362** Auth and log hygiene | Low | Prevention merged; the hooks are not installed in the owner's clone | `npm run hooks:install` and the Git and GitHub e-mail settings (`docs/development/WORKFLOW.md`, Commit identity); then D-362-4, D-362-5, evidence tiers B4 and B5; the R5 disposal (approved 8 Dec 2026), then its record | Owner; production | Hooks and settings: today. R5: not before 7 Jan 2027 |
 | **383** Bears best-and-fairest label | Low | In CAND-M. The importer changed on `main` (439, 442); its suites pass (below) | The production step, reload and page check | Owner; production | After the CAND-M release (OD-9) |
 | **384** First-kick-goal round link | Low | On `main` and DEV, not in CAND-M; the file is still the one rehearsed (`32af160b`) | A production release that contains `94a16c48`, live before the date, then the reload (OD-9) | Owner; production | 17 Mar 2027 |
 | **405** Site-design activation | Low | Classic live, three designs ready | A1 per design; for Club Archive, first settle the computed light-mode contrast | Owner | None |
@@ -36,7 +36,7 @@
 | Any day | 362 | `npm run hooks:install`; the Git and GitHub e-mail settings |
 | Any day, outside 02:30 to 07:30 Melbourne time | 428 | The attended installation |
 | Any day | 419 | The two answers, then the first use on DEV |
-| From 7 Jan 2027 | 362 | Review of the R5 log disposal; disposal itself needs its own approval |
+| From 7 Jan 2027 | 362 | The R5 log disposal, at the first attended sitting on or after that date. The owner approved it on 8 Dec 2026 (option 1): only the retained pre-fix log directory, no encrypted archive. No further decision is needed. The owner runs the listing and checksum check, then the removal, by the first paragraph of the ISSUE-362 entry in `issues.md`, and records the date |
 | Before the first promotion | 436, 426, 419 | Option A, B or C; the production count and export; migration 120 on production before any decision there |
 | Before 17 Mar 2027 | 384 | A production release with `94a16c48`, then the reload |
 | Before the first 2027 fixture settle on production | 429 | A production release with the seven PRs named above |
