@@ -1,10 +1,10 @@
 # Installing the backup archive: one runbook over both computers (AFLDB-ISSUE-352)
 
 **Status: prepared, NOT installed, NOT accepted.** It installs only what the owner has decided to install. D-R2, OD-1 and G0 stay open, whatever this runbook ends with.
-The present backups (production's own dumps and the 03:10 pull) stay in force and are not changed by any step.
+The present backups (production's own dumps and the 03:10 pull) stay in force, and no step of this runbook changes them. One change to the pull is made **before** it, with an approval of its own ("Before step 0").
 
 This file gives the order, who must be there, what must be true before going on, and the way back. **The commands stand in one place only:**
-**[S n]** is section n of `backup-archive.md` (server), **[W n]** section n of `backup-archive-workstation.md` (workstation). Only the key test and the working copy of step 3, the restore of step 7, the key replacement before step 7, step 14 and the nightly check have commands of their own, here.
+**[S n]** is section n of `backup-archive.md` (server), **[W n]** section n of `backup-archive-workstation.md` (workstation). Only the change before step 0, the checks of step 0, the key test and the working copy of step 3, the restore of step 7, the key replacement before step 7, step 14 and the nightly check have commands of their own, here.
 
 **Marks.** OWNER: the owner sits there and decides. SUDO: root on the server. ADMIN: an administrator PowerShell on the workstation. AUTO: runs by itself afterwards.
 
@@ -31,17 +31,51 @@ Write on paper or in a private file: the commit, date, both UUIDs, the key finge
 
 | # | Step | Mark | Go on only if | Way back |
 |---|---|---|---|---|
-| 0 | The owner has sent the installation wording of the decision document. Both computers have the same reviewed commit. No production release and no change of production (one of its Phases) within two days ([S 2], precondition); reading checksums and replacing the key are allowed. **The two open items of the decision document are closed:** check below | OWNER | all four; an open item is no "later" | - |
+| 0 | The owner has sent the installation wording of the decision document. Both computers have the commit of that wording. No production release and no change of production (one of its Phases) within two days ([S 2], precondition); reading checksums and replacing the key are allowed. **The two open items of the decision document are closed:** check below | OWNER | all four; an open item is no "later" | - |
 | 1 | Check the server: [S 2], with the snapshot of what must stay the same | OWNER, SUDO (reads only) | both disks are the right ones, the USB SSD has over 60 GB free, the household job does not touch the new directory | nothing was changed |
 | 2 | Check the workstation: [W 2] | OWNER | internal NTFS disk, over 100 GB free, the programs of PostgreSQL 16 are there (they usually are not: [W 2] says how, without a service), nothing on the server can reach this computer | nothing was changed |
 | 3 | Make the recovery key: [S 3], and note `encryption_key_id` ([W 4], step 3). Store the two emergency copies. **Open a test message with each of them now, make the working copy, then delete the key from the ordinary keyring**: below | OWNER, ADMIN | both copies and the working copy open it, with the passphrase as you wrote it down; the daily account cannot read the working copy; no secret key is listed any more | delete the key, its copies and the closed folder and start again; nothing is encrypted to it yet |
 
-**The open items of step 0.** `issues.md`, entry AFLDB-ISSUE-352, must say for each of the two, *bound the transfer step* and *the five low findings of the archive tool*: closed, reviewed, and the commit.
-For these commits, and for the one that brought the comparison of every table (`f319610a`), in the checkout that will be installed:
+**Before step 0: the change of the transfer step.** The nightly pull does not run from the checkout: streamanator has its own copy of `tools/maintenance/offhost-pull.sh`. So a merged change protects nothing until that copy is replaced.
+This is the only change to the present backups. It needs the owner's own approval (decision document, section 10, no. 7), then the owner does it, attended, by day and never around 03:10. Take the commit from the record in `issues.md`. The commands work for any reviewed commit:
 
 ```bash
-# READ-ONLY. Must print "included" three times. No commit in the entry, or one "included" less: stop
-for c in f319610a <commit of the first> <commit of the second>; do git merge-base --is-ancestor "$c" HEAD && echo included; done
+# READ-ONLY, on streamanator, in the reviewed checkout, as the owner of the running file
+R=$(readlink -f '<running file of the pull, from your notes>'); C=<commit in the record>; F=tools/maintenance/offhost-pull.sh
+ls -l "$R"; sha256sum "$R"                                    # write both down
+git show "$C:$F" | diff "$R" -                                # what will change. The running copy may differ from every version here:
+                                                              # a line that only it has, and that the record does not explain: stop
+```
+
+```bash
+# CHANGE OF THE PRESENT BACKUP, same window
+[ -e "$R.before" ] || cp -p "$R" "$R.before"; cmp "$R" "$R.before" && git show "$C:$F" > "$R.new" && bash -n "$R.new" &&
+  chown --reference="$R.before" "$R.new" && chmod --reference="$R.before" "$R.new" && mv "$R.new" "$R" && echo replaced
+stat -c '%U:%G %a' "$R" "$R.before"                           # two equal lines
+git show "$C:$F" | sha256sum; sha256sum < "$R"                # two equal sums
+<command of the daily job, from your notes>; echo "exit $?"   # one attended run: 0, and its log names no error
+```
+
+The next morning a new dump must have arrived, checked as always. Then write into `issues.md`: installed on streamanator on (date). **Way back,** at any time; the item is then open again and step 0 does not pass:
+
+```bash
+cp -p "$R.before" "$R.new" && mv "$R.new" "$R"; sha256sum "$R"    # the sum you wrote down first
+```
+
+**The open items of step 0.** `issues.md`, entry AFLDB-ISSUE-352, must say for *bound the transfer step*: closed, reviewed, the commit, **and installed on streamanator on (date)**; and for *the five low findings of the archive tool* (listed in the decision document, section 1): closed, reviewed, the commit.
+On **both** computers, in the checkout that will be installed:
+
+```bash
+# READ-ONLY. "right commit", then "included" three times (the first is the comparison of every table). Anything less: stop
+[ "$(git rev-parse HEAD)" = '<full commit of wording A>' ] && [ -z "$(git status --porcelain)" ] && echo right commit
+for c in f319610a <commit of the transfer step> <commit of the five findings>; do git merge-base --is-ancestor "$c" HEAD && echo included; done
+```
+
+On streamanator also, because the checkout says nothing about the copy that runs:
+
+```bash
+# READ-ONLY. Must print "the reviewed file is running". STOP: do the block above first
+[ "$(git show <commit of the transfer step>:tools/maintenance/offhost-pull.sh | sha256sum)" = "$(sha256sum < '<running file of the pull>')" ] && echo the reviewed file is running || echo STOP
 ```
 
 **The key test of step 3.** Make the test message in the Git Bash where the key was made:
@@ -100,7 +134,7 @@ rm -f test.asc archive-SECRET-key.asc
 **Before step 7: production's administration key.** Best done first of all, before step 0: it needs nothing from here. The key test of step 7 and every later check compare with production. As long as a key that can change production works
 on streamanator, a bad dump could have a matching checksum, and **none of the times of loss in the decision document holds.** The owner, in the owner's own session, on the workstation:
 
-1. Find out what uses the old key, and write down its fingerprint (`ssh-keygen -lf <its file>`). Make a new one, protected by a passphrase, that never touches streamanator; add it on production; log in with it in a **second** window. Try the old key now, with the second block of no. 4: it must say `Server accepts key`, which shows that the test works.
+1. Find out what uses the old key. Run the first block of no. 4 once now and write down the old key's fingerprint from it; do not ask `ssh-keygen` about the file directly, a wrong `.pub` beside it would answer. Make a new one, protected by a passphrase, that never touches streamanator; add it on production; log in with it in a **second** window. Try the old key now, with the second block of no. 4: it must say `Server accepts key`, which shows that the test works.
 2. Take the old key out of every file on production that the list below shows. Removing its file from streamanator is not enough: copies may exist, a refused key is worthless everywhere. **Leave its file there until no. 5:** the proof needs it.
 3. **Two keys of streamanator stay. Delete neither:** the one of the nightly pull, and the one of the hourly settle check. Without the second nobody hears of a failed settle. List what may log in:
 
@@ -146,6 +180,7 @@ END
 ```
 
    "is not a key file": look at it. A text or script that only has these words is harmless; an old format under a passphrase hides its fingerprint: whoever knows the passphrase gets it with `ssh-keygen -yf <key file> | ssh-keygen -lf -`; until then the key counts as unknown: stop.
+   An old format that others may read gives the same message, even without a passphrase: make a copy that only root can read (`sudo install -m 0600 <key file> /root/key-copy`), take the fingerprint from it (`sudo ssh-keygen -lf /root/key-copy`), and remove the copy.
 
    **In addition, try the old key: once before no. 2, once now,** at each account where it was allowed. With `sudo`, because a file that cannot be read looks like a refused key:
 
@@ -158,7 +193,7 @@ sudo ssh -v -F /dev/null -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o Batch
    | Answer | Means |
    |---|---|
    | `Server accepts key`, also beside `Permission denied` | the key **is allowed**; the second line only says that it has a passphrase. Right before no. 2, wrong now |
-   | only `Permission denied` | refused, **if the same command said `Server accepts key` before no. 2**. Otherwise it proves nothing: a file that cannot be read, or an old format under a passphrase, answers the same |
+   | only `Permission denied` | refused, **if the same command said `Server accepts key` before no. 2**. Otherwise it proves nothing: a file that cannot be read, an old format under a passphrase, or a wrong `.pub` beside it answers the same |
    | nothing, or `Host key verification failed` | production was not reached: proves nothing |
 
    The two keys that stay, each at its account, by the same command without `-v` and without the `grep` line, then `echo "exit $?"`:

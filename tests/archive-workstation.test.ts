@@ -195,6 +195,9 @@ describe('the installation runbook over both computers (AFLDB-ISSUE-352)', () =>
       expect(named.length).toBeGreaterThan(5);
       for (const n of named) expect([...sections(read(name))], `[${mark} ${n}]`).toContain(n);
     }
+    // The pull runs from a copy outside the checkout: step 0 must compare that file, not only look for the commit.
+    const before = install.slice(install.indexOf('**The open items of step 0.**'), install.indexOf('**The key test of step 3.**'));
+    for (const text of ['installed on streamanator on', 'git merge-base --is-ancestor', 'the reviewed file is running']) expect(before).toContain(text);
     const steps = [...install.matchAll(/^\| (\d+) \|(.*)\|$/gm)];
     expect(steps.map((m) => Number(m[1]))).toEqual(Array.from({ length: 15 }, (_, i) => i));
     for (const [, n, rest] of steps) {

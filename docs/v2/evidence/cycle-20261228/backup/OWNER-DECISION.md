@@ -56,8 +56,13 @@ is deleted on the day row N passes, at the latest on day D + 3, or on the day th
 
 **Open items that must be closed before installation** (preconditions in the runbook, step 0):
 
-- bound the transfer step: the owner's decision;
-- the five low findings of the last review of the archive tool: corrected, reviewed and merged.
+- bound the transfer step: the owner's decision (section 10, no. 7). Merged is not enough: the nightly pull runs from a copy of its own on streamanator, so the change must also be **installed there** (runbook, "Before step 0");
+- the five low findings of the last review of the archive tool: corrected, reviewed and merged. The record is `issues.md`, AFLDB-ISSUE-352. They are:
+  1. some shortages of the machine itself (processes, a very slow start) are reported as a bad backup instead of code 51; never as a pass;
+  2. one row deleted on purpose in a table of under 50 rows gives code 52 until you accept it, and the runbook does not name this case;
+  3. the command that accepts a change does not print or store the whole list of what it accepts;
+  4. the server's runbook does not say that a sandbox that is too weak would not be noticed, and has no attended check for it;
+  5. a test program that is killed by force leaves its database and its folder in memory behind (tests only).
 
 The limits of the server's check and the comparison of every table were reviewed in two rounds and merged on 29 December 2026. **Nothing of it has run as root under systemd yet;** the attended first run does that (runbook, step 6).
 
@@ -103,6 +108,7 @@ proposed for change: production's half of G0, the refusal of streamanator, the R
 | When | What | If skipped |
 |---|---|---|
 | best before everything, at the latest before step 7 | replace production's administration key, take it from streamanator, check it, and look at production's accounts, keys and timers (runbook, "Before step 7") | **no figure for a takeover holds** |
+| before the installation, only after a yes to no. 7 of section 10 | replace the running copy of the pull on streamanator, attended, and write the date into `issues.md` (runbook, "Before step 0") | the installation waits |
 | installation | be present at the steps marked OWNER (runbook, steps 0 to 14); keep the recovery key safe from step 6 on | - |
 | every 3 days, as the aim | the decryption check, a few minutes, with checksums read on production personally, directly from the workstation | alarm after 7 days; risk 4 grows by a day each day |
 | at least every 3 days | the workstation switched on for half an hour after midday | alarm, and a mail after 4 days |
@@ -164,6 +170,6 @@ git show <that commit>:docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md 
 | 4 | A dump in which any table that had rows is empty or missing, or lost more than 2 % of them (any row, below 50 rows), or with 20 % fewer bytes, needs one attended command before it counts. Also after a change you made on purpose; the command accepts everything in that dump. Right? | yes | none |
 | 5 | Later: let **production** sign each dump's checksum and encrypt it itself? The workstation could then check every file alone and daily, without the recovery key, and streamanator could only withhold files: risk 4 becomes about 4 days without any routine, and risks 7 and 8 nearly vanish | prepare after Phases 0 to 4; it changes production's backup and is not part of this decision | risk 4 depends on the owner's routine |
 | 6 | Replace production's administration key and take it from streamanator, after checking what uses it? (asked on 27 December already) | yes, before anything else here; it costs nothing | no figure for a takeover holds |
-| 7 | Bound the transfer step? The change is prepared; it touches the existing backup process | yes, before the installation | the installation waits |
+| 7 | Bound the transfer step? The change is prepared; it touches the existing backup process. **"Yes" also approves replacing the running copy on streamanator,** with you present, after the change is reviewed and merged; the old copy is kept (runbook, "Before step 0"). Wording A does not contain this approval | yes, before the installation | the installation waits |
 
 **Status: NOT ACCEPTED. Awaiting the owner.**
