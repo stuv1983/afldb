@@ -1469,6 +1469,12 @@ describe('AFLDB-ISSUE-167 source contract — two adapters, one authority', () =
     // Refused BEFORE any write, the batch row included.
     expect(pyAfterSiren.indexOf('refuse_protected_retirements(pg, source_id'))
       .toBeLessThan(pyAfterSiren.indexOf('with import_batch(pg, SOURCE_KEY'));
+    // And asked again with the rows locked, before the first write of the load (AFLDB-ISSUE-442).
+    const locked = pyAfterSiren.indexOf('lock_link_targets(pg, TARGET_TABLE)');
+    expect(locked).toBeGreaterThan(pyAfterSiren.indexOf('with import_batch(pg, SOURCE_KEY'));
+    const again = pyAfterSiren.indexOf('refuse_protected_retirements(pg, source_id', locked);
+    expect(again).toBeGreaterThan(locked);
+    expect(again).toBeLessThan(pyAfterSiren.indexOf('cur.executemany(statement, values)'));
     // And the replay runs INSIDE the load transaction, before the commit.
     const replayAt = pyAfterSiren.indexOf('replay_admin_overrides(pg, TARGET_TABLE)');
     expect(replayAt).toBeGreaterThan(pyAfterSiren.indexOf('with import_batch(pg, SOURCE_KEY'));

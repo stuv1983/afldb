@@ -293,10 +293,17 @@ export async function readDebutantQueue(): Promise<DebutantQueue> {
 
 const CHANGED = 'The evidence changed after this page was loaded; review this player again.';
 
-/** No other transaction may add or change a player until this one ends. Refuses rather than waits behind a long job. */
-async function holdPlayers(tx: postgres.TransactionSql): Promise<void> {
+/**
+ * No other transaction may add or change a player until this one ends. Refuses rather than waits behind a long job.
+ *
+ * `playerId` is the player about to be linked. Its row is locked BEFORE the table (AFLDB-ISSUE-444): the player editor
+ * locks the row and then updates the table, so taking the table first and the row later (the link's foreign key) let
+ * each wait for the other. KEY SHARE is the lock that foreign key needs.
+ */
+async function holdPlayers(tx: postgres.TransactionSql, playerId?: number): Promise<void> {
   await tx`SELECT set_config('lock_timeout', '2s', true)`;
   try {
+    if (playerId !== undefined) await tx`SELECT 1 FROM players WHERE id = ${playerId} FOR KEY SHARE`;
     await tx`LOCK TABLE players IN SHARE ROW EXCLUSIVE MODE`;
   } catch (error) {
     if ((error as { code?: string }).code !== '55P03') throw error;
@@ -401,7 +408,7 @@ export async function confirmDebutants(input: {
       providerId: asked.providerId, playerId, adminUserId, note: recorded,
       surnameAcknowledged: false, fingerprint: asked.fingerprint,
       recheck: async (tx) => {
-        await holdPlayers(tx);
+        await holdPlayers(tx, playerId);
         const now = (await readDebutantQueue()).rows.find((r) => r.providerId === asked.providerId);
         return same(now) && now!.outcome.group === 'link' && now!.outcome.playerId === playerId ? null : CHANGED;
       },

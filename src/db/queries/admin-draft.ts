@@ -1706,6 +1706,10 @@ export async function retireManualPick(input: {
  * standing in for. Link the source row to the player and retire the manual row
  * in ONE transaction, so the database is never briefly holding two selections
  * for one event or none at all.
+ *
+ * The source row's draft person is locked before either pick, as every link
+ * action and the DraftGuru import do; the picks then go in ascending id
+ * (AFLDB-ISSUE-443, the lock order in `tools/migration/common.py`).
  */
 export async function supersedeManualPickBySourceRow(input: {
   manualPickId: number; sourcePickId: number; adminUserId: number; note?: string | null;
@@ -1713,6 +1717,17 @@ export async function supersedeManualPickBySourceRow(input: {
   return withImportConnection(async (importSql) => {
     try {
       return await importSql.begin(async (tx) => {
+        const personOf = async () => (await tx<{ personId: number | null }[]>`
+          SELECT draft_person_id AS "personId" FROM draft_picks WHERE id = ${input.sourcePickId}`)[0]?.personId ?? null;
+        const personId = await personOf();
+        if (personId !== null) await tx`SELECT id FROM draft_persons WHERE id = ${personId} FOR UPDATE`;
+        await tx`
+          SELECT id FROM draft_picks WHERE id IN (${input.manualPickId}, ${input.sourcePickId})
+           ORDER BY id FOR UPDATE`;
+        if (await personOf() !== personId) {
+          return refuse('stale', 'The source selection changed while it was being superseded. Reload and try again.');
+        }
+
         const manual = await lockPick(tx, input.manualPickId);
         if (!manual) return refuse('not_found', 'No manual selection with that id.');
         if (manual.sourceKey !== MANUAL_SOURCE_KEY || !manual.playerUrl?.startsWith('manual:')) {

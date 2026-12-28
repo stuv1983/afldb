@@ -109,6 +109,62 @@ function updateOutcome(rows: readonly unknown[]): PromotedRowOutcome {
   return rows.length === 0 ? 'noop' : 'updated';
 }
 
+/**
+ * AFLDB-ISSUE-442: the rows a promotion may write over, locked in ascending id before the first write (the lock order in
+ * `tools/migration/common.py`), so a link an administrator makes meanwhile either is read below or waits. The wait is
+ * bounded like the match writers' (`withLegacyLockTimeout`), without their settle gate: no settle writes these rows.
+ */
+async function lockAwardRows(sql: Sql, table: 'award_winners' | 'award_nominations', awardSlug: string): Promise<void> {
+  const [{ previous }] = await sql<{ previous: string }[]>`SELECT current_setting('lock_timeout') AS previous`;
+  await sql`SELECT set_config('lock_timeout', ${LEGACY_LOCK_TIMEOUT}, true)`;
+  try {
+    await sql`
+      SELECT t.id FROM ${sql(table)} t JOIN awards a ON a.id = t.award_id
+       WHERE a.slug = ${awardSlug} ORDER BY t.id FOR NO KEY UPDATE OF t
+    `;
+  } catch (error) {
+    if (legacyPromotionRetryableRefusal(error) === null) throw error;
+    throw new Error('An awards import or an administrator is changing the award rows this file writes to. '
+      + 'Nothing was promoted; promote this submission again in a moment.', { cause: error });
+  }
+  await sql`SELECT set_config('lock_timeout', ${previous}, true)`;
+}
+
+/**
+ * AFLDB-ISSUE-442: the link an administrator decided for the row this file row writes over, or null when nobody has.
+ * The upserts below re-assert `player_id` from the file, so without this a corrected file undid the decision. A file
+ * that names somebody else under the same key refuses: the decision was about the stored name. A file whose name
+ * resolves to another player keeps the decision and reports it.
+ */
+async function heldLinkDecision(
+  sql: Sql, table: 'award_winners' | 'award_nominations', awardId: number | null, recordId: string | null, name: string | null,
+  filePlayerId: number | string | null | undefined, report?: (message: string) => void,
+): Promise<{ playerId: number | null; status: string } | null> {
+  const [held] = await sql<{ id: number; name: string; status: string; action: string; playerId: number | null }[]>`
+    SELECT t.id, t.player_name_raw AS name, t.link_status_value::text AS status, r.action, r.player_id AS "playerId"
+      FROM ${sql(table)} t
+      JOIN LATERAL (SELECT action, player_id FROM player_link_resolutions
+                     WHERE target_table = ${table} AND target_id = t.id
+                     ORDER BY created_at DESC, id DESC LIMIT 1) r ON true
+     WHERE t.award_id = ${awardId} AND t.source_record_id = ${recordId}
+  `;
+  if (!held) return null;
+  if (held.name !== name) {
+    throw new Error(
+      `row "${recordId}" is stored as "${held.name}" and carries an administrator's player-link decision; the file `
+      + `names "${name}". Nothing was promoted. A file cannot move that decision to another name: use the stored name for `
+      + 'this row in the file, and its other values are applied with the decision kept.',
+    );
+  }
+  const decidedPlayer = held.action === 'linked' ? held.playerId : null;
+  if (typeof filePlayerId === 'number' && filePlayerId !== decidedPlayer) {
+    report?.(`row "${recordId}" ("${held.name}"): the file resolves to player ${filePlayerId}, but an administrator `
+      + `${decidedPlayer === null ? 'confirmed the row unlinked' : `linked player ${decidedPlayer}`}; the administrator's decision was kept.`);
+  }
+  if (held.action === 'linked') return { playerId: held.playerId, status: 'resolved' };
+  return { playerId: null, status: ['ambiguous', 'unmatched', 'implausible'].includes(held.status) ? held.status : 'unmatched' };
+}
+
 export type DatasetSpec = {
   key: string;
   title: string;
@@ -146,14 +202,18 @@ export type DatasetSpec = {
   promoteRow: (
     row: Record<string, string | null>,
     resolved: Record<string, number | string | null>,
-    context: { sql: Sql; awardId: number | null; sourceId: number; batchId: ImportBatchId },
+    context: {
+      sql: Sql; awardId: number | null; sourceId: number; batchId: ImportBatchId;
+      /** Something the file asked for that was deliberately not applied (AFLDB-ISSUE-442); kept with the batch. */
+      report?: (message: string) => void;
+    },
   ) => Promise<PromotedRowOutcome>;
   /**
    * Optional whole-submission check, run inside the promotion transaction
    * before anything is written and before the first `promoteRow`. Throwing
    * refuses the whole submission (it is rolled back and marked failed). Locks
    * it takes are held until the promotion commits, so a hook that takes any
-   * bounds its wait with `withLegacyLockTimeout` and takes them in ascending
+   * bounds its wait with `withLegacyLockTimeout` (award rows: `lockAwardRows`) and takes them in ascending
    * match id (AFLDB-ISSUE-264 F-002). `withLegacyLockTimeout` also takes the
    * exclusive settle/promotion gate before `work()`, so every hook that writes
    * matches goes through it (AFLDB-ISSUE-265).
@@ -358,7 +418,11 @@ const risingStar: DatasetSpec = {
     };
   },
 
-  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
+  preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_nominations', 'rising-star'),
+
+  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId, report }) {
+    const held = await heldLinkDecision(
+      sql, 'award_nominations', awardId, row.source_key, row.player, resolved.player_id, report);
     const stats: Record<string, number> = {};
     for (const key of ['kicks', 'handballs', 'disposals', 'marks', 'goals', 'behinds',
       'tackles', 'hitouts', 'frees_for', 'frees_against', 'supercoach', 'afl_fantasy']) {
@@ -374,8 +438,8 @@ const risingStar: DatasetSpec = {
          import_batch_id)
       VALUES
         (${awardId}, ${resolved.season}, ${resolved.round_number},
-         ${resolved.player_id}, ${row.player},
-         ${resolved.link_status === 'unique' ? 'unique' : resolved.link_status}::link_status,
+         ${held ? held.playerId : resolved.player_id}, ${row.player},
+         ${held ? held.status : resolved.link_status}::link_status,
          ${resolved.club_id}, ${resolved.opponent_club_id},
          ${row.is_season_winner === '1'}, ${row.ineligible === '1'},
          ${row.ineligible_reason ?? null}, ${toIntOrNull(row.votes)},
@@ -452,8 +516,11 @@ const allAustralian: DatasetSpec = {
     };
   },
 
-  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
+  preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_winners', 'all-australian'),
+
+  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId, report }) {
     const recordId = `${resolved.season}:${row.player}:${row.club ?? ''}`;
+    const decided = await heldLinkDecision(sql, 'award_winners', awardId, recordId, row.player, resolved.player_id, report);
 
     // AFLDB-ISSUE-165 D-12. This is the SECOND writer of award_winners, and it
     // knows nothing about the correction/void lifecycle: the upsert below
@@ -495,8 +562,8 @@ const allAustralian: DatasetSpec = {
          candidate_count, club_id, club_name_raw, position,
          is_captain, is_vice_captain, source_id, source_record_id, import_batch_id)
       VALUES
-        (${awardId}, ${resolved.season}, ${resolved.player_id}, ${row.player},
-         ${resolved.link_status === 'unique' ? 'unique' : resolved.link_status}::link_status,
+        (${awardId}, ${resolved.season}, ${decided ? decided.playerId : resolved.player_id}, ${row.player},
+         ${decided ? decided.status : resolved.link_status}::link_status,
          0, ${resolved.club_id}, ${row.club ?? null}, ${row.position ?? null},
          ${(row.captain ?? '').toLowerCase() === 'c' || row.captain === '1'},
          ${(row.captain ?? '').toLowerCase() === 'vc'},

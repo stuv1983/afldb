@@ -1,0 +1,57 @@
+ 17:22:27 up 2 days, 14:21,  6 users,  load average: 5.18, 4.97, 4.33
+MEASURE old-1 awards exit=0 total=64.99s award_winners=0.00s award_nominations=0.10s hall_of_fame=0.03s honour_team_members=0.02s captaincies=0.37s
+DIGEST old-1 award_winners 3713 93f90c7cefeacc056cbfb3aa5e99892e
+DIGEST old-1 award_nominations 766 d62c83148e5fde74c519640d30c7b287
+DIGEST old-1 hall_of_fame 343 3db11d98c8843a07c1697afa8b7e20d9
+DIGEST old-1 honour_team_members 113 3361a60cb0821ae541a5745893d14142
+DIGEST old-1 captaincies 1781 9af9be78638e6430a20cbf24fcf81f34
+DIGEST old-1 awards 48 d038ed7a31aef4d89ffde3dae1e6ca01
+MEASURE old-1 records exit=0 total=1.46s player_achievements=0.02s
+DIGEST old-1 player_achievements 334 bb5aa29c202c0bf6fb5e03d10b3e28e5
+MEASURE old-1 draftguru exit=0 total=39.12s draft_persons=18.52s draft_picks=5.92s
+DIGEST old-1 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST old-1 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST old-1 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:24:18 up 2 days, 14:23,  9 users,  load average: 4.94, 4.96, 4.40
+MEASURE new-1 awards exit=0 total=65.54s award_winners=0.76s award_nominations=0.35s hall_of_fame=0.06s honour_team_members=0.04s captaincies=1.00s
+DIGEST new-1 award_winners 3713 93f90c7cefeacc056cbfb3aa5e99892e
+DIGEST new-1 award_nominations 766 d62c83148e5fde74c519640d30c7b287
+DIGEST new-1 hall_of_fame 343 3db11d98c8843a07c1697afa8b7e20d9
+DIGEST new-1 honour_team_members 113 3361a60cb0821ae541a5745893d14142
+DIGEST new-1 captaincies 1781 9af9be78638e6430a20cbf24fcf81f34
+DIGEST new-1 awards 48 d038ed7a31aef4d89ffde3dae1e6ca01
+MEASURE new-1 records exit=0 total=1.48s player_achievements=0.22s
+DIGEST new-1 player_achievements 334 bb5aa29c202c0bf6fb5e03d10b3e28e5
+MEASURE new-1 draftguru exit=0 total=53.74s draft_persons=33.35s draft_picks=33.34s
+DIGEST new-1 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST new-1 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST new-1 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:26:25 up 2 days, 14:25, 10 users,  load average: 8.49, 6.17, 4.90
+MEASURE old-2 awards exit=0 total=65.27s award_winners=0.00s award_nominations=0.09s hall_of_fame=0.03s honour_team_members=0.02s captaincies=0.36s
+DIGEST old-2 award_winners 3713 93f90c7cefeacc056cbfb3aa5e99892e
+DIGEST old-2 award_nominations 766 d62c83148e5fde74c519640d30c7b287
+DIGEST old-2 hall_of_fame 343 3db11d98c8843a07c1697afa8b7e20d9
+DIGEST old-2 honour_team_members 113 3361a60cb0821ae541a5745893d14142
+DIGEST old-2 captaincies 1781 9af9be78638e6430a20cbf24fcf81f34
+DIGEST old-2 awards 48 d038ed7a31aef4d89ffde3dae1e6ca01
+MEASURE old-2 records exit=0 total=1.47s player_achievements=0.02s
+DIGEST old-2 player_achievements 334 bb5aa29c202c0bf6fb5e03d10b3e28e5
+MEASURE old-2 draftguru exit=0 total=38.78s draft_persons=18.56s draft_picks=5.94s
+DIGEST old-2 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST old-2 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST old-2 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:28:17 up 2 days, 14:27, 10 users,  load average: 9.43, 7.34, 5.49
+MEASURE new-2 awards exit=0 total=65.62s award_winners=0.70s award_nominations=0.35s hall_of_fame=0.07s honour_team_members=0.03s captaincies=0.98s
+DIGEST new-2 award_winners 3713 93f90c7cefeacc056cbfb3aa5e99892e
+DIGEST new-2 award_nominations 766 d62c83148e5fde74c519640d30c7b287
+DIGEST new-2 hall_of_fame 343 3db11d98c8843a07c1697afa8b7e20d9
+DIGEST new-2 honour_team_members 113 3361a60cb0821ae541a5745893d14142
+DIGEST new-2 captaincies 1781 9af9be78638e6430a20cbf24fcf81f34
+DIGEST new-2 awards 48 d038ed7a31aef4d89ffde3dae1e6ca01
+MEASURE new-2 records exit=0 total=1.46s player_achievements=0.22s
+DIGEST new-2 player_achievements 334 bb5aa29c202c0bf6fb5e03d10b3e28e5
+MEASURE new-2 draftguru exit=0 total=53.12s draft_persons=32.91s draft_picks=32.90s
+DIGEST new-2 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST new-2 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST new-2 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+MEASURE DONE

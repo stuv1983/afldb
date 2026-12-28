@@ -372,6 +372,14 @@ check("5b.3 the decisions are re-read after the last data write and before 'comp
       conn.index_of("WITH backlog AS") < second_read < completed_idx, f"{second_read}")
 
 
+pick_lock = conn.index_of("SELECT id FROM draft_picks ORDER BY id FOR NO KEY UPDATE")
+first_state = conn.index_of("FROM public.data_edits e")
+second_state = conn.index_of("FROM public.data_edits e", start=first_state + 1)
+check("5b.2a persons, then every pick, then the guard's stored state again, all before the decisions are read (AFLDB-ISSUE-443)",
+      0 <= first_state < person_lock < pick_lock < second_state < first_read,
+      f"{first_state} {person_lock} {pick_lock} {second_state} {first_read}")
+
+
 def decisions(*per_call: list) -> list:
     """The decision query, answered from ``per_call`` in turn (the last answer repeats)."""
     answers = list(per_call)

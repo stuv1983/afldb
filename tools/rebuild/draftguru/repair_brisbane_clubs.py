@@ -322,7 +322,7 @@ def cmd_rollback(args) -> int:
         def undo(cur) -> int:
             assert_database(cur, args.expect_database)
             ids = [u[0] for u in plan["updates"]]
-            cur.execute("SELECT id, club_id FROM draft_picks WHERE id = ANY(%s) FOR UPDATE", (ids,))
+            cur.execute("SELECT id, club_id FROM draft_picks WHERE id = ANY(%s) ORDER BY id FOR UPDATE", (ids,))
             stored = dict(cur.fetchall())
             wrong = [u[0] for u in plan["updates"] if stored.get(u[0]) != u[5]]
             if wrong:

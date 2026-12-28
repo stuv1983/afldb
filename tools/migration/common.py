@@ -340,6 +340,68 @@ def copy_rows(conn: psycopg.Connection, table: str, columns: Sequence[str],
 # cannot be carried safely — because the source name changed under the key, or
 # the key disappeared entirely — aborts the reload before the first UPDATE, so
 # the caller's transaction rolls back with the target table untouched.
+#
+# LOCK ORDER (AFLDB-ISSUE-442, -443, -444). Every import and administrator action
+# that writes a player link, a draft pick or an honours row takes its locks in
+# this order; an action skips the steps it does not need:
+#
+#   1. advisory locks: LINK_IMPORT_LOCK_KEY (this file) or the DraftGuru import
+#      lock, then the honour-team identity lock, then the AFL API identity locks;
+#   2. the draft_persons row;
+#   3. the target rows, ascending id (award_winners, award_nominations,
+#      hall_of_fame, honour_team_members, captaincies, player_achievements,
+#      after_siren_kicks, draft_picks);
+#   4. the awards definition row;
+#   5. the players row, and only then the players table lock.
+#
+# A page's decision locks its target row FOR UPDATE and re-reads it before it
+# writes, so an import that holds the rows from before it reads the decisions
+# until it commits either sees a decision or makes the page wait and check again.
+
+
+# The 0xAF1DB (717275) advisory namespace, key 6; keys 1-5 are listed in
+# src/db/queries/admin-fixtures.ts. tools/records/import-first-kick-goal.ts
+# takes the same key.
+LINK_IMPORT_LOCK_KEY = (717275, 6)
+
+
+def lock_link_imports(conn: psycopg.Connection) -> None:
+    """One awards, honours or special-record import at a time.
+
+    Session-level, so it spans the commits between groups; it ends with the
+    connection. A second import waits here holding nothing else.
+    """
+    with conn.cursor() as cur:
+        cur.execute("SELECT pg_try_advisory_lock(%s, %s)", LINK_IMPORT_LOCK_KEY)
+        row = cur.fetchone()
+        if row is None or row[0] is not True:
+            print("  waiting for another awards or records import to finish", flush=True)
+            cur.execute("SELECT pg_advisory_lock(%s, %s)", LINK_IMPORT_LOCK_KEY)
+
+
+def lock_link_targets(conn: psycopg.Connection, table: str) -> None:
+    """Hold every row of a link-bearing table, ascending id, to commit or rollback.
+
+    The whole table, not the reload's scope: replay_admin_overrides() rewrites
+    rows outside it. NO KEY UPDATE is the weakest lock that conflicts with the
+    FOR UPDATE every page takes. The next statement's snapshot is newer than the
+    wait, so it sees every decision committed before this returned.
+    """
+    with conn.cursor() as cur:
+        cur.execute(f"SELECT e.id FROM public.{table} e ORDER BY e.id FOR NO KEY UPDATE")
+
+
+def read_link_decisions(cur, target_table: str,
+                        target_ids: Sequence[int]) -> dict[int, tuple[str, int | None]]:
+    """The operative (latest) human decision on each of ``target_ids``."""
+    cur.execute(
+        """SELECT DISTINCT ON (target_id) target_id, action, player_id
+             FROM player_link_resolutions
+            WHERE target_table = %s AND target_id = ANY(%s::bigint[])
+            ORDER BY target_id, created_at DESC, id DESC""",
+        (target_table, list(target_ids)),
+    )
+    return {row[0]: (row[1], row[2]) for row in cur.fetchall()}
 
 
 class LinkDecisionLoss(RuntimeError):
@@ -375,6 +437,22 @@ class DiscardedDecision:
             f"{self.table} id={self.target_id} key=[{self.key}] "
             f"name={self.name!r} decision={self.action} ({who}): {self.reason}"
         )
+
+
+def refuse_new_link_decisions(cur, table: str, target_table: str, target_ids: Sequence[int],
+                              applied: dict[int, tuple[str, int | None]]) -> None:
+    """Refuse when a decision on ``target_ids`` is not the one this run applied.
+
+    The row locks already make every page wait. This covers a writer that does not
+    take them, and the rows the reload has just deleted.
+    """
+    now = read_link_decisions(cur, target_table, target_ids)
+    changed = sorted(i for i, decision in now.items() if applied.get(i) != decision)
+    if changed:
+        raise LinkDecisionLoss(
+            f"{len(changed)} human identity decision(s) on {table} were recorded while this "
+            f"reload ran (row id {', '.join(map(str, changed[:10]))}); the reload is rolled "
+            f"back and nothing has been written. Run it again.")
 
 
 @dataclass
@@ -481,6 +559,11 @@ def reload_keyed(
     referenced by draft_picks under a NO ACTION foreign key, so a person can
     only be deleted once its picks have been, which is a different statement's
     job (AFLDB-ISSUE-078).
+
+    With ``target_table`` the table's rows are locked before the decisions are
+    read, and the decisions are read again after the last write: a decision that
+    was not applied refuses the reload, ``allow_link_loss`` included, because
+    nobody has reviewed it (AFLDB-ISSUE-442).
     """
     key_columns = list(key_columns)
     columns = list(columns)
@@ -532,6 +615,10 @@ def reload_keyed(
                 f"{table}: the source supplied duplicate reload keys "
                 f"({', '.join(key_columns)}): {listed}. Nothing has been written."
             )
+
+        if target_table is not None:
+            cur.execute("SELECT pg_advisory_xact_lock(%s, %s)", LINK_IMPORT_LOCK_KEY)
+            lock_link_targets(conn, table)
 
         if refuse_out_of_scope_key:
             # AFLDB-ISSUE-080 check 1: an incoming key held by a row outside
@@ -585,6 +672,13 @@ def reload_keyed(
                      ORDER BY target_id, created_at DESC, id DESC""",
                 (target_table,),
             )
+
+            cur.execute(f"SELECT e.id FROM public.{table} e WHERE {scope_e}",
+                        tuple(scope_params))
+            scoped_ids = [row[0] for row in cur.fetchall()]
+            cur.execute(f"SELECT target_id, action, player_id FROM {_DECISIONS}"
+                        " WHERE target_id = ANY(%s::bigint[])", (scoped_ids,))
+            applied = {row[0]: (row[1], row[2]) for row in cur.fetchall()}
 
             # ----------------------------------------------------------------
             # Classify every decision BEFORE anything is written.
@@ -664,7 +758,8 @@ def reload_keyed(
                 f"""UPDATE {_INCOMING} i
                        SET _dec_action = d.action,
                            _dec_player = d.player_id,
-                           _dec_status = e.link_status_value::text
+                           _dec_status = CASE WHEN e.link_status_value::text IN ('unique', 'resolved')
+                                              THEN 'unmatched' ELSE e.link_status_value::text END
                       FROM public.{table} e
                       JOIN {_DECISIONS} d ON d.target_id = e.id
                      WHERE {scope_e}
@@ -724,6 +819,9 @@ def reload_keyed(
                 tuple(scope_params),
             )
             stats.deleted = cur.rowcount
+
+        if target_table is not None:
+            refuse_new_link_decisions(cur, table, target_table, scoped_ids, applied)
 
         cur.execute(f"DROP TABLE IF EXISTS {_INCOMING}")
         if target_table is not None:

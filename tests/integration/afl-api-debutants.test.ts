@@ -9,6 +9,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 
 import { confirmDebutants, readDebutantQueue, type DebutantConfirmation } from '@/db/queries/afl-api-debutants';
 import { revokeAflApiLink } from '@/db/queries/afl-api-player-links';
+import { saveEdit } from '@/db/queries/data-edits';
 import { DEBUTANT_BULK_LIMIT, DEBUTANT_RULE_VERSION } from '@/lib/acquisition/afl-api-debutant-rule';
 
 import {
@@ -39,7 +40,8 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
       await tx`DELETE FROM draft_picks WHERE id IN (${picks})`;
       await tx`DELETE FROM draft_persons WHERE dg_person_id >= ${DRAFT_PERSON_BASE}`;
       await tx`DELETE FROM data_overrides WHERE entity_type = 'players' AND entity_key IN (
-        SELECT 'manual_admin_edit:' || external_id FROM external_identities WHERE player_id IN (${ours}))`;
+        SELECT s.key || ':' || e.external_id FROM external_identities e JOIN sources s ON s.id = e.source_id WHERE e.player_id IN (${ours}))`;
+      await tx`DELETE FROM data_edits WHERE table_name = 'players' AND row_id IN (${ours})`;
       await tx`DELETE FROM external_identities WHERE player_id IN (${ours})`;
       await tx`DELETE FROM player_career_stats WHERE player_id IN (${ours})`;
       await tx`DELETE FROM player_name_aliases WHERE player_id IN (${ours})`;
@@ -219,6 +221,76 @@ describe('AFLDB-ISSUE-332: the unresolved AFL API player list', () => {
     });
     expect(await playersNamed('Kilo')).toEqual([]);
   }, 120_000);
+
+  describe('against the player editor on the same player (AFLDB-ISSUE-444)', () => {
+    const until = async (what: string, ready: () => Promise<boolean>) => {
+      for (let i = 0; i < 400; i += 1) {
+        if (await ready()) return;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      throw new Error(`timed out waiting until ${what}`);
+    };
+    const edit = (playerId: number) => saveEdit({
+      entityKey: 'players', rowId: playerId, groupKey: 'height_cm', raw: { height_cm: '191' }, adminUserId: actorId, note: NOTE });
+    const heightOf = async (playerId: number) => (await sql<{ h: number | null }[]>`SELECT height_cm::int AS h FROM players WHERE id = ${playerId}`)[0].h;
+
+    it('an edit that starts while the player is being linked waits, and both are recorded', async () => {
+      const playerId = await registered(21, 'Quebec');
+      await drafted(21, 'Quebec', { playerId });
+      const provider = await unresolved(21, 'Quebec');
+      const asked = await confirmation(provider);
+      const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      // The confirmation stops between its players lock and its foreign-key lock on the player's row.
+      await sql.unsafe(`CREATE FUNCTION i444_barrier() RETURNS trigger LANGUAGE plpgsql AS $$
+        BEGIN PERFORM pg_advisory_xact_lock_shared(780444, 1); RETURN NULL; END $$`);
+      await sql.unsafe('CREATE TRIGGER i444_barrier BEFORE INSERT ON external_identities FOR EACH STATEMENT EXECUTE FUNCTION i444_barrier()');
+      let confirming: ReturnType<typeof confirm> | undefined;
+      let editing: ReturnType<typeof edit> | undefined;
+      try {
+        await holder`SELECT pg_advisory_lock(780444, 1)`;
+        confirming = confirm([asked]);
+        let pid = 0;
+        await until('the confirmation is about to write the link', async () => {
+          pid = (await sql<{ pid: number }[]>`
+            SELECT pid FROM pg_locks WHERE locktype = 'advisory' AND classid = 780444 AND NOT granted`)[0]?.pid ?? 0;
+          return pid > 0;
+        });
+        editing = edit(playerId);
+        await until('the edit waits for the confirmation', async () => (await sql`
+          SELECT 1 FROM pg_stat_activity WHERE ${pid} = ANY(pg_blocking_pids(pid))`).length > 0);
+      } finally {
+        await holder.end({ timeout: 5 });
+        await Promise.allSettled([confirming, editing]);
+        await sql.unsafe('DROP TRIGGER i444_barrier ON external_identities');
+        await sql.unsafe('DROP FUNCTION i444_barrier()');
+      }
+      expect(await confirming).toMatchObject({ ok: true, results: [{ linkedPlayerId: playerId, error: null }] });
+      expect(await editing).toMatchObject({ ok: true });
+      expect(await identityOf(provider)).toMatchObject({ playerId });
+      expect(await heightOf(playerId)).toBe(191);
+    }, 60_000);
+
+    it('a confirmation that meets an edit in progress gives up holding nothing, and the edit completes', async () => {
+      const playerId = await registered(22, 'Romeo');
+      await drafted(22, 'Romeo', { playerId });
+      const provider = await unresolved(22, 'Romeo');
+      const asked = await confirmation(provider);
+      const editor = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      try {
+        await editor`BEGIN`; // the editor's own two statements, with the confirmation between them
+        await editor`SELECT 1 FROM players WHERE id = ${playerId} FOR UPDATE`;
+        expect(await confirm([asked])).toMatchObject({
+          ok: true, results: [{ linkedPlayerId: null, error: expect.stringMatching(/being changed by another job/) }] });
+        await editor`UPDATE players SET height_cm = 192 WHERE id = ${playerId}`;
+        await editor`COMMIT`;
+      } finally {
+        await editor.end({ timeout: 5 });
+      }
+      expect(await heightOf(playerId)).toBe(192);
+      expect(await identityOf(provider)).toBeNull();
+      expect(await confirm([await confirmation(provider)])).toMatchObject({ ok: true, results: [{ linkedPlayerId: playerId, error: null }] });
+    }, 60_000);
+  });
 
   it('a registration whose link fails leaves a registered player that is then offered as a plain link', async () => {
     await drafted(11, 'Juliet');

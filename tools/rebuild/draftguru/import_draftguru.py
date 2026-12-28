@@ -71,14 +71,16 @@ Both write paths run at READ COMMITTED and hold these locks, in this order:
      included), so two DraftGuru imports never overlap; the second waits holding nothing else;
   2. every stored DraftGuru ``draft_persons`` row (``PERSON_LOCK_SQL``), taken BEFORE the live link
      decisions are read and held to commit or rollback;
-  3. ``draft_picks``, ``external_identities`` and ``data_issues`` rows, as they are written.
+  3. in a full reload, every ``draft_picks`` row (``PICK_LOCK_SQL``), after which the reload guard runs a second time
+     (AFLDB-ISSUE-443); ``--link-only`` locks picks as it writes them;
+  4. ``external_identities`` and ``data_issues`` rows, as they are written.
 
 Every administrator decision on a DraftGuru person (``src/db/queries/player-links.ts``
 ``lockUnresolvedTarget``; ``player-discrepancies.ts``) locks that person first and then the pick or
 the issue, so those actions serialise with the import on the person and cannot deadlock with it.
-That does not cover the draft editor (``admin-draft.ts``), which locks a pick first and in some
-paths then a player: by reading, it and an import can still deadlock, as before; PostgreSQL then
-aborts one side, which rolls back. A decision committed before the person lock is read and applied.
+The draft editor (``admin-draft.ts``) locks a pick and then a player, or person, pick, player when it supersedes a
+manual pick; the import holds every pick before its first foreign-key lock on a player, so those do not deadlock with it
+either (AFLDB-ISSUE-443; the whole order is in ``tools/migration/common.py``). A decision committed before the person lock is read and applied.
 A later link or confirmed-unlinked decision waits for the import, then re-checks the person the
 import left; accepting or reopening a discrepancy gives up after 5 s and records nothing. ``check_decisions_kept`` re-reads the decisions as the last step and
 refuses the whole run if they are not the ones it applied.
@@ -289,7 +291,7 @@ def sync_backlog_issues(cur) -> dict[str, int]:
 
 
 # --- AFLDB-ISSUE-439: administrator decisions made while an import runs (see the module docstring) ---
-# The 0xAF1DB (717275) advisory namespace, key 5; keys 1-4 are listed in src/db/queries/admin-fixtures.ts.
+# The 0xAF1DB (717275) advisory namespace, key 5; the others are listed in src/db/queries/admin-fixtures.ts.
 IMPORT_LOCK_KEY = (717275, 5)
 # NO KEY UPDATE is the weakest lock that conflicts with the administrator's FOR UPDATE; unlike FOR UPDATE it does not
 # block another table's foreign-key check on the person.
@@ -307,6 +309,16 @@ def lock_draftguru_imports(pg) -> None:
         if row is None or row[0] is not True:
             print("  waiting for another DraftGuru import to finish", flush=True)
             cur.execute("SELECT pg_advisory_lock(%s, %s)", IMPORT_LOCK_KEY)
+
+
+# Every pick, the admin-created ones included: the override replay rewrites those too (AFLDB-ISSUE-443).
+PICK_LOCK_SQL = "SELECT id FROM draft_picks ORDER BY id FOR NO KEY UPDATE"
+
+
+def lock_draft_picks(cur) -> None:
+    """After the persons, before the reload guard is run again. The draft editor locks its pick first, so an edit is
+    either committed and seen by the guard, or waits for the import and then edits the pick the import left."""
+    cur.execute(PICK_LOCK_SQL)
 
 
 def lock_draft_persons(cur, source_id: int) -> None:
@@ -1690,7 +1702,7 @@ def validate(args) -> dict:
     }
 
 
-def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
+def enforce_reload_guard(pg, rep, args, prepared: dict):
     """AFLDB-ISSUE-348: refuse a full reload that would delete or rewrite audited rows, or
     change ``original_club_raw``, unless a reviewed reconciliation names every such key.
 
@@ -1698,10 +1710,13 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
     and BEFORE ``import_batch`` opens, so a refusal -- ``--dry-run`` included -- writes
     nothing at all, not even a failed ``import_batches`` row. ``--acknowledge-population-drop``
     is deliberately not consulted: it is the external_identities gate's acknowledgement.
+
+    Returns the stored state it judged, read BEFORE its own reads, for ``recheck_reload_guard``.
     """
     try:
         with pg.cursor() as cur:
             source_id = resolve_source_id(cur, SOURCE_KEY)
+            judged = reload_guard.stored_state(cur, source_id)
             club_ids = resolve_club_ids(cur)
             reload_guard.enforce(
                 cur, rep, source_id=source_id, picks=prepared["picks"],
@@ -1709,12 +1724,33 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
                 label=args.label, reconciliation=prepared.get("reconciliation"),
                 report_path=getattr(args, "guard_report", None),
                 pick_key=PICK_KEY, person_key=PERSON_KEY)
+            return judged
     except reload_guard.ReloadRefused as exc:
         pg.rollback()
         raise ImportFailure(str(exc)) from None
     except BaseException:
         pg.rollback()
         raise
+
+
+def recheck_reload_guard(cur, rep, args, prepared: dict, source_id: int, club_ids: dict[str, int], judged) -> None:
+    """AFLDB-ISSUE-443: the guard's verdict again, inside the batch transaction and under the person and pick locks.
+
+    It runs in full (about 15 s) only when the stored state is no longer the one it judged; administrators wait on these
+    locks. The first run commits to nothing: a pick edit committed after it and before the locks was neither in the reviewed
+    digest nor restored when the reload deleted that pick. A refusal here rolls everything back and leaves the batch row
+    ``failed``.
+    """
+    if reload_guard.stored_state(cur, source_id) == judged:
+        return
+    try:
+        reload_guard.enforce(
+            cur, rep, source_id=source_id, picks=prepared["picks"],
+            persons=list(prepared["persons"].values()), club_ids=club_ids,
+            label=args.label, reconciliation=prepared.get("reconciliation"),
+            report_path=None, pick_key=PICK_KEY, person_key=PERSON_KEY)
+    except reload_guard.ReloadRefused as exc:
+        raise ImportFailure(f"a draft record changed after the first check: {exc}") from None
 
 
 def run_import(args, prepared: dict, rep) -> int:
@@ -1729,7 +1765,7 @@ def run_import(args, prepared: dict, rep) -> int:
     pg = connect_pg(dsn)
     lock_draftguru_imports(pg)
 
-    enforce_reload_guard(pg, rep, args, prepared)
+    judged = enforce_reload_guard(pg, rep, args, prepared)
 
     with import_batch(pg, SOURCE_KEY, "import_draftguru.py", "draft_picks") as batch:
         batch.records_read = len(picks)
@@ -1737,7 +1773,9 @@ def run_import(args, prepared: dict, rep) -> int:
             source_id = resolve_source_id(cur, SOURCE_KEY)
             afltables_source_id = resolve_source_id(cur, AFLTABLES_SOURCE_KEY)
             lock_draft_persons(cur, source_id)          # before the decisions are read (AFLDB-ISSUE-439)
+            lock_draft_picks(cur)
             club_ids = resolve_club_ids(cur)
+            recheck_reload_guard(cur, rep, args, prepared, source_id, club_ids, judged)
             afl_players = resolve_afltables_players(cur, afltables_source_id)
             manual_players = resolve_manual_players(cur)
             live = read_live_decisions(cur, source_id)
