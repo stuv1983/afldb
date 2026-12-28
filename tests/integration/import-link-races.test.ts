@@ -6,8 +6,10 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { readAwardWinner, voidAwardWinner } from '@/db/queries/admin-awards';
+import { readAfterSirenKick, suppressAfterSirenKick } from '@/db/queries/admin-special-records';
 import { confirmUnlinked, resolveLink } from '@/db/queries/player-links';
 import { DATASETS } from '@/lib/ingest/datasets';
+import { promoteSubmission } from '@/lib/ingest/pipeline';
 
 import { resolveTestPython } from '../python-interpreter';
 import { lockHonoursTables, unlockHonoursTables } from './draft-lock';
@@ -28,10 +30,13 @@ const races = importRaces(sql, dsn, importDsn);
 const NOTE = 'AFLDB-ISSUE-442 race fixture decision';
 const TABLES = ['award_winners', 'award_nominations', 'hall_of_fame', 'honour_team_members', 'captaincies', 'player_achievements'] as const;
 type Table = (typeof TABLES)[number];
+const COPIED = [...TABLES, 'after_siren_kicks'] as const;
 
 const awards = (group: string) => () => races.start(resolveTestPython(process.cwd()), ['tools/migration/import_awards.py', '--groups', group]);
 const records = () => races.start(process.execPath, [join('node_modules', 'tsx', 'dist', 'cli.mjs'), '--conditions=react-server',
   'tools/records/import-first-kick-goal.ts', '--apply']);
+
+const afterSiren = () => races.start(resolveTestPython(process.cwd()), ['tools/migration/after_siren.py', 'load']);
 
 /** `rows` selects the ids the importer owns. */
 const FAMILIES: { name: string; table: Table; run: () => ReturnType<typeof races.start>; rows: string }[] = [
@@ -88,7 +93,7 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     await lockHonoursTables(dsn);
     const [batch] = await sql<{ id: string }[]>`SELECT coalesce(max(id), 0)::text AS id FROM import_batches`;
     maxBatch = batch.id;
-    for (const table of [...TABLES, 'awards'] as const) await sql.unsafe(`CREATE TABLE i442_${table} AS TABLE ${table}`);
+    for (const table of [...COPIED, 'awards'] as const) await sql.unsafe(`CREATE TABLE i442_${table} AS TABLE ${table}`);
     const [admin] = await sql<{ id: number }[]>`
       INSERT INTO auth_users (email, role) VALUES ('i442-race@example.invalid', 'super_admin')
       ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
@@ -101,7 +106,7 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
       await tx`DELETE FROM player_link_resolutions WHERE admin_user_id = ${adminId}`;
       await tx`DELETE FROM data_edits WHERE admin_user_id = ${adminId}`;
       await tx`DELETE FROM data_overrides WHERE admin_user_id = ${adminId}`;
-      for (const table of TABLES) {
+      for (const table of COPIED) {
         await tx.unsafe(`DELETE FROM ${table} t WHERE NOT EXISTS (SELECT 1 FROM i442_${table} s WHERE s.id = t.id AND to_jsonb(s) = to_jsonb(t))`);
         await tx.unsafe(`INSERT INTO ${table} OVERRIDING SYSTEM VALUE SELECT s.* FROM i442_${table} s
                           WHERE NOT EXISTS (SELECT 1 FROM ${table} t WHERE t.id = s.id)`);
@@ -114,7 +119,7 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
   afterAll(async () => {
     try {
       await restore();
-      for (const table of [...TABLES, 'awards'] as const) await sql.unsafe(`DROP TABLE i442_${table}`);
+      for (const table of [...COPIED, 'awards'] as const) await sql.unsafe(`DROP TABLE i442_${table}`);
       await sql`DELETE FROM auth_users WHERE id = ${adminId}`;
       await sql.begin(async (tx) => {
         await tx`SET LOCAL statement_timeout = '240s'`;
@@ -159,6 +164,46 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     await runNow(family.run);
     expect(await digest(family.table)).toBe(settled);
     expect([...await decisions()]).toEqual(recorded);
+  }, 900_000);
+
+  it.each(FAMILIES)('$name: the next import restores a decision whose row an older import undid', async (family) => {
+    await runNow(family.run);
+    // Rows the source itself links: the decision and the source disagree about both.
+    const [linked, unlinked] = await sql.unsafe<Row[]>(`
+      SELECT t.id::int AS id, t.player_id AS player, t.link_status_value::text AS status FROM ${family.table} t ${awardsJoin(family.table)}
+       WHERE ${family.rows} AND t.player_id IS NOT NULL AND t.link_status_value = 'unique'
+         AND t.source_id IS DISTINCT FROM (SELECT id FROM sources WHERE key = 'manual_admin_edit')
+         AND NOT EXISTS (SELECT 1 FROM player_link_resolutions r WHERE r.target_table = '${family.table}' AND r.target_id = t.id)
+       ORDER BY t.id LIMIT 2`);
+    expect(unlinked, `${family.table} needs two rows its source links`).toBeDefined();
+    const player = await playerOutside(family.table);
+    for (const row of [linked, unlinked]) {
+      await sql`UPDATE ${sql(family.table)} SET player_id = NULL, link_status_value = 'unmatched' WHERE id = ${row.id}`;
+    }
+    expect(await link(family.table, linked.id, player)).toEqual({ ok: true });
+    expect(await confirmUnlinked({ targetTable: family.table, targetId: unlinked.id, adminUserId: adminId, note: NOTE })).toEqual({ ok: true });
+    // What the race before this issue left behind: both decisions kept, both rows as the source has them.
+    await sql`UPDATE ${sql(family.table)} SET player_id = ${linked.player}, link_status_value = 'unique' WHERE id = ${linked.id}`;
+    await sql`UPDATE ${sql(family.table)} SET player_id = ${unlinked.player}, link_status_value = 'resolved' WHERE id = ${unlinked.id}`;
+    const recorded = [...await decisions()];
+    const run = await family.run().done;
+    expect(run.status, run.output).toBe(0);
+    expect(await rowOf(family.table, linked.id)).toEqual({ id: linked.id, player, status: 'resolved' });
+    expect(await rowOf(family.table, unlinked.id)).toEqual({ id: unlinked.id, player: null, status: 'unmatched' });
+    for (const row of [linked, unlinked]) expect(run.output, 'the repair is reported').toMatch(new RegExp(`id=${row.id}\\b.*(admin|decision)`));
+    expect([...await decisions()]).toEqual(recorded);
+  }, 900_000);
+
+  it('22 Under 22: a changed name under a decided key still refuses, whatever the row says', async () => {
+    const under22 = FAMILIES.find((f) => f.name === '22 Under 22')!;
+    await runNow(under22.run);
+    const row = await undecided(under22);
+    expect(await link('award_winners', row.id, await playerOutside('award_winners'))).toEqual({ ok: true });
+    await sql`UPDATE award_winners SET player_id = NULL, link_status_value = 'unmatched', player_name_raw = 'Issue Fourfourtwo' WHERE id = ${row.id}`;
+    const run = await under22.run().done;
+    expect(run.status, run.output).not.toBe(0);
+    expect(run.output).toContain('review the linked decision first');
+    expect(await rowOf('award_winners', row.id)).toEqual({ id: row.id, player: null, status: 'unmatched' });
   }, 900_000);
 
   const hallOfFame = FAMILIES.find((f) => f.table === 'hall_of_fame')!;
@@ -288,14 +333,17 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     for (const run of others) expect((await run.done).status, run.output).toBe(0);
   }, 900_000);
 
-  it('voiding a winner while its award is reloaded does not deadlock with the import', async () => {
+  it.each([['before its first winner', 'BEFORE'], ['after it wrote the award', 'AFTER']] as const)(
+    'voiding a winner while its award is reloaded does not deadlock with the import (%s)', async (_where, timing) => {
     const family = FAMILIES.find((f) => f.name === 'club best and fairest')!;
     await runNow(family.run);
     const [row] = await sql<{ id: number }[]>`
       SELECT w.id::int AS id FROM award_winners w JOIN awards a ON a.id = w.award_id
        WHERE a.category = 'club_best_and_fairest' AND w.source_id IS NOT NULL ORDER BY w.id DESC LIMIT 1`;
     const { updatedAt } = (await readAwardWinner(row.id))!;
-    const stopped = await races.stoppedBefore('INSERT OR UPDATE OR DELETE', 'award_winners', family.run);
+    const stopped = timing === 'AFTER'
+      ? await races.stoppedBefore('INSERT OR UPDATE', 'awards', family.run, timing)
+      : await races.stoppedBefore('INSERT OR UPDATE OR DELETE', 'award_winners', family.run);
     let admin;
     let run;
     try {
@@ -313,6 +361,90 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     else expect([result.reason, status]).toEqual(['stale', 'active']);
   }, 900_000);
 
+  describe('after-the-siren records: a row whose source key has gone, suppressed while the loader runs', () => {
+    async function departedKick() {
+      const [row] = await sql<{ id: number }[]>`
+        INSERT INTO after_siren_kicks OVERRIDING SYSTEM VALUE
+        SELECT (jsonb_populate_record(NULL::after_siren_kicks, to_jsonb(k) || jsonb_build_object(
+                 'id', (SELECT max(id) + 1000 FROM after_siren_kicks), 'source_record_id', 'i442:departed'))).*
+          FROM after_siren_kicks k WHERE k.source_id IS DISTINCT FROM (SELECT id FROM sources WHERE key = 'manual_admin_edit')
+         ORDER BY k.id LIMIT 1 RETURNING id::int AS id`;
+      const { updatedAt } = (await readAfterSirenKick(row.id))!;
+      return { id: row.id, suppress: () => suppressAfterSirenKick({
+        rowId: row.id, expectedUpdatedAt: updatedAt, adminUserId: adminId, reason: 'AFLDB-ISSUE-442 race fixture suppression', note: NOTE }) };
+    }
+    const kick = async (id: number) => (await sql<{ status: string }[]>`SELECT status FROM after_siren_kicks WHERE id = ${id}`)[0];
+    const overrides = async () => (await sql<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM data_overrides WHERE entity_type = 'after_siren_kicks' AND admin_user_id = ${adminId}`)[0].n;
+
+    it('the page waits, and records nothing on a row that has gone', async () => {
+      const { id, suppress } = await departedKick();
+      const stopped = await races.stoppedBefore('DELETE', 'after_siren_kicks', afterSiren);
+      let admin;
+      let run;
+      try {
+        admin = await races.attempt(stopped.pid, suppress);
+      } finally {
+        run = await stopped.finish();
+      }
+      expect(run.status, run.output).toBe(0);
+      expect(await admin.result).toMatchObject({ ok: false });
+      expect(await kick(id)).toBeUndefined();
+      expect(await overrides(), 'no decision may name a row the loader deleted').toBe(0);
+      expect(admin.waited).toBe(true);
+    }, 300_000);
+
+    it('saved after the first check, while the loader waits for its rows: the loader refuses and keeps the row', async () => {
+      const { id, suppress } = await departedKick();
+      const [{ first }] = await sql<{ first: number }[]>`SELECT min(id)::int AS first FROM after_siren_kicks`;
+      const { result, status, output } = await races.whileWaitingFor('after_siren_kicks', first, afterSiren, suppress);
+      expect(result).toMatchObject({ ok: true });
+      expect(status, output).not.toBe(0);
+      expect(output).toContain('hold a durable operator decision and cannot be deleted');
+      expect(await kick(id)).toEqual({ status: 'void' });
+      expect(await overrides()).toBe(1);
+    }, 300_000);
+  });
+
+  it('a Brownlow finalisation that starts between the round-vote loader check and its delete waits, and its votes stay', async () => {
+    const [{ season }] = await sql<{ season: number }[]>`
+      SELECT s.year::int AS season FROM seasons s WHERE NOT EXISTS (SELECT 1 FROM brownlow_round_votes v WHERE v.season = s.year) ORDER BY s.year LIMIT 1`;
+    // The real loader function over a snapshot that carries this one season and no rows for it.
+    const loader = () => races.start(resolveTestPython(process.cwd()), ['-c', [
+      'import sys; from types import SimpleNamespace as N; sys.path.insert(0, "tools/migration")',
+      'import import_fitzroy_core as f; from common import Reporter, connect_pg, require_env',
+      `f.import_brownlow_round_votes(connect_pg(require_env("AFLDB_IMPORT_DATABASE_URL")), Reporter(), [], {1: N(season=${season})}, N(source_key="afltables"), [])`,
+    ].join('\n')]);
+    // The locks and the row of a finalisation (admin-brownlow.ts runMatchMutation takes this lock first).
+    const page = postgres(dsn, { max: 1, onnotice: () => {} });
+    const finalise = () => page.begin(async (tx) => {
+      await tx`SELECT pg_advisory_xact_lock(717275, 3)`;
+      await tx`INSERT INTO brownlow_round_votes (season, player_id, round_number, played, votes, source_id)
+               SELECT ${season}, (SELECT min(id) FROM players), 1, true, 3, id FROM sources WHERE key = 'manual_admin_edit'`;
+    });
+    try {
+      const stopped = await races.stoppedBefore('DELETE', 'brownlow_round_votes', loader);
+      let admin;
+      let run;
+      try {
+        admin = await races.attempt(stopped.pid, finalise);
+      } finally {
+        run = await stopped.finish();
+      }
+      await admin.result;
+      expect(run.status, run.output).toBe(0);
+      const [{ n }] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM brownlow_round_votes WHERE season = ${season}`;
+      expect(n, 'a finalised vote may not be deleted by the loader').toBe(1);
+      expect(admin.waited).toBe(true);
+      const refused = await loader().done;
+      expect(refused.status, refused.output).not.toBe(0);
+      expect(refused.output).toContain('hold admin-finalised Brownlow');
+    } finally {
+      await sql`DELETE FROM brownlow_round_votes WHERE season = ${season}`;
+      await page.end({ timeout: 5 });
+    }
+  }, 300_000);
+
   describe('a promoted award file', () => {
     const CASES = [
       { key: 'all_australian', table: 'award_winners', slug: 'all-australian', name: 'Issue Fourfourtwo', record: '1996:Issue Fourfourtwo:' },
@@ -326,30 +458,59 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
         INSERT INTO ${sql(c.table)} (award_id, season, player_name_raw, link_status_value, source_id, source_record_id)
         VALUES (${award.id}, 1996, ${c.name}, 'unmatched', ${source.id}, ${c.record}) RETURNING id::int AS id`;
       const other = await playerOutside(c.table);
+      const reported: string[] = [];
       const promote = async (tx: postgres.TransactionSql, player = c.name as string) => {
         await DATASETS[c.key].preparePromotion?.([], { sql: tx as never });
         return DATASETS[c.key].promoteRow(
           { player, year: '1996', source_key: c.record, club: null, position: null, captain: null, is_season_winner: '0', ineligible: '0', votes: null },
           { season: 1996, round_number: 1, player_id: other, link_status: 'unique', club_id: null, opponent_club_id: null },
-          { sql: tx as never, awardId: award.id, sourceId: source.id, batchId: null as never });
+          { sql: tx as never, awardId: award.id, sourceId: source.id, batchId: null as never, report: (message) => { reported.push(message); } });
       };
-      return { id: row.id, other, promote };
+      return { id: row.id, other, promote, reported };
     }
 
     it.each(CASES)('$key: keeps the player an administrator chose, and a confirmed-unlinked decision', async (c) => {
-      const { id, other, promote } = await stored(c);
+      const { id, other, promote, reported } = await stored(c);
       const [chosen] = await sql<{ id: number }[]>`SELECT id FROM players WHERE id <> ${other} ORDER BY id DESC LIMIT 1`;
       expect(await link(c.table, id, chosen.id)).toEqual({ ok: true });
       await sql.begin((tx) => promote(tx));
       expect(await rowOf(c.table, id)).toEqual({ id, player: chosen.id, status: 'resolved' });
+      expect(reported).toEqual([expect.stringContaining(`resolves to player ${other}, but an administrator linked player ${chosen.id}`)]);
 
       await sql`DELETE FROM player_link_resolutions WHERE admin_user_id = ${adminId}`;
       await sql`UPDATE ${sql(c.table)} SET player_id = NULL, link_status_value = 'unmatched' WHERE id = ${id}`;
       expect(await confirmUnlinked({ targetTable: c.table, targetId: id, adminUserId: adminId, note: NOTE })).toEqual({ ok: true });
       await sql.begin((tx) => promote(tx));
       expect(await rowOf(c.table, id)).toEqual({ id, player: null, status: 'unmatched' });
+      expect(reported[1]).toContain('an administrator confirmed the row unlinked');
       if (c.key === 'rising_star') {
-        await expect(sql.begin((tx) => promote(tx, 'Somebody Else'))).rejects.toThrow(/carries an administrator's player-link decision/);
+        await expect(sql.begin((tx) => promote(tx, 'Somebody Else'))).rejects.toThrow(/use the stored name for this row in the file/);
+        expect(await rowOf(c.table, id)).toEqual({ id, player: null, status: 'unmatched' });
+      }
+    }, 60_000);
+
+    it('the promotion returns what it did not apply, and keeps it with the batch', async () => {
+      const c = CASES[1];
+      const { id, other } = await stored(c);
+      const [chosen] = await sql<{ id: number }[]>`SELECT id FROM players WHERE id <> ${other} ORDER BY id DESC LIMIT 1`;
+      expect(await link(c.table, id, chosen.id)).toEqual({ ok: true });
+      const payload = { player: c.name, source_key: c.record, is_season_winner: '0', ineligible: '0', votes: null };
+      const resolved = { season: 1996, round_number: 1, player_id: other, link_status: 'unique', club_id: null, opponent_club_id: null };
+      const [submission] = await sql<{ id: number }[]>`
+        INSERT INTO data_submissions (dataset, filename, content, content_sha256, uploaded_by, row_count, status)
+        VALUES (${c.key}, 'i442.csv', ${Buffer.from('player\n')}, ${`i442-${Date.now()}`}, ${adminId}, 1, 'approved') RETURNING id`;
+      try {
+        await sql`INSERT INTO data_submission_rows (submission_id, row_no, payload, verdict, reasons)
+                  VALUES (${submission.id}, 1, ${sql.json(payload)}, 'ok', ${sql.json({ reasons: [], resolved })})`;
+        const result = await promoteSubmission(submission.id);
+        const kept = [expect.stringContaining(`linked player ${chosen.id}; the administrator's decision was kept`)];
+        expect(result).toMatchObject({ ok: true, applied: 1, notices: kept });
+        const [batch] = await sql`SELECT validation_result AS v FROM import_batches WHERE notes = ${`submission ${submission.id}`}`;
+        expect(batch.v).toEqual({ notices: kept });
+        expect(await rowOf(c.table, id)).toEqual({ id, player: chosen.id, status: 'resolved' });
+      } finally {
+        await sql`DELETE FROM data_submission_rows WHERE submission_id = ${submission.id}`;
+        await sql`DELETE FROM data_submissions WHERE id = ${submission.id}`;
       }
     }, 60_000);
 

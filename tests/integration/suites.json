@@ -72,7 +72,7 @@
     "tests/integration/derived-rebuild-parity.test.ts": {"minPassed":{"tier-p":1,"seeded":1}},
     "tests/integration/dob-enrichment-issues.test.ts": {"minPassed":{"tier-p":40,"seeded":40}},
     "tests/integration/draft-linkage.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
-    "tests/integration/draftguru-import.test.ts": {"minPassed":{"tier-p":36,"seeded":48}},
+    "tests/integration/draftguru-import.test.ts": {"minPassed":{"tier-p":36,"seeded":49}},
     "tests/integration/email-intake.test.ts": {"minPassed":{"tier-p":6,"seeded":6}},
     "tests/integration/first-kick-goal-reload-links.test.ts": {"minPassed":{"tier-p":23,"seeded":23}},
     "tests/integration/fk-indexes.test.ts": {"minPassed":{"tier-p":3,"seeded":3}},
@@ -99,7 +99,7 @@
       ]
     },
     "tests/integration/home-records.test.ts": {"minPassed":{"tier-p":7,"seeded":7}},
-    "tests/integration/import-link-races.test.ts": {"minPassed":{"tier-p":26,"seeded":26}},
+    "tests/integration/import-link-races.test.ts": {"minPassed":{"tier-p":41,"seeded":41}},
     "tests/integration/import-role-match-lock.test.ts": {"minPassed":{"import-role-match-lock":1}},
     "tests/integration/import-role-parity.test.ts": {"minPassed":{"tier-p":2,"seeded":2}},
     "tests/integration/isolated-populated-lifecycle.test.ts": {"minPassed":{"populated-lifecycle":17}},

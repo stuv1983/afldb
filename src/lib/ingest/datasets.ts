@@ -133,10 +133,12 @@ async function lockAwardRows(sql: Sql, table: 'award_winners' | 'award_nominatio
 /**
  * AFLDB-ISSUE-442: the link an administrator decided for the row this file row writes over, or null when nobody has.
  * The upserts below re-assert `player_id` from the file, so without this a corrected file undid the decision. A file
- * that names somebody else under the same key refuses: the decision was about the stored name.
+ * that names somebody else under the same key refuses: the decision was about the stored name. A file whose name
+ * resolves to another player keeps the decision and reports it.
  */
 async function heldLinkDecision(
   sql: Sql, table: 'award_winners' | 'award_nominations', awardId: number | null, recordId: string | null, name: string | null,
+  filePlayerId: number | string | null | undefined, report?: (message: string) => void,
 ): Promise<{ playerId: number | null; status: string } | null> {
   const [held] = await sql<{ id: number; name: string; status: string; action: string; playerId: number | null }[]>`
     SELECT t.id, t.player_name_raw AS name, t.link_status_value::text AS status, r.action, r.player_id AS "playerId"
@@ -150,8 +152,14 @@ async function heldLinkDecision(
   if (held.name !== name) {
     throw new Error(
       `row "${recordId}" is stored as "${held.name}" and carries an administrator's player-link decision; the file `
-      + `names "${name}". Promoting it would move that decision to another name. Review the row in /admin/player-links.`,
+      + `names "${name}". Nothing was promoted. A file cannot move that decision to another name: use the stored name for `
+      + 'this row in the file, and its other values are applied with the decision kept.',
     );
+  }
+  const decidedPlayer = held.action === 'linked' ? held.playerId : null;
+  if (typeof filePlayerId === 'number' && filePlayerId !== decidedPlayer) {
+    report?.(`row "${recordId}" ("${held.name}"): the file resolves to player ${filePlayerId}, but an administrator `
+      + `${decidedPlayer === null ? 'confirmed the row unlinked' : `linked player ${decidedPlayer}`}; the administrator's decision was kept.`);
   }
   if (held.action === 'linked') return { playerId: held.playerId, status: 'resolved' };
   return { playerId: null, status: ['ambiguous', 'unmatched', 'implausible'].includes(held.status) ? held.status : 'unmatched' };
@@ -194,7 +202,11 @@ export type DatasetSpec = {
   promoteRow: (
     row: Record<string, string | null>,
     resolved: Record<string, number | string | null>,
-    context: { sql: Sql; awardId: number | null; sourceId: number; batchId: ImportBatchId },
+    context: {
+      sql: Sql; awardId: number | null; sourceId: number; batchId: ImportBatchId;
+      /** Something the file asked for that was deliberately not applied (AFLDB-ISSUE-442); kept with the batch. */
+      report?: (message: string) => void;
+    },
   ) => Promise<PromotedRowOutcome>;
   /**
    * Optional whole-submission check, run inside the promotion transaction
@@ -408,8 +420,9 @@ const risingStar: DatasetSpec = {
 
   preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_nominations', 'rising-star'),
 
-  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
-    const held = await heldLinkDecision(sql, 'award_nominations', awardId, row.source_key, row.player);
+  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId, report }) {
+    const held = await heldLinkDecision(
+      sql, 'award_nominations', awardId, row.source_key, row.player, resolved.player_id, report);
     const stats: Record<string, number> = {};
     for (const key of ['kicks', 'handballs', 'disposals', 'marks', 'goals', 'behinds',
       'tackles', 'hitouts', 'frees_for', 'frees_against', 'supercoach', 'afl_fantasy']) {
@@ -505,9 +518,9 @@ const allAustralian: DatasetSpec = {
 
   preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_winners', 'all-australian'),
 
-  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
+  async promoteRow(row, resolved, { sql, awardId, sourceId, batchId, report }) {
     const recordId = `${resolved.season}:${row.player}:${row.club ?? ''}`;
-    const decided = await heldLinkDecision(sql, 'award_winners', awardId, recordId, row.player);
+    const decided = await heldLinkDecision(sql, 'award_winners', awardId, recordId, row.player, resolved.player_id, report);
 
     // AFLDB-ISSUE-165 D-12. This is the SECOND writer of award_winners, and it
     // knows nothing about the correction/void lifecycle: the upsert below

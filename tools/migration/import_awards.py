@@ -1422,8 +1422,6 @@ def import_under_22(
     lock_link_targets(pg, "award_winners")
     source_seasons = {row.season for row in rows}
     prepared_rows = prepared_rows or prepare_under_22(pg, rows, clubs)
-    # Read again under the lock: main() prepared the rows before any group ran.
-    confirmed_unlinked = load_confirmed_under_22_unlinked(pg, source_id)
 
     first_season = min(source_seasons)
     last_season = max(source_seasons)
@@ -1455,7 +1453,7 @@ def import_under_22(
     keys = [row.source_key for row in rows]
     with pg.cursor() as cur:
         cur.execute(
-            """SELECT source_record_id, award_id, player_name_raw,
+            """SELECT source_record_id, id, award_id, player_name_raw,
                       link_status_value::text, player_id, candidate_count
                  FROM award_winners
                 WHERE source_id = %s
@@ -1502,17 +1500,39 @@ def import_under_22(
     prepared: list[tuple] = []
     status_counts = {"unique": 0, "resolved": 0, "ambiguous": 0,
                      "unmatched": 0, "implausible": 0}
+    restored: list[str] = []
     for row in rows:
         club_id, player_id, status, candidate_count = prepared_rows[row.source_key]
         prior = existing.get(row.source_key)
         if prior is not None:
-            prior_award_id, prior_name, prior_status, prior_player_id, prior_candidates = prior
+            prior_id, prior_award_id, prior_name, prior_status, prior_player_id, prior_candidates = prior
             if prior_award_id != award_id:
                 raise RuntimeError(
                     f"{row.source_key}: existing source row belongs to award {prior_award_id}, "
                     f"not {award_id}"
                 )
-            if prior_status == "resolved" and prior_player_id is not None:
+            # The latest stored decision governs, not what the row says: an import
+            # before AFLDB-ISSUE-442 could undo the row and leave the decision.
+            action, decided_player = decisions.get(prior_id, (None, None))
+            if action is not None:
+                if prior_name != row.player:
+                    raise RuntimeError(
+                        f"{row.source_key}: source player changed from {prior_name!r} to "
+                        f"{row.player!r}; review the {action.replace('_', '-')} decision first"
+                    )
+                if action == "linked":
+                    player_id, status = decided_player, "resolved"
+                else:
+                    player_id = None
+                    status = (prior_status if prior_status in ("ambiguous", "unmatched", "implausible")
+                              else "unmatched")
+                candidate_count = prior_candidates
+                if (prior_player_id, prior_status) != (player_id, status):
+                    restored.append(
+                        f"22 Under 22 id={prior_id} [{row.source_key}] {prior_name!r}: the row said "
+                        f"player {prior_player_id} ({prior_status}); restored the administrator's decision: "
+                        + (f"player {player_id}" if player_id is not None else "confirmed unlinked"))
+            elif prior_status == "resolved" and prior_player_id is not None:
                 if prior_name != row.player:
                     raise RuntimeError(
                         f"{row.source_key}: source player changed from {prior_name!r} to "
@@ -1521,14 +1541,6 @@ def import_under_22(
                 player_id = prior_player_id
                 status = "resolved"
                 candidate_count = prior_candidates
-            elif row.source_key in confirmed_unlinked:
-                vetted_name, vetted_status, vetted_candidates = confirmed_unlinked[row.source_key]
-                if vetted_name != row.player:
-                    raise RuntimeError(
-                        f"{row.source_key}: source player changed from {vetted_name!r} to "
-                        f"{row.player!r}; review the confirmed-unlinked decision first"
-                    )
-                player_id, status, candidate_count = None, vetted_status, vetted_candidates
 
         status_counts[status] += 1
         prepared.append((
@@ -1582,6 +1594,8 @@ def import_under_22(
     replay_admin_overrides(pg, "award_winners")
     pg.commit()
 
+    for message in restored:
+        rep.warn(message)
     linked = status_counts["unique"] + status_counts["resolved"]
     rep.result(
         "22 Under 22 selections",

@@ -2185,6 +2185,36 @@ describe.skipIf(!canRun)(
         expect(run.output).toContain('a draft record changed after the first check');
       }, 900_000);
 
+      it('the state the reload guard compares under its locks changes with every kind of row the guard reads', async () => {
+        const source = readFileSync(join(root, 'tools', 'rebuild', 'draftguru', 'reload_guard.py'), 'utf8');
+        const query = /STORED_STATE_SQL = """([\s\S]+?)"""/.exec(source)![1].replaceAll('%(source)s', String(draftguruSourceId));
+        const [, person] = people;
+        const CHANGES: [string, string][] = [
+          ['a pick alone', `UPDATE draft_picks SET detail = '${MANUAL}' WHERE id = ${person.pickId}`],
+          ['a pick of another source', `UPDATE draft_picks SET source_id = (SELECT id FROM sources WHERE key = 'manual_admin_edit') WHERE id = ${person.pickId}`],
+          ['a person alone', `UPDATE draft_persons SET confidence_notes = '${MANUAL}' WHERE id = ${person.id}`],
+          ['an edit record alone', `INSERT INTO data_edits (table_name, row_id, field_group, old_values, new_values, admin_user_id)
+            VALUES ('draft_picks', ${person.pickId}, 'notes', '{}', '{}', ${adminId})`],
+          ['the kind of an edit record', `UPDATE data_edits SET field_group = 'issue443' WHERE table_name = 'draft_picks' AND admin_user_id = ${adminId}`],
+          ['an override alone', `INSERT INTO data_overrides (entity_type, entity_key, field_group, override_values, admin_user_id)
+            VALUES ('draft_picks', 'issue-443|fixture', 'issue443', '{}', ${adminId})`],
+          ['a club slug', `UPDATE clubs SET slug = 'issue-443-fixture' WHERE id = (SELECT min(id) FROM clubs)`],
+        ];
+        const read = async (tx: postgres.TransactionSql) => JSON.stringify(Object.values((await tx.unsafe(query))[0]));
+        const undone = new Error('undo');
+        await expect(sql.begin(async (tx) => {
+          let before = await read(tx);
+          expect(await read(tx), 'nothing changed').toBe(before);
+          for (const [what, change] of CHANGES) {
+            expect((await tx.unsafe(change)).count, what).toBeGreaterThan(0);
+            const after = await read(tx);
+            expect(after, what).not.toBe(before);
+            before = after;
+          }
+          throw undone;
+        })).rejects.toBe(undone);
+      }, 120_000);
+
       it('an edit made while a reload runs waits for it, however long, and is then recorded', async () => {
         const [, person] = people;
         const stopped = await startStoppedAt('sync_backlog_issues', []);

@@ -81,8 +81,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import (  # noqa: E402
-    Reporter, connect_pg, import_batch, load_env, replay_admin_overrides, require_env,
-    safe_dsn,
+    Reporter, connect_pg, import_batch, load_env, lock_link_targets, replay_admin_overrides,
+    require_env, safe_dsn,
 )
 from father_son import normalise_name  # noqa: E402
 
@@ -963,7 +963,8 @@ def refuse_protected_retirements(pg: Any, source_id: int, keys: list[str]) -> No
     carries a different source_id and is outside this scope entirely.
 
     Raised BEFORE the import batch opens, so a refused run writes nothing at all
-    -- not even a batch row. The refusal deliberately has no --force: the
+    -- not even a batch row -- and again inside the load, with the rows locked
+    (AFLDB-ISSUE-442). The refusal deliberately has no --force: the
     operator's route is to reinstate or resolve the decision in Special records,
     which is a decision, not a flag.
     """
@@ -1020,6 +1021,10 @@ def write_rows(pg: Any, resolutions: list[Resolution], source_id: int,
 
     with import_batch(pg, SOURCE_KEY, LOAD_TOOL, TARGET_TABLE) as batch:
         batch.records_read = len(resolutions)
+        # AFLDB-ISSUE-442: opening the batch committed, so a suppression or correction may have been saved since the
+        # check above. From here a page waits for this load, and finds the row as the load left it.
+        lock_link_targets(pg, TARGET_TABLE)
+        refuse_protected_retirements(pg, source_id, [r.row["event_key"] for r in resolutions])
         with pg.cursor() as cur:
             values = []
             for res in resolutions:

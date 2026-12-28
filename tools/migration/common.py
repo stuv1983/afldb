@@ -350,7 +350,7 @@ def copy_rows(conn: psycopg.Connection, table: str, columns: Sequence[str],
 #   2. the draft_persons row;
 #   3. the target rows, ascending id (award_winners, award_nominations,
 #      hall_of_fame, honour_team_members, captaincies, player_achievements,
-#      draft_picks);
+#      after_siren_kicks, draft_picks);
 #   4. the awards definition row;
 #   5. the players row, and only then the players table lock.
 #
@@ -758,7 +758,8 @@ def reload_keyed(
                 f"""UPDATE {_INCOMING} i
                        SET _dec_action = d.action,
                            _dec_player = d.player_id,
-                           _dec_status = e.link_status_value::text
+                           _dec_status = CASE WHEN e.link_status_value::text IN ('unique', 'resolved')
+                                              THEN 'unmatched' ELSE e.link_status_value::text END
                       FROM public.{table} e
                       JOIN {_DECISIONS} d ON d.target_id = e.id
                      WHERE {scope_e}

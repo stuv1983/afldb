@@ -40,9 +40,10 @@ export function importRaces(sql: postgres.Sql, ownerDsn: string, importDsn: stri
 
   /**
    * Start `run` and return once its session is about to make its first `operation` on `table` (a statement trigger, so
-   * a statement that matches no row stops too). Only afldb_import sessions stop; the pages here connect as the owner.
+   * a statement that matches no row stops too), or has just made it. Only afldb_import sessions stop; the pages here
+   * connect as the owner.
    */
-  async function stoppedBefore(operation: string, table: string, run: () => Run) {
+  async function stoppedBefore(operation: string, table: string, run: () => Run, timing: 'BEFORE' | 'AFTER' = 'BEFORE') {
     const holder = postgres(ownerDsn, { max: 1, onnotice: () => {} });
     const key = Math.floor(Math.random() * 1_000_000_000);
     const drop = async () => { await sql.unsafe(`DROP TRIGGER IF EXISTS i442_barrier ON ${table}; DROP FUNCTION IF EXISTS i442_barrier()`); };
@@ -60,13 +61,13 @@ export function importRaces(sql: postgres.Sql, ownerDsn: string, importDsn: stri
           IF session_user = 'afldb_import' THEN PERFORM pg_advisory_xact_lock_shared(${BARRIER}, ${key}); END IF;
           RETURN NULL;
         END $$;
-        CREATE TRIGGER i442_barrier BEFORE ${operation} ON ${table} FOR EACH STATEMENT EXECUTE FUNCTION i442_barrier()`);
+        CREATE TRIGGER i442_barrier ${timing} ${operation} ON ${table} FOR EACH STATEMENT EXECUTE FUNCTION i442_barrier()`);
       await holder`SELECT pg_advisory_lock(${BARRIER}, ${key})`;
       started = run();
       const current = started;
       let pid = 0;
-      await until(`the importer stops before ${operation} on ${table}`, async () => {
-        if (current.finished) throw new Error(`the importer ended before ${operation} on ${table}:\n${current.output}`);
+      await until(`the importer stops ${timing} ${operation} on ${table}`, async () => {
+        if (current.finished) throw new Error(`the importer ended without stopping ${timing} ${operation} on ${table}:\n${current.output}`);
         const [waiter] = await sql<{ pid: number }[]>`
           SELECT pid FROM pg_locks WHERE locktype = 'advisory' AND classid = ${BARRIER} AND objid = ${key} AND NOT granted`;
         pid = waiter?.pid ?? 0;

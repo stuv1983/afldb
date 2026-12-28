@@ -179,7 +179,7 @@ def _key_arrays(rows: list[dict], key_columns: tuple[str, ...], source_id: int) 
 STORED_STATE_SQL = """
     SELECT (SELECT md5(string_agg(md5(k::text), '' ORDER BY k.id)) FROM public.draft_picks k),
            (SELECT md5(string_agg(md5(p::text), '' ORDER BY p.id)) FROM public.draft_persons p WHERE p.source_id = %(source)s),
-           (SELECT md5(string_agg(e.id::text || ':' || e.row_id::text, ',' ORDER BY e.id)) FROM public.data_edits e
+           (SELECT md5(string_agg(concat_ws(':', e.id, e.row_id, e.field_group), ',' ORDER BY e.id)) FROM public.data_edits e
              WHERE e.table_name = 'draft_picks'),
            (SELECT md5(string_agg(md5(o::text), '' ORDER BY o.id)) FROM public.data_overrides o
              WHERE o.entity_type = 'draft_picks'),
