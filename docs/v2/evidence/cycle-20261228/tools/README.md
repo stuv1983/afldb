@@ -43,3 +43,22 @@ The 6 failures were a fault of the test folder: its DraftGuru snapshot had no `p
 
 **Not run:** `test:e2e:designs`, `test:a11y`, `test:admin-components` and `test:integration:all` in full. Their verdicts were tested with made-up reports and
 runners, and the skip reporter with a small Playwright project. The floor of 191 is the last measured count; 83 comes from Playwright's test list.
+
+## Second round, after the review
+The review found that `run-vitest.mjs`, reached through a junction or symlink, did nothing and exited 0: its start guard compared the typed path with the resolved
+one. **46 programs** in `tools/` and `deploy/` had such a guard. All now compare the real files, and a test refuses the old form. Programs that look only at
+their own file name were not affected. A workstation `Fetch` or `Watch` without `-Operational` also ended with 0 while all was well; it now does nothing and
+ends with 4 every time, and `TestAlarm` names an installed task that lacks the switch.
+
+| Run | Revision | Passed / failed / skipped | Exit |
+|---|---|---|---|
+| Reviewer's full DB-free suite, Linux | `fdef08b5` | 15,524 / 0 / 24 | 0 |
+| Reviewer's `test:e2e:designs --designs classic --with-a11y` | `fdef08b5` | 191 / 0 / 3; accessibility 83 / 0 / 0 | 3, partial by request |
+| Reviewer's `test:admin-components` | `fdef08b5` | 10 / 0 / 0 | 0 |
+| Full DB-free suite after the fixes, Linux, ladder witness not staged | `9b4c6da6` | 15,526 / 1 / 25, all skips declared by title | 1 |
+| Eight files, with the failed one, after the correction and the merge with `main` | `e521073c` | 513 / 0 / 1 | 0 |
+| Workstation tests, Windows | `6763ce6c` | 88 / 0 / 0 | 0 |
+| All workstation mutants, Windows | `9b4c6da6` | 83 run, 0 survived | 0 |
+
+The one failure was the generated stage map in `docs/v2/architecture.md`: it holds line numbers, which the start-guard change moved by one. It was generated again. The full suite was
+not repeated after that. After the runs the event log still held the same three entries.
