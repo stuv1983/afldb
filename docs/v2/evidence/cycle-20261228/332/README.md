@@ -94,7 +94,7 @@ No id was reused between the two seasons, and no player had two. No published na
 
 ## Tests
 
-Focused files only, because no application code changed; the full DB-free suite, the integration suites and the browser run were not repeated. Result: @@T@@.
+Focused files only, because no application code changed; the full DB-free suite, the integration suites and the browser run were not repeated. Six files on Linux, Node 22.23.2, revision `983fefd2`: 737 passed, 0 failed, 1 skipped, exit 0. The 2025 rehearsal and the last undo run ended with exit 0; earlier attempts stopped on faults in these scripts, which were fixed.
 
 ## Safe reductions, proposed and not built
 
