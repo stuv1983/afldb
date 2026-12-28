@@ -123,11 +123,11 @@ In 15 seasons no debutant shared a name with an open drafted person of the same 
    AFLDB's own identity, plus a test; roughly 30 to 60 lines, no migration. It uses the existing audited action and its Super Admin right, and alters **no** approved
    identity rule (O-2 stays). Not built: the owner chooses.
 5. **Use the player-details feed as a further check**, never as a reason to link. For the 749 debutants since 2012 whose id DEV holds, the retained roster has a birth date for every one. It equals AFLDB's for 645
-   of 657 (AFLDB has none for the other 92, the 2026 debutants). Compared with the draft record, the age at the draft was within one year for 746 of 747. So "age differs by more than a year" or "birth date differs"
-   would send a namesake of another age to review and wrongly hold about one player in 750 on the age test. Draft year and pick are weaker: equal for 490 of 564. Cost: a second provider
-   request (one per club and season) outside the nightly timer, a place to keep it, a new rule version, tests, and the owner's approval of the feed, which is not approved for use today. Not known: whether a new
+   of 657 (AFLDB has none for the other 92). Compared with the draft record, the age at the draft was within one year for 746 of 747. So "age differs by more than a year" or "birth date differs"
+   would send a namesake of another age to review and wrongly hold about one player in 750 on the age test, but 12 of 657 on an exact birth date. Draft year and pick are weaker: equal for 490 of 564. Cost: a second provider
+   request (one per club and season) outside the nightly timer, a place to keep it, a new rule version, tests, and the owner's approval of the feed, whose promotion policy is "not yet declared". Not known: whether a new
    player is in the feed with a birth date before the first match, because the retained roster was taken in September 2026.
-6. **Show names in "Linked, waiting for the next settle".** The list shows provider ids only, so today each must be opened to check the day's links.
+6. **Show names in "Linked, waiting for the next settle".** The list shows provider ids only, and the page behind it the source's name and an AFLDB player number, so today each must be opened, and the player looked up, to check the day's links.
 
 Not recommended: registering every drafted player in advance. It saves about 4 steps a season and publishes many people who never play.
 

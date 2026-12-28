@@ -16,8 +16,8 @@
 >    ready. The page then looks normal: one name, one player or draft selection, and a sentence such as "selected by the club in the 2024 draft".
 >    So before I tick, I compare the player with something outside AFLDB, for example the club's announcement of the debut: is this the person drafted
 >    in that year, of that age, or a new signing? If I am not sure, I leave the player unticked.
-> 7. I check the day's links before the next 05:00 run: I open each player under "Linked, waiting for the next settle" (the list shows ids, the page behind
->    it shows the names) and make the comparison of point 6 again. Until that run I can revoke a link; after it I cannot do so on a page.
+> 7. I check the day's links before the next 05:00 run: I open each player under "Linked, waiting for the next settle" (the list shows ids; the page
+>    behind it shows the source's name and the AFLDB player number) and make the comparison of point 6 again. Until that run I can revoke a link; after it I cannot do so on a page.
 > 8. If the source later changes a linked player's name, nothing tells me.
 > 9. Any change to the conditions gets a new rule version and needs my acceptance again.
 >
