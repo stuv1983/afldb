@@ -87,13 +87,32 @@ if (cluster.isPrimary) {
   const MAX_RESTARTS = 10;
   const restarts = [];
 
+  // AFLDB-ISSUE-446: the signal that started the stop, or null while serving.
+  // Next's own handler ends a worker with process.exit(143) (130 on SIGINT),
+  // not by the signal, so an exit's shape cannot tell a stop from a crash. The
+  // primary's own state does. Without it every worker of a stopping primary was
+  // replaced, and the old release answered again until the primary left.
+  let stopping = null;
+  const reforks = new Set();
+  // `ordinals` holds exactly the workers that have not exited yet. Status 0: a
+  // requested stop is a success to systemd, and Restart=always applies to it.
+  const exitWhenStopped = () => {
+    if (ordinals.size > 0) return;
+    console.log('[afldb] all workers stopped');
+    process.exit(0);
+  };
+
   cluster.on('exit', (worker, code, signal) => {
     const ordinal = ordinals.get(worker.id);
     ordinals.delete(worker.id);
 
-    // A worker that exits on SIGTERM/SIGINT is a deliberate shutdown.
-    if (signal === 'SIGTERM' || signal === 'SIGINT') return;
+    if (stopping) {
+      exitWhenStopped();
+      return;
+    }
 
+    // Not stopping: whatever ended the worker, a SIGTERM sent to it alone
+    // included, its place has to be filled.
     const now = Date.now();
     while (restarts.length > 0 && now - restarts[0] > RESTART_WINDOW_MS) restarts.shift();
     restarts.push(now);
@@ -112,15 +131,35 @@ if (cluster.isPrimary) {
       + `restarting in ${delay}ms`,
     );
     // Deliberately not unref()'d: this timer must keep the primary alive long
-    // enough to fork the replacement.
-    setTimeout(() => fork(ordinal ?? ordinals.size + 1), delay);
+    // enough to fork the replacement. A stop cancels it.
+    const timer = setTimeout(() => {
+      reforks.delete(timer);
+      fork(ordinal ?? ordinals.size + 1);
+    }, delay);
+    reforks.add(timer);
   });
 
+  // The primary leaves as soon as the last worker has: the listening socket is
+  // the primary's, and nothing can answer in between. A worker still busy after
+  // DRAIN_MS is killed; DRAIN_MS is the time the primary always used to wait,
+  // so no stop takes longer than before.
+  const DRAIN_MS = 5000;
   const shutdown = (signal) => {
+    if (stopping) {
+      console.log(`[afldb] ${signal} received, already stopping`);
+      return;
+    }
+    stopping = signal;
     console.log(`[afldb] ${signal} received, stopping workers`);
+    for (const timer of reforks) clearTimeout(timer);
     for (const worker of Object.values(cluster.workers ?? {})) worker?.kill(signal);
-    // Give workers a moment to close connections before exiting.
-    setTimeout(() => process.exit(0), 5000).unref();
+    setTimeout(() => {
+      console.error(`[afldb] ${ordinals.size} worker(s) still running after ${DRAIN_MS}ms; killing them`);
+      for (const worker of Object.values(cluster.workers ?? {})) worker?.kill('SIGKILL');
+      // A worker SIGKILL cannot end at once must not hold the restart up.
+      setTimeout(() => process.exit(0), 250);
+    }, DRAIN_MS);
+    exitWhenStopped();
   };
   process.on('SIGTERM', () => shutdown('SIGTERM'));
   process.on('SIGINT', () => shutdown('SIGINT'));

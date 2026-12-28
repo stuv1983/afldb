@@ -2648,6 +2648,166 @@ const checkerBash = (() => {
   return r.status === 0;
 })();
 
+// ---------------------------------------------------------------------------- AFLDB-ISSUE-446
+
+/**
+ * AFLDB-ISSUE-446 — a stopping primary took its workers' exit code 143 for a crash and forked replacements, so the old
+ * release answered again inside a restart. The REAL server-cluster.mjs supervises a stub that ends as Next's own handler does
+ * (close, then exit 143 or 130). Linux only: Windows has no signals to deliver.
+ */
+describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a crashed worker is still replaced', () => {
+  const STUB = `
+    import http from 'node:http';
+    const mode = process.env.STUB_MODE ?? '';
+    console.log('[stub] up ' + process.pid + ' ordinal ' + process.env.AFLDB_WORKER_ID);
+    if (mode === 'crash-at-boot') process.exit(1);
+    const server = http.createServer((req, res) => {
+      if (req.url === '/slow') { console.log('[stub] slow'); setTimeout(() => res.end('slow ' + process.pid), 1500); } else res.end(String(process.pid));
+    });
+    server.listen(Number(process.env.PORT), '127.0.0.1', () => console.log('[stub] listening ' + process.pid));
+    const end = (code) => () => { if (mode !== 'ignore') server.close(() => process.exit(code)); };
+    process.on('SIGTERM', end(143));
+    process.on('SIGINT', end(130));
+  `;
+  const started: { child: ChildProcess; dir: string }[] = [];
+  afterAll(() => {
+    for (const { child, dir } of started) {
+      if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  async function cluster(workers: number, mode = '') {
+    const { createServer: tcp } = await import('node:net');
+    const port = await new Promise<number>((done) => {
+      const s = tcp();
+      s.listen(0, '127.0.0.1', () => { const p = (s.address() as { port: number }).port; s.close(() => done(p)); });
+    });
+    const dir = mkdtempSync(join(tmpdir(), 'afldb-446-'));
+    mkdirSync(join(dir, 'deploy'));
+    mkdirSync(join(dir, '.next', 'standalone'), { recursive: true });
+    copyFileSync(join(REPO, 'deploy', 'server-cluster.mjs'), join(dir, 'deploy', 'server-cluster.mjs'));
+    writeFileSync(join(dir, '.next', 'standalone', 'package.json'), '{"type":"module"}');
+    writeFileSync(join(dir, '.next', 'standalone', 'server.js'), STUB);
+    const child = spawn(process.execPath, ['deploy/server-cluster.mjs'], {
+      cwd: dir, stdio: ['ignore', 'pipe', 'pipe'],
+      env: { PATH: process.env.PATH, PORT: String(port), AFLDB_WORKERS: String(workers), STUB_MODE: mode } as unknown as NodeJS.ProcessEnv,
+    });
+    started.push({ child, dir });
+    let out = '';
+    child.stdout!.on('data', (d) => { out += d; });
+    child.stderr!.on('data', (d) => { out += d; });
+    const exited = new Promise<{ code: number | null; signal: string | null; at: number }>((done) => {
+      child.once('close', (code, signal) => done({ code, signal, at: Date.now() }));
+    });
+    const until = async (what: string, ok: () => boolean, ms = 15_000) => {
+      const deadline = Date.now() + ms;
+      while (!ok()) {
+        if (Date.now() > deadline) throw new Error(`timed out waiting for ${what}: ${out}`);
+        await new Promise((r) => setTimeout(r, 10));
+      }
+    };
+    const count = (text: string) => out.split(text).length - 1;
+    const pids = () => [...out.matchAll(/\[stub\] listening (\d+)/g)].map((m) => Number(m[1]));
+    const ordinalOf = (pid: number) => new RegExp(`up ${pid} ordinal (\\d+)`).exec(out)?.[1];
+    // Its own connection each time: a kept-alive one would not show whether the port is open.
+    const ask = async (path = '/') => (await fetch(`http://127.0.0.1:${port}${path}`, { headers: { connection: 'close' } })).text();
+    if (mode !== 'crash-at-boot') await until('every worker', () => pids().length === workers);
+    return { child, exited, until, count, pids, ordinalOf, ask, out: () => out, forks: () => count('[stub] up ') };
+  }
+
+  it.each([['SIGTERM'], ['SIGINT']] as const)('%s: no replacement, status 0, and the primary leaves with its last worker', async (signal) => {
+    const c = await cluster(4);
+    const at = Date.now();
+    c.child.kill(signal);
+    const end = await c.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(2500); // it used to wait 5 s, with replacements serving
+    expect(c.forks()).toBe(4);
+    expect(c.out()).not.toContain('restarting in');
+    expect(c.out()).toContain('[afldb] all workers stopped');
+    await expect(c.ask()).rejects.toThrow();
+  }, 30_000);
+
+  it('repeated signals: one stop; a request in progress is answered, a new connection is refused', async () => {
+    const c = await cluster(2);
+    const slow = c.ask('/slow');
+    await c.until('the slow request', () => c.count('[stub] slow') === 1);
+    c.child.kill('SIGTERM');
+    await c.until('the stop', () => c.count('SIGTERM received, stopping workers') === 1);
+    c.child.kill('SIGTERM');
+    c.child.kill('SIGINT');
+    await c.until('the repeats', () => c.count('received, already stopping') === 2);
+    expect(await slow).toMatch(/^slow \d+$/);
+    await expect(c.ask()).rejects.toThrow();
+    expect(await c.exited).toMatchObject({ code: 0, signal: null });
+    expect(c.count('stopping workers')).toBe(1);
+    expect(c.forks()).toBe(2);
+  }, 30_000);
+
+  it('a worker that ignores the signal is killed after the old 5 s wait, and none is forked', async () => {
+    const c = await cluster(2, 'ignore');
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    const end = await c.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeGreaterThanOrEqual(4900);
+    expect(end.at - at).toBeLessThan(7000);
+    expect(c.out()).toContain('2 worker(s) still running after 5000ms; killing them');
+    expect(c.forks()).toBe(2);
+    for (const pid of c.pids()) expect(existsSync(`/proc/${pid}`)).toBe(false);
+  }, 30_000);
+
+  it('a worker that crashes during the stop is not replaced', async () => {
+    const c = await cluster(2, 'ignore');
+    c.child.kill('SIGTERM');
+    await c.until('the stop', () => c.count('stopping workers') === 1);
+    const at = Date.now();
+    for (const pid of c.pids()) process.kill(pid, 'SIGKILL');
+    expect(await c.exited).toMatchObject({ code: 0, signal: null });
+    expect(Date.now() - at).toBeLessThan(2500);
+    expect(c.forks()).toBe(2);
+    expect(c.out()).not.toContain('restarting in');
+  }, 30_000);
+
+  it('while serving, any worker exit is replaced with back-off under the same ordinal; a stop cancels a waiting replacement', async () => {
+    const c = await cluster(2);
+    const [first, second] = c.pids();
+    process.kill(first, 'SIGKILL');
+    await c.until('the first replacement', () => c.pids().length === 3);
+    expect(c.out()).toContain(`worker ${first} (id ${c.ordinalOf(first)}) exited (SIGKILL); restarting in 1000ms`);
+    expect(c.ordinalOf(c.pids()[2])).toBe(c.ordinalOf(first));
+    process.kill(second, 'SIGTERM'); // to the worker alone: not a stop of the cluster
+    await c.until('the second replacement', () => c.pids().length === 4);
+    expect(c.out()).toContain(`worker ${second} (id ${c.ordinalOf(second)}) exited (143); restarting in 2000ms`);
+    expect(await c.ask()).toMatch(/^\d+$/);
+    process.kill(c.pids()[3], 'SIGKILL');
+    await c.until('the third crash', () => c.out().includes('restarting in 4000ms'));
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    const end = await c.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(2500);
+    expect(c.forks()).toBe(4);
+  }, 40_000);
+
+  it('a crash loop still ends the primary with status 1, and a stop inside one ends it with 0', async () => {
+    const loop = await cluster(12, 'crash-at-boot');
+    expect(await loop.exited).toMatchObject({ code: 1, signal: null });
+    expect(loop.out()).toContain('giving up so systemd can back off');
+    expect(loop.forks()).toBeLessThanOrEqual(12);
+
+    const one = await cluster(1, 'crash-at-boot');
+    await one.until('the second crash', () => one.out().includes('restarting in 2000ms'));
+    const at = Date.now();
+    one.child.kill('SIGTERM');
+    const end = await one.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(1500);
+    expect(one.forks()).toBe(2);
+  }, 30_000);
+});
+
 describe.runIf(checkerBash)('AFLDB-ISSUE-330 — post-install check: origin absence, cache HIT, genuine failures', () => {
   const fwd = (p: string) => p.replace(/\\/g, '/');
   const ID = 'bbbbbbbbbbbb-NEWBUILD';
