@@ -5,7 +5,7 @@ connections). Replaces the logging-only packet of 26 December. Production has it
 
 **What changes**, by `deploy/host-policy/dev-caddy-log-filter.patch` (42 lines added, 3 removed), and nothing else:
 
-1. **Logging:** the filter of `deploy/Caddyfile`, for the site log and the global log. DEV's live file is not the repository's and logs with plain `format json`.
+1. **Logging:** the filter of `deploy/Caddyfile`, for the site log and the global log.
 2. **One header:** `Referrer-Policy` becomes `?Referrer-Policy`: set only when the response has none, so the application's stricter value on
    the one-time link pages reaches the browser. Every other page keeps the value it has today.
 
@@ -92,9 +92,8 @@ Error records in `journalctl -u caddy` are filtered the same way.
 ```
 
 Expected: `ROLLED-BACK`. `STOP` means someone changed the live file after step 3: nothing was overwritten; compare the files by hand.
-After a rollback DEV logs query values again and replaces the application's header again.
+After a rollback the previous log format and header rule are back.
 
-## 6. Not covered: the logs already written
+## 6. Not covered
 
-Up to six files (20 MiB each, `roll_keep 5`) of unfiltered history stay in `/var/log/caddy`, readable by root and `caddy` only.
-Deleting them is a separate owner decision; they otherwise roll away with traffic.
+The logs already written are not changed or deleted by this packet. That is a separate owner decision.

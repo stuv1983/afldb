@@ -15,7 +15,20 @@ keeps the value it had. Caddy's own 502 has no such header, before and after; br
 `npm run test:proxy-links` ([docs/testing.md](../../../../testing.md) section 10) replaces the one-off scripts. It opens and submits both links, scripts off and on,
 directly and behind each proxy configuration, and adds the checks in the table below. Results on streamanator, Node 22.23.2, production-mode build, Chromium:
 
-RESULTS
+| Proxy configurations | Caddy | Forms as wanted | All checks: passed / failed | Exit |
+|---|---|---|---|---|
+| both repository Caddyfiles | 2.11.9 | 12 of 12 | 86 / 0 | 0 |
+| both repository Caddyfiles | 2.11.4 | 12 of 12 | 86 / 0 | 0 |
+| DEV's host file and the assumed production file, each with its patch | 2.11.9 | 12 of 12 | 86 / 0 | 0 |
+| the assumed production file with its patch | 2.11.4 | 8 of 8 | 56 / 0 | 0 |
+| **control:** both Caddyfiles before this change (`59b22cdb`) | 2.11.9 | **4 of 12** | 72 / 14 | **1**, as it should |
+
+The first 4 forms of each run go straight to the application; each proxy configuration adds 4. So the 8 checks of the last cycle pass 8 of 8 behind either configuration.
+The runs are of `18ac42f4`; the application was built at `37736259`, and no application file differs between them or from `main`. 2.11.9 is DEV's version, 2.11.4 the last one
+recorded on production. The database cluster ran without fsync. The certificates and HTTPS of production are not part of the run.
+
+An earlier run at `37736259` ended with exit 1 in every configuration: one new check, Back on the sign-in page, read the browser's record before the page had been reported. The
+browser's own trace showed the second request reaching the server; the check now waits up to 10 s for it and fails without it. The search log check was also made to search for real.
 
 ## What was reviewed
 
