@@ -68,13 +68,13 @@
  * schema and the operator's before/after validation procedure.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 import { toCsv } from '@/lib/csv';
 
 import { parseCsv, toExpectation } from './corpus';
 import { flag, option } from './engine';
+import { startedDirectly } from '../started-directly.mjs';
 
 // --------------------------------------------------------------- constants
 
@@ -426,8 +426,7 @@ function main(): void {
 
 // Run only when this file is the entry point. Importing correctCorpus() --
 // as tests/nl-issue-199-corpus-fix.test.ts does -- must not start a run.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   try {

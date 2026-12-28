@@ -391,6 +391,7 @@ profiles, `--check` only validates the manifest.
 | 0 | `FULL PASS`: every profile verified at one revision |
 | 1 | a failure: a failed test, a non-zero or killed test process, a missing or short file, a wholly skipped file, a skip not in the manifest, a declared skip whose test is gone, or a case skipped in one profile that did not pass in the profile that owns it |
 | 2 | refused: an unassigned file, a missing prerequisite, the wrong database (the live contents are read before every profile), a stale base, a modified tree, a manifest key that occurs twice. Prerequisites are checked before the first test, except whether the Phase B port is free: a busy port fails the last profile |
+| 4 | the profiles ran and the summary could not be made; the message says whether any of them failed. Reports are kept: use `--resume` |
 | 3 | `PARTIAL`: the profiles chosen with `--only` are verified and the others did not run; or `MODIFIED TREE`: every profile is verified, but with `--allow-dirty` on a modified tree |
 
 The verdict comes from vitest's JSON report and exit code, not from printed output, and nothing is retried. Reports, logs and
@@ -408,14 +409,26 @@ listed under `optional` with their reason and printed as `NOT RUN (optional)`.
 | Run | Command (from the checkout; Linux, Node 22, `.venv`, snapshots staged) |
 |---|---|
 | Preflight | `npm run test:preflight` |
-| DB-free suite | `npm run test:unit` (`vitest run --exclude "tests/integration/**"`) |
+| DB-free suite | `npm run test:unit` (vitest with `--exclude "tests/integration/**"`, through `tools/dev/run-vitest.mjs`: below) |
 | **Full integration result** | `npm run test:integration:all -- --prepare --phase-b-port <port>` (section 4, "The full integration result") |
 | Integration files on one base (focused; exits 1 by design, because Coleman refuses a populated base) | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
-| Everything | `npm test` (unchanged: every file; integration files fail at load without a database) |
+| Everything | `npm test` (every file; integration files fail at load without a database) |
 
 `npm run test:integration` is the same file list without `isolated-pg run`. The two extra files outside
 `tests/integration/` hold DB-backed blocks (`fitzroy-core-import` alias reference, `special-records-replay-parity`)
 that skip without a test database.
+
+**An empty run is not a success (AFLDB-ISSUE-445).** `npm test`, `test:unit` and `test:integration` go through
+`tools/dev/run-vitest.mjs`. It passes vitest's output and exit code on, keeps a list of what ran, failed and was skipped in
+`test-results/vitest/`, and adds: **exit 2**, no test started (a Node older than 22; for a full `test:unit` also a missing prerequisite of
+sections 1 to 3, each named once); **exit 1** when vitest succeeded but no test passed or no result was written. A full `test:unit`, also with an option such as
+`--maxWorkers=2`, must load every DB-free test file and, on Linux, may skip only the titles in `tests/unit-skips.json` (section 9). `npm test` and
+`test:integration` do not check single skips; `test:integration:all` does, against its own manifest. Arguments after `--` go to
+vitest; a selection needs no prerequisite. `npm run test:unit -- --no-preflight` starts the full suite without them, for example on Windows.
+
+**A signal to a runner alone** (SIGINT, SIGTERM, SIGHUP) stops what it started and ends it with 130, 143 or 129: `test:unit`, `test:integration:all`,
+`test:e2e:designs` and `test:proxy-links` (`tools/dev/own-children.mjs`). `isolated-pg.ts run` does not pass a signal on: signal the runner, not it.
+`test:integration:all` gives 143 for SIGHUP too. `test:unit` ends vitest, but a program that a test itself had started may go on.
 
 **Both scripts honour `.env`** (`tests/setup.ts` loads it in every worker). `test:unit` is DB-free only when
 `AFLDB_TEST_DATABASE_URL` is unset in the shell **and** in `.env`; otherwise its 20 DB-backed tests write to whatever
@@ -511,6 +524,8 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
+A full run enforces this table from `tests/unit-skips.json`: a new skip must be declared in both.
+
 **DB-free (`npm run test:unit`), 26 skips** (27 without the ladder witness of section 3: `fitzroy-acquisition` skips its section 8 then)**:**
 
 | Tests | File | Why | Runs elsewhere? |
@@ -519,7 +534,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
-| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 74 cases of section 13 | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 78 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -616,14 +631,16 @@ IR run $APP -- bash -c "cd $W/app && npm run test:e2e:designs -- --with-a11y"
 
 | Option | Meaning |
 |---|---|
-| `--with-a11y` | also run `playwright.a11y.config.ts` (section 11) on each design; needs Firefox |
+| `--with-a11y` | also run `playwright.a11y.config.ts` (section 11) on each design; needs Firefox. Its passes, failures and skips are in `summary.json` |
 | `--designs a,b` | only these designs. Exits 3 when they pass: a partial run is never the four-design result |
 | `--port N` | loopback port (default 3130); refused when in use |
 | `--out DIR` | logs, one JSON report per design and `summary.json` (default `test-results/e2e-designs`, git-ignored) |
 
 It exits 0 only when all four designs were executed and are clean. It exits 1 when, in any design: a test fails or is
 flaky; a test is skipped other than the three below; the build, the server or Playwright does not run; the set of tests
-differs from the other designs; or the rendered design is not the one asked for. Exit 2 is a usage error or a refused target.
+differs from the other designs; fewer tests pass than `MIN_PASSED` in the script says (191, and 83 accessibility tests: raise it when you add
+tests); an accessibility test is skipped; or the rendered design is not the one asked for. Exit 2 is a usage error, a refused target or a
+missing browser, before anything is built. Exit 4: the tests passed and `summary.json` could not be written.
 
 **Which design was rendered** is proved four times, from the markers the release tool's `designWitness` uses: the build
 record; `/` before and after the suite; global setup, which refuses a server
@@ -671,7 +688,8 @@ the pins (players 4182, 3702, 1466; match 16887; 117 players for games 200-249 w
 A parity failure is a finding for the operator, never a cue to edit the pin. When authorised, run it with
 `--workers=1`; the read-only fixture applies as in DEV smoke.
 
-**Skips.** Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
+**Skips.** `npm run test:e2e`, `test:e2e:dev-smoke`, `test:a11y` and `test:admin-components` fail on any skip that is not declared and when no
+test passed; the `admin-nav`, `nl-stress` and `telemetry-clear` configs, which skip by their settings, only when no test passed (`tests/no-silent-skip-reporter.ts`; Playwright itself exits 0). `--reporter` on the command line switches that off. Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
 Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026); DEV smoke 178
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
@@ -745,4 +763,23 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstatio
 ```
 
 `loopback-server.sh` (Linux, an sshd of its own on 127.0.0.1 with throw-away keys and the archive tool's own export code) and `loopback.ps1` (Windows,
-the built-in OpenSSH through `ssh -L`) test the real transfer. Never run `-Mode Fetch` of the program itself in a test: it sends real alarms.
+the built-in OpenSSH through `ssh -L`) test the real transfer. Never pass `-Operational` in a test (section 14).
+
+## 14. Test runs and real alarms (AFLDB-ISSUE-445)
+
+A test must never send a real mail, event-log entry, pop-up or alarm. On 27 December 2026 three event-log entries did appear: the
+workstation program itself had been started with a test configuration, which it refused (`unusable value for remote_dir`), and nothing told it
+that this was a test. Now the two are separate:
+
+- **A test run is marked.** `markTestRun` (`tests/test-run.ts`) sets `AFLDB_TEST_RUN` and removes `AFLDB_ALARM_CMD`, `AFLDB_FAILURE_TRANSPORT` and
+  `AFLDB_SMTP_*`. vitest, every Playwright config and the runners call it, the harnesses and `isolated-pg.ts run` set the mark, and children inherit
+  it. A server that you start by hand for tests, not under `isolated-pg.ts run`, needs `AFLDB_TEST_RUN=1` too.
+- **A test that forgets its stand-in reaches nothing.** The shell checks have no channel but the variable that was removed. The programs that have
+  one refuse while the mark is set: the mailer (except a host in `.invalid`), the archive tool (except a command in the temporary folder) and the
+  workstation copy, which also needs `-Operational`: only its installed tasks and the `Archive` and `ArchiveFetch` commands pass that.
+- **The mark cannot quietly silence production.** Nothing installed sets it, units and scheduled tasks do not inherit it from a console, and the
+  workstation program ignores one that Windows keeps for the account or the computer. A refusal is a **failed** alarm: exit code 4 and a line in the
+  log (without the switch the workstation's `Fetch` and `Watch` do not even start, also when all is well), or a failed delivery on the administrator's "send a test" button.
+
+A test sets its stand-in after the mark. Prove a refusal with a copy whose channel is replaced, never with the real program (case `real-channel` in
+`tests/archive-workstation/harness.ps1`). `tests/test-run.test.ts` lists every file that can notify somebody; a new one must be added there.

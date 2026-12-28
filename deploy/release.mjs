@@ -63,7 +63,7 @@ import { request as httpsRequest } from 'node:https';
 import { createConnection } from 'node:net';
 import { hostname, release as kernelRelease } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
 
 import { findEnvFilesRecursive } from '../tools/build/env-in-standalone.mjs';
@@ -2835,7 +2835,7 @@ export async function main(argv) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
   main(process.argv.slice(2)).then(
     (code) => { process.exitCode = code; },
     (error) => {

@@ -1362,6 +1362,9 @@ def send_alarm(program, code, lines):
     text = '\n'.join([f'AFLDB backup archive on {host} at {iso(now())}', *lines,
                       'See docs/runbooks/backup-archive.md, "When an alarm arrives".', ''])
     try:
+        # AFLDB-ISSUE-445: a test run reaches only a stand-in in a temporary folder. The refusal is a failed alarm, never a quiet one.
+        if os.environ.get('AFLDB_TEST_RUN') and not os.path.realpath(program).startswith(f'{os.path.realpath(tempfile.gettempdir())}/'):
+            raise OSError('refused: AFLDB_TEST_RUN is set, and a test run sends no real alarm')
         sent = subprocess.run([program], input=text.encode(), timeout=120, check=False,
                               env=clean_env(AFLDB_ALARM_SUBJECT=f'AFLDB backup archive: problem {code} on {host}')).returncode
     except (OSError, subprocess.TimeoutExpired) as e:

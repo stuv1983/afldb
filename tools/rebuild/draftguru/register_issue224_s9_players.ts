@@ -166,6 +166,7 @@ import { createPlayerInTransaction, type CreatePlayerInput } from '@/db/queries/
 import {
   isActive, isLifecycleRole, isViableSuperAdmin, type LifecycleAccountState,
 } from '@/lib/auth/admin-lifecycle';
+import { startedDirectly } from '../../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..', '..', '..');
@@ -1842,7 +1843,7 @@ async function main(): Promise<void> {
 // Guarded so `parseArgs`/`resolveTarget` can be imported and exercised by DB-free tests without
 // `main()` running against the real CLI argv/environment/filesystem (it would otherwise execute
 // unconditionally on import, since this module doubles as a runnable script).
-const isMainModule = process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1];
+const isMainModule = startedDirectly(import.meta.url);
 if (isMainModule) {
   main().catch((error: unknown) => {
     console.error('');

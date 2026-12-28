@@ -49,6 +49,7 @@ import {
   checkIsolatedTestServer,
   type IsolatedTargetFinding,
 } from '@afldb/domain';
+import { startedDirectly } from '../started-directly.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SUPERUSER = 'afldb_v2_super';
@@ -439,7 +440,8 @@ async function runCommand(cfg: IsolatedConfig, name: string, command: readonly s
   const pathKey = Object.keys(base).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
   // The isolated cluster's own client binaries (psql, pg_dump, pg_restore) come first on PATH.
   base[pathKey] = `${cfg.bin}${process.platform === 'win32' ? ';' : ':'}${base[pathKey] ?? ''}`;
-  const env = { ...base, ...environmentFor(cfg, name, rolePasswords(cfg)) };
+  // A command on an isolated database is a test run: a server or tool under it sends no real mail or alarm (tests/test-run.ts).
+  const env = { ...base, ...environmentFor(cfg, name, rolePasswords(cfg)), AFLDB_TEST_RUN: '1' };
   console.error(`isolated-pg: ${name} verified (cluster ${ISOLATED_CLUSTER_NAME}, 127.0.0.1:${cfg.port}); running ${command[0]}`);
   const [cmd, ...args] = command;
   // No shell: on Windows run Node entry points directly (`node node_modules/vitest/vitest.mjs ...`).
@@ -482,7 +484,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (startedDirectly(import.meta.url)) {
   main(process.argv.slice(2)).then(
     (code) => { process.exitCode = code; },
     (err: unknown) => { console.error(err instanceof Error ? err.message : String(err)); process.exitCode = 2; },

@@ -26,7 +26,7 @@ import { createHash } from 'node:crypto';
 import {
   existsSync, mkdirSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -61,6 +61,7 @@ import { SETTING_KEYS } from '../../src/lib/site-settings';
 // I244-F029: the shared loader, which honours AFLDB_SKIP_DOTENV so a variable
 // this unit's `UnsetEnvironment=` stripped is not read straight back in.
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -459,8 +460,7 @@ async function main(): Promise<void> {
 }
 
 // Run only when this file is the entry point — importing it for tests must not start a run.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main();

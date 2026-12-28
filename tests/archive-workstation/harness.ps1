@@ -7,6 +7,7 @@ Exit: 0 all passed, 1 a failure, 2 the harness itself failed.
 #>
 param([switch] $List, [switch] $Json, [string[]] $Only = @(), [string] $Subject = '')
 $ErrorActionPreference = 'Stop'
+$env:AFLDB_TEST_RUN = "harness-$PID"  # tests/test-run.ts: also the unreplaced alarm routes refuse, here and in every child
 if (-not $Subject) { $Subject = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'tools\maintenance\archive-workstation\afldb-archive-fetch.ps1' }
 $Subject = (Resolve-Path -LiteralPath $Subject).Path
 $cases = [ordered]@{}
@@ -54,7 +55,7 @@ function New-Test {
   $base = [IO.Path]::GetFullPath($base)
   $script:T = @{ Base = $base; Server = "$base\server"; Root = "$base\archive"; ConfigPath = "$base\config.json"; Random = New-Object Random 7
     Today = [DateTime]'2026-12-27'; Clock = [DateTime]::SpecifyKind([DateTime]'2026-12-26T20:00:00', 'Utc'); Alarms = New-Object Collections.ArrayList
-    Fault = ''; Free = 200GB; Facts = @{ Type = 'Fixed'; Format = 'NTFS'; Bus = 'NVMe' }; AlarmFails = $false; Calls = 0 }
+    Fault = ''; Free = 200GB; Facts = @{ Type = 'Fixed'; Format = 'NTFS'; Bus = 'NVMe' }; AlarmFails = $false; Calls = 0; Tasks = @() }
   [void][IO.Directory]::CreateDirectory($T.Server)
   foreach ($f in 'key', 'known_hosts') { [IO.File]::WriteAllText("$base\$f", "test`n") }
   $T.Config = [ordered]@{ destination = $T.Root; database = 'afldb_prod'; host = '127.0.0.1'; port = 22; user = 'nobody'; remote_dir = '/export'
@@ -74,6 +75,7 @@ function Get-DriveFacts([string] $Letter) { $T.Facts }
 function Get-FreeBytes([string] $Root) { $T.Free }
 function Send-EventLogAlarm([string] $Text) { if ($T.AlarmFails) { throw 'simulated: event log refused' }; [void]$T.Alarms.Add("event $Text") }
 function Send-Toast([string] $Text) { [void]$T.Alarms.Add("toast $Text") }
+function Get-TaskArguments { $T.Tasks }
 function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] $MaxBytes, [int] $TimeoutSeconds) {
   $T.Calls++
   $answer = @{ ExitCode = 0; Stopped = ''; Out = ''; Err = '' }
@@ -623,7 +625,7 @@ Add-Case 'attended' 'a fetch by hand is a task of the fetch account that is alwa
   . "$($T.Base)\afldb-archive-attended.ps1"
   Assert-Equal "$Program $Archive" "$($T.Base) $($T.Root)" 'folders'
   Assert-Equal (ArchiveFetch -AcceptNew 30 -AllowDelete 7) 24 'result of the task'
-  Assert-That ($said[0] -cmatch '-Mode Fetch .*-AcceptNew 30 -AllowDelete 7$') 'arguments'
+  Assert-That ($said[0] -cmatch '-Mode Fetch .* -Operational -AcceptNew 30 -AllowDelete 7$') 'arguments'
   Assert-Equal ($said[1..4] -join '; ') "as $env:COMPUTERNAME\afldb-fetch S4U Limited; register; start; unregister" 'steps'
   $T.Fault = 'nostart'; $failed = $false; try { $null = ArchiveFetch } catch { $failed = $true }
   Assert-That $failed 'a task that does not start is an error'; Assert-Equal $said[-1] 'unregister' 'removed all the same'
@@ -633,7 +635,9 @@ Add-Case 'attended' 'a fetch by hand is a task of the fetch account that is alwa
   }
   $T.Fault = 'leftover'; $said.Clear(); $text = ''; try { $null = ArchiveFetch } catch { $text = "$_" }
   Assert-That ($text.Contains("(state: Ready)") -and $text.EndsWith("Unregister-ScheduledTask -TaskName 'AFLDB archive fetch by hand' -Confirm:`$false")) "a task left behind: says how to remove it (got '$text')"
-  Assert-Equal @($said | Where-Object { $_ -match '^(register|start|unregister)$' }).Count 0 'steps with a task left behind'
+  Assert-Equal @($said | Where-Object { $_ -match '^(register|start|unregister)$' }).Count 0 'steps with a task left behind'; $said.Clear()
+  Assert-That ($said.Count -eq 0) 'nothing done yet'; Remove-Item function:Register-ScheduledTask; $text = ''; try { $null = ArchiveFetch } catch { $text = "$_" }
+  Assert-That ($text -match '^refused: AFLDB_TEST_RUN' -and -not $said.Count) "the real task commands are out of reach of a test (got '$text')"
   $refused = $false; try { Archive -Mode Fetch } catch { $refused = $true }; Assert-That $refused 'no fetch in the console'
 }
 Add-Case 'log-clean' 'text from the server reaches the log as one printable line, and the log names no key or host [simulated server]' {
@@ -684,6 +688,51 @@ Add-Case 'hash-for-gate' 'HashForGate prints the SHA-256 of a local file as a pr
       Assert-That $refused "refuses $bad"
     }
   } finally { $w.Dispose() }
+}
+
+Add-Case 'real-channel' 'a real alarm needs -Operational and no test mark; a refused one is exit code 4 and says why [real processes of a copy whose two routes write a file]' {
+  # The copy cannot reach a person whatever its guard does, so this case can run it without the mark.
+  $text = [IO.File]::ReadAllText($Subject); $sent = "$($T.Base)\sent"
+  foreach ($x in @('[Diagnostics.EventLog]::WriteEntry(', '$null = @('), @('::CreateToastNotifier($app).Show((New-Object Windows.UI.Notifications.ToastNotification($xml)))', ' | Out-Null'),
+    @('[Diagnostics.EventLogEntryType]::Error, 352)', "'x'); [IO.File]::AppendAllText('$sent', 'event ')"), @("  `$xml.LoadXml((New-ToastXml `$Text))", "  `$xml.LoadXml((New-ToastXml `$Text)); [IO.File]::AppendAllText('$sent', 'toast ')")) {
+    if ($text.Split([string[]]@($x[0]), 'None').Count -ne 2) { throw "the copy cannot be made: $($x[0])" }
+    $text = $text.Replace($x[0], $x[1])
+  }
+  if ($text -match 'WriteEntry|\.Show\(|CreateToastNotifier') { throw 'the copy still has a real route' }
+  $copy = "$($T.Base)\copy.ps1"; [IO.File]::WriteAllText($copy, $text); $mark = $env:AFLDB_TEST_RUN; $ErrorActionPreference = 'Continue'
+  try {
+    foreach ($x in @('', $true, 0, 'event toast ', 'test alarm sent'), @('', $false, 4, '', 'not started with -Operational'), @('1', $true, 4, '', 'AFLDB_TEST_RUN is set'), @('1', $false, 4, '', 'AFLDB_TEST_RUN is set')) {
+      [IO.File]::Delete($sent); $env:AFLDB_TEST_RUN = $x[0]; $with = @('-Mode', 'TestAlarm'); if ($x[1]) { $with += '-Operational' }
+      $said = & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $copy @with 2>&1 | Out-String
+      $code = $LASTEXITCODE; $got = if ([IO.File]::Exists($sent)) { [IO.File]::ReadAllText($sent) } else { '' }
+      Assert-Equal "$code $got" "$($x[2]) $($x[3])" "mark '$($x[0])', -Operational $($x[1]) ($said)"; Assert-That ($said.Contains($x[4])) "it says '$($x[4])' (got '$said')"
+    }
+  } finally { $env:AFLDB_TEST_RUN = $mark; $ErrorActionPreference = 'Stop' }
+}
+Add-Case 'stored-mark' 'a test mark that Windows keeps for the account does not silence the installed tasks, one of a test does [simulated registry]' {
+  function script:Get-StoredMark { $null, $T.Fault }
+  $try = { param([bool] $o) $script:Operational = $o; try { Assert-RealChannel; 'open' } catch { "$($_.Exception.Message)" } finally { $script:Operational = $false } }
+  $T.Fault = $env:AFLDB_TEST_RUN; Assert-Equal (& $try $true) 'open' 'kept by Windows'; Assert-That ((& $try $false) -match '-Operational') 'without -Operational still closed'
+  $T.Fault = 'other'; Assert-That ((& $try $true) -match 'AFLDB_TEST_RUN') 'set by a test'
+}
+Add-Case 'no-switch' 'Fetch and Watch without -Operational fail every time, also when all is well, do nothing and say so in the log [real processes]' {
+  $ErrorActionPreference = 'Continue'
+  foreach ($mode in 'Fetch', 'Watch') {
+    $said = & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $Subject -Mode $mode -ConfigPath $T.ConfigPath 2>&1 | Out-String
+    Assert-Equal $LASTEXITCODE 4 "$mode ($said)"; Assert-That ($said.Contains("refused: $mode needs -Operational")) "$mode says why (got '$said')"
+  }
+  $ErrorActionPreference = 'Stop'
+  $script:LogFile = $null; [IO.File]::Delete("$($T.Root)\state\fetch.log")
+  Assert-Equal (Deny-Unattended 'Watch' $T.ConfigPath 6>$null) 4 'in this process'
+  Assert-That ([IO.File]::ReadAllText("$($T.Root)\state\fetch.log").Contains('refused: Watch needs -Operational')) 'the log of the archive has it'
+  Assert-Equal (Deny-Unattended 'Fetch' "$($T.Base)\none.json" 6>$null) 4 'without a configuration'
+}
+Add-Case 'task-switch' 'the test alarm fails when a task lacks -Operational, and names it [simulated tasks]' {
+  $good = 'AFLDB archive fetch: -File "x" -Mode Fetch -ConfigPath "c" -Operational'; $bad = 'AFLDB archive watch: -File "x" -Mode Watch -ConfigPath "c"'
+  foreach ($x in @(@(), 0), @(@($good), 0), @(@($good, $bad), 4)) {
+    $T.Tasks = $x[0]; $said = @(Invoke-Main 'TestAlarm' '' 0 6>&1 | ForEach-Object { "$_" })
+    Assert-Equal $said[-1] "$($x[1])" ($said -join ' '); Assert-Equal ([bool]($said -match 'without -Operational.*AFLDB archive watch')) ($x[1] -eq 4) 'names the task'
+  }
 }
 
 # ---- run

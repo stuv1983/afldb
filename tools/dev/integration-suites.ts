@@ -8,7 +8,8 @@
  *
  * Exit status: 0 only when ALL profiles are verified at one revision; 1 a test, floor, skip or process failed;
  * 2 refused (missing prerequisite, wrong database, unassigned file, bad argument); 3 the selected profiles are verified
- * but others did not run (PARTIAL), or the tree was modified (--allow-dirty).
+ * but others did not run (PARTIAL), or the tree was modified (--allow-dirty); 4 the profiles ran and the summary could not be made:
+ * their reports and result.json files are kept, and --resume judges them again.
  *
  * Only an isolated cluster is ever touched. No DSN is read, built or printed here: isolated-pg supplies them.
  */
@@ -110,7 +111,7 @@ function childEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
     if ((/^AFLDB_/.test(k) && !PASS_ENV.has(k)) || /DATABASE_URL|^PG|^VITEST/.test(k) || k === 'NODE_OPTIONS' || k === 'NODE_PATH') delete env[k];
   }
   env.PATH = `${dirname(process.execPath)}:${env.PATH ?? ''}`;
-  return { ...env, ...extra };
+  return { ...env, AFLDB_TEST_RUN: '1', ...extra }; // no real mail or alarm (tests/test-run.ts); the variables that name a channel went above
 }
 
 // ---- child processes -------------------------------------------------------------------------------------------------
@@ -462,7 +463,11 @@ async function main(argv: string[]): Promise<number> {
       records[profile.id] = r;
       say(`${now()} ${profile.id}: ${r.outcome.toUpperCase()}${r.verdict ? ` ${r.verdict.passed} passed, ${r.verdict.failed} failed, ${r.verdict.skipped} skipped` : ''}${r.reason ? ` (${r.reason})` : ''}`);
     }
-    return summarise(ctx, records, resumed, provenance);
+    try { return summarise(ctx, records, resumed, provenance); } catch (error) {
+      const failed = Object.values(records).filter((r) => r.outcome !== 'verified').map((r) => r.profile);
+      console.error(`${me}: SUMMARY FAILED, not a test: ${(error as Error).message}. ${failed.length ? `Profiles not verified: ${failed.join(', ')}` : 'Every profile that ran was verified'}; reports in ${out}`);
+      return failed.length || interrupted ? EXIT.failed : EXIT.summary;
+    }
   } finally { unlock(); }
 }
 

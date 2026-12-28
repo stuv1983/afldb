@@ -14,7 +14,7 @@
  * 1 = NOT READY, 2 = bad arguments or an unreadable --season-feed.
  */
 import { readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -22,6 +22,7 @@ import {
   renderAflApiCutoverReadiness,
   type CutoverReadiness,
 } from '../../src/lib/acquisition/afl-api-cutover-readiness';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -103,8 +104,7 @@ export function runAflApiCutoverReadiness(
   return { readiness, lines, exitCode: readiness.ready ? 0 : 1 };
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   const { lines, exitCode } = runAflApiCutoverReadiness(process.argv.slice(2));

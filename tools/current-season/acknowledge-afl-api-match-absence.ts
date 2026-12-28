@@ -32,7 +32,7 @@
  *   … the same … --apply --acknowledge <database>
  */
 import { readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
@@ -51,6 +51,7 @@ import {
   verifyAflApiSnapshotManifest,
 } from '../../src/lib/acquisition/afl-api-snapshot';
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -184,8 +185,7 @@ async function main(): Promise<void> {
   await runAcknowledgeAflApiMatchAbsence(process.argv.slice(2));
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main().catch((error) => {

@@ -234,7 +234,7 @@ async function checkDatabase(
  * AFLDB_TEST_DATABASE_URL is set (environment, else .env, as tests/setup.ts reads it), the database identity,
  * migration parity and base tier inside a read-only session. No Git, lint, write or migration.
  */
-async function checkTestEnvironment(report: Report, expectBase: ExpectedBase, allowUnsupportedNode: boolean): Promise<void> {
+async function checkTestEnvironment(report: Report, expectBase: ExpectedBase, allowUnsupportedNode: boolean, dbFree: boolean): Promise<void> {
   // AFLDB-ISSUE-414: first, so an unsupported runtime is named before anything else is probed.
   const node = nodeVersionFinding(process.version, allowUnsupportedNode);
   report.add(node.status, node.label, node.details);
@@ -262,6 +262,7 @@ async function checkTestEnvironment(report: Report, expectBase: ExpectedBase, al
   const rehearsal = brownlowRehearsalSourceFinding(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT, rehearsalSourceProblem);
   report.add(rehearsal.status, rehearsal.label, rehearsal.details);
 
+  if (dbFree) return;
   const envFile = loadEnvFile(join(PROJECT_ROOT, '.env'));
   const dsn = envValue('AFLDB_TEST_DATABASE_URL', envFile);
   if (!dsn) {
@@ -327,6 +328,7 @@ function usage(): void {
   --expect-role NAME                               optional exact PostgreSQL role
   --ssh-host HOST                                  require a read-only BatchMode SSH probe
   --expect-base seeded|schema-only|tier-p|any      --mode test only: integration base tier (default any); tier-p = seeded + overlay
+  --db-free                                        --mode test only: skip the database checks (npm run test:unit)
   --allow-unsupported-node                         --mode test only: a Node major other than 22 is a WARN, not a
                                                    blocker (non-authoritative quick feedback; AFLDB-ISSUE-414)
 
@@ -367,7 +369,7 @@ async function main(): Promise<void> {
   console.log('No Git fetch, database write, migration, plan write, deploy, or service action will run.');
   if (options.mode === 'test') {
     console.log('');
-    await checkTestEnvironment(report, options.expectBase ?? 'any', options.allowUnsupportedNode === true);
+    await checkTestEnvironment(report, options.expectBase ?? 'any', options.allowUnsupportedNode === true, options.dbFree === true);
     console.log(`\nTest preflight result: ${report.failed ? 'BLOCKED' : 'READY'} `
       + `(${report.failed} blocker(s), ${report.warned} warning(s)).`);
     if (report.failed) process.exitCode = 1;

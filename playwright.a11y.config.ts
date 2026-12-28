@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import { isLoopbackUrl } from './tests/e2e/support/lane';
+import { markTestRun } from './tests/test-run';
+
+markTestRun(process.env);
 
 /**
  * Automated accessibility (axe-core) over representative public routes and the admin sign-in page
@@ -42,10 +45,11 @@ const proxy = process.env.AFLDB_E2E_LOOPBACK_ONLY === '1'
 
 export default defineConfig({
   testDir: './tests/a11y',
+  outputDir: './test-results/a11y', // Playwright empties it at every start; the default would empty all of test-results
   fullyParallel: true,
   workers: 2,
   retries: 0,
-  reporter: [['list']],
+  reporter: [['list'], ['./tests/no-silent-skip-reporter.ts']],
   timeout: 90_000,
   expect: { timeout: 5_000 },
   globalTimeout: 30 * 60_000,

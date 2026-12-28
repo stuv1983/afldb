@@ -22,7 +22,7 @@
  * Exit 0 clean, 1 refused identity, 2 could not check.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -262,6 +262,6 @@ export function runCommitIdentity(argv, { cwd = process.cwd(), log = console.log
   return findings.some((f) => f.status === 'FAIL') ? 1 : 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === resolve(fileURLToPath(import.meta.url)).toLowerCase()) {
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url))) {
   process.exitCode = runCommitIdentity(process.argv.slice(2));
 }

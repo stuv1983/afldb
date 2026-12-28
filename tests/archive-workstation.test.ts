@@ -82,6 +82,15 @@ describe('workstation copy: text contracts (AFLDB-ISSUE-352)', () => {
     expect(watchTask).toMatch(/__OWNER__[\s\S]*<LogonType>InteractiveToken<[\s\S]*-Mode Watch /);
   });
 
+  it('sends a real alarm only for the installed tasks and the runbook commands, and checks that first in both routes (AFLDB-ISSUE-445)', () => {
+    for (const task of [fetchTask, watchTask]) expect(task).toMatch(/<Arguments>[^<]* -Operational\b/);
+    const attended = readFileSync(`${DIR}/afldb-archive-attended.ps1`, 'utf8');
+    expect(attended.match(/ -Operational /g)?.length).toBeGreaterThanOrEqual(2); // Archive and ArchiveFetch
+    const [log, toast] = ['EventLog]::WriteEntry', '::CreateToastNotifier('].map((route) => program.indexOf(route));
+    for (const at of [log, toast]) expect(program.slice(program.lastIndexOf('\nfunction ', at), at)).toMatch(/^\nfunction [^\n]*\n(?:  param[^\n]*\n)?  Assert-RealChannel\n/);
+    expect(program.match(/WriteEntry\(|CreateToastNotifier\(/g)).toHaveLength(2);
+  });
+
   it('gives the same server account in the example configuration and in the runbook, and runs every fetch as the fetch account', () => {
     const runbook = readFileSync('docs/runbooks/backup-archive-workstation.md', 'utf8');
     const { user } = JSON.parse(readFileSync(`${DIR}/config.example.json`, 'utf8')) as { user: string };
