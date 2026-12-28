@@ -82,6 +82,7 @@ MUTANTS = [
     ('programs that read a dump not confined', '            kernel(libc.syscall, LANDLOCK_RESTRICT, rules, 0)\n', ''),
     ('restore with all rights', "RESTORE_ROLE = 'LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'", "RESTORE_ROLE = 'LOGIN SUPERUSER'", 'pg_harness.py'),
     ('restore not confined', "inside = {'preexec_fn': enter, 'cwd': work, 'space': space}", "inside = {'cwd': work, 'space': space}", 'pg_harness.py'),
+    ('temporary PostgreSQL not confined', 'stdout=server_log, stderr=server_log, preexec_fn=enter, cwd=work)', 'stdout=server_log, stderr=server_log, cwd=work)', 'pg_harness.py'),
     # A dump uses up what others need (dumps that really do: limits_harness.py)
     ('workspace need not be in memory', "if not here or here[-1]['root'] != '/' or here[-1]['fstype'] != 'tmpfs':", 'if False:'),
     ('workspace on a disk accepted', " or here[-1]['fstype'] != 'tmpfs':", ':'),

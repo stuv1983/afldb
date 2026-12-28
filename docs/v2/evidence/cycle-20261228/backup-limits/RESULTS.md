@@ -1,17 +1,21 @@
 # Results (AFLDB-ISSUE-352, 28 December 2026)
 
-Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account without special rights. Program and tests at `61a50a92`.
+Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account without special rights. The program is the same from `61a50a92` on; later
+commits add tests and the guard in the watch script. Revision of each run: in the table.
 
-| Run | Passed / failed / skipped | Exit |
+| Run, revision | Passed / failed / skipped | Exit |
 |---|---|---|
-| `harness.py` (stand-ins for `pg_restore`, real files, real gpg) | 115 / 0 / 0 | 0 |
-| `pg_harness.py` (real dumps and restores) | 16 / 0 / 0 | 0 |
-| `limits_harness.py` (container: 400 MiB workspace, 2 GiB memory, no swap, 2 processors, 300 processes) | 33 / 0 / 0 (3 of them with a simulated condition) | 0 |
-| `container_harness.py` (full, read-only, bind mount, absent) | 4 / 0 / 0 | 0 |
-| `mutants.py` | @MUTANTS@ | @MUTEXIT@ |
-| 300 restore checks stopped with SIGTERM at a random moment | all ended, longest 0.4 s | 0 |
-| `tests/archive-tool.test.ts` | @VITEST@ | @VITESTEXIT@ |
-| `npm run test:unit` | @UNIT@ | @UNITEXIT@ |
+| `harness.py` (stand-ins for `pg_restore`, real files, real gpg), `61a50a92`; again inside `archive-tool.test.ts` below | 115 / 0 / 0 | 0 |
+| `pg_harness.py` (real dumps and restores), final tests | 17 / 0 / 0 | 0 |
+| `limits_harness.py` (container: 400 MiB workspace, 2 GiB memory, no swap, 2 processors, 300 processes), `61a50a92` | 33 / 0 / 0 (3 of them with a simulated condition) | 0 |
+| the same, only the case added later and one attack, final tests | 2 / 0 / 0 | 0 |
+| `container_harness.py` (full, read-only, bind mount, absent), `61a50a92` | 4 / 0 / 0 | 0 |
+| `mutants.py`, 124 mutants, `61a50a92` | 122 caught, **2 survived** (below) | 1 |
+| those 2, and 1 new one, with the final tests | 3 caught | - |
+| 300 restore checks stopped with SIGTERM at a random moment, `61a50a92` | all ended, longest 0.4 s | 0 |
+| `npm run test:unit`, `5d36a7d8`, in a clone without the Python environment and the source snapshots | 15,350 / **121** / 27; `archive-tool.test.ts` 124 / 0 / 0 | 1 |
+| its 13 failed files again, with the environment and the snapshots | 1,156 / **6** / 1; the 6 lacked one half of a snapshot | 1 |
+| the last file again, with the whole snapshot | 169 / 0 / 0 | 0 |
 | typecheck; `lint:gate` (at `a5e170b0`; no TypeScript changed since) | pass; pass, no new errors | 0; 0 |
 | `systemd-analyze verify` on all units and timers | the only finding is the program that is not installed | - |
 
@@ -43,4 +47,7 @@ A synthetic database of 447 MiB with 106 tables (dump 81 MiB): workspace at most
 - The simulated runaway program could not read `/dev/zero` in the sandbox and did nothing; the case now also checks that it filled the workspace.
 - Container set-up, three times: no init program in the image's place, too little space for the reserve, ended processes not collected.
 - One case failed in one of two runs: the lost stop signal (README, section 1). **A fault of the program**, corrected.
-- One mutant survived (`gpg failure ignored`): the new proof of each file hid that no test looked at gpg's own failure. The test now does.
+- Three mutants survived in all, each a missing test and not a fault of the program: `gpg failure ignored` (hidden by the new proof of each file), `proof of
+  other bytes accepted`, and `restore not confined`: nothing noticed when `pg_restore`, `initdb` and `psql` lost their confinement, because the server has its own.
+  `test_every_program_is_confined` now lets each program try to write outside.
+- The 121 failures of the unit run are the set-up of the clone (docs/testing.md, sections 2 and 3), proved by the two repeats; none is in a file of this change.

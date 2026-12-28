@@ -218,6 +218,23 @@ class Restore(harness.Case):
             self.go(0, 'restore-check')  # premise: the program ran, and its last command is "true"
         self.untouched(good)
 
+    def test_every_program_is_confined(self):
+        """[real] each program of the restore first tries to write next to the workspace: refused, and the restore works"""
+        self.source(f'{TODAY}-022500', DUMP)
+        self.go(0, 'run')
+        programs, tried = ('initdb', 'postgres', 'pg_restore', 'psql'), f'{self.tmp}/tried-'
+        os.mkdir(f'{self.tmp}/wrapped')
+        for name in (*programs, 'pg_isready'):
+            with open(f'{self.tmp}/wrapped/{name}', 'w', encoding='ascii') as f:
+                f.write(f'#!/bin/sh\n(echo > {tried}{name}) 2>/dev/null\nexec {BIN}/{name} "$@"\n')
+            os.chmod(f'{self.tmp}/wrapped/{name}', 0o755)
+            subprocess.run([f'{self.tmp}/wrapped/{name}', '--version'], env=ENV, stdout=subprocess.DEVNULL, check=True)
+            os.unlink(f'{tried}{name}')  # premise: it can, when nothing confines it
+        self.settings['pg_bindir'] = f'{self.tmp}/wrapped'
+        self.go(0, 'restore-check')
+        self.assertEqual([p for p in programs if os.path.exists(f'{tried}{p}')], [])
+        self.assertTrue(os.path.exists(f'{tried}pg_isready'), 'premise: the wrappers were used')  # reads no dump, not confined
+
     def test_incomplete_dump_with_matching_checksum(self):
         """[real] the end of the dump is missing; its table of contents still lists, and the checksum matches"""
         good = self.source('20270119-022500', DUMP)
