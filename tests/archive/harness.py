@@ -481,7 +481,7 @@ if os.fork() == 0:
     if os.fork() == 0:
         os.write(1, b'')
         for fd in (0, 1, 2): os.close(fd)
-        while True: time.sleep(0.01)
+        for _ in range(6000): time.sleep(0.01)  # a minute: longer than the test, but it ends by itself when a mutant lets it live
     os._exit(0)
 time.sleep(0.2)
 """
@@ -494,6 +494,8 @@ time.sleep(0.2)
         self.assertEqual(left(), [])
         self.source(f'{TODAY}-030000')
         self.stub(runaway + 'open("/dev/null"); time.sleep(600)\n')
+        # The operation does not react to SIGTERM either, so it cannot clean up itself: it and all below it must be ended from outside.
+        self.addCleanup(signal.signal, signal.SIGTERM, signal.signal(signal.SIGTERM, lambda *_: None))
         with mock.patch.multiple(tool, OPERATION_SECONDS=3, OPERATION_GRACE=0.2), \
                 mock.patch.object(tool, 'as_archive_error', side_effect=lambda e, real=tool.as_archive_error: real(e)), \
                 mock.patch.object(tool.signal, 'signal', lambda *_: None):
