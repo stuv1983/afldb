@@ -439,7 +439,7 @@ export async function validateSubmission(
 }
 
 export type PromoteResult =
-  | { ok: true; applied: number; batchId: ImportBatchId }
+  | { ok: true; applied: number; notices?: string[]; batchId: ImportBatchId }
   | { ok: false; error: string };
 
 type PromotionOutcome =
@@ -450,7 +450,7 @@ type PromotionOutcome =
   // The promotion work ran and raised; rolled back to the savepoint and
   // recorded as 'failed' in the same transaction that holds the lock.
   | { kind: 'failed'; error: string }
-  | { kind: 'promoted'; applied: number; batchId: ImportBatchId };
+  | { kind: 'promoted'; applied: number; batchId: ImportBatchId; notices: string[] };
 
 /**
  * Promote an eligible (approved, or a previously failed) submission under
@@ -527,6 +527,8 @@ export async function promoteSubmission(submissionId: number): Promise<PromoteRe
           };
         }
 
+        // AFLDB-ISSUE-442: what a file asked for that an administrator's decision overruled.
+        const notices: string[] = [];
         try {
           const runBatchId = await tx.savepoint(async (sp): Promise<ImportBatchId> => {
             // AFLDB-ISSUE-264: the dataset's whole-submission check runs first,
@@ -582,6 +584,7 @@ export async function promoteSubmission(submissionId: number): Promise<PromoteRe
                 awardId,
                 sourceId: source?.id ?? 0,
                 batchId,
+                report: (message) => { notices.push(message); },
               });
               if (outcome === 'inserted') inserted += 1;
               else if (outcome === 'updated') updated += 1;
@@ -591,7 +594,8 @@ export async function promoteSubmission(submissionId: number): Promise<PromoteRe
               UPDATE import_batches
                  SET completed_at = now(), status = 'completed',
                      records_read = ${rows.length}, records_inserted = ${inserted},
-                     records_updated = ${updated}
+                     records_updated = ${updated},
+                     validation_result = ${notices.length > 0 ? sp.json({ notices }) : null}
                WHERE id = ${batchId}
             `;
             return batchId;
@@ -610,7 +614,7 @@ export async function promoteSubmission(submissionId: number): Promise<PromoteRe
           // applied.
           if (!updated) throw new Error('submission status changed unexpectedly during promotion');
 
-          return { kind: 'promoted', applied: rows.length, batchId: runBatchId };
+          return { kind: 'promoted', applied: rows.length, batchId: runBatchId, notices };
         } catch (workError) {
           const message = workError instanceof Error ? workError.message : String(workError);
           await tx`
@@ -633,7 +637,10 @@ export async function promoteSubmission(submissionId: number): Promise<PromoteRe
     }
 
     if (outcome.kind === 'promoted') {
-      return { ok: true, applied: outcome.applied, batchId: outcome.batchId };
+      return {
+        ok: true, applied: outcome.applied, batchId: outcome.batchId,
+        ...(outcome.notices.length > 0 ? { notices: outcome.notices } : {}),
+      };
     }
     if (outcome.kind === 'failed') {
       return { ok: false, error: `Promotion failed and was rolled back: ${outcome.error}` };

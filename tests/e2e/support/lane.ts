@@ -245,3 +245,10 @@ export function seededDatabaseName(dsn: string | undefined): string {
   if (name === 'afldb_test') throw new Error('Refusing the shared afldb_test: use a disposable copy of the seeded base.');
   return name;
 }
+
+/** The only skips a run may have, in every lane and design (docs/testing.md section 10, "Skips"). */
+export const BY_DESIGN_SKIPS: readonly string[] = [
+  'desktop › journeys.spec.ts › statistical tables stay usable on mobile',
+  'desktop › journeys.spec.ts › the comparison stays inside the viewport on mobile',
+  'mobile › journeys.spec.ts › the comparison controls are labelled and keyboard-operable',
+];

@@ -69,7 +69,7 @@
  *     of the source's known-answer set themselves.
  */
 import { readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
@@ -84,6 +84,7 @@ import { resolveAflApiSourceId } from '../../src/lib/acquisition/afl-api-match-i
 import { resolveAflApiPlayer } from '../../src/lib/acquisition/afl-api-player-resolver';
 import { translateAflApiBrownlowRound, AflRoundTranslationError } from '../../src/lib/acquisition/afl-api-rounds';
 import { parseSourceFamilyRegistry, type SourceFamilyRegistry } from '../../src/lib/acquisition/source-families';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..', '..');
@@ -745,8 +746,7 @@ async function main(): Promise<void> {
   }
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main().catch((error) => {

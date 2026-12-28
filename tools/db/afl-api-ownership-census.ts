@@ -35,6 +35,7 @@ import {
   rolloverCensusScope, type CensusScope,
 } from '../../src/lib/rollover/afl-api-ownership-census';
 import { PsqlCredentialRefused, psqlConnection, redact, runPsql, type SpawnSyncLike } from './psql';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..', '..');
@@ -178,8 +179,7 @@ function main(argv: string[]): number {
   return 0;
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const invokedDirectly = startedDirectly(import.meta.url);
 if (invokedDirectly) {
   try {
     process.exit(main(process.argv.slice(2)));

@@ -243,7 +243,7 @@ export function classifyDatabase(counts: SeedCounts, signal: TierPSignal | null)
 }
 
 export type Outcome = 'verified' | 'failed' | 'refused' | 'not-run';
-export const EXIT = { full: 0, failed: 1, refused: 2, partial: 3 } as const;
+export const EXIT = { full: 0, failed: 1, refused: 2, partial: 3, summary: 4 } as const;
 
 /** The command's exit code and headline. Only every profile verified, in a complete selection, is a full pass. */
 export function overallResult(manifest: SuiteManifest, outcomes: Readonly<Record<string, Outcome>>, crossProblems: number, dirty: boolean): { exit: number; headline: string } {

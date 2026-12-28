@@ -16,6 +16,9 @@ import nlStressConfig from '../playwright.nl-stress.config';
 import {
   ALL_DESIGNS,
   BY_DESIGN_SKIPS,
+  MIN_PASSED,
+  finish,
+  missingBrowsers,
   evaluateDesign,
   evaluateRun,
   parseOptions,
@@ -24,6 +27,7 @@ import {
 } from '../tools/dev/run-e2e-designs';
 import { parseDesign, witnessDesign, type SiteDesign } from './e2e/support/design';
 import { betaClaimFromEnvFile } from './e2e/support/global-setup';
+import { skipProblems } from './no-silent-skip-reporter';
 import {
   devSmokeLane,
   laneGrepInvert,
@@ -302,7 +306,7 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
   const report = (extra: { title: string; status: Status }[] = []): JsonReport => ({
     suites: [{
       title: 'journeys.spec.ts',
-      specs: [{ title: 'a journey', tests: [{ projectName: 'desktop', status: 'expected' }, { projectName: 'mobile', status: 'expected' }] }],
+      specs: Array.from({ length: MIN_PASSED.e2e }, (_, i) => ({ title: `journey ${i}`, tests: [{ projectName: 'desktop', status: 'expected' }] })),
       suites: [{ title: 'a group', specs: extra.map((s) => ({ title: s.title, tests: [{ projectName: 'desktop', status: s.status }] })) }],
     }, {
       title: 'journeys.spec.ts',
@@ -320,7 +324,7 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
     const { exitCode, summary, verdicts } = evaluateRun(ALL_DESIGNS, all());
     expect(exitCode).toBe(0);
     expect(summary).toBe('PASSED in all 4 designs');
-    expect(verdicts.map((v) => [v.passed, v.failed, v.flaky, v.skipped])).toEqual(ALL_DESIGNS.map(() => [2, 0, 0, 3]));
+    expect(verdicts.map((v) => [v.passed, v.failed, v.flaky, v.skipped])).toEqual(ALL_DESIGNS.map(() => [MIN_PASSED.e2e, 0, 0, 3]));
   });
 
   it('fails on a failure, a flaky test, an undeclared skip, a missing skip or a Playwright error', () => {
@@ -364,6 +368,52 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
     const subset = evaluateRun(['classic'], [clean('classic')]);
     expect(subset.exitCode).toBe(3);
     expect(subset.summary).toBe('PARTIAL: classic passed; NOT EXECUTED: footy-record, stats-desk, club-archive');
+  });
+
+  it('fails when all four designs lose the same tests: each has a floor (AFLDB-ISSUE-445)', () => {
+    const short = report();
+    short.suites[0].specs!.pop();
+    const run = evaluateRun(ALL_DESIGNS, ALL_DESIGNS.map((d) => clean(d, { report: short })));
+    expect(run.exitCode).toBe(1);
+    for (const v of run.verdicts) expect(v.problems).toEqual([`${MIN_PASSED.e2e - 1} passed, fewer than the floor of ${MIN_PASSED.e2e} (MIN_PASSED)`]);
+  });
+
+  it('counts the accessibility run from its report, and a skip, a loss or a missing report in it fails the design', () => {
+    const scan = (status: Status, length: number = MIN_PASSED.a11y): JsonReport => ({
+      suites: [{ title: 'a11y.spec.ts', specs: Array.from({ length }, (_, i) => ({ title: `page ${i}`, tests: [{ projectName: 'a11y-desktop', status: i === 0 ? status : 'expected' }] })) }],
+    });
+    const good = evaluateDesign(clean('classic', { a11y: { exitCode: 0, report: scan('expected') } }));
+    expect(good).toMatchObject({ ok: true, a11y: { passed: MIN_PASSED.a11y, failed: 0, flaky: 0, skipped: 0, exitCode: 0 } });
+    expect(evaluateDesign(clean('classic')).a11y).toBeUndefined();
+    const skipped = evaluateDesign(clean('classic', { a11y: { exitCode: 0, report: scan('skipped', MIN_PASSED.a11y + 1) } }));
+    expect(skipped).toMatchObject({ ok: false, a11y: { passed: MIN_PASSED.a11y, skipped: 1 }, problems: ['accessibility: skipped or did not run: a11y-desktop › a11y.spec.ts › page 0'] });
+    for (const a11y of [{ exitCode: 1, report: scan('unexpected') }, { exitCode: 0, report: scan('expected', 3) }, { exitCode: 0, report: scan('expected', 0) }, { exitCode: null, report: null }]) {
+      expect(evaluateRun(ALL_DESIGNS, all({ 'stats-desk': { a11y } })).exitCode).toBe(1);
+    }
+  });
+
+  it('tells a summary that cannot be written from a failed test, and names a missing browser before anything is built', async () => {
+    const broken = () => { throw new Error('ENOSPC'); };
+    const said: string[] = [];
+    expect([0, 3, 1].map((code) => finish(code as 0 | 1 | 3, broken, (line) => said.push(line)))).toEqual([4, 4, 1]);
+    expect(said[0]).toMatch(/^SUMMARY NOT WRITTEN \(ENOSPC\)/);
+    expect([0, 3, 1].map((code) => finish(code as 0 | 1 | 3, () => {}, broken))).toEqual([0, 3, 1]);
+    expect(await missingBrowsers(true, () => false)).toEqual(['chromium', 'firefox']);
+    expect(await missingBrowsers(false, () => false)).toEqual(['chromium']);
+    expect(await missingBrowsers(true, () => true)).toEqual([]);
+  });
+
+  it('a plain Playwright run fails on an undeclared skip and when nothing passed', () => {
+    const passed = { id: 'desktop › a.spec.ts › x', outcome: 'expected' };
+    expect(skipProblems([passed, ...BY_DESIGN_SKIPS.map((id) => ({ id, outcome: 'skipped' }))], BY_DESIGN_SKIPS)).toEqual([]);
+    expect(skipProblems([passed, { id: 'desktop › a.spec.ts › y', outcome: 'skipped' }], BY_DESIGN_SKIPS)).toEqual(['skipped or did not run: desktop › a.spec.ts › y']);
+    expect(skipProblems([{ id: BY_DESIGN_SKIPS[0], outcome: 'skipped' }], BY_DESIGN_SKIPS)).toEqual(['no test passed']);
+    expect(skipProblems([], [])).toEqual(['no test passed']);
+    expect(skipProblems([passed, { id: 'x', outcome: 'skipped' }], 'any')).toEqual([]);
+    expect(skipProblems([{ id: 'x', outcome: 'skipped' }], 'any')).toEqual(['no test passed']);
+    for (const config of ['admin-nav', 'nl-stress', 'telemetry-clear']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]");
+    for (const config of ['a11y', 'admin-components']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts']");
+    expect(readFileSync('tests/e2e/support/config.ts', 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }]");
   });
 
   it('refuses unknown arguments and designs', () => {

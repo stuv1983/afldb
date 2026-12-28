@@ -835,9 +835,10 @@ describe('AFLDB-ISSUE-264 player_match_stats against durable Match Sheet authori
 
     // F-002 / ISSUE-265: every legacy writer of matches takes its match locks in a hook, so they
     // share one lock order and the settle/promotion gate. match_attendance joined in ISSUE-265.
-    it('is registered for all three legacy match writers', () => {
+    // The two award datasets lock their award's rows in theirs (ISSUE-442); player_bio has none.
+    it('is registered for all three legacy match writers and both award writers', () => {
       expect(Object.values(DATASETS).filter((spec) => spec.preparePromotion).map((spec) => spec.key).sort())
-        .toEqual(['match_attendance', 'match_results', 'player_match_stats']);
+        .toEqual(['all_australian', 'match_attendance', 'match_results', 'player_match_stats', 'rising_star']);
     });
 
     it('locks the matches FOR SHARE, ascending, before reading authority, and writes nothing', async () => {
@@ -1829,11 +1830,12 @@ describe('AFLDB-ISSUE-307 promoteRow reports what the row did', () => {
   type Answer = { inserted: boolean }[] | { id: number }[];
   const taggedSql = (answer: Answer) => {
     const statements: string[] = [];
-    const tag = (strings: TemplateStringsArray) => {
+    const tag = (strings: TemplateStringsArray | string) => {
+      if (typeof strings === 'string') return strings; // sql('table'): an identifier, not a statement
       const text = strings.join('?');
       statements.push(text);
-      // all_australian looks for a held admin decision first; there is none.
-      if (/FROM data_overrides/.test(text)) return Promise.resolve([]);
+      // The award writers look for a held admin override and link decision first; there is none.
+      if (/FROM data_overrides|FROM player_link_resolutions/.test(text)) return Promise.resolve([]);
       return Promise.resolve(answer);
     };
     (tag as unknown as { json: (value: unknown) => unknown }).json = (value) => value;

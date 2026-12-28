@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+import { markTestRun } from './tests/test-run';
+
+markTestRun(process.env);
+
 /**
  * Admin/Super Admin navigation diagnostic — a SEPARATE harness from the
  * 12k NL sweep (playwright.nl-stress.config.ts), deliberately: this is a
@@ -79,13 +83,14 @@ function captureProject(width: number, height: number) {
 
 export default defineConfig({
   testDir: './tests/admin-nav',
+  outputDir: './test-results/admin-nav', // Playwright empties it at every start; the default would empty all of test-results
   fullyParallel: false,
   workers: 1,
   retries: 0,
   timeout: 15 * 60_000,
   expect: { timeout: 5_000 },
   globalTimeout: 60 * 60_000,
-  reporter: [['list']],
+  reporter: [['list'], ['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]],
   use: {
     baseURL,
     actionTimeout: 60_000,

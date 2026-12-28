@@ -50,7 +50,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
@@ -58,6 +58,7 @@ import postgres from 'postgres';
 import { parseAfltablesNetworkStatus } from '../../src/lib/acquisition/afltables-network';
 import * as c4b from './afl-api-c4b-rehearsal';
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const DEFAULT_PROJECT_ROOT = join(dirname(__filename), '..', '..');
@@ -654,5 +655,5 @@ export async function main(argv: string[]): Promise<number> {
   }
 }
 
-const invokedDirectly = process.argv[1] !== undefined && relative(resolve(process.argv[1]), __filename) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 if (invokedDirectly) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, () => { process.exitCode = 3; });

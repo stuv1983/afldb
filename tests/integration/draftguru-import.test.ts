@@ -7,9 +7,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
+import {
+  createManualPick, saveManualPick, saveSourcePickFields, supersedeManualPickBySourceRow,
+} from '@/db/queries/admin-draft';
 import {
   acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies, listConfirmedUnlinkedIdentities,
   readConfirmedUnlinkedPickIds, reopenDiscrepancyLocked,
@@ -1821,11 +1824,12 @@ describe.skipIf(!canRun)(
       SELECT pid FROM pg_stat_activity WHERE ${pid} = ANY(pg_blocking_pids(pid))`).length;
 
     /** Start the importer and return once it is stopped at `point`, with the pid of its database session. */
-    async function startStoppedAt(point: 'apply_authority' | 'sync_backlog_issues', args: string[]) {
+    async function startStoppedAt(point: 'lock_draft_persons' | 'apply_authority' | 'replay_admin_overrides' | 'sync_backlog_issues', args: string[],
+      command = (key: number) => [barrierDriver, point, String(key), '--', ...args]) {
       const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
       const key = Math.floor(Math.random() * 1_000_000_000);
       await holder`SELECT pg_advisory_lock(780439, ${key})`;
-      const run = start([barrierDriver, point, String(key), '--', ...args]);
+      const run = start(command(key));
       const release = () => holder.end({ timeout: 5 });
       let pid = 0;
       try {
@@ -2092,14 +2096,11 @@ describe.skipIf(!canRun)(
       }
     }, 900_000);
 
-    it('refuses a reviewed reload that deletes the pick a decision was made on while the person stays', async () => {
-      await reset();
-      const [, person] = people;
-      expect(await link(person, players[0].id)).toEqual({ ok: true });
-      const driver = ['tests/python/draftguru_reload_guard_db_driver.py', '--omit-pick', String(person.pickId), '--',
-        '--no-seed', '--dry-run'];
-      const report = join(dir, 'omit-pick-report.json');
-      const guarded = await start([...driver, '--guard-report', report]).done;
+    /** The arguments of a reviewed reload of the stored picks without `person`'s first pick. */
+    async function reviewedOmission(person: Person, mode: string[]): Promise<{ driver: string[]; importerArgs: string[] }> {
+      const driver = ['tests/python/draftguru_reload_guard_db_driver.py', '--omit-pick', String(person.pickId)];
+      const report = join(mkdtempSync(join(dir, 'review-')), 'report.json');
+      const guarded = await start([...driver, '--', '--no-seed', ...mode, '--guard-report', report]).done;
       expect(guarded.status, guarded.output).toBe(1);
       const { effect_digest, effects } = JSON.parse(readFileSync(report, 'utf8')) as {
         effect_digest: string; effects: { deleted_picks: { id: number; key: unknown; reasons: string[] }[] } };
@@ -2111,14 +2112,185 @@ describe.skipIf(!canRun)(
         acknowledged_person_deletions: [], acknowledged_protected_rewrites: [],
         acknowledged_protected_person_rewrites: [], origin_review: [], owner_rulings: [],
       });
-      const file = join(dir, 'omit-pick.json');
+      const file = `${report}.reviewed`;
       writeFileSync(file, body, 'utf8');
-      const run = await start([...driver, '--reconciliation', file, '--reconciliation-sha256',
-        createHash('sha256').update(body).digest('hex')]).done;
+      return { driver, importerArgs: ['--no-seed', ...mode, '--reconciliation', file, '--reconciliation-sha256',
+        createHash('sha256').update(body).digest('hex')] };
+    }
+
+    it('refuses a reviewed reload that deletes the pick a decision was made on while the person stays', async () => {
+      await reset();
+      const [, person] = people;
+      expect(await link(person, players[0].id)).toEqual({ ok: true });
+      const { driver, importerArgs } = await reviewedOmission(person, ['--dry-run']);
+      const run = await start([...driver, '--', ...importerArgs]).done;
       expect(run.status, run.output).toBe(1);
       expect(run.output).toContain('the next import would undo the decision');
       expect(await state(person)).toEqual(linkedTo(players[0].id));
     }, 900_000);
+
+    describe('the draft editor (AFLDB-ISSUE-443)', () => {
+      const pickRow = async (id: number) => (await sql<{ detail: string | null; age: string | null; player: number | null }[]>`
+        SELECT detail, draft_age::text AS age, player_id AS player FROM draft_picks WHERE id = ${id}`)[0];
+      const MANUAL = 'issue-443 fixture';
+      const editNote = (pickId: number) => saveSourcePickFields({
+        pickId, groupKey: 'notes', raw: { pick_note: '', detail: MANUAL }, adminUserId: adminId, note: NOTE });
+      async function removeFixtures(): Promise<void> {
+        await sql.begin(async (tx) => {
+          const manual = tx`SELECT id FROM draft_picks WHERE player_url LIKE 'manual:%' AND detail LIKE ${`${MANUAL}%`}`;
+          await tx`DELETE FROM draft_picks WHERE id IN (${manual})`;
+          await tx`DELETE FROM data_overrides WHERE admin_user_id = ${adminId}`;
+          await tx`UPDATE draft_picks SET detail = NULL WHERE detail LIKE ${`${MANUAL}%`}`;
+          await tx`DELETE FROM player_link_resolutions WHERE admin_user_id = ${adminId}`;
+          await tx`DELETE FROM data_edits WHERE admin_user_id = ${adminId}`;
+        });
+      }
+      /** A manual selection in the event of `person`'s first pick, for the first fixture player. */
+      async function manualPick(person: Person) {
+        const [event] = await sql<{ draftYear: number; draftKind: string; draftType: string; club: string }[]>`
+          SELECT k.draft_year::int AS "draftYear", k.draft_kind AS "draftKind", k.draft_type AS "draftType", c.slug AS club
+            FROM draft_picks k JOIN clubs c ON c.id = k.club_id WHERE k.id = ${person.pickId}`;
+        const fields = { draftYear: event.draftYear, draftKind: event.draftKind, draftType: event.draftType,
+          clubSlug: event.club, pickNumber: null, pickNote: MANUAL, adminUserId: adminId, note: NOTE, confirmed: true };
+        const made = await createManualPick({ ...fields, playerId: players[0].id, detail: MANUAL });
+        if (!made.ok) throw new Error(JSON.stringify(made));
+        return { id: made.pickId, fields };
+      }
+      beforeEach(async () => { await removeFixtures(); await reset(); }, 300_000);
+      afterEach(removeFixtures, 60_000);
+
+      it('an edit of a pick that a reviewed reload is about to delete is kept: the import refuses', async () => {
+        const [, person] = people;
+        const { driver, importerArgs } = await reviewedOmission(person, []);
+        const stopped = await startStoppedAt('lock_draft_persons', [], (key) => [
+          ...driver, '--pause', `lock_draft_persons=${key}`, '--', ...importerArgs]);
+        const id = person.pickId;
+        const [copy] = await sql<{ row: string }[]>`SELECT to_jsonb(k)::text AS row FROM draft_picks k WHERE id = ${id}`;
+        let edited;
+        let run;
+        try {
+          edited = await editNote(id);
+        } finally {
+          await stopped.release();
+          run = await stopped.done;
+        }
+        const after = await pickRow(id);
+        if (!after) { // the unfixed importer deleted it; put it back for the tests that follow
+          await sql`INSERT INTO draft_picks OVERRIDING SYSTEM VALUE
+                    SELECT (jsonb_populate_record(NULL::draft_picks, ${copy.row}::text::jsonb)).*`;
+        }
+        expect(edited, JSON.stringify(edited)).toMatchObject({ ok: true });
+        expect(after, 'the edited pick must still exist').toMatchObject({ detail: MANUAL });
+        expect(run.status, run.output).toBe(1);
+        expect(run.output).toContain('a draft record changed after the first check');
+      }, 900_000);
+
+      it('the state the reload guard compares under its locks changes with every kind of row the guard reads', async () => {
+        const source = readFileSync(join(root, 'tools', 'rebuild', 'draftguru', 'reload_guard.py'), 'utf8');
+        const query = /STORED_STATE_SQL = """([\s\S]+?)"""/.exec(source)![1].replaceAll('%(source)s', String(draftguruSourceId));
+        const [, person] = people;
+        const CHANGES: [string, string][] = [
+          ['a pick alone', `UPDATE draft_picks SET detail = '${MANUAL}' WHERE id = ${person.pickId}`],
+          ['a pick of another source', `UPDATE draft_picks SET source_id = (SELECT id FROM sources WHERE key = 'manual_admin_edit') WHERE id = ${person.pickId}`],
+          ['a person alone', `UPDATE draft_persons SET confidence_notes = '${MANUAL}' WHERE id = ${person.id}`],
+          ['an edit record alone', `INSERT INTO data_edits (table_name, row_id, field_group, old_values, new_values, admin_user_id)
+            VALUES ('draft_picks', ${person.pickId}, 'notes', '{}', '{}', ${adminId})`],
+          ['the kind of an edit record', `UPDATE data_edits SET field_group = 'issue443' WHERE table_name = 'draft_picks' AND admin_user_id = ${adminId}`],
+          ['an override alone', `INSERT INTO data_overrides (entity_type, entity_key, field_group, override_values, admin_user_id)
+            VALUES ('draft_picks', 'issue-443|fixture', 'issue443', '{}', ${adminId})`],
+          ['a club slug', `UPDATE clubs SET slug = 'issue-443-fixture' WHERE id = (SELECT min(id) FROM clubs)`],
+        ];
+        // By position: the five digests share one column name.
+        const read = async (tx: postgres.TransactionSql) => {
+          const [digests] = await tx.unsafe(query).values();
+          expect(digests).toHaveLength(5);
+          return JSON.stringify(digests);
+        };
+        const undone = new Error('undo');
+        await expect(sql.begin(async (tx) => {
+          let before = await read(tx);
+          expect(await read(tx), 'nothing changed').toBe(before);
+          for (const [what, change] of CHANGES) {
+            expect((await tx.unsafe(change)).count, what).toBeGreaterThan(0);
+            const after = await read(tx);
+            expect(after, what).not.toBe(before);
+            before = after;
+          }
+          throw undone;
+        })).rejects.toBe(undone);
+      }, 120_000);
+
+      it('an edit made while a reload runs waits for it, however long, and is then recorded', async () => {
+        const [, person] = people;
+        const stopped = await startStoppedAt('sync_backlog_issues', []);
+        let edit;
+        let run;
+        try {
+          edit = await attempt(stopped.pid, () => editNote(person.pickId));
+          expect(edit.waited).toBe(true);
+          // Longer than the application's 5 s statement limit: the page must not give up without an answer. The clock is
+          // PostgreSQL's own age of the waiting statement, not a sleep.
+          await until('the edit has waited six seconds', async () => (await sql`
+            SELECT 1 FROM pg_stat_activity WHERE ${stopped.pid} = ANY(pg_blocking_pids(pid)) AND now() - query_start > interval '6 s'`).length > 0);
+        } finally {
+          await stopped.release();
+          run = await stopped.done;
+        }
+        expect(run.status, run.output).toBe(0);
+        expect(await edit.result).toMatchObject({ ok: true });
+        expect(await pickRow(person.pickId)).toMatchObject({ detail: MANUAL });
+      }, 900_000);
+
+      it('relinking a manual pick while a reload runs does not deadlock with it', async () => {
+        const [first, person] = people;
+        const manual = await manualPick(person);
+        // Here the import has linked `first` to the second player (it holds that player by foreign key) and is about to
+        // write every manual pick back; the editor wants a manual pick and then that player.
+        const args = (await linkOnly([bridgeTo(first, players[1])])).filter((arg) => arg !== '--link-only' && arg !== '--no-seed');
+        const stopped = await startStoppedAt('replay_admin_overrides', args);
+        let moved;
+        let run;
+        try {
+          moved = await attempt(stopped.pid, () => saveManualPick({
+            ...manual.fields, pickId: manual.id, playerId: players[1].id, detail: `${MANUAL} moved` }));
+        } finally {
+          await stopped.release();
+          run = await stopped.done;
+        }
+        expect(run.status, run.output).toBe(0);
+        expect(moved.waited, 'the editor waited for the import').toBe(true);
+        const result = await moved.result;
+        expect(result, JSON.stringify(result)).toMatchObject({ ok: true });
+        expect(await pickRow(manual.id)).toMatchObject({ player: players[1].id, detail: `${MANUAL} moved` });
+      }, 900_000);
+
+      it('superseding a manual pick and linking the same person take their locks in one order', async () => {
+        const [, person] = people;
+        const manual = await manualPick(person);
+        // A session that behaves like a link action or an import: the person first, then its picks.
+        const other = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+        let superseding: ReturnType<typeof supersedeManualPickBySourceRow> | undefined;
+        try {
+          await other`BEGIN`;
+          const [{ pid }] = await other<{ pid: number }[]>`
+            SELECT pg_backend_pid() AS pid FROM draft_persons WHERE id = ${person.id} FOR UPDATE`;
+          superseding = supersedeManualPickBySourceRow({
+            manualPickId: manual.id, sourcePickId: person.pickId, adminUserId: adminId, note: NOTE });
+          await until('the supersede waits for the person', async () => (await blockedBy(pid)) > 0);
+          await other`SET LOCAL lock_timeout = '10s'`;
+          await other`SELECT id FROM draft_picks WHERE draft_person_id = ${person.id} ORDER BY id FOR UPDATE`;
+          await other`COMMIT`;
+        } finally {
+          await other.end({ timeout: 5 });
+          await superseding;
+        }
+        expect(await superseding).toMatchObject({ ok: true, playerId: players[0].id });
+        expect(await state(person)).toEqual(linkedTo(players[0].id));
+        expect(await pickRow(manual.id)).toBeUndefined();
+        const recorded = await sql`SELECT target_id::int AS target, admin_user_id AS admin FROM player_link_resolutions WHERE admin_user_id = ${adminId}`;
+        expect([...recorded]).toEqual([{ target: person.pickId, admin: adminId }]);
+      }, 300_000);
+    });
   });
 
   describe.skipIf(!canRun)('failed run: rollback and durable audit', () => {

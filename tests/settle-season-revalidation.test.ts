@@ -1343,6 +1343,7 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
       const run = [...all('direct', OTHERS_PER_TARGET.direct), ...all('dev', OTHERS_PER_TARGET.proxy)];
       expect(verdict(run, 1)).toMatchObject({ ok: true, lines: ['FORMS 8 of 8 run, 8 as wanted', expect.any(String)] });
       expect(verdict(run.slice(1), 1).ok).toBe(false);
+      expect(verdict(run.slice(0, -1), 1).ok, 'a missing check that is not a form').toBe(false);
       expect(verdict(run.map((c, i) => (i === 40 ? { ...c, ok: false } : c)), 1).ok).toBe(false);
       expect(verdict(run, 2).ok).toBe(false);
       expect(verdict(all('direct', OTHERS_PER_TARGET.direct), 0).ok).toBe(false);

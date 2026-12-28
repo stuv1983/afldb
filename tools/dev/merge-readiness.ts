@@ -2,7 +2,6 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import {
   collectMigrationSources,
@@ -13,6 +12,7 @@ import {
 import { commitIdentityFindings } from './commit-identity.mjs';
 import { evidenceGateFindings } from './evidence-check.mjs';
 import { lintGateFindings } from './lint-gate';
+import { startedDirectly } from '../started-directly.mjs';
 
 type Status = 'PASS' | 'WARN' | 'FAIL' | 'INFO';
 type Options = { issue?: string; runbook?: string; expectedFiles: string[]; help: boolean };
@@ -303,7 +303,6 @@ export function runMergeReadiness(argv: readonly string[], cwd = process.cwd()):
   }
 }
 
-if (process.argv[1]
-    && resolve(process.argv[1]).toLowerCase() === resolve(fileURLToPath(import.meta.url)).toLowerCase()) {
+if (startedDirectly(import.meta.url)) {
   process.exitCode = runMergeReadiness(process.argv.slice(2));
 }

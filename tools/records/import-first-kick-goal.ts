@@ -575,6 +575,12 @@ export async function reconcileFirstKickGoal(
   const [source] = await tx<{ id: number }[]>`SELECT id FROM sources WHERE key = ${SOURCE_KEY}`;
   if (!source) throw new Error(`Source ${SOURCE_KEY} is missing; run migration 053 first.`);
 
+  // AFLDB-ISSUE-442: the lock order in tools/migration/common.py. One awards or records import at a time, then every row
+  // of the table (the override replay below reaches rows this source does not own), before the decisions are read. A
+  // page's link locks its row first, so it is either committed and read here, or waits for this reload to end.
+  await tx`SELECT pg_advisory_xact_lock(717275, 6)`;
+  await tx`SELECT id FROM player_achievements ORDER BY id FOR NO KEY UPDATE`;
+
   const [batch] = await tx<{ id: string }[]>`
     INSERT INTO import_batches (source_id, tool, target_table, status, records_read)
     VALUES (${source.id}, 'tools/records/import-first-kick-goal.ts', 'player_achievements', 'running', ${rows.length})
@@ -1090,6 +1096,24 @@ export async function reconcileFirstKickGoal(
             ${`Source prose claims 332 recognised players; the extract carried ${counts.imported} rows, of which ${counts.matched} linked to a player.`},
             ${tx.json({ claimed: 332, ...counts } as never)})
   `;
+
+  // The locks make every page wait; this covers a writer that does not take them, retired rows included.
+  const latest = owned.length === 0 ? [] : await tx<{ id: string; action: string; playerId: number | null }[]>`
+    SELECT DISTINCT ON (target_id) target_id::text AS id, action, player_id AS "playerId"
+      FROM player_link_resolutions
+     WHERE target_table = 'player_achievements' AND target_id IN ${tx(owned.map((row) => row.id))}
+     ORDER BY target_id, created_at DESC, id DESC
+  `;
+  const unapplied = latest.filter(({ id, action, playerId }) => {
+    const applied = decisionByRowId.get(id);
+    return applied?.action !== action || applied.playerId !== playerId;
+  });
+  if (unapplied.length > 0) {
+    throw new ReloadAbort(
+      `${unapplied.length} human identity decision(s) were recorded while this reload ran `
+      + `(row id ${unapplied.slice(0, 10).map((row) => row.id).join(', ')}). Everything is rolled back; run it again.`,
+    );
+  }
 
   const updated = ownedIds.length - insertedKeys.length;
   await tx`

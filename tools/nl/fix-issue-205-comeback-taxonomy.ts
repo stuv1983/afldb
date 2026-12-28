@@ -116,8 +116,7 @@
  * validation procedure.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 import type { NlParse } from '@/search/nl/plan';
 import type { NlParseContext } from '@/search/nl/parser';
@@ -126,6 +125,7 @@ import { toCsv } from '@/lib/csv';
 
 import { parseCsv, toExpectation } from './corpus';
 import { flag, guardDatabase, loadEnv, loadEngine, option } from './engine';
+import { startedDirectly } from '../started-directly.mjs';
 
 // --------------------------------------------------------------- constants
 
@@ -492,8 +492,7 @@ async function main(): Promise<void> {
 // Run only when this file is the entry point. Importing correctCorpus() --
 // as a future tests/nl-issue-205-corpus-fix.test.ts would -- must not
 // start a run or require a database connection.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main().catch((error: unknown) => {

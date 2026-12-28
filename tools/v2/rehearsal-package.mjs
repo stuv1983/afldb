@@ -638,7 +638,7 @@ export function launchRehearsal(request, spawn = spawnSync, io = fs, launcherEnv
   if (terminal) throw terminal;
   return 0;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync.native(process.argv[1]) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
   let runtime;
   try { assertQualifiedLauncherNode(); } catch (error) { runtime = error; }
   // AFLDB-ISSUE-414: named and refused before the launch specification is read or any package byte is hashed.

@@ -10,14 +10,15 @@ runs the REAL ``import_draftguru.main`` against the real database as the ``afldb
 (``AFLDB_IMPORT_DATABASE_URL``, supplied by the test harness):
 
     python draftguru_reload_guard_db_driver.py [--omit-url URL]... [--omit-pick ID]...
-           [--incoming-origin ID=TEXT]... [--incoming-rank URL=N]... -- <importer argv>
+           [--incoming-origin ID=TEXT]... [--incoming-rank URL=N]... [--pause POINT=KEY] -- <importer argv>
     python draftguru_reload_guard_db_driver.py --probe-null-key URL YEAR
 
 ``--omit-url`` leaves every pick and the person of that player_url out of the incoming frame (the
 ING-2 situation: the snapshot does not carry rows the target stores); ``--omit-pick`` leaves out one
 stored pick and keeps the person (AFLDB-ISSUE-439). ``--incoming-origin`` sets
 the incoming ``original_club_raw`` of stored pick ID; ``--incoming-rank`` sets an incoming
-person's ``dg_person_id``. ``--probe-null-key`` calls ``reload_guard.read_surface`` with one
+person's ``dg_person_id``. ``--pause`` is the pause of ``draftguru_import_barrier_driver.py`` (AFLDB-ISSUE-443).
+``--probe-null-key`` calls ``reload_guard.read_surface`` with one
 incoming pick whose reload key has a NULL ``draft_kind`` and prints which stored ids matched
 and which would be deleted, as JSON.
 
@@ -127,6 +128,10 @@ def main(argv: list[str]) -> int:
         elif flag == "--incoming-rank":
             url, _, rank = value.rpartition("=")
             ranks[url] = int(rank)
+        elif flag == "--pause":
+            from draftguru_import_barrier_driver import pause_before
+            point, _, key = value.partition("=")
+            pause_before(point, int(key))
         else:
             raise SystemExit(f"unknown driver flag {flag}")
         i += 2

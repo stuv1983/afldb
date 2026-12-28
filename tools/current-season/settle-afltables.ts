@@ -34,7 +34,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
@@ -70,6 +70,7 @@ import {
 // I244-F029: the shared loader, which honours AFLDB_SKIP_DOTENV so a variable
 // this unit's `UnsetEnvironment=` stripped is not read straight back in.
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -481,8 +482,7 @@ export async function main(): Promise<void> {
 
 // Run only when this file is the entry point. Importing it — as the
 // integration suite does to drive `runSettleCli()` — must not start a run.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 /**
  * AFLDB V2 Launch F (V2-GAP-011): the AFL Tables settle is retired. Run directly (`npm run

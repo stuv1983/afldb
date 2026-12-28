@@ -36,6 +36,7 @@ import time
 import unittest
 from unittest import mock
 
+os.environ['AFLDB_TEST_RUN'] = '1'  # tests/test-run.ts: no real alarm command, whatever a case passes
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.environ.get('AFLDB_ARCHIVE_TOOL') or os.path.join(HERE, '../../tools/maintenance/archive/afldb_archive.py')
 SHM = '/dev/shm'
@@ -1739,8 +1740,12 @@ class Status(Case):
             text = f.read()
         self.assertTrue(text.startswith('AFLDB backup archive: problem 61 on '))
         self.assertIn('no successful run is recorded', text)
-        self.go(tool.ALARM_FAILED, 'status', '--alarm', '/bin/false')
-        self.go(tool.ALARM_FAILED, 'status', '--alarm', '/none/such')
+        failing = f'{self.tmp}/failing'
+        with open(failing, 'w', encoding='ascii') as f:
+            f.write('#!/bin/sh\nexit 7\n')
+        os.chmod(failing, 0o755)
+        self.go(tool.ALARM_FAILED, 'status', '--alarm', failing)
+        self.go(tool.ALARM_FAILED, 'status', '--alarm', f'{self.tmp}/none')
         os.unlink(sink)
         self.healthy()
         self.go(0, 'status', '--alarm', command)
@@ -1748,6 +1753,19 @@ class Status(Case):
         self.settings['encryption'] = 'maybe'
         self.go(tool.CONFIG, 'status', '--alarm', command)
         self.assertTrue(os.path.exists(sink), 'a broken configuration raised no alarm')
+
+    def test_alarm_in_test_run(self):
+        """[simulated] with AFLDB_TEST_RUN a command outside the temporary folders is not started, and that is a failed alarm; without it, it is started"""
+        for marked in (True, False):
+            said = io.StringIO()
+            with mock.patch.dict(os.environ), mock.patch.object(tool.subprocess, 'run') as run, contextlib.redirect_stdout(said):
+                run.return_value.returncode = 0
+                if not marked:
+                    del os.environ['AFLDB_TEST_RUN']
+                for program in ('/usr/local/lib/afldb-archive/alarm-email.sh', f'{self.tmp}/../../usr/local/lib/alarm', 'alarm-email.sh'):
+                    self.assertEqual(tool.send_alarm(program, tool.STALE_ARCHIVE, ['x']), tool.ALARM_FAILED if marked else tool.STALE_ARCHIVE)
+                self.assertEqual(run.call_count, 0 if marked else 3)
+            self.assertEqual(said.getvalue().count('the alarm was NOT delivered'), 3 if marked else 0)
 
 
 def second_mount():

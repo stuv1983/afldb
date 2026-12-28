@@ -31,7 +31,7 @@
  *   npm run emit:afl-api-player-bridge-test -- --label <snapshot> --validate-only
  *   npm run emit:afl-api-player-bridge-test -- --label <snapshot> --out <path>
  */
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { AFL_API_TEST_EVIDENCE_TARGET } from '../../src/lib/acquisition/afl-api-player-evidence';
@@ -42,6 +42,7 @@ import {
   type EmitAflApiPlayerBridgeOutcome,
 } from './emit-afl-api-player-bridge';
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -61,8 +62,7 @@ export async function runEmitAflApiPlayerBridgeTestCli(
   return runEmitAflApiPlayerBridgeFor(TEST_EMITTER_TARGET, argv, deps);
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   loadEnv(DEFAULT_PROJECT_ROOT);

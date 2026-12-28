@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import { NL_UI_OPERATION_TIMEOUT_MS } from './tests/nl-ui/timeout-policy';
+import { markTestRun } from './tests/test-run';
+
+markTestRun(process.env);
 
 /**
  * The 12,000-question NL UI sweep. A SEPARATE config from
@@ -28,6 +31,7 @@ const baseURL = process.env.AFLDB_E2E_BASE_URL ?? 'http://10.0.40.100:8090';
 
 export default defineConfig({
   testDir: './tests/nl-ui',
+  outputDir: './test-results/nl-stress', // Playwright empties it at every start; the default would empty all of test-results
   /**
    * Required, not cosmetic. The sweep is one spec file, and without this
    * Playwright keeps a file on a single worker -- so `workers` below is
@@ -57,7 +61,7 @@ export default defineConfig({
   expect: { timeout: 5_000 },
   globalTimeout: 2 * 60 * 60_000,
 
-  reporter: [['list'], ['json', { outputFile: 'nl-ui-out/playwright.json' }]],
+  reporter: [['list'], ['json', { outputFile: 'nl-ui-out/playwright.json' }], ['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]],
 
   /**
    * Modest by default. Every worker is a browser AND a concurrent

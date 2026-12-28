@@ -70,7 +70,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres, { type TransactionSql } from 'postgres';
@@ -110,6 +110,7 @@ import {
   replayAflApiAdjudications,
   resolveAflApiPlayerIdentities,
 } from './replay_afl_api_adjudications';
+import { startedDirectly } from '../started-directly.mjs';
 
 export const TOOL = 'tools/migration/recover_afl_api_adjudications.ts';
 
@@ -1109,8 +1110,7 @@ async function main(argv: readonly string[]): Promise<void> {
   }
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main(process.argv.slice(2))

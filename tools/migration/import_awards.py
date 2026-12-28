@@ -59,6 +59,10 @@ from common import (  # noqa: E402
     connect_pg,
     import_batch,
     load_env,
+    lock_link_imports,
+    lock_link_targets,
+    read_link_decisions,
+    refuse_new_link_decisions,
     reload_keyed,
     replay_admin_overrides,
     report_reload,
@@ -1395,6 +1399,7 @@ def import_under_22(
     sources: dict[str, int],
     source_rows: list[Under22Selection] | None = None,
     prepared_rows: dict[str, Under22Prepared] | None = None,
+    allow_link_loss: bool = False,
 ) -> None:
     """Load the complete committed 2012-2026 annual team extract.
 
@@ -1412,6 +1417,9 @@ def import_under_22(
             f"source {UNDER_22_SOURCE_KEY!r} is missing; run database migration 060 first"
         )
 
+    # AFLDB-ISSUE-442: before the stored links and decisions are read, and before
+    # the awards row is written (the lock order in common.py).
+    lock_link_targets(pg, "award_winners")
     source_seasons = {row.season for row in rows}
     prepared_rows = prepared_rows or prepare_under_22(pg, rows, clubs)
 
@@ -1445,7 +1453,7 @@ def import_under_22(
     keys = [row.source_key for row in rows]
     with pg.cursor() as cur:
         cur.execute(
-            """SELECT source_record_id, award_id, player_name_raw,
+            """SELECT source_record_id, id, award_id, player_name_raw,
                       link_status_value::text, player_id, candidate_count
                  FROM award_winners
                 WHERE source_id = %s
@@ -1463,26 +1471,68 @@ def import_under_22(
             (award_id, keys, source_id),
         )
         cross_source_collision = cur.fetchone()
+        cur.execute(
+            """SELECT id, source_record_id, player_name_raw FROM award_winners
+                WHERE award_id = %s AND source_id = %s ORDER BY id""",
+            (award_id, source_id),
+        )
+        stored = cur.fetchall()
+        decisions = read_link_decisions(cur, "award_winners", [r[0] for r in stored])
     if cross_source_collision:
         raise RuntimeError(
             "22 Under 22 source key collides with another source: "
             + cross_source_collision[0]
         )
 
+    # A row whose key has left the manifest is deleted below, and a human decision
+    # on it with it: refuse, exactly as reload_keyed() does.
+    wanted = set(keys)
+    lost = [r for r in stored if r[0] in decisions and r[1] not in wanted]
+    if lost and not allow_link_loss:
+        raise LinkDecisionLoss(
+            f"{len(lost)} human identity decision(s) cannot survive this 22 Under 22 "
+            f"reload; nothing has been written: "
+            + "; ".join(f"id={r[0]} key=[{r[1]}] name={r[2]!r}" for r in lost[:10])
+            + ". Review them in /admin/player-links, or rerun with "
+              "--allow-link-loss to discard them deliberately."
+        )
+
     prepared: list[tuple] = []
     status_counts = {"unique": 0, "resolved": 0, "ambiguous": 0,
                      "unmatched": 0, "implausible": 0}
+    restored: list[str] = []
     for row in rows:
         club_id, player_id, status, candidate_count = prepared_rows[row.source_key]
         prior = existing.get(row.source_key)
         if prior is not None:
-            prior_award_id, prior_name, prior_status, prior_player_id, prior_candidates = prior
+            prior_id, prior_award_id, prior_name, prior_status, prior_player_id, prior_candidates = prior
             if prior_award_id != award_id:
                 raise RuntimeError(
                     f"{row.source_key}: existing source row belongs to award {prior_award_id}, "
                     f"not {award_id}"
                 )
-            if prior_status == "resolved" and prior_player_id is not None:
+            # The latest stored decision governs, not what the row says: an import
+            # before AFLDB-ISSUE-442 could undo the row and leave the decision.
+            action, decided_player = decisions.get(prior_id, (None, None))
+            if action is not None:
+                if prior_name != row.player:
+                    raise RuntimeError(
+                        f"{row.source_key}: source player changed from {prior_name!r} to "
+                        f"{row.player!r}; review the {action.replace('_', '-')} decision first"
+                    )
+                if action == "linked":
+                    player_id, status = decided_player, "resolved"
+                else:
+                    player_id = None
+                    status = (prior_status if prior_status in ("ambiguous", "unmatched", "implausible")
+                              else "unmatched")
+                candidate_count = prior_candidates
+                if (prior_player_id, prior_status) != (player_id, status):
+                    restored.append(
+                        f"22 Under 22 id={prior_id} [{row.source_key}] {prior_name!r}: the row said "
+                        f"player {prior_player_id} ({prior_status}); restored the administrator's decision: "
+                        + (f"player {player_id}" if player_id is not None else "confirmed unlinked"))
+            elif prior_status == "resolved" and prior_player_id is not None:
                 if prior_name != row.player:
                     raise RuntimeError(
                         f"{row.source_key}: source player changed from {prior_name!r} to "
@@ -1531,6 +1581,8 @@ def import_under_22(
                      import_batch_id = EXCLUDED.import_batch_id""",
             prepared,
         )
+        refuse_new_link_decisions(cur, "award_winners", "award_winners",
+                                  [r[0] for r in stored], decisions)
     batch.records_inserted += len(rows) - len(existing)
     batch.records_updated += len(existing)
     # AFLDB-ISSUE-165 §6.2 / R-2. This group upserts by hand rather than through
@@ -1542,6 +1594,8 @@ def import_under_22(
     replay_admin_overrides(pg, "award_winners")
     pg.commit()
 
+    for message in restored:
+        rep.warn(message)
     linked = status_counts["unique"] + status_counts["resolved"]
     rep.result(
         "22 Under 22 selections",
@@ -1960,6 +2014,7 @@ def rekey_coleman(pg: psycopg.Connection, rep: Reporter, sources: dict[str, int]
         return 0
     award_id = row[0]
 
+    lock_link_targets(pg, "award_winners")   # before the decisions are counted (AFLDB-ISSUE-442)
     with pg.cursor() as cur:
         cur.execute(
             """SELECT id, season, source_id, source_record_id
@@ -2461,6 +2516,9 @@ def import_honour_teams(pg, rep: Reporter, batch, sources: dict[str, int],
             "SELECT pg_advisory_xact_lock(%s, %s)",
             (HONOUR_TEAM_LOCK_NAMESPACE, HONOUR_TEAM_LOCK_KEY),
         )
+    # The player-link page locks the row but not the advisory key, and the
+    # preflight reads player_id (AFLDB-ISSUE-442).
+    lock_link_targets(pg, "honour_team_members")
 
     _refuse_honour_team_identity_collisions(pg, prepared, source_id)
 
@@ -2631,6 +2689,21 @@ GROUPS = {
     "hall_of_fame":   ("Australian Football Hall of Fame", ["hall_of_fame"]),
     "honour_teams":   ("Teams of the century and similar", ["honour_team_members"]),
     "captaincies":    ("Club captains by season", ["captaincies"]),
+}
+
+# The link-bearing tables a group writes AFTER its awards definition. main() locks
+# them before the group starts: an administrator's correction locks the winner
+# row and then updates the awards row, so the import must not do the reverse
+# (AFLDB-ISSUE-442). The other groups write no definition; reload_keyed() locks
+# their table (honour_teams must take its advisory lock first).
+LINK_TABLES_BEFORE_DEFINITION = {
+    "awards": ("award_winners",),
+    "all_australian": ("award_winners",),
+    "under_22": ("award_winners",),
+    COLEMAN_GROUP: ("award_winners",),
+    "rising_star": ("award_nominations", "award_winners"),
+    "club_bf": ("award_winners",),
+    "named_medals": ("award_winners",),
 }
 
 # Groups that read no legacy SQLite database at all. all_australian, under_22,
@@ -2895,6 +2968,7 @@ def main() -> int:
     rep.step(f"target        : {safe_dsn(dsn)}")
     started = time.time()
     pg = connect_pg(dsn)
+    lock_link_imports(pg)
     if COLEMAN_GROUP in selected:
         require_offline_coleman_target(pg, args)
 
@@ -2989,6 +3063,8 @@ def main() -> int:
             rep.step(f"{key} — {GROUPS[key][0]}")
             batch_source = BATCH_SOURCE_KEYS.get(key, "sports_data_lab")
             with import_batch(pg, batch_source, "import_awards.py", key) as batch:
+                for table in LINK_TABLES_BEFORE_DEFINITION.get(key, ()):
+                    lock_link_targets(pg, table)
                 if key == "awards":
                     import_awards(pg, lite, rep, batch, clubs, sources, person_links,
                                   allow_link_loss=args.allow_link_loss)
@@ -3000,6 +3076,7 @@ def main() -> int:
                         pg, rep, batch, clubs, sources,
                         source_rows=under_22_rows,
                         prepared_rows=under_22_prepared,
+                        allow_link_loss=args.allow_link_loss,
                     )
                 elif key == COLEMAN_GROUP:
                     import_coleman(pg, rep, batch, sources,
@@ -3034,8 +3111,8 @@ def main() -> int:
                 + ", ".join(f"{name} x{count}" for name, count in top)
             )
     except (LinkDecisionLoss, ReloadOwnershipCollision) as loss:
-        # Raised during analysis, before the group wrote anything; import_batch
-        # has already rolled its transaction back, so the targets are untouched.
+        # import_batch has already rolled the group's transaction back, so its
+        # targets are untouched.
         rep.warn(str(loss))
         return 1
     finally:
