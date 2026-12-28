@@ -1,0 +1,52 @@
+# green3.sh at 03eb9265, digest case at 2d030ba2, DB-free suite at 6f3d1ab6. Reduced from the raw logs.
+FILE tests/integration/import-link-races.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  41 passed (41)
+VITEST_EXIT 0
+FILE tests/integration/after-siren.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  12 passed (12)
+VITEST_EXIT 0
+FILE tests/integration/special-records-lifecycle.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  15 passed | 1 skipped (16)
+VITEST_EXIT 0
+FILE tests/special-records-replay-parity.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  19 passed (19)
+VITEST_EXIT 0
+FILE tests/integration/draftguru-import.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+ × tests/integration/draftguru-import.test.ts > DraftGuru supported importer (afldb_test) > administrator decisions made while an import runs (AFLDB-ISSUE-439) > the draft editor (AFLDB-ISSUE-443) > the state the reload guard compares under its locks changes with every kind of row the guard reads 7
+      Tests  1 failed | 48 passed (49)
+VITEST_EXIT 1
+FILE tests/integration/awards-reload-links.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  110 passed (110)
+VITEST_EXIT 0
+FILE tests/integration/first-kick-goal-reload-links.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  23 passed (23)
+VITEST_EXIT 0
+FILE tests/integration/submission-promotion.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  19 passed | 2 expected fail (21)
+VITEST_EXIT 0
+FILE tests/integration/admin-brownlow.test.ts
+node v22.23.2 rev 03eb9265c8c0b8e6368908586b344e906dbb3be1 dirty 0 db afldb_v2_lkg3_test
+      Tests  48 passed (48)
+VITEST_EXIT 0
+-- digest case (reads the guard state), whole file filtered to it
+node v22.23.2 rev 2d030ba2f2ecf7e92230d5d2359731c21ed3c313 dirty 0 db afldb_v2_lkd4_test
+      Tests  1 passed | 48 skipped (49)
+VITEST_EXIT 0
+-- DB-free, first try at 03eb9265
+     × types every import-batch id as the shared ImportBatchId 38ms
+      Tests  1 failed | 15496 passed | 26 skipped (15523)
+UNIT_EXIT 1
+-- DB-free
+TSC 0
+LINT 0
+ Test Files  224 passed | 1 skipped (225)
+      Tests  15497 passed | 26 skipped (15523)
+UNIT_EXIT 0

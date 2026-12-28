@@ -41,6 +41,8 @@ export type PreflightOptions = {
   expectBase?: 'seeded' | 'schema-only' | 'tier-p' | 'any';
   /** --mode test only (AFLDB-ISSUE-414): downgrade the unsupported-Node refusal to a non-authoritative WARN. */
   allowUnsupportedNode?: boolean;
+  /** Test mode only: check what the DB-free suite needs and no database, even when one is named. */
+  dbFree?: boolean;
   help: boolean;
 };
 
@@ -91,6 +93,7 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
         break;
       }
       case '--allow-unsupported-node': options.allowUnsupportedNode = true; break;
+      case '--db-free': options.dbFree = true; break;
       case '--help': case '-h': options.help = true; break;
       default: throw new Error(`Unknown argument: ${arg}`);
     }
@@ -106,6 +109,9 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
     throw new Error('--expect-role is not a plausible PostgreSQL role name.');
   }
   if (options.expectBase && options.mode !== 'test') throw new Error('--expect-base is only valid with --mode test.');
+  if (options.dbFree && (options.mode !== 'test' || options.expectBase)) {
+    throw new Error('--db-free is only valid with --mode test and without --expect-base.');
+  }
   if (options.allowUnsupportedNode && options.mode !== 'test') {
     throw new Error('--allow-unsupported-node is only valid with --mode test.');
   }

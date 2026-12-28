@@ -10,11 +10,13 @@ $Fetch = "$env:COMPUTERNAME\afldb-fetch"
 # Everything except a fetch, in this console: Initialize, Verify, Status, RecordTest, TestAlarm.
 function Archive {
   if ("$args" -match '(^|\s)-Mode\s+Fetch(\s|$)') { throw 'use ArchiveFetch: only the fetch account may use the key' }
-  & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$Program\afldb-archive-fetch.ps1" -ConfigPath "$Program\config.json" @args
+  & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$Program\afldb-archive-fetch.ps1" -ConfigPath "$Program\config.json" -Operational @args
 }
 
 # One fetch now, as the fetch account, by a task that is removed again. Shows the end of the log and returns the exit code.
 function ArchiveFetch([ValidateRange(0, 1000)][int] $AcceptNew = 0, [ValidateRange(0, 1000)][int] $AllowDelete = 0) {
+  # The task runs outside this console and can send a real alarm. A test must have replaced the task commands (tests/test-run.ts).
+  if ($env:AFLDB_TEST_RUN -and (Get-Command Register-ScheduledTask).Source) { throw 'refused: AFLDB_TEST_RUN is set, and a test run registers no task' }
   $name = 'AFLDB archive fetch by hand'
   # A closed console or a restart leaves the task behind. It has no trigger and does nothing by itself; a person removes it.
   $old = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
@@ -23,7 +25,7 @@ function ArchiveFetch([ValidateRange(0, 1000)][int] $AcceptNew = 0, [ValidateRan
       "If not, remove it and start again: Unregister-ScheduledTask -TaskName '$name' -Confirm:`$false"
   }
   $arguments = "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File `"$Program\afldb-archive-fetch.ps1`" -Mode Fetch " +
-    "-ConfigPath `"$Program\config.json`" -AcceptNew $AcceptNew -AllowDelete $AllowDelete"
+    "-ConfigPath `"$Program\config.json`" -Operational -AcceptNew $AcceptNew -AllowDelete $AllowDelete"
   $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument $arguments
   $principal = New-ScheduledTaskPrincipal -UserId $Fetch -LogonType S4U -RunLevel Limited
   $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 4)

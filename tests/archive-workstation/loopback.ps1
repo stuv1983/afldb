@@ -7,6 +7,7 @@ one to the person at this computer. Initialize and Status run exactly as by hand
 param([string] $Work, [int] $Port, [string] $Key, [string] $HostKey, [string] $OtherHostKey, [string] $User, [string] $RemoteDir,
   [ValidateSet('first', 'added', 'nomanifest', 'stopped')][string] $Phase)
 $ErrorActionPreference = 'Stop'
+$env:AFLDB_TEST_RUN = "loopback-$PID"  # tests/test-run.ts
 $program = (Resolve-Path (Join-Path $PSScriptRoot '..\..\tools\maintenance\archive-workstation\afldb-archive-fetch.ps1')).Path
 $ssh = "$env:SystemRoot\System32\OpenSSH"
 $failed = 0

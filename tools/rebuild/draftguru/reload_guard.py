@@ -176,6 +176,23 @@ def _key_arrays(rows: list[dict], key_columns: tuple[str, ...], source_id: int) 
             for c in key_columns]
 
 
+STORED_STATE_SQL = """
+    SELECT (SELECT md5(string_agg(md5(k::text), '' ORDER BY k.id)) FROM public.draft_picks k),
+           (SELECT md5(string_agg(md5(p::text), '' ORDER BY p.id)) FROM public.draft_persons p WHERE p.source_id = %(source)s),
+           (SELECT md5(string_agg(concat_ws(':', e.id, e.row_id, e.field_group), ',' ORDER BY e.id)) FROM public.data_edits e
+             WHERE e.table_name = 'draft_picks'),
+           (SELECT md5(string_agg(md5(o::text), '' ORDER BY o.id)) FROM public.data_overrides o
+             WHERE o.entity_type = 'draft_picks'),
+           (SELECT md5(string_agg(c.id::text || ':' || c.slug, ',' ORDER BY c.id)) FROM public.clubs c)"""
+
+
+def stored_state(cur, source_id: int):
+    """A digest of every stored row ``read_surface`` and the club lookup depend on (AFLDB-ISSUE-443): equal digests mean
+    the guard would decide the same again. A change in anything ``read_surface`` reads must be added here."""
+    cur.execute(STORED_STATE_SQL, {"source": source_id})
+    return cur.fetchone()
+
+
 def read_surface(cur, *, source_id: int, picks: list[dict], persons: list[dict],
                  pick_key: tuple[str, ...], person_key: tuple[str, ...]) -> dict:
     """Everything ``compute_effects`` needs, read with SELECT statements only."""

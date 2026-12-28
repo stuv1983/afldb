@@ -1485,6 +1485,12 @@ generator, with the hyphenated `afldb_*_pre_rebuild_20260906-112500` shape pinne
    PY
    ```
 
+   **No administrator edits until this loop has committed** (AFLDB-ISSUE-442). The application is running again by now and
+   the replay takes no row locks, so a correction saved while the loop runs can be replaced on its row by the older
+   recorded value. Tell the administrators before the swap, and run the loop straight after the service starts. If
+   somebody did save one, run the loop again: the correction itself is recorded in `data_overrides`, and the second run
+   puts it back.
+
    `coaches` and `match_coaches` are `AFLDB-ISSUE-159` (migration 095); `players` and
    `draft_picks` gained the same shape in `AFLDB-ISSUE-160`; `season_list_members` is
    `AFLDB-ISSUE-161` (migration 096) and is the only branch that also acts on INACTIVE

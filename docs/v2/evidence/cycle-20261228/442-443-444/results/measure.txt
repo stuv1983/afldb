@@ -1,0 +1,22 @@
+# first-kick goals and awards figures are in measure-first.txt; "fin" is the final importer
+ 17:39:34 up 2 days, 14:38,  8 users,  load average: 9.12, 9.92, 7.86
+MEASURE old-1 draftguru exit=0 total=38.36s draft_persons=18.28s draft_picks=5.89s
+DIGEST old-1 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST old-1 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST old-1 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:40:17 up 2 days, 14:39,  9 users,  load average: 9.83, 10.01, 7.99
+MEASURE fin-1 draftguru exit=0 total=39.07s draft_persons=18.78s draft_picks=18.77s
+DIGEST fin-1 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST fin-1 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST fin-1 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:41:00 up 2 days, 14:39, 10 users,  load average: 8.63, 9.71, 7.98
+MEASURE old-2 draftguru exit=0 total=38.32s draft_persons=18.33s draft_picks=5.95s
+DIGEST old-2 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST old-2 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST old-2 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+ 17:41:42 up 2 days, 14:40, 10 users,  load average: 7.00, 9.09, 7.85
+MEASURE fin-2 draftguru exit=0 total=38.65s draft_persons=18.45s draft_picks=18.44s
+DIGEST fin-2 draft_persons 5057 a9adf557f8ba71acaa14201c640cc1ef
+DIGEST fin-2 draft_picks 6810 66943e7f9d7fd95a6d885764420a8121
+DIGEST fin-2 external_identities 18424 7d80b99af0e45e9b810aea62b71f5ca1
+MEASURE DONE

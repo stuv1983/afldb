@@ -200,8 +200,11 @@ describe('22 Under 22 awards import contract', () => {
       'source_record_id IS NULL OR source_record_id <> ALL(%s)',
     );
     expect(loader).toContain('ON CONFLICT ON CONSTRAINT award_winners_source_uq DO UPDATE');
-    expect(loader).toContain('if prior_status == "resolved" and prior_player_id is not None:');
+    expect(loader).toContain('elif prior_status == "resolved" and prior_player_id is not None:');
     expect(loader).toContain('review the existing manual resolution first');
+    // AFLDB-ISSUE-442: the stored decision is asked first, whatever the row's status says.
+    expect(loader.indexOf('action, decided_player = decisions.get(prior_id, (None, None))')).toBeGreaterThan(-1);
+    expect(loader.indexOf('decisions.get(prior_id')).toBeLessThan(loader.indexOf('elif prior_status == "resolved"'));
     expect(loader).toContain('source_id, row.source_key, batch.id');
     const preparer = between(importer, 'def prepare_under_22(', '\n\n\ndef import_under_22(');
     expect(preparer).toContain('preserved = preserved_resolutions.get(row.source_key)');

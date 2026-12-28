@@ -24,6 +24,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { startedDirectly } from '../started-directly.mjs';
 
 export type LintMessage = { ruleId: string | null; severity: number };
 export type LintFileResult = { filePath: string; messages: LintMessage[] };
@@ -284,7 +285,6 @@ export function runLintGate(argv: readonly string[], root = DEFAULT_ROOT): numbe
   return outcome.exitCode;
 }
 
-if (process.argv[1]
-    && resolve(process.argv[1]).toLowerCase() === resolve(fileURLToPath(import.meta.url)).toLowerCase()) {
+if (startedDirectly(import.meta.url)) {
   process.exitCode = runLintGate(process.argv.slice(2));
 }

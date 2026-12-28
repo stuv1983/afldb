@@ -1390,15 +1390,17 @@ unlinked (the decision row itself was kept).
 | Step (READ COMMITTED) | Lock held from here to commit or rollback |
 |---|---|
 | connect | session advisory lock `(717275, 5)`: one DraftGuru import at a time; a second one prints that it waits |
-| reload guard (full reload only) | none |
+| reload guard, first run (full reload only) | none |
 | first data statement | every stored DraftGuru `draft_persons` row, `ORDER BY id FOR NO KEY UPDATE` |
+| full reload only (AFLDB-ISSUE-443) | every `draft_picks` row, manual ones included, `ORDER BY id FOR NO KEY UPDATE`; then the stored rows the guard judged are compared; if any changed, the guard runs again and refuses if the reviewed effects changed |
 | read decisions, decide, write | `draft_picks`, `external_identities`, `data_issues` rows as they are written |
 | last step | `check_decisions_kept` reads the decisions again and refuses the run if they are not the ones it applied |
 
 - **Lock order.** An administrator's link, confirmed-unlinked decision, acceptance or reopening locks one person first, then the
   pick or the issue. The import uses the same order, so these actions cannot deadlock with it. A new writer must keep it: person, pick, issue.
-  Not covered: the draft editor (`admin-draft.ts`) locks a pick first and in some paths then a player. By reading (not reproduced) it and
-  an import can still deadlock, as before this change; PostgreSQL then aborts one side, which rolls back.
+  The draft editor (`admin-draft.ts`) locks a pick, then a player. The import holds every pick before its first lock on a player, so the editor
+  waits at its pick and cannot deadlock with the import. Superseding a manual pick locks person, picks (by id), player (AFLDB-ISSUE-443).
+  The order for all importers and pages is written in `tools/migration/common.py`, above `LINK_IMPORT_LOCK_KEY`.
 - **Who wins.** A decision committed before the import locks that person is read and applied; an automatic bridge that
   contradicts it refuses the run, as before. A later link decision waits for the import to end and is then judged on what the import left.
 - **What an administrator sees.** Linking a DraftGuru person, or confirming them unlinked, waits until the import ends (18 s when measured

@@ -3292,7 +3292,10 @@ def import_brownlow_round_votes(pg, rep, files: list[SnapshotFile],
             # round-vote population, but an admin-finalised match outranks it.
             # A rebuild database holds no manual rows, so a rebuild is
             # unaffected; a live database with admin decisions is protected.
-            # Fail closed before the delete, never silently.
+            # Fail closed before the delete, never silently. The lock is the one
+            # every Brownlow finalisation takes first (717275, 3), so none can
+            # commit between this check and the delete (AFLDB-ISSUE-442).
+            cur.execute("SELECT pg_advisory_xact_lock(717275, 3)")
             cur.execute(
                 """SELECT DISTINCT b.season
                      FROM brownlow_round_votes b

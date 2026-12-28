@@ -32,6 +32,7 @@ import {
 } from '@afldb/testing';
 import { validateImportRoleParityDsnTargets } from './integration/import-role-parity';
 import { COMMITTING_SUITES } from './integration/leaked-fixtures';
+import { markTestRun } from './test-run';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -52,6 +53,9 @@ try {
 // connection variables are removed (never a throw), so no test, imported module or spawned
 // child can reach a non-test database. The pre-V2 refusals throw exactly as before.
 applyTestDsnPolicy(process.env);
+
+// AFLDB-ISSUE-445: after .env was read, so that no real alarm command or mail relay in it reaches a test or its children.
+markTestRun(process.env);
 
 // AFLDB-ISSUE-363 owner decision (1): opt-in per-file disposable databases (AFLDB_TEST_PER_FILE_DB=1|all). Off by
 // default and then nothing below runs. When on, an integration file gets a fresh copy of the base database

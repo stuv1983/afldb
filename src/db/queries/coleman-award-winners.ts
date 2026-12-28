@@ -348,6 +348,13 @@ async function project(tx: SqlExecutor, request: ColemanProjectionRequest): Prom
   }
   const { derivation, derivedAwardResultId, ledgerOutcome, audit, publishedBy } = request;
   const season = derivation.season;
+  // AFLDB-ISSUE-442: hold the season's rows before the overrides and link decisions are read, so an administrator's
+  // correction or link is either seen (and refused as `admin_override_present`) or waits for this publication.
+  await tx.query(
+    `SELECT w.id FROM award_winners w JOIN awards a ON a.id = w.award_id
+      WHERE a.slug = $1 AND w.season = $2::int ORDER BY w.id FOR NO KEY UPDATE OF w`,
+    [COLEMAN_AWARD_SLUG, season],
+  );
   const state = await loadProjectionState(tx, derivation);
   const plan = planFor(derivation, state);
   if (!plan.ok) {

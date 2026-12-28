@@ -56,7 +56,7 @@ describe('integration suite manifest contract', () => {
   });
 
   it('gives Coleman its own schema-only database and the Brownlow suites their strict, sourced contracts', () => {
-    expect(manifest.files['tests/integration/v2-coleman-publication.test.ts'].minPassed).toEqual({ 'schema-only': 28 });
+    expect(manifest.files['tests/integration/v2-coleman-publication.test.ts'].minPassed).toEqual({ 'schema-only': 29 });
     expect(manifest.profiles.find((p) => p.id === 'schema-only')).toMatchObject({ data: 'schema-only', source: 'migrate' });
     for (const [id, contract] of [['brownlow-policy', 'brownlow-policy-2025'], ['brownlow-eligibility', 'brownlow-eligibility-2025']]) {
       expect(manifest.profiles.find((p) => p.id === id)?.contract).toBe(contract);
@@ -168,7 +168,7 @@ describe('integration suite verdicts', () => {
     expect(r({ 'tier-p': 'refused', seeded: 'verified' }).exit).toBe(EXIT.refused);
     expect(r({ 'tier-p': 'refused', seeded: 'failed' }).exit).toBe(EXIT.failed);
     expect(r({}).exit).toBe(EXIT.refused);
-    expect(new Set(Object.values(EXIT)).size).toBe(4);
+    expect(new Set(Object.values(EXIT)).size).toBe(5);
   });
 
   it('classifies a database by what it holds', () => {
@@ -319,6 +319,19 @@ if (cmd === 'run') {
     expect(dirty.text).toMatch(/MODIFIED TREE: all 3 profiles verified.*\(exit 3\)/);
     expect(dirty.text).not.toMatch(/FULL PASS/);
     expect(dirty.status).toBe(3);
+  }, 150_000);
+
+  it('exits 4 when the profiles are verified and only the summary cannot be written, 1 when a profile failed as well', () => {
+    setup();
+    mkdirSync(at('..', 'pg', 'integration', 'x', 'summary.json'), { recursive: true }); // a folder where the file must go
+    const r = go(['--only', 'schema-only']);
+    expect(r.text).toMatch(/SUMMARY FAILED, not a test: .*Every profile that ran was verified/);
+    expect(r.status).toBe(4);
+    write('tests/integration/own.test.ts', PASS.replace('toBe(1)', 'toBe(2)'));
+    commit();
+    const failed = go(['--only', 'schema-only']);
+    expect(failed.text).toMatch(/SUMMARY FAILED, not a test: .*Profiles not verified: schema-only/);
+    expect(failed.status).toBe(1);
   }, 150_000);
 
   it('refuses a second entry for a file, which JSON.parse would accept', () => {

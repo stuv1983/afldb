@@ -20,14 +20,13 @@
  *   node --import tsx tools/v2/rollback-fingerprint.ts --compare <a.json> <b.json> [--allow-missing-host-only]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
 
 import { checkIsolatedTestDsn } from '@afldb/domain';
 
 import { HOST_ONLY_FILE, isSensitiveTable } from '../dev/evidence-check.mjs';
+import { startedDirectly } from '../started-directly.mjs';
 
 const LEDGERS = [
   { table: 'award_proposals', references: ['revision_of_id', 'created_by'] },
@@ -219,6 +218,6 @@ async function main(): Promise<void> {
   console.log(`fingerprint written: ${first} (authentication digests host-only in ${sidecar}; never commit it)`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === resolve(fileURLToPath(import.meta.url)).toLowerCase()) {
+if (startedDirectly(import.meta.url)) {
   main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 2; });
 }

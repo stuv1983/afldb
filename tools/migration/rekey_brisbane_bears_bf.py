@@ -128,6 +128,10 @@ def inspect(pg, m: dict, *, lock: bool) -> dict:
             raise RekeyRefused(f"source {SOURCE_KEY!r} is not in this database")
         source_id = row[0]
 
+        if lock:                        # the winners before the award definitions (lock order: common.py)
+            cur.execute("SELECT id FROM award_winners WHERE source_id = %s AND source_record_id = ANY(%s) "
+                        "ORDER BY id FOR UPDATE", (source_id, old_keys + new_keys))
+
         cur.execute(
             "SELECT slug, id, name, category, competition, club_id, description, first_season, "
             "last_season FROM awards WHERE slug = ANY(%s)" + for_update, ([OLD_SLUG, NEW_SLUG],))

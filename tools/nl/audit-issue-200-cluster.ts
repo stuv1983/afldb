@@ -36,8 +36,7 @@
  *     values.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 import { toCsv } from '@/lib/csv';
 
@@ -47,6 +46,7 @@ import {
 } from './audit-issue-200-shared';
 import { parseCsv } from './corpus';
 import { option } from './engine';
+import { startedDirectly } from '../started-directly.mjs';
 
 // -------------------------------------------------------------- audit CSV
 
@@ -300,8 +300,7 @@ function main(): void {
 // Run only when this file is the entry point. Importing buildClusters()/
 // applyDispositions() -- as tests/nl-issue-200-audit-cluster.test.ts does --
 // must not start a run.
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   try {

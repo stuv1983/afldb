@@ -14,8 +14,6 @@
  */
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import {
   LEGACY_WRITER_UNITS,
@@ -24,6 +22,7 @@ import {
   renderLegacyWriterPreflight,
   type LegacyWriterFacts,
 } from '@afldb/domain';
+import { startedDirectly } from '../started-directly.mjs';
 
 export type PreflightDeps = {
   platform?: NodeJS.Platform;
@@ -73,6 +72,5 @@ export function runCutoverPreflight(argv: readonly string[], deps: PreflightDeps
   return result.verdict === 'PASS' ? 0 : 1;
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 if (invokedDirectly) process.exit(runCutoverPreflight(process.argv.slice(2)));

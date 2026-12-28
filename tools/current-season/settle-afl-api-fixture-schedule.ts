@@ -49,7 +49,7 @@
  * reversal in exactly that feed refuses the run. Use it once per run; a second game needs a second run.
  */
 import { readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import postgres from 'postgres';
@@ -97,6 +97,7 @@ import { loadEnv } from './load-env';
 // The --fixtures-only manifest check (acquisition kind, every file re-hashed), shared, not copied.
 import { verifyManifest as verifyFixtureSnapshotManifest } from './settle-afl-api-fixtures';
 import { refuseSealedSeasonForSettle } from './settle-season-seal';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -354,8 +355,7 @@ export async function fixtureScheduleExitStatus(
   }
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   loadEnv(DEFAULT_PROJECT_ROOT);

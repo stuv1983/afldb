@@ -45,6 +45,7 @@ import {
 } from '../../src/lib/acquisition/afl-api-season-discovery';
 import { SETTING_KEYS } from '../../src/lib/site-settings';
 import { loadEnv } from './load-env';
+import { startedDirectly } from '../started-directly.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PROJECT_ROOT = join(__dirname, '..', '..');
@@ -177,8 +178,7 @@ async function main(): Promise<void> {
   if (proposal.verdict === 'refused') process.exitCode = 1;
 }
 
-const invokedDirectly = process.argv[1] !== undefined
-  && relative(resolve(process.argv[1]), fileURLToPath(import.meta.url)) === '';
+const invokedDirectly = startedDirectly(import.meta.url);
 
 if (invokedDirectly) {
   main().catch((error) => {

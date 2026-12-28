@@ -15,7 +15,7 @@ import {
   unlinkSync,
 } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { startedDirectly } from '../started-directly.mjs';
 
 /** Holds `<cycle>/<workstream>` worktrees, beside the primary repository. */
 const LAYOUT_DIRECTORY = 'afldb-worktrees';
@@ -575,6 +575,6 @@ export function runBootstrap(argv: readonly string[], cwd = process.cwd()): numb
   }
 }
 
-if (process.argv[1] && samePath(process.argv[1], fileURLToPath(import.meta.url))) {
+if (startedDirectly(import.meta.url)) {
   process.exitCode = runBootstrap(process.argv.slice(2));
 }

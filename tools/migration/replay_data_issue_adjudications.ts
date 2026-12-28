@@ -47,8 +47,6 @@
  * Atomic: one transaction (the caller's when used as a library). No DSN is printed.
  */
 import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import postgres, { type TransactionSql } from 'postgres';
 
@@ -71,6 +69,7 @@ import {
   subjectPlayersSql,
   type ReplayOutcome,
 } from '../../src/lib/data-issue-adjudication';
+import { startedDirectly } from '../started-directly.mjs';
 
 export type ReplaySubjectResult = {
   adjudicationId: string;
@@ -312,7 +311,7 @@ async function main(argv: string[]): Promise<number> {
   return 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (startedDirectly(import.meta.url)) {
   main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (error: unknown) => {
     console.error(`replay failed (nothing committed): ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;
