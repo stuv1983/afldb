@@ -1,0 +1,34 @@
+B21 ref check 2026-12-28T17:44:40Z; origin/main 3bb32686a75e788ef65ecf79e6d61123d07597b7; origin branches 25
+PASS the migration delta CAND..3bb32686a75e is exactly the excluded A 120_data_issue_adjudications.sql (blob db11d48da3a8, sha256 8b28942ea993): this release does not ship it
+r1_excluded exit 0
+17 refs (CAND, PREP and 15 refs/remotes/origin/* not merged into CAND): one blob per migration name, one name per number, every name NNN_description.sql
+r1_refscan exit 0
+-- migrations numbered 121 or above, per origin branch:
+-- end: 0
+-- branches:
+origin/claude/c1227-351-verifier-proposal 53790bfb978d583b86b83b33a60b3b44e1c353dd
+origin/claude/c1228-332 2074d17474915f8496d03f493a6b2d43c9c3f30a
+origin/claude/c1228-bk 59c9a97b1be042415a29acff7f8c6f450819b3fb
+origin/claude/c1228-bkws-pub 522a1b3a1ee28a1625828271e6b8b19d1cb4f303
+origin/claude/c1228-cluster 08ce798899390b9d125270689c254d2f5d308e19
+origin/claude/c1228-locks f240a6312dfd37a9a595fc9c2856f96f1ea9c580
+origin/claude/c1228-proxy dad823f45ba7a0d75f6b28cb356d261e336c8224
+origin/claude/c1228-register 2f1dc194764da2ecf93d5188295d307330292197
+origin/claude/c1228-tools eefc84c525be85ced6cd876209299fd6580ddeb2
+origin/claude/c24b-431 47634bba36a9d109f1fa67e44c242739940bca79
+origin/claude/completion-20261210b 2cd6b7b946ea464a20abeafdecaebe8cac991eb7
+origin/claude/completion-20261210c 33b10db94fc1ad1db125a70e8f4f7360ea3db684
+origin/claude/issue-350-early-opening 70a0b150fb08054ff21e9f034adca7b406e8ada6
+origin/claude/issue-350-opening e440dad5e1f84b209b8df211026a1991d3fc7c5c
+origin/claude/issue-385-386 5a6ab855f1378ae6d9b3314650df8c284f8ec5bd
+origin/claude/on-414 2aa0635e18b8a87fc93ce7ead2e220ccf2242cb0
+origin/claude/records-i336-packet-r2-20261109 12aa6e29d51099eb6d3fbc901bbe488c5dbd7ab3
+origin/claude/records-pr12-merged-20261205 b1840ae8b720de5b5e444180e272b5d0bd90549e
+origin/claude/successor-packet-dated-20261202 c3823de1d1d8173502a68e80ea60e9f3266a1b6b
+origin/claude/workspace-cleanup-20261224 53605687a3f5785e6ebca05d5956eb3e60d5a6dd
+origin/dev 26775e8d229b28ae44dbd68d900f71dfba43c33d
+origin/fwab/next-16 81840c1667985102d95ede7015623605f9d0a901
+origin/main 3bb32686a75e788ef65ecf79e6d61123d07597b7
+origin/sonnet/issue-224-s9-unblock 3de4eef9de878bef166ec9befdd45963463c1042
+origin/v2/rebuild d3286d92c5f4b8701aba20eb1c6b694c42261620
+B21 RESULT PASS
