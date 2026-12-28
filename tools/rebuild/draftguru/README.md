@@ -1392,7 +1392,7 @@ unlinked (the decision row itself was kept).
 | connect | session advisory lock `(717275, 5)`: one DraftGuru import at a time; a second one prints that it waits |
 | reload guard, first run (full reload only) | none |
 | first data statement | every stored DraftGuru `draft_persons` row, `ORDER BY id FOR NO KEY UPDATE` |
-| full reload only (AFLDB-ISSUE-443) | every `draft_picks` row, manual ones included, `ORDER BY id FOR NO KEY UPDATE`; then the reload guard runs again, and refuses if a pick edited since the first run changed the reviewed effects |
+| full reload only (AFLDB-ISSUE-443) | every `draft_picks` row, manual ones included, `ORDER BY id FOR NO KEY UPDATE`; then the stored rows the guard judged are compared; if any changed, the guard runs again and refuses if the reviewed effects changed |
 | read decisions, decide, write | `draft_picks`, `external_identities`, `data_issues` rows as they are written |
 | last step | `check_decisions_kept` reads the decisions again and refuses the run if they are not the ones it applied |
 

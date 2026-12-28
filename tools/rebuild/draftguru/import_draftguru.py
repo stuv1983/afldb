@@ -1702,7 +1702,7 @@ def validate(args) -> dict:
     }
 
 
-def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
+def enforce_reload_guard(pg, rep, args, prepared: dict):
     """AFLDB-ISSUE-348: refuse a full reload that would delete or rewrite audited rows, or
     change ``original_club_raw``, unless a reviewed reconciliation names every such key.
 
@@ -1710,10 +1710,13 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
     and BEFORE ``import_batch`` opens, so a refusal -- ``--dry-run`` included -- writes
     nothing at all, not even a failed ``import_batches`` row. ``--acknowledge-population-drop``
     is deliberately not consulted: it is the external_identities gate's acknowledgement.
+
+    Returns the stored state it judged, read BEFORE its own reads, for ``recheck_reload_guard``.
     """
     try:
         with pg.cursor() as cur:
             source_id = resolve_source_id(cur, SOURCE_KEY)
+            judged = reload_guard.stored_state(cur, source_id)
             club_ids = resolve_club_ids(cur)
             reload_guard.enforce(
                 cur, rep, source_id=source_id, picks=prepared["picks"],
@@ -1721,6 +1724,7 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
                 label=args.label, reconciliation=prepared.get("reconciliation"),
                 report_path=getattr(args, "guard_report", None),
                 pick_key=PICK_KEY, person_key=PERSON_KEY)
+            return judged
     except reload_guard.ReloadRefused as exc:
         pg.rollback()
         raise ImportFailure(str(exc)) from None
@@ -1729,13 +1733,16 @@ def enforce_reload_guard(pg, rep, args, prepared: dict) -> None:
         raise
 
 
-def recheck_reload_guard(cur, rep, args, prepared: dict, source_id: int, club_ids: dict[str, int]) -> None:
-    """AFLDB-ISSUE-443: the same guard again, inside the batch transaction and under the person and pick locks.
+def recheck_reload_guard(cur, rep, args, prepared: dict, source_id: int, club_ids: dict[str, int], judged) -> None:
+    """AFLDB-ISSUE-443: the guard's verdict again, inside the batch transaction and under the person and pick locks.
 
-    The first run commits to nothing: a pick edit committed after it and before the locks was neither in the reviewed
+    It runs in full (about 15 s) only when the stored state is no longer the one it judged; administrators wait on these
+    locks. The first run commits to nothing: a pick edit committed after it and before the locks was neither in the reviewed
     digest nor restored when the reload deleted that pick. A refusal here rolls everything back and leaves the batch row
     ``failed``.
     """
+    if reload_guard.stored_state(cur, source_id) == judged:
+        return
     try:
         reload_guard.enforce(
             cur, rep, source_id=source_id, picks=prepared["picks"],
@@ -1758,7 +1765,7 @@ def run_import(args, prepared: dict, rep) -> int:
     pg = connect_pg(dsn)
     lock_draftguru_imports(pg)
 
-    enforce_reload_guard(pg, rep, args, prepared)
+    judged = enforce_reload_guard(pg, rep, args, prepared)
 
     with import_batch(pg, SOURCE_KEY, "import_draftguru.py", "draft_picks") as batch:
         batch.records_read = len(picks)
@@ -1768,7 +1775,7 @@ def run_import(args, prepared: dict, rep) -> int:
             lock_draft_persons(cur, source_id)          # before the decisions are read (AFLDB-ISSUE-439)
             lock_draft_picks(cur)
             club_ids = resolve_club_ids(cur)
-            recheck_reload_guard(cur, rep, args, prepared, source_id, club_ids)
+            recheck_reload_guard(cur, rep, args, prepared, source_id, club_ids, judged)
             afl_players = resolve_afltables_players(cur, afltables_source_id)
             manual_players = resolve_manual_players(cur)
             live = read_live_decisions(cur, source_id)
