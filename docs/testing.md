@@ -456,7 +456,7 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 | the same without the source root (B1, B2 declared blocked) | 220 files, 14,541 passed, **0 failed**, 24 skipped |
 | The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
 | The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,816 passed, **0 failed**, 91 skipped; vitest exits 1 for the one by-design `v2-coleman-publication` refusal below. Identical per test with files shuffled |
-| `npm run test:integration:all` | **exit 0**, `FULL PASS`, 11 of 11 profiles: **8,069 passed, 0 failed, 13 skipped** (tier-p 3,958/0/5, seeded 3,955/0/8, schema-only 28, od5 77, Brownlow 4 + 8 + 3, lock 1, receipts 7, lifecycle 17, Phase B 11). Run at `6378c801` on 26-27 December 2026, BEFORE the merge with the main of that day; the floors were raised afterwards for the tests that main added |
+| `npm run test:integration:all` | **exit 0**, `FULL PASS`, 11 of 11 profiles: **8,295 passed, 0 failed, 13 skipped** (tier-p 4,069/0/5, seeded 4,066/0/8, schema-only 29, od5 80, Brownlow 4 + 8 + 3, lock 1, receipts 7, lifecycle 17, Phase B 11). Run at `23d30c7e` on 28 December 2026 |
 | OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
 | `v2-coleman-publication` on a schema-only copy | 28/28 |
 | `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
@@ -534,7 +534,7 @@ A full run enforces this table from `tests/unit-skips.json`: a new skip must be 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
-| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 78 cases of section 13 | yes: Windows |
+| 1 | `archive-workstation` harness | `[requires Windows: PowerShell 5.1]`: stands for all 100 cases of section 13 | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
@@ -690,7 +690,7 @@ A parity failure is a finding for the operator, never a cue to edit the pin. Whe
 
 **Skips.** `npm run test:e2e`, `test:e2e:dev-smoke`, `test:a11y` and `test:admin-components` fail on any skip that is not declared and when no
 test passed; the `admin-nav`, `nl-stress` and `telemetry-clear` configs, which skip by their settings, only when no test passed (`tests/no-silent-skip-reporter.ts`; Playwright itself exits 0). `--reporter` on the command line switches that off. Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
-Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026); DEV smoke 178
+Expected totals (Linux Node 22): seeded 194 tests = 191 passed, 0 failed, 3 skipped, in each design (27 Dec 2026; on 28 Dec one test failed once in Club Archive: AFLDB-ISSUE-451); DEV smoke 178
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
 `docs/v2/evidence/cycle-20261223b/e2e/`.
