@@ -70,7 +70,7 @@ and so get 51 instead of 50; it fails either way. The program also measures the 
 **The unit's own settings** (`MemoryMax=`, `MemorySwapMax=`, `TasksMax=`, `OOMPolicy=`, `LimitFSIZE=`, `LimitCORE=`, `CPUQuota=` and others) were given to `systemd-run --user` on the host:
 the program read them as 6 GiB, 0 and 100, and when a child exceeded the memory limit the kernel ended the child and the program lived on.
 **Not tested:** `TemporaryFileSystem=`, the hidden paths and the rest of the sandbox as systemd sets them (needs root; Ubuntu refuses it to a user manager). If the workspace is missing or has no size, the program refuses with
-code 2 at the first attended run, before a dump is read. For the hidden paths and the private network it has no such check.
+code 2 at the first attended run, before a dump is read. For the hidden paths and the private network it has no such check: the runbook has an attended one (section 5).
 
 Results: [RESULTS.md](RESULTS.md).
 
@@ -126,6 +126,7 @@ depend on how often a file is decrypted elsewhere: up to about 100 days with the
 
 - The workspace needs to grow with the database: status warns when a restore used 70 % of it (code 66). The planned size in five years, about 6 GB, does not fit into 4 GiB.
 - Deliberate changes also hold: emptying, renaming or dropping a table that had rows, removing more than 2 % of one, or any row of one with fewer than 50. Each needs one attended
-  command (`--accept-change` with the name of the dump), which accepts everything in that dump: read the whole list first. Until then no newer dump counts as proven.
+  command (`--accept-change` with the name of the dump), which accepts everything in that dump. The whole list is in the journal of the check that gave 52: read it first. The command prints it
+  again, with the smaller losses that alone would pass, and the proof keeps it (`differences_accepted`). Until then no newer dump counts as proven.
 - The open item for the steps before this program (section 1): an owner decision, before the installation.
 - How often a file is decrypted away from streamanator: the owner's decision document.

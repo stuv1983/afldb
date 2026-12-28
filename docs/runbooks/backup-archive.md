@@ -169,6 +169,19 @@ sudo du -sh /mnt/backup/afldb-archive /mnt/media/afldb-archive /mnt/ssd/afldb-ar
 Step 2 ending `ok` shows that the limits of section 1 are in force: without them the program stops with code 2. The result of step 4 has
 `workspace_peak_percent`; about 25 is expected, and over 70 needs higher limits before you go on (section 6, code 66).
 
+**Sandbox test.** Nothing in the program notices a sandbox that is too weak, so look at it once, and again after a change to the units. This runs two harmless
+commands with the settings of the service instead of the program:
+
+```bash
+# READ-ONLY
+sed "s|^  /usr/bin/python3 .*|  /usr/bin/bash -c \"\$CHECK\"|" /usr/local/sbin/afldb-archive | sudo env CHECK='grep : /proc/net/dev; stat -c "%a %n" \
+  /etc/shadow /etc/gshadow /etc/ssh /etc/sudoers.d /var/lib/postgresql /var/lib/docker /run/postgresql /run/docker.sock /run/dbus /run/user \
+  /mnt/ssd/* /mnt/backup/* /mnt/media/*' bash
+```
+
+The only network line must be `lo:`. Every path must have mode `0`, which is how systemd hides it, or not exist; only the `afldb-archive` directories and
+`/mnt/ssd/afldb-offhost-prod` may have another, and symbolic links show `777`. Anything else: do not enable the timers.
+
 **Wrong-device test.** A copy of the configuration with the two UUIDs exchanged must refuse at both destinations (exit 12) and change nothing:
 
 ```bash
@@ -210,6 +223,7 @@ bash ~/afldb-archive-snapshot.sh | diff ~/afldb-archive-before.txt - && echo UNC
 - [ ] Program and runbook were independently reviewed; the installed files equal the reviewed commit (`sha256sum`).
 - [ ] The test alarm arrived.
 - [ ] Run, verify and restore check ended `ok` at both destinations, and the numbers of the restore check are plausible.
+- [ ] The sandbox test showed only `lo:`, and mode `0` for every path that must be hidden.
 - [ ] The wrong-device test refused and changed nothing.
 - [ ] You decrypted a dump from **each** destination with a **stored copy** of the private key and restored one of them (section 7).
 - [ ] The other services, mounts, timers and directories are unchanged, and the household backup of the next night succeeded.
@@ -240,8 +254,8 @@ Read `journalctl -u 'afldb-archive*' -n 100` and `sudo afldb-archive status`. Th
 | 32 | deletion is on hold | find out why so many dumps are due (or read the pull's `.retention-hold`), then `sudo rm /var/lib/afldb-archive/dest-NAME/HOLD` |
 | 40 | the public key is missing or is not the configured one | nothing was written; restore the key file from your copy |
 | 50 | the restore check failed | **the newest backup may not be restorable.** Highest priority |
-| 51 | a check was stopped at a limit for space, memory, output or time | **not a verdict on the dump, and not a success.** The message names the limit. If the same dump does it again, or it grew, treat it as code 50. If the host was short of memory, start the check again later |
-| 52 | the newest dump restores but holds less than earlier ones: a table is empty or missing, or one lost too many rows. The message names up to 12 | **treat it as data loss at the source until you know better.** Compare every named table with production. The earlier proven dumps are kept. A deliberate change (a table dropped, renamed or cleared) gives this code too. If **everything** named is right: `sudo afldb-archive restore-check --name NAME.dump --accept-change` |
+| 51 | a check was stopped at a limit for space, memory, processes, output or time | **not a verdict on the dump, and not a success.** The message names the limit. If the same dump does it again, or it grew, treat it as code 50. If the host was short of memory or processes, or the temporary PostgreSQL did not start in time, start the check again later |
+| 52 | the newest dump restores but holds less than earlier ones: a table is empty or missing, or one lost too many rows. The message names up to 12; the journal of the restore check has the whole list | **treat it as data loss at the source until you know better.** Compare every named table with production. The earlier proven dumps are kept. A deliberate change gives this code too: a table dropped, renamed or cleared (clearing the search log is a button), and in a table of fewer than 50 rows **one deleted row**, such as a retired access code or a file in a small media table. Note such a deletion when you make it, then you can compare. If **everything** named is right: `sudo afldb-archive restore-check --name NAME.dump --accept-change` |
 | 60 to 64 | the last operation failed or was interrupted; something is too old | the message names it; start that operation by hand |
 | 66 | a warning: a dump more than doubled, 80 % of the limit is used, or a restore used 70 % of its workspace | the dump was kept. Look before the limit is reached. For the workspace raise `size=` and `MemoryMax=` in the unit, and `max_work_mib` and `max_memory_mib` (for files and processes: `nr_inodes=`, `TasksMax=`, `max_work_files`, `max_processes`) |
 | 75 | another operation is running | wait |
@@ -373,4 +387,5 @@ sudo rm -r /mnt/ssd/afldb-archive /var/lib/afldb-archive /etc/afldb-archive /usr
 Tested with synthetic and small databases, mostly on filesystems in memory (`docs/testing.md` section 12). **Not tested, because it needs root or a
 change to live storage:** the installed units with their sandbox, drop-in and workspace in memory (the same kinds of limit were tested in a container), the `afldb-archive` command, writing to these two devices, a device
 that really fails, hangs or disappears, a real restart during a copy, and an alarm mail from this account. Section 5 covers the installed parts.
-If the sandbox is too strict, the services fail and alarm; they do not write elsewhere.
+If the sandbox is too strict, the services fail and alarm; they do not write elsewhere. If it is too weak (a path that is not hidden, a network that is not
+private), **nothing fails and nothing alarms**: only the sandbox test in section 5 shows it.

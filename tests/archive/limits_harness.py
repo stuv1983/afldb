@@ -147,6 +147,31 @@ def inside(names):
             self.assertIn('this dump is bad', self.state('attempt-restore-check')['error'])
             self.assertGreater(os.path.getsize(f'{WORK}/other'), 200 << 20)  # premise
 
+        def test_too_few_processes(self):
+            """[real] other programs have used up the process limit, except for a few: a limit or a success, never a bad dump"""
+            name = self.source(f'{TODAY}-022500', pg_harness.DUMP)
+            hold = 'import sys, threading\nfor _ in range(int(sys.argv[1])): threading.Thread(target=sys.stdin.read, daemon=True).start()\nprint("ready", flush=True)\nsys.stdin.read()'
+            codes = {'run': {}, 'restore-check': {}}
+            for room in (*range(1, 16), 40):
+                for operation, seen in codes.items():
+                    more = number('pids.max') - number('pids.current') - room - 1
+                    with subprocess.Popen(['/usr/bin/python3', '-c', hold, str(more)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as other:
+                        self.assertEqual(other.stdout.readline(), b'ready\n')
+                        self.assertEqual(number('pids.max') - number('pids.current'), room)  # premise
+                        with open(f'{self.tmp}/output', 'w', encoding='utf-8') as out, harness.contextlib.redirect_stdout(out), \
+                                harness.contextlib.redirect_stderr(out), mock.patch.object(tool, 'START_SECONDS', 10):
+                            seen[room] = tool.main(['--config', self.config(), operation], harness.FakeProbe(self.spec))
+                    if seen[room] not in (0, tool.LIMITED):
+                        print(open(f'{self.tmp}/output', encoding='utf-8').read(), file=sys.stderr)
+                    if operation == 'run' and name not in self.names('dumps'):  # for the restore
+                        self.go(0, 'run')
+                    self.gone()
+            print(f'  exit codes by room: {codes}', file=sys.stderr)
+            self.assertLessEqual({c for seen in codes.values() for c in seen.values()}, {0, tool.LIMITED})
+            self.assertEqual({seen[40] for seen in codes.values()}, {0})
+            for seen in codes.values():
+                self.assertIn(tool.LIMITED, seen.values())
+
         def test_expansion(self):
             """[real] a dump of a few megabytes that is a gigabyte of SQL: not archived, nothing else harmed"""
             good = self.source('20270119-022500', pg_harness.DUMP)

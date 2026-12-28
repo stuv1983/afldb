@@ -366,7 +366,7 @@ class Limits(Case):
 
     def test_control_group_limits(self):
         """[real files] the smallest limit of a control group and those above it counts"""
-        for path, files in (('a/b', {'memory.max': 'max', 'memory.swap.max': '0', 'pids.max': '50', 'memory.events': 'low 0\noom_kill 3\n'}),
+        for path, files in (('a/b', {'memory.max': 'max', 'memory.swap.max': '0', 'pids.max': '50', 'memory.events': 'low 0\noom_kill 3\n', 'pids.events': 'max 4\n'}),
                             ('a', {'memory.max': '1000', 'pids.max': '70'}), ('', {})):
             os.makedirs(f'{self.tmp}/group/{path}', exist_ok=True)
             for file, text in files.items():
@@ -374,7 +374,7 @@ class Limits(Case):
                     f.write(text + '\n')
         groups = [f'{self.tmp}/group/{p}' for p in ('a/b', 'a', '')]
         with mock.patch.object(tool.Probe, '_groups', staticmethod(lambda: groups)):
-            self.assertEqual((tool.Probe().limits(), tool.Probe().out_of_memory()), ((1000, 0, 50), 3))
+            self.assertEqual((tool.Probe().limits(), tool.Probe().out_of_memory(), tool.Probe().out_of_processes()), ((1000, 0, 50), 3, 4))
 
     def stub(self, body):
         with open(f'{self.tmp}/bin/pg_restore', 'w', encoding='ascii') as f:
@@ -439,13 +439,43 @@ class Limits(Case):
             self.assertIn(f'exit {tool.LIMITED}', self.go(tool.RUN_FAILED, 'status'))
 
     def test_failure_at_a_limit_is_not_a_bad_dump(self):
-        """[simulated] the kernel ended the program, or it says that a limit stopped it: LIMITED; without that evidence: a bad dump"""
+        """[simulated] the kernel ended a program or refused a process, or the program says that a limit stopped it: LIMITED; without that evidence: a bad dump"""
         for body, ended, code in (('os.kill(os.getpid(), 9)', 1, tool.LIMITED), ('os.kill(os.getpid(), 9)', 0, tool.SOURCE_INVALID),
                                   ('sys.exit("error: No space left on device")', 0, tool.LIMITED), ('sys.exit("error: bad block")', 0, tool.SOURCE_INVALID)):
             self.stub(body + '\n')
-            answers = iter([0])
-            with mock.patch.object(tool.Probe, 'out_of_memory', lambda _, a=answers, e=ended: next(a, e)):
-                self.go(code, 'run')
+            for counter in ('out_of_memory', 'out_of_processes'):
+                answers = iter([0])
+                with self.subTest(body, counter=counter), mock.patch.object(tool.Probe, counter, lambda _, a=answers, e=ended: next(a, e)):
+                    self.go(code, 'run')
+
+    def test_no_process_to_be_had(self):
+        """[simulated] no room for one more process, or no memory for it: LIMITED wherever it happens; a program that is missing is not that"""
+        def refuse(number, when):
+            real = subprocess.Popen
+
+            def popen(argv, *args, **kwargs):
+                if when in argv[0]:
+                    raise OSError(number, os.strerror(number))
+                return real(argv, *args, **kwargs)
+            return mock.patch.object(tool.subprocess, 'Popen', popen)
+        for number, code in ((errno.EAGAIN, tool.LIMITED), (errno.ENOMEM, tool.LIMITED), (errno.ENOENT, tool.SOURCE_INVALID)):
+            with self.subTest(number), refuse(number, 'pg_restore'):
+                self.assertIn(os.strerror(number), self.go(code, 'run'))
+        for text in ('could not fork new process for connection: Resource temporarily unavailable', 'sh: Cannot allocate memory'):
+            self.stub(f'sys.exit("error: {text}")\n')
+            self.go(tool.LIMITED, 'run')
+        for number, code in ((errno.EAGAIN, tool.LIMITED), (errno.ENOMEM, tool.LIMITED), (errno.EPERM, tool.INTERNAL)):
+            self.assertEqual(tool.as_archive_error(OSError(number, 'x')).code, code)
+
+    def test_end_of_the_server_log(self):
+        """[real files] only whole lines at the end of the log count: not the rest of a long one, which the dump may have written"""
+        line = '2027-01-20 00:00:00.000 UTC [7] PANIC:  number %d'
+        log = mock.Mock(server_log=f'{self.tmp}/server.log')
+        for text, found in ((line % 1 + '\n\t' + line % 2 + '\n' + line % 3 + '\n', [1, 3]),
+                            ('x' * 5000 + (line % 1 + '\n' + line % 2 + '\n').ljust(tool.LOG_READ - 1, 'y') + '\n', [2])):
+            with open(log.server_log, 'w', encoding='ascii') as f:
+                f.write(text)
+            self.assertEqual(tool.Workspace.server_ended(log), [f'PANIC:  number {n}' for n in found])
 
     def test_full_workspace_without_the_watch(self):
         """[simulated] the watch missed it and the message does not name the reason: a FULL workspace is the reason, one in use up to 95 % is not"""
@@ -534,7 +564,7 @@ class Shrunk(Case):
         good = self.check(0, '20270110-022500')
         for day, less in ((11, {'players': 979}), (12, {'tables': 97}), (13, {'size': 3900})):
             name = self.check(tool.SHRUNK, f'202701{day}-022500', **less)
-            self.assertIn(f'{name} holds much less', self.output)
+            self.assertIn(f'{name} holds less than earlier dumps (', self.output)
         self.assertEqual(self.pointer('latest-restore-verified'), good)
         self.assertIn(f'exit {tool.SHRUNK}', self.go(tool.RUN_FAILED, 'status'))
         self.assertIn(good, self.names('dumps'))
@@ -572,6 +602,50 @@ class Shrunk(Case):
         self.check(0, '20270111-022500', '--name', name, '--accept-change', rows={'public.a': 0, 'public.b': 7})
         self.check(0, '20270112-022500', rows={'public.a': 0, 'public.b': 7})
         self.check(tool.SHRUNK, '20270113-022500', rows={'public.a': 0, 'public.b': 0})
+
+    def accepted(self):
+        with open(f'{self.root}/restores/{self.names("restores")[-1]}', encoding='ascii') as f:
+            record = json.load(f)
+        return record['change_accepted'], record['differences_accepted']
+
+    def test_differences_are_shown_and_recorded(self):
+        """[simulated restore] every difference is printed, before and while accepting, and the record keeps the list, also of what alone would pass"""
+        self.settings['max_source_age_hours'] = 999
+        before = {**{f'public.t{i:02}': 5 for i in range(20)}, 'public.big': 1000}
+        self.check(0, '20270110-022500', rows=before)
+        self.assertEqual(self.accepted(), (False, []))
+        after = {**dict.fromkeys(before, 0), 'public.big': 990}
+        expected = [*(f'table public.t{i:02} is empty, before 5 rows' for i in range(20)), 'players: 900, before 1000',
+                    'table public.big: 990 rows, before 1000 (within the limit)']
+        name = self.check(tool.SHRUNK, '20270111-022500', rows=after, players=900)
+        for text in expected:
+            self.assertIn(f'afldb-archive:   {text}\n', self.output)
+        self.check(0, '20270111-022500', '--name', name, '--accept-change', rows=after, players=900)
+        for text in ('22 difference(s), accepted by this command', *expected):
+            self.assertIn(text, self.output)
+        self.assertEqual(self.accepted(), (True, expected))
+
+    def test_nothing_to_accept(self):
+        """[simulated restore] the command for accepting, on a dump that would pass: an ordinary proof, and the measure stays"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500', rows={'public.a': 1000})
+        name = self.source('20270111-022500')
+        self.check(0, '20270111-022500', '--name', name, '--accept-change', rows={'public.a': 985})
+        self.assertEqual(self.accepted(), (False, []))
+        self.check(tool.SHRUNK, '20270112-022500', rows={'public.a': 975})
+
+    def test_long_list_accepted(self):
+        """[simulated restore] thousands of differences: all in the log, and the record stays short enough to be read again"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500', rows={f'public."t{i:05}{"x" * 80}"': 1 for i in range(4000)})
+        name = self.source('20270111-022500', dump_bytes('20270111-022500', 5000))
+        self.check(0, '20270111-022500', '--name', name, '--accept-change', rows={'public.x': 1})
+        self.assertEqual(self.output.count(' is missing, before 1 rows'), 4000)
+        accepted, kept = self.accepted()
+        self.assertTrue(accepted)
+        self.assertRegex(kept[-1], f'^and {4001 - len(kept)} more: see the log')
+        self.assertLess(os.path.getsize(f'{self.root}/restores/{self.names("restores")[-1]}'), 1 << 20)
+        self.check(0, '20270112-022500', rows={'public.x': 1})
 
     def test_many_tables_lost(self):
         """[simulated restore] a dump that names thousands of tables, or odd names: the message stays short and printable"""

@@ -752,6 +752,9 @@ python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind m
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
 
+Let them end, or stop them with Ctrl-C. After `kill -9` the PostgreSQL of `pg_harness.py` ends with it, but folders named `afldb-*` stay in `/tmp` and in
+`/dev/shm`, which is memory: remove those of your own run by name.
+
 ## 13. Workstation copy of the backup archive (`tests/archive-workstation`, AFLDB-ISSUE-352)
 
 `tests/archive-workstation.test.ts` checks the texts everywhere and, **on Windows only**, runs `harness.ps1` in Windows PowerShell 5.1; on Linux those cases
