@@ -24,9 +24,18 @@ If the page is empty after a failed night, the cause was not a new player, or th
 
 ## If you made a mistake
 
-Open the player's row and choose **Revoke this link**. This works only until a settle has used the link. After that the
-page refuses, and the correction is the attended identity correction (AFLDB-ISSUE-238). A player registered by mistake
-is not removed by a revoke.
+Open the player's row and choose **Revoke this link**. This works only until a settle has used the link, so in practice
+until the next 05:00 run. After that the page refuses. Check the links you made on the same day.
+
+After a settle has used the link the pages cannot undo it today. There is one attended tool, the identity correction
+(AFLDB-ISSUE-238). It needs an AFL Tables identity on **both** players and was refused once the season's Brownlow votes
+were loaded. A player "Registered from" a draft selection or added in the Data Editor has none until that player's AFL
+Tables page is attached, and no page offers that step for a player registered from the list. A person who has never
+played has no AFL Tables page, so a wrong link to such a person has no way back yet. Do not repair the rows by hand; keep
+the note, the provider id and the match, and report it.
+
+A player registered by mistake is not removed by a revoke. The draft selection stays linked to that player, which is
+normally right: the player is the drafted person, who has not played yet.
 
 ## When a player is offered for confirmation with others
 
@@ -43,6 +52,10 @@ Rule `afl-api-debutant/1`, in `src/lib/acquisition/afl-api-debutant-rule.ts`. No
 - no other available player has a very similar name;
 - no other drafted person has the name: every draft record with it already belongs to that player;
 - no other unplaced player has the name, or any other name that player is known by.
+
+The rule only knows people AFLDB holds under the player's name. If the right person has no record under it, a namesake
+can be offered as ready, and the page looks normal. Before you tick, compare the player with something outside AFLDB, for
+example the club's announcement of the debut: is this the person drafted in that year, of that age, or a new signing?
 
 The rule does not use birth dates. It is checked again for each player at the moment of writing. If anything changed, that
 player is refused with a message and the others are unaffected.

@@ -1,0 +1,355 @@
+{"stable":{"providersInSnapshots":782,"linkedOnDev":723,"moreThanOneNormalisedName":0,"oneNameOnTwoProviders":0,"surnameDiffersFromAfldb":0,"fullNameDiffersFromAfldb":16}}
+{"playersOf2025And2026WithoutAnIdOnDev":59,"debutantsSince2012WithAnEarlierPlayerOfTheSameName":40}
+
+## repro
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2026	25	114	92	0	73	41	0	79	206	231
+{
+ "all": {
+  "returning:review": 22,
+  "api name:review": 41,
+  "truth missing: asked": 114,
+  "debutant:register": 73,
+  "api name:register": 73,
+  "debutant:review": 19,
+  "no draft name, debutant: one hint, right": 9,
+  "sum nights": 25,
+  "sum unresolved": 114,
+  "sum debutants": 92,
+  "sum link": 0,
+  "sum register": 73,
+  "sum review": 41,
+  "sum wrong": 0,
+  "sum listed": 79,
+  "sum single": 206,
+  "sum before": 231
+ },
+ "reasons": {
+  "returning: The registered player with this name last played in YYYY.": 22,
+  "returning: Only the name matches; nothing else ties the registered player to this club.": 13,
+  "debutant: No draft selection has this name.": 9,
+  "debutant: An available player at this club has the same given name, so the surname may have changed.": 5,
+  "debutant: An available player has a very similar name.": 2,
+  "debutant: The registered player with this name last played in YYYY.": 1,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 1,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 1,
+  "debutant: More than one drafted person has this name.": 1,
+  "returning: A drafted person with this name is not linked to that player and may be someone else.": 1,
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 1
+ }
+}
+
+## map1
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2012	23	131	123	0	110	21	0	56	254	277
+2013	20	108	96	0	90	18	0	44	204	224
+2014	22	101	83	0	75	26	0	55	184	206
+2015	23	115	86	0	76	39	0	70	201	224
+2016	23	110	86	0	80	30	0	58	196	219
+2017	21	132	94	0	83	49	0	81	226	247
+2018	23	124	95	0	83	41	0	74	219	242
+2019	24	107	78	0	68	39	0	72	185	209
+2020	18	114	87	0	75	39	0	69	201	219
+2021	23	123	94	0	83	40	0	73	217	240
+2022	23	107	84	0	73	34	0	68	191	214
+2023	23	93	70	0	62	31	0	62	163	186
+2024	22	91	76	0	64	27	0	59	167	189
+2025	23	113	100	0	85	28	0	66	213	236
+2026	25	114	92	0	76	38	0	73	206	231
+{
+ "all": {
+  "debutant:register": 1183,
+  "afldb name:register": 577,
+  "truth missing: asked": 1683,
+  "api name:register": 606,
+  "returning:review": 339,
+  "afldb name:review": 305,
+  "debutant:review": 161,
+  "api name:review": 195,
+  "no draft name, debutant: one hint, right": 38,
+  "sum nights": 336,
+  "sum unresolved": 1683,
+  "sum debutants": 1344,
+  "sum link": 0,
+  "sum register": 1183,
+  "sum review": 500,
+  "sum wrong": 0,
+  "sum listed": 980,
+  "sum single": 3027,
+  "sum before": 3363,
+  "no draft name, debutant: no surname hint": 4
+ },
+ "reasons": {
+  "returning: The registered player with this name last played in YYYY.": 322,
+  "returning: Only the name matches; nothing else ties the registered player to this club.": 124,
+  "debutant: No draft selection has this name.": 42,
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 39,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 32,
+  "debutant: The registered player with this name last played in YYYY.": 31,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 30,
+  "debutant: An available player at this club has the same given name, so the surname may have changed.": 26,
+  "returning: N registered players have this name.": 16,
+  "debutant: An available player has a very similar name.": 10,
+  "debutant: N registered players have this name.": 5,
+  "debutant: More than one drafted person has this name.": 5,
+  "debutant: An available player at this club has the same surname, so the given name may be another form.": 3,
+  "debutant: The draft selection with this name is from YYYY.": 3,
+  "debutant: Another available player has a very similar name.": 2,
+  "debutant: The draft selection with this name was made by another club.": 2,
+  "returning: A drafted person with this name is not linked to that player and may be someone else.": 2,
+  "returning: An available player has a very similar name.": 1,
+  "returning: The draft selection with this name is already linked or decided.": 1,
+  "debutant: The registered player with this name is already linked to another provider.": 1,
+  "debutant: The registered player with this name is at another club in YYYY.": 1
+ }
+}
+
+## map2
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2012	23	125	123	0	111	14	0	48	248	271
+2013	20	98	96	0	90	8	0	34	194	214
+2014	21	87	83	0	75	12	0	41	170	191
+2015	21	93	86	0	80	13	0	40	179	200
+2016	23	91	86	0	81	10	0	37	177	200
+2017	21	98	94	0	88	10	0	37	192	213
+2018	22	99	95	0	83	16	0	49	194	216
+2019	24	83	78	0	70	13	0	44	161	185
+2020	18	94	87	0	75	19	0	49	181	199
+2021	23	98	94	0	83	15	0	48	192	215
+2022	23	91	84	0	73	18	0	52	175	198
+2023	23	73	70	0	62	11	0	42	143	166
+2024	22	79	76	0	68	11	0	40	155	177
+2025	23	101	100	0	85	16	0	54	201	224
+2026	23	95	92	0	78	17	0	50	187	210
+{
+ "all": {
+  "debutant:register": 1202,
+  "afldb name:register": 585,
+  "truth missing: asked": 1405,
+  "api name:register": 617,
+  "returning:review": 61,
+  "afldb name:review": 112,
+  "debutant:review": 142,
+  "api name:review": 91,
+  "no draft name, debutant: one hint, right": 38,
+  "sum nights": 330,
+  "sum unresolved": 1405,
+  "sum debutants": 1344,
+  "sum link": 0,
+  "sum register": 1202,
+  "sum review": 203,
+  "sum wrong": 0,
+  "sum listed": 665,
+  "sum single": 2749,
+  "sum before": 3079,
+  "no draft name, debutant: no surname hint": 4
+ },
+ "reasons": {
+  "returning: The registered player with this name last played in YYYY.": 60,
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 44,
+  "debutant: No draft selection has this name.": 42,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 32,
+  "debutant: The registered player with this name last played in YYYY.": 31,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 30,
+  "returning: Only the name matches; nothing else ties the registered player to this club.": 16,
+  "debutant: An available player at this club has the same given name, so the surname may have changed.": 7,
+  "debutant: An available player has a very similar name.": 5,
+  "debutant: N registered players have this name.": 5,
+  "debutant: More than one drafted person has this name.": 5,
+  "debutant: The draft selection with this name is from YYYY.": 3,
+  "debutant: The draft selection with this name was made by another club.": 2,
+  "debutant: An available player at this club has the same surname, so the given name may be another form.": 1,
+  "returning: N registered players have this name.": 1,
+  "debutant: The registered player with this name is already linked to another provider.": 1,
+  "debutant: The registered player with this name is at another club in YYYY.": 1,
+  "returning: A drafted person with this name is not linked to that player and may be someone else.": 1
+ }
+}
+
+## all
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2012	23	123	123	0	111	12	0	46	246	269
+2013	20	96	96	0	92	4	0	28	192	212
+2014	21	83	83	0	76	7	0	35	166	187
+2015	21	86	86	0	80	6	0	33	172	193
+2016	23	86	86	0	82	4	0	30	172	195
+2017	21	94	94	0	88	6	0	33	188	209
+2018	22	95	95	0	84	11	0	43	190	212
+2019	24	78	78	0	70	8	0	39	156	180
+2020	18	87	87	0	76	11	0	40	174	192
+2021	23	94	94	0	84	10	0	42	188	211
+2022	23	84	84	0	73	11	0	45	168	191
+2023	23	70	70	0	62	8	0	39	140	163
+2024	22	76	76	0	68	8	0	37	152	174
+2025	23	100	100	0	86	14	0	51	200	223
+2026	23	92	92	0	78	14	0	47	184	207
+{
+ "all": {
+  "debutant:register": 1210,
+  "afldb name:register": 590,
+  "truth missing: asked": 1344,
+  "api name:register": 620,
+  "debutant:review": 134,
+  "afldb name:review": 58,
+  "api name:review": 76,
+  "no draft name, debutant: one hint, right": 38,
+  "sum nights": 330,
+  "sum unresolved": 1344,
+  "sum debutants": 1344,
+  "sum link": 0,
+  "sum register": 1210,
+  "sum review": 134,
+  "sum wrong": 0,
+  "sum listed": 588,
+  "sum single": 2688,
+  "sum before": 3018,
+  "no draft name, debutant: no surname hint": 4
+ },
+ "reasons": {
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 49,
+  "debutant: No draft selection has this name.": 42,
+  "debutant: The registered player with this name is already linked to another provider.": 32,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 32,
+  "debutant: The registered player with this name last played in YYYY.": 31,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 30,
+  "debutant: N registered players have this name.": 5,
+  "debutant: More than one drafted person has this name.": 5,
+  "debutant: The draft selection with this name is from YYYY.": 3,
+  "debutant: The draft selection with this name was made by another club.": 2,
+  "debutant: The registered player with this name is at another club in YYYY.": 1
+ }
+}
+
+## cold
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2012	23	676	123	511	104	61	0	103	799	822
+2013	23	677	96	529	75	73	0	117	773	796
+2014	23	663	83	528	63	72	0	115	746	769
+2015	23	665	86	516	67	82	0	124	751	774
+2016	23	656	86	513	67	76	0	118	742	765
+2017	23	656	94	488	73	95	0	139	750	773
+2018	25	658	95	500	78	80	0	122	753	778
+2019	24	655	78	508	58	89	0	133	733	757
+2020	18	654	87	500	68	86	0	123	741	759
+2021	23	674	94	506	76	92	0	133	768	791
+2022	24	684	84	526	63	95	0	140	768	792
+2023	24	663	70	520	56	87	0	124	733	757
+2024	25	658	76	523	62	73	0	112	734	759
+2025	24	668	100	513	75	80	0	129	768	792
+2026	26	669	92	510	67	92	0	142	761	787
+{
+ "all": {
+  "returning:link": 7691,
+  "afldb name:link": 4208,
+  "truth missing: asked": 9976,
+  "debutant:register": 1052,
+  "afldb name:register": 521,
+  "returning:review": 941,
+  "afldb name:review": 674,
+  "api name:register": 531,
+  "api name:link": 3483,
+  "debutant:review": 292,
+  "api name:review": 559,
+  "no draft name, debutant: one hint, right": 38,
+  "sum nights": 351,
+  "sum unresolved": 9976,
+  "sum debutants": 1344,
+  "sum link": 7691,
+  "sum register": 1052,
+  "sum review": 1233,
+  "sum wrong": 0,
+  "sum listed": 1874,
+  "sum single": 11320,
+  "sum before": 11671,
+  "no draft name, returning: no surname hint": 18,
+  "no draft name, debutant: no surname hint": 4,
+  "no draft name, returning: one hint, wrong": 2
+ },
+ "reasons": {
+  "returning: The registered player with this name last played in YYYY.": 322,
+  "returning: N registered players have this name.": 319,
+  "returning: Another available player has a very similar name.": 256,
+  "debutant: An available player at this club has the same given name, so the surname may have changed.": 154,
+  "returning: Only the name matches; nothing else ties the registered player to this club.": 125,
+  "debutant: No draft selection has this name.": 42,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 32,
+  "returning: An available player has a very similar name.": 32,
+  "debutant: The registered player with this name last played in YYYY.": 31,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 30,
+  "debutant: An available player has a very similar name.": 27,
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 22,
+  "returning: A drafted person with this name is not linked to that player and may be someone else.": 21,
+  "debutant: An available player at this club has the same surname, so the given name may be another form.": 20,
+  "returning: No draft selection has this name.": 20,
+  "returning: The draft selection with this name is already linked or decided.": 7,
+  "debutant: N registered players have this name.": 5,
+  "debutant: More than one drafted person has this name.": 5,
+  "returning: More than one drafted person has this name.": 5,
+  "debutant: Another available player has a very similar name.": 4,
+  "returning: An available player at this club has the same surname, so the given name may be another form.": 4,
+  "debutant: The draft selection with this name is from YYYY.": 3,
+  "returning: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 3,
+  "debutant: The draft selection with this name was made by another club.": 2,
+  "returning: An available player at this club has the same given name, so the surname may have changed.": 2,
+  "debutant: The registered player with this name is already linked to another provider.": 1,
+  "debutant: The registered player with this name is at another club in YYYY.": 1
+ }
+}
+
+## early
+season	refused nights	unresolved	debutants	link	register	review	wrong	steps listed	steps, evidence kept but one at a time	steps before
+2012	23	125	123	115	0	10	0	40	248	271
+2013	20	98	96	92	0	6	0	30	194	214
+2014	21	87	83	76	0	11	0	39	170	191
+2015	21	93	86	82	0	11	0	36	179	200
+2016	23	91	86	82	0	9	0	36	177	200
+2017	21	98	94	90	0	8	0	33	192	213
+2018	22	99	95	88	0	11	0	40	194	216
+2019	24	83	78	75	0	8	0	35	161	185
+2020	18	94	87	75	0	19	0	49	181	199
+2021	23	98	94	87	0	11	0	40	192	215
+2022	23	91	84	75	0	16	0	48	175	198
+2023	23	73	70	66	0	7	0	34	143	166
+2024	22	79	76	68	0	11	0	40	155	177
+2025	23	101	100	89	0	12	0	46	201	224
+2026	23	95	92	79	0	16	0	50	187	210
+{
+ "all": {
+  "debutant:link": 1239,
+  "afldb name:link": 607,
+  "truth missing: asked": 1405,
+  "api name:link": 632,
+  "returning:review": 61,
+  "afldb name:review": 90,
+  "debutant:review": 105,
+  "api name:review": 76,
+  "no draft name, debutant: one hint, right": 38,
+  "sum nights": 330,
+  "sum unresolved": 1405,
+  "sum debutants": 1344,
+  "sum link": 1239,
+  "sum register": 0,
+  "sum review": 166,
+  "sum wrong": 0,
+  "sum listed": 596,
+  "sum single": 2749,
+  "sum before": 3079,
+  "no draft name, debutant: no surname hint": 4
+ },
+ "reasons": {
+  "returning: The registered player with this name last played in YYYY.": 60,
+  "debutant: No draft selection has this name.": 42,
+  "debutant: An available player has a very similar name.": 37,
+  "debutant: N registered players have this name.": 35,
+  "debutant: Another available player has a very similar name.": 18,
+  "returning: Only the name matches; nothing else ties the registered player to this club.": 16,
+  "debutant: A drafted person with this name is not linked to that player and may be someone else.": 5,
+  "debutant: Only the name matches; nothing else ties the registered player to this club.": 4,
+  "debutant: The draft selection with this name is from YYYY.": 3,
+  "debutant: A player with a very similar name is linked to another provider, and the source may have issued a new one.": 2,
+  "debutant: The registered player with this name last played in YYYY.": 2,
+  "returning: N registered players have this name.": 1,
+  "returning: A drafted person with this name is not linked to that player and may be someone else.": 1,
+  "debutant: An available player at this club has the same given name, so the surname may have changed.": 1
+ }
+}
