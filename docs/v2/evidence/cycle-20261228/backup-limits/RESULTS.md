@@ -2,6 +2,32 @@
 
 Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account without special rights.
 
+## After the second review: a shortage of the host, an accepted change is shown, nothing goes on (program at `5914184b`, final tests at `4dfcf5bb`)
+
+| Run, revision | Passed / failed / skipped | Exit |
+|---|---|---|
+| `harness.py`, `4dfcf5bb` | 130 / 0 / 0 | 0 |
+| `pg_harness.py`, `5914184b` (the file is unchanged since) | 23 / 0 / 0 | 0 |
+| `limits_harness.py`, `4dfcf5bb` | 49 / 0 / 0 | 0 |
+| the same, three earlier versions | 47 / **1** / 0; 48 / 0 / 0; 48 / **1** / 0 (below) | 1; 0; 1 |
+| `container_harness.py`, `5914184b` | 4 / 0 / 0 | 0 |
+| `mutants.py`, only the 35 new or related of 163, `5914184b` | 32 caught, **3 survived** (below) | 1 |
+| the 6 that concern left-over processes, `4dfcf5bb` | 6 caught | 0 |
+| `tests/archive-tool.test.ts` and `tests/test-run.test.ts`, `4dfcf5bb` | 146 / 0 / 0 | 0 |
+
+**Too few processes, real** (`test_too_few_processes`): other programs leave room for 1 to 15, or 40. `run` ends with 51 for 1 and with 0 above; the restore check with 51 up to 7 and
+with 0 from 8. The first version of the correction gave 50 once: `initdb` then says that it found no PostgreSQL, and not why. The program now also reads the kernel's count of refused processes.
+The third version failed on its premise only: ended processes of the case before still counted. It now waits for a steady count; the assertion is the same.
+A server that starts too slowly, or ends without a reason, is simulated.
+
+**A left-over process.** A PostgreSQL process of an earlier test of this cycle computed on for ten hours after its server, the program and the test were gone. That test had killed the process
+that does the restore. A PostgreSQL process that computes and never waits does not notice the end of its server. The program could leave this behind too, when only the process of the restore is
+killed (as for lack of memory): inside a unit until the unit ends, outside for ever. Now the program ends it (`test_operation_killed_while_a_dump_computes`, real). When the program itself is killed,
+only the unit helps, so the runbook forbids to start it without one. Every case of the harness now looks for processes that work in its folder, whatever their parent is.
+
+**The three survivors** were the older ways of ending processes: the new one did their work and hid that they were missing. Their case now runs without the new one.
+The full unit suite was not repeated for this change.
+
 ## After the review (the program at `1306a788`, the final tests at `9d31db5b`; `6afce826` is that with `origin/main` `f0274daf` merged)
 
 | Run, revision | Passed / failed / skipped | Exit |
