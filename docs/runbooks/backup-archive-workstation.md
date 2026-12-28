@@ -1,19 +1,32 @@
 # Workstation copy of the backup archive: installation and operation (AFLDB-ISSUE-352)
 
-**Status: prepared and tested, NOT installed, reviewed twice by an independent agent. The owner has not approved it.** Do not record here, in an issue or in a commit where a key is
+**Status: prepared and tested, NOT installed. The owner has not accepted it.** The order of all steps, over both computers, is in `backup-installation.md`: start there. Do not record here, in an issue or in a commit where a key is
 kept, how the workstation is secured or connected, or its address. Fill in the `<...>` on paper or in a private file.
 
 ## 1. What it does
 
-- Once a day and after each start, `afldb-archive-fetch.ps1` fetches new encrypted dumps from the archive tool's export directory
+- Every four hours while the computer is on, and after each start, `afldb-archive-fetch.ps1` fetches new encrypted dumps from the archive tool's export directory
   (`backup-archive.md`, section 8) and keeps **90 daily, 52 weekly and 60 monthly** ones by its own rule.
 - **It does not trust the server.** New names only, one per calendar date, none dated before the newest accepted one or in the future; at most three new
-  files per day of absence; complete, matching the manifest and encrypted. A changed file under a known name is an alarm and replaces nothing.
-- **It cannot tell a good encrypted file from a useless one.** Only the monthly decryption test can (section 6). So nothing newer than the last file proved
-  good is deleted, such files push nothing out, and a week or month keeps its proved file in preference to a later one. No test yet: no deletion at all.
-- A file counts when its receipt exists; the receipt is written last. Kept files are read again every week.
+  files per day of absence; complete, matching the manifest and encrypted to the owner's key. A changed file under a known name is an alarm and replaces nothing.
+- **It cannot tell a good encrypted file from a useless one.** Only the owner's decryption check can (section 6): asked for every third day, alarm after seven. So nothing newer than the last file proved
+  good is deleted, and **only a proved file takes the place of a proved one**: the 90/52/60 rule counts the proved files by themselves, and beside them once more over everything. Unproven files have a size
+  limit of their own (`max_unproven_gib`, half of the total); when it is reached nothing more is taken and there is an alarm (16). No test yet: no deletion at all.
+- A file counts when its receipt exists; the receipt is written last. All kept files are read again every day.
 - A second task, `Watch`, runs in the owner's session, only reads, and shows a notification when something is wrong. **It works when the server is
-  completely dead:** newest copy older than 3 days, or no run for 3 days.
+  completely dead:** newest copy older than 3 days, or no run for 3 days. The other way round, the server mails when this computer took nothing for 4 days
+  (`backup-installation.md`, step 14).
+- **The computer may be off at night, or for days.** The server makes the backups at night; this is a later copy of them:
+
+| Situation | What happens |
+|---|---|
+| off, asleep or hibernated at 12:30 | nothing wakes it. Windows starts the missed run once it is on; `Watch` first waits for it, so it does not complain about a copy that is just being made |
+| off for some days | up to three files per day of absence are taken at once; beyond ten days, or more files than that, exit 24 and one command (section 7) |
+| asleep in the middle of a transfer | the hours do not count as transfer time. If the connection is gone, the part is deleted and the file fetched at the next run |
+| no internet, or the server does not answer | quiet; next try after four hours. Alarm when the newest copy is older than 3 days |
+| two runs at once | the second ends (75) and touches nothing |
+| the disk is nearly full | nothing is taken or deleted; alarm (14, 15 or 16) |
+| off for weeks | **nothing here can warn.** The server mails after 4 days, if it is honest and its mail works |
 
 **The two accounts.** The fetch runs in a Windows account of its own that nobody works in, owns the fetch key and may write the archive. The daily account,
 and everything that runs in it, may read the files and the status, and write nothing, test records included.
@@ -22,7 +35,7 @@ and everything that runs in it, may read the files and the status, and write not
 |---|---|
 | a mistake, a script or any other program in the daily account that deletes, encrypts or changes the copy | anyone who gets administrator rights on that computer, including through the daily account |
 | a false test record, which would release old files for deletion | theft, fire or failure of the computer or its disk |
-| use of the fetch key by programs in the daily account | bad files from the server: that is the test's job |
+| use of the fetch key by programs in the daily account | bad files from the server: that is the check's job |
 
 It does not change what the release gate requires.
 
@@ -36,13 +49,19 @@ $PSVersionTable.PSVersion                                            # 5.1
 Get-Item C:\Windows\System32\OpenSSH\sftp.exe                         # the built-in client; the program uses no other
 Get-Partition -DriveLetter <letter> | Get-Disk | Select-Object BusType  # NVMe, SATA, SAS, ATA or RAID
 Get-Volume -DriveLetter <letter>                                      # NTFS, Fixed, more than 100 GB free
+& 'C:\Program Files\Git\usr\bin\gpg.exe' --version                   # 2.4 or later; for the check only
+& '<folder of PostgreSQL 16>\bin\pg_restore.exe' --version             # 16.x, for the restore of step 7 (`backup-installation.md`)
 ```
+
+**PostgreSQL 16 programs missing?** Get them without installing a server or a service: the ZIP archive of the binaries, version 16, for Windows x86-64, which the download page of postgresql.org links to (free). Unpack it into a new folder; its `bin` is
+`<folder of PostgreSQL 16>\bin`. Delete the folder after step 7, or keep it for the quarterly restore. Not tried yet with this archive.
 
 On the server:
 
 ```bash
 # READ-ONLY
 ls -l /mnt/ssd/afldb-archive/export | head            # *.dump.gpg, *.sha256, MANIFEST.sha256
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub; cat /etc/ssh/ssh_host_ed25519_key.pub   # fingerprint and line, for section 4, step 3: read here, on the server itself
 sudo sshd -T | grep -iE '^(allow|deny)(users|groups)'  # if a list is printed, the new account must be allowed in it: stop and decide
 ```
 
@@ -71,9 +90,10 @@ list is a good sign, not a proof.
 
 ```bash
 # SYSTEM CHANGE 3: activate the key. fetch-key.pub is made in section 4, step 3, and copied here
-{ printf 'restrict,command="internal-sftp -R -d /mnt/ssd/afldb-archive/export" '; cat fetch-key.pub; } | sudo tee /var/lib/afldb-fetch/.ssh/authorized_keys
+{ printf 'restrict,command="internal-sftp -R -l INFO -d /mnt/ssd/afldb-archive/export" '; cat fetch-key.pub; } | sudo tee /var/lib/afldb-fetch/.ssh/authorized_keys
 sudo chmod 0644 /var/lib/afldb-fetch/.ssh/authorized_keys
-ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub       # compare with section 4, step 3
+# READ-ONLY: one line; it starts with restrict,command="internal-sftp -R; its key is that of fetch-key.pub; root 644
+sudo cat /var/lib/afldb-fetch/.ssh/authorized_keys; sudo stat -c '%U %a' /var/lib/afldb-fetch/.ssh/authorized_keys
 ```
 
 - Read only (`-R`), no command, no forwarding, no terminal. The account cannot change its own key file.
@@ -95,7 +115,8 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub       # compare with section 4,
 
 ## 4. Install on the workstation (SYSTEM CHANGES)
 
-One **administrator** Windows PowerShell for all of it. `$Src` is a reviewed checkout.
+One **administrator** Windows PowerShell for all of it. `$Src` is a reviewed checkout. **In a new console** load the commands as in step 4 and set `$Src` and `$Daily` again: the file does not know them.
+A second try after a stop in the middle: first section 9 and its last lines, because the account and the two folders must be new.
 
 ```powershell
 # SYSTEM CHANGE 1: account, folders, program. $Program and $Archive are on an internal disk, not in a synchronised folder
@@ -130,14 +151,15 @@ New-EventLog -LogName Application -Source AFLDB-Archive
    # key rights: end
    (Get-Acl "$Program\fetch-key").Owner                                                                         # Administrators
    Set-Content -Encoding ascii "$Program\known_hosts" '<server address> <the line of ssh_host_ed25519_key.pub, read on the server itself>'
-   & C:\Windows\System32\OpenSSH\ssh-keygen.exe -lf "$Program\known_hosts"                                      # the fingerprint of section 3
+   & C:\Windows\System32\OpenSSH\ssh-keygen.exe -lf "$Program\known_hosts"                                      # the fingerprint of section 2
    notepad "$Program\config.json"
    ```
 
    **The list must show exactly three accounts: SYSTEM, Administrators, `afldb-fetch`.** Windows OpenSSH refuses the key (exit 27) when any account has rights on it that is
    not SYSTEM, Administrators or *the one running the fetch*. So **every fetch runs as the fetch account, those by hand too**: never start `-Mode Fetch` in a console.
    Now copy `fetch-key.pub` to section 3, change 3. Never fill `known_hosts` with `ssh-keyscan`.
-   **The key that decrypts the archive is never needed here and never given to this program, its account or its folders.**
+   `encryption_key_id` is the id of the encryption **subkey**, not of the key: `gpg --list-keys --with-colons "AFLDB archive" | awk -F: '$1=="sub" {print $5}'`.
+   **The private key that opens the archive is never put into this folder or the configuration, and never given to the fetch account.** Only the check asks for it.
 4. **Prepare, first fetch, close `tests`.** The file below defines `$Program`, `$Archive`, `Archive` (everything but a fetch) and `ArchiveFetch` (one fetch as the fetch
    account, by a task that is removed again; it prints the end of the log and the exit code). Load it in every later administrator console too:
 
@@ -149,19 +171,34 @@ New-EventLog -LogName Application -Source AFLDB-Archive
    icacls "$Archive\tests" /inheritance:r /grant:r 'SYSTEM:(OI)(CI)F' 'Administrators:(OI)(CI)F' "${Fetch}:(OI)(CI)RX" "${Daily}:(OI)(CI)RX"
    ArchiveFetch                              # normally 24, "BURST: 30 new files": look at the list on the server, then
    ArchiveFetch -AcceptNew 30                # 0
-   Archive -Mode TestAlarm                   # an error with source AFLDB-Archive in the event log, and a notification
+   Archive -Mode TestAlarm                   # an error with source AFLDB-Archive in the event log, and a notification. The warning about missing tasks is right here
    ```
 5. **Tasks**, only after section 5, steps 1 to 4:
 
    ```powershell
    # SYSTEM CHANGE 5
+   $Src = '<checkout>'; $Daily = "$env:COMPUTERNAME\<daily account>"       # empty in a new console
    foreach ($t in @('fetch', '__FETCH_ACCOUNT__', $Fetch), @('watch', '__OWNER__', $Daily)) {
      $xml = [IO.File]::ReadAllText("$Src\tools\maintenance\archive-workstation\afldb-archive-$($t[0]).task.xml").Replace($t[1], $t[2]).Replace('__PROGRAM_DIR__', $Program)
      Register-ScheduledTask -TaskName "AFLDB archive $($t[0])" -Xml $xml
    }
    Start-ScheduledTask 'AFLDB archive fetch'; Start-Sleep 60
    (Get-ScheduledTaskInfo 'AFLDB archive fetch').LastTaskResult          # 0
+   Archive -Mode TestAlarm                   # exit 0 and "2 AFLDB archive tasks looked at"
    ```
+6. **Prove that the `Watch` task itself warns.** `TestAlarm` runs in this console; only this shows that the task, in the owner's session, reaches the owner. A file that is not from the tool is a real problem for it:
+
+   ```powershell
+   # SYSTEM CHANGE 6: one empty file, removed again
+   New-Item "$Archive\files\alarm-test.txt" | Out-Null
+   Start-ScheduledTask 'AFLDB archive watch'; do { Start-Sleep 5 } while ((Get-ScheduledTask 'AFLDB archive watch').State -eq 'Running')
+   (Get-ScheduledTaskInfo 'AFLDB archive watch').LastTaskResult          # 31, and YOU SAW a notification that names alarm-test.txt
+   Remove-Item "$Archive\files\alarm-test.txt"
+   Start-ScheduledTask 'AFLDB archive watch'; do { Start-Sleep 5 } while ((Get-ScheduledTask 'AFLDB archive watch').State -eq 'Running')
+   (Get-ScheduledTaskInfo 'AFLDB archive watch').LastTaskResult          # 0
+   ```
+
+   No notification: stop. Look at the notification settings of Windows and at who is signed in; do not go on without it.
 
 ## 5. Acceptance
 
@@ -173,35 +210,67 @@ New-EventLog -LogName Application -Source AFLDB-Archive
    foreach ($d in 'files', 'receipts', 'tests', 'state') { New-Item "$Archive\$d\try.txt" }; New-Item "$Program\try.txt"; Get-Content "$Program\fetch-key"
    ```
 3. Change one character in the middle of the key in `known_hosts`, `ArchiveFetch`: exit 26, nothing fetched; change it back. `destination` on a USB disk: exit 12.
-4. Decryption test and restore of one file (section 6).
+4. The first decryption check, and a restore of one file (section 6).
 5. The fetch task itself, not a console, has exit 0 after a restart without signing in. **Its account and rights could not be tested before installation.**
-6. Seven days without help. Then switch the network of the workstation off for four days, or set `max_age_days` to 1 for a day: a notification must appear.
+6. Section 4, step 6: the task's own warning was seen. Then the seven nights of `backup-installation.md`.
 
-## 6. The monthly decryption test (owner)
+## 6. The decryption check (owner)
 
-An alarm (64) comes when no file was newly proved good for 35 days, or when the newest proved file is more than 50 days old. Recording the same file again changes neither. Not on streamanator; with a **stored** copy of the key, so that this copy is proved too.
+**When:** a notification asks on the third day after the last check, by the calendar. When more than seven days have passed it is an alarm (64), every day until it is done: on the eighth day after a check in the afternoon or evening. Any other day is as good:
+one check opens **every** file that came since the last one. A few minutes, most of them for step 1.
 
-1. Take the newest file from `files`; an older one now and then in addition. Decrypt it and take both checksums:
+1. Show production's own checksums of the last 14 days. **Connect from this workstation directly to production, in your own window. Never through streamanator, never from its copies or its export:** a line that
+   passed through it proves nothing. The files are readable for their owner only.
 
    ```bash
-   sha256sum NAME.dump.gpg
-   gpg --output NAME.dump --decrypt NAME.dump.gpg && sha256sum NAME.dump
+   # READ-ONLY, on production, by the owner. Until Phase 3 of the production change, as the account that makes the backups:
+   cat /home/arm/backups/afldb-scheduled/*.dump.sha256
+   # From Phase 3 on the dumps are published in another directory, closed to ordinary accounts:
+   sudo sh -c 'cat /var/lib/afldb-backup/published/*.dump.sha256'
    ```
-2. **Compare the second with the checksum that production itself gives for that dump** (its `.sha256`), not with one from streamanator. Production keeps a dump
-   for 14 days. An altered dump, encrypted correctly, decrypts without an error; only this comparison finds it.
-3. Restore it into a throwaway database as in `docs/backup-restore.md` section 2, look at the row counts, drop the database.
-4. In an administrator PowerShell on the workstation, after loading the commands (section 4, step 4):
+
+   In the days after Phase 3 one check may need the lines of both. No line for the newest file here: stop and find out why (66).
+   **This anchor holds only if nobody on streamanator can change production.** While production's administration key works there, its data could be changed before the dump is made; the checksum
+   would then match a bad dump. That is why the key is replaced before the first comparison (`backup-installation.md`, "Before step 7").
+2. In an **administrator** PowerShell, after loading the commands (section 4, step 4):
 
    ```powershell
-   Archive -Mode RecordTest -TestedFile NAME.dump.gpg -TestedSha256 <first> -DecryptedSha256 <second> -ProductionSha256 <production's>
+   Archive -Mode Check
    ```
 
-   It refuses when a value does not fit. Without `-ProductionSha256` the test is recorded, but proves nothing: nothing is released for deletion and the
-   alarm stays. **The program compares typed values, it does not see the test:** someone with administrator rights can record a test that never took place.
-5. **Look at the watcher too: nothing reports that the `Watch` task itself has stopped** (disabled, not signed in, notifications off). `Archive -Mode Status` must exit 0,
-   `(Get-ScheduledTaskInfo 'AFLDB archive watch').LastRunTime` must be of the last day, `LastTaskResult` of both
-   tasks must be 0, and `Archive -Mode TestAlarm` must show a notification and exit 0: it also fails, and names the task, when one lacks `-Operational`.
-6. **Delete the decrypted dump** and remove the private key from where it was imported. The dump holds password hashes and audit history.
+   It asks for the copy of the recovery key (`daily` for the working copy, or `first` and `second` for the two emergency copies), its file, the lines of step 1, then the passphrase.
+   Use each emergency copy at least every 100 days (alarm 65).
+3. **Exit 0 and "the newest file proved good is ..." with yesterday's or today's date.** Anything else: below.
+
+What it does: the key goes into a temporary keyring that only administrators can read, still under its passphrase, and is removed at the end. First the key must open something the program just
+encrypted, so a wrong key or passphrase stops it (2) before any file is blamed. Then each file is opened, and its content only hashed: **the dump is never written to a
+disk**. A file is *proved good* when its content has production's checksum. Without the lines of step 1 files are recorded as opened, but prove nothing, and the check ends with 66.
+It ends with 0 only when the newest file, and every file of the days for which you gave lines, is proved. **Files older than the oldest line you gave do not change that:** the last lines then say how many stay unproved, and no later check opens them.
+Are they younger than 14 days, lines were missing in step 1: record them with `RecordTest` (below), for which the log has both checksums of the file.
+
+**Do not leave it waiting at a question:** as long as it is open no fetch can run (75, quiet), and only the alarm after three days would tell. A file that filled an **older** gap by hand (`-AcceptNew`) is older than the last
+proved one, so no check opens it: decrypt it elsewhere and record it with `RecordTest`, or count it as unproven.
+
+What it does not do: restore. The newest dump is restored every day on the server, and one every week on production; older ones are only read again; **every three months restore one yourself**
+from a file opened with the first or second copy (`backup-archive.md` section 7), on a computer that is neither, and record it there with `decrypt-record`.
+The record is the word of whoever is administrator here: such a person can also write a false one.
+
+**When the check says 50.** The log names the files and the reason. Your data are safe up to the last file proved good, and nothing will be deleted.
+
+1. **Do not delete anything here. Do not log in from the server to anywhere.** Look at production: is it healthy, and are its own dumps there?
+2. *your key does not open it*: the server may have been given another key, or be damaged. *NOT the dump that production has*, *an old backup under a new name*: somebody or
+   something changed the data after production made it. Treat the server as taken over until you know better.
+3. Take a copy of production's newest dump to this computer without using the server.
+4. The alarm ends with the next check that finds nothing wrong. Files older than the last proved one are not opened again; the bad ones stay here as evidence.
+
+**A leftover keyring.** If the console is closed during a check, a folder `afldb-check-...` stays in the temporary folder. The key in it has its passphrase, but delete the folder by hand.
+
+**Look at the watcher too, each month: nothing here reports that the `Watch` task has stopped** (disabled, not signed in, notifications off). `(Get-ScheduledTaskInfo 'AFLDB archive watch').LastRunTime`
+must be of the last day the computer was on, `LastTaskResult` of both tasks must be 0, and `Archive -Mode TestAlarm` must show a notification and exit 0: it also fails, and names the task,
+when one lacks `-Operational`. A missing task is named, and once a decryption check was recorded it is a failure too (4); use the administrator console, others may not see both.
+
+**A file decrypted elsewhere** can be recorded with `Archive -Mode RecordTest -TestedFile NAME.dump.gpg -TestedSha256 <of the encrypted file> -DecryptedSha256 <of the dump>
+-ProductionSha256 <production's>`. It compares typed values and does not see the test.
 
 ## 7. When an alarm arrives
 
@@ -211,7 +280,7 @@ Load the commands (section 4, step 4). `Archive -Mode Status`, then `state\fetch
 |---|---|---|
 | 4 | an alarm could not be delivered | look at the log; then `TestAlarm`. "refused" there means a start without `-Operational`, which the tasks, `Archive` and `ArchiveFetch` pass, or a console with `AFLDB_TEST_RUN`. A task without the switch does nothing and ends with 4 every time: register it again from its file |
 | 12 | the destination is not the prepared one (drive, link, marker) | nothing was written; find out what changed |
-| 14, 16 | free-space reserve or own size limit | make room or raise the limit; the tool never deletes to make room |
+| 14, 16 | free-space reserve or own size limit | make room or raise the limit; the tool never deletes to make room. `max_unproven_gib`: do the check (section 6). **Good files older than production's 14 days count here too, and no check can prove them:** record one with `RecordTest` if you have production's checksum for it, for example from your notes; otherwise raise the number. If useless files fill it: copy them elsewhere as evidence, then raise the number |
 | 15 | this disk is full or gave an error | make room; check the disk |
 | 20 | no connection. Alone it gives no alarm; 61 follows after 3 days | - |
 | 22 | a file or the manifest is missing, incomplete, unreadable or wrong, over a good connection | usually gone the next day; otherwise look at the export directory |
@@ -224,8 +293,12 @@ Load the commands (section 4, step 4). `Archive -Mode Status`, then `state\fetch
 | 31 | something in the folder is not from this tool | move it away; nothing is deleted until then |
 | 32 | more than 45 deletions wanted, or a file `HOLD` exists. New files are still taken | **see below**. `HOLD` stops all deletion |
 | 60 | the last run had a problem, or none ran for 3 days | log; Task Scheduler |
-| **61** | **the newest copy is older than 3 days** | is the server alive? is the archive tool? |
-| 64 | decryption test due, or only old files tested | section 6 |
+| **61** | **the newest copy is older than 3 days, or dated in the future** | is the server alive? is the archive tool? A date in the future: was this computer's clock wrong? Correct it; move the file and its receipt out of the folder by hand |
+| **50** | **the last check found files that are useless although they arrived correctly** | **section 6, "When the check says 50"** |
+| 40 | a file is encrypted to another key; refused | the server's key file was changed: compare its fingerprint. If you did not change it, treat the server as suspect |
+| 64 | no check proved a new file for 7 days, or only old ones | section 6 |
+| **66** | **the check opened the newest file, or one of the days you gave lines for, but production has no line with its name** | were all lines pasted? Look on production whether the dump exists. If not, treat the server as suspect: a renamed or invented dump |
+| 65 | the first or second stored copy of the recovery key was not used for 100 days | use that copy in the next check |
 | 75 | another run is active | - |
 
 **"The task 'AFLDB archive fetch by hand' exists already":** the console was closed, or the computer restarted, during an `ArchiveFetch`. The task has no trigger and
@@ -238,18 +311,18 @@ Unregister-ScheduledTask -TaskName 'AFLDB archive fetch by hand' -Confirm:$false
 
 **"Windows did not start the task within two minutes":** the right *Log on as a batch job* is missing (section 4, step 2).
 
-**After 32.** Usual cause: a monthly test was late or missed, so more than 45 files expired at once. The number only grows until you act; nothing is lost meanwhile.
+**After 32.** Usual cause: no check for more than six weeks, so more than 45 files expired at once. The number only grows until you act; nothing is lost meanwhile.
 
 1. Compare `keep_daily`, `keep_weekly`, `keep_monthly` in `config.json` with 90, 52, 60. Something else there: put it back, `ArchiveFetch`, done.
 2. The alarm and the log give the number and the first and last name. All must be older than the last file proved good (`Archive -Mode Status` names it). If in
    doubt, do nothing, or copy the folder first.
 3. `ArchiveFetch -AllowDelete <that number>`. It is good for this one run and for at most that many files. Never deleted, whatever the number: the last file proved
-   good, anything newer, and what the 90/52/60 rule keeps.
+   good, anything newer, and what the 90/52/60 rule keeps, of the proved files and of all.
 
 ## 8. Restore from this copy
 
 Production or streamanator are not needed for it. Copy the newest file **proved good** (`tests`), or a newer one and decrypt it, to any computer with `gpg` and
-PostgreSQL 16; decrypt as in section 6; then `docs/backup-restore.md`, section 6. Without the private key every file here is useless.
+PostgreSQL 16; `gpg --output NAME.dump --decrypt NAME.dump.gpg`; then `docs/backup-restore.md`, section 6. Without the private key every file here is useless.
 
 New Windows or another computer: copy the whole archive folder first, then sections 4 and 5 with a new fetch key, without `Initialize`; `-Mode Verify`
 reads every file. Remove the old key's line on the server.
@@ -265,10 +338,17 @@ Remove-Item "$Program\fetch-key", "$Program\fetch-key.pub"; Remove-LocalUser afl
 
 ```bash
 # SYSTEM CHANGE on the server
-sudo userdel afldb-fetch && sudo rm /var/lib/afldb-fetch/.ssh/authorized_keys && sudo rmdir /var/lib/afldb-fetch/.ssh /var/lib/afldb-fetch
+sudo userdel afldb-fetch; sudo rm -f /var/lib/afldb-fetch/.ssh/authorized_keys; sudo rmdir /var/lib/afldb-fetch/.ssh /var/lib/afldb-fetch    # also when no key was activated yet
 ```
 
 The archive on the server and the nightly pull are not affected. Delete the archive folder by hand only when another copy has been tested.
+
+**Before a second try of the installation** the account and both folders must be gone. Only when nothing was fetched yet:
+
+```powershell
+Get-ChildItem '<archive folder>\files'                                # must print nothing; otherwise rename the folder instead
+Remove-Item -Recurse '<archive folder>', '<program folder>'
+```
 
 ## 10. One hash for the release tooling
 
@@ -279,5 +359,5 @@ outside the archive folder; it compares and decides nothing. The hash of a `.dum
 ## 11. What has not been tested
 
 The separate account (batch logon, rights, the disk query and key access from it), the registered tasks, **a fetch by hand through its one-time task (`ArchiveFetch`)**, giving the key to
-Administrators in an elevated console, the check of section 3 and its bind mount, a notification seen by a person, the server account with
+Administrators in an elevated console, the check of section 3 and its bind mount, a notification seen by a person, **a check in an elevated console and the rights of its temporary keyring there**, Windows making up a missed run after sleep, the server account with
 `nologin`, a real full disk, a power failure, and months of operation. Tested: `docs/testing.md`, section 13.

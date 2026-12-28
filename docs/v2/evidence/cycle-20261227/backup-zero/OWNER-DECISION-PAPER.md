@@ -1,6 +1,7 @@
 # Decision paper: backups with existing equipment and the release gate (ISSUE-351)
 
 **27 December 2026. FOR DECISION. NOTHING IN THIS PAPER IS ACCEPTED, SIGNED OR IN FORCE.** D-R2, OD-1 and G0 stay open until the owner decides in writing.
+**Replaced on 28 December 2026** by [the current decision text](../../cycle-20261228/backup/OWNER-DECISION.md); kept as the record of the options.
 Facts: [inventory](INVENTORY.md), [origin of the requirements](REQUIREMENTS-ORIGIN.md), [architecture](ARCHITECTURE.md), [failures](FAILURES.md).
 
 ## 1. The question

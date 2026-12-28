@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-16"?>
 <!-- AFLDB-ISSUE-352: Task Scheduler template 1 of 2, the fetch. NOT INSTALLED by this repository; docs/runbooks/backup-archive-workstation.md.
      __FETCH_ACCOUNT__ (computer\name) is an account of its own that nobody works in; __PROGRAM_DIR__ is the program folder. No password is stored
-     (S4U). It runs without a network too, because a dead server must be noticed. Its alarm is the event log. -->
+     (S4U). Every four hours while the computer is on, so that a lost connection is made up the same day; a run without news takes seconds.
+     A time missed while it was off or asleep is made up as soon as it is on. It never wakes the computer. It runs without a network too, because a dead server must be noticed. Its alarm is the event log. -->
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
     <Description>AFLDB: fetch the encrypted backup archive to this computer</Description>
   </RegistrationInfo>
   <Triggers>
     <CalendarTrigger>
+      <Repetition><Interval>PT4H</Interval><Duration>P1D</Duration></Repetition>
       <StartBoundary>2026-01-01T12:30:00</StartBoundary>
       <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>
     </CalendarTrigger>

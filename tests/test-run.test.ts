@@ -58,7 +58,7 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
     const naming = files.filter((f) => read(f).includes(TEST_RUN_ENV));
     // These read it. A setter would be `AFLDB_TEST_RUN=` in a unit, a shell or an env file, or `$env:AFLDB_TEST_RUN =`.
     expect(naming.sort()).toEqual(['tools/maintenance/archive-workstation/afldb-archive-attended.ps1',
-      'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1',
+      'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1', 'tools/maintenance/archive/afldb-archive-taker.sh',
       'tools/maintenance/archive/afldb-archive-watch.sh', 'tools/maintenance/archive/afldb_archive.py']);
     for (const f of naming) expect(read(f), f).not.toMatch(/AFLDB_TEST_RUN['"\]]*\s*=[^=]/);
   });
@@ -86,6 +86,7 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
         'src/lib/email/send.ts',
         'tools/maintenance/archive-workstation/afldb-archive-attended.ps1',
         'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1',
+        'tools/maintenance/archive/afldb-archive-taker.sh',
         'tools/maintenance/archive/afldb-archive-watch.sh',
         'tools/maintenance/archive/afldb_archive.py',
         'tools/maintenance/offhost-receipt-check.sh',

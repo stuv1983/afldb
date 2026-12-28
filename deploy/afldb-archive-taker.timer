@@ -1,0 +1,13 @@
+[Unit]
+Description=AFLDB backup archive: daily check that the workstation takes copies (ISSUE-352)
+
+[Timer]
+# PREPARED, NOT INSTALLED. Host time zone (Australia/Melbourne).
+OnCalendar=*-*-* 18:30
+AccuracySec=1min
+# A time missed while the host was off runs once after the next boot.
+Persistent=true
+Unit=afldb-archive-taker.service
+
+[Install]
+WantedBy=timers.target
