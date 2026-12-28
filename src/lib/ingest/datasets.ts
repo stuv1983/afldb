@@ -109,6 +109,44 @@ function updateOutcome(rows: readonly unknown[]): PromotedRowOutcome {
   return rows.length === 0 ? 'noop' : 'updated';
 }
 
+/**
+ * AFLDB-ISSUE-442: the rows a promotion may write over, locked in ascending id before the first write (the lock order in
+ * `tools/migration/common.py`), so a link an administrator makes meanwhile either is read below or waits.
+ */
+async function lockAwardRows(sql: Sql, table: 'award_winners' | 'award_nominations', awardSlug: string): Promise<void> {
+  await sql`
+    SELECT t.id FROM ${sql(table)} t JOIN awards a ON a.id = t.award_id
+     WHERE a.slug = ${awardSlug} ORDER BY t.id FOR NO KEY UPDATE OF t
+  `;
+}
+
+/**
+ * AFLDB-ISSUE-442: the link an administrator decided for the row this file row writes over, or null when nobody has.
+ * The upserts below re-assert `player_id` from the file, so without this a corrected file undid the decision. A file
+ * that names somebody else under the same key refuses: the decision was about the stored name.
+ */
+async function heldLinkDecision(
+  sql: Sql, table: 'award_winners' | 'award_nominations', awardId: number | null, recordId: string | null, name: string | null,
+): Promise<{ playerId: number | null; status: string } | null> {
+  const [held] = await sql<{ id: number; name: string; status: string; action: string; playerId: number | null }[]>`
+    SELECT t.id, t.player_name_raw AS name, t.link_status_value::text AS status, r.action, r.player_id AS "playerId"
+      FROM ${sql(table)} t
+      JOIN LATERAL (SELECT action, player_id FROM player_link_resolutions
+                     WHERE target_table = ${table} AND target_id = t.id
+                     ORDER BY created_at DESC, id DESC LIMIT 1) r ON true
+     WHERE t.award_id = ${awardId} AND t.source_record_id = ${recordId}
+  `;
+  if (!held) return null;
+  if (held.name !== name) {
+    throw new Error(
+      `row "${recordId}" is stored as "${held.name}" and carries an administrator's player-link decision; the file `
+      + `names "${name}". Promoting it would move that decision to another name. Review the row in /admin/player-links.`,
+    );
+  }
+  if (held.action === 'linked') return { playerId: held.playerId, status: 'resolved' };
+  return { playerId: null, status: ['ambiguous', 'unmatched', 'implausible'].includes(held.status) ? held.status : 'unmatched' };
+}
+
 export type DatasetSpec = {
   key: string;
   title: string;
@@ -358,7 +396,10 @@ const risingStar: DatasetSpec = {
     };
   },
 
+  preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_nominations', 'rising-star'),
+
   async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
+    const held = await heldLinkDecision(sql, 'award_nominations', awardId, row.source_key, row.player);
     const stats: Record<string, number> = {};
     for (const key of ['kicks', 'handballs', 'disposals', 'marks', 'goals', 'behinds',
       'tackles', 'hitouts', 'frees_for', 'frees_against', 'supercoach', 'afl_fantasy']) {
@@ -374,8 +415,8 @@ const risingStar: DatasetSpec = {
          import_batch_id)
       VALUES
         (${awardId}, ${resolved.season}, ${resolved.round_number},
-         ${resolved.player_id}, ${row.player},
-         ${resolved.link_status === 'unique' ? 'unique' : resolved.link_status}::link_status,
+         ${held ? held.playerId : resolved.player_id}, ${row.player},
+         ${held ? held.status : resolved.link_status}::link_status,
          ${resolved.club_id}, ${resolved.opponent_club_id},
          ${row.is_season_winner === '1'}, ${row.ineligible === '1'},
          ${row.ineligible_reason ?? null}, ${toIntOrNull(row.votes)},
@@ -452,8 +493,11 @@ const allAustralian: DatasetSpec = {
     };
   },
 
+  preparePromotion: (_rows, { sql }) => lockAwardRows(sql, 'award_winners', 'all-australian'),
+
   async promoteRow(row, resolved, { sql, awardId, sourceId, batchId }) {
     const recordId = `${resolved.season}:${row.player}:${row.club ?? ''}`;
+    const decided = await heldLinkDecision(sql, 'award_winners', awardId, recordId, row.player);
 
     // AFLDB-ISSUE-165 D-12. This is the SECOND writer of award_winners, and it
     // knows nothing about the correction/void lifecycle: the upsert below
@@ -495,8 +539,8 @@ const allAustralian: DatasetSpec = {
          candidate_count, club_id, club_name_raw, position,
          is_captain, is_vice_captain, source_id, source_record_id, import_batch_id)
       VALUES
-        (${awardId}, ${resolved.season}, ${resolved.player_id}, ${row.player},
-         ${resolved.link_status === 'unique' ? 'unique' : resolved.link_status}::link_status,
+        (${awardId}, ${resolved.season}, ${decided ? decided.playerId : resolved.player_id}, ${row.player},
+         ${decided ? decided.status : resolved.link_status}::link_status,
          0, ${resolved.club_id}, ${row.club ?? null}, ${row.position ?? null},
          ${(row.captain ?? '').toLowerCase() === 'c' || row.captain === '1'},
          ${(row.captain ?? '').toLowerCase() === 'vc'},

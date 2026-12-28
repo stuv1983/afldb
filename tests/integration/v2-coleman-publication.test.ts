@@ -723,6 +723,37 @@ describe('administrator overrides and decisions stand in the way, not under the 
     expect(expectRefused(await publish()).code).toBe('admin_override_present');
   });
 
+  it('a correction committed while the publication waits for the row is seen, not overwritten (AFLDB-ISSUE-442)', async () => {
+    expectPublished(await publish());
+    const [row] = await winnerRows();
+    await setGoals('A', 'm1', 4); // would move the note
+    const editor = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+    let publication: ReturnType<typeof publish> | undefined;
+    try {
+      await editor`BEGIN`;
+      // What an administrator's correction writes: the row lock, the row, its durable override.
+      const [{ pid }] = await editor<{ pid: number }[]>`SELECT pg_backend_pid() AS pid FROM award_winners WHERE id = ${row.id} FOR UPDATE`;
+      await editor`UPDATE award_winners SET note = 'SYNTHETIC administrator note' WHERE id = ${row.id}`;
+      await editor`
+        INSERT INTO data_overrides (entity_type, entity_key, field_group, override_values, admin_user_id, is_active)
+        VALUES ('award_winners', ${entityKeyOf('A')}, 'record', '{}'::jsonb, ${actorId}, true)`;
+      publication = publish();
+      let waiting = 0;
+      for (let i = 0; i < 400 && waiting === 0; i += 1) {
+        [{ waiting }] = await owner<{ waiting: number }[]>`
+          SELECT count(*)::int AS waiting FROM pg_stat_activity WHERE ${pid} = ANY(pg_blocking_pids(pid))`;
+        if (waiting === 0) await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+      expect(waiting, 'the publication waits for the correction').toBe(1);
+      await editor`COMMIT`;
+      expect(expectRefused(await publication).code).toBe('admin_override_present');
+      expect((await winnerRows())[0].note).toBe('SYNTHETIC administrator note');
+    } finally {
+      await editor.end({ timeout: 5 });
+      await publication?.catch(() => undefined);
+    }
+  });
+
   it('a row an administrator voided (derived_row_voided)', async () => {
     const id = await insertLoaderRow('A', 5, { status: 'void' });
     const refusal = expectRefused(await publish());

@@ -24,7 +24,7 @@
   "files": {
     "tests/fitzroy-core-import.test.ts": {"minPassed":{"tier-p":118,"seeded":118}},
     "tests/integration/access-codes.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
-    "tests/integration/afl-api-debutants.test.ts": {"minPassed":{"tier-p":9,"seeded":9}},
+    "tests/integration/afl-api-debutants.test.ts": {"minPassed":{"tier-p":11,"seeded":11}},
     "tests/integration/admin-audit.test.ts": {"minPassed":{"tier-p":8,"seeded":8}},
     "tests/integration/admin-awards.test.ts": {"minPassed":{"tier-p":44,"seeded":44}},
     "tests/integration/admin-brownlow.test.ts": {"minPassed":{"tier-p":48,"seeded":48}},
@@ -99,6 +99,7 @@
       ]
     },
     "tests/integration/home-records.test.ts": {"minPassed":{"tier-p":7,"seeded":7}},
+    "tests/integration/import-link-races.test.ts": {"minPassed":{"tier-p":25,"seeded":25}},
     "tests/integration/import-role-match-lock.test.ts": {"minPassed":{"import-role-match-lock":1}},
     "tests/integration/import-role-parity.test.ts": {"minPassed":{"tier-p":2,"seeded":2}},
     "tests/integration/isolated-populated-lifecycle.test.ts": {"minPassed":{"populated-lifecycle":17}},
@@ -156,7 +157,7 @@
     "tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts": {"minPassed":{"brownlow-eligibility":3}},
     "tests/integration/v2-brownlow-eligibility.test.ts": {"minPassed":{"tier-p":47,"seeded":47}},
     "tests/integration/v2-brownlow-production-correction.test.ts": {"minPassed":{"brownlow-policy":8}},
-    "tests/integration/v2-coleman-publication.test.ts": {"minPassed":{"schema-only":28}},
+    "tests/integration/v2-coleman-publication.test.ts": {"minPassed":{"schema-only":29}},
     "tests/integration/v2-curated-awards.test.ts": {"minPassed":{"tier-p":17,"seeded":17}},
     "tests/integration/v2-fixture-writer.test.ts": {"minPassed":{"tier-p":114,"seeded":114}},
     "tests/integration/venue-records.test.ts": {"minPassed":{"tier-p":15,"seeded":15}},

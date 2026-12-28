@@ -56,7 +56,7 @@ describe('integration suite manifest contract', () => {
   });
 
   it('gives Coleman its own schema-only database and the Brownlow suites their strict, sourced contracts', () => {
-    expect(manifest.files['tests/integration/v2-coleman-publication.test.ts'].minPassed).toEqual({ 'schema-only': 28 });
+    expect(manifest.files['tests/integration/v2-coleman-publication.test.ts'].minPassed).toEqual({ 'schema-only': 29 });
     expect(manifest.profiles.find((p) => p.id === 'schema-only')).toMatchObject({ data: 'schema-only', source: 'migrate' });
     for (const [id, contract] of [['brownlow-policy', 'brownlow-policy-2025'], ['brownlow-eligibility', 'brownlow-eligibility-2025']]) {
       expect(manifest.profiles.find((p) => p.id === id)?.contract).toBe(contract);
