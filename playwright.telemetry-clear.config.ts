@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import { assertDisposableTestTarget } from './tests/admin-nl-search-clear/target-guard';
+import { markTestRun } from './tests/test-run';
+
+markTestRun(process.env);
 
 /**
  * AFLDB-ISSUE-119 telemetry-clear acceptance harness. A SEPARATE config,
@@ -37,6 +40,7 @@ const { baseURL } = assertDisposableTestTarget();
 
 export default defineConfig({
   testDir: './tests/admin-nl-search-clear',
+  outputDir: './test-results/telemetry-clear', // Playwright empties it at every start; the default would empty all of test-results
   fullyParallel: false,
   workers: 1,
   retries: 0,

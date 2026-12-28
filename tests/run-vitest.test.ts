@@ -1,0 +1,101 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { judge, main, nodeProblem } from '../tools/dev/run-vitest.mjs';
+
+/** AFLDB-ISSUE-445: `npm test`, `test:unit` and `test:integration` cannot report success for a run in which nothing ran. */
+const repo = join(__dirname, '..');
+const file = (name: string, passed: number, skipped: string[] = [], failed: string[] = []) => ({ file: `tests/${name}`, state: 'passed', passed, failed, skipped });
+const result = (...files: ReturnType<typeof file>[]) => ({ reason: 'passed', unhandledErrors: 0, files });
+const verdict = (over: object) => judge({ status: 0, signal: null, result: result(file('a.test.ts', 1)), full: null, platform: 'linux', ...over });
+
+describe('run-vitest: the verdict', () => {
+  it('passes only a run that finished, has a result and passed something', () => {
+    expect(verdict({}).code).toBe(0);
+    for (const over of [{ result: null }, { result: result() }, { result: result(file('a.test.ts', 0, ['x'])) }, { status: null, signal: 'SIGKILL' },
+      { result: result(file('a.test.ts', 1, [], ['x'])) }, { result: { ...result(file('a.test.ts', 1)), unhandledErrors: 1 } }]) {
+      const v = verdict(over);
+      expect(v.code, JSON.stringify(over)).toBeGreaterThan(0);
+      expect(v.problems.length).toBeGreaterThan(0);
+    }
+    expect(verdict({ status: null, signal: 'SIGKILL' }).code).toBe(137);
+  });
+
+  it('keeps the exit code of vitest', () => {
+    for (const status of [1, 130]) expect(verdict({ status }).code).toBe(status);
+  });
+
+  it('a full DB-free run must load every file and, on Linux, skip only what is declared', () => {
+    const full = { files: ['tests/a.test.ts', 'tests/b.test.ts'], skips: { 'tests/b.test.ts': { max: 1 } } };
+    const run = (b: ReturnType<typeof file>[], platform = 'linux') => verdict({ full, platform, result: result(file('a.test.ts', 1), ...b) });
+    expect(run([file('b.test.ts', 1, ['x'])]).code).toBe(0);
+    expect(run([]).problems).toEqual(['not run: tests/b.test.ts']);
+    expect(run([file('b.test.ts', 1, ['x', 'y'])]).problems).toEqual(['tests/b.test.ts: 2 skipped, 1 declared in tests/unit-skips.json: x | y']);
+    expect(run([file('b.test.ts', 1, ['x', 'y'])], 'win32').code).toBe(0);
+  });
+
+  it('declares skips only for files that exist', () => {
+    const { linux } = JSON.parse(readFileSync(join(repo, 'tests/unit-skips.json'), 'utf8')) as { linux: Record<string, { max: number; reason: string }> };
+    for (const [path, { max, reason }] of Object.entries(linux)) {
+      expect(existsSync(join(repo, path)), path).toBe(true);
+      expect(max > 0 && reason.length > 0, path).toBe(true);
+    }
+  });
+});
+
+describe('run-vitest: the command', () => {
+  const UNIT = ['--exclude', 'tests/integration/**'];
+  const go = (args: string[], run: (...a: never[]) => unknown, version = 'v22.23.2') => {
+    const said: string[] = [];
+    return { code: main(args, { root: repo, run: run as never, version, say: (l: string) => { said.push(l); } }), text: said.join('\n') };
+  };
+
+  it('refuses an old Node before anything is started', () => {
+    const run = vi.fn();
+    const r = go(UNIT, run, 'v18.19.1');
+    expect(r).toEqual({ code: 2, text: expect.stringContaining('REFUSED, no test was started: Node v18.19.1') });
+    expect(run).not.toHaveBeenCalled();
+    expect(['v22.23.2', 'v26.13.1', 'v20.1.0', 'nonsense'].map((v) => nodeProblem(v) === null)).toEqual([true, true, false, false]);
+  });
+
+  it('names a missing prerequisite of the full DB-free suite once and starts no test; a selection needs none', () => {
+    const run = vi.fn(() => ({ status: 1, stdout: 'PASS a\nFAIL source snapshot x is missing\n', stderr: '' }));
+    const r = go(UNIT, run);
+    expect(r.code).toBe(2);
+    expect(r.text).toMatch(/npm run test:preflight says more[\s\S]*FAIL source snapshot x is missing/);
+    expect(run).toHaveBeenCalledOnce();
+    for (const args of [[...UNIT, 'tests/a.test.ts'], ['--no-preflight', ...UNIT]]) {
+      const child = vi.fn((_node: string, _args: string[], _options: { env: NodeJS.ProcessEnv }) => ({ status: 0, signal: null }));
+      const started = go(args, child as never);
+      expect(child.mock.calls[0][1]).toEqual(expect.arrayContaining(['run', ...UNIT]));
+      expect(child.mock.calls[0][1]).not.toContain('--no-preflight');
+      expect(child.mock.calls[0][2].env.AFLDB_TEST_RUN).toBe('1');
+      // Exit 0 and no result file: what an old Node or a broken wrapper gives.
+      expect(started).toEqual({ code: 1, text: expect.stringContaining('exited 0 without a result') });
+    }
+  });
+
+  describe('with the real vitest', () => {
+    let root = '';
+    // The link goes first, by itself: nothing recursive may ever follow it into the real node_modules.
+    afterEach(() => { if (root) { unlinkSync(join(root, 'node_modules')); rmSync(root, { recursive: true, force: true }); } root = ''; });
+
+    it.each([
+      ['a passing test', "it('a', () => {});", 0, /1 passed, 0 failed, 0 skipped/],
+      ['only skipped tests', "it.skip('a', () => {});", 1, /no test passed/],
+      ['a failing test', "it('a', () => { throw new Error('x'); });", 1, /0 passed, 1 failed/],
+    ])('%s', (_name, body, code, expected) => {
+      root = mkdtempSync(join(tmpdir(), 'afldb-run-vitest-'));
+      mkdirSync(join(root, 'tests'));
+      symlinkSync(join(repo, 'node_modules'), join(root, 'node_modules'), 'junction');
+      writeFileSync(join(root, 'tests/a.test.ts'), `import { it } from 'vitest';\n${body}\n`);
+      const r = spawnSync(process.execPath, [join(repo, 'tools/dev/run-vitest.mjs'), 'tests/a.test.ts'], { cwd: root, encoding: 'utf8', env: { ...process.env, VITEST: undefined } });
+      expect(r.stderr).toMatch(expected);
+      expect(r.status).toBe(code);
+      expect(readdirSync(join(root, 'test-results/vitest'))).toHaveLength(1); // the evidence is kept
+    }, 60_000);
+  });
+});

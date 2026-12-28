@@ -12,7 +12,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { ESLint } from 'eslint';
@@ -48,32 +48,24 @@ import {
   type SourceFile,
 } from '@afldb/testing';
 
+import { repositoryFiles, repositoryText } from './repository-files';
 import { runCutoverPreflight } from '../tools/v2/cutover-preflight';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-function rel(path: string): string {
-  return relative(ROOT, path).split(sep).join('/');
-}
-
-function walk(dir: string, out: string[] = []): string[] {
-  for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === '__pycache__' || name.startsWith('.')) continue;
-    const full = join(dir, name);
-    const stat = statSync(full);
-    if (stat.isDirectory()) walk(full, out);
-    else if (/\.(ts|tsx|mts|cts|mjs|cjs|js)$/.test(name) && !name.endsWith('.d.ts')) out.push(full);
-  }
-  return out;
-}
-
 function diskReader(path: string): string | null {
   try {
-    const full = join(ROOT, path);
-    return statSync(full).isFile() ? readFileSync(full, 'utf8') : null;
+    return statSync(join(ROOT, path)).isFile() ? repositoryText(path) : null;
   } catch {
     return null;
   }
+}
+
+/** Every source file of the repository under `dirs`; nothing Git ignores and nothing below a dot directory. */
+function sourceFiles(dirs: readonly string[]): SourceFile[] {
+  return repositoryFiles(...dirs)
+    .filter((path) => /\.(ts|tsx|mts|cts|mjs|cjs|js)$/.test(path) && !path.endsWith('.d.ts') && !/(^|\/)\./.test(path))
+    .map((path) => ({ path, source: repositoryText(path) }));
 }
 
 function violationsFor(path: string, source: string): string[] {
@@ -155,9 +147,7 @@ describe('the boundary checker flags every forbidden import shape (fixtures)', (
 
 describe('the real tree obeys the boundaries', () => {
   it('src, tools, packages and deploy contain no boundary violation', () => {
-    const files: SourceFile[] = ['src', 'tools', 'packages', 'deploy']
-      .flatMap((d) => walk(join(ROOT, d)))
-      .map((full) => ({ path: rel(full), source: readFileSync(full, 'utf8') }));
+    const files = sourceFiles(['src', 'tools', 'packages', 'deploy']);
     // Sanity: the walk really covered the tree, not an empty directory.
     expect(files.length).toBeGreaterThan(500);
     expect(files.some((f) => f.path === 'packages/testing/src/module-boundaries.ts')).toBe(true);
@@ -244,22 +234,6 @@ describe('ESLint no-restricted-imports enforces the same boundaries', () => {
 
 const QUARANTINED_TOOL = 'legacy/offline/tools/current-season/update-current-season.ts';
 
-function walkAll(dir: string, out: string[] = []): string[] {
-  for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name.startsWith('.')) continue;
-    const full = join(dir, name);
-    if (statSync(full).isDirectory()) walkAll(full, out);
-    else if (!/\.(png|jpe?g|gif|webp|ico|woff2?|zip)$/i.test(name)) out.push(full);
-  }
-  return out;
-}
-
-function sourceFiles(dirs: readonly string[]): SourceFile[] {
-  return dirs
-    .flatMap((d) => walk(join(ROOT, d)))
-    .map((full) => ({ path: rel(full), source: readFileSync(full, 'utf8') }));
-}
-
 function edgeKey(edge: { from: string; to: string }): string {
   return `${edge.from} -> ${edge.to}`;
 }
@@ -311,8 +285,9 @@ const KNOWN_LEGACY_RUNTIME_EDGES: readonly { from: string; to: string; dispositi
 
 describe('legacy quarantine: nothing scheduled or deployed runs legacy/ (plan D10)', () => {
   const packageJsonText = readFileSync(join(ROOT, 'package.json'), 'utf8');
-  const deployFiles = (): SourceFile[] => walkAll(join(ROOT, 'deploy'))
-    .map((full) => ({ path: rel(full), source: readFileSync(full, 'utf8') }));
+  const deployFiles = (): SourceFile[] => repositoryFiles('deploy')
+    .filter((path) => !/\.(png|jpe?g|gif|webp|ico|woff2?|zip)$/i.test(path) && !/(^|\/)\./.test(path))
+    .map((path) => ({ path, source: repositoryText(path) }));
 
   it('no package.json script and no file under deploy/ references legacy/', () => {
     const files = deployFiles();

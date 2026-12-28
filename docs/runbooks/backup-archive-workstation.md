@@ -208,7 +208,7 @@ Load the commands (section 4, step 4). `Archive -Mode Status`, then `state\fetch
 
 | Exit | Meaning | Do |
 |---|---|---|
-| 4 | an alarm could not be delivered | look at the log; then `TestAlarm` |
+| 4 | an alarm could not be delivered | look at the log; then `TestAlarm`. "refused" there means a start without `-Operational`, which the tasks, `Archive` and `ArchiveFetch` pass, or a console with `AFLDB_TEST_RUN` |
 | 12 | the destination is not the prepared one (drive, link, marker) | nothing was written; find out what changed |
 | 14, 16 | free-space reserve or own size limit | make room or raise the limit; the tool never deletes to make room |
 | 15 | this disk is full or gave an error | make room; check the disk |

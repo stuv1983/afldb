@@ -1,6 +1,7 @@
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
-import { laneGrepInvert, type LaneSettings } from './lane';
+import { markTestRun } from '../../test-run';
+import { BY_DESIGN_SKIPS, laneGrepInvert, type LaneSettings } from './lane';
 import { storageStatePath } from './state';
 
 /**
@@ -12,14 +13,17 @@ import { storageStatePath } from './state';
  * deployment-ready.
  */
 export function e2eConfig(settings: LaneSettings): PlaywrightTestConfig {
+  markTestRun(process.env);
   const { lane, baseURL, startServer } = settings;
   return defineConfig({
     // Relative paths resolve against the lane config file at the repository root, not this module.
     testDir: './tests/e2e',
+    // Playwright empties it at every start: the default, test-results itself, would take the kept evidence of other runs with it.
+    outputDir: './test-results/e2e',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
-    reporter: process.env.CI ? 'line' : [['list']],
+    reporter: [[process.env.CI ? 'line' : 'list'], ['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }]],
     timeout: 30_000,
     expect: { timeout: 5_000 },
     globalTimeout: 30 * 60_000,

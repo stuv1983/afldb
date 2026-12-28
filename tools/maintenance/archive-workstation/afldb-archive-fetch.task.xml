@@ -33,7 +33,7 @@
   <Actions Context="Fetch">
     <Exec>
       <Command>%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
-      <Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "__PROGRAM_DIR__\afldb-archive-fetch.ps1" -Mode Fetch -ConfigPath "__PROGRAM_DIR__\config.json"</Arguments>
+      <Arguments>-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "__PROGRAM_DIR__\afldb-archive-fetch.ps1" -Mode Fetch -ConfigPath "__PROGRAM_DIR__\config.json" -Operational</Arguments>
     </Exec>
   </Actions>
 </Task>

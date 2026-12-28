@@ -439,7 +439,8 @@ async function runCommand(cfg: IsolatedConfig, name: string, command: readonly s
   const pathKey = Object.keys(base).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
   // The isolated cluster's own client binaries (psql, pg_dump, pg_restore) come first on PATH.
   base[pathKey] = `${cfg.bin}${process.platform === 'win32' ? ';' : ':'}${base[pathKey] ?? ''}`;
-  const env = { ...base, ...environmentFor(cfg, name, rolePasswords(cfg)) };
+  // A command on an isolated database is a test run: a server or tool under it sends no real mail or alarm (tests/test-run.ts).
+  const env = { ...base, ...environmentFor(cfg, name, rolePasswords(cfg)), AFLDB_TEST_RUN: '1' };
   console.error(`isolated-pg: ${name} verified (cluster ${ISOLATED_CLUSTER_NAME}, 127.0.0.1:${cfg.port}); running ${command[0]}`);
   const [cmd, ...args] = command;
   // No shell: on Windows run Node entry points directly (`node node_modules/vitest/vitest.mjs ...`).

@@ -16,10 +16,11 @@
  * use Object.hasOwn, the same discipline the search specs already apply to
  * their own catalogues (isGridStatKey, isPlayerSort).
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
+import { repositoryFiles, repositoryText } from './repository-files';
 
 import { DATASETS, getDataset } from '@/lib/ingest/datasets';
 
@@ -235,7 +236,8 @@ describe('match-log and draft ORDER BY', () => {
   });
 
   /**
-   * The places in one source file that name raw Brownlow votes, and the calls of the acceptance gate in it. Raw is: a vote table; a
+   * The places in one source file that name raw Brownlow votes, and the calls of the acceptance gate in it. Raw is: a vote table after
+   * FROM, JOIN or a comma; a
    * `brownlow_votes` column through an alias, unless the alias is one used only for derived career and season rows and this file does
    * not bind it to `player_match_stats`; and a bare `brownlow_votes` in a file that names `player_match_stats`.
    */
@@ -246,7 +248,7 @@ describe('match-log and draft ORDER BY', () => {
     const derived = ['c', 'r_c', 'pss'].filter((alias) => !bound.has(alias));
     const aliased = [...code.matchAll(/(\w+|\W)\.brownlow_votes\b/gi)].filter((m) => !derived.includes(m[1])).length;
     return {
-      raw: count(/\b(?:FROM|JOIN)\s+(?:public\.)?brownlow_(?:season|round)_votes\b/gi) + aliased
+      raw: count(/(?:\b(?:FROM|JOIN)|,)\s*(?:ONLY\s+|LATERAL\s+)?(?:public\.)?brownlow_(?:season|round)_votes\b/gi) + aliased
         + (/\bplayer_match_stats\b/i.test(code) ? count(/(?<![\w.])brownlow_votes\b/gi) : 0),
       gates: count(/\b(?:brownlowAcceptedSql|acceptedBrownlowRowsSql)\(/g),
     };
@@ -256,7 +258,11 @@ describe('match-log and draft ORDER BY', () => {
     // Two public readers were missed one after the other (the year page, then the club comparison). If this fails: gate the new reader with
     // `brownlowAcceptedSql`, prove it in tests/integration/brownlow-pending-projection.test.ts, then change the numbers here.
     // NOT caught: `SELECT *`, a column name built at run time, and an ungated read that replaces another one in the same file.
-    // Administration, correction and settle code reads raw votes by design and is not listed.
+    // Administration, correction and settle code reads raw votes by design. In the query folder its files are named one by one, so a new
+    // public file cannot be left out by its name (AFLDB-ISSUE-445).
+    const RAW_BY_DESIGN = ['admin-brownlow', 'admin-brownlow-ui', 'brownlow-eligibility', 'brownlow-legacy-ownership-adoption',
+      'brownlow-production-correction', 'brownlow-reconciliation-inputs', 'brownlow-round-vote-match-backfill', 'brownlow-season-attachment', 'match-sheet']
+      .map((name) => `src/db/queries/${name}.ts`);
     const KNOWN: Record<string, { raw: number; gates: number }> = {
       'src/db/queries/brownlow-readiness.ts': { raw: 2, gates: 4 }, // the gate itself
       'src/db/queries/club-comparison.ts': { raw: 10, gates: 2 }, // head to head: gated in `polled`
@@ -269,20 +275,23 @@ describe('match-log and draft ORDER BY', () => {
       'src/search/nl/plan.ts': { raw: 1, gates: 0 }, // a coverage note, not a reader; queries/nl/player-game.ts is gated
       'src/search/query-builder-spec.ts': { raw: 14, gates: 0 }, // super administrators only (/admin/query-builder)
     };
-    const root = join(__dirname, '..');
     const found: Record<string, { raw: number; gates: number }> = {};
-    for (const entry of readdirSync(join(root, 'src'), { recursive: true, withFileTypes: true })) {
-      const file = relative(root, join(entry.parentPath, entry.name)).replaceAll('\\', '/');
-      if (!/\.tsx?$/.test(file)) continue;
-      if (/^src\/lib\/(acquisition|ingest)\/|^src\/app\/admin\/|^src\/db\/queries\/(admin-|match-sheet|brownlow-(?!readiness))/.test(file)) continue;
-      const reads = voteReads(readFileSync(join(root, file), 'utf8'));
+    for (const file of repositoryFiles('src')) {
+      if (!/\.tsx?$/.test(file) || /^src\/lib\/(acquisition|ingest)\/|^src\/app\/admin\//.test(file)) continue;
+      const reads = voteReads(repositoryText(file));
       if (reads.raw > 0) found[file] = reads;
+    }
+    for (const file of RAW_BY_DESIGN) {
+      expect(found[file], `${file} reads no raw votes any more: take it off the list`).toBeDefined();
+      delete found[file];
     }
     expect(found).toEqual(KNOWN);
   });
 
   it('AFLDB-ISSUE-367: the count above sees a bare column, any alias of the match table, and a gate that is taken away', () => {
     expect(voteReads('SELECT player_id, brownlow_votes FROM player_match_stats').raw).toBe(1);
+    expect(voteReads('SELECT rv.votes FROM matches m, brownlow_round_votes rv').raw, 'a comma join').toBe(1);
+    expect(voteReads('SELECT 1 FROM matches m,\n  public.brownlow_season_votes sv').raw, 'a comma join on a new line').toBe(1);
     for (const alias of ['s', 'pms', 'c', 'r_c', 'pss', 'AS pss']) {
       expect(voteReads(`SELECT ${alias.replace('AS ', '')}.brownlow_votes FROM player_match_stats ${alias}`).raw, alias).toBe(1);
     }

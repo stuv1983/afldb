@@ -1,0 +1,13 @@
+{
+  "about": "The skips a full `npm run test:unit` may have on Linux, Node 22, by file (docs/testing.md section 9). More than `max` in a file, or any in another file, fails the run (tools/dev/run-vitest.mjs).",
+  "linux": {
+    "tests/special-records-replay-parity.test.ts": { "max": 19, "reason": "database blocks; run by the integration suites" },
+    "tests/fitzroy-core-import.test.ts": { "max": 1, "reason": "database block; run by the integration suites" },
+    "tests/db-test-rebuild.test.ts": { "max": 1, "reason": "needs a Node other than 22" },
+    "tests/workflow-preflight.test.ts": { "max": 1, "reason": "needs Windows: directory locks" },
+    "tests/archive-workstation.test.ts": { "max": 1, "reason": "needs Windows: PowerShell 5.1; stands for the whole harness" },
+    "tests/external-grids-import.test.ts": { "max": 1, "reason": "opt-in archive of another project" },
+    "tests/v2-brownlow-production-correction.test.ts": { "max": 2, "reason": "B1, B2: need AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT" },
+    "tests/fitzroy-acquisition.test.ts": { "max": 1, "reason": "without the ladder witness c2-2026-final-ladder-v1" }
+  }
+}

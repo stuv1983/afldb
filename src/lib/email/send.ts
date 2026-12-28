@@ -112,6 +112,13 @@ export async function sendEmail(message: {
 }): Promise<SendResult> {
   const config = emailConfig();
   if (!config) return { ok: false, reason: 'not-configured' };
+  // AFLDB-ISSUE-445: a test run may only name a relay that cannot exist (RFC 2606). A refusal is a failure, never a success, so
+  // the mark left on a real server shows in the log and on the admin's "send a test" button.
+  if (process.env.AFLDB_TEST_RUN && !config.host.endsWith('.invalid')) {
+    const detail = 'refused: AFLDB_TEST_RUN is set, and a test run sends no real mail';
+    console.error(`[email] ${detail}`);
+    return { ok: false, reason: 'failed', detail };
+  }
 
   try {
     await transporterFor(config).sendMail({

@@ -10,6 +10,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
 import { assertNativeEnforcement, assertQualifiedNode, nativeCryptoBinding, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
+import { repositoryFiles, repositoryText } from './repository-files';
 
 import {
   CLUB_SEASONS_EXPECTED,
@@ -7670,17 +7671,9 @@ describe('reset proof', () => {
       // The structural guard: every `-d` value in tools/**/*.ts is a password-free
       // `connection.dsn`, never a raw `dsn` / `…Dsn` variable.
       const offenders: string[] = [];
-      const walk = (dir: string) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-          if (entry.name === 'node_modules') continue;
-          const full = join(dir, entry.name);
-          if (entry.isDirectory()) walk(full);
-          else if (entry.name.endsWith('.ts') && /'-d',\s*(?!connection\.dsn\b)(?:[\w.]*[dD]sn|[\w.]*[uU]rl)\b/.test(readFileSync(full, 'utf8'))) {
-            offenders.push(full);
-          }
-        }
-      };
-      walk(join(root, 'tools'));
+      for (const file of repositoryFiles('tools')) {
+        if (file.endsWith('.ts') && /'-d',\s*(?!connection\.dsn\b)(?:[\w.]*[dD]sn|[\w.]*[uU]rl)\b/.test(repositoryText(file))) offenders.push(file);
+      }
       expect(offenders).toEqual([]);
 
       const rehearsal = readFileSync(join(root, 'tools', 'db', 'promotion-convergence-rehearsal.ts'), 'utf8');
@@ -13353,19 +13346,9 @@ describe('AFLDB-ISSUE-237 — code_test_db rehearsal fixture (DB-free)', () => {
   });
 
   it('the provider/match namespace is absent from every tracked AFL API data file', () => {
-    const files: string[] = [];
-    const walk = (dir: string) => {
-      if (!existsSync(dir)) return;
-      for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        const path = join(dir, entry.name);
-        if (entry.isDirectory()) walk(path);
-        else if (/\.(json|jsonl|csv|tsv|txt)$/i.test(entry.name)) files.push(path);
-      }
-    };
-    walk(join(root, 'data'));
-    walk(join(root, 'tools', 'rebuild', 'afl_api'));
+    const files = repositoryFiles('data', 'tools/rebuild/afl_api').filter((f) => /\.(json|jsonl|csv|tsv|txt)$/i.test(f));
     expect(files.some((f) => /afl-api-player-bridge/.test(f))).toBe(true);
-    const hits = files.filter((f) => /CD_[IM]999237/.test(readFileSync(f, 'utf8')));
+    const hits = files.filter((f) => /CD_[IM]999237/.test(repositoryText(f)));
     expect(hits).toEqual([]);
   });
 
@@ -14891,21 +14874,10 @@ describe('AFLDB-ISSUE-245 — manual player registrations survive the rebuild (D
         expect(REGISTRATION_REHEARSAL_PROVIDER_NAMESPACE_RE.test(other), other).toBe(false);
       }
       expect(REGISTRATION_PROFILE_PATH_RE.test(RF.withPath.profilePath)).toBe(true);
-      const files: string[] = [];
-      const walk = (dir: string) => {
-        if (!existsSync(dir)) return;
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-          const path = join(dir, entry.name);
-          if (entry.isDirectory()) walk(path);
-          else if (/\.(json|jsonl|csv|tsv|txt)$/i.test(entry.name)) files.push(path);
-        }
-      };
-      walk(join(root, 'data'));
-      walk(join(root, 'tools', 'rebuild'));
-      walk(join(root, 'docs', 'rebuild-manifests'));
+      const files = repositoryFiles('data', 'tools/rebuild', 'docs/rebuild-manifests').filter((f) => /\.(json|jsonl|csv|tsv|txt)$/i.test(f));
       expect(files.length).toBeGreaterThan(10);
       const hits = files.filter((f) => {
-        const text = readFileSync(f, 'utf8');
+        const text = repositoryText(f);
         return /CD_I999245/.test(text) || text.includes('Issue245') || text.includes(RF.note);
       });
       expect(hits).toEqual([]);
