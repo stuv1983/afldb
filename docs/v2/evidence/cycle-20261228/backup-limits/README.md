@@ -48,7 +48,7 @@ child process, so the program worked on until it was killed 75 s later; 1 of 150
 
 **Result.** Code 51 (`LIMITED`) is a failure with an alarm, never a pass, and says that it is no verdict on the dump. A dump can print a message like "No space left on device" itself
 and so get 51 instead of 50; it fails either way. The program also measures the workspace when something fails, because PostgreSQL does not always name the reason: only a
-**full** one (99 % of the space, or no file left) gives 51. A bad dump in a workspace that is merely well used stays 50.
+**full** one (99 % of the space, or no file left) gives 51. With 4 GiB the missing 1 % is more than one segment of the write-ahead log, which PostgreSQL gives back when it cannot finish it. A bad dump in a workspace that is merely well used stays 50.
 
 ## 2. Tests
 

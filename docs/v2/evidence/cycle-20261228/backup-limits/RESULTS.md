@@ -1,7 +1,37 @@
 # Results (AFLDB-ISSUE-352, 28 December 2026)
 
-Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account without special rights. The program is the same from `61a50a92` on; later
-commits add tests and the guard in the watch script. Revision of each run: in the table.
+Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account without special rights.
+
+## After the review (the program at `1306a788`, the final tests at `9d31db5b`; `6afce826` is that with `origin/main` `f0274daf` merged)
+
+| Run, revision | Passed / failed / skipped | Exit |
+|---|---|---|
+| `harness.py`, `9d31db5b`; `6afce826` | 124 / 0 / 0; 125 / 0 / 0 | 0; 0 |
+| `pg_harness.py`, `6b1484a6` | 18 / 0 / 0 | 0 |
+| `limits_harness.py` (container: 400 MiB workspace, 20,000 files, 2 GiB memory, no swap, 2 processors, 300 processes), `6b1484a6` | 43 / 0 / 0 (3 with a simulated condition) | 0 |
+| the same before the correction of the harness (below), `1306a788` | 40 / **3** / 0 | 1 |
+| `container_harness.py`, `6b1484a6` | 4 / 0 / 0 | 0 |
+| `mutants.py`, 146 mutants in six parts, `1306a788` | 145 caught, **1 survived** (below) | 1 (one part), 0 (five) |
+| that one, with the corrected case | 4 of 4 runs caught | - |
+| **`npm run test:unit`**, `9d31db5b`; `6afce826`, with the Python environment and complete snapshots | **15,536 / 0 / 27; 15,565 / 0 / 27** | 0; 0 |
+| typecheck; `lint:gate`, both revisions | pass; pass | 0; 0 |
+| `systemd-analyze verify` on all units and timers | the only finding is the program that is not installed | - |
+| the unit's resource settings under `systemd-run --user` | the program reads 6 GiB, 0 and 100; outside a unit it reads a process limit of 84,084, which it now refuses | 0 |
+
+**Every attack on space without the program's own watch:** all six and `test_limit_without_the_watch` ended with 51, workspace at most 400 of 400 MiB (384 for large objects, where PostgreSQL stopped when it could not
+write its log). The server log took 301 s: PostgreSQL ignores that it can no longer write there, and ended at its next checkpoint. With the watch it takes 3 s.
+
+**Failures on the way.** The first run left a file of the new case behind, and 29 later cases refused to start. In the second, three long cases reported 3, 5 and 19 MiB of growth outside the
+workspace. It was the database of the harness itself, in the same `/tmp`: measured in one repeat, its files grew by 23.5 MiB and `/tmp` by 23, during its checkpoint after five minutes. It
+now writes before each measurement; the assertion is the same. Likely also the cause of the 4 MiB that the review saw.
+
+One mutant, `children outlive a stopped operation`, survived. Its case had passed or failed by timing ever since an operation hears a repeated stop signal and cleans up itself. The operation now ignores
+the signal in that case; the mutant is then noticed in 4 of 4 runs. Such mutants also left idle processes of the test on the host, in this and the earlier round; they were ended one by one, and the
+stand-in now ends by itself.
+
+## Before the review
+
+The program is the same from `61a50a92` on; later commits add tests and the guard in the watch script. Revision of each run: in the table.
 
 | Run, revision | Passed / failed / skipped | Exit |
 |---|---|---|

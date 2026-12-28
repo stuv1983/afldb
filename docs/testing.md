@@ -747,7 +747,7 @@ Four more harnesses are run by hand after a change to `tools/maintenance/archive
 
 ```bash
 python3 tests/archive/pg_harness.py                 # real pg_dump and restores, a throwaway cluster on a unix socket
-python3 tests/archive/limits_harness.py IMAGE       # dumps that try to use up space, memory, time; one small unprivileged container (about 8 min)
+python3 tests/archive/limits_harness.py IMAGE       # dumps that try to use up space, memory, time; one small unprivileged container (about 10 min)
 python3 tests/archive/container_harness.py IMAGE    # full, read-only and bind mounts, in unprivileged containers of a local image
 python3 tests/archive/mutants.py --jobs 4           # removes each protection in turn; the harness must notice (some minutes)
 ```
