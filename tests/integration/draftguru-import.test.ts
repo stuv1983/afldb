@@ -2200,7 +2200,12 @@ describe.skipIf(!canRun)(
             VALUES ('draft_picks', 'issue-443|fixture', 'issue443', '{}', ${adminId})`],
           ['a club slug', `UPDATE clubs SET slug = 'issue-443-fixture' WHERE id = (SELECT min(id) FROM clubs)`],
         ];
-        const read = async (tx: postgres.TransactionSql) => JSON.stringify(Object.values((await tx.unsafe(query))[0]));
+        // By position: the five digests share one column name.
+        const read = async (tx: postgres.TransactionSql) => {
+          const [digests] = await tx.unsafe(query).values();
+          expect(digests).toHaveLength(5);
+          return JSON.stringify(digests);
+        };
         const undone = new Error('undo');
         await expect(sql.begin(async (tx) => {
           let before = await read(tx);
