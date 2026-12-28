@@ -15,8 +15,8 @@ fails or stops answering, the other is still served and the alarm is still sent.
 | | Data SSD | USB SSD: destination `usb` | RAID 5 array: destination `array` |
 |---|---|---|---|
 | Mount, filesystem | `/mnt/ssd`, ext4 | `/mnt/backup`, ext4 | `/mnt/media`, XFS |
-| Role | the pull (unchanged), restore workspace, export | archive | archive |
-| Directory | `/mnt/ssd/afldb-archive` (`work`, `export`) | `/mnt/backup/afldb-archive` | `/mnt/media/afldb-archive` |
+| Role | the pull (unchanged), export | archive | archive |
+| Directory | `/mnt/ssd/afldb-archive` (`export`; `work` stays empty) | `/mnt/backup/afldb-archive` | `/mnt/media/afldb-archive` |
 | Free on 27 Dec 2026 | 421 GB | 260 GB, falling; 0 in early November | 6,731 GB |
 | Always left free for others | 50 GiB | 50 GiB | 500 GiB |
 | Most that the archive may store | 5 GiB of exports | 20 GiB | 20 GiB |
@@ -29,8 +29,19 @@ state files.
 one house. Only a copy on another computer that streamanator cannot reach helps against that (section 8). It satisfies no production
 release gate.
 
-**Encryption.** With `encryption = gpg` each dump is encrypted to your public key; the private key is never on the server. The server then cannot
-test decryption, so you do, every three months (section 7). **If every copy of the private key is lost, the archive is worthless**; the 30 plain
+**What a dump can use up.** The nightly dump is data from another machine, so its content is not trusted. Programs that read one can write only to
+a filesystem in memory of 4 GiB that exists while the unit runs, in a group with at most 6 GiB of memory, no swap, 100 processes and two processors.
+systemd and the kernel enforce this; the program asks the kernel and reads no dump without it (code 2). No restore writes to a disk,
+so no restore can fill the disk that DEV and the pull share. This is about the restore check only. **Before the installation, close the open item
+about the steps before this program** (ISSUE-352). A check that reaches a limit ends with code 51.
+
+**What counts as proven.** Every day the newest dump is restored from its plain copy, and the rows of every table are
+compared with earlier ones (code 52: a table that had rows is empty or missing, or one lost more than 2 %, or any row if it had fewer than 50).
+A proven dump is only ever displaced by newer proven dumps; dumps that you decrypted count separately. Until the first success nothing is deleted.
+
+**Encryption.** With `encryption = gpg` each dump is encrypted to your public key; the private key is never on the server. Each new file is
+decrypted once, right after it was written, with a second key that exists for that one file, in memory only, and must give back the dump. That does not
+test **your** private key: a wrong key installed with its own fingerprint, or damage to the part of the file that is for you, shows only in your test. Only you can, every three months (section 7). **If every copy of the private key is lost, the archive is worthless**; the 30 plain
 copies of the pull are not affected. With `encryption = none` there is no key to lose and the restore check restores the archived bytes
 themselves, but whoever takes a disk can read password hashes and audit history, and the export is not available.
 
@@ -103,7 +114,7 @@ stat -c '%U %a %n' /mnt/backup/afldb-archive /mnt/media/afldb-archive      # afl
 
 ```bash
 # SYSTEM CHANGE: program and configuration
-sudo install -o root -g root -m 0755 "$SRC/tools/maintenance/archive/afldb_archive.py" /usr/local/lib/afldb-archive/
+sudo install -o root -g root -m 0755 "$SRC/tools/maintenance/archive/afldb_archive.py" "$SRC/tools/maintenance/archive/afldb-archive-watch.sh" /usr/local/lib/afldb-archive/
 sudo install -o root -g root -m 0755 "$SRC/tools/maintenance/archive/afldb-archive" /usr/local/sbin/           # the command for you
 sudo install -o root -g root -m 0644 "$SRC/tools/maintenance/archive/restore-checks.json" /etc/afldb-archive/
 sudo install -o root -g root -m 0644 archive-public-key.asc /etc/afldb-archive/          # not with encryption = none
@@ -132,7 +143,7 @@ for u in 'afldb-archive@.service' afldb-archive-status.service; do
   sudo install -D -o root -g root -m 0644 ~/destinations.conf "/etc/systemd/system/$u.d/destinations.conf"
 done
 sudo systemctl daemon-reload
-systemd-analyze verify /etc/systemd/system/afldb-archive@run.service /etc/systemd/system/afldb-archive-status.service
+systemd-analyze verify /etc/systemd/system/afldb-archive@run.service /etc/systemd/system/afldb-archive-{status,watch}.service
 ```
 
 `sudo afldb-archive ...` runs the program by hand with the account, the capability and all restrictions of the installed service:
@@ -150,9 +161,13 @@ sudo systemctl start afldb-archive-status.service        # 1. fails, and a mail 
 sudo systemctl start afldb-archive@run.service           # 2. the first copies
 sudo systemctl start afldb-archive@verify.service        # 3. re-reads every dump
 sudo systemctl start afldb-archive@restore-check.service # 4. restores the newest dump of each destination and queries it
+sudo systemctl start afldb-archive-watch.service         # 5. succeeds: the health check has run
 journalctl -u 'afldb-archive*' --since today --no-pager
 sudo du -sh /mnt/backup/afldb-archive /mnt/media/afldb-archive /mnt/ssd/afldb-archive
 ```
+
+Step 2 ending `ok` shows that the limits of section 1 are in force: without them the program stops with code 2. The result of step 4 has
+`workspace_peak_percent`; about 25 is expected, and over 70 needs higher limits before you go on (section 6, code 66).
 
 **Wrong-device test.** A copy of the configuration with the two UUIDs exchanged must refuse at both destinations (exit 12) and change nothing:
 
@@ -169,16 +184,17 @@ Then the **full restore rehearsal** (section 7), and the schedule:
 
 ```bash
 # SYSTEM CHANGE
-sudo systemctl enable --now afldb-archive-run.timer afldb-archive-verify.timer afldb-archive-restore-check.timer afldb-archive-status.timer
+sudo systemctl enable --now afldb-archive-run.timer afldb-archive-verify.timer afldb-archive-restore-check.timer afldb-archive-status.timer afldb-archive-watch.timer
 systemctl list-timers 'afldb-archive*'
 ```
 
 | When (Melbourne) | What |
 |---|---|
 | 04:10 daily | copy, read back, retention, export |
-| Saturday 07:10 | re-read every archived dump |
-| Wednesday 07:10 | restore and query the newest dump of each destination |
+| 07:10 daily | re-read every archived dump |
+| 07:40 daily | restore and query the newest dump of each destination |
 | 08:15 and 20:15, and after every failure | status; a mail when anything is wrong |
+| 12:00 daily | a separate small script: a mail when no status was written for 14 hours |
 
 A missed time is made up after a restart. The result is also in `/var/lib/afldb-archive/status.json`.
 
@@ -224,14 +240,19 @@ Read `journalctl -u 'afldb-archive*' -n 100` and `sudo afldb-archive status`. Th
 | 32 | deletion is on hold | find out why so many dumps are due (or read the pull's `.retention-hold`), then `sudo rm /var/lib/afldb-archive/dest-NAME/HOLD` |
 | 40 | the public key is missing or is not the configured one | nothing was written; restore the key file from your copy |
 | 50 | the restore check failed | **the newest backup may not be restorable.** Highest priority |
+| 51 | a check was stopped at a limit for space, memory, output or time | **not a verdict on the dump, and not a success.** The message names the limit. If the same dump does it again, or it grew, treat it as code 50. If the host was short of memory, start the check again later |
+| 52 | the newest dump restores but holds less than earlier ones: a table is empty or missing, or one lost too many rows. The message names up to 12 | **treat it as data loss at the source until you know better.** Compare every named table with production. The earlier proven dumps are kept. A deliberate change (a table dropped, renamed or cleared) gives this code too. If **everything** named is right: `sudo afldb-archive restore-check --name NAME.dump --accept-change` |
 | 60 to 64 | the last operation failed or was interrupted; something is too old | the message names it; start that operation by hand |
-| 66 | a warning: a dump more than doubled, or 80 % of the limit is used | the dump was kept. Look before the limit is reached |
+| 66 | a warning: a dump more than doubled, 80 % of the limit is used, or a restore used 70 % of its workspace | the dump was kept. Look before the limit is reached. For the workspace raise `size=` and `MemoryMax=` in the unit, and `max_work_mib` and `max_memory_mib` (for files and processes: `nr_inodes=`, `TasksMax=`, `max_work_files`, `max_processes`) |
 | 75 | another operation is running | wait |
 
 To stop all deletion at a destination: `sudo touch /var/lib/afldb-archive/dest-NAME/HOLD`. Copies continue; status alarms until you
 remove it. `quarantine/` is never emptied by the program and counts towards the limit.
 
-This check runs on the server itself. If the server is off, no mail comes at all.
+A mail "the health check is silent" means that the status has not run: `systemctl list-timers 'afldb-archive*'`, then start it by hand.
+
+These checks run on the server itself and use one mail route. If the server is off or the mail does not work, nothing comes at all. Only the workstation notices
+that, by the age of its newest copy.
 
 ## 7. Decryption test and restore (at acceptance, then every three months)
 
@@ -254,7 +275,8 @@ gpgconf --kill all; rm -r "$GNUPGHOME"; unset GNUPGHOME
 **Compare the checksum with production's own**, in the `NAME.dump.sha256` beside the dump on production, which keeps it for 14 days. The receipt
 is only this server's word: an altered dump, correctly encrypted, agrees with its receipt. Choose a dump that production still has.
 
-Record it on the server. The program compares the checksum with the receipt and refuses a wrong one:
+Record it on the server. The program compares the checksum with the receipt and refuses a wrong one. From then on only newer dumps that you have also
+decrypted can displace this one at that destination:
 
 ```bash
 sudo afldb-archive --destination usb decrypt-record --name NAME.dump --sha256 THE_CHECKSUM
@@ -270,6 +292,10 @@ to 5, on a machine that is neither production nor streamanator. The file holds p
 **The restore check runs with reduced rights:** the temporary database role has no special rights, and the PostgreSQL programs can reach only
 their workspace. A future migration that needs an extension PostgreSQL does not mark as trusted, or another superuser right, therefore makes
 the check fail (code 50) with "permission denied". Do not loosen the check; have the program changed and reviewed.
+
+**What the daily check proves:** the plain dump restores, and the encrypted file was made from exactly these bytes and gave them back once; every later
+re-read finds the same encrypted bytes. **What it does not:** that your private key opens the file, that the data are right, or anything at all once
+somebody controls this server.
 
 ## 8. The export: files for another computer
 
@@ -323,10 +349,11 @@ The pull and its copies are not affected.
 ```bash
 # SYSTEM CHANGE. First wait until nothing runs: this must print nothing
 systemctl list-units 'afldb-archive*.service' --state=activating,active,deactivating --no-legend
-sudo systemctl disable --now afldb-archive-run.timer afldb-archive-verify.timer afldb-archive-restore-check.timer afldb-archive-status.timer
+sudo systemctl disable --now afldb-archive-run.timer afldb-archive-verify.timer afldb-archive-restore-check.timer afldb-archive-status.timer afldb-archive-watch.timer
 sudo rm /etc/systemd/system/afldb-archive@.service /etc/systemd/system/afldb-archive-status.service \
   /etc/systemd/system/afldb-archive-run.timer /etc/systemd/system/afldb-archive-verify.timer \
-  /etc/systemd/system/afldb-archive-restore-check.timer /etc/systemd/system/afldb-archive-status.timer
+  /etc/systemd/system/afldb-archive-restore-check.timer /etc/systemd/system/afldb-archive-status.timer \
+  /etc/systemd/system/afldb-archive-watch.service /etc/systemd/system/afldb-archive-watch.timer
 sudo rm -r '/etc/systemd/system/afldb-archive@.service.d' /etc/systemd/system/afldb-archive-status.service.d
 sudo rm /usr/local/sbin/afldb-archive /usr/local/lib/afldb-archive/alarm-smtp.env      # the mail credential does not stay behind
 sudo systemctl daemon-reload
@@ -344,6 +371,6 @@ sudo rm -r /mnt/ssd/afldb-archive /var/lib/afldb-archive /etc/afldb-archive /usr
 ## 11. What has not been tested
 
 Tested with synthetic and small databases, mostly on filesystems in memory (`docs/testing.md` section 12). **Not tested, because it needs root or a
-change to live storage:** the installed units with their sandbox and drop-in, the `afldb-archive` command, writing to these two devices, a device
+change to live storage:** the installed units with their sandbox, drop-in and workspace in memory (the same kinds of limit were tested in a container), the `afldb-archive` command, writing to these two devices, a device
 that really fails, hangs or disappears, a real restart during a copy, and an alarm mail from this account. Section 5 covers the installed parts.
 If the sandbox is too strict, the services fail and alarm; they do not write elsewhere.

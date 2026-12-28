@@ -58,7 +58,8 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
     const naming = files.filter((f) => read(f).includes(TEST_RUN_ENV));
     // These read it. A setter would be `AFLDB_TEST_RUN=` in a unit, a shell or an env file, or `$env:AFLDB_TEST_RUN =`.
     expect(naming.sort()).toEqual(['tools/maintenance/archive-workstation/afldb-archive-attended.ps1',
-      'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1', 'tools/maintenance/archive/afldb_archive.py']);
+      'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1',
+      'tools/maintenance/archive/afldb-archive-watch.sh', 'tools/maintenance/archive/afldb_archive.py']);
     for (const f of naming) expect(read(f), f).not.toMatch(/AFLDB_TEST_RUN['"\]]*\s*=[^=]/);
   });
 
@@ -71,7 +72,7 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
   });
 
   it('a new program that can notify a person must join this list and be put behind the mark', () => {
-    const channel = /AFLDB_ALARM_CMD|AFLDB_FAILURE_TRANSPORT|WriteEntry\(|ToastNotif|Register-ScheduledTask|createTransport\(|smtplib|\bmailx?\s+-s|\bsendmail\b|\/usr\/bin\/logger|\bmsg\.exe|send_alarm/;
+    const channel = /AFLDB_ALARM_CMD|AFLDB_ALARM_SUBJECT|AFLDB_FAILURE_TRANSPORT|WriteEntry\(|ToastNotif|Register-ScheduledTask|createTransport\(|smtplib|\bmailx?\s+-s|\bsendmail\b|\/usr\/bin\/logger|\bmsg\.exe|send_alarm/;
     const comment = /^\s*(#|\/\/|\*|<!--).*$/gm;
     expect(tracked('deploy', 'tools', 'src', 'legacy').filter((f) => /\.(ts|tsx|mjs|js|sh|py|ps1|service|xml|conf)$|\/[^./]+$/.test(f))
       .filter((f) => channel.test(read(f).replace(comment, ''))).sort()).toEqual([
@@ -85,6 +86,7 @@ describe('test runs and real notification channels (AFLDB-ISSUE-445)', () => {
         'src/lib/email/send.ts',
         'tools/maintenance/archive-workstation/afldb-archive-attended.ps1',
         'tools/maintenance/archive-workstation/afldb-archive-fetch.ps1',
+        'tools/maintenance/archive/afldb-archive-watch.sh',
         'tools/maintenance/archive/afldb_archive.py',
         'tools/maintenance/offhost-receipt-check.sh',
       ]);
