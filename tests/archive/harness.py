@@ -92,6 +92,9 @@ class FakeProbe(tool.Probe):
     def limits(self):
         return super().limits() if 'real' in self.spec else self.spec.get('limits', (1 << 30, 0, 100))
 
+    def files(self, path):
+        return super().files(path) if 'real' in self.spec else self.spec.get('files', (204800, 200000))
+
     def available(self):
         return super().available() if 'real' in self.spec else self.spec.get('available', 1 << 40)
 
@@ -245,6 +248,14 @@ class Case(unittest.TestCase):
 
 
 class Normal(Case):
+    def test_exit_codes(self):
+        """[real] the numbers that the runbook, the units and the workstation know; only OK is 0"""
+        expected = {'OK': 0, 'INTERNAL': 1, 'CONFIG': 2, 'ALARM_FAILED': 4, 'ABSENT': 11, 'WRONG_DISK': 12, 'READ_ONLY': 13, 'NO_SPACE': 14, 'DISK_IO': 15,
+                    'OVER_LIMIT': 16, 'NO_ANSWER': 17, 'SOURCE_MISSING': 20, 'SOURCE_STALE': 21, 'SOURCE_INVALID': 22, 'ARCHIVE_DAMAGED': 30, 'UNEXPECTED': 31,
+                    'HOLD': 32, 'NO_KEY': 40, 'RESTORE_FAILED': 50, 'LIMITED': 51, 'SHRUNK': 52, 'RUN_FAILED': 60, 'STALE_ARCHIVE': 61, 'STALE_VERIFY': 62,
+                    'STALE_RESTORE': 63, 'STALE_DECRYPT': 64, 'UNUSUAL': 66, 'LOCKED': 75}
+        self.assertEqual({n: getattr(tool, n) for n in expected}, expected)
+
     def test_run_copies_verifies_and_records(self):
         """[real] a dump is copied, its receipt matches the bytes, the pointer names it, the source is unchanged"""
         name = self.source(f'{TODAY}-022500')
@@ -342,7 +353,7 @@ class Limits(Case):
     def test_each_limit_is_required(self):
         """[simulated] one limit at a time is missing or too high, a bind mount, a disk: refused"""
         for spec in ({'limits': (None, 0, 100)}, {'limits': (7 << 30, 0, 100)}, {'limits': (1 << 30, None, 100)}, {'limits': (1 << 30, 1 << 20, 100)},
-                     {'limits': (1 << 30, 0, None)}, {'space': (0, 0)}, {'space': (5 << 30, 0)}):
+                     {'limits': (1 << 30, 0, None)}, {'space': (0, 0)}, {'space': (5 << 30, 0)}, {'limits': (1 << 30, 0, 101)}, {'files': (0, 0)}, {'files': (204801, 9)}):
             with self.subTest(spec), mock.patch.dict(self.spec, spec):
                 self.go(tool.CONFIG, 'run')
         real = tool.Probe.mounts
@@ -435,6 +446,32 @@ class Limits(Case):
             with mock.patch.object(tool.Probe, 'out_of_memory', lambda _, a=answers, e=ended: next(a, e)):
                 self.go(code, 'run')
 
+    def test_full_workspace_without_the_watch(self):
+        """[simulated] the watch missed it and the message does not name the reason: a FULL workspace is the reason, one in use up to 95 % is not"""
+        gib, lost = 1 << 30, 'sys.exit("error: server closed the connection unexpectedly")'
+        for body, spec, code in (
+                (lost, {'space': (gib, gib - 4096)}, tool.LIMITED), (lost, {'files': (9000, 0)}, tool.LIMITED),
+                (lost, {'space': (gib, gib * 95 // 100)}, tool.SOURCE_INVALID), (lost, {'files': (9000, 1)}, tool.SOURCE_INVALID),
+                ('sys.exit("error: could not extend file: wrote only 4096 of 8192 bytes at block 7")', {}, tool.LIMITED),
+                ('sys.exit("error: could not extend file\\nHINT:  Check free disk space.")', {}, tool.LIMITED),
+                ('sys.exit("error: bad block")', {'space': (gib, gib * 89 // 100)}, tool.SOURCE_INVALID)):
+            self.stub(body + '\n')
+            with self.subTest(body=body, **spec), mock.patch.dict(self.spec, spec), mock.patch.object(tool.Workspace, 'check', lambda _: None):
+                self.go(code, 'run')
+
+    def test_time_is_for_each_dump(self):
+        """[simulated clock] the first dump used all of its time: the next one has its own"""
+        self.source('20270119-022500')
+        real = tool.Archive.store
+
+        def store(archive, *args):
+            result = real(archive, *args)
+            archive.space.deadline = 0
+            return result
+        with mock.patch.object(tool.Archive, 'store', store):
+            self.go(0, 'run')
+        self.assertEqual(len(self.names('dumps')), 2)
+
     def test_nothing_outlives_the_operation(self):
         """[real] programs that ignore SIGTERM, leave their group and lose their parent are gone when the operation ends, by itself or by force"""
         runaway = f"""import signal
@@ -481,10 +518,10 @@ time.sleep(0.2)
 class Shrunk(Case):
     """A source that lost data, or withholds it, still makes dumps that restore."""
 
-    def check(self, code, stamp, *args, **values):
+    def check(self, code, stamp, *args, rows=None, **values):
         name = self.source(stamp, dump_bytes(stamp, values.pop('size', 5000)))
         self.go(0, 'run')
-        with mock.patch.object(tool, 'restore_and_query', lambda *_: {'tables': 100, 'players': 1000, **values}):
+        with mock.patch.object(tool, 'restore_and_query', lambda *_: ({'tables': 100, 'players': 1000, **values}, rows or {})):
             self.go(code, 'restore-check', *args)
         return name
 
@@ -501,6 +538,64 @@ class Shrunk(Case):
         better = self.check(0, '20270114-022500', players=981)
         self.go(0, 'run')
         self.assertEqual((self.names('dumps'), self.pointer('latest-restore-verified')), ([better], better))
+
+    def test_every_table(self):
+        """[simulated restore] each table counts by itself: one that is empty or missing, whatever its size, and any lost row of a small one"""
+        self.settings['max_source_age_hours'] = 999
+        before = {'public.big': 1000000, 'public.accounts': 1, 'public.overrides': 40, 'public.notes': 200, 'public.unused': 0}
+        good = self.check(0, '20270110-022500', rows=before)
+        steps = [({'public.accounts': 0}, 'table public.accounts is empty, before 1 rows'), ({'public.overrides': 39}, 'table public.overrides: 39 rows, before 40'),
+                 ({'public.notes': 195}, 'table public.notes: 195 rows, before 200'), ({'public.big': 0}, 'table public.big is empty')]
+        for day, (change, said) in enumerate(steps, 11):
+            self.check(tool.SHRUNK, f'202701{day}-022500', rows={**before, **change})
+            self.assertIn(said, self.output)
+        less = dict(before)
+        del less['public.accounts']
+        self.check(tool.SHRUNK, '20270115-022500', rows=less)
+        self.assertIn('table public.accounts is missing', self.output)
+        self.settings['max_drop_percent'] = 99  # no percentage lets an empty table pass
+        self.check(tool.SHRUNK, '20270115-032500', rows={**before, 'public.notes': 0})
+        self.settings['max_drop_percent'] = 2
+        self.assertEqual(self.pointer('latest-restore-verified'), good)
+        self.assertEqual(len(self.names('restores')), 1)
+        self.check(0, '20270116-022500', rows={**before, 'public.notes': 196, 'public.big': 1000001, 'public.new': 5})
+
+    def test_empty_table_accepted(self):
+        """[simulated restore] only the attended command for this dump lets a table be empty; from then on that is the measure"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500', rows={'public.a': 5, 'public.b': 7})
+        name = self.check(tool.SHRUNK, '20270111-022500', rows={'public.a': 0, 'public.b': 7})
+        self.check(tool.SHRUNK, '20270111-022500', '--name', name, rows={'public.a': 0, 'public.b': 7})
+        self.check(0, '20270111-022500', '--name', name, '--accept-change', rows={'public.a': 0, 'public.b': 7})
+        self.check(0, '20270112-022500', rows={'public.a': 0, 'public.b': 7})
+        self.check(tool.SHRUNK, '20270113-022500', rows={'public.a': 0, 'public.b': 0})
+
+    def test_many_tables_lost(self):
+        """[simulated restore] a dump that names thousands of tables, or odd names: the message stays short and printable"""
+        self.settings['max_source_age_hours'] = 999
+        self.check(0, '20270110-022500', rows={f'public."t\n{i:04}"': 1 for i in range(3000)})
+        self.check(tool.SHRUNK, '20270111-022500', rows={'public.x': 1})
+        error = self.state('attempt-restore-check')['error']
+        self.assertIn('; and 2988 more', error)
+        self.assertIn('table public."t?0000" is missing', error)
+        self.assertLess(len(error), 2000)
+        self.assertRegex(error, r'^[ -~]+$')
+
+    def test_row_counts_are_not_trusted(self):
+        """[real] what a dump can put in the place of the row counts: refused, or small enough for a record"""
+        self.assertEqual(tool.table_rows('{"public.a": 3}'), {'public.a': 3})
+        for text in ('', '[]', '{"a": -1}', '{"a": "1"}', '{"a": null}', '{"a": true}', '{"a": 1.5}', '{"a": 1' + '0' * 30 + '}', '[' * 100000,
+                     json.dumps({f'{i:060}': 1 for i in range(9000)})):
+            with self.subTest(text[:20]), self.assertRaises(tool.ArchiveError) as caught:
+                tool.table_rows(text)
+            self.assertEqual(caught.exception.code, tool.RESTORE_FAILED)
+
+    def test_older_dump_is_measured_by_older_ones(self):
+        """[simulated restore] a dump from before the data grew is not compared with those that came after it"""
+        self.settings['max_source_age_hours'] = 999
+        old = self.source('20270110-022500')
+        self.check(0, '20270112-022500', players=5000, rows={'public.a': 500, 'public.later': 1})
+        self.check(0, '20270112-022500', '--name', old, players=1000, rows={'public.a': 100})
 
     def test_small_steps(self):
         """[simulated restore] two percent less every day passes once, not again and again"""
@@ -1379,6 +1474,19 @@ class Encryption(Case):
         super().setUp()
         self.settings.update(encryption='gpg', gpg_key_file=f'{self.keys}/archive-test.asc', gpg_fingerprint=self.fpr)
         self.name = self.source(f'{TODAY}-022500', dump_bytes('x', 3 << 20))
+
+    def test_one_time_key_is_in_memory(self):
+        """[real] the one-time private key is made below the workspace and nowhere else"""
+        real, homes = tool.OneTimeKey.__init__, f'{self.tmp}/homes'
+
+        def init(key, home):  # in a process of its own: noted in a file
+            real(key, home)
+            with open(homes, 'a', encoding='ascii') as f:
+                f.write(f'{os.path.dirname(home)} {len(os.listdir(home + "/private-keys-v1.d"))}\n')
+        with mock.patch.object(tool.OneTimeKey, '__init__', init):
+            self.go(0, 'run')
+        with open(homes, encoding='ascii') as f:
+            self.assertEqual(f.read(), f'{self.tmp}/work 2\n')
 
     def refused(self):
         self.go(tool.NO_KEY, 'run')

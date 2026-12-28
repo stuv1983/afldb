@@ -110,8 +110,32 @@ class Restore(harness.Case):
             receipt = json.load(f)
         self.assertEqual(receipt['checks'], {'tables': 6, 'audit_entries': 7, 'disposals': DISPOSALS, 'players': 200, 'matches': 300, 'player_match_stats': 30100, 'migrations': 120,
                                              'leading_career_games': 250, 'careers_equal_to_match_rows': 200, 'no_special_rights': 1})
+        self.assertEqual(receipt['rows'], {'public.players': 200, 'public.matches': 300, 'public.player_match_stats': 30100, 'public.player_career_stats': 200,
+                                           'public.auth_audit_log': 7, 'afldb_meta.schema_migrations': 120})
         self.assertEqual(receipt['restored_from'], 'archive')
         self.assertEqual(os.listdir(self.settings['work_dir']), [])
+
+    def test_emptied_small_table(self):
+        """[real] every check passes, but two small tables have lost their rows: held back until the attended command names the dump"""
+        schema = SCHEMA.replace('CREATE ROLE afldb_app_test;', '') + '''
+            CREATE SCHEMA "odd ""S"; CREATE TABLE "odd ""S"."T; DROP" (id int); INSERT INTO "odd ""S"."T; DROP" VALUES (1);
+            CREATE TABLE accounts (id int); INSERT INTO accounts SELECT generate_series(1, 200);
+            CREATE TABLE parts (id int) PARTITION BY RANGE (id); CREATE TABLE part_1 PARTITION OF parts FOR VALUES FROM (0) TO (9); INSERT INTO parts VALUES (1), (2);
+            CREATE TABLE parent (id int); CREATE TABLE child () INHERITS (parent); INSERT INTO child VALUES (1);'''
+        good = self.source('20270119-022500', make_dump('full_tables', schema))
+        less = self.source(f'{TODAY}-022500', make_dump('emptied_tables', schema + 'DELETE FROM accounts; DELETE FROM "odd ""S"."T; DROP";'))
+        self.go(0, 'run')
+        self.go(0, 'restore-check', '--name', good)
+        with open(f'{self.root}/restores/{self.names("restores")[0]}', encoding='ascii') as f:
+            rows = json.load(f)['rows']
+        self.assertEqual({k: v for k, v in rows.items() if k not in ('public.players', 'public.matches', 'public.player_match_stats')},
+                         {'public.player_career_stats': 200, 'public.auth_audit_log': 7, 'afldb_meta.schema_migrations': 120, '"odd ""S"."T; DROP"': 1,
+                          'public.accounts': 200, 'public.part_1': 2, 'public.parent': 0, 'public.child': 1})
+        said = self.go(tool.SHRUNK, 'restore-check')
+        self.assertIn('table "odd ""S"."T; DROP" is empty, before 1 rows; table public.accounts is empty, before 200 rows', said)
+        self.assertEqual((self.pointer('latest-restore-verified'), len(self.names('restores'))), (good, 1))
+        self.go(0, 'restore-check', '--name', less, '--accept-change')
+        self.assertEqual(self.pointer('latest-restore-verified'), less)
 
     def test_previous_generation(self):
         """[real] the newest backup is damaged: the one before it becomes the latest, restores and answers the queries"""

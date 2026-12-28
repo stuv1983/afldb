@@ -95,13 +95,15 @@ describe('backup archive units (AFLDB-ISSUE-352)', () => {
   it('gives a dump no more than the program accepts, on a filesystem in memory that never reaches a disk', () => {
     const template = readFileSync('tools/maintenance/archive/archive.conf.example', 'utf8');
     const setting = (key: string) => template.match(new RegExp(`^${key} = (.+)$`, 'm'))![1];
-    const [, path, size] = operation.match(/^TemporaryFileSystem=([^:]+):size=(\d+)G,nr_inodes=\d+k,mode=1777$/m)!;
+    const [, path, size, files] = operation.match(/^TemporaryFileSystem=([^:]+):size=(\d+)G,nr_inodes=(\d+)k,mode=1777$/m)!;
     const memory = Number(operation.match(/^MemoryMax=(\d+)G$/m)![1]);
     expect(path).toBe(setting('work_dir'));
     expect(Number(size) * 1024).toBeLessThanOrEqual(Number(setting('max_work_mib')));
     expect(memory * 1024).toBeLessThanOrEqual(Number(setting('max_memory_mib')));
+    expect(Number(files) * 1024).toBeLessThanOrEqual(Number(setting('max_work_files')));
+    expect(Number(operation.match(/^TasksMax=(\d+)$/m)![1])).toBeLessThanOrEqual(Number(setting('max_processes')));
     expect(memory).toBeGreaterThan(Number(size)); // a full workspace is reported as such, not as a lack of memory
-    for (const line of [/^MemorySwapMax=0$/m, /^TasksMax=\d+$/m, /^OOMPolicy=continue$/m, /^LimitFSIZE=1G$/m, /^CPUQuota=\d+%$/m, /^PrivateIPC=yes$/m]) {
+    for (const line of [/^MemorySwapMax=0$/m, /^OOMPolicy=continue$/m, /^LimitFSIZE=1G$/m, /^CPUQuota=\d+%$/m, /^PrivateIPC=yes$/m]) {
       expect(operation).toMatch(line);
     }
     expect(operation).not.toMatch(/^(KillMode|SendSIGKILL)=/m); // systemd ends everything that is left in the unit

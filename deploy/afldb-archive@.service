@@ -19,7 +19,7 @@ TimeoutStopSec=2min
 
 # What a dump, whatever is in it, can use up. The programs that read it can write only to this filesystem in memory (Landlock, in the
 # program), which counts towards MemoryMax=; without swap it reaches no disk. It is gone when the unit ends, however it ends.
-# The program checks these limits (max_work_mib, max_memory_mib) and refuses to read a dump without them.
+# The program checks these limits (max_work_mib, max_work_files, max_memory_mib, max_processes) and refuses to read a dump without them.
 TemporaryFileSystem=/mnt/ssd/afldb-archive/work:size=4G,nr_inodes=200k,mode=1777
 MemoryMax=6G
 MemorySwapMax=0
@@ -38,10 +38,11 @@ Nice=10
 IOSchedulingClass=idle
 
 # The pull directory is 0700 of another account and the pull resets that mode every night, so group or ACL access cannot last.
-# This capability reads past file modes and grants no write. It would also read other people's files, hence InaccessiblePaths=.
+# This capability reads past file modes and grants no write. It would also read other people's files, hence InaccessiblePaths=, which
+# also hides local services that this unit does not need.
 AmbientCapabilities=CAP_DAC_READ_SEARCH
 CapabilityBoundingSet=CAP_DAC_READ_SEARCH
-InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/ssh -/etc/sudoers.d -/var/lib/postgresql -/var/lib/docker
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/ssh -/etc/sudoers.d -/var/lib/postgresql -/var/lib/docker -/run/postgresql -/run/docker.sock -/run/dbus -/run/user
 
 StateDirectory=afldb-archive
 StateDirectoryMode=0755

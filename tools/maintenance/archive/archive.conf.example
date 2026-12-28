@@ -7,8 +7,8 @@
 database = afldb_prod
 source_dir = /mnt/ssd/afldb-offhost-prod
 
-# Optional, comma separated: further paths whose physical disks must not hold a destination. /, source_dir, state_dir and
-# work_dir are always checked, and the destinations against each other.
+# Optional, comma separated: further paths whose physical disks must not hold a destination. /, source_dir and
+# state_dir are always checked, and the destinations against each other. work_dir is not on a disk.
 forbid_devices_of =
 
 # Local state (small; also status.json for monitoring). work_dir is the only place that a program which reads a dump can write to. It must be a
@@ -42,12 +42,18 @@ max_dump_mib = 300
 # A restore needed about 1 GB in December 2026. Status warns when one uses more than 70 % of the workspace.
 max_work_mib = 4096
 max_memory_mib = 6144
+# The number of files in the workspace (nr_inodes=) and of processes (TasksMax=).
+max_work_files = 204800
+max_processes = 100
 # Memory that must stay available to the rest of the host before a restore starts (it stops when half of that is left).
 memory_reserve_mib = 4096
 # The size of a dump as SQL, and the time for one dump.
 max_expanded_mib = 4096
 max_restore_minutes = 30
-# A dump with this much less in any table count or check than an earlier proven dump does not count as proven (code 52).
+# Every table is counted. A dump does not count as proven (code 52) when a table that had rows in an earlier proven dump is empty or missing
+# (whatever this number is), or when any single table, any restore check or the number of tables is down by more than this. For a table
+# with fewer than 50 rows, 2 percent is less than one row, so any lost row counts. The size of the file may drop by 20 percent.
+# Only restore-check --name NAME --accept-change accepts such a dump; it is the measure from then on.
 max_drop_percent = 2
 
 # Retention: the last dump of each of the newest N days, ISO weeks, months and years that have one (Melbourne dates).

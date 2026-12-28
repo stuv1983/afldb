@@ -19,7 +19,7 @@ import unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORK, WORK_MIB, MEMORY = '/work', 400, 2 << 30
+WORK, WORK_MIB, FILES, MEMORY = '/work', 400, 20000, 2 << 30
 # In small steps: one large statement would only meet temp_file_limit, because generate_series spools to a temporary file.
 FILL = "LOOP INSERT INTO fill SELECT repeat(md5(g::text), 28) FROM generate_series(1, 20000) g; END LOOP;"
 ATTACKS = {  # name: (what the code in the dump does, a part of the message, seconds for the restore)
@@ -57,7 +57,8 @@ def inside(names):
 
         def setUp(self):
             super().setUp()
-            self.settings.update(work_dir=WORK, max_work_mib=WORK_MIB, max_memory_mib=MEMORY >> 20, memory_reserve_mib=512)
+            self.settings.update(work_dir=WORK, max_work_mib=WORK_MIB, max_memory_mib=MEMORY >> 20, memory_reserve_mib=512,
+                                 max_processes=300, max_work_files=FILES)
             self.spec.update(real=True, work=[])
             self.addCleanup(lambda: [shutil.rmtree(f'{WORK}/{d}', ignore_errors=True) for d in os.listdir(WORK)])  # no knock-on failures
             self.assertEqual(os.listdir(WORK), [])
@@ -118,6 +119,31 @@ def inside(names):
         def test_limit_without_the_watch(self):
             """[real] the program's own watching is taken out: the size of the workspace alone stops the restore"""
             self.attacked('table', watchdog=False, said='No space left on device')
+
+        def test_limits_above_the_configured_ones(self):
+            """[real] the container allows one process or one file more than configured: no dump is read"""
+            self.source(f'{TODAY}-022500', pg_harness.DUMP)
+            for key, value in (('max_processes', 299), ('max_work_files', FILES - 1)):
+                with self.subTest(key), mock.patch.dict(self.settings, {key: value}):
+                    self.assertIn(key, self.go(tool.CONFIG, 'run'))
+            self.assertEqual(self.names('dumps'), [])
+
+        def test_bad_dump_in_a_fairly_full_workspace(self):
+            """[real] 85 % of the workspace is in use and the dump is bad: a bad dump (50), not a limit"""
+            real = tool.command
+
+            def command(argv, what, *args, **kwargs):
+                if what == 'pg_restore':
+                    size, used = tool.Probe().space(WORK)
+                    with open(f'{WORK}/other', 'wb') as f:
+                        os.posix_fallocate(f.fileno(), 0, size * 85 // 100 - used)
+                return real(argv, what, *args, **kwargs)
+            self.hostile("RAISE EXCEPTION 'this dump is bad';")
+            self.addCleanup(os.unlink, f'{WORK}/other')
+            with mock.patch.object(tool, 'command', command):
+                self.go(tool.RESTORE_FAILED, 'restore-check')
+            self.assertIn('this dump is bad', self.state('attempt-restore-check')['error'])
+            self.assertGreater(os.path.getsize(f'{WORK}/other'), 200 << 20)  # premise
 
         def test_expansion(self):
             """[real] a dump of a few megabytes that is a gigabyte of SQL: not archived, nothing else harmed"""
@@ -205,11 +231,16 @@ def inside(names):
         def tearDownClass(cls):
             print(f'memory: peak {number("memory.peak") >> 20} of {number("memory.max") >> 20} MiB', file=sys.stderr)
 
-    for name in ATTACKS:
+    for name, (_, message, _) in ATTACKS.items():
         def case(self, name=name):
             self.attacked(name)
         case.__doc__ = f'[real] code in the dump uses up what it can: {name.replace("_", " ")}'
         setattr(Limits, f'test_attack_{name}', case)
+        if message == 'of the workspace were used':  # whatever PostgreSQL says then: a limit, never a bad dump
+            def unwatched(self, name=name):
+                self.attacked(name, watchdog=False, said='[')
+            unwatched.__doc__ = f'[real] the same without the watch: {name.replace("_", " ")}'
+            setattr(Limits, f'test_unwatched_{name}', unwatched)
     pg_harness.setUpModule()
     try:
         loader = unittest.defaultTestLoader
@@ -236,7 +267,7 @@ def main():
         'docker', 'run', '--rm', '--pull=never', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
         '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
         '--memory', str(MEMORY), '--memory-swap', str(MEMORY), '--cpus', '2', '--pids-limit', '300', '--shm-size', '1200m',  # the reserve is at least 1 GiB
-        '--tmpfs', f'{WORK}:size={WORK_MIB}m,mode=1777', '--tmpfs', '/tmp:size=600m,mode=1777,exec', *read_only,
+        '--tmpfs', f'{WORK}:size={WORK_MIB}m,nr_inodes={FILES},mode=1777', '--tmpfs', '/tmp:size=600m,mode=1777,exec', *read_only,
         '-v', f'{repo}/tests/archive:/repo/tests/archive:ro', '-v', f'{repo}/tools/maintenance/archive:/repo/tools/maintenance/archive:ro',
         '-e', 'PYTHONDONTWRITEBYTECODE=1', '-e', 'PATH=/usr/bin:/bin', '--entrypoint', '/usr/bin/python3', sys.argv[1],
         '/repo/tests/archive/limits_harness.py', '--inside', *sys.argv[2:]], check=False).returncode

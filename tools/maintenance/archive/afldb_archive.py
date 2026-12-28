@@ -95,7 +95,7 @@ HOLD = 32               # retention is on hold
 NO_KEY = 40             # encryption is configured and cannot be performed
 RESTORE_FAILED = 50
 LIMITED = 51            # stopped at a limit for space, memory, output or time: says nothing about whether the dump is good
-SHRUNK = 52             # the dump restores, but holds much less than earlier ones
+SHRUNK = 52             # the dump restores, but holds less than earlier ones: too few rows, or a table is empty
 RUN_FAILED = 60         # status: the last operation failed or was interrupted
 STALE_ARCHIVE = 61
 STALE_VERIFY = 62
@@ -117,8 +117,10 @@ GIB = 1 << 30
 # Time limits per destination, in seconds. Together with --wait they must fit into TimeoutStartSec= of the units.
 OPERATION_SECONDS, OPERATION_GRACE = 2 * 3600, 75  # stopping the PostgreSQL of a restore check takes up to 60
 PROBE_SECONDS, PROBE_GRACE = 60, 5                 # status
+ROWS_KEPT = 512 << 10                              # the row counts of all tables in a record, which is read up to 1 MiB
 STDERR_KEPT, STDOUT_KEPT = 64 << 10, 64 << 20      # what is kept of the output of a child process
 WORK_FULL = 0.9                                    # a restore is stopped when this much of the workspace is used
+WORK_GONE = 0.99                                   # a failure with more than this in use is put down to the full workspace
 MAX_BYTES_DROP = 20                                # percent; how much smaller than earlier ones the dump file may be
 RESTORE_ROLE = 'LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'
 
@@ -150,7 +152,7 @@ class Config:
     INTS = {  # key: (default, minimum)
         'export_reserve_gib': (10, 0), 'max_dump_mib': (300, 1), 'max_expanded_mib': (4096, 1),
         'max_work_mib': (4096, 64), 'max_memory_mib': (6144, 64), 'memory_reserve_mib': (4096, 0), 'max_restore_minutes': (30, 1),
-        'max_drop_percent': (2, 0),
+        'max_processes': (100, 10), 'max_work_files': (204800, 1000), 'max_drop_percent': (2, 0),
         'export_keep': (30, 1), 'max_export_gib': (5, 1), 'keep_daily': (30, 1), 'keep_weekly': (12, 0),
         'keep_monthly': (12, 0),
         'keep_yearly': (5, 0), 'max_delete_per_run': (7, 1), 'max_source_age_hours': (30, 1),
@@ -498,6 +500,11 @@ class Probe:
         v = os.statvfs(path)
         return v.f_blocks * v.f_frsize, (v.f_blocks - v.f_bfree) * v.f_frsize
 
+    def files(self, path):
+        """(limit, free) of the number of files on the filesystem at path. Limit 0 = none."""
+        v = os.statvfs(path)
+        return v.f_files, v.f_ffree
+
     def limits(self):
         """The smallest memory, swap and process limit of this control group and those above it. None = no limit."""
         found = {'memory.max': None, 'memory.swap.max': None, 'pids.max': None}
@@ -545,10 +552,14 @@ class Workspace:
         self.size = probe.space(cfg.work_dir)[0]
         if not 0 < self.size <= cfg.max_work_mib << 20:
             raise ArchiveError(CONFIG, f'the filesystem at {cfg.work_dir} has {self.size} bytes; it needs a limit of at most max_work_mib')
+        files = probe.files(cfg.work_dir)[0]
+        if not 0 < files <= cfg.max_work_files:
+            raise ArchiveError(CONFIG, f'the filesystem at {cfg.work_dir} takes {files} files; it needs a limit of at most max_work_files')
         memory, swap, processes = probe.limits()
-        if memory is None or memory > cfg.max_memory_mib << 20 or swap != 0 or processes is None:
-            raise ArchiveError(CONFIG, 'this process needs a control group with a memory limit of at most max_memory_mib, no swap and a limit '
-                               f'for processes; it has {memory}, {swap}, {processes}')
+        if memory is None or memory > cfg.max_memory_mib << 20 or swap != 0 or processes is None \
+                or processes > cfg.max_processes:
+            raise ArchiveError(CONFIG, 'this process needs a control group with a memory limit of at most max_memory_mib, no swap and at '
+                               f'most max_processes processes; it has {memory}, {swap}, {processes}')
         self.memory, self.ended = memory, probe.out_of_memory()
         self.begin()
 
@@ -571,11 +582,19 @@ class Workspace:
             raise ArchiveError(LIMITED, f'not finished within {self.cfg.max_restore_minutes} minutes')
 
     def cause(self, text):
-        """Why a failure was the limit and not the dump, or None. The dump can put these words there itself; it fails either way."""
+        """Why a failure was the limit and not the dump, or None. The dump can put these words there itself; it fails either way.
+
+        check() can miss the moment, and PostgreSQL does not always name the reason, so the workspace is measured here as well. Only a
+        full one counts: a bad dump stays a bad dump when much of the space happens to be used.
+        """
         if self.probe.out_of_memory() > self.ended:
             return 'the memory limit was reached'
-        said = re.search('No space left on device|exceeds temp_file_limit|out of (shared )?memory', text)
-        return said and f'a limit was reached: {said[0]}'
+        said = re.search(r'No space left on device|wrote only \d+ of \d+ bytes|Check free disk space|exceeds temp_file_limit|out of (shared )?memory', text)
+        if said:
+            return f'a limit was reached: {said[0]}'
+        size, used = self.probe.space(self.cfg.work_dir)
+        full = used > size * WORK_GONE or not self.probe.files(self.cfg.work_dir)[1]
+        return 'the workspace was full' if full else None
 
 
 class Destination:
@@ -1368,17 +1387,18 @@ class Archive:
                     left -= len(chunk)
             if digest.hexdigest() != receipt['source_sha256']:
                 raise ArchiveError(RESTORE_FAILED, f'{name}: the bytes to restore are not the archived dump')
-            values = restore_and_query(cfg, work, checks, space)
+            values, rows = restore_and_query(cfg, work, checks, space)
         finally:
             shutil.rmtree(work)
-        less = [] if accept else self.shrunk(disk, entries, name, values)
+        less = [] if accept else self.shrunk(disk, entries, name, values, rows)
         if less:
-            raise ArchiveError(SHRUNK, f'{name} holds much less than earlier dumps ({"; ".join(less)}). It does not count as proven and '
+            more = f'; and {len(less) - 12} more' if len(less) > 12 else ''
+            raise ArchiveError(SHRUNK, f'{name} holds much less than earlier dumps ({"; ".join(less[:12])}{more}). It does not count as proven and '
                                'displaces nothing that is')
         record = {'format': 'afldb-archive-restore/1', 'name': name, 'source_sha256': receipt['source_sha256'],
                   'source_bytes': receipt['source_bytes'], 'stored_sha256': receipt['stored_sha256'], 'change_accepted': accept,
                   'restored_from': 'source copy with the archived checksum' if encrypted else 'archive',
-                  'decryption_tested': False if encrypted else 'not encrypted', 'checks': values,
+                  'decryption_tested': False if encrypted else 'not encrypted', 'checks': values, 'rows': rows,
                   'workspace_peak_percent': 100 * space.peak // space.size,
                   'seconds': round(time.monotonic() - started, 1), 'run': self.tag, 'completed': iso(now())}
         write_json(disk['restores'], f'{self.tag}.json', record, self.tag)
@@ -1387,20 +1407,29 @@ class Archive:
         return {'destination': disk.name, 'name': name, 'checks': values, 'restored_from': record['restored_from'],
                 'workspace_peak_percent': record['workspace_peak_percent'], 'newest': newest, 'newest_epoch': stamp_epoch(newest)}
 
-    def shrunk(self, disk, entries, name, values):
+    def shrunk(self, disk, entries, name, values, rows):
         """What this dump holds less of than the proven dumps before it: a source that lost or withholds data still makes valid dumps.
 
         Compared with the most that any of them had, so that many small steps do not pass either. An accepted change starts anew.
+        Each table is compared by itself: the loss of a small one does not show in any total. One that had rows and is empty or
+        missing always counts, and so does any lost row while max_drop_percent of the table is less than one row.
         """
-        most = {}
+        most, had = {}, {}
         for _, r in sorted((n, r) for n, r in disk.proofs(entries)[0].items() if n < name):
             if r.get('change_accepted'):
-                most = {}
-            for key, value in {**r['checks'], 'bytes': r['source_bytes']}.items():
-                most[key] = max(value, most.get(key, 0))
-        allowed = {'bytes': MAX_BYTES_DROP}
-        return [f'{key}: {value}, before {most[key]}' for key, value in {**values, 'bytes': entries[name]['source_bytes']}.items()
-                if value * 100 < most.get(key, 0) * (100 - allowed.get(key, self.cfg.max_drop_percent))]
+                most, had = {}, {}
+            for seen, record in ((most, {**r['checks'], 'bytes': r['source_bytes']}), (had, r.get('rows', {}))):
+                for key, value in record.items():
+                    seen[key] = max(value, seen.get(key, 0))
+
+        def less(value, before, percent):
+            return value * 100 < before * (100 - percent)
+        gone = [f'table {plain(t)} is {"empty" if t in rows else "missing"}, before {n} rows' for t, n in sorted(had.items()) if n and not rows.get(t)]
+        lost = [f'table {plain(t)}: {rows[t]} rows, before {n}' for t, n in sorted(had.items())
+                if rows.get(t) and less(rows[t], n, self.cfg.max_drop_percent)]
+        lost += [f'{key}: {value}, before {most[key]}' for key, value in {**values, 'bytes': entries[name]['source_bytes']}.items()
+                 if less(value, most.get(key, 0), MAX_BYTES_DROP if key == 'bytes' else self.cfg.max_drop_percent)]
+        return gone + lost
 
     def clear_work(self):
         """Remove what a killed operation left behind, unless its PostgreSQL still runs. In the units the kernel has done it already."""
@@ -1526,6 +1555,27 @@ def load_checks(path):
     return checks
 
 
+# One JSON object: every table except those of extensions, by its quoted name, with its number of rows
+COUNT_ROWS = """SELECT coalesce(json_object_agg(format('%I.%I', n.nspname, c.relname), (xpath('/row/n/text()',
+    query_to_xml(format('SELECT count(*) AS n FROM ONLY %I.%I', n.nspname, c.relname), false, true, '')))[1]::text::bigint), '{}')
+    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+      AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid AND d.deptype = 'e')"""
+
+
+def table_rows(text):
+    """The answer to COUNT_ROWS. The dump chose the names and may have interfered with the answer."""
+    try:
+        rows = json.loads(text)
+        if not isinstance(rows, dict) or not all(type(v) is int and 0 <= v < 1 << 60 for v in rows.values()):
+            raise ValueError
+    except (ValueError, RecursionError):
+        raise ArchiveError(RESTORE_FAILED, 'the rows of the tables could not be counted') from None
+    if len(json.dumps(rows, indent=1)) > ROWS_KEPT:
+        raise ArchiveError(RESTORE_FAILED, f'the names of {len(rows)} tables are too long for a record')
+    return rows
+
+
 def restore_and_query(cfg, work, checks, space):
     """Restore work/dump into a new cluster that only this account can reach, query it, and stop it.
 
@@ -1572,16 +1622,18 @@ def restore_and_query(cfg, work, checks, space):
             command([f'{bindir}/pg_restore', *to, '-d', 'restored', '--exit-on-error', '--no-owner', '--no-acl', f'{work}/dump'],
                     'pg_restore', RESTORE_FAILED, **inside)
 
-            def query(sql):
-                text = command([f'{bindir}/psql', *to, '-d', 'restored', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-c', sql],
+            def ask(sql):
+                return command([f'{bindir}/psql', *to, '-d', 'restored', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-c', sql],
                                'query on the restored database', RESTORE_FAILED, 600, **inside).strip()
+
+            def query(sql):
+                text = ask(sql)
                 if not re.fullmatch(r'\d{1,18}', text):
                     raise ArchiveError(RESTORE_FAILED, f'a check returned "{plain(text[:40])}", not a whole number')
                 return int(text)
 
-            restored = query("""SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-                WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema')
-                  AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.classid = 'pg_class'::regclass AND d.objid = c.oid AND d.deptype = 'e')""")
+            rows = table_rows(ask(COUNT_ROWS))
+            restored = len(rows)
             if restored != tables or not tables:
                 raise ArchiveError(RESTORE_FAILED, f'{restored} tables were restored, the dump lists {tables}')
             values = {'tables': restored}
@@ -1589,7 +1641,7 @@ def restore_and_query(cfg, work, checks, space):
                 values[c['name']] = query(c['sql'])
                 if values[c['name']] < c['min']:
                     raise ArchiveError(RESTORE_FAILED, f'check "{c["name"]}": {values[c["name"]]}, expected at least {c["min"]}')
-            return values
+            return values, rows
         finally:
             if server and server.poll() is None:
                 server.send_signal(signal.SIGQUIT)  # at once: nothing in there is wanted any more

@@ -32,14 +32,16 @@ release gate.
 **What a dump can use up.** The nightly dump is data from another machine, so its content is not trusted. Programs that read one can write only to
 a filesystem in memory of 4 GiB that exists while the unit runs, in a group with at most 6 GiB of memory, no swap, 100 processes and two processors.
 systemd and the kernel enforce this; the program asks the kernel and reads no dump without it (code 2). No restore writes to a disk,
-so none can fill the disk that DEV and the pull share. A check that reaches a limit ends with code 51.
+so no restore can fill the disk that DEV and the pull share. This is about the restore check only. **Before the installation, close the open item
+about the steps before this program** (ISSUE-352). A check that reaches a limit ends with code 51.
 
-**What counts as proven.** Every day the newest dump is restored from its plain copy, and compared with earlier ones (code 52 when it holds much less).
+**What counts as proven.** Every day the newest dump is restored from its plain copy, and the rows of every table are
+compared with earlier ones (code 52: a table that had rows is empty or missing, or one lost more than 2 %, or any row if it had fewer than 50).
 A proven dump is only ever displaced by newer proven dumps; dumps that you decrypted count separately. Until the first success nothing is deleted.
 
 **Encryption.** With `encryption = gpg` each dump is encrypted to your public key; the private key is never on the server. Each new file is
 decrypted once, right after it was written, with a second key that exists for that one file, in memory only, and must give back the dump. That does not
-test **your** private key. Only you can, every three months (section 7). **If every copy of the private key is lost, the archive is worthless**; the 30 plain
+test **your** private key: a wrong key installed with its own fingerprint, or damage to the part of the file that is for you, shows only in your test. Only you can, every three months (section 7). **If every copy of the private key is lost, the archive is worthless**; the 30 plain
 copies of the pull are not affected. With `encryption = none` there is no key to lose and the restore check restores the archived bytes
 themselves, but whoever takes a disk can read password hashes and audit history, and the export is not available.
 
@@ -239,9 +241,9 @@ Read `journalctl -u 'afldb-archive*' -n 100` and `sudo afldb-archive status`. Th
 | 40 | the public key is missing or is not the configured one | nothing was written; restore the key file from your copy |
 | 50 | the restore check failed | **the newest backup may not be restorable.** Highest priority |
 | 51 | a check was stopped at a limit for space, memory, output or time | **not a verdict on the dump, and not a success.** The message names the limit. If the same dump does it again, or it grew, treat it as code 50. If the host was short of memory, start the check again later |
-| 52 | the newest dump restores but holds much less than earlier ones | **treat it as data loss at the source until you know better.** Compare with production. The earlier proven dumps are kept. If the change is right: `sudo afldb-archive restore-check --name NAME.dump --accept-change` |
+| 52 | the newest dump restores but holds less than earlier ones: a table is empty or missing, or one lost too many rows. The message names up to 12 | **treat it as data loss at the source until you know better.** Compare every named table with production. The earlier proven dumps are kept. A deliberate change (a table dropped, renamed or cleared) gives this code too. If **everything** named is right: `sudo afldb-archive restore-check --name NAME.dump --accept-change` |
 | 60 to 64 | the last operation failed or was interrupted; something is too old | the message names it; start that operation by hand |
-| 66 | a warning: a dump more than doubled, 80 % of the limit is used, or a restore used 70 % of its workspace | the dump was kept. Look before the limit is reached. For the workspace raise `size=` and `MemoryMax=` in the unit, and `max_work_mib` and `max_memory_mib` |
+| 66 | a warning: a dump more than doubled, 80 % of the limit is used, or a restore used 70 % of its workspace | the dump was kept. Look before the limit is reached. For the workspace raise `size=` and `MemoryMax=` in the unit, and `max_work_mib` and `max_memory_mib` (for files and processes: `nr_inodes=`, `TasksMax=`, `max_work_files`, `max_processes`) |
 | 75 | another operation is running | wait |
 
 To stop all deletion at a destination: `sudo touch /var/lib/afldb-archive/dest-NAME/HOLD`. Copies continue; status alarms until you
