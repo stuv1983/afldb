@@ -37,6 +37,10 @@ their number); watching free space alone (samples; loses to a fast writer).
 killed, its PostgreSQL ends with it; systemd ends whatever is left in the unit. One process can outlive a `kill -9` **outside** a unit: a
 database process in a pure computing loop, until its statement ends. In the unit systemd ends it.
 
+**Stopping it.** Found here, older than this change: a stop signal (SIGTERM) could be lost. Python drops what a signal handler raises while it starts a
+child process, so the program worked on until it was killed 75 s later; 1 of 150 stops at random moments. The signal is now remembered and asked for again
+(`test_signal_while_python_forks`: fails without the correction).
+
 **Result.** Code 51 (`LIMITED`) is a failure with an alarm, never a pass, and says that it is no verdict on the dump. A dump can print a message like "No space left on device" itself
 and so get 51 instead of 50; it fails either way.
 
@@ -51,7 +55,7 @@ and so get 51 instead of 50; it fails either way.
 | memory and processor limits | the attacks `memory`, `processor`; the unit's settings below | real |
 | interrupted restore | `test_killed_while_it_fills`, `test_killed_during_a_restore`, `Limits.test_leftovers` | real SIGKILL, no real restart |
 | two checks at once | `test_two_at_once` | real |
-| runaway processes | `test_runaway_program`; `Limits.test_nothing_outlives_the_operation` | simulated hole in PostgreSQL; real |
+| runaway processes | `test_runaway_program`; `Limits.test_nothing_outlives_the_operation`; `test_signal_while_python_forks` | simulated hole in PostgreSQL; real; real |
 | failure notification | `test_two_at_once`, `Status.test_alarm`, `test_silence` | real, to a file |
 | unrelated files and archives untouched | after every attack the archive is compared byte by byte, the use of the other filesystems is measured, and the older dump restores | real |
 | missing limits are refused | `Limits.test_no_limits_no_reading`, `test_each_limit_is_required` | real; simulated |

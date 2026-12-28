@@ -311,4 +311,4 @@ def load_tests(loader, _tests, _pattern):
 if __name__ == '__main__':
     if os.geteuid() == 0:
         sys.exit('must not run as root')
-    unittest.main(verbosity=2)
+    unittest.main(verbosity=2, failfast='AFLDB_ARCHIVE_TOOL' in os.environ)

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """AFLDB-ISSUE-352: does the harness notice when a protection is removed?
 
-    mutants.py [--jobs N]      Linux, not root. Exit 0 only when every mutant is caught.
+    mutants.py [--jobs N] [--part K/N]      Linux, not root. Exit 0 only when every mutant (of this part) is caught.
 
 Each mutant is a copy of afldb_archive.py with one protection taken out; harness.py (pg_harness.py where named) must fail on it. A mutant that survives is a
-protection nobody tests. The unchanged program must pass first. Not part of `npm test`.
+protection nobody tests. The unchanged program must pass first. A run ends at its first failing test. Not part of `npm test`.
 """
+import argparse
 import concurrent.futures
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -22,7 +24,9 @@ MUTANTS = [
     ('failure at one destination hidden', 'code = code or error.code', 'code = error.code if name == names[-1] else OK'),
     ('one failure ends the run', "            results.append((name, None, error))\n", "            results.append((name, None, error))\n            break\n"),
     ('a signal ends one destination only', '        except Stopped:\n            raise\n        except Exception as e:\n            error = as_archive_error(e)\n            if op', '        except Exception as e:\n            error = as_archive_error(e)\n            if op'),
-    ('no time limit', '[], [], max(0, deadline - time.monotonic()))[0]', '[], [], 999)[0]'),
+    ('no time limit', '                if time.monotonic() >= deadline:\n                    raise ArchiveError(NO_ANSWER', '                if False:\n                    raise ArchiveError(NO_ANSWER'),
+    ('a dropped signal is forgotten by the operation', '                stop_if_asked()\n                if time.monotonic() > deadline:', '                if time.monotonic() > deadline:'),
+    ('a dropped signal is forgotten by the program', '            stop_if_asked()\n            if not select.select(', '            if not select.select('),
     ('hanging operation not recorded', 'if op and error.code == NO_ANSWER:', 'if False:'),
     ('a process left behind keeps the lock', '            if lock_fd is not None:\n                os.close(lock_fd)\n', ''),
     ('a hanging source silences the alarm', 'isolated(common, PROBE_SECONDS, PROBE_GRACE, lock_fd)', 'common()'),
@@ -153,19 +157,33 @@ MUTANTS = [
 
 
 def harness(path, script='harness.py'):
-    p = subprocess.run([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
-    return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', p.stdout, re.M)
+    """(exit code, failed tests). A mutant without a time limit hangs: that is caught too."""
+    p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        output = p.communicate(timeout=600)[0]
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
+        return 1, ['(hangs)']
+    return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', output, re.M)
 
 
 def main():
-    jobs = int(sys.argv[2]) if sys.argv[1:2] == ['--jobs'] else 4
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--part', default='1/1')
+    args = parser.parse_args()
+    part, parts = map(int, args.part.split('/'))
+    if not 1 <= part <= parts:
+        parser.error('--part K/N needs 1 <= K <= N')
+    mutants = MUTANTS[part - 1::parts]
     with open(TOOL, encoding='utf-8') as f:
         source = f.read()
     if harness(os.path.abspath(TOOL)) != (0, []):
         sys.exit('the unchanged program does not pass its harness')
     survived = 0
-    with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+    with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         def run(item):
             number, (_, old, new, *script) = item
             if source.count(old) != 1:
@@ -174,11 +192,11 @@ def main():
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(source.replace(old, new))
             return harness(path, *script)
-        for (name, *_), (code, tests) in zip(MUTANTS, pool.map(run, enumerate(MUTANTS))):
+        for (name, *_), (code, tests) in zip(mutants, pool.map(run, enumerate(mutants))):
             caught = code == 1 and tests
             survived += not caught
             print(f'{"caught  " if caught else "SURVIVED"} {name}: {", ".join(sorted(set(tests)))}', flush=True)
-    print(f'{len(MUTANTS) - survived} of {len(MUTANTS)} mutants caught')
+    print(f'{len(mutants) - survived} of {len(mutants)} mutants caught')
     return 1 if survived else 0
 
 

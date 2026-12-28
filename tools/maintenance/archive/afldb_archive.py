@@ -309,6 +309,7 @@ def read_back(dirfd, name):
     try:
         size = os.fstat(fd).st_size  # the end is found by size: O_DIRECT must not be asked to read at an unaligned offset
         while total < size and (n := os.readv(fd, [buffer])):
+            stop_if_asked()
             digest.update(memoryview(buffer)[:n])
             total += n
     finally:
@@ -345,6 +346,7 @@ def command(argv, what, code, timeout=3600, space=None, limit=STDOUT_KEPT, sink=
             for stream in (p.stdout, p.stderr):
                 ready.register(stream, selectors.EVENT_READ)
             while ready.get_map() or p.poll() is None:
+                stop_if_asked()
                 if time.monotonic() > deadline:
                     raise ArchiveError(LIMITED, f'{what}: not finished within {timeout} s')
                 if space:
@@ -490,7 +492,6 @@ class Probe:
         if os.path.exists(f'{node}/partition'):
             node = os.path.dirname(node)
         return {os.path.basename(node)}
-
 
     def space(self, path):
         """(size, used) in bytes of the filesystem at path. Size 0 = a filesystem in memory without a limit."""
@@ -873,6 +874,7 @@ def transfer(cfg, src, out, limit, key):
             yield chunk
 
     def store(chunk):
+        stop_if_asked()
         write_all(out, chunk)
         stored[0].update(chunk)
         stored[1] += len(chunk)
@@ -1343,7 +1345,7 @@ class Archive:
         if not self.intact(disk, receipt):
             raise ArchiveError(ARCHIVE_DAMAGED, f'{name}: the archived bytes differ from the receipt')
         encrypted = receipt['stored'] != name
-        space.room(receipt['source_bytes'] * 30 + (100 << 20))  # measured expansion is about 17 times; a new cluster has 60 MiB
+        space.room(receipt['source_bytes'] * 20 + (100 << 20))  # measured: about 17 times, so that status warns first; a new cluster: 60 MiB
         work = f'{cfg.work_dir}/restore-{self.tag}'
         os.mkdir(work, 0o700)
         started = time.monotonic()
@@ -1626,8 +1628,18 @@ class Stopped(ArchiveError):
     """A signal: ends the whole command, not only the destination in progress."""
 
 
+stopping = []  # the signals received
+
+
 def on_signal(number, _frame):
-    raise Stopped(INTERNAL, f'stopped by signal {number}')
+    stopping.append(number)
+    stop_if_asked()
+
+
+def stop_if_asked():
+    """Asked again wherever this program waits or works for long: Python drops an exception that a handler raises while it forks."""
+    if stopping:
+        raise Stopped(INTERNAL, f'stopped by signal {stopping[0]}')
 
 
 @contextlib.contextmanager
@@ -1722,8 +1734,11 @@ def isolated(action, seconds, grace, lock_fd=None):
     data, deadline = b'', time.monotonic() + seconds
     try:
         while True:
-            if not select.select([r], [], [], max(0, deadline - time.monotonic()))[0]:
-                raise ArchiveError(NO_ANSWER, f'not finished within {seconds} s: the device may not be answering')
+            stop_if_asked()
+            if not select.select([r], [], [], max(0, min(1, deadline - time.monotonic())))[0]:
+                if time.monotonic() >= deadline:
+                    raise ArchiveError(NO_ANSWER, f'not finished within {seconds} s: the device may not be answering')
+                continue
             chunk = os.read(r, CHUNK)
             if not chunk:
                 break
@@ -1824,6 +1839,7 @@ def main(argv=None, probe=None):
     args = parser.parse_args(argv)
     os.umask(0o077)
     code, lines = OK, []
+    stopping.clear()
     for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(number, on_signal)
     try:

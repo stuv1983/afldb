@@ -1509,6 +1509,7 @@ class Encryption(Case):
         time.sleep(2)
         self.settings.update(gpg_fingerprint=fpr, gpg_key_file=f'{self.keys}/expired-test.asc')
         self.refused()
+        self.assertIn('encryption failed', self.output)  # and not only the proof afterwards
 
 
 class Status(Case):
@@ -1784,6 +1785,23 @@ class Several(Case):
         self.go(0, 'run')
 
 
+    def test_signal_while_python_forks(self):
+        """[real] SIGTERM at the one moment when Python drops what a handler raises: the program ends all the same, and soon"""
+        with open(f'{self.tmp}/bin/pg_restore', 'w', encoding='ascii') as f:
+            f.write('#!/usr/bin/python3 -IS\nimport time\ntime.sleep(45)\n')
+        for hook in ('signal-lost-program', 'signal-lost-operation'):
+            with self.subTest(hook):
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(f'{self.tmp}/flag')
+                started = time.monotonic()
+                p = self.launch('run', hook=hook)
+                out, _ = p.communicate(timeout=100)
+                self.assertIn('Exception ignored', out, 'premise: it was dropped')
+                self.assertEqual(p.returncode, tool.INTERNAL, out)
+                self.assertIn('stopped by signal 15', out)
+                self.assertLess(time.monotonic() - started, 25)
+
+
 class Configuration(Case):
     def test_refusals(self):
         """[real] unknown, missing, relative and nonsensical settings"""
@@ -1866,6 +1884,14 @@ def launch(spec, argv):
         after(tool.os, 'rename', lambda src, dst: dst.endswith('.deleting'))
     elif hook == 'delete-after':
         after(tool.os, 'unlink', lambda path: str(path).endswith('.deleting'), before=True)
+    elif hook.startswith('signal-lost-'):
+        program = os.getpid()
+
+        def lose():
+            if (os.getpid() == program) == (hook == 'signal-lost-program') and not os.path.exists(spec['flag']):
+                open(spec['flag'], 'w', encoding='ascii').close()
+                os.kill(os.getpid(), signal.SIGTERM)
+        os.register_at_fork(after_in_parent=lose)
     return tool.main(argv, FakeProbe(spec))
 
 
@@ -1900,7 +1926,8 @@ def main():
                     yield {'name': '.'.join(t.id().split('.')[-2:]), 'title': t.shortDescription()}
         print(json.dumps(list(walk(suite))))
         return 0
-    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=2, resultclass=Recorder).run(suite)
+    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=2, resultclass=Recorder,
+                                     failfast='AFLDB_ARCHIVE_TOOL' in os.environ).run(suite)  # a mutant: one failing test is enough
     if mode == '--json':
         print(json.dumps(result.outcomes))
     return 0 if result.wasSuccessful() else 1

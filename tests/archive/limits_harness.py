@@ -10,6 +10,7 @@ same kinds of limit; that systemd sets them is NOT tested here. The dumps are sy
 """
 import os
 import random
+import shutil
 import subprocess
 import sys
 import threading
@@ -19,20 +20,21 @@ from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK, WORK_MIB, MEMORY = '/work', 400, 2 << 30
-ROWS = "SELECT repeat(md5(g::text), 28) FROM generate_series(1, 100000000) g"
+# In small steps: one large statement would only meet temp_file_limit, because generate_series spools to a temporary file.
+FILL = "LOOP INSERT INTO fill SELECT repeat(md5(g::text), 28) FROM generate_series(1, 20000) g; END LOOP;"
 ATTACKS = {  # name: (what the code in the dump does, a part of the message, seconds for the restore)
-    'table': (f'CREATE TABLE fill AS {ROWS};', '', 60),
-    'unlogged_table': (f'CREATE UNLOGGED TABLE fill AS {ROWS};', '', 60),
-    'temporary_table': (f'CREATE TEMPORARY TABLE fill AS {ROWS};', '', 60),
-    'indexes': ('CREATE TABLE fill AS SELECT g FROM generate_series(1, 500000) g; LOOP CREATE INDEX ON fill (g); END LOOP;', '', 60),
+    'table': ('CREATE TABLE public.fill (t text); ' + FILL.replace('fill', 'public.fill'), 'of the workspace were used', 60),
+    'unlogged_table': ('CREATE UNLOGGED TABLE public.fill (t text); ' + FILL.replace('fill', 'public.fill'), 'of the workspace were used', 60),
+    'temporary_table': ('CREATE TEMPORARY TABLE fill (t text); ' + FILL, 'of the workspace were used', 60),
+    'indexes': ('CREATE TABLE public.fill AS SELECT g FROM generate_series(1, 500000) g; LOOP CREATE INDEX ON public.fill (g); END LOOP;', 'of the workspace were used', 60),
     'large_objects': ("LOOP PERFORM lo_from_bytea(0, (SELECT string_agg(sha256(random()::text::bytea), '') FROM generate_series(1, 30000))); "
-                      'END LOOP;', '', 60),
-    'write_ahead_log': ("LOOP PERFORM pg_logical_emit_message(true, 'x', repeat('x', 50000000)); END LOOP;", '', 15),
+                      'END LOOP;', 'of the workspace were used', 60),
+    'write_ahead_log': ("LOOP PERFORM pg_logical_emit_message(true, 'x', repeat('x', 50000000)); END LOOP;", 'not finished within', 15),
     'sort_files': ('PERFORM count(*) FROM (SELECT md5(g::text) m FROM generate_series(1, 100000000) g ORDER BY m) x;', 'temp_file_limit', 60),
-    'server_log': ("LOOP RAISE LOG '%', repeat('x', 1000000); END LOOP;", '', 60),
+    'server_log': ("LOOP RAISE LOG '%', repeat('x', 1000000); END LOOP;", 'of the workspace were used', 60),
     'messages': ("LOOP RAISE NOTICE '%', repeat('x', 1000000); END LOOP;", 'not finished within', 15),
-    'memory': ('PERFORM array_agg(repeat(md5(g::text), 1000)) FROM generate_series(1, 100000000) g;', 'memory limit was reached', 60),
-    'many_tables': ("FOR i IN 1..10000000 LOOP EXECUTE format('CREATE TABLE fill%s (a int PRIMARY KEY, b text)', i); END LOOP;", '', 60),
+    'memory': ('PERFORM array_agg(repeat(md5(g::text), 1000)) FROM generate_series(1, 200000) g;', 'memory limit was reached', 60),
+    'many_tables': ("FOR i IN 1..10000000 LOOP EXECUTE format('CREATE TABLE public.fill%s (a int PRIMARY KEY, b text)', i); END LOOP;", 'out of shared memory', 60),
     'processor': ('LOOP END LOOP;', 'not finished within', 10),
 }
 
@@ -57,6 +59,7 @@ def inside(names):
             super().setUp()
             self.settings.update(work_dir=WORK, max_work_mib=WORK_MIB, max_memory_mib=MEMORY >> 20, memory_reserve_mib=512)
             self.spec.update(real=True, work=[])
+            self.addCleanup(lambda: [shutil.rmtree(f'{WORK}/{d}', ignore_errors=True) for d in os.listdir(WORK)])  # no knock-on failures
             self.assertEqual(os.listdir(WORK), [])
             self.before = processes()
 
@@ -86,8 +89,8 @@ def inside(names):
                 time.sleep(0.05)
             self.assertEqual(processes() - self.before, set(), 'a process outlived the restore check')
 
-        def attacked(self, name, watchdog=True):
-            attack, said, seconds = ATTACKS[name]
+        def attacked(self, name, watchdog=True, said=None):
+            attack, message, seconds = ATTACKS[name]
             good = self.hostile(attack)
             others, peak, stop = self.elsewhere(), [0], threading.Event()
 
@@ -105,7 +108,7 @@ def inside(names):
                 thread.join()
             error = self.state('attempt-restore-check')['error']
             print(f'  {name}: {time.monotonic() - started:.0f} s, workspace peak {peak[0] >> 20} MiB: {error[:110]}', file=sys.stderr)
-            self.assertIn(said, error)
+            self.assertIn(said or message, error)
             self.gone()
             self.assertLessEqual(peak[0], WORK_MIB << 20)
             for was, now in zip(others, self.elsewhere()):
@@ -114,7 +117,7 @@ def inside(names):
 
         def test_limit_without_the_watch(self):
             """[real] the program's own watching is taken out: the size of the workspace alone stops the restore"""
-            self.attacked('table', watchdog=False)
+            self.attacked('table', watchdog=False, said='No space left on device')
 
         def test_expansion(self):
             """[real] a dump of a few megabytes that is a gigabyte of SQL: not archived, nothing else harmed"""
@@ -149,13 +152,14 @@ def inside(names):
 
         def test_runaway_program(self):
             """[simulated] as if PostgreSQL had a hole: a program that ignores SIGTERM, leaves its group and fills what it can reach"""
-            script = 'trap "" TERM HUP; (setsid sh -c \'trap "" TERM HUP; while :; do head -c 1000000 /dev/zero >> fill; done\' >/dev/null 2>&1 &) ; true'
+            script = 'trap "" TERM HUP; (setsid sh -c \'trap "" TERM HUP; while :; do head -c 1000000 /dev/urandom >> fill; done\' >/dev/null 2>&1 &) ; true'
             good = self.hostile(f"IF $1 = 1 THEN EXECUTE format('COPY (SELECT 1) TO PROGRAM %L', $p${script}$p$); PERFORM pg_sleep(60); END IF;")
             others = self.elsewhere()
             self.checks = [c for c in self.checks if c['name'] != 'no_special_rights']
             self.write_checks()
             with mock.patch.object(tool, 'RESTORE_ROLE', 'LOGIN SUPERUSER'):
                 self.failed(tool.LIMITED)
+            self.assertIn('of the workspace were used', self.state('attempt-restore-check')['error'])  # premise: it ran
             self.gone()
             self.assertLessEqual(self.elsewhere()[1], others[1] + 2)
             self.untouched(good)
@@ -217,7 +221,13 @@ def inside(names):
 
 def main():
     if sys.argv[1:2] == ['--inside']:
-        return inside(sys.argv[2:])
+        child = os.fork()
+        if not child:
+            return inside(sys.argv[2:])
+        while True:  # the first process of the container collects ended orphans, as an init does
+            pid, status = os.wait()
+            if pid == child:
+                return os.waitstatus_to_exitcode(status)
     if len(sys.argv) < 2 or os.geteuid() == 0:
         sys.exit(__doc__)
     repo = os.path.realpath(f'{HERE}/../..')
@@ -225,10 +235,10 @@ def main():
     return subprocess.run([
         'docker', 'run', '--rm', '--pull=never', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
         '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-        '--memory', str(MEMORY), '--memory-swap', str(MEMORY), '--cpus', '2', '--pids-limit', '300', '--shm-size', '64m',
+        '--memory', str(MEMORY), '--memory-swap', str(MEMORY), '--cpus', '2', '--pids-limit', '300', '--shm-size', '1200m',  # the reserve is at least 1 GiB
         '--tmpfs', f'{WORK}:size={WORK_MIB}m,mode=1777', '--tmpfs', '/tmp:size=600m,mode=1777,exec', *read_only,
         '-v', f'{repo}/tests/archive:/repo/tests/archive:ro', '-v', f'{repo}/tools/maintenance/archive:/repo/tools/maintenance/archive:ro',
-        '-e', 'PYTHONDONTWRITEBYTECODE=1', '-e', 'PATH=/usr/bin:/bin', '--init', '--entrypoint', '/usr/bin/python3', sys.argv[1],
+        '-e', 'PYTHONDONTWRITEBYTECODE=1', '-e', 'PATH=/usr/bin:/bin', '--entrypoint', '/usr/bin/python3', sys.argv[1],
         '/repo/tests/archive/limits_harness.py', '--inside', *sys.argv[2:]], check=False).returncode
 
 
