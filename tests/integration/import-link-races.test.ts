@@ -177,12 +177,13 @@ describe('AFLDB-ISSUE-442: link decisions made while an awards, honours or recor
     const family = FAMILIES.find((f) => f.name === name)!;
     await runNow(family.run);
     const row = await undecided(family);
+    const player = await playerOutside(family.table);
     const { result, waited, status, output } = await races.whileWaitingFor(family.table, await lowest(family), family.run,
-      () => confirmUnlinked({ targetTable: family.table, targetId: row.id, adminUserId: adminId, note: NOTE }));
+      () => link(family.table, row.id, player));
     expect(waited, 'the import holds no later row while it waits for the first').toBe(false);
     expect(result).toEqual({ ok: true });
     expect(status, output).toBe(0);
-    expect((await rowOf(family.table, row.id)).player, 'a confirmed-unlinked row must not be linked').toBeNull();
+    expect(await rowOf(family.table, row.id)).toEqual({ id: row.id, player, status: 'resolved' });
     expect(await decisions()).toHaveLength(1);
   }, 900_000);
 
