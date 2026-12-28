@@ -24,9 +24,16 @@ If the page is empty after a failed night, the cause was not a new player, or th
 
 ## If you made a mistake
 
-Open the player's row and choose **Revoke this link**. This works only until a settle has used the link. After that the
-page refuses, and the correction is the attended identity correction (AFLDB-ISSUE-238). A player registered by mistake
-is not removed by a revoke.
+Open the player's row and choose **Revoke this link**. This works only until a settle has used the link, so in practice
+until the next 05:00 run. After that the page refuses. Check the links you made on the same day.
+
+After a settle has used the link there is one other tool, the attended identity correction (AFLDB-ISSUE-238). It works
+**only when both players came from AFL Tables**. It refuses when either of them was added in AFLDB, and that includes
+every player "Registered from" a draft selection and every player added in the Data Editor. For those players there is
+no tested way back today. Do not try to repair the rows by hand; keep the note, the provider id and the match, and report it.
+
+A player registered by mistake is not removed by a revoke. The draft selection stays linked to that player, which is
+normally right: the player is the drafted person, who has not played yet.
 
 ## When a player is offered for confirmation with others
 
