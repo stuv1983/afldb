@@ -544,6 +544,22 @@ Measured, concurrency 20 for 20 s against the full dataset:
 
 Worker count is **not** one per core: each worker holds its own PostgreSQL pool, and 24 × 10 would exhaust `max_connections` (100).
 
+### Stopping and restarting (AFLDB-ISSUE-446)
+
+- On SIGTERM or SIGINT the primary forks nothing more, passes the signal on, and exits 0 as soon as its last worker has. A
+  worker finishes the requests it has, answers with `Connection: close` and exits 143 (130 on SIGINT). One still busy after
+  5 s is killed. A second signal changes nothing. `Restart=always` applies as before.
+- While serving, a worker that ends for any reason is replaced after a back-off (1 s, 2 s, 4 s, up to 30 s) under the same
+  ordinal. More than 10 in 60 s end the primary with status 1, and systemd's start limit takes over.
+- **The first restart that installs this supervisor is still stopped by the one before it**: the old release answers again
+  for about 3.5 s, about 1 s after the signal. The same holds for a restart that leaves a release without the change
+  (after a rollback past it). Neither runs beside the new release.
+- Measured on an isolated copy (4 workers): SIGTERM to the primary, the DEV route, about 5.7 s without an answer, 5 s of
+  it `RestartSec=5`; `systemctl restart` about 0.6 s. Before: 10.6 s and 5.5 s, with the old release answering in the middle.
+- Caddy answers 502 while the port is closed. If its 30 s health check falls into that time it answers 503 until the next
+  check, so the site can be away for up to about 35 s although the service is back. Check the service on loopback before
+  you judge a restart by the public address.
+
 ### Sizing the connection budget
 
 Every worker holds **two** pools, not one, so the service's peak is `AFLDB_WORKERS × (AFLDB_POOL_MAX + 3)` — the `+3` being the separate auth pool in [`src/db/authClient.ts`](../src/db/authClient.ts). Miss the auth pool and the arithmetic understates the real figure by a third.
@@ -1620,9 +1636,9 @@ DEV needs no Caddy step. Its live `/etc/caddy/Caddyfile` (sha256
 the route already reaches the application: no install, no reload. Do **not**
 install the repository `deploy/Caddyfile` on DEV for this route; it also
 carries the ISSUE-357 path-shape layer and the ISSUE-362 log filter, which
-DEV does not run. So DEV's access log holds query strings and link tokens; a
-logging-only patch is prepared, not installed (AFLDB-ISSUE-430,
-`docs/v2/evidence/cycle-20261226/430/CADDY-PACKET.md`). For the route, see
+DEV does not run. A patch that brings DEV the log rules and the
+`Referrer-Policy` rule only is prepared, not installed (AFLDB-ISSUE-430,
+`docs/v2/evidence/cycle-20261228/430/PACKET-DEV.md`). For the route, see
 `docs/v2/evidence/cycle-20261223/411/DEV-CADDY-STEP.md`.
 
 Production:
