@@ -4,7 +4,7 @@
     limits_harness.py IMAGE [test ...]      IMAGE: any local Linux image with a merged /usr; it is never pulled or changed
 
 Runs one disposable container (--rm, no network, no capabilities, this account, read-only root, this host's /usr and this checkout
-read-only). All that can be written there is in memory and small, so that no case can reach a disk even if every protection of the
+read-only; no health check, because the image's own adds six processes for a moment). All that can be written there is in memory and small, so that no case can reach a disk even if every protection of the
 program failed: 400 MiB for the workspace, 2 GiB of memory in all, two processors, 300 processes. The units ask systemd for the
 same kinds of limit; that systemd sets them is NOT tested here. The dumps are synthetic. Not part of `npm test`.
 """
@@ -147,6 +147,34 @@ def inside(names):
             self.assertIn('this dump is bad', self.state('attempt-restore-check')['error'])
             self.assertGreater(os.path.getsize(f'{WORK}/other'), 200 << 20)  # premise
 
+        def test_too_few_processes(self):
+            """[real] other programs have used up the process limit, except for a few: a limit or a success, never a bad dump"""
+            name = self.source(f'{TODAY}-022500', pg_harness.DUMP)
+            hold = 'import sys, threading\nfor _ in range(int(sys.argv[1])): threading.Thread(target=sys.stdin.read, daemon=True).start()\nprint("ready", flush=True)\nsys.stdin.read()'
+            codes = {'run': {}, 'restore-check': {}}
+            for room in (*range(1, 16), 40):
+                for operation, seen in codes.items():
+                    before = None  # ended processes of the case before still count until they are collected
+                    while before != (before := number('pids.current')):
+                        time.sleep(0.5)
+                    more = number('pids.max') - before - room - 1
+                    with subprocess.Popen(['/usr/bin/python3', '-c', hold, str(more)], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as other:
+                        self.assertEqual(other.stdout.readline(), b'ready\n')
+                        self.assertEqual(number('pids.max') - number('pids.current'), room)  # premise
+                        with open(f'{self.tmp}/output', 'w', encoding='utf-8') as out, harness.contextlib.redirect_stdout(out), \
+                                harness.contextlib.redirect_stderr(out), mock.patch.object(tool, 'START_SECONDS', 10):
+                            seen[room] = tool.main(['--config', self.config(), operation], harness.FakeProbe(self.spec))
+                    if seen[room] not in (0, tool.LIMITED):
+                        print(open(f'{self.tmp}/output', encoding='utf-8').read(), file=sys.stderr)
+                    if operation == 'run' and name not in self.names('dumps'):  # for the restore
+                        self.go(0, 'run')
+                    self.gone()
+            print(f'  exit codes by room: {codes}', file=sys.stderr)
+            self.assertLessEqual({c for seen in codes.values() for c in seen.values()}, {0, tool.LIMITED})
+            self.assertEqual({seen[40] for seen in codes.values()}, {0})
+            for seen in codes.values():
+                self.assertIn(tool.LIMITED, seen.values())
+
         def test_expansion(self):
             """[real] a dump of a few megabytes that is a gigabyte of SQL: not archived, nothing else harmed"""
             good = self.source('20270119-022500', pg_harness.DUMP)
@@ -266,7 +294,7 @@ def main():
     repo = os.path.realpath(f'{HERE}/../..')
     read_only = [x for p in ('/usr', '/etc/ld.so.cache', '/etc/passwd', '/etc/group') for x in ('-v', f'{p}:{p}:ro')]
     return subprocess.run([
-        'docker', 'run', '--rm', '--pull=never', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
+        'docker', 'run', '--rm', '--pull=never', '--no-healthcheck', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
         '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
         '--memory', str(MEMORY), '--memory-swap', str(MEMORY), '--cpus', '2', '--pids-limit', '300', '--shm-size', '1200m',  # the reserve is at least 1 GiB
         '--tmpfs', f'{WORK}:size={WORK_MIB}m,nr_inodes={FILES},mode=1777', '--tmpfs', '/tmp:size=600m,mode=1777,exec', *read_only,

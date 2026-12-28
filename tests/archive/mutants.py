@@ -15,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 
+from harness import end_left_behind
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, '../../tools/maintenance/archive/afldb_archive.py')
 MUTANTS = [
@@ -113,10 +115,26 @@ MUTANTS = [
     ('restore started without free memory', '        if self.probe.available() < self.memory +', '        if False and self.probe.available() < self.memory +'),
     ('lack of memory reported as a bad dump', '        if self.probe.out_of_memory() > self.ended:', '        if False:'),
     ('limit reported as a bad dump', 'raise ArchiveError(LIMITED if cause else code,', 'raise ArchiveError(code,'),
+    ('refusals before the start counted', 'out_of_processes() > self.refused:', 'out_of_processes() > 0:'),
+    ('refused processes not noticed', '        if self.probe.out_of_processes() > self.refused:', '        if False:'),
+    ('lack of processes reported as a bad dump', 'LIMITED if short else code', 'code'),
+    ('lack of processes reported as an internal error', '**dict.fromkeys(SHORTAGE, LIMITED), ', ''),
+    ('lack of processes in a message overlooked', 'Resource temporarily unavailable|Cannot allocate memory', 'x{99}'),
+    ('slow start reported as a bad dump', "ArchiveError(LIMITED, f'the temporary PostgreSQL did not start within", "ArchiveError(RESTORE_FAILED, f'the temporary PostgreSQL did not start within", 'pg_harness.py'),
+    ('start failed without a reason: a bad dump', "limit = space.cause('') or not why", "limit = space.cause('')", 'pg_harness.py'),
+    ('every failed start is a limit', "limit = space.cause('') or not why", 'limit = True', 'pg_harness.py'),
+    ('server log not read', '        if not self.server_log:', '        if True:', 'pg_harness.py'),
+    ('any line of the server log believed', "r'^\\S+ \\S+ \\S+ \\[\\d+\\] ((?:FATAL|PANIC): .*)'", "r'((?:FATAL|PANIC): .*)'", 'pg_harness.py'),
+    ('part of a line of the server log believed', '                f.readline(LOG_READ)', '                pass'),
+    ('crashed server starts again', "'restart_after_crash': 'off'", "'restart_after_crash': 'on'", 'pg_harness.py'),
     ('one excessive dump stops the others', 'if e.code not in (SOURCE_INVALID, LIMITED):', 'if e.code != SOURCE_INVALID:'),
     ('memory dumps written', '            resource.setrlimit(resource.RLIMIT_CORE, (core, core))\n', ''),
     ('children outlive an operation', '            end_descendants(os.getpid())\n            write_all(w,', '            write_all(w,'),
     ('children get out from under it', '            kernel(libc.prctl, 36, 1, 0, 0, 0)', '            pass'),
+    ('children outlive an operation killed at a stop', '        end_orphans({*known, pid})\n        raise\n', '        raise\n', 'pg_harness.py'),
+    ('ended orphans not reported', '    elif found:\n', '    elif False:\n', 'pg_harness.py'),
+    ('orphans that do not end not reported', '    if left:\n', '    if False:\n'),
+    ('children outlive a killed operation', '        found |= left\n        for pid in left:', '        found |= left\n        for pid in ():', 'pg_harness.py'),
     ('children outlive a stopped operation', '            end_descendants(pid, 5)\n', ''),
     ('PostgreSQL outlives the program', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: end with this program\n', '', 'pg_harness.py'),
     ('anything removed from the workspace', "if not re.fullmatch(r'restore-\\d{8}T\\d{6}Z-\\d+|gpg-\\w{8}', d) or", 'if'),
@@ -128,14 +146,19 @@ MUTANTS = [
     ('empty table accepted', 'if n and not rows.get(t)]', 'if False]'),
     ('missing table accepted', 'if n and not rows.get(t)]', 'if n and rows.get(t) == 0]'),
     ('empty table accepted, real restore', 'if n and not rows.get(t)]', 'if False]', 'pg_harness.py'),
-    ('loss in a single table accepted', 'if rows.get(t) and less(rows[t], n, self.cfg.max_drop_percent)]', 'if False]'),
+    ('loss in a single table accepted', 'if 0 < rows.get(t, 0) < n]', 'if False]'),
+    ('small losses not shown when accepting', "differences = [*less, *(f'{text} (within the limit)' for text in slightly)]", 'differences = less'),
+    ('differences accepted unseen', '            for text in differences:\n', '            for text in []:\n'),
+    ('accepted differences not recorded', "bounded(differences) if accepted else []", '[]'),
+    ('nothing to accept, yet a new measure', 'accepted = accept and bool(less)', 'accepted = accept'),
+    ('record grows with the accepted differences', '        if left < 0:\n', '        if False:\n'),
     ('row counts not recorded', "'checks': values, 'rows': rows,", "'checks': values,"),
     ('accepted change forgotten for tables', 'most, had = {}, {}\n            for', 'most = {}\n            for'),
     ('newer proofs counted as earlier', '.items() if n < name):', '.items()):'),
     ('any row count believed', 'type(v) is int and 0 <= v < 1 << 60', 'True'),
     ('record grows with the names', 'if len(json.dumps(rows, indent=1)) > ROWS_KEPT:', 'if False:'),
     ('all lost tables in the message', '"; ".join(less[:12])', '"; ".join(less)'),
-    ('smaller dump accepted', '        if less:\n', '        if False:\n'),
+    ('smaller dump accepted', '        if less and not accept:\n', '        if False:\n'),
     ('many small steps accepted', 'seen[key] = max(value, seen.get(key, 0))', 'seen[key] = value'),
     ('accepted change forgotten', "if r.get('change_accepted'):", 'if False:'),
     ('change accepted without a name', "if args.op == 'restore-check' and args.accept_change and not args.name:", 'if False:'),
@@ -180,14 +203,17 @@ MUTANTS = [
 
 def harness(path, script='harness.py'):
     """(exit code, failed tests). A mutant without a time limit hangs: that is caught too."""
-    p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
-                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-    try:
-        output = p.communicate(timeout=600)[0]
-    except subprocess.TimeoutExpired:
-        os.killpg(p.pid, signal.SIGKILL)
-        p.communicate()
-        return 1, ['(hangs)']
+    with tempfile.TemporaryDirectory(prefix='am-', ignore_cleanup_errors=True) as tmp:  # short: a socket path has a limit
+        p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path, 'TMPDIR': tmp}, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            output = p.communicate(timeout=600)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.communicate()
+            return 1, ['(hangs)']
+        finally:
+            end_left_behind(tmp)
     return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', output, re.M)
 
 

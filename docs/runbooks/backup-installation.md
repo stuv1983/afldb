@@ -68,7 +68,7 @@ On **both** computers, in the checkout that will be installed:
 ```bash
 # READ-ONLY. "right commit", then "included" three times (the first is the comparison of every table). Anything less: stop
 [ "$(git rev-parse HEAD)" = '<full commit of wording A>' ] && [ -z "$(git status --porcelain)" ] && echo right commit
-for c in f319610a <commit of the transfer step> <commit of the five findings>; do git merge-base --is-ancestor "$c" HEAD && echo included; done
+for c in f319610a <commit of the transfer step> 2ddeb9a7; do git merge-base --is-ancestor "$c" HEAD && echo included; done
 ```
 
 On streamanator also, because the checkout says nothing about the copy that runs:
@@ -127,7 +127,7 @@ rm -f test.asc archive-SECRET-key.asc
 |---|---|---|---|---|
 | 4 | Accounts, program, configuration, mail, units: [S 4] up to `systemd-analyze` | OWNER, SUDO | `systemd-analyze` is silent about these units; `sha256sum` of the installed files equals the commit | the rollback block of section 5, because the taker's units came along; then [S 10], commands; then its last block, because no backup exists yet |
 | 5 | Prepare both destinations: [S 4], `init` | OWNER, SUDO | two times exit 0 | as 4 |
-| 6 | First copies and all tests: [S 5] down to and with the wrong-device test. **From here the recovery key must not be lost** | OWNER, SUDO | the test mail arrived; run, verify and restore-check `ok` on both; the wrong devices were refused (12) and UNCHANGED | the rollback block of section 5, then [S 10]; the copies may stay |
+| 6 | First copies and all tests: [S 5] down to and with the wrong-device test. **From here the recovery key must not be lost** | OWNER, SUDO | the test mail arrived; run, verify and restore-check `ok` on both; the sandbox test showed only `lo:`, and mode `0` for every path that must be hidden; the wrong devices were refused (12) and UNCHANGED | the rollback block of section 5, then [S 10]; the copies may stay |
 | 7 | **Production's administration key is replaced: below.** Then **open one whole dump of each destination with the REAL recovery key**, the first destination with the first emergency copy, the second with the second; compare with production's checksum, read as in [W 6], step 1, restore one: [S 7], but with the keyring of step 3 and the restore below. Only this finds a wrong key that was installed together with its own fingerprint: every program check passes with it | OWNER, SUDO | the old key's fingerprint is absent from production's list; both dumps opened to the end, checksums equal, plausible row counts; `decrypt-record` accepted at both. Otherwise steps 3 to 6 again: the copies made so far are worthless | as 6. The replaced key stays replaced |
 | 8 | Start the five timers: [S 5]; compare the snapshot | OWNER, SUDO, then AUTO | five timers listed; UNCHANGED, or every difference explained | `systemctl disable --now` of [S 10] |
 

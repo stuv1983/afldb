@@ -57,14 +57,15 @@ is deleted on the day row N passes, at the latest on day D + 3, or on the day th
 **Open items that must be closed before installation** (preconditions in the runbook, step 0):
 
 - bound the transfer step: the owner's decision (section 10, no. 7). Merged is not enough: the nightly pull runs from a copy of its own on streamanator, so the change must also be **installed there** (runbook, "Before step 0");
-- the five low findings of the last review of the archive tool: corrected, reviewed and merged. The record is `issues.md`, AFLDB-ISSUE-352. They are:
-  1. some shortages of the machine itself (processes, a very slow start) are reported as a bad backup instead of code 51; never as a pass;
-  2. one row deleted on purpose in a table of under 50 rows gives code 52 until you accept it, and the runbook does not name this case;
-  3. the command that accepts a change does not print or store the whole list of what it accepts;
-  4. the server's runbook does not say that a sandbox that is too weak would not be noticed, and has no attended check for it;
-  5. a test program that is killed by force leaves its database and its folder in memory behind (tests only).
+- the five low findings of the second review of the archive tool: **corrected, program at commit `2ddeb9a7`.** A third review found all five closed and asked for small corrections in the tests and in one
+  sentence of the evidence; they are made, the first in that commit, and are looked at once more. Before the installation all of it must be merged, and `issues.md`, AFLDB-ISSUE-352, must say so. The findings were:
+  1. some shortages of the machine itself (processes, a very slow start) were reported as a bad backup instead of code 51; never as a pass;
+  2. one row deleted on purpose in a table of under 50 rows gives code 52 until you accept it, and the runbook did not name this case (it still gives 52; now it is named);
+  3. the command that accepts a change did not print or store the whole list of what it accepts;
+  4. the server's runbook did not say that a sandbox that is too weak would not be noticed, and had no attended check for it;
+  5. a test program that is killed by force left its database and its folder in memory behind (tests only; the folder still stays, as `docs/testing.md` says).
 
-The limits of the server's check and the comparison of every table were reviewed in two rounds and merged on 29 December 2026. **Nothing of it has run as root under systemd yet;** the attended first run does that (runbook, step 6).
+The limits of the server's check and the comparison of every table were reviewed in two rounds and merged on 29 December 2026; the corrections of the five findings were reviewed in a third round. **Nothing of it has run as root under systemd yet;** the attended first run does that (runbook, step 6).
 
 ## 2. Remaining risks
 
@@ -167,7 +168,7 @@ git show <that commit>:docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md 
 | 1 | Wording A, and a day for it? | yes, two attended sittings: server, then workstation | until then every copy outside production is in the care of one computer |
 | 2 | Check every 3 days, alarm after 7? (two numbers in the configuration) | yes. Daily is allowed and changes 5 days into about 3 | none before the installation |
 | 3 | A wall for the fetch account (`ChrootDirectory`), a change to the server's login service? | only if the check of what it can read finds something that cannot be closed | none |
-| 4 | A dump in which any table that had rows is empty or missing, or lost more than 2 % of them (any row, below 50 rows), or with 20 % fewer bytes, needs one attended command before it counts. Also after a change you made on purpose; the command accepts everything in that dump. Right? | yes | none |
+| 4 | A dump in which any table that had rows is empty or missing, or lost more than 2 % of them (any row, below 50 rows), or with 20 % fewer bytes, needs one attended command before it counts. Also after a change you made on purpose; the command accepts everything in that dump; it prints the list and keeps it. Right? | yes | none |
 | 5 | Later: let **production** sign each dump's checksum and encrypt it itself? The workstation could then check every file alone and daily, without the recovery key, and streamanator could only withhold files: risk 4 becomes about 4 days without any routine, and risks 7 and 8 nearly vanish | prepare after Phases 0 to 4; it changes production's backup and is not part of this decision | risk 4 depends on the owner's routine |
 | 6 | Replace production's administration key and take it from streamanator, after checking what uses it? (asked on 27 December already) | yes, before anything else here; it costs nothing | no figure for a takeover holds |
 | 7 | Bound the transfer step? The change is prepared; it touches the existing backup process. **"Yes" also approves replacing the running copy on streamanator,** with you present, after the change is reviewed and merged; the old copy is kept (runbook, "Before step 0"). Wording A does not contain this approval | yes, before the installation | the installation waits |

@@ -6,6 +6,7 @@
 Makes a small synthetic database with the application's table names in a throwaway cluster (unix socket only), dumps it with
 pg_dump, archives the dump and restores it with the tool. The destination is in /dev/shm, as in harness.py. Not part of `npm test`.
 """
+import ctypes
 import json
 import os
 import shutil
@@ -46,6 +47,11 @@ MINIMUM = {'players': 200, 'matches': 300, 'player_match_stats': 20000, 'disposa
            'careers_equal_to_match_rows': 200}
 
 
+def end_with_parent():
+    """For preexec_fn: also after SIGKILL of the harness no PostgreSQL is left. PR_SET_PDEATHSIG, SIGQUIT: at once."""
+    ctypes.CDLL(None).prctl(1, int(signal.SIGQUIT), 0, 0, 0)
+
+
 def setUpModule():
     global BASE, SOCK, SERVER, DUMP
     BASE, SOCK = tempfile.mkdtemp(prefix='afldb-pg-harness-'), tempfile.mkdtemp(prefix='afldb-ph-')
@@ -54,7 +60,7 @@ def setUpModule():
     with open(f'{BASE}/log', 'wb') as log:
         SERVER = subprocess.Popen([f'{BIN}/postgres', '-D', f'{BASE}/data', '-k', SOCK, '-c', 'listen_addresses=', '-c', 'fsync=off', '-c', 'autovacuum=off',
                                    '-c', 'max_wal_size=64MB', '-c', 'min_wal_size=32MB'],
-                                  env=ENV, stdout=log, stderr=log)
+                                  env=ENV, stdout=log, stderr=log, preexec_fn=end_with_parent)
     while subprocess.run([f'{BIN}/pg_isready', '-q', '-h', SOCK], env=ENV, check=False).returncode:
         time.sleep(0.2)
     DUMP = make_dump('good', SCHEMA)
@@ -63,8 +69,10 @@ def setUpModule():
 def tearDownModule():
     SERVER.send_signal(signal.SIGINT)
     SERVER.wait(60)
+    left = harness.end_left_behind(BASE)
     shutil.rmtree(BASE)
     shutil.rmtree(SOCK)
+    assert not left, f'processes were left behind: {left}'
 
 
 def make_dump(name, sql):
@@ -259,6 +267,84 @@ class Restore(harness.Case):
         self.assertEqual([p for p in programs if os.path.exists(f'{tried}{p}')], [])
         self.assertTrue(os.path.exists(f'{tried}pg_isready'), 'premise: the wrappers were used')  # reads no dump, not confined
 
+    def wrapped(self, **scripts):
+        """The programs of PostgreSQL, with these lines of shell before some of them."""
+        folder = f'{self.tmp}/wrapped'
+        os.makedirs(folder, exist_ok=True)
+        for name in ('initdb', 'postgres', 'pg_restore', 'psql', 'pg_isready'):
+            with open(f'{folder}/{name}', 'w', encoding='ascii') as f:
+                f.write(f'#!/bin/sh\n{scripts.get(name, "")}\nexec {BIN}/{name} "$@"\n')
+            os.chmod(f'{folder}/{name}', 0o755)
+        self.settings['pg_bindir'] = folder
+
+    def test_server_does_not_start(self):
+        """[simulated] the temporary PostgreSQL is too slow, ends without a reason or for lack of something: a limit; with another reason: 50"""
+        self.source(f'{TODAY}-022500', DUMP)
+        self.go(0, 'run')
+        line = 'echo "2027-01-20 00:00:00.000 UTC [7] %s" >&2; exit 1'
+        for script, code, said in (
+                ('sleep 600', tool.LIMITED, 'did not start within 2 s'), ('exit 1', tool.LIMITED, 'no reason given'),
+                (line % 'FATAL:  could not create semaphores: No space left on device', tool.LIMITED, 'semaphores'),
+                (line % 'PANIC:  could not fork: Resource temporarily unavailable', tool.LIMITED, 'could not fork'),
+                (line % 'FATAL:  invalid value for a parameter', tool.RESTORE_FAILED, 'FATAL:  invalid value')):
+            self.wrapped(postgres=f'case "$*" in *--single*) ;; *) {script};; esac')
+            with self.subTest(script), mock.patch.object(tool, 'START_SECONDS', 2):
+                self.failed(code)
+                self.assertIn(said, self.state('attempt-restore-check')['error'])
+
+    def test_reason_only_in_the_server_log(self):
+        """[simulated] the client only sees that the connection was lost; the server had no room for a file: a limit"""
+        self.source(f'{TODAY}-022500', DUMP)
+        self.go(0, 'run')
+        lost = 'echo "error: server closed the connection unexpectedly" >&2; exit 1'
+        self.wrapped(pg_restore=f'case "$*" in *exit-on-error*) {lost};; esac', postgres='case "$*" in *--single*) ;; *) '
+                     'echo "2027-01-20 00:00:00.000 UTC [7] PANIC:  could not write to file: No space left on device" >&2;; esac')
+        self.failed(tool.LIMITED)
+        self.wrapped(pg_restore=f'case "$*" in *exit-on-error*) {lost};; esac')
+        self.failed(tool.RESTORE_FAILED)
+
+    def test_dump_writes_to_the_server_log(self):
+        """[real] a bad dump has a line logged that looks like a lack of space: still a bad dump"""
+        fake = "2027-01-20 00:00:00.000 UTC [7] PANIC:  No space left on device"
+        good = self.hostile(f"RAISE LOG E'x\\n{fake}'; RAISE EXCEPTION 'this dump is bad';")
+        real = tool.Workspace.server_ended
+
+        def server_ended(space):  # in a process of its own, hence the file
+            shutil.copy(space.server_log, f'{self.tmp}/seen')
+            return real(space)
+        with mock.patch.object(tool.Workspace, 'server_ended', server_ended):
+            self.failed()
+        with open(f'{self.tmp}/seen', encoding='utf-8') as f:
+            self.assertIn(fake, f.read())  # premise
+        self.untouched(good)
+
+    def test_crash_ends_the_server(self):
+        """[real] a process of the temporary PostgreSQL is killed: the server does not start again, which would give space back first"""
+        self.hostile('PERFORM pg_sleep(600);')
+        real = tool.command
+
+        def command(argv, what, *args, **kwargs):
+            if what != 'pg_restore':
+                return real(argv, what, *args, **kwargs)
+            work = kwargs['cwd']
+            with open(f'{work}/data/postmaster.pid', encoding='ascii') as f:
+                server = int(f.readline())
+            children = subprocess.run(['pgrep', '-P', str(server)], capture_output=True, text=True, check=True).stdout.split()
+            os.kill(int(children[0]), signal.SIGKILL)
+            state, deadline = '', time.monotonic() + 20
+            while state != 'Z' and time.monotonic() < deadline:
+                time.sleep(0.05)
+                with open(f'/proc/{server}/stat', encoding='ascii') as f:
+                    state = f.read().split()[2]
+            with open(f'{self.tmp}/seen', 'w', encoding='ascii') as f:  # this is a process of its own
+                f.write(state)
+            self.assertEqual(state, 'Z', 'the server went on')  # not another ten minutes
+            return real(argv, what, *args, **kwargs)
+        with mock.patch.object(tool, 'command', command):
+            self.go(tool.RESTORE_FAILED, 'restore-check')
+        with open(f'{self.tmp}/seen', encoding='ascii') as f:
+            self.assertEqual(f.read(), 'Z', 'the server went on')
+
     def test_incomplete_dump_with_matching_checksum(self):
         """[real] the end of the dump is missing; its table of contents still lists, and the checksum matches"""
         good = self.source('20270119-022500', DUMP)
@@ -302,6 +388,36 @@ class Restore(harness.Case):
         self.assertEqual(len(os.listdir(self.settings['work_dir'])), 1)
         self.assertIn('removed the workspace', self.go(0, 'restore-check'))
         self.assertEqual(os.listdir(self.settings['work_dir']), [])
+
+    def test_operation_killed_while_a_dump_computes(self):
+        """[real] SIGKILL of the process that does the restore, as for lack of memory: the program ends the PostgreSQL process that computes on"""
+        self.assertIn('ended without a result', self.operation_killed())
+
+    def test_operation_killed_and_program_stopped(self):
+        """[real] the same, and the program itself is told to stop at that moment: it ends the PostgreSQL process first"""
+        self.assertIn('stopped by signal 15', self.operation_killed(stop=True))
+
+    def operation_killed(self, stop=False):
+        self.hostile('LOOP END LOOP;')
+        p = self.launch('restore-check')
+        busy, deadline = [], time.monotonic() + 60
+        while not busy:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.05)
+            busy = [pid for pid, text in harness.left_behind(self.settings['work_dir'], 0).items() if 'archive_check restored' in text and 'COPY' in text]
+        operation = subprocess.run(['pgrep', '-P', str(p.pid)], capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(len(operation), 1)
+        if stop:  # so that it meets both at once
+            p.send_signal(signal.SIGSTOP)
+        os.kill(int(operation[0]), signal.SIGKILL)
+        if stop:
+            p.terminate()
+            p.send_signal(signal.SIGCONT)
+        out, _ = p.communicate(timeout=60)
+        self.assertEqual(p.returncode, tool.INTERNAL, out)
+        self.assertFalse(os.path.exists(f'/proc/{busy[0]}/cwd'), 'it still computes')
+        self.assertRegex(out, r'ended \d+ process\(es\) that the operation left behind')
+        return out
 
     def test_earlier_server_still_runs(self):
         """[simulated] a process that still uses an old workspace is neither adopted nor ended, and its files stay"""

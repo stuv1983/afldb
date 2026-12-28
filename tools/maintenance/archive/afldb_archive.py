@@ -118,6 +118,9 @@ GIB = 1 << 30
 OPERATION_SECONDS, OPERATION_GRACE = 2 * 3600, 75  # stopping the PostgreSQL of a restore check takes up to 60
 PROBE_SECONDS, PROBE_GRACE = 60, 5                 # status
 ROWS_KEPT = 512 << 10                              # the row counts of all tables in a record, which is read up to 1 MiB
+DIFFERENCES_KEPT = 256 << 10                       # an accepted list of differences, in the same record
+LOG_READ = 64 << 10                                # the end of the log of the temporary PostgreSQL
+START_SECONDS = 60                                 # for the start of the temporary PostgreSQL, before any of the dump is in it
 STDERR_KEPT, STDOUT_KEPT = 64 << 10, 64 << 20      # what is kept of the output of a child process
 WORK_FULL = 0.9                                    # a restore is stopped when this much of the workspace is used
 WORK_GONE = 0.99                                   # a failure with more than this in use is put down to the full workspace
@@ -324,6 +327,9 @@ def clean_env(**extra):
     return {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', **extra}
 
 
+SHORTAGE = (errno.EAGAIN, errno.ENOMEM)
+
+
 def plain(text):
     """Text that a dump may have had a hand in, fit for a log line, a record or a mail."""
     return re.sub(r'[^ -~]', '?', text)[:300]
@@ -339,7 +345,8 @@ def command(argv, what, code, timeout=3600, space=None, limit=STDOUT_KEPT, sink=
         p = subprocess.Popen(argv, env=clean_env(), stdin=subprocess.PIPE if data else stdin, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, **kwargs)
     except (OSError, subprocess.SubprocessError) as e:
-        raise ArchiveError(code, f'{what}: {e}') from None
+        short = getattr(e, 'errno', None) in SHORTAGE  # of processes or memory: says nothing about the dump
+        raise ArchiveError(LIMITED if short else code, f'{what}: {e}') from None
     try:
         with selectors.DefaultSelector() as ready:
             if data:  # a few lines, less than a pipe holds
@@ -518,9 +525,16 @@ class Probe:
 
     def out_of_memory(self):
         """How many processes of this control group the kernel has ended because its memory limit was reached."""
+        return self._event('memory.events', 'oom_kill ')
+
+    def out_of_processes(self):
+        """How often the kernel has refused this control group a new process because its limit was reached."""
+        return self._event('pids.events', 'max ')
+
+    def _event(self, file, key):
         for group in self._groups()[:1]:
-            with contextlib.suppress(FileNotFoundError), open(f'{group}/memory.events', encoding='ascii') as f:
-                return sum(int(line.split()[1]) for line in f if line.startswith('oom_kill '))
+            with contextlib.suppress(FileNotFoundError), open(f'{group}/{file}', encoding='ascii') as f:
+                return sum(int(line.split()[1]) for line in f if line.startswith(key))
         return 0
 
     def available(self):
@@ -560,7 +574,7 @@ class Workspace:
                 or processes > cfg.max_processes:
             raise ArchiveError(CONFIG, 'this process needs a control group with a memory limit of at most max_memory_mib, no swap and at '
                                f'most max_processes processes; it has {memory}, {swap}, {processes}')
-        self.memory, self.ended = memory, probe.out_of_memory()
+        self.memory, self.ended, self.refused, self.server_log = memory, probe.out_of_memory(), probe.out_of_processes(), None
         self.begin()
 
     def begin(self):
@@ -589,12 +603,28 @@ class Workspace:
         """
         if self.probe.out_of_memory() > self.ended:
             return 'the memory limit was reached'
-        said = re.search(r'No space left on device|wrote only \d+ of \d+ bytes|Check free disk space|exceeds temp_file_limit|out of (shared )?memory', text)
+        if self.probe.out_of_processes() > self.refused:  # initdb, for one, then says that it found no PostgreSQL
+            return 'the process limit was reached'
+        said = re.search(r'No space left on device|wrote only \d+ of \d+ bytes|Check free disk space|exceeds temp_file_limit|out of (shared )?memory|'
+                         'Resource temporarily unavailable|Cannot allocate memory', '\n'.join([text, *self.server_ended()]))
         if said:
             return f'a limit was reached: {said[0]}'
         size, used = self.probe.space(self.cfg.work_dir)
         full = used > size * WORK_GONE or not self.probe.files(self.cfg.work_dir)[1]
         return 'the workspace was full' if full else None
+
+    def server_ended(self):
+        """Why processes of the temporary PostgreSQL ended, in its own words: its client only learns that the connection was lost.
+
+        A dump can have a message of its own logged, but not as such a line: PostgreSQL indents every further line of a message.
+        """
+        if not self.server_log:
+            return []
+        with open(self.server_log, 'rb') as f:
+            f.seek(max(0, os.fstat(f.fileno()).st_size - LOG_READ))
+            if f.tell():
+                f.readline(LOG_READ)  # the rest of a line, which may be from the dump
+            return re.findall(r'^\S+ \S+ \S+ \[\d+\] ((?:FATAL|PANIC): .*)', f.read(LOG_READ).decode('utf-8', 'replace'), re.M)
 
 
 class Destination:
@@ -1390,13 +1420,20 @@ class Archive:
             values, rows = restore_and_query(cfg, work, checks, space)
         finally:
             shutil.rmtree(work)
-        less = [] if accept else self.shrunk(disk, entries, name, values, rows)
-        if less:
+        less, slightly = self.shrunk(disk, entries, name, values, rows)
+        accepted = accept and bool(less)  # with nothing to accept, the measure stays what it was
+        if less:  # in full, and with what alone would have passed: accepting starts anew for all of it
+            differences = [*less, *(f'{text} (within the limit)' for text in slightly)]
+            log(f'{name} holds less than earlier dumps, {len(differences)} difference(s){", accepted by this command" if accept else ""}:')
+            for text in differences:
+                log(f'  {text}')
+        if less and not accept:
             more = f'; and {len(less) - 12} more' if len(less) > 12 else ''
-            raise ArchiveError(SHRUNK, f'{name} holds much less than earlier dumps ({"; ".join(less[:12])}{more}). It does not count as proven and '
+            raise ArchiveError(SHRUNK, f'{name} holds less than earlier dumps ({"; ".join(less[:12])}{more}). It does not count as proven and '
                                'displaces nothing that is')
         record = {'format': 'afldb-archive-restore/1', 'name': name, 'source_sha256': receipt['source_sha256'],
-                  'source_bytes': receipt['source_bytes'], 'stored_sha256': receipt['stored_sha256'], 'change_accepted': accept,
+                  'source_bytes': receipt['source_bytes'], 'stored_sha256': receipt['stored_sha256'], 'change_accepted': accepted,
+                  'differences_accepted': bounded(differences) if accepted else [],
                   'restored_from': 'source copy with the archived checksum' if encrypted else 'archive',
                   'decryption_tested': False if encrypted else 'not encrypted', 'checks': values, 'rows': rows,
                   'workspace_peak_percent': 100 * space.peak // space.size,
@@ -1408,7 +1445,9 @@ class Archive:
                 'workspace_peak_percent': record['workspace_peak_percent'], 'newest': newest, 'newest_epoch': stamp_epoch(newest)}
 
     def shrunk(self, disk, entries, name, values, rows):
-        """What this dump holds less of than the proven dumps before it: a source that lost or withholds data still makes valid dumps.
+        """What this dump holds less of than the proven dumps before it, and what it holds only slightly less of.
+
+        A source that lost or withholds data still makes valid dumps.
 
         Compared with the most that any of them had, so that many small steps do not pass either. An accepted change starts anew.
         Each table is compared by itself: the loss of a small one does not show in any total. One that had rows and is empty or
@@ -1425,11 +1464,11 @@ class Archive:
         def less(value, before, percent):
             return value * 100 < before * (100 - percent)
         gone = [f'table {plain(t)} is {"empty" if t in rows else "missing"}, before {n} rows' for t, n in sorted(had.items()) if n and not rows.get(t)]
-        lost = [f'table {plain(t)}: {rows[t]} rows, before {n}' for t, n in sorted(had.items())
-                if rows.get(t) and less(rows[t], n, self.cfg.max_drop_percent)]
-        lost += [f'{key}: {value}, before {most[key]}' for key, value in {**values, 'bytes': entries[name]['source_bytes']}.items()
-                 if less(value, most.get(key, 0), MAX_BYTES_DROP if key == 'bytes' else self.cfg.max_drop_percent)]
-        return gone + lost
+        down = [(f'table {plain(t)}: {rows[t]} rows, before {n}', less(rows[t], n, self.cfg.max_drop_percent)) for t, n in sorted(had.items())
+                if 0 < rows.get(t, 0) < n]
+        down += [(f'{key}: {value}, before {most[key]}', less(value, most[key], MAX_BYTES_DROP if key == 'bytes' else self.cfg.max_drop_percent))
+                 for key, value in {**values, 'bytes': entries[name]['source_bytes']}.items() if value < most.get(key, 0)]
+        return gone + [text for text, much in down if much], [text for text, much in down if not much]
 
     def clear_work(self):
         """Remove what a killed operation left behind, unless its PostgreSQL still runs. In the units the kernel has done it already."""
@@ -1576,6 +1615,16 @@ def table_rows(text):
     return rows
 
 
+def bounded(lines):
+    """As many as fit in a record beside the rows of all tables (read_json() reads 1 MiB). All of them are in the log."""
+    left = DIFFERENCES_KEPT
+    for i, line in enumerate(lines):
+        left -= len(json.dumps(line)) + 8
+        if left < 0:
+            return [*lines[:i], f'and {len(lines) - i} more: see the log of this run']
+    return lines
+
+
 def restore_and_query(cfg, work, checks, space):
     """Restore work/dump into a new cluster that only this account can reach, query it, and stop it.
 
@@ -1604,18 +1653,23 @@ def restore_and_query(cfg, work, checks, space):
             with open(f'{data}/pg_hba.conf', 'w', encoding='ascii') as f:
                 f.write('local restored archive_check trust\n')
             limits = {'listen_addresses': '', 'max_connections': 10, 'autovacuum': 'off', 'wal_level': 'minimal', 'max_wal_senders': 0,
-                      'max_wal_size': '256MB', 'min_wal_size': '32MB', 'temp_file_limit': f'{space.size >> 12}kB'}  # a quarter
-            with open(f'{work}/server.log', 'xb') as server_log:
+                      'max_wal_size': '256MB', 'min_wal_size': '32MB', 'temp_file_limit': f'{space.size >> 12}kB',  # a quarter
+                      'restart_after_crash': 'off'}  # a restart gives space back before cause() has measured it
+            space.server_log = f'{work}/server.log'
+            with open(space.server_log, 'xb') as server_log:
                 options = [x for k, v in limits.items() for x in ('-c', f'{k}={v}')]
                 server = subprocess.Popen([f'{bindir}/postgres', '-D', data, '-k', sock, *options], env=clean_env(),
                                           stdin=subprocess.DEVNULL, stdout=server_log, stderr=server_log, preexec_fn=enter, cwd=work)
-            for _ in range(120):
-                ready = subprocess.run([f'{bindir}/pg_isready', '-q', '-h', sock], env=clean_env(), check=False).returncode == 0
-                if ready or server.poll() is not None:
-                    break
+            deadline = time.monotonic() + START_SECONDS
+            while subprocess.run([f'{bindir}/pg_isready', '-q', '-h', sock], env=clean_env(), check=False).returncode:
+                stop_if_asked()
+                if server.poll() is not None:  # nothing of the dump is in there yet, so without a reason of its own it was the host
+                    why = plain(' | '.join(space.server_ended()[-1:]))
+                    limit = space.cause('') or not why
+                    raise ArchiveError(LIMITED if limit else RESTORE_FAILED, f'the temporary PostgreSQL did not start: {why or "no reason given"}')
+                if time.monotonic() > deadline:
+                    raise ArchiveError(LIMITED, f'the temporary PostgreSQL did not start within {START_SECONDS} s')
                 time.sleep(0.5)
-            if not ready:
-                raise ArchiveError(RESTORE_FAILED, 'the temporary PostgreSQL did not start')
             to = ['-h', sock, '-U', 'archive_check']
             # The dump's roles do not exist here, hence no owners or grants. Any other error fails the check, also when the dump needs
             # rights that this role does not have. pg_trgm and unaccent are trusted extensions: the owner of a database may create them.
@@ -1643,6 +1697,7 @@ def restore_and_query(cfg, work, checks, space):
                     raise ArchiveError(RESTORE_FAILED, f'check "{c["name"]}": {values[c["name"]]}, expected at least {c["min"]}')
             return values, rows
         finally:
+            space.server_log = None
             if server and server.poll() is None:
                 server.send_signal(signal.SIGQUIT)  # at once: nothing in there is wanted any more
                 with contextlib.suppress(subprocess.TimeoutExpired):
@@ -1673,7 +1728,7 @@ def as_archive_error(e):
     if isinstance(e, ArchiveError):
         return e
     if isinstance(e, OSError):
-        code = {errno.ENOSPC: NO_SPACE, errno.EDQUOT: NO_SPACE, errno.EFBIG: NO_SPACE, errno.EROFS: READ_ONLY, errno.EIO: DISK_IO,
+        code = {**dict.fromkeys(SHORTAGE, LIMITED), errno.ENOSPC: NO_SPACE, errno.EDQUOT: NO_SPACE, errno.EFBIG: NO_SPACE, errno.EROFS: READ_ONLY, errno.EIO: DISK_IO,
                 errno.ENODEV: DISK_IO, errno.ENXIO: DISK_IO, errno.ESTALE: DISK_IO}.get(e.errno, INTERNAL)
         return ArchiveError(code, f'{type(e).__name__}: {e}')
     return ArchiveError(INTERNAL, f'{type(e).__name__}: {e}')
@@ -1758,13 +1813,31 @@ def end_descendants(root, seconds=10):
         time.sleep(0.02)
 
 
+def end_orphans(known, seconds=5):
+    """End what an operation left behind. When it is killed itself (lack of memory), it ends nothing: a PostgreSQL process that computes
+    and never waits does not notice that its server is gone. Such processes come to this program, which is their next subreaper."""
+    deadline, found = time.monotonic() + seconds, set()
+    while (left := set(descendants(os.getpid())) - known) and time.monotonic() < deadline:
+        found |= left
+        for pid in left:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.kill(pid, signal.SIGKILL)
+        time.sleep(0.02)
+    if left:
+        log(f'{len(left)} process(es) of the operation do not end; they are left behind')
+    elif found:
+        log(f'ended {len(found)} process(es) that the operation left behind')
+    kernel(libc.prctl, 36, 0, 0, 0, 0)  # set in isolated(), for the duration of one operation
+
+
 def isolated(action, seconds, grace, lock_fd=None):
     """The value of action(), which runs in a process of its own with a time limit.
 
     A process that waits for a hanging device cannot even be killed. It is then left behind, which is harmless: it does not hold the
     lock, and with SIGKILL pending it never runs again.
     """
-    parent, (r, w) = os.getpid(), os.pipe()
+    kernel(libc.prctl, 36, 1, 0, 0, 0)  # PR_SET_CHILD_SUBREAPER, for end_orphans()
+    parent, known, (r, w) = os.getpid(), set(descendants(os.getpid())), os.pipe()
     pid = os.fork()
     if pid == 0:
         try:
@@ -1807,10 +1880,12 @@ def isolated(action, seconds, grace, lock_fd=None):
                 os.killpg(pid, signal.SIGKILL)
             if not reaped(pid, 2):
                 log(f'process {pid} does not end; it is left behind')
+        end_orphans({*known, pid})
         raise
     finally:
         os.close(r)
     reaped(pid, 5)
+    end_orphans({*known, pid})
     if not data:
         raise ArchiveError(INTERNAL, 'the process of this operation ended without a result')
     answer = json.loads(data)

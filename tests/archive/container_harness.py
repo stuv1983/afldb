@@ -87,7 +87,7 @@ def main():
         os.chmod(bind, 0o777)
         for case, mounts in CASES.items():
             code = subprocess.run([
-                'docker', 'run', '--rm', '--pull=never', '--name', f'c1228-bk-archive-{case}-{os.getpid()}', '--label', 'cycle=20261228',
+                'docker', 'run', '--rm', '--pull=never', '--no-healthcheck', '--name', f'c1228-bk-archive-{case}-{os.getpid()}', '--label', 'cycle=20261228',
                 '--network', 'none', '--user', '12345:12345', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
                 '-v', f'{repo}/tests/archive:/repo/tests/archive:ro',
                 '-v', f'{repo}/tools/maintenance/archive:/repo/tools/maintenance/archive:ro',
