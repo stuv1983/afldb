@@ -21,7 +21,7 @@ migration 119. The site keeps its Classic design. The owner runs the sitting fro
 | Name | Meaning | Value |
 |---|---|---|
 | CAND-M | the frozen release candidate | `3439bb3f3c5ebb369deb05b47315a0f8be7c8310` |
-| PREP | reviewed `main` on the day; it is read, never built | `3bb32686…` when this was written |
+| PREP | reviewed `main` on the day; it is read, never built | `153df69c…` when this was written |
 | `SREV4` | the commit the row scripts are staged from | `f60ee471d1fabd71cad41a65f4c558b7566b8de3` |
 | Manifest | SHA-256 of `scripts/SHA256SUMS` at `SREV4` (15 members) | `f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be` |
 | Tested commit | RUNBOOK and harnesses; in the packet directory it differs from the earlier `cb4b7403` in one harness file only (`d4p4-scen.sh`); a later commit adds one line to `PINS.md` that names it | `e7de7cfd397b89ee3a280f394fd4df4841ef77e4` |
@@ -96,7 +96,7 @@ compromise risk you identified or any other additional risk, has signed no polic
 | 4 (recommended) | another class: **no endpoint**. The owner's workstation keeps the dump on its own encrypted disk, hashes it itself, and compares with production's authenticated G0a answer. Nothing streamanator says is used |
 
 Q1 to Q7 and the verifier are unchanged today, and streamanator is still refused by both. **The rule proposed for option 4 is section 1 of
-`docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md`** (commit `522a1b3a1ee28a1625828271e6b8b19d1cb4f303`, SHA-256 `370112043a67b71934835a7c159b04eac44c2efcd0c4ecee5c59551f12d6d609`; status NOT ACCEPTED). It has four preparations, nine conditions and an end date. Section 2 holds its ten risks, sections 9 and 10 the wordings that the owner has not sent. Please read them there; they are not repeated here. The paper of 27 December
+`docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md`** (commit `c02658ae6f40167fa669b929d6a5ef3227251f76`, SHA-256 `8384ca5484f23fa4e20c5ac07e7929d1a877f949bab46b5a71ff9ebfc6ff7762`; status NOT ACCEPTED). It has four preparations, nine conditions and an end date. Section 2 holds its ten risks, sections 9 and 10 the wordings that the owner has not sent. Please read them there; they are not repeated here. The paper of 27 December
 remains the record of options 1 to 3 (its section 4 has their risks): with those, whoever controls streamanator can forge the receipt and alter every connected copy; more disks help against a failed disk, not against that.
 
 What you should know before you judge it:

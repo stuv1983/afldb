@@ -1,6 +1,6 @@
 # The message for the owner to send to Astra (OD-6)
 
-**Not sent.** Written 28 December 2026; replaces the 27 December message, which was never sent. Send it only after this branch is merged to `main` with a merge commit, because the revisions below must be reachable on GitHub. If `docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md` has changed since `522a1b3a`, the packet and this message must be made again first. Copy everything between the lines.
+**Not sent.** Written 28 December 2026; replaces the 27 December message, which was never sent. Send it only after this branch is merged to `main` with a merge commit, because the revisions below must be reachable on GitHub. If `docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md` has changed since `c02658ae`, the packet and this message must be made again first. Copy everything between the lines.
 
 ---
 
@@ -13,10 +13,10 @@ Could you please review the AFLDB production release packet? This is part 1. Not
 Start with this one document, which lists everything else:
 
 - Repository: https://github.com/stuv1983/afldb.git
-- Revision: 0b9ac66d0215339c4b217169bb34882f3d797ed1
+- Revision: 5d7e3922d6744a281eab008f327870669d466e3e
 - File: docs/v2/evidence/cycle-20261228/351/ASTRA-C10-PACKET.md
-- SHA-256: f1167083326c75f8586cb3adcd325bcb6f34652c8335a6bf3f1bfa2f95fb2c34
-- File list, ASTRA-FILES.tsv, SHA-256: 58ec1a6b55e663a835e8fdaa278d727719c3e077bdb9a9b0ebf8e7565fc2ca67
+- SHA-256: 591a2ee7b48632fa689b376e6a0d47ef6cfce7e1c29fca1fa8469c9ec28d69a2
+- File list, ASTRA-FILES.tsv, SHA-256: 661b96df0f457eca2a0e275d9e989c74041e16d169a84e298ba2b2cc269ec759
 
 What is under review:
 
