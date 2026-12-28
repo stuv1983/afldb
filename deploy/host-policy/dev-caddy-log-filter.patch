@@ -44,7 +44,19 @@
  :8090 {
  	# Next.js listens on loopback only; the proxy is the sole public face.
  	# PostgreSQL is never exposed.
-@@ -43,8 +80,7 @@
+@@ -24,7 +61,10 @@
+ 		# response it serves itself (errors, health failures).
+ 		X-Content-Type-Options nosniff
+ 		X-Frame-Options DENY
+-		Referrer-Policy strict-origin-when-cross-origin
++		# `?`: only when the response has no such header. The application answers the pages whose address is a
++		# credential with a stricter value, and that one must reach the browser (AFLDB-ISSUE-430). An unmarked
++		# line would replace it.
++		?Referrer-Policy strict-origin-when-cross-origin
+ 
+ 		# Do NOT send HSTS here: the dev server is reached over plain
+ 		# HTTP on the LAN, and HSTS would poison browsers for this host.
+@@ -43,8 +83,7 @@
  			roll_size 20MiB
  			roll_keep 5
  		}

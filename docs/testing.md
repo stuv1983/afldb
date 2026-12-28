@@ -646,6 +646,23 @@ names differently from the `site` fixture (`tests/e2e/support/design.ts`), which
 (its nav labels in order, its notice, its not-recorded mark). Never skip a design. Where a behaviour does not exist in one,
 say why in the spec and assert what its reader gets instead (see the coaches index journey).
 
+### One-time links behind the reverse proxy (`npm run test:proxy-links`)
+
+Opens and submits the admin invite and the e-mailed beta sign-in link in Chromium, scripts off and on, on the production build:
+directly, then behind a private Caddy for `deploy/Caddyfile` and for `deploy/Caddyfile.production` (AFLDB-ISSUE-430). Run it after any
+change to a Caddyfile, a `deploy/host-policy/*-caddy-*.patch`, `next.config.ts` headers, or either page. It also checks the policy of
+other responses, `no-store`, the Back button, redirects, a link to another site, and that no line of the proxy's or the application's
+output, no error report and no search log row holds a token. It needs `caddy` (`--caddy PATH` for another version), Chromium, a build made with
+`AFLDB_BETA_GATE=on`, and a disposable migrated database; an empty one is enough. It serves on `--port-base` and the next two ports.
+
+```bash
+IR run $APP -- bash -c "cd $W/app && npm run test:proxy-links -- --port-base 3910 --out $W/proxy-links"
+```
+
+`--config name=FILE` (repeatable) replaces the two default configurations, for example with a patched copy of a host's file.
+It exits 0 only when every check ran and passed (`FORMS 12 of 12 run, 12 as wanted` with the defaults), 1 when one failed or did
+not run, 2 when it refused to start. `--out` must be empty; its logs hold only synthetic values.
+
 **DEV smoke (read-only).** On the DEV host against the service's loopback port, or from the workstation through an SSH
 tunnel. `AFLDB_E2E_BETA_ENV_FILE` names an env file holding `AFLDB_SESSION_SECRET` (and `AFLDB_BETA_EPOCH`); global
 setup reads it in-process and mints a 4-hour beta claim into `.playwright/e2e-state/dev-smoke.json` (0600, git-ignored).

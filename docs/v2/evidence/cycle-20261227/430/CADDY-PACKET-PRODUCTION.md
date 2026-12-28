@@ -1,5 +1,7 @@
 # ISSUE-430 owner packet: the three newer log rules on the production proxy
 
+**SUPERSEDED on 28 December 2026 by [PACKET-PRODUCTION.md](../../cycle-20261228/430/PACKET-PRODUCTION.md), which also carries the header rule. Do not use this one: the patch file has changed, so its step 1 stops.**
+
 **Status: PREPARED FROM THE REPOSITORY ONLY, NOT INSTALLED. Production was not contacted.** Attended by the owner, on the production host.
 About 10 minutes, no downtime (a reload keeps connections). It changes logging only.
 
