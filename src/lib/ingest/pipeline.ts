@@ -439,7 +439,7 @@ export async function validateSubmission(
 }
 
 export type PromoteResult =
-  | { ok: true; applied: number; batchId: ImportBatchId; notices?: string[] }
+  | { ok: true; applied: number; notices?: string[]; batchId: ImportBatchId }
   | { ok: false; error: string };
 
 type PromotionOutcome =
