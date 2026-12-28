@@ -471,8 +471,8 @@ class Limits(Case):
                                   ('sys.exit("error: No space left on device")', 0, tool.LIMITED), ('sys.exit("error: bad block")', 0, tool.SOURCE_INVALID)):
             self.stub(body + '\n')
             for counter in ('out_of_memory', 'out_of_processes'):
-                answers = iter([0])
-                with self.subTest(body, counter=counter), mock.patch.object(tool.Probe, counter, lambda _, a=answers, e=ended: next(a, e)):
+                answers = iter([4])  # there were some before this program started
+                with self.subTest(body, counter=counter), mock.patch.object(tool.Probe, counter, lambda _, a=answers, e=ended: next(a, 4 + e)):
                     self.go(code, 'run')
 
     def test_no_process_to_be_had(self):
@@ -563,6 +563,12 @@ time.sleep(0.2)
                 mock.patch.object(tool.signal, 'signal', lambda *_: None):
             self.go(tool.NO_ANSWER, 'run')
         self.assertEqual(left(), [])
+
+    def test_left_behind_is_said(self):
+        """[simulated] a process of a killed operation that does not end: the program says so and goes on"""
+        with mock.patch.object(tool, 'descendants', lambda _: [1 << 30]), contextlib.redirect_stdout(io.StringIO()) as out:  # no such process
+            tool.end_orphans({1 << 29}, 0.1)
+        self.assertIn('1 process(es) of the operation do not end', out.getvalue())
 
     def test_leftovers(self):
         """[real] only a directory of this account with exactly the tool's own kind of name is removed from the workspace"""

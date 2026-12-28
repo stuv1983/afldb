@@ -4,7 +4,7 @@
     limits_harness.py IMAGE [test ...]      IMAGE: any local Linux image with a merged /usr; it is never pulled or changed
 
 Runs one disposable container (--rm, no network, no capabilities, this account, read-only root, this host's /usr and this checkout
-read-only). All that can be written there is in memory and small, so that no case can reach a disk even if every protection of the
+read-only; no health check, because the image's own adds six processes for a moment). All that can be written there is in memory and small, so that no case can reach a disk even if every protection of the
 program failed: 400 MiB for the workspace, 2 GiB of memory in all, two processors, 300 processes. The units ask systemd for the
 same kinds of limit; that systemd sets them is NOT tested here. The dumps are synthetic. Not part of `npm test`.
 """
@@ -294,7 +294,7 @@ def main():
     repo = os.path.realpath(f'{HERE}/../..')
     read_only = [x for p in ('/usr', '/etc/ld.so.cache', '/etc/passwd', '/etc/group') for x in ('-v', f'{p}:{p}:ro')]
     return subprocess.run([
-        'docker', 'run', '--rm', '--pull=never', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
+        'docker', 'run', '--rm', '--pull=never', '--no-healthcheck', '--name', f'c1228-bk-limits-{os.getpid()}', '--label', 'cycle=20261228', '--read-only',
         '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
         '--memory', str(MEMORY), '--memory-swap', str(MEMORY), '--cpus', '2', '--pids-limit', '300', '--shm-size', '1200m',  # the reserve is at least 1 GiB
         '--tmpfs', f'{WORK}:size={WORK_MIB}m,nr_inodes={FILES},mode=1777', '--tmpfs', '/tmp:size=600m,mode=1777,exec', *read_only,

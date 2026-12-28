@@ -391,6 +391,13 @@ class Restore(harness.Case):
 
     def test_operation_killed_while_a_dump_computes(self):
         """[real] SIGKILL of the process that does the restore, as for lack of memory: the program ends the PostgreSQL process that computes on"""
+        self.assertIn('ended without a result', self.operation_killed())
+
+    def test_operation_killed_and_program_stopped(self):
+        """[real] the same, and the program itself is told to stop at that moment: it ends the PostgreSQL process first"""
+        self.assertIn('stopped by signal 15', self.operation_killed(stop=True))
+
+    def operation_killed(self, stop=False):
         self.hostile('LOOP END LOOP;')
         p = self.launch('restore-check')
         busy, deadline = [], time.monotonic() + 60
@@ -400,11 +407,17 @@ class Restore(harness.Case):
             busy = [pid for pid, text in harness.left_behind(self.settings['work_dir'], 0).items() if 'archive_check restored' in text and 'COPY' in text]
         operation = subprocess.run(['pgrep', '-P', str(p.pid)], capture_output=True, text=True, check=True).stdout.split()
         self.assertEqual(len(operation), 1)
+        if stop:  # so that it meets both at once
+            p.send_signal(signal.SIGSTOP)
         os.kill(int(operation[0]), signal.SIGKILL)
+        if stop:
+            p.terminate()
+            p.send_signal(signal.SIGCONT)
         out, _ = p.communicate(timeout=60)
         self.assertEqual(p.returncode, tool.INTERNAL, out)
-        self.assertIn('ended without a result', out)
         self.assertFalse(os.path.exists(f'/proc/{busy[0]}/cwd'), 'it still computes')
+        self.assertRegex(out, r'ended \d+ process\(es\) that the operation left behind')
+        return out
 
     def test_earlier_server_still_runs(self):
         """[simulated] a process that still uses an old workspace is neither adopted nor ended, and its files stay"""

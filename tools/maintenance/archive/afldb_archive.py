@@ -1816,12 +1816,17 @@ def end_descendants(root, seconds=10):
 def end_orphans(known, seconds=5):
     """End what an operation left behind. When it is killed itself (lack of memory), it ends nothing: a PostgreSQL process that computes
     and never waits does not notice that its server is gone. Such processes come to this program, which is their next subreaper."""
-    deadline = time.monotonic() + seconds
+    deadline, found = time.monotonic() + seconds, set()
     while (left := set(descendants(os.getpid())) - known) and time.monotonic() < deadline:
+        found |= left
         for pid in left:
             with contextlib.suppress(ProcessLookupError, PermissionError):
                 os.kill(pid, signal.SIGKILL)
         time.sleep(0.02)
+    if left:
+        log(f'{len(left)} process(es) of the operation do not end; they are left behind')
+    elif found:
+        log(f'ended {len(found)} process(es) that the operation left behind')
     kernel(libc.prctl, 36, 0, 0, 0, 0)  # set in isolated(), for the duration of one operation
 
 
