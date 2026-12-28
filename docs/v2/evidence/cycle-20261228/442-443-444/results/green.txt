@@ -1,0 +1,90 @@
+## fam1
+FILE tests/integration/import-link-races.test.ts
+node v22.23.2 rev 2dcfa5332a28a8a77b6be6af82e7e33dff069046 dirty 0 db afldb_v2_lkf1_test
+      Tests  26 passed (26)
+VITEST_EXIT 0
+FILE tests/integration/draftguru-import.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf1_test
+      Tests  48 passed (48)
+VITEST_EXIT 0
+FILE tests/integration/afl-api-debutants.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf1_test
+      Tests  11 passed (11)
+VITEST_EXIT 0
+FILE tests/integration/first-kick-goal-reload-links.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf1_test
+      Tests  23 passed (23)
+VITEST_EXIT 0
+FILE tests/integration/admin-draft.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf1_test
+      Tests  56 passed (56)
+VITEST_EXIT 0
+FILE tests/integration/player-link-concurrency.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf1_test
+      Tests  8 passed (8)
+VITEST_EXIT 0
+## fam2
+FILE tests/integration/awards-reload-links.test.ts
+node v22.23.2 rev 2dcfa5332a28a8a77b6be6af82e7e33dff069046 dirty 0 db afldb_v2_lkf2_test
+      Tests  110 passed (110)
+VITEST_EXIT 0
+FILE tests/integration/admin-awards.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf2_test
+      Tests  44 passed (44)
+VITEST_EXIT 0
+FILE tests/integration/admin-special-records.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf2_test
+      Tests  43 passed (43)
+VITEST_EXIT 0
+FILE tests/integration/v2-curated-awards.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf2_test
+      Tests  17 passed (17)
+VITEST_EXIT 0
+FILE tests/integration/data-editor.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf2_test
+      Tests  64 passed | 1 skipped (65)
+VITEST_EXIT 0
+FILE tests/special-records-replay-parity.test.ts
+node v22.23.2 rev 63fff0be4d9e50a11a67f1e94a81c27faf3eb622 dirty 0 db afldb_v2_lkf2_test
+      Tests  19 passed (19)
+VITEST_EXIT 0
+## dgfin
+FILE tests/integration/draftguru-import.test.ts
+node v22.23.2 rev a6dc4674c20c84cee56cfc17889111af8ca3e184 dirty 0 db afldb_v2_lkfd_test
+      Tests  48 passed (48)
+VITEST_EXIT 0
+## last
+      Tests  29 passed (29)
+VITEST_EXIT 0
+FILE tests/integration/release-gates.test.ts
+node v22.23.2 rev a6dc4674c20c84cee56cfc17889111af8ca3e184 dirty 0 db afldb_v2_lkfl_test
+      Tests  88 passed (88)
+VITEST_EXIT 0
+FILE tests/integration/import-link-races.test.ts
+node v22.23.2 rev a6dc4674c20c84cee56cfc17889111af8ca3e184 dirty 0 db afldb_v2_lkfl_test
+      Tests  26 passed (26)
+VITEST_EXIT 0
+## contracts
+draftguru_import_atomicity_contract EXIT 0
+draftguru_link_only_contract EXIT 0
+      Tests  96 passed (96)
+VITEST_EXIT 0
+## snap2
+a6dc4674c20c84cee56cfc17889111af8ca3e184
+      Tests  286 passed | 1 skipped (287)
+VITEST_EXIT 0
+## unit (DB-free suite)
+a6dc4674c20c84cee56cfc17889111af8ca3e184
+TSC 0
+LINT 0
+     × the frozen CSV corpus itself is intact (42 files, expected years) 17ms
+     × rebuilds byte-identically from the accepted Stage A snapshot 6ms
+     × is the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label 1ms
+     × are faithful excerpts of the acquired bytes (local snapshot only) 1ms
+     × leaves exactly the two genuine Round 10 rows 18ms
+     × leaves the younger player's other appearances untouched 1ms
+     × corrects exactly two rows and nothing else in 1909 1ms
+     × covers the four real 2025 players, retaining all 79 rows 2ms
+ Test Files  107 failed | 222 passed | 2 skipped (331)
+      Tests  8 failed | 15481 passed | 37 skipped (15526)
+UNIT_EXIT 1

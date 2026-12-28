@@ -1,0 +1,66 @@
+# old importers and pages (59b22cdb) with the new tests
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkredb_test
+'All-Australian': a link made after the import read the decisions is never undone 2668ms
+   → an accepted link must still be on the row: expected { id: 1099, player: null, …(1) } to deeply equal { id: 1099, player: 1, …(1) }
+'22 Under 22': a link made after the import read the decisions is never undone 111700ms
+   → an accepted link must still be on the row: expected { id: 1551, player: null, …(1) } to deeply equal { id: 1551, player: 1, …(1) }
+'club best and fairest': a link made after the import read the decisions is never undone 1642ms
+   → an accepted link must still be on the row: expected { id: 2273, player: null, …(1) } to deeply equal { id: 2273, player: 1, …(1) }
+'named medals': a link made after the import read the decisions is never undone 2166ms
+   → an accepted link must still be on the row: expected { id: 3186, player: null, …(1) } to deeply equal { id: 3186, player: 1, …(1) }
+'Rising Star nominations': a link made after the import read the decisions is never undone 1801ms
+   → an accepted link must still be on the row: expected { id: 766, player: 8841, …(1) } to deeply equal { id: 766, player: 1, …(1) }
+'Hall of Fame': a link made after the import read the decisions is never undone 1421ms
+   → an accepted link must still be on the row: expected { id: 343, player: null, …(1) } to deeply equal { id: 343, player: 1, …(1) }
+'honour teams': a link made after the import read the decisions is never undone 1243ms
+   → an accepted link must still be on the row: expected { id: 113, player: null, …(1) } to deeply equal { id: 113, player: 1, …(1) }
+'captaincies': a link made after the import read the decisions is never undone 3067ms
+   → an accepted link must still be on the row: expected { id: 1781, player: 11569, …(1) } to deeply equal { id: 1781, player: 1, …(1) }
+'first-kick goals': a link made after the import read the decisions is never undone 2758ms
+   → an accepted link must still be on the row: expected { id: 334, player: 6909, …(1) } to deeply equal { id: 334, player: 1, …(1) }
+Hall of Fame: a decision committed while the import waits for its first row is applied 1364ms
+   → the import holds no later row while it waits for the first: expected true to be false // Object.is equality
+22 Under 22: a decision committed while the import waits for its first row is applied 100160ms
+   → the importer ended early:
+first-kick goals: a decision committed while the import waits for its first row is applied 2751ms
+   → a confirmed-unlinked row must not be linked: expected 6909 to be null
+a row the import is about to delete: the page waits and records nothing on a row that has gone 887ms
+   → expected { ok: true } to match object { ok: false }
+a row the import would delete, decided while it waits: the import refuses and changes nothing 902ms
+   →   groups        : hall_of_fame
+Hall of Fame: the last check refuses a decision from a writer that skipped the row lock 1305ms
+   →   groups        : hall_of_fame
+22 Under 22: the last check refuses a decision from a writer that skipped the row lock 117968ms
+   →   groups        : under_22
+first-kick goals: the last check refuses a decision from a writer that skipped the row lock 3412ms
+   → Parsed 334 rows from /mnt/ssd/afldb-cycle-20261228/locks/ws/red/data/records/first-kick-goal.csv
+22 Under 22: a decided row whose key left the manifest stops the reload unless its loss is acknowledged 120930ms
+   →   groups        : under_22
+a killed import writes nothing, lets the waiting link through, and the next import keeps it 998ms
+   → expected false to be true // Object.is equality
+a second import waits for the first, awards and records alike 2448ms
+   → expected [ false, true ] to deeply equal [ false, false ]
+voiding a winner while its award is reloaded does not deadlock with the import 2979ms
+   → expected '{"ok":false,"error":"The record could…' not to match /deadlock/
+a promoted award file > 'all_australian': keeps the player an administrator chose, and a confirmed-unlinked decision 486ms
+   → expected { id: 6355, player: 1, …(1) } to deeply equal { id: 6355, player: 13365, …(1) }
+a promoted award file > 'rising_star': keeps the player an administrator chose, and a confirmed-unlinked decision 405ms
+   → expected { Object (id, player, ...) } to deeply equal { id: 767, player: 13365, …(1) }
+a promoted award file > 'all_australian': a link made during the promotion waits for it 450ms
+   → the page waited for the promotion: expected false to be true // Object.is equality
+a promoted award file > 'rising_star': a link made during the promotion waits for it 448ms
+   → the page waited for the promotion: expected false to be true // Object.is equality
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  25 failed (25)
+VITEST_EXIT 1
+# red-442.txt, continued: the case below was sharpened (it now links instead of confirming unlinked) and run again on 59b22cdb
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkredd_test
+ × Hall of Fame: a decision committed while the import waits for its first row is applied 1696ms
+   → expected { id: 343, player: null, …(1) } to deeply equal { id: 343, player: 1, …(1) }
+ × 22 Under 22: a decision committed while the import waits for its first row is applied 121882ms
+   → expected { id: 1551, player: null, …(1) } to deeply equal { id: 1551, player: 1, …(1) }
+ × first-kick goals: a decision committed while the import waits for its first row is applied 3848ms
+   → expected { id: 334, player: 6909, …(1) } to deeply equal { id: 334, player: 1, …(1) }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 23 skipped (26)
+VITEST_EXIT 1

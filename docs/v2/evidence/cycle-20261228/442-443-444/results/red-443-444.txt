@@ -1,0 +1,80 @@
+# ISSUE-443, each test on its own copy, 59b22cdb with the new tests
+## edit lost; edit waits (passes on both)
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkr443_test
+ × an edit of a pick that a reviewed reload is about to delete is kept: the import refuses 66035ms
+   → the edited pick must still exist: expected undefined to match object { detail: 'issue-443 fixture' }
+      Tests  1 failed | 47 skipped (48)
+VITEST_EXIT 1
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkr443_test
+ ✓ an edit made while a reload runs waits for it, however long, and is then recorded 61823ms
+      Tests  1 passed | 47 skipped (48)
+VITEST_EXIT 0
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkr443_test
+ × relinking a manual pick while a reload runs does not deadlock with it 9424ms
+   → {"ok":false,"error":"Every recorded rookie selection carries a pick number. Enter one, or record a pick note explaining why this selection has none.","reason":"validation"}
+## deadlocks
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkr443_test
+ × relinking a manual pick while a reload runs does not deadlock with it 56557ms
+   → {"ok":false,"error":"The selection could not be saved: deadlock detected","reason":"failed"}: expected { ok: false, …(2) } to match object { ok: true }
+      Tests  1 failed | 47 skipped (48)
+VITEST_EXIT 1
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkr443_test
+ × superseding a manual pick and linking the same person take their locks in one order 10657ms
+   → expected { ok: false, …(2) } to match object { ok: true, playerId: 1 }
+      Tests  1 failed | 47 skipped (48)
+VITEST_EXIT 1
+
+# ISSUE-444 and the Coleman case, 59b22cdb with the new tests
+node v22.23.2 rev 59b22cdb1022ad1b50054de98e1edbfa1c3385a2 dirty 10 db afldb_v2_lkreda_test
+ × an edit of a pick that a reviewed reload is about to delete is kept: the import refuses 61674ms
+   → the edited pick must still exist: expected undefined to match object { detail: 'issue-443 fixture' }
+ × an edit made while a reload runs waits for it, however long, and is then recorded 516ms
+ × relinking a manual pick while a reload runs does not deadlock with it 516ms
+ × superseding a manual pick and linking the same person take their locks in one order 507ms
+ ✓ several debutants in one match: a registered one and an unregistered one are confirmed together, audited, and undoable 3511ms
+ ✓ same-name, renamed, wrong-club and unknown players go to individual review with their reason 2639ms
+ ✓ refuses a changed target or changed evidence, and still applies the other rows 3367ms
+ × an edit that starts while the player is being linked waits, and both are recorded 2217ms
+   → expected { ok: false, …(1) } to match object { ok: true }
+ × a confirmation that meets an edit in progress gives up holding nothing, and the edit completes 3214ms
+   → expected { ok: true, results: [ { …(5) } ] } to match object { ok: true, results: [ { …(2) } ] }
+ ✓ a registration whose link fails leaves a registered player that is then offered as a plain link 2497ms
+ ✓ reads a contradiction, an alias, a decided selection and an unlinked namesake from the draft (each sends the row to review) 3727ms
+ ✓ refuses a submission that names the wrong kind of match for the row 840ms
+ ✓ checks the rule again inside each row's own transaction: what changed while an earlier row was written is refused 4396ms
+ ✓ writes nothing while another job is adding a player it cannot see yet 5540ms
+ ✓ refuses an empty, oversized, duplicated or unexplained submission before reading anything 119ms
+      Tests  6 failed | 10 passed | 43 skipped (59)
+VITEST_EXIT 1
+ ✓ inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row 108ms
+ ✓ the preview reports the same effect without writing anything 65ms
+ ✓ refuses to run outside the publisher's native transaction (projection_unavailable) 26ms
+ ✓ a rerun leaves every table's row count unchanged and every winner retained, untouched 98ms
+ ✓ joint winners: a four-way tie is four rows, inserted once, retained on every rerun 67ms
+ ✓ the unique key backs it: a second row with the same (source, key) is impossible 52ms
+ ✓ finals goals that would change the leader are ignored 45ms
+ ✓ an unsettled attestation 28ms
+ ✓ an unsealed (in-progress) season 25ms
+ ✓ incomplete rounds (a club with no goal rows in a home-and-away match) 27ms
+ ✓ a NULL goal is "not recorded", never zero 25ms
+ ✓ a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent) 36ms
+ ✓ a port that fails AFTER inserting leaves no ledger, projection, winner or audit row 39ms
+ ✓ a missing award definition refuses with award_definition_missing and writes nothing 31ms
+ ✓ records provenance only: the winner row is untouched, including updated_at 41ms
+ ✓ the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row 58ms
+ ✓ a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives 97ms
+ ✓ a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched 77ms
+ ✓ a data_overrides row on a row publication would change -> admin_override_present, nothing written 53ms
+ ✓ an override on a row that would stay as it is is NOT a conflict (retained) 48ms
+ ✓ a human player-link decision on the row counts as an override 51ms
+ × a correction committed while the publication waits for the row is seen, not overwritten (AFLDB-ISSUE-442) 102ms
+   → expected a refusal, got superseded
+ ✓ a row an administrator voided (derived_row_voided) 34ms
+ ✓ a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided 34ms
+ ✓ getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection 52ms
+ ✓ the offline guard rejects invalid launcher ports and non-loopback targets before database reads 394ms
+ ✓ the offline guard holds canonical season locks across import-batch commits and releases them on close 376ms
+ ✓ after a canonical publication the offline loader refuses and preserves every tuple 435ms
+ ✓ a loader-written season is what the projection retains (no row of either writer is rewritten by the other) 451ms
+      Tests  1 failed | 28 passed (29)
+VITEST_EXIT 1
