@@ -11,7 +11,7 @@ unlinked new player stops the whole night. "Linking" is an administrator's decis
 >
 > 1. **The page offers a player only when all of this is true.** The AFL API shows one name and one club. The id has no earlier decision and no open report that its details conflict.
 >    AFLDB holds exactly one person with that name, not linked to another id, and nobody with a very similar name who could be meant. And that person is tied to this club:
->    - a player already in AFLDB: on the club's list this season, played for it this season or last, or drafted by it within four years; or
+>    - a player already in AFLDB, who last played this season or last or has never played, and is not at another club this season: on the club's list this season, played for it this season or last, or drafted by it within four years; or
 >    - a drafted person not yet in AFLDB as a player: drafted by this club within four years. Confirming also adds the player to AFLDB.
 > 2. Every other player is held back and decided singly on the player's own page.
 > 3. Nothing is ticked in advance and there is no "select all". A tick is my decision about that one player, after reading the evidence beside the name.
@@ -60,7 +60,7 @@ the list has none, and no admin page offers to attach one for them today.
 
 Limits of b:
 - **It does not help when the wrongly chosen person never played**, the likeliest case: that person has no AFL Tables page.
-- **How soon after a debut a page exists is unknown.** All 92 debutants of 2026 that were checked had one on 3 September, but half had debuted more than 132 days earlier and only one within the 12 days before.
+- **How soon after a debut a page exists is unknown.** All 92 debutants of 2026 that were checked had one on 3 September, but half had debuted 132 days or more before that and only one within the 12 days before.
 - **An attached page cannot be taken off again on a page.** If the wrong one is attached, that player cannot be given the right one, and the page's true owner cannot be given it either. Later AFL Tables
   imports would put the true owner's statistics on the wrong player. Repair would be separate attended work, for which nothing is prepared. So the address must be checked by opening the page first.
 - The command was refused in the test once the season's Brownlow votes were loaded.
