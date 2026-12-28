@@ -12,10 +12,10 @@ unlinked new player stops the whole night. "Linking" is an administrator's decis
 > 1. **The page offers a player only when all of this is true.** The AFL API shows one name and one club. The id has no earlier decision and no open report that its details conflict.
 >    AFLDB holds exactly one person with that name, not linked to another id, and no unlinked player with a very similar name who has played in the last three seasons, has never played, or whose last season is unknown; for a drafted person, no such linked player either.
 >    "Very similar" means the same surname and the same first letter of the first name. And that person is tied to this club:
->    - a player already in AFLDB, who last played this season or last or has never played, is not at another club this season, and has one permanent reference in AFLDB (one AFL Tables page, where two addresses recorded as the same player count as one; or, without a page, the one id AFLDB gave a player an administrator added): on the club's list this season, played for it this season or last, or drafted by it within four years; or
->    - a drafted person not yet in AFLDB as a player: drafted by this club within four years. Confirming also adds the player to AFLDB.
+>    - a player already in AFLDB, who last played this season or last or has never played, is not at another club this season, and has one permanent reference in AFLDB (exactly one AFL Tables page address; or, without any, the one id AFLDB gave a player an administrator added; a player with two addresses is held back): on the club's list this season, played for it this season or last, or drafted by it within four years, that being the latest time the player was drafted; or
+>    - a drafted person not yet in AFLDB as a player: drafted by this club within four years, that being the latest time the person was drafted. Confirming also adds the player to AFLDB.
 >
->    No other player waiting on the page has the name. For a drafted person not yet a player: no unlinked player tied to the club (same three-season limit) has the same first name or the same surname, and nobody has decided
+>    No other player waiting on the page has the name, or any other name AFLDB holds for that person. For a drafted person not yet a player: no unlinked player tied to the club (same three-season limit) has the same first name or the same surname, and nobody has decided
 >    about that draft record.
 > 2. Every other player is held back and decided singly on the player's own page.
 > 3. Nothing is ticked in advance and there is no "select all". A tick is my decision about that one player, after reading the evidence beside the name.
