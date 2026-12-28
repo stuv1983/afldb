@@ -19,6 +19,12 @@ fi
 text="The health check of the AFLDB backup archive $what; it should run twice a day. No news from it is NOT good news.
 See docs/runbooks/backup-archive.md, \"When an alarm arrives\"."
 echo "afldb-archive-watch: $text"
+if [ -n "${AFLDB_TEST_RUN:-}" ]; then  # AFLDB-ISSUE-445: a test run reaches only a stand-in in a temporary folder
+  case $(realpath -m -- "$alarm") in
+    "$(realpath -- "${TMPDIR:-/tmp}")"/*) ;;
+    *) alarm=false ;;  # a failed alarm, never a quiet one
+  esac
+fi
 printf '%s\n' "$text" | AFLDB_ALARM_SUBJECT='AFLDB backup archive: the health check is silent' "$alarm" && exit 61
 echo 'afldb-archive-watch: the alarm was NOT sent' >&2
 exit 4

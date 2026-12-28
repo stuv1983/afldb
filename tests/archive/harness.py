@@ -1604,6 +1604,12 @@ class Status(Case):
             os.utime(result, (time.time() + hours * 3600,) * 2)
             self.assertEqual(look(), expected, hours)
         self.assertEqual(look('/bin/false'), (4, False))
+        for marked, alarm, expected in ((None, '/bin/true', 61), ('1', '/bin/true', 4), ('1', f'{self.tmp}/../../bin/true', 4), ('1', command, 61)):
+            with mock.patch.dict(os.environ):  # AFLDB_TEST_RUN: no real alarm command is started
+                os.environ.pop('AFLDB_TEST_RUN', None)
+                if marked:
+                    os.environ['AFLDB_TEST_RUN'] = marked
+                self.assertEqual(look(alarm)[0], expected, (marked, alarm))
 
     def test_unmounted(self):
         """[real] an unmounted destination is an alarm"""
