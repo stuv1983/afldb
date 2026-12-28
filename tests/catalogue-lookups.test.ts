@@ -248,7 +248,7 @@ describe('match-log and draft ORDER BY', () => {
     const derived = ['c', 'r_c', 'pss'].filter((alias) => !bound.has(alias));
     const aliased = [...code.matchAll(/(\w+|\W)\.brownlow_votes\b/gi)].filter((m) => !derived.includes(m[1])).length;
     return {
-      raw: count(/(?:\b(?:FROM|JOIN)|,)\s*(?:ONLY\s+|LATERAL\s+)?(?:public\.)?brownlow_(?:season|round)_votes\b/gi) + aliased
+      raw: count(/(?:\b(?:FROM|JOIN)|,)\s*(?:ONLY\s+|LATERAL\s+)?(?:public\.)?brownlow_(?:season|round)_votes\b(?!\s*:)/gi) + aliased
         + (/\bplayer_match_stats\b/i.test(code) ? count(/(?<![\w.])brownlow_votes\b/gi) : 0),
       gates: count(/\b(?:brownlowAcceptedSql|acceptedBrownlowRowsSql)\(/g),
     };
