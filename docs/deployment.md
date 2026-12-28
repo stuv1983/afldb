@@ -549,13 +549,21 @@ Worker count is **not** one per core: each worker holds its own PostgreSQL pool,
 - On SIGTERM or SIGINT the primary forks nothing more, passes the signal on, and exits 0 as soon as its last worker has. A
   worker finishes the requests it has, answers with `Connection: close` and exits 143 (130 on SIGINT). One still busy after
   5 s is killed. A second signal changes nothing. `Restart=always` applies as before.
+- Limits of the stop: a request or a download that needs more than 5 s after the signal is cut, and so is a response that
+  had ended at the signal while a slow reader still had some of it to fetch (Node closes such a connection as idle).
 - While serving, a worker that ends for any reason is replaced after a back-off (1 s, 2 s, 4 s, up to 30 s) under the same
   ordinal. More than 10 in 60 s end the primary with status 1, and systemd's start limit takes over.
 - **The first restart that installs this supervisor is still stopped by the one before it**: the old release answers again
   for about 3.5 s, about 1 s after the signal. The same holds for a restart that leaves a release without the change
-  (after a rollback past it). Neither runs beside the new release.
+  (after a rollback past it). Neither runs beside the new release. That pattern (refused, old release, refused) is what a
+  poll with a new connection each time shows. A client that keeps its connection, Caddy included, can see the old release
+  **without a gap for the whole 5 s**.
 - Measured on an isolated copy (4 workers): SIGTERM to the primary, the DEV route, about 5.7 s without an answer, 5 s of
   it `RestartSec=5`; `systemctl restart` about 0.6 s. Before: 10.6 s and 5.5 s, with the old release answering in the middle.
+- Those times hold when nothing is in progress. A slow request, or a connection that was opened and never used, holds the
+  stop up to its 5 s bound: then up to about 10.5 s (SIGTERM) or 5.5 s (`systemctl restart`), all of it **without an
+  answer**. The bound is the old one, but the old supervisor answered for some of that time. So judge a restart by the journal
+  (`[afldb] all workers stopped`, no `restarting in`) and by no old answer after the first refusal, not by its length.
 - Caddy answers 502 while the port is closed. If its 30 s health check falls into that time it answers 503 until the next
   check, so the site can be away for up to about 35 s although the service is back. Check the service on loopback before
   you judge a restart by the public address.

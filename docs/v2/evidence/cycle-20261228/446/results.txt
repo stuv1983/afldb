@@ -71,3 +71,15 @@ n phase how link status downMs windowMs gaps firstNewMs oldCaddyLastMs oldAnswer
 28 new/new systemctl promote PASS 608 608 1 661 104 0 0 0 0 0 0 4 0 1 557 502
 REHEARSAL rc=0 restarts=28
 final rc=0
+
+## run 3: follow-up, new = 26fa28e5 (drain by the listening state); four requests per tick through Caddy
+n phase how link status downMs windowMs gaps firstNewMs oldCaddyLastMs oldAnswersAfterGap oldAfterFirstNew oldAfterAccepted oldWrites200AfterGap writes200NotInDb writesInDbWithout200 workersNew reforksAnnounced starts caddyWindowMs caddyCodes
+1 new/new kill promote PASS 5591 5591 1 5671 29 0 0 0 0 0 0 4 0 1 5591 502
+2 new/new kill rollback PASS 5688 5688 1 5741 3 0 0 0 0 0 0 4 0 1 34687 502/503
+3 new/new kill promote PASS 5568 5568 1 5622 3 0 0 0 0 0 0 4 0 1 5567 502
+4 new/new kill rollback PASS 5695 5695 1 5749 3 0 0 0 0 0 0 4 0 1 34662 502/503
+5 new/new systemctl promote PASS 559 559 1 613 3 0 0 0 0 0 0 4 0 1 558 502
+6 new/new systemctl rollback PASS 561 561 1 570 0 0 0 0 0 0 0 4 0 1 562 502
+7 new/new systemctl promote PASS 560 560 1 612 3 0 0 0 0 0 0 4 0 1 559 502
+8 new/new systemctl rollback PASS 559 559 1 612 3 0 0 0 0 0 0 4 0 1 558 502
+REHEARSAL rc=0 restarts=8
