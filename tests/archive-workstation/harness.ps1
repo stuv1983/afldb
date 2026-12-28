@@ -722,6 +722,7 @@ Add-Case 'no-switch' 'Fetch and Watch without -Operational fail every time, also
     Assert-Equal $LASTEXITCODE 4 "$mode ($said)"; Assert-That ($said.Contains("refused: $mode needs -Operational")) "$mode says why (got '$said')"
   }
   $ErrorActionPreference = 'Stop'
+  $script:LogFile = $null; [IO.File]::Delete("$($T.Root)\state\fetch.log")
   Assert-Equal (Deny-Unattended 'Watch' $T.ConfigPath 6>$null) 4 'in this process'
   Assert-That ([IO.File]::ReadAllText("$($T.Root)\state\fetch.log").Contains('refused: Watch needs -Operational')) 'the log of the archive has it'
   Assert-Equal (Deny-Unattended 'Fetch' "$($T.Base)\none.json" 6>$null) 4 'without a configuration'
