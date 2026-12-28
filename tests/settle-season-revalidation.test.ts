@@ -87,6 +87,9 @@ import {
 import { POST } from '@/app/api/internal/revalidate-season/route';
 
 import { runSettleCli } from '../tools/current-season/settle-afltables';
+import {
+  FORMS_PER_TARGET, isolateCaddyConfig, linesHolding, OTHERS_PER_TARGET, verdict,
+} from '../tools/dev/run-proxy-links';
 
 /* ------------------------------------------------------------------ *
  * Fixtures
@@ -1275,29 +1278,80 @@ describe('AFLDB-ISSUE-134 — the reverse-proxy contract the loopback gate rests
     expect(dev).toBe(prod);
   });
 
-  // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile. The owner applies this patch to it instead, so the patch must
-  // carry the same rules and change nothing but logging.
-  it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and removes only the unfiltered format', () => {
-    const lines = read('deploy/host-policy/dev-caddy-log-filter.patch').split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
-    const noComments = (text: string) => text.replace(/^\s*#.*\n/gm, '');
-    const added = noComments(lines.filter((l) => l.startsWith('+')).map((l) => `${l.slice(1)}\n`).join(''));
-    const snippet = noComments(read('deploy/Caddyfile').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0]);
-    expect(added).toBe(`${snippet}\n{\n\tlog {\n\t\timport afldb_log_format\n\t}\n}\n\n\t\timport afldb_log_format\n`);
-    expect(lines.filter((l) => l.startsWith('-')).map((l) => l.slice(1).trim())).toEqual([
-      'format json',
-      '# Do not log query strings: Advanced Search URLs are user input.',
-    ]);
+  // AFLDB-ISSUE-430: an unmarked `Referrer-Policy` line replaced the application's stricter value on the pages whose address is a
+  // credential. `?` sets it only when the response has none. Behaviour is proven by `npm run test:proxy-links`.
+  const HEADER_RULE = '\t\t?Referrer-Policy strict-origin-when-cross-origin';
+  it.each(CADDYFILES)('%s sets Referrer-Policy only as a default, in every site that sets headers', (path) => {
+    const source = read(path);
+    const lines = source.split('\n').filter((l) => /^\s*[^#\s]*Referrer-Policy\b/.test(l));
+    expect(lines).toHaveLength((source.match(/^\theader \{$/gm) ?? []).length);
+    expect(new Set(lines)).toEqual(new Set([HEADER_RULE]));
   });
 
-  it('the prepared production patch only adds log rules that deploy/Caddyfile.production has', () => {
-    const lines = read('deploy/host-policy/prod-caddy-log-filter.patch').split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
-    const snippet = read('deploy/Caddyfile.production').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0];
-    const hunks = lines.join('\n').split(/^@@.*@@$/m).slice(1);
-    expect(hunks).toHaveLength(2);
-    // Each hunk, applied, is a piece of the repository's own filter; nothing is removed.
-    for (const hunk of hunks) expect(snippet).toContain(hunk.replace(/^\n/, '').trimEnd().split('\n').map((l) => l.slice(1)).join('\n'));
-    expect(lines.filter((l) => l.startsWith('-'))).toEqual([]);
-    expect(lines.filter((l) => l.startsWith('+')).join('\n')).toMatch(/Next-Router-State-Tree delete[\s\S]*Next-Url delete[\s\S]*X-Action-Redirect/);
+  // DEV's live /etc/caddy/Caddyfile is not deploy/Caddyfile, and production's is an older deploy/Caddyfile.production. The owner
+  // applies these patches instead, so each must carry the repository's log rules and header rule and change nothing else.
+  const patchLines = (host: string) => {
+    const lines = read(`deploy/host-policy/${host}-caddy-log-filter.patch`).split('\n').filter((l) => !/^(---|\+\+\+) /.test(l));
+    const side = (sign: string) => lines.filter((l) => l.startsWith(sign)).map((l) => l.slice(1));
+    return { hunks: lines.join('\n').split(/^@@.*@@$/m).slice(1), added: side('+'), removed: side('-') };
+  };
+  const OLD_HEADER = '\t\tReferrer-Policy strict-origin-when-cross-origin';
+
+  it('the prepared DEV patch adds exactly deploy/Caddyfile\'s log rules and header rule', () => {
+    const { added, removed } = patchLines('dev');
+    const noComments = (text: string) => text.replace(/^[\t ]*#.*\n/gm, '');
+    const snippet = noComments(read('deploy/Caddyfile').match(/\(afldb_log_format\) \{[\s\S]*?\n\}\n/)![0]);
+    expect(noComments(added.map((l) => `${l}\n`).join('')))
+      .toBe(`${snippet}\n{\n\tlog {\n\t\timport afldb_log_format\n\t}\n}\n\n${HEADER_RULE}\n\t\timport afldb_log_format\n`);
+    expect(removed).toEqual([OLD_HEADER, '\t\tformat json', '\t\t# Do not log query strings: Advanced Search URLs are user input.']);
+  });
+
+  it('the prepared production patch only brings text that deploy/Caddyfile.production has', () => {
+    const { hunks, added, removed } = patchLines('prod');
+    expect(hunks).toHaveLength(4);
+    // Each hunk, applied, is a piece of the repository's own file.
+    const applied = hunks.map((hunk) => hunk.replace(/^\n/, '').trimEnd().split('\n').filter((l) => !l.startsWith('-')).map((l) => l.slice(1)).join('\n'));
+    for (const text of applied) expect(read('deploy/Caddyfile.production')).toContain(text);
+    expect(removed).toEqual([OLD_HEADER, OLD_HEADER]);
+    expect(added.filter((l) => l === HEADER_RULE)).toHaveLength(2);
+    expect(added.join('\n')).toMatch(/Next-Router-State-Tree delete[\s\S]*Next-Url delete[\s\S]*X-Action-Redirect/);
+  });
+
+  describe('the one-time link run (tools/dev/run-proxy-links.ts, AFLDB-ISSUE-430)', () => {
+    const TO = { listen: 3911, upstream: 3910, logs: '/w/logs' };
+    const adapted = (over: { dial?: string; filename?: string; host?: string } = {}) => JSON.stringify({
+      logging: { logs: { log0: { writer: { output: 'file', filename: over.filename ?? '/var/log/caddy/afldb-access.log' } } } },
+      apps: { http: { servers: { srv0: { listen: [':443'], routes: [{ match: [{ host: [over.host ?? 'beta.afldb.com'] }],
+        handle: [{ handler: 'reverse_proxy', upstreams: [{ dial: over.dial ?? '127.0.0.1:3100' }] }] }] } } } },
+    });
+
+    it('turns a host configuration into a loopback one with no live port, host name, log or admin endpoint', () => {
+      const config = isolateCaddyConfig(adapted(), TO);
+      expect(config.admin).toEqual({ disabled: true });
+      expect(config.apps.http.servers.srv0).toMatchObject({ listen: ['127.0.0.1:3911'], automatic_https: { disable: true } });
+      expect(JSON.stringify(config)).not.toMatch(/:3100|:443|afldb\.com|\/var\/log/);
+    });
+
+    it.each([[{ dial: 'localhost:3100' }, /upstream/], [{ filename: '/srv/other.log' }, /log file/], [{ host: 'x.afldb.com' }, /host name/]])(
+      'refuses a configuration that would still reach something live: %o', (over, message) => {
+        expect(() => isolateCaddyConfig(adapted(over), TO)).toThrow(message);
+      });
+
+    it('passes only when every check ran and passed', () => {
+      const all = (name: string, others: number) => Array.from({ length: FORMS_PER_TARGET + others }, (_, i) => (
+        { target: name, name: i < FORMS_PER_TARGET ? `form | ${i}` : `other ${i}`, ok: true, detail: '' }));
+      const run = [...all('direct', OTHERS_PER_TARGET.direct), ...all('dev', OTHERS_PER_TARGET.proxy)];
+      expect(verdict(run, 1)).toMatchObject({ ok: true, lines: ['FORMS 8 of 8 run, 8 as wanted', expect.any(String)] });
+      expect(verdict(run.slice(1), 1).ok).toBe(false);
+      expect(verdict(run.map((c, i) => (i === 40 ? { ...c, ok: false } : c)), 1).ok).toBe(false);
+      expect(verdict(run, 2).ok).toBe(false);
+      expect(verdict(all('direct', OTHERS_PER_TARGET.direct), 0).ok).toBe(false);
+    });
+
+    it('finds a token in a line, plain or in base64', () => {
+      const token = 'f00dfeed'.repeat(6);
+      expect(linesHolding(`a\nx${token}y\n${Buffer.from(token).toString('base64')}\nb`, [token])).toHaveLength(2);
+    });
   });
 
   // AFLDB-ISSUE-357 O-1. Behaviour is proven against a real Caddy (2.11.4 and 2.11.9) in
