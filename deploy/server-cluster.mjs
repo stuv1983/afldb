@@ -142,7 +142,7 @@ if (cluster.isPrimary) {
   // The primary leaves as soon as the last worker has: the listening socket is
   // the primary's, and nothing can answer in between. A worker still busy after
   // DRAIN_MS is killed; DRAIN_MS is the time the primary always used to wait,
-  // so no stop takes longer than before.
+  // so a busy worker holds a stop up no longer than before.
   const DRAIN_MS = 5000;
   const shutdown = (signal) => {
     if (stopping) {
