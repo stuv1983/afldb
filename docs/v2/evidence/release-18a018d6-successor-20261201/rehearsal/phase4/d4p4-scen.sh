@@ -60,6 +60,10 @@
 #      SHA256SUMS at that ref IS the staged manifest, and it descends from CAND-M; review F-006). The stale PREP is still the previous main d28d7160 (an ancestor of
 #      <REV>). New rollback behaviour (links prints the restart instruction, then ROLLBACK LEDGER PASS or CHECK FAIL exit 3 and the D-R5 line): rb_check below
 #      records them; in this container the host gate normally refuses the rollback first (links unchanged), so the ledger-line negatives are rehearse-d4.sh section H2.
+#  10. WHOLE-SECOND CLOCK (28 Dec 2026, cycle c1228): promote-checks asserts `waited-s=0`. The tool computes waited-s as a difference of bash's $SECONDS, which
+#      changes at every whole second of the clock, so a release typed just before a whole second prints 1 although nothing was waited for (emulated run of
+#      26 Dec: FAIL, with no RELEASING line). The harness now types that release just after a whole second (early_in_second). The assertion is unchanged, and a
+#      stricter one is added: no RELEASING line, which the tool prints whenever anything at all holds the lease.
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -167,6 +171,7 @@ hold_wait() { # close the hold's stdin, read its output to EOF, reap it; sets HR
   local l; exec 6>&-
   while IFS= read -r -t 120 -u 5 l; do HOUT+="$l"$'\n'; printf '    [hold %s] %s\n' "$HPID" "$l"; done
   wait "$HPID"; HRC=$?; exec 5<&-; rm -rf "$HD"; L RUN "hold pid $HPID ended (exit $HRC)"; }
+early_in_second() { local f; while :; do f=$((10#${EPOCHREALTIME#*.})); [ $f -ge 20000 ] && [ $f -lt 100000 ] && return; done; }   # 20 to 100 ms after a whole second (time(2) may lag a tick)
 hold_release() { L HARNESS "the owner types: release"; printf 'release\n' >&6; hold_wait; }
 released_is() { # ID EPOCH REFUSED CMDEXIT [INTERRUPTED]: the RELEASED line
   grep -qE "^PHASE4 HOLD RELEASED hold-id=$1 epoch=$2 from=[0-9TZ:-]+ to=[0-9TZ:-]+ refused-changes=$3 command-exit=$4${5:+ interrupted=$5}\$" <<< "$HOUT"
@@ -576,7 +581,8 @@ promote-checks)        # r12: promote --access-hold with no use lease, with anot
   need "the ACTIVE hold: PROMOTED, exit 0" $?
   has "$OUT" "afldb-phase4.sh use --hold-id $H -- systemctl restart afldb" && ! has "$OUT" "$BARE"; need "r13: only the leased restart is printed" $?
   ln_none
-  hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none
+  early_in_second; hold_release; [ $HRC = 0 ]; need "hold exit 0" $?; drained_ok "$H"; released_is "$H" "$E1" 0 none
+  ! grep -q '^PHASE4 HOLD RELEASING ' <<< "$HOUT"; need "the hold never printed RELEASING: the lease was free at once" $?
   grep -q "waited-s=0)" <<< "$HOUT"; need "nothing to wait for at release (waited-s=0)" $?
   X="no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0";;
 use-restart-eof)       # r12 (F-05, F-08): the owner's restart under `use`; EOF while it runs: RELEASING until it ends; a late lessee (use,
