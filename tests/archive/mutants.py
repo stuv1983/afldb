@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """AFLDB-ISSUE-352: does the harness notice when a protection is removed?
 
-    mutants.py [--jobs N]      Linux, not root. Exit 0 only when every mutant is caught.
+    mutants.py [--jobs N] [--part K/N]      Linux, not root. Exit 0 only when every mutant (of this part) is caught.
 
 Each mutant is a copy of afldb_archive.py with one protection taken out; harness.py (pg_harness.py where named) must fail on it. A mutant that survives is a
-protection nobody tests. The unchanged program must pass first. Not part of `npm test`.
+protection nobody tests. The unchanged program must pass first. A run ends at its first failing test. Not part of `npm test`.
 """
+import argparse
 import concurrent.futures
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -22,11 +24,13 @@ MUTANTS = [
     ('failure at one destination hidden', 'code = code or error.code', 'code = error.code if name == names[-1] else OK'),
     ('one failure ends the run', "            results.append((name, None, error))\n", "            results.append((name, None, error))\n            break\n"),
     ('a signal ends one destination only', '        except Stopped:\n            raise\n        except Exception as e:\n            error = as_archive_error(e)\n            if op', '        except Exception as e:\n            error = as_archive_error(e)\n            if op'),
-    ('no time limit', '[], [], max(0, deadline - time.monotonic()))[0]', '[], [], 999)[0]'),
+    ('no time limit', '                if time.monotonic() >= deadline:\n                    raise ArchiveError(NO_ANSWER', '                if False:\n                    raise ArchiveError(NO_ANSWER'),
+    ('a dropped signal is forgotten by the operation', '                stop_if_asked()\n                if time.monotonic() > deadline:', '                if time.monotonic() > deadline:'),
+    ('a dropped signal is forgotten by the program', '            stop_if_asked()\n            if not select.select(', '            if not select.select('),
     ('hanging operation not recorded', 'if op and error.code == NO_ANSWER:', 'if False:'),
     ('a process left behind keeps the lock', '            if lock_fd is not None:\n                os.close(lock_fd)\n', ''),
     ('a hanging source silences the alarm', 'isolated(common, PROBE_SECONDS, PROBE_GRACE, lock_fd)', 'common()'),
-    ('work goes on after the program was killed', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)', '            pass'),
+    ('work goes on after the program was killed', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: the lock', '            pass  #'),
     ('a state that cannot be written hides the problems', "        found.append((error.code, f'status.json was not written: {error}'))", '        raise'),
     ('root accepted', 'if os.geteuid() == 0:', 'if False:'),
     ('time in the future is recent', 'elif not -3600 <= now() - epoch <= limit_hours * 3600:', 'elif not now() - epoch <= limit_hours * 3600:'),
@@ -52,7 +56,7 @@ MUTANTS = [
     ('large dump stops the others', '                copy.remove(name)\n', '                copy.clear()\n'),
     ('growing source copied without end', 'if plain[1] > limit:', 'if False:'),
     ('disk not rechecked', '        if not same:\n', '        if False:\n'),
-    ('disk not rechecked before the rename', '                disk.recheck()\n                if stored in', '                if stored in'),
+    ('disk not rechecked before the rename', '            disk.recheck()\n            if stored in', '            if stored in'),
     ('disk not rechecked at the end', '                detail = action(disk)\n                disk.recheck()\n', '                detail = action(disk)\n'),
     ('disk not rechecked before a deletion', '        disk.recheck()\n        self.remember(', '        self.remember('),
     ('managed directory of others accepted', 'if st.st_dev != self.dev or st.st_uid != os.geteuid() or st.st_mode & 0o077:', 'if st.st_dev != self.dev:'),
@@ -62,7 +66,7 @@ MUTANTS = [
     ('symbolic links followed', 'os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent', 'os.O_RDONLY | os.O_DIRECTORY, dir_fd=parent'),
     # An invalid backup becomes the latest verified one
     ('source checksum ignored', 'if source_sha != expected:', 'if False:'),
-    ('dump not read', '                tables = table_data_entries(self.cfg, src, SOURCE_INVALID)', '                tables = 1'),
+    ('dump not read', '            tables = table_data_entries(self.cfg, src, SOURCE_INVALID, self.space)', '            tables = 1'),
     ('no read-back', 'if (back_sha, back_bytes) != (stored_sha, stored_bytes):', 'if False:'),
     ('newest dump not re-read', 'while entries and max(entries) not in fresh and not self.intact(disk, entries[max(entries)]):', 'while False:'),
     ('verify finds nothing', 'if not self.intact(disk, entries[name]):', 'if False:'),
@@ -77,14 +81,77 @@ MUTANTS = [
     # The content of a dump acts
     ('programs that read a dump not confined', '            kernel(libc.syscall, LANDLOCK_RESTRICT, rules, 0)\n', ''),
     ('restore with all rights', "RESTORE_ROLE = 'LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'", "RESTORE_ROLE = 'LOGIN SUPERUSER'", 'pg_harness.py'),
-    ('restore not confined', "inside = {'preexec_fn': confinement.enter_context(confined(cfg, work, sock)), 'cwd': work}", "inside = {'cwd': work}", 'pg_harness.py'),
+    ('restore not confined', "inside = {'preexec_fn': enter, 'cwd': work, 'space': space}", "inside = {'cwd': work, 'space': space}", 'pg_harness.py'),
+    ('temporary PostgreSQL not confined', 'stdout=server_log, stderr=server_log, preexec_fn=enter, cwd=work)', 'stdout=server_log, stderr=server_log, cwd=work)', 'pg_harness.py'),
+    # A dump uses up what others need (dumps that really do: limits_harness.py)
+    ('workspace need not be in memory', "if not here or here[-1]['root'] != '/' or here[-1]['fstype'] != 'tmpfs':", 'if False:'),
+    ('workspace on a disk accepted', " or here[-1]['fstype'] != 'tmpfs':", ':'),
+    ('workspace without a size accepted', 'if not 0 < self.size <= cfg.max_work_mib << 20:', 'if self.size > cfg.max_work_mib << 20:'),
+    ('workspace too large accepted', 'if not 0 < self.size <= cfg.max_work_mib << 20:', 'if not 0 < self.size:'),
+    ('no memory limit accepted', 'if memory is None or memory > cfg.max_memory_mib << 20 or', 'if memory is not None and memory > cfg.max_memory_mib << 20 or'),
+    ('high memory limit accepted', ' or memory > cfg.max_memory_mib << 20 or', ' or'),
+    ('swap accepted', ' or swap != 0 or', ' or'),
+    ('no process limit accepted', ' or processes is None \\\n                or', ' or processes is not None and'),
+    ('limits of the groups above ignored', 'for group in self._groups():', 'for group in self._groups()[:1]:'),
+    ('high process limit accepted', 'processes > cfg.max_processes:', 'False:'),
+    ('files without a limit accepted', 'if not 0 < files <= cfg.max_work_files:', 'if files > cfg.max_work_files:'),
+    ('too many files accepted', 'if not 0 < files <= cfg.max_work_files:', 'if not files:'),
+    ('full workspace reported as a bad dump', "return 'the workspace was full' if full else None", 'return None'),
+    ('workspace without free files reported as a bad dump', " or not self.probe.files(self.cfg.work_dir)[1]", ''),
+    ('fairly full workspace excuses a bad dump', 'used > size * WORK_GONE', 'used > size * WORK_FULL'),
+    ('short write reported as a bad dump', '|wrote only \\d+ of \\d+ bytes', ''),
+    ('hint of PostgreSQL ignored', '|Check free disk space', ''),
+    ('a limit is a success', 'LIMITED = 51 ', 'LIMITED = 0 '),
+    ('time for the whole run, not each dump', '        self.space.begin()\n        try:\n', '        try:\n'),
+    ('endless output', '                        if total > limit:', '                        if False:'),
+    ('endless messages kept', 'err = err if len(err) <= STDERR_KEPT else', 'err = err if True else'),
+    ('messages passed on as they are', "return re.sub(r'[^ -~]', '?', text)[:300]", 'return text'),
+    ('no time limit for a dump', '        if time.monotonic() > self.deadline:', '        if False:'),
+    ('full workspace not noticed', '        if self.peak > self.size * WORK_FULL:', '        if False:'),
+    ('host without memory not noticed', '        if self.probe.available() < self.cfg.memory_reserve_mib << 19:', '        if False:'),
+    ('restore started without room', '        if need > self.size * WORK_FULL -', '        if False and need > self.size * WORK_FULL -'),
+    ('restore started without free memory', '        if self.probe.available() < self.memory +', '        if False and self.probe.available() < self.memory +'),
+    ('lack of memory reported as a bad dump', '        if self.probe.out_of_memory() > self.ended:', '        if False:'),
+    ('limit reported as a bad dump', 'raise ArchiveError(LIMITED if cause else code,', 'raise ArchiveError(code,'),
+    ('one excessive dump stops the others', 'if e.code not in (SOURCE_INVALID, LIMITED):', 'if e.code != SOURCE_INVALID:'),
+    ('memory dumps written', '            resource.setrlimit(resource.RLIMIT_CORE, (core, core))\n', ''),
+    ('children outlive an operation', '            end_descendants(os.getpid())\n            write_all(w,', '            write_all(w,'),
+    ('children get out from under it', '            kernel(libc.prctl, 36, 1, 0, 0, 0)', '            pass'),
+    ('children outlive a stopped operation', '            end_descendants(pid, 5)\n', ''),
+    ('PostgreSQL outlives the program', '            kernel(libc.prctl, 1, int(signal.SIGKILL), 0, 0, 0)  # PR_SET_PDEATHSIG: end with this program\n', '', 'pg_harness.py'),
+    ('anything removed from the workspace', "if not re.fullmatch(r'restore-\\d{8}T\\d{6}Z-\\d+|gpg-\\w{8}', d) or", 'if'),
+    # Archives that look right and are useless
+    ('new file not decrypted', '                        key.prove(f.fileno(), source_sha, self.recipients)', '                        pass'),
+    ('decrypted bytes not compared', '        if digest.hexdigest() != expected:', '        if False:'),
+    ('recipient not checked', '        if len(named) != 2 or not recipients & set(named):', '        if False:'),
+    ('one-time key not in memory', 'gpg_home(self.cfg.work_dir)', 'gpg_home(self.cfg.state_dir)'),
+    ('empty table accepted', 'if n and not rows.get(t)]', 'if False]'),
+    ('missing table accepted', 'if n and not rows.get(t)]', 'if n and rows.get(t) == 0]'),
+    ('empty table accepted, real restore', 'if n and not rows.get(t)]', 'if False]', 'pg_harness.py'),
+    ('loss in a single table accepted', 'if rows.get(t) and less(rows[t], n, self.cfg.max_drop_percent)]', 'if False]'),
+    ('row counts not recorded', "'checks': values, 'rows': rows,", "'checks': values,"),
+    ('accepted change forgotten for tables', 'most, had = {}, {}\n            for', 'most = {}\n            for'),
+    ('newer proofs counted as earlier', '.items() if n < name):', '.items()):'),
+    ('any row count believed', 'type(v) is int and 0 <= v < 1 << 60', 'True'),
+    ('record grows with the names', 'if len(json.dumps(rows, indent=1)) > ROWS_KEPT:', 'if False:'),
+    ('all lost tables in the message', '"; ".join(less[:12])', '"; ".join(less)'),
+    ('smaller dump accepted', '        if less:\n', '        if False:\n'),
+    ('many small steps accepted', 'seen[key] = max(value, seen.get(key, 0))', 'seen[key] = value'),
+    ('accepted change forgotten', "if r.get('change_accepted'):", 'if False:'),
+    ('change accepted without a name', "if args.op == 'restore-check' and args.accept_change and not args.name:", 'if False:'),
+    ('an old dump makes the proof look new', 'newest = max(disk.proofs(entries)[0])', 'newest = name'),
+    ('workspace warning', 'if isinstance(used, int) and used > 70:', 'if False:'),
     # Something is deleted that must stay
+    ('deletion before anything is proven', '        if not restored:\n            return names\n', ''),
+    ('restored dumps displaced', ' | retained(self.cfg, restored)', ''),
+    ('decrypted dumps displaced', ' | retained(self.cfg, decrypted)', ''),
+    ('proof of other bytes accepted', "if entries[r['name']]['source_sha256'] == r['source_sha256']:", "if r['name'] in entries:"),
     ('backdated dumps displace genuine ones', '        if displacing:\n', '        if False:\n'),
     ('retention after a problem', '        elif not problems:\n', '        else:\n'),
     ('hold ignored', '        if held:\n            problems', '        if False:\n            problems'),
     ('no limit on deletions', 'if len(delete) > self.cfg.max_delete_per_run', 'if len(delete) > 10**9 + self.cfg.max_delete_per_run'),
     ('no allowance after an interruption', ' + max(0, now() - seen) // 86400', ''),
-    ('pointers not protected', " | {max(names)} | {disk.pointer(p).get('name') for p in (LATEST, RESTORED)}", ''),
+    ('pointers not protected', "| {max(names)} | {disk.pointer(p).get('name') for p in (LATEST, RESTORED)}", ''),
     ('weeks and months not kept', '        keep.update(last[p] for p in sorted(last)[len(last) - min(count, len(last)):])\n',
      '        keep.update(last[p] for p in sorted(last)[len(last) - min(count, len(last)):])\n        break\n'),
     ('unexpected objects ignored', '        if extra:\n', '        if False:\n'),
@@ -112,19 +179,33 @@ MUTANTS = [
 
 
 def harness(path, script='harness.py'):
-    p = subprocess.run([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
-    return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', p.stdout, re.M)
+    """(exit code, failed tests). A mutant without a time limit hangs: that is caught too."""
+    p = subprocess.Popen([sys.executable, f'{HERE}/{script}'], env={**os.environ, 'AFLDB_ARCHIVE_TOOL': path}, text=True,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        output = p.communicate(timeout=600)[0]
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
+        return 1, ['(hangs)']
+    return p.returncode, re.findall(r'^(?:FAIL|ERROR): (\w+)', output, re.M)
 
 
 def main():
-    jobs = int(sys.argv[2]) if sys.argv[1:2] == ['--jobs'] else 4
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--part', default='1/1')
+    args = parser.parse_args()
+    part, parts = map(int, args.part.split('/'))
+    if not 1 <= part <= parts:
+        parser.error('--part K/N needs 1 <= K <= N')
+    mutants = MUTANTS[part - 1::parts]
     with open(TOOL, encoding='utf-8') as f:
         source = f.read()
     if harness(os.path.abspath(TOOL)) != (0, []):
         sys.exit('the unchanged program does not pass its harness')
     survived = 0
-    with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+    with tempfile.TemporaryDirectory(prefix='afldb-mutants-') as tmp, concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         def run(item):
             number, (_, old, new, *script) = item
             if source.count(old) != 1:
@@ -133,11 +214,11 @@ def main():
             with open(path, 'w', encoding='utf-8') as f:
                 f.write(source.replace(old, new))
             return harness(path, *script)
-        for (name, *_), (code, tests) in zip(MUTANTS, pool.map(run, enumerate(MUTANTS))):
+        for (name, *_), (code, tests) in zip(mutants, pool.map(run, enumerate(mutants))):
             caught = code == 1 and tests
             survived += not caught
             print(f'{"caught  " if caught else "SURVIVED"} {name}: {", ".join(sorted(set(tests)))}', flush=True)
-    print(f'{len(MUTANTS) - survived} of {len(MUTANTS)} mutants caught')
+    print(f'{len(mutants) - survived} of {len(mutants)} mutants caught')
     return 1 if survived else 0
 
 
