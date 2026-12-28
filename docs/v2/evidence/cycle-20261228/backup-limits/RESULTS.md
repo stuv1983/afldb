@@ -10,6 +10,7 @@ Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account wi
 | `pg_harness.py`, `5914184b` (the file is unchanged since) | 23 / 0 / 0 | 0 |
 | `limits_harness.py`, `4dfcf5bb` | 49 / 0 / 0 | 0 |
 | the same, three earlier versions | 47 / **1** / 0; 48 / 0 / 0; 48 / **1** / 0 (below) | 1; 0; 1 |
+| the same in the third review, `a57d255d` | 48 / **1** / 0 (below) | 1 |
 | `container_harness.py`, `5914184b` | 4 / 0 / 0 | 0 |
 | `mutants.py`, only the 35 new or related of 163, `5914184b` | 32 caught, **3 survived** (below) | 1 |
 | the 6 that concern left-over processes, `4dfcf5bb` | 6 caught | 0 |
@@ -17,7 +18,9 @@ Host streamanator, kernel 6.8, Python 3.12, PostgreSQL 16, gpg 2.4.4, account wi
 
 **Too few processes, real** (`test_too_few_processes`): other programs leave room for 1 to 15, or 40. `run` ends with 51 for 1 and with 0 above; the restore check with 51 up to 7 and
 with 0 from 8. The first version of the correction gave 50 once: `initdb` then says that it found no PostgreSQL, and not why. The program now also reads the kernel's count of refused processes.
-The third version failed on its premise only: ended processes of the case before still counted. It now waits for a steady count; the assertion is the same.
+**The case itself failed now and then, twice in all:** once here (48 / 1 / 0, exit 1, `19 != 13`) and once in the review (48 / 1 / 0, exit 1, `9 != 15`), each time in its premise, the number of processes at the start.
+The cause, found by the reviewer: Docker runs the health check of the image in the container, which adds exactly six processes for a moment. An earlier version of this page blamed ended processes of the case before; that was
+wrong, and the wait for a steady count that came with it does not help against it. Both container harnesses now run without the health check; the assertion is the same.
 A server that starts too slowly, or ends without a reason, is simulated.
 
 **A left-over process.** A PostgreSQL process of an earlier test of this cycle computed on for ten hours after its server, the program and the test were gone. That test had killed the process
@@ -26,7 +29,10 @@ killed (as for lack of memory): inside a unit until the unit ends, outside for e
 only the unit helps, so the runbook forbids to start it without one. Every case of the harness now looks for processes that work in its folder, whatever their parent is.
 
 **The three survivors** were the older ways of ending processes: the new one did their work and hid that they were missing. Their case now runs without the new one.
-The full unit suite was not repeated for this change.
+
+**After the third review (program at `2ddeb9a7`).** Two guards had no test: refusals of processes from before the start must not count, and left-over processes must also end when the program is stopped at the same moment.
+Both have one now. The program also says in its log when it ended something, or when something does not end. The 10 mutants that concern these parts: 10 caught, exit 0; one of them was caught only because it broke the program, and was
+rewritten afterwards. The four lanes are run at the commit that holds this page, so their results stand in the record of the cycle and not here. The full unit suite was not repeated for this change.
 
 ## After the review (the program at `1306a788`, the final tests at `9d31db5b`; `6afce826` is that with `origin/main` `f0274daf` merged)
 
