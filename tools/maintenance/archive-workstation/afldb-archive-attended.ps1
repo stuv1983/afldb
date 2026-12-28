@@ -7,7 +7,7 @@ $Program = $PSScriptRoot
 $Archive = [string]([IO.File]::ReadAllText("$Program\config.json") | ConvertFrom-Json).destination
 $Fetch = "$env:COMPUTERNAME\afldb-fetch"
 
-# Everything except a fetch, in this console: Initialize, Verify, Status, RecordTest, TestAlarm.
+# Everything except a fetch, in this console: Initialize, Check, Verify, Status, RecordTest, TestAlarm.
 function Archive {
   if ("$args" -match '(^|\s)-Mode\s+Fetch(\s|$)') { throw 'use ArchiveFetch: only the fetch account may use the key' }
   & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "$Program\afldb-archive-fetch.ps1" -ConfigPath "$Program\config.json" -Operational @args

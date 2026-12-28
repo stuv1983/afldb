@@ -1,0 +1,526 @@
+== d4p4-run c1228-d4p4-vm 2026-12-28T05:39:23Z workstation Office; worktree D:/dev/afldb-worktrees/20261228/351
+== d4p4-host c1228-d4p4-vm 2026-12-28T05:41:06Z host=streamanator id=[removed] docker 29.1.3 build-cache-before=[Cache entries, 0]
+== scenario promote-checks 05:41:57
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 12d9ed02d2ad54c9a8282b83bbd8e28d
+[CHECK] ok   no use lease on this boot: REFUSED before validation, exit 1
+[CHECK] ok   nothing changed
+[CHECK] ok   another hold-id: REFUSED before validation
+[CHECK] ok   an upper-case hold-id: REFUSED as malformed
+[CHECK] ok   nothing changed
+[CHECK] ok   the ACTIVE hold: PROMOTED, exit 0
+[CHECK] ok   r13: only the leased restart is printed
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=0a897ccf8a250064 epoch=12d9ed02d2ad54c9a8282b83bbd8e28d refused-changes=0 command-exit=none
+[CHECK] ok   the hold never printed RELEASING: the lease was free at once
+[CHECK] ok   nothing to wait for at release (waited-s=0)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-checks PASS expect=no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0 got=no-lease=REFUSED,other-id=REFUSED,malformed=REFUSED,active=PROMOTED,release waited-s=0
+== scenario promote-checks exit 0 containers-left=0
+== scenario promote-hold-eof 05:42:52
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now d5e2f62b844e06d9e55c54df06a52503
+[CHECK] ok   hold ACTIVE (5540bd803d59b9a6)
+[CHECK] ok   the hold made the use lease root:arm 0640 (root:arm 640)
+[CHECK] ok   the real promotion paused at its final access-hold check, inside the links lock
+[CHECK] ok   root sees arm's lessee 341 in /proc/341/fd (CAP_SYS_PTRACE; leases=none checks are not blind)
+[CHECK] ok   promotion holds the links lock at the pause
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 341 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   hold-status --hold-id: RELEASING (not active), exit 1; LEASES names the promotion 341(node,uid=1000)
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=5540bd803d59b9a6 epoch=d5e2f62b844e06d9e55c54df06a52503)
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   epoch unchanged and no RELEASED while promotion holds the lease
+[CHECK] ok   the resumed promotion REFUSED at its final check (the hold is releasing), exit 1
+[CHECK] ok   the refusal says no link was switched
+[CHECK] ok   links and events.log unchanged (current=releases/aaaaaaaaaaaa-r12FixtureA previous=releases/cccccccccccc-r12FixtureP events=e3b0c44298fc1c14); links lock released
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=5540bd803d59b9a6 epoch=d5e2f62b844e06d9e55c54df06a52503 refused-changes=1 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the hold): epoch now 934b002bd8b5bc5670ef628de4da3814
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-eof PASS expect=pause-at-final-check:EOF->RELEASING(names promote),status=RELEASING,invalidate=REFUSED,promote=REFUSED(exit 1,links unchanged),then DRAINED->RELEASED got=pause-at-final-check:EOF->RELEASING(names promote),status=RELEASING,invalidate=REFUSED,promote=REFUSED(exit 1,links unchanged),then DRAINED->RELEASED
+== scenario promote-hold-eof exit 0 containers-left=0
+== scenario promote-hold-term 05:43:54
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 8b2fc87d9969eadd8093c3a5c37b142a
+[CHECK] ok   the real promotion paused at its final access-hold check
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 339 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=ebb8d29fc939c453
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   the resumed promotion REFUSED (the hold is releasing), exit 1
+[CHECK] ok   links and events.log unchanged
+[CHECK] ok   hold exit 143
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=ebb8d29fc939c453 epoch=8b2fc87d9969eadd8093c3a5c37b142a refused-changes=1 command-exit=none interrupted=TERM
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the hold): epoch now 84e309efaf1a837a5d57a8abed7b5ac3
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-term PASS expect=pause-at-final-check:TERM->RELEASING,invalidate=REFUSED,promote=REFUSED(links unchanged),RELEASED(interrupted=TERM,exit 143) got=pause-at-final-check:TERM->RELEASING,invalidate=REFUSED,promote=REFUSED(links unchanged),RELEASED(interrupted=TERM,exit 143)
+== scenario promote-hold-term exit 0 containers-left=0
+== scenario promote-hold-kill9 05:44:49
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 6200124cac2872bdd50cf503f544ff2d
+[CHECK] ok   the real promotion paused at its final access-hold check
+[CHECK] ok   the killed hold exited 137 without RELEASED
+[CHECK] ok   hold-status after kill -9: NONE (stale record), LEASES names the promotion, exit 1
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 339(node,uid=1000))
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   the refusal prints the root kill line
+[CHECK] ok   the resumed promotion REFUSED (the hold's process ended), exit 1
+[CHECK] ok   links and events.log unchanged
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the promotion ended): epoch now c859e889f8341f4b9d2c9cd3a01f73e2
+[CHECK] ok   the change proceeds once no lessee is left
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-hold-kill9 PASS expect=pause-at-final-check:kill-9->status=NONE(LEASES names promote),invalidate=REFUSED(lease),promote=REFUSED(links unchanged),then invalidate=PASS got=pause-at-final-check:kill-9->status=NONE(LEASES names promote),invalidate=REFUSED(lease),promote=REFUSED(links unchanged),then invalidate=PASS
+== scenario promote-hold-kill9 exit 0 containers-left=0
+== scenario promote-after-check-eof 05:45:46
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 9be1b17a8f908a959ea61b755cb6321a
+[CHECK] ok   the real promotion paused just before its first rename (after the final check)
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 332 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=1805ceb20dde20c3
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   no DRAINED before the promotion has exited
+[CHECK] ok   the promotion completed (exit 0) and names the restart under the hold
+[CHECK] ok   r13: the held promotion prints only the leased restart (no bare systemctl restart afldb)
+[CHECK] ok   links current=bbbbbbbbbbbb-r12FixtureB previous=aaaaaaaaaaaa-r12FixtureA
+[CHECK] ok   the promote event records accessHold {holdId, epoch, boot}
+[CHECK] ok   the access epoch was unchanged through the switch
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=1805ceb20dde20c3 epoch=9be1b17a8f908a959ea61b755cb6321a refused-changes=1 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   rollback with no hold at all: exit 0, --access-hold ignored
+[CHECK] ok   r13: rollback keeps the ordinary restart instruction
+[CHECK] ok   rolled back: current=aaaaaaaaaaaa-r12FixtureA previous=bbbbbbbbbbbb-r12FixtureB
+[CHECK] ok   invalidate PASS (after the hold): epoch now 122df9d592bc1f07784f61fc691b5b85
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO promote-after-check-eof PASS expect=pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated got=pause-after-check:EOF->RELEASING,invalidate=REFUSED,switch completes(exit 0,accessHold in event),epoch unchanged,RELEASED after promote,rollback ungated
+== scenario promote-after-check-eof exit 0 containers-left=0
+== scenario use-restart-eof 05:46:44
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 898cf9d0da31e0d2fc5e272e89726352
+[CHECK] ok   use ACTIVE: the stand-in restart runs under the lease
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 371 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   a late use is REFUSED (state=releasing), exit 1
+[CHECK] ok   a late promotion is REFUSED before validation
+[CHECK] ok   only the restart holds the lease (the hold and its drain wait excluded): the refused lessees left no lease
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: an access hold is being released (hold-id=584389ed0bebbb34
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   use DONE command-exit=0, exit 0
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=584389ed0bebbb34 epoch=898cf9d0da31e0d2fc5e272e89726352 refused-changes=1 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   after release: use is REFUSED, nothing run (recovery: roll back, or a new hold then use)
+[CHECK] ok   recovery: a new hold on the same GO is ACTIVE (5935e48da6bf00f6)
+[CHECK] ok   recovery: use under the new hold runs the restart, exit 0
+[CHECK] ok   use passes the command's exit status (9)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=5935e48da6bf00f6 epoch=898cf9d0da31e0d2fc5e272e89726352 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the holds): epoch now c82e9f12cc41bbf14c1fd30837ad2ecb
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO use-restart-eof PASS expect=use=ACTIVE,EOF->RELEASING(names restart),late use/promote=REFUSED(no extra lease),invalidate=REFUSED,DONE->RELEASED,after:use=REFUSED,new hold+use=PASS got=use=ACTIVE,EOF->RELEASING(names restart),late use/promote=REFUSED(no extra lease),invalidate=REFUSED,DONE->RELEASED,after:use=REFUSED,new hold+use=PASS
+== scenario use-restart-eof exit 0 containers-left=0
+== scenario hold-killed-during-use 05:48:03
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 60e97b0411118c97660222f3aff1db73
+[CHECK] ok   use ACTIVE, the stand-in restart started (330)
+[CHECK] ok   the hold exited 137
+[CHECK] ok   hold-status after kill -9: NONE (stale), LEASES names the restart
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   a second use is REFUSED (the hold's process ended)
+[CHECK] ok   the orphaned restart ran to its end (exit 0)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the orphaned restart ended): epoch now 7d17af15c594a4d0cf169eb9f44a1931
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hold-killed-during-use PASS expect=kill-9-during-use:status=NONE(LEASES names restart),invalidate=REFUSED(lease),use=REFUSED,then invalidate=PASS got=kill-9-during-use:status=NONE(LEASES names restart),invalidate=REFUSED(lease),use=REFUSED,then invalidate=PASS
+== scenario hold-killed-during-use exit 0 containers-left=0
+== scenario hold-wrong-boot 05:48:51
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now e391f89ed822635b5efdfc77c40e4ee4
+[CHECK] ok   hold REFUSED (another boot), exit 1
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   the epoch is unchanged
+SCENARIO hold-wrong-boot PASS expect=wrong-boot:REFUSED(exit 1),nothing-held got=wrong-boot:REFUSED(exit 1),nothing-held
+== scenario hold-wrong-boot exit 0 containers-left=0
+== scenario hold-epoch-none 05:49:15
+[CHECK] ok   hold REFUSED VOID (live epoch none), exit 1
+[CHECK] ok   no epoch file was written
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+SCENARIO hold-epoch-none PASS expect=epoch-none:REFUSED-VOID(exit 1),nothing-written got=epoch-none:REFUSED-VOID(exit 1),nothing-written
+== scenario hold-epoch-none exit 0 containers-left=0
+== scenario lease-squatter 05:49:35
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 40036aa730a661a68aa691871269eb67
+[CHECK] ok   another account cannot open the use lease (exit 66: flock: cannot open lock file /run/afldb-access/use.lock: Permission denied)
+[CHECK] ok   the squatter 297 holds the lease
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 297 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   the squatter is named 297(flock,uid=1000)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=8d062f434fd126ba epoch=40036aa730a661a68aa691871269eb67 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   the squatter 359 holds the lease
+[CHECK] ok   INVALIDATE RESULT REFUSED
+[CHECK] ok   the refusal names: PHASE4 INVALIDATE REFUSED: protected work that relies on a GO still holds the use lease /run/afldb-access/use.lock (open in: 359(flock,uid=1000))
+[CHECK] ok   the refused INVALIDATE changed nothing (sudoers scope, groups, sudo -l, epoch, applied record)
+[CHECK] ok   the refusal prints the root kill line
+[CHECK] ok   a hold can still be taken (it does not need the lease until release)
+[CHECK] ok   use is REFUSED while the lease is held exclusively
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=aa599cdf291fbb00 epoch=40036aa730a661a68aa691871269eb67 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   invalidate PASS (after the squatters): epoch now a301c2a8cf089241788bbc7f3e2dd56f
+[CHECK] ok   the respawning squatter holds the lease (found: 646 647 648 649 )
+[CHECK] ok   the refusal prints the durable remedy (chmod 0600, then kill)
+[CHECK] ok   after chmod 0600 and kill, no process holds the lease (the loops cannot re-open it)
+[CHECK] ok   invalidate PASSes after the remedy, exit 0, new epoch
+[CHECK] ok   the next hold restores the lease to root:arm 0640
+[CHECK] ok   hold exit 0
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO lease-squatter PASS expect=other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640 got=other uid=cannot open,arm shared squat->RELEASING names flock(uid=1000)+kill line->RELEASED after kill,exclusive squat->invalidate/use REFUSED,respawning squat->remedy(chmod 0600+kill)->invalidate PASS,next hold 0640
+== scenario lease-squatter exit 0 containers-left=0
+== scenario lease-preamble 05:50:48
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now d7de97b0046dc6ceac54af6deac45cce
+[CHECK] ok   the lease block is byte-identical in P2, P3, P4, P5 and r1-m119-migrate.sh (5 files; sha256 44216fe9338bb435, 40 lines)
+[CHECK] ok   no use lease: STOP
+[CHECK] ok   the ACTIVE hold: LEASE ACTIVE, the lease is held on fd 9, the re-check passes
+[CHECK] ok   another hold-id: STOP
+[CHECK] ok   a malformed hold-id: STOP
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 406 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   a releasing hold: STOP
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=2a3632957031dff8 epoch=d7de97b0046dc6ceac54af6deac45cce refused-changes=0 command-exit=none
+[CHECK] ok   after release: STOP (no hold)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO lease-preamble PASS expect=block identical in P2-P5;no-lease=STOP,active=LEASE ACTIVE(held, re-check),other-id=STOP,malformed=STOP,releasing=STOP,released=STOP got=block identical in P2-P5;no-lease=STOP,active=LEASE ACTIVE(held, re-check),other-id=STOP,malformed=STOP,releasing=STOP,released=STOP
+== scenario lease-preamble exit 0 containers-left=0
+== scenario use-bad-args 05:51:29
+[CHECK] ok   usage error, exit 2: use
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef
+[CHECK] ok   usage error, exit 2: use --hold-id xyz -- /usr/bin/true
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789ABCDEF -- /usr/bin/true
+[CHECK] ok   usage error, exit 2: use -- /usr/bin/true
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef --epoch 00000000000000000000000000000000 -- /usr/bin/true
+[CHECK] ok   usage error, exit 2: use --hold-id 0123456789abcdef --state /root/x -- /usr/bin/true
+[CHECK] ok   usage error, exit 2: hold-status --hold-id 0123456789abcdef -- /usr/bin/true
+[CHECK] ok   nothing was created (/run/afldb-access, /var/lib/afldb-access absent)
+SCENARIO use-bad-args PASS expect=8-malformed-use-calls=usage(exit 2),nothing-created got=8-malformed-use-calls=usage(exit 2),nothing-created
+== scenario use-bad-args exit 0 containers-left=0
+== scenario hostgate-enforced 05:51:49
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now fd76a631109a22fbb5ac31a0e89c1d8c
+[CHECK] ok   control, no option given: the fixture passes the gate by itself (exit 0, HOST GATE PASS, no ENFORCED line, no REFUSE)
+[CHECK] ok   --not-after alone: exit 0, the DEADLINE line once, no hold line (--access-hold absent = no hold, as before)
+[CHECK] ok   no use lease exists on this boot
+[CHECK] ok   (ii) no hold record, no use lease: exit 1, HOST GATE REFUSED, zero ACCESS HOLD ENFORCED lines, the refusal names the missing record
+[CHECK] ok   hold ACTIVE (fab6461292f6684b)
+[CHECK] ok   (i) the ACTIVE hold: exit 0, HOST GATE PASS, 'release: PROMOTION DEADLINE ENFORCED not-after=1798523521 not-reached' once and 'release: ACCESS HOLD ENFORCED hold-id=fab6461292f6684b active' once
+[CHECK] ok   (iii) another hold id: exit 1, HOST GATE REFUSED, zero hold lines, the refusal names the hold on record
+[CHECK] ok   fixture: another 32-hex epoch (a5996528bae2ace37194bef5d521db86)
+[CHECK] ok   (v) the live epoch changed under the ACTIVE hold: exit 1, HOST GATE REFUSED, the refusal names both epochs, zero hold lines
+[CHECK] ok   the epoch is restored in place (fd76a631109a22fbb5ac31a0e89c1d8c)
+[CHECK] ok   with the epoch restored the same call passes again (the refusal was the epoch, not the fixture)
+[CHECK] ok   (vi) --not-after in the past (1798433530): exit 1, HOST GATE REFUSED, zero DEADLINE ENFORCED lines (the hold is still reported: the two refusals are independent)
+[CHECK] ok   a lessee (use) runs the stand-in restart (488)
+[CHECK] ok   the hold is RELEASING: it waits for the protected work under it
+[CHECK] ok   RELEASING names the lessee 488 as pid(comm,uid=N) and prints the root kill line
+[CHECK] ok   (iv) a RELEASING hold (the owner ended it while a lessee runs): exit 1, HOST GATE REFUSED, zero hold lines
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=fab6461292f6684b epoch=fd76a631109a22fbb5ac31a0e89c1d8c refused-changes=0 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   (ii) after the hold was released: exit 1, HOST GATE REFUSED, zero hold lines
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hostgate-enforced PASS expect=control PASS(no options),hold optional,(ii) no record=REFUSED,(i) ACTIVE=PASS(DEADLINE once,HOLD once),(iii) other id=REFUSED,(v) epoch changed=REFUSED,(vi) past deadline=REFUSED(no DEADLINE line),(iv) releasing=REFUSED,after release=REFUSED,zero hold lines on every refusal got=control PASS(no options),hold optional,(ii) no record=REFUSED,(i) ACTIVE=PASS(DEADLINE once,HOLD once),(iii) other id=REFUSED,(v) epoch changed=REFUSED,(vi) past deadline=REFUSED(no DEADLINE line),(iv) releasing=REFUSED,after release=REFUSED,zero hold lines on every refusal
+== scenario hostgate-enforced exit 0 containers-left=0
+== scenario hostgate-old-tool 05:52:57
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 23ab1177d32968d28414a6c8f6c9c015
+[CHECK] ok   hold ACTIVE (bf67d35ecbefa298)
+[CHECK] ok   control: CAND's host-gate on this same hold and fixture prints both exact lines once (the absence below is the tool, not the state)
+[CHECK] ok   the stale host-gate prints zero 'ACCESS HOLD ENFORCED' lines (P4's grep -Fxc for 'release: ACCESS HOLD ENFORCED hold-id=bf67d35ecbefa298 active' = 0, not 1: P4 would STOP before promote)
+[CHECK] ok   the stale host-gate also prints no DEADLINE ENFORCED line (it predates --not-after)
+[CHECK] ok   the stale promote prints no 'ACCESS HOLD ENFORCED' line either
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   hold exit 0
+[CHECK] ok   RELEASED hold-id=bf67d35ecbefa298 epoch=23ab1177d32968d28414a6c8f6c9c015 refused-changes=0 command-exit=none
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO hostgate-old-tool PASS expect=control(CAND prints both lines),stale host-gate exit 0 with zero ACCESS HOLD ENFORCED and zero DEADLINE ENFORCED lines (P4 STOPs),stale promote recorded: exit 0 switched=YES got=control(CAND prints both lines),stale host-gate exit 0 with zero ACCESS HOLD ENFORCED and zero DEADLINE ENFORCED lines (P4 STOPs),stale promote recorded: exit 0 switched=YES
+== scenario hostgate-old-tool exit 0 containers-left=0
+== scenario p4-script-negatives 05:53:46
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] ok   sourced with R1_LIB_ONLY=1, the script defines p4_cutoff and p4_before_cutoff and returns (main did not run)
+[CHECK] ok   p4_cutoff PENDING: rc 1 and the PENDING STOP line
+[CHECK] ok   p4_cutoff '': rc 1 and a STOP line
+[CHECK] ok   p4_cutoff 'tomorrow': rc 1 and a STOP line
+[CHECK] ok   p4_cutoff '2026-12-08': rc 1 and a STOP line
+[CHECK] ok   p4_cutoff '2026-12-08 11:30:00': rc 1 and a STOP line
+[CHECK] ok   p4_cutoff '2026-02-30 11:30': rc 1 and a STOP line
+[CHECK] ok   p4_cutoff '2026-12-08 11:30' (tz database present): rc 0 and the AEDT epoch 1796689800
+[CHECK] ok   p4_before_cutoff at exactly CUTOFF*1000 ms: rc 0 (permitted)
+[CHECK] ok   p4_before_cutoff at CUTOFF*1000 + 1 ms: rc 1 (refused)
+[CHECK] ok   p4_before_cutoff at CUTOFF*1000 - 1 ms: rc 0 (permitted)
+[CHECK] ok   before: no /run/afldb-access (no hold, no use lease) on this boot
+[CHECK] ok   the NEW P4 script, literal unchanged, exits 1
+[CHECK] ok   it STOPs on the PENDING cutoff
+[CHECK] ok   no use lease was taken: no LEASE line, no /run/afldb-access, no lessee
+[CHECK] ok   neither the host-gate nor the promote step was reached
+[CHECK] ok   links unchanged and no events.log written (releases/d4-cur releases/d4-prev)
+SCENARIO p4-script-negatives PASS expect=p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link got=p4_cutoff PENDING/''/tomorrow/date-only/with-seconds/2026-02-30=rc 1 STOP,well-formed=rc 0 10 digits,p4_before_cutoff exact=0 +1ms=1,whole script STOPs on PENDING exit 1 before the lease and any link
+== scenario p4-script-negatives exit 0 containers-left=0
+== scenario p4-sitting-date 05:54:14
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] ok   tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads 'AEDT'; without tzdata every date check STOPs and these cases prove nothing)
+[CHECK] ok   yesterday, today and tomorrow are three distinct YYYY-MM-DD dates
+[CHECK] ok   the shipped P4 has one top-level CUTOFF_LOCAL='PENDING', one RESTART_BY_LOCAL='PENDING' and the r1_sitting_date "${CUTOFF_LOCAL%% *}" gate
+[CHECK] ok   before: no /run/afldb-access (no hold, no use lease) on this boot
+[CHECK] ok   P4 fixture i-tomorrow (cutoff '2026-12-29 23:50', restart '2026-12-29 23:55'): the copy differs from the shipped bytes by exactly 3 added lines (banner at line 2, 2 dated literal(s) marked FIXTURE-NOT-APPROVED) and 2 removed shipped literal(s) (PENDING, or the dated one)
+[CHECK] ok   (i-tomorrow) cutoff tomorrow (2026-12-29 23:50): exit 1
+[CHECK] ok   (i-tomorrow) the output has 'STOP today is 2026-12-28 (Australia/Melbourne), not the approved sitting date 2026-12-29'
+[CHECK] ok   (i-tomorrow) the output has 'STOP P4 runs only on the approved sitting date'
+[CHECK] ok   (i-tomorrow) no 'PASS sitting date' and no 'PASS checkout' line, and the checkout check was never reached (no 'STOP cannot read HEAD' / 'STOP checkout' line)
+[CHECK] ok   (i-tomorrow): no use lease was taken: no LEASE line, no /run/afldb-access, no lessee
+[CHECK] ok   (i-tomorrow): neither the host-gate nor the promote step was reached
+[CHECK] ok   (i-tomorrow): links unchanged and no events.log written (releases/d4-cur releases/d4-prev)
+[CHECK] ok   (i-tomorrow): zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   P4 fixture ii-yesterday (cutoff '2026-12-27 23:50', restart '2026-12-27 23:55'): the copy differs from the shipped bytes by exactly 3 added lines (banner at line 2, 2 dated literal(s) marked FIXTURE-NOT-APPROVED) and 2 removed shipped literal(s) (PENDING, or the dated one)
+[CHECK] ok   (ii-yesterday) cutoff yesterday (2026-12-27 23:50): exit 1
+[CHECK] ok   (ii-yesterday) the output has 'STOP today is 2026-12-28 (Australia/Melbourne), not the approved sitting date 2026-12-27'
+[CHECK] ok   (ii-yesterday) the output has 'STOP P4 runs only on the approved sitting date'
+[CHECK] ok   (ii-yesterday) no 'PASS sitting date' and no 'PASS checkout' line, and the checkout check was never reached (no 'STOP cannot read HEAD' / 'STOP checkout' line)
+[CHECK] ok   (ii-yesterday): no use lease was taken: no LEASE line, no /run/afldb-access, no lessee
+[CHECK] ok   (ii-yesterday): neither the host-gate nor the promote step was reached
+[CHECK] ok   (ii-yesterday): links unchanged and no events.log written (releases/d4-cur releases/d4-prev)
+[CHECK] ok   (ii-yesterday): zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   P4 fixture iii-today (cutoff '2026-12-28 23:50', restart '2026-12-28 23:55'): the copy differs from the shipped bytes by exactly 3 added lines (banner at line 2, 2 dated literal(s) marked FIXTURE-NOT-APPROVED) and 2 removed shipped literal(s) (PENDING, or the dated one)
+[CHECK] ok   (iii-today) cutoff today (2026-12-28 23:50): exit 1 (the run stops later: the checkout is not a git repository)
+[CHECK] ok   (iii-today) the output has 'PASS sitting date 2026-12-28 = today (Australia/Melbourne, AEDT)'
+[CHECK] ok   (iii-today) order: 'PASS sitting date' (output line 1) comes before the first 'STOP cannot read HEAD' / 'STOP checkout' line (output line 3)
+[CHECK] ok   (iii-today) no sitting-date STOP line and no 'PASS checkout' line
+[CHECK] ok   (iii-today): no use lease was taken: no LEASE line, no /run/afldb-access, no lessee
+[CHECK] ok   (iii-today): neither the host-gate nor the promote step was reached
+[CHECK] ok   (iii-today): links unchanged and no events.log written (releases/d4-cur releases/d4-prev)
+[CHECK] ok   (iii-today): zero node calls (/srv/op-node.log is empty)
+SCENARIO p4-sitting-date PASS expect=tz AEDT/AEST,fixture copies = shipped P4 +3/-2 lines (only the two literals),(i) cutoff tomorrow=exit 1 STOP today is X not the approved sitting date,(ii) cutoff yesterday=same,both before the checkout check/lease/links/node,(iii) cutoff today=PASS sitting date then STOP at the checkout (exit 1),still no lease,no node call,links and events.log unchanged got=tz AEDT/AEST,fixture copies = shipped P4 +3/-2 lines (only the two literals),(i) cutoff tomorrow=exit 1 STOP today is X not the approved sitting date,(ii) cutoff yesterday=same,both before the checkout check/lease/links/node,(iii) cutoff today=PASS sitting date then STOP at the checkout (exit 1),still no lease,no node call,links and events.log unchanged
+== scenario p4-sitting-date exit 0 containers-left=0
+== scenario op-date-gate 05:54:50
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] ok   before: no /run/afldb-access (no hold, no use lease) on this boot
+[CHECK] ok   p1: the shipped r1-p1-precheck.sh carries the top-level literal SITTING_DATE='PENDING' once
+[CHECK] ok   p1: exit 1
+[CHECK] ok   p1: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p1: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p1: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p1: no PASS line past the date gate
+[CHECK] ok   p2: the shipped r1-p2-ff.sh carries the top-level literal SITTING_DATE='PENDING' once
+[CHECK] ok   p2: exit 1
+[CHECK] ok   p2: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p2: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p2: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p2: no PASS line past the date gate
+[CHECK] ok   p3: the shipped r1-p3-build.sh carries the top-level literal SITTING_DATE='PENDING' once
+[CHECK] ok   p3: exit 1
+[CHECK] ok   p3: the output has 'STOP sitting date PENDING'
+[CHECK] ok   p3: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   p3: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   p3: no PASS line past the date gate
+[CHECK] ok   rawhead-baseline: the shipped r1-rawhead.sh carries the top-level literal SITTING_DATE='PENDING' once
+[CHECK] ok   rawhead-baseline: exit 1
+[CHECK] ok   rawhead-baseline: the output has 'STOP sitting date PENDING'
+[CHECK] ok   rawhead-baseline: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   rawhead-baseline: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   rawhead-baseline: no PASS line past the date gate
+[CHECK] ok   rawhead-check: the shipped r1-rawhead.sh carries the top-level literal SITTING_DATE='PENDING' once
+[CHECK] ok   rawhead-check: exit 1
+[CHECK] ok   rawhead-check: the output has 'STOP sitting date PENDING: check mode needs the dated baseline file'
+[CHECK] ok   rawhead-check: no LEASE line and no /run/afldb-access was created
+[CHECK] ok   rawhead-check: zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   rawhead-check: no PASS line past the date gate
+[CHECK] ok   p4: exit 1
+[CHECK] ok   p4: the output has 'STOP promotion cutoff PENDING'
+[CHECK] ok   p4: no LEASE line, no /run/afldb-access, no PASS line, zero node calls
+[CHECK] paths under /home/arm newer than the marker:  
+[CHECK] ok   no file under /home/arm was created or changed by any of the six runs (found: )
+SCENARIO op-date-gate PASS expect=P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',P4=exit 1 'STOP promotion cutoff PENDING',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm got=P1/P2/P3/rawhead-baseline=exit 1 'STOP sitting date PENDING',rawhead-check=exit 1 'check mode needs the dated baseline file',P4=exit 1 'STOP promotion cutoff PENDING',no LEASE line,no /run/afldb-access,zero node calls,nothing written under /home/arm
+== scenario op-date-gate exit 0 containers-left=0
+== scenario op-p1-gate 05:55:52
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   the bundle cloned as arm: main = PREP a484ce82, .git owned by arm
+[CHECK] ok   the clone holds commit 3439bb3f
+[CHECK] ok   the clone holds commit 18a018d6
+[CHECK] ok   the clone holds commit 17822b29
+[CHECK] ok   the clone holds commit 7d92042f
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] ok   tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads 'AEDT'; without tzdata r1_sitting_date admits no date at all)
+[CHECK] ok   today's Australia/Melbourne date '2026-12-28' is a YYYY-MM-DD the P1 date check accepts
+[CHECK] ok   the shipped P1 has exactly one top-level SITTING_DATE='PENDING' line
+[CHECK] ok   the fixture copy differs from the shipped P1 by exactly two added lines (banner at line 2, dated literal) and one removed line (the shipped literal, PENDING or dated)
+[CHECK] ok   (a) setup: main is at the superseded 18a018d6
+[CHECK] ok   (a) HEAD at 18a018d6: exit 1, 'STOP checkout HEAD 18a018d6c0862f4bf4c24e3f352ece3607bfff65 is none of SERVE', zero node calls, HEAD and git status unchanged
+[CHECK] ok   (b) setup: main is at PREP
+[CHECK] ok   (b) HEAD at PREP: exit 1, 'STOP checkout HEAD a484ce82a45da02e27ddf42cc3465eb54d9186e5 is none of SERVE', zero node calls, HEAD and git status unchanged
+[CHECK] ok   (c) setup: clean OLD, detached HEAD
+[CHECK] ok   (c) detached HEAD at OLD: exit 1, "is on 'HEAD', not main", zero node calls, HEAD and git status unchanged
+[CHECK] ok   (d) setup: OLD on main with one untracked file
+[CHECK] ok   (d) untracked file: exit 1, 'is not clean', zero node calls, HEAD unchanged, the untracked file is still there
+[CHECK] ok   (d) cleanup: the checkout is clean again
+[CHECK] ok   (e) setup: .git/index replaced by 16 garbage bytes (the original saved)
+[CHECK] (e) git status --porcelain as arm: exit 128, stdout []
+[CHECK] ok   (e) the defect: git status --porcelain exits non-zero (128) with EMPTY stdout
+[CHECK] ok   (e) the old test [ -z "$(git status --porcelain)" ] wrongly PASSES on the corrupt index (OLD-STYLE-PASSES)
+[CHECK] ok   (e) corrupt index: exit 1, 'STOP git status failed', no 'PASS start checkout' line, zero node calls, HEAD unchanged
+[CHECK] ok   (e) cleanup: the original index is restored and the checkout is clean
+[CHECK] ok   (f) setup: clean OLD on main
+[CHECK] ok   (f) PASS sitting date
+[CHECK] ok   (f) PASS start checkout 17822b29 on main
+[CHECK] ok   (f) P1 reached a node call (1) after the gate: /srv/op-node.log is non-empty
+[CHECK] ok   (f) no start-checkout STOP line
+[CHECK] ok   (f) order: 'PASS start checkout' (output line 5) comes before any line naming release.json or verify (output line 14)
+[CHECK] ok   (f) P1 is read-only here: HEAD and git status unchanged
+SCENARIO op-p1-gate PASS expect=tz AEDT/AEST,fixture copy = shipped P1 +2/-1 lines,(a) 18a018d6=STOP none of SERVE,(b) PREP=STOP none of SERVE,(c) detached=STOP on 'HEAD',(d) untracked=STOP not clean,(e) corrupt index=STOP git status failed (old test passed),each with zero node calls,(f) clean OLD=PASS start checkout then a node call got=tz AEDT/AEST,fixture copy = shipped P1 +2/-1 lines,(a) 18a018d6=STOP none of SERVE,(b) PREP=STOP none of SERVE,(c) detached=STOP on 'HEAD',(d) untracked=STOP not clean,(e) corrupt index=STOP git status failed (old test passed),each with zero node calls,(f) clean OLD=PASS start checkout then a node call
+== scenario op-p1-gate exit 0 containers-left=0
+== scenario op-p2-fetch 06:08:20
+[CHECK] ok   invalidate PASS (fixture: E1): epoch now 8b428ab74850e05139ecaaf820ef9690
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   the bundle cloned as arm: main = PREP a484ce82, .git owned by arm
+[CHECK] ok   the clone holds commit 3439bb3f
+[CHECK] ok   the clone holds commit 18a018d6
+[CHECK] ok   the clone holds commit 17822b29
+[CHECK] ok   the clone holds commit 7d92042f
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] ok   tz data: TZ=Australia/Melbourne reads AEDT or AEST (it reads 'AEDT'; without tzdata r1_sitting_date admits no date at all)
+[CHECK] ok   today's Australia/Melbourne date '2026-12-28' is a YYYY-MM-DD the P2 date check accepts
+[CHECK] ok   the shipped P2 ('PENDING') and the previous (SREV4) P2 (PENDING) each carry exactly one top-level SITTING_DATE line
+[CHECK] ok   the shipped P2 guards its git fetch origin (|| { ...; return 1; }) and the previous bytes run a bare, unguarded git fetch origin
+[CHECK] ok   P2 fixture of r1-p2-ff.sh: the copy differs from the shipped bytes by exactly 2 added lines (banner at line 2, 1 dated literal(s) marked FIXTURE-NOT-APPROVED) and 1 removed shipped literal(s) (PENDING, or the dated one)
+[CHECK] ok   P2 fixture of r1-p2-ff-r2.sh: the copy differs from the shipped bytes by exactly 2 added lines (banner at line 2, 1 dated literal(s) marked FIXTURE-NOT-APPROVED) and 1 removed shipped literal(s) (PENDING, or the dated one)
+[CHECK] ok   setup: clean OLD 17822b29 on main, refs/remotes/origin/main = PREP a484ce82
+[CHECK] ok   hold ACTIVE (c24c90bf120cc5b8): the lease P2 takes before its fetch exists
+[CHECK] ok   (u) setup: origin is /srv/no-such-remote.bundle, which does not exist
+[CHECK] (u) setup: git fetch origin as arm: exit 128, output [fatal: '/srv/no-such-remote.bundle' does not appear to be a git repository|fatal: Could not read from remote repository.||Please make sure you have the correct access rights|and the repository exists.|]
+[CHECK] ok   (u) setup: git fetch origin FAILS (exit 128) and the cached refs/remotes/origin/main still equals PREP a484ce82 (the stale value the old code compared)
+[CHECK] ok   (u) fixed bytes: exit 1
+[CHECK] ok   (u) the output has 'STOP git fetch origin failed (exit'
+[CHECK] ok   (u) no 'P2 RESULT PASS'
+[CHECK] ok   (u) no 'PASS CAND is an ancestor of origin/main' line and no 'origin/main = ' line (the cached ref was never read)
+[CHECK] ok   (u) the run reached the fetch inside the lease: 'PASS sitting date', 'LEASE ACTIVE (start): hold-id=c24c90bf120cc5b8' and 'PASS start checkout 17822b29e6de2b6248cd7ada4221800fd81e0003 on main' are printed
+[CHECK] ok   (u) HEAD is unchanged (OLD 17822b29)
+[CHECK] ok   (u) refs/remotes/origin/main is unchanged (PREP a484ce82)
+[CHECK] ok   (u) git status --porcelain --untracked-files=all hash is unchanged (e3b0c44298fc1c14)
+[CHECK] ok   (u) zero node calls (/srv/op-node.log is empty)
+[CHECK] ok   (t) setup: clean OLD 17822b29 on main, refs/remotes/origin/main = PREP a484ce82
+[CHECK] ok   (t) setup: origin is still /srv/no-such-remote.bundle
+[CHECK] ok   (t) previous bytes: no 'STOP git fetch origin failed' (the guard is absent)
+[CHECK] ok   (t) the fetch really failed in this run (git printed a 'fatal:' line)
+[CHECK] ok   (t) the defect: the previous bytes print 'origin/main = a484ce82a45da02e27ddf42cc3465eb54d9186e5' although the fetch failed (the CACHED ref was read)
+[CHECK] ok   (t) the defect: the previous bytes print 'PASS CAND is an ancestor of origin/main' on the cached ref
+[CHECK] ok   (t) restore: clean OLD 17822b29 on main, refs/remotes/origin/main = PREP a484ce82
+[CHECK] ok   (s) setup: origin is the bundle /srv/rehearse.bundle
+[CHECK] ok   (s) no 'STOP git fetch origin failed' (the guard does not trip on a good remote)
+[CHECK] ok   (s) the output has 'origin/main = a484ce82a45da02e27ddf42cc3465eb54d9186e5'
+[CHECK] ok   (s) the output has 'PASS CAND is an ancestor of origin/main'
+[CHECK] ok   (s) the output has 'PASS checkout HEAD = CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310'
+[CHECK] ok   (s) the pre-fast-forward lease re-check passed ('LEASE ACTIVE (before-ff)')
+[CHECK] ok   (s) HEAD is CAND 3439bb3f afterwards (was OLD) and refs/remotes/origin/main = PREP
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+[CHECK] ok   hold exit 0
+[CHECK] ok   the hold printed DRAINED before RELEASED
+[CHECK] ok   RELEASED follows DRAINED
+[CHECK] ok   RELEASED hold-id=c24c90bf120cc5b8 epoch=8b428ab74850e05139ecaaf820ef9690 refused-changes=0 command-exit=none
+[CHECK] ok   no hold record in /run/afldb-access
+[CHECK] ok   the access lock is free
+[CHECK] ok   leases=none: no process holds the use lease (found: none)
+SCENARIO op-p2-fetch PASS expect=tz AEDT/AEST,fixture copies = shipped/previous P2 +2/-1 lines,(u) fixed bytes+unavailable remote=exit 1 'STOP git fetch origin failed',no 'origin/main = ',no P2 RESULT PASS,HEAD OLD/origin-main PREP/status unchanged,zero node calls,LEASE ACTIVE reached;(t) previous bytes=guard absent, 'origin/main = PREP' and 'PASS CAND is an ancestor' printed (exit 1,P2 RESULT PASS=no,HEAD after a21eeb05),restored to clean OLD;(s) bundle remote=origin/main = PREP,PASS CAND ancestor,PASS checkout HEAD = CAND,HEAD CAND (exit 1,P2 RESULT PASS=no) got=tz AEDT/AEST,fixture copies = shipped/previous P2 +2/-1 lines,(u) fixed bytes+unavailable remote=exit 1 'STOP git fetch origin failed',no 'origin/main = ',no P2 RESULT PASS,HEAD OLD/origin-main PREP/status unchanged,zero node calls,LEASE ACTIVE reached;(t) previous bytes=guard absent, 'origin/main = PREP' and 'PASS CAND is an ancestor' printed (exit 1,P2 RESULT PASS=no,HEAD after a21eeb05),restored to clean OLD;(s) bundle remote=origin/main = PREP,PASS CAND ancestor,PASS checkout HEAD = CAND,HEAD CAND (exit 1,P2 RESULT PASS=no)
+== scenario op-p2-fetch exit 0 containers-left=0
+== scenario op-clock 06:21:41
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] shim control at the fake instant 1797378300123: 2026-12-16 10:45:00 AEDT|1797378300123|2026-12-15T23:45:00Z|1767323045|
+[CHECK] ok   clock shim: with FAKE_NOW_MS=1797378300123 and the shim first on PATH, date reads 2026-12-16 10:45:00 AEDT, +%s%3N = 1797378300123, -u +%FT%TZ = 2026-12-15T23:45:00Z
+[CHECK] ok   clock shim: a call with -d is passed to the real date unchanged
+[CHECK] ok   without the shim on PATH the same call reads the REAL clock (1798438952, between 1798438951 and 1798438952; the fake instant is 1797378300)
+[CHECK] ok   pending-p1: under the fake clock (2026-12-16 10:45) the PENDING literal still STOPs: exit 1, 'STOP sitting date PENDING'
+[CHECK] ok   pending-p1: no PASS line, no LEASE line, zero node calls
+[CHECK] ok   pending-p2: under the fake clock (2026-12-16 10:45) the PENDING literal still STOPs: exit 1, 'STOP sitting date PENDING'
+[CHECK] ok   pending-p2: no PASS line, no LEASE line, zero node calls
+[CHECK] ok   pending-p3: under the fake clock (2026-12-16 10:45) the PENDING literal still STOPs: exit 1, 'STOP sitting date PENDING'
+[CHECK] ok   pending-p3: no PASS line, no LEASE line, zero node calls
+[CHECK] ok   pending-rh: under the fake clock (2026-12-16 10:45) the PENDING literal still STOPs: exit 1, 'STOP sitting date PENDING'
+[CHECK] ok   pending-rh: no PASS line, no LEASE line, zero node calls
+SCENARIO op-clock PASS expect=fake-clock shim effective (reads the fake instant; passes -d through; real clock without it),PENDING branch: P1/P2/P3/rawhead-baseline STOP 'STOP sitting date PENDING' under a fake clock too,no lease,zero node calls got=fake-clock shim effective (reads the fake instant; passes -d through; real clock without it),PENDING branch: P1/P2/P3/rawhead-baseline STOP 'STOP sitting date PENDING' under a fake clock too,no lease,zero node calls
+== scenario op-clock exit 0 containers-left=0
+== scenario op-p4-clock 06:22:42
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   shipped literals (PENDING branch): SITTING_DATE PENDING in P1, P2, P3 and rawhead; CUTOFF_LOCAL and RESTART_BY_LOCAL PENDING
+[CHECK] shim control at the fake instant 1797378300123: 2026-12-16 10:45:00 AEDT|1797378300123|2026-12-15T23:45:00Z|1767323045|
+[CHECK] ok   clock shim: with FAKE_NOW_MS=1797378300123 and the shim first on PATH, date reads 2026-12-16 10:45:00 AEDT, +%s%3N = 1797378300123, -u +%FT%TZ = 2026-12-15T23:45:00Z
+[CHECK] ok   clock shim: a call with -d is passed to the real date unchanged
+[CHECK] ok   without the shim on PATH the same call reads the REAL clock (1798439012, between 1798439012 and 1798439012; the fake instant is 1797378300)
+[CHECK] ok   pending-p4: under the fake clock the PENDING cutoff still STOPs: exit 1, 'STOP promotion cutoff PENDING'
+[CHECK] ok   pending-p4: no lease, no /run/afldb-access, zero node calls
+SCENARIO op-p4-clock PASS expect=fake-clock shim effective,PENDING branch: P4 STOPs on the PENDING cutoff under a fake clock too (no lease, no node call) got=fake-clock shim effective,PENDING branch: P4 STOPs on the PENDING cutoff under a fake clock too (no lease, no node call)
+== scenario op-p4-clock exit 0 containers-left=0
+== scenario op-rollback-drift 06:23:36
+[CHECK] ok   the node shim runs the real node (v22.23.2) and logs the call (the zero-call checks below are not blind)
+[CHECK] ok   the bundle cloned as arm: main = PREP a484ce82, .git owned by arm
+[CHECK] ok   the clone holds commit 3439bb3f
+[CHECK] ok   the clone holds commit 18a018d6
+[CHECK] ok   the clone holds commit 17822b29
+[CHECK] ok   the clone holds commit 7d92042f
+[CHECK] ok   setup: main is at CAND and its deploy/release.mjs is blob f5518391
+[CHECK] ok   setup: .env (PORT=3100) and an empty node_modules in the checkout, both arm's
+[CHECK] ok   setup: the working tree is drifted (deploy/release.mjs is the stub, one untracked file) while the object database still holds blob f5518391
+[CHECK] ok   before: no /tmp/r1-tools.* directory
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): the output has TOOLS BOUND
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): DRIFTED-TOOL-RAN appears nowhere (script output, node log)
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): no node call names the checkout's own deploy/release.mjs
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)
+[CHECK] ok   run 1 (drifted tree, HEAD at CAND): CAND-M: switched links: exit 0, LINKS SWITCHED (restart instruction) BEFORE ROLLBACK LEDGER PASS, then the D-R5 line
+[CHECK] ok   setup: HEAD moved to OLD with git reset --soft (the drifted tree is kept)
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): the output has TOOLS BOUND
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): DRIFTED-TOOL-RAN appears nowhere (script output, node log)
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): no node call names the checkout's own deploy/release.mjs
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)
+[CHECK] ok   run 2 (drifted tree, HEAD at OLD): CAND-M: switched links: exit 0, LINKS SWITCHED (restart instruction) BEFORE ROLLBACK LEDGER PASS, then the D-R5 line
+[CHECK] ok   missing target: exit 1, 'STOP the retained rollback target releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU is missing', no TOOLS BOUND, zero node calls, links unchanged (current=releases/3439bb3f3c5e-d4RbFixture previous=releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU), no /tmp/r1-tools.*
+[CHECK] ok   the retained release is restored
+[CHECK] ok   verify with current -> 3439bb3f3c5e-d4RbFixture: exit 1, 'STOP current is releases/3439bb3f3c5e-d4RbFixture, not the rollback target', zero node calls, links unchanged
+[CHECK] ok   verify with current -> 7d92042fd110-XWruOm_9nLCSMY8nGPqYU previous -> 3439bb3f3c5e-d4RbFixture and BUILD_ID WrongBuild: exit 1, 'is not the BUILD_ID of the rolled-back-from release' (previous's is d4RbFixture), zero node calls
+[CHECK] ok   at the end: no /tmp/r1-tools.* directory
+SCENARIO op-rollback-drift PASS expect=links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP got=links on a drifted checkout (HEAD at CAND, then at OLD): TOOLS BOUND,node ran /tmp/r1-tools.*/deploy/release.mjs verify 7d92042fd110-XWruOm_9nLCSMY8nGPqYU,never DRIFTED-TOOL-RAN,never the checkout's release.mjs,/tmp/r1-tools.* removed,links unchanged unless the gate admitted; missing target=STOP exit 1 no node call; verify wrong current=STOP; verify wrong BUILD_ID=STOP
+== scenario op-rollback-drift exit 0 containers-left=0
+D4P4 RESIDUE containers=0 images=0 workspace=removed d4p4-workspaces=0 base-image=sha256:d71c0b286c54 build-cache=[Cache entries, 0]
+== ssh 1 exit 0
+D4P4 RESIDUE-CHECK 2026-12-28T06:34:27Z containers-this-run=0 containers-any-d4p4=0 images-any-d4p4=0 workspaces=0
+D4 PHASE4 HARNESS RESULT PASS (22 of 22 scenarios; residue 0 containers, 0 images, 0 workspaces)

@@ -1,0 +1,20 @@
+vm slot held 2026-12-28T06:34:37Z
+== qbs-run c1228qbs1 2026-12-28T06:34:47Z workstation Office; REV a484ce82a45da02e27ddf42cc3465eb54d9186e5; FIXTURE day (today, Melbourne) 2026-12-28
+[HARNESS] regexes at REV: core ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ wrapper ^(2026-12-02|2026-12-03)$; bundle digest (the wrapper's BUNDLE_SHA) a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
+[HARNESS] inputs sent (sha256, git archive of REV):
+PASS bundle digest a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6; bundle/SHA256SUMS, wrapper pin and packet SHA256SUMS consistent
+workspace /mnt/ssd/afldb-cycle-20261228/351/qbs-r7v-c1228qbs1.uB0mTp
+== r7v c1228qbs1 day 2026-12-28 containers c1228-351-qbs-c1228qbs1-prod c1228-351-qbs-c1228qbs1-offhost; transport ProxyCommand docker exec; client C:/Windows/System32/OpenSSH/ssh.exe (OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2)
+SCENARIO c1 PASS candidate-version: exit 3, CANDIDATE EVIDENCE VERSION COMPLETE transport=rehearsal ssh=ssh.exe host=r7v-offhost role=offhost nonce=fa9b2ab3f0e051e2
+SCENARIO c2 PASS candidate-g0 2026-12-28 (not a sitting date): exit 3; dispatch-at=2026-12-28T06:56:01Z received-at=2026-12-28T06:56:21Z complete-at=2026-12-28T06:56:22Z
+SCENARIO c3 PASS candidate-g0 2026-12-27: exit 1, the production core refuses a date that is not today
+SCENARIO c4 PASS candidate named streamanator: exit 1, refused before any call
+SCENARIO r1 PASS release g0 2026-12-28: exit 2 usage, no call (the release rule stays dated: ^(2026-12-02|2026-12-03)$)
+SCENARIO r2 PASS release g0 2026-12-02: exit 1, G0a STOP (the core's today check)
+SCENARIO r3 PASS FIXTURE re-dated wrapper g0 2026-12-28: exit 0 with the unchanged installed bundle a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 (only the wrapper and its packet SHA256SUMS changed)
+G0 PROD RESULT lines: c2 1 r3 1
+logs: c1228qbs1-candidate.log c1228qbs1-inputs.log c1228qbs1-release.log c1228qbs1-setup.log c1228qbs1-summary.log 
+QBS DEV RESULT PASS (non-sitting day 2026-12-28: c1 c2 c3 c4 r1 r2 r3 PASS; REV a484ce82a45da02e27ddf42cc3465eb54d9186e5)
+removed 2 container(s); left: containers 0, images 0, workspace removed
+vm slot FREED
+rc 0

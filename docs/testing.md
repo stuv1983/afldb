@@ -763,12 +763,12 @@ are skipped, so a green Linux run says nothing about them. The harness replaces 
 what is real and what is simulated. After a change to `tools/maintenance/archive-workstation/` run by hand on Windows:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\harness.ps1     # about half a minute
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\mutants.ps1     # removes each protection in turn; some minutes
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\harness.ps1     # about a minute; needs Git for Windows (gpg)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests\archive-workstation\mutants.ps1     # removes each protection in turn; 15 to 30 minutes
 ```
 
 `loopback-server.sh` (Linux, an sshd of its own on 127.0.0.1 with throw-away keys and the archive tool's own export code) and `loopback.ps1` (Windows,
-the built-in OpenSSH through `ssh -L`) test the real transfer. Never pass `-Operational` in a test (section 14).
+the built-in OpenSSH through `ssh -L`) test the real transfer, the decryption check and `afldb-archive-taker.sh` on what the sshd really wrote to the journal. Never pass `-Operational` in a test (section 14).
 
 ## 14. Test runs and real alarms (AFLDB-ISSUE-445)
 

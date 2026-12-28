@@ -13,13 +13,15 @@ $Subject = (Resolve-Path -LiteralPath $Subject).Path
 $cases = [ordered]@{}
 function Add-Case([string] $Name, [string] $Title, [scriptblock] $Body) { $cases[$Name] = @{ Title = $Title; Body = $Body } }
 function Assert-That($Condition, [string] $Message) { if (-not $Condition) { throw "expected: $Message" } }
-function Assert-Equal($Actual, $Expected, [string] $Message) { if ("$Actual" -cne "$Expected") { throw "${Message}: got '$Actual', expected '$Expected'" } }
+# Ordinal: -cne ignores characters without width, such as a byte order mark.
+function Assert-Equal($Actual, $Expected, [string] $Message) { if (-not [string]::Equals("$Actual", "$Expected", 'Ordinal')) { throw "${Message}: got '$Actual', expected '$Expected'" } }
 
 # ---- the simulated server and the environment of a case
 function Add-Dump([string] $Name, [int] $Size = 4000, [byte] $First = 0x85) {
   $bytes = New-Object byte[] $Size
   $T.Random.NextBytes($bytes)
-  $bytes[0] = $First
+  # The start of a message to one key: packet type 1, 268 bytes, version 3, the key id.
+  [Array]::Copy([byte[]](@($First, 1, 12, 3) + $T.KeyId), $bytes, 12)
   [IO.File]::WriteAllBytes((Join-Path $T.Server $Name), $bytes)
   Write-Manifest
 }
@@ -55,26 +57,34 @@ function New-Test {
   $base = [IO.Path]::GetFullPath($base)
   $script:T = @{ Base = $base; Server = "$base\server"; Root = "$base\archive"; ConfigPath = "$base\config.json"; Random = New-Object Random 7
     Today = [DateTime]'2026-12-27'; Clock = [DateTime]::SpecifyKind([DateTime]'2026-12-26T20:00:00', 'Utc'); Alarms = New-Object Collections.ArrayList
+    KeyId = [byte[]](1..8); OnPause = $null; Pauses = 0; Answers = @(); Elevated = $true; Passphrase = ''; Secret = $null
     Fault = ''; Free = 200GB; Facts = @{ Type = 'Fixed'; Format = 'NTFS'; Bus = 'NVMe' }; AlarmFails = $false; Calls = 0; Tasks = @() }
   [void][IO.Directory]::CreateDirectory($T.Server)
   foreach ($f in 'key', 'known_hosts') { [IO.File]::WriteAllText("$base\$f", "test`n") }
   $T.Config = [ordered]@{ destination = $T.Root; database = 'afldb_prod'; host = '127.0.0.1'; port = 22; user = 'nobody'; remote_dir = '/export'
     identity_file = "$base\key"; known_hosts_file = "$base\known_hosts"; sftp_path = "$env:SystemRoot\System32\OpenSSH\sftp.exe"
-    ssh_path = "$env:SystemRoot\System32\OpenSSH\ssh.exe"; reserve_gib = 50; max_total_gib = 40; max_dump_mib = 300; keep_daily = 90
+    ssh_path = "$env:SystemRoot\System32\OpenSSH\ssh.exe"; gpg_path = $Gpg; encryption_key_id = '0102030405060708'; check_every_days = 3; max_key_copy_age_days = 9999; reserve_gib = 50; max_total_gib = 40; max_unproven_gib = 20; max_dump_mib = 300; keep_daily = 90
     keep_weekly = 52; keep_monthly = 60; max_age_days = 3; max_test_age_days = 35; max_new_per_day = 3; max_absence_days = 10; verify_every_days = 7 }
   Set-Setting port 22
   Write-Manifest
 }
 
+$Gpg = 'C:\Program Files\Git\usr\bin\gpg.exe'
 . $Subject
 # ---- replacements, after the subject was loaded; the originals stay reachable
 $original = @{}
-foreach ($f in 'Get-DriveFacts', 'Invoke-Sftp', 'Write-Receipt', 'Get-Retained', 'Send-Toast', 'Send-EventLogAlarm') { $original[$f] = (Get-Item "function:$f").ScriptBlock }
+foreach ($f in 'Get-DriveFacts', 'Invoke-Sftp', 'Write-Receipt', 'Get-Retained', 'Send-Toast', 'Send-EventLogAlarm', 'Get-KeyHomeAccounts') { $original[$f] = (Get-Item "function:$f").ScriptBlock }
 function Get-UtcNow { $T.Clock }
 function Get-DriveFacts([string] $Letter) { $T.Facts }
 function Get-FreeBytes([string] $Root) { $T.Free }
 function Send-EventLogAlarm([string] $Text) { if ($T.AlarmFails) { throw 'simulated: event log refused' }; [void]$T.Alarms.Add("event $Text") }
-function Send-Toast([string] $Text) { [void]$T.Alarms.Add("toast $Text") }
+function Send-Toast([string] $Text, [string] $Title = '') { [void]$T.Alarms.Add("toast $Text$(if ($Title) { " [$Title]" })") }
+function Start-Pause([int] $Seconds) { $T.Pauses++; if ($T.OnPause) { & $T.OnPause } }
+function Test-Elevated { $T.Elevated }
+function Read-Answer([string] $Question) { if (-not $T.Answers.Count) { return '' }; $a = $T.Answers[0]; $T.Answers = @($T.Answers | Select-Object -Skip 1); $a }
+function Read-Passphrase { $T.Secret = [Text.Encoding]::UTF8.GetBytes("$($T.Passphrase)`n"); , $T.Secret }
+# This console is not an administrator's: its own account must be let in too.
+function Get-KeyHomeAccounts { & $original['Get-KeyHomeAccounts']; [Security.Principal.WindowsIdentity]::GetCurrent().User.Value }
 function Get-TaskArguments { $T.Tasks }
 function Invoke-Sftp($Config, [string[]] $Commands, [string] $WatchFile, [long] $MaxBytes, [int] $TimeoutSeconds) {
   $T.Calls++
@@ -223,6 +233,11 @@ Add-Case 'gap-displaces' 'by hand, an older file is still not taken when it woul
   Add-Dump 'afldb_prod-20261220-041000.dump.gpg'; Add-Dump $D2; Assert-Run 0 'first'
   Add-Dump $D1; Assert-Run 0 'would push one out' 1; Assert-Equal (Get-Kept).Count 2 'files'
   Add-Dump 'afldb_prod-20261210-041000.dump.gpg'; Assert-Run 0 'would not be kept' 1; Assert-Equal (Get-Kept).Count 2 'files'
+}
+Add-Case 'gap-beside-proved' 'by hand, an older file fills a gap although the plain rule would drop a proved file for it, because that one is kept for itself [simulated server]' {
+  Set-Setting keep_daily 2; Set-Setting keep_weekly 0; Set-Setting keep_monthly 0
+  Add-Dump 'afldb_prod-20261220-041000.dump.gpg'; Add-Dump $D2; Assert-Run 0 'first'; Add-Test 'afldb_prod-20261220-041000.dump.gpg'
+  Add-Dump $D1; Assert-Run 0 'the gap' 1; Assert-Equal ((Get-Kept) -join ' ') "afldb_prod-20261220-041000.dump.gpg $D1 $D2" 'files'
 }
 Add-Case 'clock-forward' 'a clock years ahead does not open the limit beyond ten days and deletes nothing [simulated clock]' {
   Add-Dump $D1; Assert-Run 0 'first'
@@ -541,7 +556,30 @@ Add-Case 'untested-displace-nothing' 'files newer than the last tested one are n
   foreach ($i in 1..30) { $T.Clock = $T.Clock.AddDays(1); $T.Today = $T.Today.AddDays(1); Add-Dump (Get-DumpName $T.Today) 300; Assert-Run 0 "day $i" }
   Assert-Equal (Get-Kept).Count 34 'files'
   foreach ($g in $good) { Assert-That ((Get-Kept) -ccontains $g) "$g is still here" }
-  Add-Test; Assert-Run 0 'after the next test'; Assert-Equal (Get-Kept).Count 3 'files'
+  $last = 2..0 | ForEach-Object { Get-DumpName $T.Today.AddDays(-$_) }
+  Add-Test; Assert-Run 0 'after the next test'; Assert-Equal ((Get-Kept) -join ' ') ((@($D1) + $last) -join ' ') 'the old proved file, and by the ordinary rule the last three'
+}
+Add-Case 'useless-displace-nothing' 'only proved files take a place from proved ones: a month of files that no key opens costs none, also after the next good check [simulated server and clock]' {
+  Set-Setting keep_daily 5; Set-Setting keep_weekly 0; Set-Setting keep_monthly 0
+  Add-Days 5; Assert-Run 0 'first' 5; $proved = Get-Kept; foreach ($n in $proved) { Add-Test $n }
+  foreach ($i in 1..30) { Add-Dump (Step-Days 1) 300; Assert-Run 0 "day $i" }
+  $n = Step-Days 1; Add-Dump $n; Assert-Run 0 'a good one'; Add-Test $n; Assert-Run 0 'after its test'
+  # Five places of the proved files (the new one took the oldest), and the ordinary rule beside them: the last five days.
+  $want = @($proved[1..4]) + @(4..1 | ForEach-Object { Get-DumpName $T.Today.AddDays(-$_) }) + $n
+  Assert-Equal ((Get-Kept) -join ' ') ($want -join ' ') 'files'
+  # By hand, an old unproven file does not displace a proved one either.
+  $c = Read-Config $T.ConfigPath; $p = @{}; foreach ($x in $proved[1..4]) { $p[$x] = $true }
+  $keep = Get-Keepers $c ($proved + 'afldb_prod-20270101-041000.dump.gpg' + 'afldb_prod-20270102-041000.dump.gpg') $p
+  foreach ($x in $proved[1..4]) { Assert-That $keep.ContainsKey($x) "$x keeps its place" }
+}
+Add-Case 'unproven-limit' 'files that no check proved have a size limit of their own, with an alarm; a check makes room again [real files, simulated sizes]' {
+  Add-Dump $D1; Assert-Run 0 'first'
+  $c = Read-Config $T.ConfigPath; $c.max_unproven_gib = 2000 / 1GB
+  $script:Incoming = "$($T.Root)\incoming"; $script:Tag = "20261227T000000Z-$PID"; $state = Read-State $T.Root; $held = Get-Held $c
+  Add-Dump $D2 1500; $script:Problems.Clear(); Receive-New $c $held $state 0 @{} 6>$null
+  Assert-That ("$($script:Problems | ForEach-Object { $_ -join ' ' })" -match '^OVER_LIMIT .*max_unproven_gib') 'refused'; Assert-Equal ((Get-Kept) -join ' ') $D1 'files'
+  $script:Problems.Clear(); Receive-New $c $held $state 0 @{ $D1 = $true } 6>$null
+  Assert-Equal $script:Problems.Count 0 'problems once the first is proved'; Assert-Equal (Get-Kept).Count 2 'files'
 }
 Add-Case 'test-record' 'a test is recorded only for the bytes kept here; a false or damaged record counts for nothing [real files]' {
   Add-Dump $D1; Add-Dump $D2; Assert-Run 0 'first'
@@ -586,8 +624,8 @@ Add-Case 'test-due' 'warns when no decryption test was recorded for 35 days, fro
 Add-Case 'test-repeated' 'recording an old test again, or testing only old files, does not end the alarm; a test of a new file does [simulated clock]' {
   Add-Dump $D1; Add-Dump $D2; Assert-Run 0 'first'; Add-Test $D2
   $go = { param($days) $T.Clock = $T.Clock.AddDays($days); $T.Today = $T.Today.AddDays($days); Add-Dump (Get-DumpName $T.Today) }
-  & $go 40; Assert-Run 64 'due'; Add-Test $D2; Assert-Run 64 'the same file again'
-  Add-Test $D1; Assert-Run 0 'an older file, for now'; & $go 11; Assert-Run 64 'the newest proved file is 51 days old'
+  & $go 36; Assert-Run 64 'due'; Add-Test $D2; Assert-Run 64 'the same file again'
+  Add-Test $D1; Assert-Run 0 'an older file, for now'; & $go 3; Assert-Run 64 'the newest proved file is 39 days old'
   Assert-That (($T.Alarms -join ' ') -match 'TEST_DUE: the newest file proved good') 'the alarm names it'
   Add-Test; Assert-Run 0 'a new file'
 }
@@ -654,12 +692,12 @@ Add-Case 'toast-text' 'the notification is valid XML with text escaped, accepted
 Add-Case 'task-template' 'Windows accepts both task templates once filled in; they are only parsed in memory, nothing is registered [real parser]' {
   $dir = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
   $service = New-Object -ComObject Schedule.Service; $service.Connect()
-  foreach ($x in @('fetch', '2 2 0 True PT4H'), @('watch', '2 3 0 True PT1H')) {
+  foreach ($x in @('fetch', '2 2 0 True PT4H False PT4H'), @('watch', '2 3 0 True PT1H False ')) {
     $xml = [IO.File]::ReadAllText("$dir\tools\maintenance\archive-workstation\afldb-archive-$($x[0]).task.xml")
     $xml = [regex]::Replace($xml, '__(FETCH_ACCOUNT|OWNER)__', "$env:COMPUTERNAME\$env:USERNAME").Replace('__PROGRAM_DIR__', 'C:\Program folder')
     Assert-That ($xml -notmatch '__') 'no placeholder left'
     $task = $service.NewTask(0); $task.XmlText = $xml
-    Assert-Equal "$($task.Triggers.Count) $($task.Principal.LogonType) $($task.Principal.RunLevel) $($task.Settings.StartWhenAvailable) $($task.Settings.ExecutionTimeLimit)" $x[1] 'triggers, logon type, level, catch up, limit'
+    Assert-Equal "$($task.Triggers.Count) $($task.Principal.LogonType) $($task.Principal.RunLevel) $($task.Settings.StartWhenAvailable) $($task.Settings.ExecutionTimeLimit) $($task.Settings.WakeToRun) $($task.Triggers.Item(1).Repetition.Interval)" $x[1] 'triggers, logon type, level, catch up, limit, wakes the computer, repeated'
   }
 }
 Add-Case 'example-config' 'the example configuration is refused as it stands and accepted once filled in [real file]' {
@@ -667,8 +705,8 @@ Add-Case 'example-config' 'the example configuration is refused as it stands and
   $text = [IO.File]::ReadAllText("$dir\tools\maintenance\archive-workstation\config.example.json")
   $f = "$($T.Base)\example.json"; [IO.File]::WriteAllText($f, $text)
   $refused = $false; try { $null = Read-Config $f } catch { $refused = $true }; Assert-That $refused 'placeholders are refused'
-  [IO.File]::WriteAllText($f, $text.Replace('<address of the server>', 'server.example').Replace('<export directory on the server>', '/export').Replace('<empty folder on an internal disk>', 'C:\\x').Replace('<full path of the fetch key>', 'C:\\y').Replace('<full path of the pinned host key file>', 'C:\\z'))
-  $c = Read-Config $f; Assert-Equal "$($c.keep_daily) $($c.keep_weekly) $($c.keep_monthly) $($c.max_age_days) $($c.max_new_per_day)" '90 52 60 3 3' 'rules'
+  [IO.File]::WriteAllText($f, $text.Replace('<address of the server>', 'server.example').Replace('<export directory on the server>', '/export').Replace('<empty folder on an internal disk>', 'C:\\x').Replace('<full path of the fetch key>', 'C:\\y').Replace('<full path of the pinned host key file>', 'C:\\z').Replace('<16 characters: the encryption subkey of the recovery key>', '0102030405060708'))
+  $c = Read-Config $f; Assert-Equal "$($c.keep_daily) $($c.keep_weekly) $($c.keep_monthly) $($c.max_age_days) $($c.max_new_per_day) $($c.check_every_days) $($c.max_test_age_days) $($c.verify_every_days)" '90 52 60 3 3 3 7 1' 'rules'
 }
 Add-Case 'hash-for-gate' 'HashForGate prints the SHA-256 of a local file as a program and as a function, and refuses the rest [real processes]' {
   $f = "$($T.Base)\x.dump"; [IO.File]::WriteAllText($f, 'abc'); $want = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
@@ -694,7 +732,7 @@ Add-Case 'real-channel' 'a real alarm needs -Operational and no test mark; a ref
   # The copy cannot reach a person whatever its guard does, so this case can run it without the mark.
   $text = [IO.File]::ReadAllText($Subject); $sent = "$($T.Base)\sent"
   foreach ($x in @('[Diagnostics.EventLog]::WriteEntry(', '$null = @('), @('::CreateToastNotifier($app).Show((New-Object Windows.UI.Notifications.ToastNotification($xml)))', ' | Out-Null'),
-    @('[Diagnostics.EventLogEntryType]::Error, 352)', "'x'); [IO.File]::AppendAllText('$sent', 'event ')"), @("  `$xml.LoadXml((New-ToastXml `$Text))", "  `$xml.LoadXml((New-ToastXml `$Text)); [IO.File]::AppendAllText('$sent', 'toast ')")) {
+    @('[Diagnostics.EventLogEntryType]::Error, 352)', "'x'); [IO.File]::AppendAllText('$sent', 'event ')"), @("  `$xml.LoadXml((New-ToastXml `$Text `$Title))", "  `$xml.LoadXml((New-ToastXml `$Text `$Title)); [IO.File]::AppendAllText('$sent', 'toast ')")) {
     if ($text.Split([string[]]@($x[0]), 'None').Count -ne 2) { throw "the copy cannot be made: $($x[0])" }
     $text = $text.Replace($x[0], $x[1])
   }
@@ -716,6 +754,8 @@ Add-Case 'stored-mark' 'a test mark that Windows keeps for the account does not 
   $T.Fault = 'other'; Assert-That ((& $try $true) -match 'AFLDB_TEST_RUN') 'set by a test'
 }
 Add-Case 'no-switch' 'Fetch and Watch without -Operational fail every time, also when all is well, do nothing and say so in the log [real processes]' {
+  [void][IO.Directory]::CreateDirectory("$($T.Root)\state")  # a run that just ended: a Watch that does start would wait half an hour for one
+  [IO.File]::WriteAllText("$($T.Root)\state\run.json", "{`"ended`":`"$([DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))`"}")
   $ErrorActionPreference = 'Continue'
   foreach ($mode in 'Fetch', 'Watch') {
     $said = & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $Subject -Mode $mode -ConfigPath $T.ConfigPath 2>&1 | Out-String
@@ -727,12 +767,207 @@ Add-Case 'no-switch' 'Fetch and Watch without -Operational fail every time, also
   Assert-That ([IO.File]::ReadAllText("$($T.Root)\state\fetch.log").Contains('refused: Watch needs -Operational')) 'the log of the archive has it'
   Assert-Equal (Deny-Unattended 'Fetch' "$($T.Base)\none.json" 6>$null) 4 'without a configuration'
 }
+Add-Case 'task-missing' 'a missing task is always named by the test alarm, and fails it once a decryption check or test was recorded [simulated tasks]' {
+  $fetch = 'AFLDB archive fetch: -Operational'; $watch = 'AFLDB archive watch: -Operational'; $hand = 'AFLDB archive fetch by hand: -Operational'
+  $try = { param($tasks) $T.Tasks = $tasks; @(Invoke-Main 'TestAlarm' $T.ConfigPath 0 6>&1 | ForEach-Object { "$_" }) }
+  $said = & $try @(); Assert-Equal $said[-1] '0' 'before the installation'; Assert-That ("$said" -match 'WARNING: no task here for: fetch, watch') 'warns all the same'
+  Add-Dump $D2; Assert-Run 0 'fetch'; Add-Test
+  foreach ($x in @(@($fetch, $watch), 0, ''), @(@($fetch, $hand), 4, 'watch'), @(@($watch), 4, 'fetch'), @(@(), 4, 'fetch, watch')) {
+    $said = & $try $x[0]; Assert-Equal $said[-1] "$($x[1])" "$($x[0])"; Assert-Equal ([bool]("$said" -match "no task here for: $($x[2])\.")) ($x[1] -eq 4) 'names it'
+  }
+}
 Add-Case 'task-switch' 'the test alarm fails when a task lacks -Operational, and names it [simulated tasks]' {
   $good = 'AFLDB archive fetch: -File "x" -Mode Fetch -ConfigPath "c" -Operational'; $bad = 'AFLDB archive watch: -File "x" -Mode Watch -ConfigPath "c"'
   foreach ($x in @(@(), 0), @(@($good), 0), @(@($good, $bad), 4)) {
     $T.Tasks = $x[0]; $said = @(Invoke-Main 'TestAlarm' '' 0 6>&1 | ForEach-Object { "$_" })
     Assert-Equal $said[-1] "$($x[1])" ($said -join ' '); Assert-Equal ([bool]($said -match 'without -Operational.*AFLDB archive watch')) ($x[1] -eq 4) 'names the task'
   }
+}
+
+# ---- the owner's decryption check, with the real gpg and throw-away keys in the temporary folder
+$KeyRoot = ''
+function Initialize-TestKey {
+  if ($script:KeyRoot) { return }
+  $script:KeyRoot = [IO.Path]::GetFullPath((Join-Path ([IO.Path]::GetTempPath()) "afldb-ws-key-$PID"))
+  [void][IO.Directory]::CreateDirectory("$KeyRoot\home")
+  Invoke-TestGpg '--passphrase' 'correct horse' '--quick-generate-key' 'AFLDB harness' 'future-default' 'default' 'never'
+  Invoke-TestGpg '--passphrase' 'correct horse' '--quick-generate-key' 'AFLDB stranger' 'future-default' 'default' 'never'
+  foreach ($k in 'harness', 'stranger') { Invoke-TestGpg '--passphrase' 'correct horse' '--output' (Get-TestPath "$KeyRoot\$k.asc") '--export-secret-keys' "AFLDB $k" }
+  Invoke-TestGpg '--output' (Get-TestPath "$KeyRoot\public.asc") '--export' 'AFLDB harness'
+  $ErrorActionPreference = 'Continue'
+  $rows = & $Gpg --quiet --trust-model always --homedir (Get-TestPath "$KeyRoot\home") --batch --with-colons --list-keys 'AFLDB harness' 2>$null
+  $script:TestKeyId = (@($rows | Where-Object { $_ -like 'sub:*' })[0] -split ':')[4]
+}
+function Get-TestPath([string] $Path) { Get-GpgPath @{ gpg_path = $Gpg } $Path }
+function Invoke-TestGpg {
+  $ErrorActionPreference = 'Continue'
+  $said = & $Gpg --homedir (Get-TestPath "$KeyRoot\home") --batch --yes --quiet --trust-model always --pinentry-mode loopback @args 2>&1
+  if ($LASTEXITCODE -ne 0) { throw "gpg $($args -join ' '): $said" }
+}
+# A dump on the server, encrypted for the owner; returns the line that production has for it.
+function Add-Real([string] $Name, [string] $Content = '', [string] $To = 'AFLDB harness') {
+  $noise = New-Object byte[] 3000; $T.Random.NextBytes($noise)
+  if (-not $Content) { $Content = "PGDMP $([Convert]::ToBase64String($noise))" }
+  $plain = "$($T.Base)\plain"; [IO.File]::WriteAllText($plain, $Content)
+  Invoke-TestGpg '--recipient' $To '--output' (Get-TestPath "$($T.Server)\$Name") '--encrypt' (Get-TestPath $plain)
+  Write-Manifest
+  "$(Get-Sha $plain)  /var/backups/$($Name.Substring(0, $Name.Length - 4))"
+}
+function Use-TestKey { Initialize-TestKey; Set-Setting encryption_key_id $TestKeyId; $T.Passphrase = 'correct horse'; $T.KeyId = [byte[]]@(0..7 | ForEach-Object { [Convert]::ToByte($TestKeyId.Substring($_ * 2, 2), 16) }) }
+function Assert-Check([int] $Code, [string] $Message, [string[]] $Sums = @(), [string] $Copy = 'daily', [string] $Key = "$KeyRoot\harness.asc") {
+  $T.Clock = $T.Clock.AddMinutes(1)  # the names of the records hold the time
+  $T.Answers = @($Copy, $Key) + $Sums; $before = Get-Left 'tests'
+  Assert-Run $Code $Message 0 'Check'
+  Assert-Equal $T.Alarms.Count 0 'alarms of an attended check'
+  Assert-Equal @(Get-ChildItem ([IO.Path]::GetTempPath()) -Directory -Filter "afldb-check-*-$PID").Count 0 'keyrings left behind'
+  if ($Code -eq 2) { Assert-Equal (Get-Left 'tests') $before 'records' }
+}
+function Get-Log { [IO.File]::ReadAllText("$($T.Root)\state\fetch.log") }
+function Step-Days([int] $Days) { $T.Clock = $T.Clock.AddDays($Days); $T.Today = $T.Today.AddDays($Days); Get-DumpName $T.Today }
+
+Add-Case 'check-proves' 'one check opens and proves every file since the last one; the key, its path and the passphrase leave no trace [real gpg]' {
+  Use-TestKey; $a = Add-Real $D1; $b = Add-Real $D2; Assert-Run 0 'fetch'
+  Assert-Check 0 'check' @($a, $b); $c = Read-Config $T.ConfigPath
+  Assert-Equal "$((Get-Tests $c).Proved.Count) $((Get-Tests $c).Name)" "2 $D2" 'proved'; Assert-Equal (Get-Left 'tests') 3 'two records and the check'
+  Assert-Equal @($T.Secret | Where-Object { $_ }).Count 0 'bytes of the passphrase left in memory'
+  $all = (Get-Log) + (-join (Get-ChildItem "$($T.Root)\tests" | ForEach-Object { [IO.File]::ReadAllText($_.FullName) }))
+  Assert-That ($all -notmatch 'harness|horse|\\') 'no key file, passphrase or path in the log or a record'
+  Assert-Check 0 'again the same day'; Assert-Equal (Get-Left 'tests') 4 'only one more check'
+  $T.Fault = ''; $n = Step-Days 1; $l = Add-Real $n; Assert-Run 0 'next day'; Assert-Check 0 'next check' @($l)
+  Assert-That ((Get-Log) -match "to open: 1 files, $n") 'only what is new is opened'
+}
+Add-Case 'check-useless' 'files that nobody can open are found by the next check, alarm every day, delete nothing, and a good later check ends it [real gpg]' {
+  Use-TestKey; Set-Setting keep_daily 1; Set-Setting keep_weekly 0; Set-Setting keep_monthly 0
+  $a = Add-Real $D2; Assert-Run 0 'fetch'; Assert-Check 0 'good' @($a)
+  $n = Step-Days 1; Add-Dump $n; Assert-Run 0 'the fetch cannot tell'
+  Assert-Check 50 'found' @("$('a' * 64)  $($n -replace '\.gpg$')"); Assert-That ((Get-Log) -match "UNUSABLE ${n}: your key does not open it") 'why'
+  Assert-Equal (Invoke-Run 0 'Watch') 50 'watch'; Assert-That (($T.Alarms -join ' ') -match 'toast UNUSABLE: the last decryption check found 1 unusable') 'the notification'
+  Assert-Run 50 'fetch'; Assert-Equal ((Get-Kept) -join ' ') "$D2 $n" 'nothing deleted'
+  $g = Step-Days 1; $l = Add-Real $g; Assert-Run 50 'a good file alone does not end it'; Assert-Check 50 'the bad one is still among the new' @($l)
+  Assert-Check 0 'the next' @($l); Assert-Equal (Invoke-Run 0 'Watch') 0 'watch'
+}
+Add-Case 'check-altered' 'another dump than production has, an old dump under a new name and something that is no dump are unusable, although the key opens them [real gpg]' {
+  Use-TestKey; $a = Add-Real $D1 'PGDMP the first'; Assert-Run 0 'fetch'; Assert-Check 0 'good' @($a)
+  $null = Add-Real $D2 'PGDMP altered'; Assert-Run 0 'fetch'
+  Assert-Check 50 'altered' @("$('b' * 64) *$($D2 -replace '\.gpg$')"); Assert-That ((Get-Log) -match 'NOT the dump that production has') 'altered: why'
+  Remove-Item "$($T.Root)\files\$D2", "$($T.Root)\receipts\$D2.json"; $T.Clock = $T.Clock.AddMinutes(1); $null = Add-Real $D2 'PGDMP the first'; Assert-Run 50 'fetch'
+  Assert-Check 50 'replayed'; Assert-That ((Get-Log) -match "the same dump as $D1") 'replayed: why'
+  $n = Step-Days 1; $null = Add-Real $n 'hello'; Assert-Run 50 'fetch'; Assert-Check 50 'no dump'; Assert-That ((Get-Log) -match "UNUSABLE ${n}: it opens, but holds no database dump") 'no dump: why'
+}
+Add-Case 'check-without-production' 'opened but not compared: recorded, not proved, still due [real gpg]' {
+  Use-TestKey; $a = Add-Real $D2; Assert-Run 0 'fetch'; Assert-Check 66 'opened'; $c = Read-Config $T.ConfigPath
+  Assert-Equal "$((Get-Tests $c).Name) $((Get-Tests $c).Plain.Count)" ' 1' 'proved, opened'
+  Assert-Check 0 'compared later' @($a); Assert-Equal (Get-Tests $c).Name $D2 'proved'
+}
+Add-Case 'check-newest' 'a check that leaves the newest file, or one of the days production answered for, unproved is no success [real gpg]' {
+  Use-TestKey; $a = Add-Real $D1; $b = Add-Real $D2; Assert-Run 0 'fetch'
+  Assert-Check 66 'the line of the newest is missing' @($a); Assert-That ((Get-Log) -match "NOT_PROVED the key opens $D2, but") 'names it'
+  Assert-Check 0 'all lines' @($a, $b)
+  $n = Step-Days 1; $l = Add-Real $n; $m = Step-Days 1; $k = Add-Real $m; Assert-Run 0 'two more'
+  Assert-Check 66 'one between has another name on production' @($b, $k, ($l -replace '-041000', '-041001')); Assert-That ((Get-Log) -match "NOT_PROVED the key opens $n, but") 'names it'
+}
+Add-Case 'check-left-over' 'files older than the lines of production are named and counted, because no later check opens them [real gpg]' {
+  Use-TestKey; $o = 'afldb_prod-20261225-041000.dump.gpg'; $x = Add-Real $o; $y = Add-Real $D1; $z = Add-Real $D2; Assert-Run 0 'fetch'
+  Assert-Check 0 'only the newest line' @($z)
+  Assert-That ((Get-Log) -match 'check ended: 3 of 3 opened, 0 unusable; 2 opened but not proved, and no later') 'the number'
+  foreach ($n in $o, $D1) { Assert-That ((Get-Log) -match "NOT PROVED, and no later check opens it: $n, encrypted [0-9a-f]{64}, dump [0-9a-f]{64}\.") "names $n" }
+  $n = Step-Days 1; $l = Add-Real $n; Assert-Run 0 'next day'; Assert-Check 0 'the next' @($x, $y, $z, $l)
+  Assert-That ((Get-Log) -match '1 of 1 opened, 0 unusable; 0 opened but not proved') 'they are not opened again'
+}
+Add-Case 'utf8-console' 'a console set to UTF-8 puts no byte order mark before the first command or the passphrase [real console, processes and gpg]' {
+  $before = [Console]::InputEncoding; $marked = New-Object Text.UTF8Encoding $true
+  try {
+    $script:Incoming = "$($T.Root)\incoming"; $script:Tag = '20261227T000000Z-1'
+    [IO.File]::WriteAllText("$($T.Base)\fake.cmd", "@echo off`r`nfindstr /n `"^`"`r`n"); $own = $T.Config.sftp_path; Set-Setting sftp_path "$($T.Base)\fake.cmd"
+    [Console]::InputEncoding = $marked; Assert-Equal ([Console]::InputEncoding.GetPreamble().Length) 3 'the console has the mark'
+    $r = & $original['Invoke-Sftp'] (Read-Config $T.ConfigPath) @('ls') '' 0 60; Assert-Equal $r.Out.Trim() '1:ls' 'what sftp reads'
+    Set-Setting sftp_path $own; Use-TestKey; $a = Add-Real $D2; Assert-Run 0 'fetch'
+    [Console]::InputEncoding = $marked; Assert-Check 0 'the right passphrase' @($a)
+  } finally { [Console]::InputEncoding = $before }
+}
+Add-Case 'check-rereads' 'a file that decayed on this disk is quarantined before the check, not blamed on the server; one that opens to another dump than before is [real gpg]' {
+  Use-TestKey; $a = Add-Real $D1; $b = Add-Real $D2; Assert-Run 0 'fetch'
+  $f = "$($T.Root)\files\$D1"; $x = [IO.File]::ReadAllBytes($f); $x[$x.Length - 9] = $x[$x.Length - 9] -bxor 1; [IO.File]::WriteAllBytes($f, $x)
+  Assert-Check 30 'decayed' @($a, $b); Assert-That ((Get-Log) -cnotmatch 'UNUSABLE') 'the server is not blamed'
+  foreach ($q in Get-ChildItem "$($T.Root)\quarantine" -Exclude '*.json') { Remove-Item $q.FullName }
+  $n = Step-Days 1; $l = Add-Real $n; Assert-Run 0 'next day'; Add-Test $n ''
+  Assert-Check 50 'another dump than in the earlier test' @($l); Assert-That ((Get-Log) -match "UNUSABLE ${n}: it opens, but gives another dump than in an earlier test") 'why'
+}
+Add-Case 'check-key-first' 'a wrong passphrase, a public key, another key, a missing file or a bad line stop the check before any file is judged [real gpg]' {
+  Use-TestKey; $a = Add-Real $D2; Assert-Run 0 'fetch'
+  Assert-Check 2 'another key' @($a) 'daily' "$KeyRoot\stranger.asc"; Assert-Check 2 'a public key' @($a) 'daily' "$KeyRoot\public.asc"
+  Assert-Check 2 'no file' @($a) 'daily' "$KeyRoot\absent.asc"; Assert-Check 2 'no such copy' @($a) 'third'; Assert-Check 2 'a bad line' @('hello')
+  Assert-Check 2 'two sums' @($a, ('c' * 64 + $a.Substring(64)))
+  $T.Passphrase = 'wrong'; Assert-Check 2 'passphrase' @($a); Assert-That ((Get-Log) -notmatch 'UNUSABLE') 'no file is blamed'
+  $T.Passphrase = 'correct horse'; $T.Elevated = $false; Assert-Check 2 'not an administrator' @($a)
+  $T.Elevated = $true; Assert-Check 0 'nothing else was wrong' @($a)
+}
+Add-Case 'check-limits' 'a small file that becomes a very large one is stopped [real gpg]' {
+  Use-TestKey; $null = Add-Real $D2 ('PGDMP' + ('0' * 60MB)); Assert-Run 0 'fetch'
+  Assert-That ((Get-Item "$($T.Root)\files\$D2").Length -lt 1MB) 'it is small'
+  Assert-Check 50 'stopped'; Assert-That ((Get-Log) -match 'stopped: more data than a dump can have') "why ($(Get-Log))"
+}
+Add-Case 'check-keyring' 'the temporary keyring is closed to every account but SYSTEM and Administrators [real rights; this account is added here]' {
+  Use-TestKey; $script:Tag = "20261227T000000Z-$PID"; $c = Read-Config $T.ConfigPath
+  $usual = $env:TMP; $open = Join-Path ([IO.Path]::GetTempPath()) "aw$PID"  # a temporary folder that everybody may read
+  [void][IO.Directory]::CreateDirectory($open); & icacls.exe $open /grant '*S-1-5-32-545:(OI)(CI)R' | Out-Null
+  try {
+    $env:TMP = "$($T.Base)\$('x' * 30)"; $said = ''
+    try { New-KeyHome $c "$KeyRoot\harness.asc" @(10) } catch { $said = $_.Exception.Message }
+    Assert-That ($said -match 'too long for gpg') "a path that gpg cannot use has its own message ($said)"
+    $env:TMP = $open
+    New-KeyHome $c "$KeyRoot\harness.asc" ([Text.Encoding]::UTF8.GetBytes("correct horse`n"))
+    $have = @((New-Object IO.DirectoryInfo($script:KeyHome)).GetAccessControl().GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]) | ForEach-Object { "$($_.IdentityReference)" } | Sort-Object -Unique)
+    Assert-Equal ($have -join ' ') ((@('S-1-5-18', 'S-1-5-32-544', [Security.Principal.WindowsIdentity]::GetCurrent().User.Value) | Sort-Object) -join ' ') 'accounts'
+  } finally { $env:TMP = $usual; $at = $script:KeyHome; Remove-KeyHome $c; [IO.Directory]::Delete($open) }
+  Assert-That (-not [IO.Directory]::Exists($at)) 'removed'
+  Assert-Equal ((& $original['Get-KeyHomeAccounts']) -join ' ') 'S-1-5-18 S-1-5-32-544' 'accounts of the real program'
+}
+Add-Case 'check-reminder' 'a request on the third day, an alarm after the seventh, also when checks are skipped [simulated clock]' {
+  Set-Setting max_test_age_days 7; Add-Dump $D2; Assert-Run 0 'first'; Add-Test
+  Assert-Equal (Invoke-Run 0 'Watch') 0 'same day'; Assert-Equal $T.Alarms.Count 0 'nothing shown'
+  Add-Dump (Step-Days 3); Assert-Run 0 'day 3'; Assert-Equal $T.Alarms.Count 0 'the fetch asks nothing'; Assert-Equal (Invoke-Run 0 'Watch') 0 'watch'
+  Assert-That ("$($T.Alarms)" -match '^toast The decryption check is due: the last one was 3 days ago.*\[AFLDB backup copy: check due\]$') "the request ($($T.Alarms))"
+  Add-Dump (Step-Days 3); Assert-Run 0 'day 6'; Add-Dump (Step-Days 2); Assert-Run 64 'day 8'; Assert-Equal (Invoke-Run 0 'Watch') 64 'watch'
+  $T.Clock = $T.Clock.AddHours(13); Add-Test; $T.Clock = $T.Clock.AddHours(41); $T.Today = $T.Today.AddDays(2); Add-Dump (Get-DumpName $T.Today); Assert-Run 0 'fetch'; Assert-Equal (Invoke-Run 0 'Watch') 0 'day 2 after a check at eight in the evening'
+  Assert-Equal $T.Alarms.Count 0 'no request yet'; $T.Clock = $T.Clock.AddDays(1); $null = Invoke-Run 0 'Watch'; Assert-That ("$($T.Alarms)" -match 'check is due: the last one was 3 days ago') 'at midday of day 3'
+}
+Add-Case 'future-dates' 'a clock that was ahead: a test or a file dated in the future is an alarm and hides nothing [simulated clock]' {
+  Add-Dump $D2; Assert-Run 0 'first'; $T.Clock = $T.Clock.AddDays(3); Add-Test; $T.Clock = $T.Clock.AddDays(-3); Assert-Run 64 'a test from the future'
+  Get-ChildItem "$($T.Root)\tests" | Remove-Item; Add-Test; Assert-Run 0 'a test of today'
+  $T.Clock = $T.Clock.AddYears(2); $T.Today = $T.Today.AddYears(2); Add-Dump (Get-DumpName $T.Today); Assert-Run 64 'taken while the clock was two years ahead'
+  Remove-Item "$($T.Server)\$(Get-DumpName $T.Today)"; Write-Manifest; $T.Clock = $T.Clock.AddYears(-2); Assert-Run 61 'the clock is right again'; Assert-That ("$($T.Alarms)" -match 'a date in the future') 'why'
+}
+Add-Case 'watch-proof' 'the proof of the runbook: a foreign file makes Watch warn and name it, and its removal ends that [real file]' {
+  Add-Dump $D2; Assert-Run 0 'first'; [IO.File]::WriteAllText("$($T.Root)\files\alarm-test.txt", '')
+  Assert-Equal (Invoke-Run 0 'Watch') 31 'watch'; Assert-That ("$($T.Alarms)" -match 'toast UNEXPECTED: .*alarm-test\.txt') 'the notification'
+  Remove-Item "$($T.Root)\files\alarm-test.txt"; Assert-Equal (Invoke-Run 0 'Watch') 0 'afterwards'
+}
+Add-Case 'key-copies' 'a stored copy of the recovery key that no check used for 100 days alarms, and only a check with that copy ends it [real gpg, simulated clock]' {
+  Use-TestKey; Set-Setting max_key_copy_age_days 100; Set-Setting max_test_age_days 365; $a = Add-Real $D2; Assert-Run 0 'first'
+  $l = Add-Real (Step-Days 101); Assert-Run 65 'both'; Assert-Equal @($script:Problems | Where-Object { $_[0] -eq 'KEY_DUE' }).Count 2 'two copies'
+  Assert-Check 65 'with the daily one' @($l); Assert-Check 65 'with the first' @() 'first'; Assert-Check 0 'with the second' @() 'second'; Assert-Run 0 'afterwards'
+}
+Add-Case 'wrong-recipient' 'a file that names another key is refused at once, without any private key; the others are taken [simulated server, real packets]' {
+  $good = $T.KeyId; $T.KeyId = [byte[]](9..16); Add-Dump $D1; $T.KeyId = $good; Add-Dump $D2
+  Assert-Run 40 'another key'; Assert-Equal ((Get-Kept) -join ' ') $D2 'files'; Assert-That ("$($T.Alarms)" -match 'WRONG_KEY') 'alarm'
+  Initialize-TestKey; [IO.File]::WriteAllText("$($T.Base)\p", 'x')
+  Invoke-TestGpg '--recipient' 'AFLDB stranger' '--recipient' 'AFLDB harness' '--output' (Get-TestPath "$($T.Base)\two.gpg") '--encrypt' (Get-TestPath "$($T.Base)\p")
+  $ids = Get-Recipients "$($T.Base)\two.gpg"; Assert-That ($ids.Count -eq 2 -and $ids -ccontains $TestKeyId) "both recipients of a real file ($ids)"
+}
+Add-Case 'slept' 'a computer that sleeps during a transfer: the hours do not count as time of the transfer [real process, simulated clock]' {
+  $script:Incoming = "$($T.Root)\incoming"; $script:Tag = '20261227T000000Z-1'
+  [IO.File]::WriteAllText("$($T.Base)\fake.cmd", "@echo off`r`nping -n 3 127.0.0.1 >nul`r`n"); Set-Setting sftp_path "$($T.Base)\fake.cmd"
+  $script:Asked = 0; $real = (Get-Item function:Get-Seconds).ScriptBlock
+  function script:Get-Seconds($Clock) { $script:Asked++; $Clock.Elapsed.TotalSeconds + $(if ($script:Asked -gt 3) { 30000 } else { 0 }) }
+  try { $r = & $original['Invoke-Sftp'] (Read-Config $T.ConfigPath) @('ls') '' 0 60 } finally { Set-Item function:script:Get-Seconds $real }
+  Assert-That ($script:Asked -gt 4) 'the clock jumped during the transfer'; Assert-Equal "$($r.Stopped) $($r.ExitCode)" ' 0' 'not stopped'
+}
+Add-Case 'wakes-together' 'after a long time off, Watch waits for the fetch and does not complain about a copy that is being made; without a fetch it does [simulated clock]' {
+  Add-Dump $D1; Assert-Run 0 'before'; Add-Dump (Step-Days 5)
+  $T.OnPause = { if ($T.Pauses -eq 3) { $keep = $T.Alarms, $script:Problems, $script:Tag, $script:LogFile; $T.Alarms = New-Object Collections.ArrayList; $null = Invoke-Main 'Fetch' $T.ConfigPath 0 6>$null; $T.Alarms, $script:Problems, $script:Tag, $script:LogFile = $keep } }
+  Assert-Equal (Invoke-Run 0 'Watch') 0 'watch'; Assert-Equal "$($T.Pauses) $(@($T.Alarms | Where-Object { $_ -notmatch 'check due' }).Count)" '3 0' 'waits, alarms'
+  $T.OnPause = $null; $T.Pauses = 0; $null = Step-Days 5; Assert-Equal (Invoke-Run 0 'Watch') 61 'no fetch at all'; Assert-Equal $T.Pauses 60 'waits'
 }
 
 # ---- run
@@ -756,6 +991,10 @@ foreach ($name in @($cases.Keys)) {
     Remove-Item -LiteralPath $T.Base -Recurse -Force -ErrorAction SilentlyContinue
   }
   if (-not $Json) { Write-Host ("{0,-7} {1}: {2}{3}" -f $outcomes[$name][0], $name, $cases[$name].Title, $(if ($outcomes[$name][1]) { "`n        $($outcomes[$name][1])" })) }
+}
+if ($KeyRoot) {
+  Start-Process (Join-Path (Split-Path -Parent $Gpg) 'gpgconf.exe') -ArgumentList '--homedir', (Get-TestPath "$KeyRoot\home"), '--kill', 'all' -Wait -WindowStyle Hidden
+  foreach ($try in 1..10) { if (Test-Path -LiteralPath $KeyRoot) { Remove-Item -LiteralPath $KeyRoot -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 200 } }
 }
 $failed = @($outcomes.Values | Where-Object { $_[0] -eq 'failed' }).Count
 if ($Json) { ConvertTo-Json -Compress $outcomes } else { Write-Host "$($outcomes.Count - $failed) passed, $failed failed" }

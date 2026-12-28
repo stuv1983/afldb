@@ -1,0 +1,31 @@
+[Unit]
+Description=AFLDB backup archive: alarm when the workstation takes no copies (ISSUE-352)
+Documentation=https://github.com/stuv1983/afldb/blob/main/docs/runbooks/backup-installation.md
+
+# PREPARED, NOT INSTALLED (docs/runbooks/backup-installation.md). SupplementaryGroups: it reads the journal, nothing else.
+[Service]
+Type=oneshot
+User=afldb-archive
+Group=afldb-archive
+SupplementaryGroups=systemd-journal
+ExecStart=/usr/local/lib/afldb-archive/afldb-archive-taker.sh /mnt/ssd/afldb-archive/export afldb-fetch 4 /usr/local/lib/afldb-archive/alarm-email.sh
+TimeoutStartSec=5min
+MemoryMax=128M
+TasksMax=30
+
+CapabilityBoundingSet=
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

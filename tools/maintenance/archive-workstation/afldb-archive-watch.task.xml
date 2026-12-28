@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-16"?>
 <!-- AFLDB-ISSUE-352: Task Scheduler template 2 of 2, the watch: it only reads, and shows the owner a notification when something is wrong.
      NOT INSTALLED by this repository. __OWNER__ (computer\name) is the account the owner is signed in with: only there can a notification be
-     seen. It starts an hour after the fetch, so that a computer that was off has caught up. -->
+     seen. The program first waits for the fetch,
+     so that a computer that was off has caught up. -->
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
     <Description>AFLDB: warn when the backup archive on this computer is old or damaged</Description>

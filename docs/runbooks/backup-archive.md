@@ -359,7 +359,8 @@ either destination. After the SSD is replaced, set up the pull again (`docs/back
 
 ## 10. Roll back
 
-The pull and its copies are not affected.
+The pull and its copies are not affected. **First remove the watch over the workstation** (`afldb-archive-taker`): its units came along in section 4 with the others, and the block below does not remove them.
+The commands are the ROLLBACK block of `backup-installation.md`, section 5.
 
 ```bash
 # SYSTEM CHANGE. First wait until nothing runs: this must print nothing

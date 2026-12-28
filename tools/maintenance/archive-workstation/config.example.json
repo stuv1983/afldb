@@ -10,15 +10,20 @@
   "known_hosts_file": "<full path of the pinned host key file>",
   "sftp_path": "C:\\Windows\\System32\\OpenSSH\\sftp.exe",
   "ssh_path": "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+  "gpg_path": "C:\\Program Files\\Git\\usr\\bin\\gpg.exe",
+  "encryption_key_id": "<16 characters: the encryption subkey of the recovery key>",
   "reserve_gib": 50,
   "max_total_gib": 40,
+  "max_unproven_gib": 20,
   "max_dump_mib": 300,
   "keep_daily": 90,
   "keep_weekly": 52,
   "keep_monthly": 60,
   "max_age_days": 3,
-  "max_test_age_days": 35,
+  "check_every_days": 3,
+  "max_test_age_days": 7,
+  "max_key_copy_age_days": 100,
   "max_new_per_day": 3,
   "max_absence_days": 10,
-  "verify_every_days": 7
+  "verify_every_days": 1
 }

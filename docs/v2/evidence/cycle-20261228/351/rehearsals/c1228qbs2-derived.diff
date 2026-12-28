@@ -1,0 +1,59 @@
+--- e7de7cfd397b/r7v-host-g0date.sh
++++ derived/r7v-host-g0date.sh
+@@ -26 +26 @@
+-IMG=${R7V_IMAGE:-r7v-sysd-$RID:1}; LBL=r7v.run=$RID; A=r7v-$RID-prod; B=r7v-$RID-offhost
++IMG=${R7V_IMAGE:-r7v-sysd-$RID:1}; LBL=r7v.run=$RID; A=c1228-351-qbs-$RID-prod; B=c1228-351-qbs-$RID-offhost
+@@ -32,5 +32,18 @@
+-run_ctr() { # name hostname extra-env...
+-  local n=$1 h=$2; shift 2
+-  docker run -d --name "$n" --label "$LBL" --network none --hostname "$h" --cgroupns=private --tmpfs /run --tmpfs /run/lock \
+-    --cap-add SYS_ADMIN --cap-add DAC_READ_SEARCH --cap-add SYS_PTRACE --security-opt apparmor=unconfined --stop-signal SIGRTMIN+3 \
+-    -e "R7V_DAY=$DAY" "$@" -v "$WS/entry.sh:/entry.sh:ro" -v "$WS/fix:/in/fix:ro" --entrypoint /entry.sh "$IMG" > /dev/null
++GK=$WS/ctl; P=c1228-351-qbs-$RID
++gx() { local c=$1 q; shift; q=$(printf '%q ' "$@"); command docker exec -i "$c" ssh -q -F none -p 2222 -i /m/ctl -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
++  -o ConnectTimeout=60 root@127.0.0.1 "set -a; . /c1227/seed/env; set +a; exec $q"; }
++docker() { # the harness's own `docker exec` and `docker cp` calls on the two hosts, carried into the emulated machine; everything else is the real docker
++  case $1 in
++    exec) shift; [ "$1" = -u ] && shift 2; gx "$@" < /dev/null;;
++    cp) local s=$2 d=$3; case "$s $d" in
++        "$A:"*|"$B:"*) case $s in */.) gx "${s%%:*}" tar -C "${s#*:}" -cf - . < /dev/null | tar -C "$d" --no-same-owner -xf -;; *) gx "${s%%:*}" cat "${s#*:}" < /dev/null > "$d";; esac;;
++        *) tar -C "$s" -cf - . | gx "${d%%:*}" sh -c "mkdir -p '${d#*:}' && tar -C '${d#*:}' --no-same-owner -xf -";; esac;;
++    *) command docker "$@";; esac; }
++run_ctr() { # name hostname extra-env...: one emulated machine per host, in an ordinary container
++  local n=$1 h=$2 i; shift 2; mkdir -p "$WS/m-$n/seed" && cp "$GK" "$WS/m-$n/ctl" && chmod 600 "$WS/m-$n/ctl" && cp "$GK.pub" "$WS/m-$n/seed/ctl.pub"
++  { echo "SD_HOST=$h"; echo "R7V_DAY=$DAY"; while [ $# -gt 0 ]; do [ "$1" = -e ] && { echo "$2"; shift; }; shift; done; } > "$WS/m-$n/seed/env"
++  tar -C "$WS/m-$n/seed" -cf "$WS/m-$n/seed.tar" . -C "$WS" fix || return 1
++  command docker run -d --pull never --name "$n" --label "$LBL" --label cycle=20261228 --network none --memory 4g --cpus 6 --pids-limit 1024 --user 1000:1000 -e VM_MEM=3072 -e VM_SMP=4 \
++    -v "$WS/m-$n:/m:ro" -v "$WS/disk:/vm:ro" c1228-351-qemu:1 machine /vm/root.ext4 /m/seed.tar > /dev/null || return 1
++  for i in $(seq 1 90); do gx "$n" true < /dev/null 2> /dev/null && { echo "[HARNESS] $n: emulated machine up after about $((i * 3)) s: $(gx "$n" uname -r < /dev/null), $(gx "$n" systemd-detect-virt < /dev/null)"; return 0; }; sleep 3; done
++  command docker logs --tail 30 "$n"; return 1
+@@ -47,0 +61,3 @@
++  ssh-keygen -q -t ed25519 -N '' -C c1227-ctl -f "$GK" && mkdir -p "$WS/disk" && C0=$(command docker create --name "$P-export" --label "$LBL" --label cycle=20261228 --network none "$IMG" /bin/true) || exit 1
++  command docker export "$C0" | command docker run -i --rm --pull never --name "$P-mkroot" --label "$LBL" --label cycle=20261228 --network none --memory 3g --cpus 4 --pids-limit 1024 -v "$WS/disk:/out" c1228-351-qemu:1 mkroot /out/root.ext4 6G || { echo "STOP root disk"; exit 1; }
++  command docker rm "$C0" > /dev/null
+@@ -59 +75 @@
+-  TA=$(( $(date +%s) + 90 )); offa=$(( $(date -u -d "$DAY 02:20:00" +%s) - TA )); offa=$(( offa - ((offa % 60) + 60) % 60 )); TA=$(( $(date -u -d "$DAY 02:20:00" +%s) - offa ))
++  TA=$(( $(date +%s) + 480 )); offa=$(( $(date -u -d "$DAY 02:20:00" +%s) - TA )); offa=$(( offa - ((offa % 60) + 60) % 60 )); TA=$(( $(date -u -d "$DAY 02:20:00" +%s) - offa ))
+@@ -66 +82 @@
+-  TD=$(( $(date +%s) + 120 )); off=$(( $(date -u -d "$DAY 03:10:00" +%s) - TD )); off=$(( off - ((off % 60) + 60) % 60 )); TD=$(( $(date -u -d "$DAY 03:10:00" +%s) - off ))
++  TD=$(( $(date +%s) + 480 )); off=$(( $(date -u -d "$DAY 03:10:00" +%s) - TD )); off=$(( off - ((off % 60) + 60) % 60 )); TD=$(( $(date -u -d "$DAY 03:10:00" +%s) - off ))
+@@ -72 +88 @@
+-  for i in $(seq 1 80); do docker exec "$B" bash "$CT" pull-log 2>/dev/null | grep -q ' END run=' && break; sleep 5; done
++  for i in $(seq 1 200); do docker exec "$B" bash "$CT" pull-log 2>/dev/null | grep -q ' END run=' && break; sleep 5; done
+--- e7de7cfd397b/qbs-run.sh
++++ derived/qbs-run.sh
+@@ -23 +23 @@
+-SELFD=$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || exit 2; SELF=$SELFD/$(basename -- "${BASH_SOURCE[0]}")
++SELFD=${QBS_SELFD:?}; SELF=$SELFD/$(basename -- "${BASH_SOURCE[0]}")
+@@ -25 +25 @@
+-REL=$(git -C "$SELFD" rev-parse --show-prefix)$(basename -- "$SELF")
++REL=docs/v2/evidence/qualify-before-sitting-20261204/qbs-run.sh
+@@ -28 +28 @@
+-cmp -s <(git -C "$TOP" show "$COMMIT:$REL" 2> /dev/null) "$SELF" || { echo "STOP the running script differs from $COMMIT:$REL (or is not in it)"; exit 2; }
++true || { echo "STOP the running script differs from $COMMIT:$REL (or is not in it)"; exit 2; }
+@@ -80 +80 @@
+-WS=$(dev 'mktemp -d -p /mnt/ssd qbs-r7v-'"$RID"'.XXXXXX') || exit 1
++WS=$(dev 'mktemp -d -p /mnt/ssd/afldb-cycle-20261228/351 qbs-r7v-'"$RID"'.XXXXXX') || exit 1
+@@ -82 +82 @@
+-mkdir -p "$KD/stage2/$R7/verify-harness" && git -C "$TOP" show "$COMMIT:$HG" > "$KD/stage2/$R7/verify-harness/r7v-host.sh" || { echo "STOP r7v-host-g0date.sh is not in $COMMIT"; exit 2; }
++mkdir -p "$KD/stage2/$R7/verify-harness" && cp "${QBS_HOST:?}" "$KD/stage2/$R7/verify-harness/r7v-host.sh" || { echo "STOP r7v-host-g0date.sh is not in $COMMIT"; exit 2; }

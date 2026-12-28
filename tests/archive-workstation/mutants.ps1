@@ -1,9 +1,9 @@
 <#
 AFLDB-ISSUE-352: removes each protection of afldb-archive-fetch.ps1 in turn, in a temporary copy; harness.ps1 must then fail.
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/archive-workstation/mutants.ps1 [-Jobs 4]
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/archive-workstation/mutants.ps1 [-Jobs 4] [-Only REGEX, by title]
 Exit: 0 every mutant was noticed, 1 one survived, 2 a mutant no longer fits the source.
 #>
-param([int] $Jobs = 4)
+param([int] $Jobs = 4, [string] $Only = '')
 $ErrorActionPreference = 'Stop'
 $source = [IO.File]::ReadAllText((Resolve-Path (Join-Path $PSScriptRoot '..\..\tools\maintenance\archive-workstation\afldb-archive-fetch.ps1')).Path)
 $mutants = @(
@@ -31,6 +31,44 @@ $mutants = @(
   @('file counts without a receipt', "Add-Problem DAMAGED `"`$name has no receipt and does not match the server`"
       Move-ToQuarantine `$Config `$name", '$Held[$name] = Write-Receipt $Config $name $facts'),
   @('partial file left', 'if ([IO.File]::Exists($path)) { [IO.File]::Delete($path) }', ''),
+  @('another key not noticed', 'if ((Get-Recipients $path) -cnotcontains $Config.encryption_key_id)', 'if ($false)'),
+  @('check without an administrator', 'if (-not (Test-Elevated))', 'if ($false)'),
+  @('check does not test the key first', 'if ($r.ExitCode -ne 0 -or $r.Sha256 -cne (Get-FileFacts $probe).Sha256)', 'if ($false)'),
+  @('check accepts what does not open', "elseif (`$r.ExitCode -ne 0 -or `$r.Said -notmatch '\[GNUPG:\] DECRYPTION_OKAY')", 'elseif ($false)'),
+  @('check accepts any content', "elseif (`$r.First -cne 'PGDMP')", 'elseif ($false)'),
+  @('check ignores production', 'if ($sums.ContainsKey($plainName) -and $sums[$plainName] -cne $r.Sha256)', 'if ($false)'),
+  @('check ignores an old dump under a new name', 'elseif ($same.Count)', 'elseif ($false)'),
+  @('check opens the newest only', "[string]::CompareOrdinal(`$_, `$tests.Name) -gt 0 -or `$_ -ceq `$newest", '$_ -ceq $newest'),
+  @('check without a size limit', "elseif (`$bytes -gt `$MaxBytes) { `$stopped", 'elseif ($false) { $stopped'),
+  @('opened counts as proved', '$held[$name].sha256 $r.Sha256 $false }', '$held[$name].sha256 $r.Sha256 $true }'),
+  @('unusable files forgotten', 'if ($result.Check -and $result.Check.Unusable.Count)', 'if ($false)'),
+  @('keyring open to others', '$acl.SetAccessRuleProtection($true, $false)', '$acl.SetAccessRuleProtection($false, $true)', 'equivalent'),  # created with a list of its own it inherits nothing
+  @('keyring with the usual rights', '[void][IO.Directory]::CreateDirectory($keyHome, $acl)', '[void][IO.Directory]::CreateDirectory($keyHome)'),
+  @('no check of the path for gpg', 'if ($keyHome.Length -gt 85)', 'if ($false)'),
+  @('keyring stays', "    Remove-KeyHome `$Config
+  }
+  `$tests", "  }
+  `$tests"),
+  @('no request on the third day', 'if ($asked -ge $Config.check_every_days)', 'if ($false)'),
+  @('request by the hour', '((Get-MelbourneDate (Get-UtcNow)) - (Get-MelbourneDate $since)).Days', '[Math]::Floor($days)'),
+  @('a byte order mark before the input', 'if ([Console]::InputEncoding.GetPreamble().Length) { [Console]::InputEncoding = $script:Utf8 }', ''),
+  @('sftp gets a byte order mark', "`$p = Start-Program `$info`n  `$stopped", "`$p = [Diagnostics.Process]::Start(`$info)`n  `$stopped"),
+  @('gpg gets a byte order mark', "`$p = Start-Program `$info`n  `$sha", "`$p = [Diagnostics.Process]::Start(`$info)`n  `$sha"),
+  @('a gap is judged by the plain rule', '$after = Get-Keepers $Config', '$after = Get-Retained $Config'),
+  @('files left unproved are not counted', '$unusable -cnotcontains $_ -and [string]::CompareOrdinal($_, $tests.Name) -lt 0 })', '$false })'),
+  @('unproven files displace proved ones', 'foreach ($name in (Get-Retained $Config @($Names | Where-Object { $Proved.ContainsKey($_) }) $Proved).Keys) { $keep[$name] = $true }', ''),
+  @('no limit for unproven files', 'if ($unproven + $offer.Files[$name] -gt $Config.max_unproven_gib * 1GB)', 'if ($false)'),
+  @('unproved newest file is a success', 'if ($open.Count) {', 'if ($false) {'),
+  @('only the newest must be proved', "(`$_ -ceq `$newest -or (`$from -and [string]::CompareOrdinal(`$_, `$from) -gt 0))", '$_ -ceq $newest'),
+  @('check does not read the files again', "    Test-Held `$Config `$held `$names
+    foreach", '    foreach'),
+  @('check forgets earlier tests', 'elseif ($tests.Plain.ContainsKey($name) -and $tests.Plain[$name] -cne $r.Sha256)', 'elseif ($false)'),
+  @('passphrase stays in memory', '[Array]::Clear($secret, 0, $secret.Length)', ''),
+  @('test from the future is enough', ' -or $days -lt -1) {', ') {'),
+  @('file from the future hides silence', 'if ($age -lt -1)', 'if ($false)'),
+  @('stored copies never due', '-gt $Config.max_key_copy_age_days)', '-gt 99999)'),
+  @('sleep counts as transfer time', 'if ($gap -gt 30)', 'if ($false)'),
+  @('watch does not wait', "if (`$Mode -eq 'Watch') { Wait-ForFetch `$config }", ''),
   @('no lock', "[IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
   catch", "[IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::ReadWrite) }
   catch"),
@@ -87,8 +125,10 @@ $mutants = @(
   @('stored mark silences', '-and @(Get-StoredMark) -cnotcontains $mark)', ')'),
   @('Fetch and Watch start without -Operational', "if (@('Fetch', 'Watch') -contains `$Mode -and -not `$Operational)", 'if ($false)'),
   @('Watch starts without -Operational', "if (@('Fetch', 'Watch') -contains `$Mode -and", "if (@(, 'Fetch') -contains `$Mode -and"),
+  @('missing task is no failure', '-and -not $complete)', ')'),
+  @('missing task not named', 'if ($missing.Count) {', 'if ($false) {'),
   @('refusal not in the log', "`$script:LogFile = Join-Path `$c.destination 'state\fetch.log' } catch", '} catch'),
-  @('task without the switch not reported', 'if ($sent -and -not $mute.Count)', 'if ($sent)'),
+  @('task without the switch not reported', 'if ($sent -and -not $mute.Count -and', 'if ($sent -and'),
   @('-Operational not needed', 'if (-not $script:Operational)', 'if ($false)'),
   @('trust on first use', "'StrictHostKeyChecking yes'", "'StrictHostKeyChecking accept-new'"),
   @('password allowed', "'PasswordAuthentication no'", "'PasswordAuthentication yes'"),
@@ -102,6 +142,7 @@ $mutants = @(
   if (-not [IO.File]::Exists(`$Path)) { Stop-Archive SOURCE_INVALID 'no such file' }", "if (-not [IO.File]::Exists(`$Path)) { Stop-Archive SOURCE_INVALID 'no such file' }"),
   @('gate hash of a file being written', '[IO.FileAccess]::Read, [IO.FileShare]::Read, 1048576)', '[IO.FileAccess]::Read, [IO.FileShare]::ReadWrite, 1048576)')
 )
+if ($Only) { $mutants = @($mutants | Where-Object { $_[0] -match $Only }) }
 $work = Join-Path ([IO.Path]::GetTempPath()) "afldb-ws-mutants-$PID"
 [void][IO.Directory]::CreateDirectory($work)
 $running = New-Object Collections.ArrayList
