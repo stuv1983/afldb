@@ -98,8 +98,9 @@ No id was reused between the two seasons, and no player had two. No published na
 In my last run the second row reused a provider corrected just before it; the first run and the review show O-2 for that case on its own.
 
 Limits of attaching. Both players need an AFL Tables page, so a wrongly chosen person who has **never played** cannot be handled, and that is the likeliest wrong person when a player
-is registered from the list. An attached page cannot be detached on a page. How long after a first match the page exists: all 92 debutants of 2026 had one in the first retained
-snapshot that lists 2026 (3 September), 12 days after the last of them first played (22 August). Whether it is there sooner is unknown.
+is registered from the list. An attached page cannot be detached on a page. If the wrong one is attached, the action refuses a second page for that player and refuses
+that page for its true owner, and later AFL Tables imports resolve to the wrong player. How soon after a debut a page exists is **unknown**: all 92 debutants of 2026 that were checked had one in the
+first retained snapshot that lists 2026 (3 September), but the review found a median of 132 days since the debut, and only 1 within the 12 days before.
 
 ## What the rule cannot see
 

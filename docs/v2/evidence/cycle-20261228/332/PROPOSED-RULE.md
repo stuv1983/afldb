@@ -1,61 +1,71 @@
-# Proposed owner wording: new AFL API players (AFLDB-ISSUE-332)
+# Proposed owner wording: linking new AFL API players
 
-**Status: PROPOSED, 28 Dec 2026, corrected 29 Dec after review. NOT ACCEPTED.** Nothing here is a decision until the owner says so. Evidence: [README.md](README.md).
+**Status: PROPOSED, 29 Dec 2026. NOT ACCEPTED.** Nothing here is a decision until the owner says so. Issue AFLDB-ISSUE-332; evidence in [README.md](README.md).
 
-## 1. Confirmation rule
+**The problem.** The AFL API identifies each player by its own id. The nightly run (05:00) loads a match's statistics only when every id in it is linked to a player in AFLDB. One
+unlinked new player stops the whole night. "Linking" is an administrator's decision that this id is this person.
 
-> I accept that an administrator may confirm several new AFL API players in one submission, only under rule `afl-api-debutant/1` as written in
-> `docs/v2/afl-api-new-player-runbook.md`, and only in this way:
+## 1. The list of ready players
+
+> I accept that an administrator may link several new players in one submission from the list on the admin page, in this way:
 >
-> 1. The page offers a player only when every condition of the rule holds. Every other player is handled singly on the player's own page.
-> 2. Nothing is ticked in advance, there is no "select all", and nothing is linked without a person's tick.
-> 3. I read the evidence beside each player before I tick. A tick is my decision about that one player.
-> 4. The rule is checked again for each player at the moment of writing. A changed player is refused.
-> 5. A player with an earlier decision, an open contradiction, or a second possible person **whom AFLDB holds under that name** is never offered.
-> 6. **The rule can offer the wrong person.** If the right person has no record in AFLDB under that name and a namesake does, the namesake is offered as
->    ready. The page then looks normal: one name, one player or draft selection, and a sentence such as "selected by the club in the 2024 draft".
->    So before I tick, I compare the player with something outside AFLDB, for example the club's announcement of the debut: is this the person drafted
->    in that year, of that age, or a new signing? If I am not sure, I leave the player unticked.
-> 7. I check the day's links before the next 05:00 run: I open each player under "Linked, waiting for the next settle" (the list shows ids; the page
->    behind it shows the source's name and the AFLDB player number) and make the comparison of point 6 again. Until that run I can revoke a link; after it I cannot do so on a page.
-> 8. If the source later changes a linked player's name, nothing tells me.
-> 9. Any change to the conditions gets a new rule version and needs my acceptance again.
+> 1. **The page offers a player only when all of this is true.** The AFL API shows one name and one club. The id has no earlier decision and no open report that its details conflict.
+>    AFLDB holds exactly one person with that name, not linked to another id, and nobody with a very similar name who could be meant. And that person is tied to this club:
+>    - a player already in AFLDB: on the club's list this season, played for it this season or last, or drafted by it within four years; or
+>    - a drafted person not yet in AFLDB as a player: drafted by this club within four years. Confirming also adds the player to AFLDB.
+> 2. Every other player is held back and decided singly on the player's own page.
+> 3. Nothing is ticked in advance and there is no "select all". A tick is my decision about that one player, after reading the evidence beside the name.
+> 4. The conditions are checked again when the link is written. If anything changed, that player is refused.
+> 5. **The list can offer the wrong person**, if the right person is not in AFLDB under that name and someone else is. The page then looks normal. So before I tick, I compare the player
+>    with something outside AFLDB, such as the club's announcement of the debut: is this the person drafted in that year, of that age, or a new signing? If unsure, I leave the player unticked.
+> 6. I check the day's links again before the next 05:00 run. The page lists them by id only, so I open each one. Until that run I can take a link back; afterwards I cannot do so on a page.
+> 7. If the AFL API later changes a linked player's name, nothing tells me. Birth dates are not used.
+> 8. Any change to the conditions in point 1 needs my acceptance again.
 >
-> The rule does not use birth dates. This replaces ISSUE-235 D9 and D12 for these players only. The whole-night refusal (D-316-5) and the ban on manual settles stay.
+> This replaces, for the players on this list only, the earlier decision that every id is decided alone and without a suggestion. A night with an unlinked player is still refused as a whole.
 
-How likely is point 6? In 15 seasons 0 of about 1,200 offers were wrong. The honest upper bound is about 0.26% of offers, or about one wrong offer in five seasons.
+**Offered (invented):** Sam Example plays a first match for Carlton. AFLDB has no player of that name and one drafted Sam Example, chosen by Carlton last year. **Held back (invented):** Tom Sample
+debuts for Carlton. The only Tom Sample in AFLDB last played in 1998, perhaps the father. **Offered wrongly (invented):** Carlton signs a new Sam Example who was never drafted, while the drafted one
+has not played. The page offers the drafted one.
 
-## 2. Evidence retention
+**How likely is a wrong offer?** None in about 1,200 offers over 15 replayed seasons. That proves only a rate below about 0.26%, or up to about one wrong offer in five seasons.
 
-> I accept that a night refused because of unplaced players keeps, for each of those players and each match, the source's own row and one pending candidate
-> (and a further version if the source changes that row), and one import batch record for the night. Nothing else is kept: no match, statistic or identity is written, and the night still ends as
-> failed.
->
-> The kept rows, the decision ledger and the registration records are kept for as long as the database is kept, and in its backups. Nothing deletes them
-> automatically, also after the player is linked or a link is revoked. The ledger holds for each link and revoke: the administrator's id, the time, the note, the rule version with its
-> reasons, the source evidence and its hash. The rest is public player data.
+## 2. What a refused night keeps
 
-## 3. Options
+> I accept that a refused night keeps, for each unlinked player and match, the AFL API's own row (and a new version if the AFL API changes it) and one entry waiting for a decision, plus one record of
+> the run. No match, statistic or link is written. These rows, and the record of each link or withdrawal (who, when, note, reasons, evidence), stay as long as the database and its backups; nothing deletes them automatically.
 
-| | Steps a season (average of 15) | Consequence |
+Without this the page has nothing to show, and the player cannot be linked there.
+
+## 3. Options for 1 and 2
+
+"Steps" are page submissions in a season, on average.
+
+| | Steps | Consequence |
 |---|---|---|
-| **A. Accept 1 and 2 (recommended)** | 44 to 48; 38 to 62 in single seasons | As rehearsed |
-| B. Accept 2 only | about 183 | Every player is a page of its own. The list must be switched off before a release: this needs a small code change |
+| **A. Accept both (recommended)** | 44 to 48 (single seasons 38 to 62) | As rehearsed |
+| B. Accept part 2 only | about 183 | Every player is decided alone. The list must first be switched off, a small code change |
 | C. Accept neither | about 205 | The first new player stops the nightly run. Each such night needs an attended run, which is not approved either |
 
-## 4. A third decision: a wrong link that a settle has already used
+## 4. A separate decision: a wrong link found after the 05:00 run
 
-The pages cannot undo it. The attended correction tool can, but only when **both** players have an AFL Tables identity. A player registered from the list has none until that player's AFL
-Tables page is attached. No page offers that step for these players today.
+By then the statistics are on the wrong player. An attended command can move them, but only if **both** players have their page on the AFL Tables website recorded in AFLDB ("attached"). A player added from
+the list has none, and no admin page offers to attach one for them today.
 
-| | What it needs | What it gives | Limits |
+| | Needs | Gives | Limits |
 |---|---|---|---|
-| **a. The checks of points 6 and 7 only** | Nothing | Mistakes are caught before the 05:00 run | A mistake found later stays for now |
-| **b. As a, and offer the existing "Attach an AFL Tables identity" step for these players (recommended)** | A small change: the existing panel on one more page, and a test (roughly 30 to 60 lines, no migration). **It alters no approved identity rule; O-2 stays** | The unchanged correction tool then works: shown in three simulated cases | Both players need an AFL Tables page. All 92 debutants of 2026 had one within 12 days of the last first match; whether sooner is unknown. **It does not help when the wrong person never played**, the likeliest wrong person in a registration. The correction stays an attended command, and it was refused once Brownlow votes were loaded |
-| c. Extend the correction to players without an AFL Tables page | A change to O-2 of ISSUE-238, with a design for rebuild and promotion, tests and review | Covers the person who never played as well | The largest work; reopens an approved rule |
+| a. Only the checks in points 5 and 6 | Nothing | Mistakes are caught before 05:00 | A later find stays wrong for now |
+| **b. Also offer the existing "attach" step for these players (recommended)** | A small change: an existing panel on one more page, and a test (estimate 30 to 60 lines). No approved rule about identities changes | The existing command then works; shown in three simulated cases | See below |
+| c. Let the command work without an AFL Tables page | Changing an approved safety rule of that command; design, tests and review | Also covers a person who never played | The largest work |
+
+Limits of b:
+- **It does not help when the wrongly chosen person never played**, the likeliest case: that person has no AFL Tables page.
+- **How soon after a debut a page exists is unknown.** All 92 debutants of 2026 that were checked had one on 3 September, but half had debuted more than 132 days earlier and only one within the 12 days before.
+- **An attached page cannot be taken off again on a page.** If the wrong one is attached, that player cannot be given the right one, and the page's true owner cannot be given it either. Later AFL Tables
+  imports would put the true owner's statistics on the wrong player. Repair would be separate attended work, for which nothing is prepared. So the address must be checked by opening the page first.
+- The command was refused in the test once the season's Brownlow votes were loaded.
 
 ## 5. Cost of waiting
 
-Production has neither part 1 nor part 2 until a release contains them. The first match is on **17 March 2027**. Without a decision and a release before then, the first night with a
-new player is refused and stays refused: no new match is settled, and the player cannot be linked from the page. In 15 seasons the first round always had new players.
-The third decision can wait longer: it matters only after a mistake that points 6 and 7 did not catch.
+The live site has neither part 1 nor part 2 until a release contains them. The first match is on **17 March 2027**, and every first round of the 15 seasons had new players. Without a decision and a release by
+then, the first night with a new player is refused and stays refused. Decision 4 can wait longer.
