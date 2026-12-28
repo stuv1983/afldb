@@ -244,7 +244,7 @@ afldb.com {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
-		Referrer-Policy strict-origin-when-cross-origin
+		?Referrer-Policy strict-origin-when-cross-origin   # `?`: the application's stricter value must win
 		-Server
 	}
 	log { output file /var/log/caddy/afldb.log { roll_size 50MiB roll_keep 10 } }

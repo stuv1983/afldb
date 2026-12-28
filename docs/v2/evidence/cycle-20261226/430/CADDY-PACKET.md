@@ -1,5 +1,7 @@
 # ISSUE-430 owner packet: keep query values out of DEV's Caddy logs
 
+**SUPERSEDED on 28 December 2026 by [PACKET-DEV.md](../../cycle-20261228/430/PACKET-DEV.md), which also carries the header rule. Do not use this one: the patch file has changed, so its step 1 stops.**
+
 **Status: PREPARED, NOT INSTALLED. Attended by the owner; DEV host streamanator only.** About 5 minutes, no downtime (a reload
 keeps connections). It changes logging only: the adapted configuration is identical outside `logging`.
 
