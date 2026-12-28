@@ -27,3 +27,19 @@ On the host's default Node 18.19.1, `npm run test:unit` started no test. Before,
 Three event-log entries (ID 352) at 08:44, all `CONFIG: unusable value for remote_dir`. The program had been started by hand with a test
 configuration. After all runs below the log still holds exactly these three, and no AFLDB archive task exists.
 
+## Results
+| Run | Revision | Passed / failed / skipped | Exit |
+|---|---|---|---|
+| Full DB-free suite, Linux | `dce98c94` | 15,518 / 6 / 24, all skips declared | 1 |
+| The file of the 6 failures and five others, Linux | `4fc219b9` | 538 / 0 / 1 | 0 |
+| Archive tool harness, Linux | `90e6b944` | 103 / 0 / 0 | 0 |
+| Workstation harness and contracts, Windows | `4fc219b9` | 86 / 0 / 0 | 0 |
+| Workstation mutants, 3 new ones on the alarm guard, Windows | before `290e5ea5` was committed, same files | 79 run, 0 survived | |
+| `npm run test:proxy-links`, both repository Caddyfiles | `dce98c94` | 86 / 0 / 0; forms 12 of 12 | 0 |
+| The same, SIGTERM and then SIGINT to the runner alone | `dce98c94` | 3 ports listening before, 0 after | 143, 130 |
+
+The 6 failures were a fault of the test folder: its DraftGuru snapshot had no `parsed/` half, which the preflight did not check. It does now, and
+`npm run test:unit` without that file refuses with exit 2 and names it. The full suite was not repeated after that one-entry change.
+
+**Not run:** `test:e2e:designs`, `test:a11y`, `test:admin-components` and `test:integration:all` in full. Their verdicts were tested with made-up reports and
+runners, and the skip reporter with a small Playwright project. The floor of 191 is the last measured count; 83 comes from Playwright's test list.
