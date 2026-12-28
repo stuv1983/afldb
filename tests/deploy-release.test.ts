@@ -2664,10 +2664,12 @@ describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a c
     if (mode === 'slow-boot') await new Promise((r) => setTimeout(r, 10_000));
     const server = http.createServer((req, res) => {
       if (req.url === '/slow') { console.log('[stub] slow'); setTimeout(() => res.end('slow ' + process.pid), 1500); }
+      else if (req.url === '/slower') { console.log('[stub] busy ' + process.pid); setTimeout(() => res.end('slower'), 3000); }
+      else if (req.url === '/big') { console.log('[stub] big'); setTimeout(() => res.end(Buffer.alloc(8 * 1024 * 1024)), 700); }
       else if (req.url === '/quick') setTimeout(() => res.end('quick'), 10); else res.end(String(process.pid));
     });
     server.listen(Number(process.env.PORT), '127.0.0.1', () => console.log('[stub] listening ' + process.pid));
-    const end = (code) => () => { if (mode !== 'ignore') server.close(() => process.exit(code)); };
+    const end = (code) => () => { if (mode === 'block') for (;;); if (mode !== 'ignore') server.close(() => process.exit(code)); };
     process.on('SIGTERM', end(143));
     process.on('SIGINT', end(130));
   `;
@@ -2776,6 +2778,80 @@ describe.runIf(linux)('AFLDB-ISSUE-446 — a stopping cluster forks nothing; a c
     expect(answers[0].connection).toBe('keep-alive');
     expect(c.forks()).toBe(2);
     for (const agent of agents) agent.destroy();
+  }, 30_000);
+
+  it('a connection opened before the stop and first used after it gets one answer, from a worker that had served nothing', async () => {
+    const c = await cluster(1);
+    const { connect } = await import('node:net');
+    const socket = connect(c.port, '127.0.0.1');
+    await new Promise((r) => socket.once('connect', r));
+    await new Promise((r) => setTimeout(r, 200)); // the primary hands it to the worker
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    await c.until('the stop', () => c.count('stopping workers') === 1);
+    await new Promise((r) => setTimeout(r, 200));
+    let got = '';
+    const closed = new Promise((r) => socket.once('close', r));
+    socket.on('error', () => {});
+    socket.on('data', (d) => { got += d; socket.write('GET / HTTP/1.1\r\nHost: x\r\n\r\n'); });
+    socket.write('GET / HTTP/1.1\r\nHost: x\r\n\r\n');
+    const end = await c.exited;
+    await closed;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeLessThan(2500);
+    expect(got.split('HTTP/1.1 200').length - 1).toBe(1);
+    expect(got).toMatch(/connection: close/i);
+  }, 30_000);
+
+  it('a large response to a slow reader is sent whole when it ends during the stop', async () => {
+    const c = await cluster(1);
+    const { Agent, get } = await import('node:http');
+    const agent = new Agent({ keepAlive: true });
+    const size = new Promise<number>((done, fail) => {
+      get({ host: '127.0.0.1', port: c.port, path: '/big', agent }, (res) => {
+        let n = 0;
+        res.on('data', (d: Buffer) => { n += d.length; });
+        res.on('end', () => done(n));
+        res.on('error', () => done(n));
+        res.pause();
+        setTimeout(() => res.resume(), 1500);
+      }).on('error', fail);
+    });
+    await c.until('the big request', () => c.count('[stub] big') === 1);
+    c.child.kill('SIGTERM');
+    expect(await size).toBe(8 * 1024 * 1024);
+    expect(await c.exited).toMatchObject({ code: 0, signal: null });
+    agent.destroy();
+  }, 30_000);
+
+  it('a waiting replacement is cancelled by the stop, also while another worker is still busy past the back-off', async () => {
+    const c = await cluster(2);
+    const busy = c.ask('/slower');
+    await c.until('the busy worker', () => c.count('[stub] busy') === 1);
+    const busyPid = Number(/\[stub\] busy (\d+)/.exec(c.out())![1]);
+    process.kill(c.pids().find((pid) => pid !== busyPid)!, 'SIGKILL');
+    await c.until('the back-off', () => c.out().includes('restarting in 1000ms'));
+    const at = Date.now();
+    c.child.kill('SIGTERM');
+    expect(await busy).toBe('slower');
+    const end = await c.exited;
+    expect(end).toMatchObject({ code: 0, signal: null });
+    expect(end.at - at).toBeGreaterThan(1500); // the replacement was due after 1 s
+    expect(c.forks()).toBe(2);
+  }, 30_000);
+
+  it('a worker with a blocked event loop does not outlive the primary', async () => {
+    const c = await cluster(2, 'block');
+    const alive = () => c.pids().filter((pid) => existsSync(`/proc/${pid}`));
+    try {
+      const gone = new Promise<number | null>((r) => { c.child.once('exit', (code) => r(code)); }); // `close` would wait for an orphan
+      c.child.kill('SIGTERM');
+      expect(await gone).toBe(0);
+      await new Promise((r) => setTimeout(r, 500));
+      expect(alive()).toEqual([]);
+    } finally {
+      for (const pid of alive()) process.kill(pid, 'SIGKILL');
+    }
   }, 30_000);
 
   it('a stop during a worker boot is not ignored', async () => {
