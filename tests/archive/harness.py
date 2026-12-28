@@ -1290,13 +1290,15 @@ class Status(Case):
     def test_alarm_in_test_run(self):
         """[simulated] with AFLDB_TEST_RUN a command outside the temporary folders is not started, and that is a failed alarm; without it, it is started"""
         for marked in (True, False):
-            with mock.patch.dict(os.environ), mock.patch.object(tool.subprocess, 'run') as run:
+            said = io.StringIO()
+            with mock.patch.dict(os.environ), mock.patch.object(tool.subprocess, 'run') as run, contextlib.redirect_stdout(said):
                 run.return_value.returncode = 0
                 if not marked:
                     del os.environ['AFLDB_TEST_RUN']
                 for program in ('/usr/local/lib/afldb-archive/alarm-email.sh', f'{self.tmp}/../../usr/local/lib/alarm', 'alarm-email.sh'):
                     self.assertEqual(tool.send_alarm(program, tool.STALE_ARCHIVE, ['x']), tool.ALARM_FAILED if marked else tool.STALE_ARCHIVE)
                 self.assertEqual(run.call_count, 0 if marked else 3)
+            self.assertEqual(said.getvalue().count('the alarm was NOT delivered'), 3 if marked else 0)
 
 
 def second_mount():
