@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Player records, imports and operational checks (29 December 2026, PRs #193 to #197)
+
+- Editors with draft permission can attach a published profile from the player editor. The settle log flags a changed provider name for review while preserving the committed result (ISSUE-447, 448).
+- The awards importer looks up selections in batches. Birth-date enrichment checks the rows it filled and their evidence, allowing unrelated dates entered by administrators (ISSUE-449, 450).
+- The recovery transfer tool bounds incomplete transfers and preserves verified copies. The publication check examines proposed text and revision history (ISSUE-352, 362).
+- Regenerated the acquisition stage table to locate both settlement exports after the logging change.
+
 ### Administrator links and edits made during an import are kept (ISSUE-442, 443, 444) (28 December 2026; PR #182, merge `615c7415`; not on production; on DEV since 28 December 2026)
 
 - A player link, "confirmed unlinked" decision or award correction made while an awards, honours or records import runs is no longer written back. It waits, then is recorded, or refused if the import changed the row. One awards, honours or first-kick-goal import runs at a time.
