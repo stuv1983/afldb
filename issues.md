@@ -164,11 +164,8 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-432 | Record that a superseded or postponed fixture was withdrawn or replaced by another | Medium | Admin fixtures, schema | **27 Dec (c1227):** merge notes only (PR #174); the branch was not touched or pushed. Earlier: Open. Finished and reviewed on a local, unpushed branch only (`350b49ef`); the owner accepted the risk and the labels and approved migration 121 on 25 Dec. Nothing on `main` or origin, nothing applied to a shared database | Held until ISSUE-351 row N closes. Then: check the migration number, remake and retest the trial merge (two code changes for ISSUE-437 and three for ISSUE-433 L-14), push, merge, DEV in a later release; production after a full promotion rehearsal, in its own release |
 | AFLDB-ISSUE-436 | A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE | Low | Tooling / operations documents | **27 Dec (c1227):** promotion runbook section 7.6 written with options A, B and C (PR #167); no choice made. Earlier: **26 Dec (c1226):** measured; the test-base recipe is fixed (`VACUUM (ANALYZE)`); no requirement justified for a restored copy (PR #161). Earlier: Open. Reproduced for the test base; for the promotion runbook by reading only, not measured | **Next (c1227):** owner chooses A (recommended), B or C; if A or B, read production's `autovacuum` setting at the promotion. Then resolve. Earlier: **Next (c1226), owner:** runbook option A, B or C ([options](docs/v2/evidence/cycle-20261226/436/PROMOTION-PROPOSAL.md)). Earlier: `VACUUM (ANALYZE)` in the test-base steps; decide on a step in the promotion runbook, with a measurement |
 | AFLDB-ISSUE-446 | The server cluster starts replacement workers while the service is stopping | Low | Deployment / operations | **28 Dec (c1228):** corrected (PRs #181, #184): in 10 isolated restarts the old release came back 5 of 5 times with the old supervisor and 0 of 5 with the new one. On DEV since 28 Dec; that restart was still stopped by the **old** supervisor, so the correction is not yet proven there. Earlier: Open. Seen in the DEV restart of 27 Dec: the old build answered again for 3.2 s; cause by reading the code, no fix tried | **Next (c1228):** one later DEV restart: the journal must show `all workers stopped` and no `restarting in`. Owner: `RestartSec` and the proxy's 30 s health check. Earlier: A shutting-down flag in `deploy/server-cluster.mjs`, a test, then a measured DEV restart |
-| AFLDB-ISSUE-447 | A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB | Medium | Admin / player identity | Open. Shown in simulated cases; no wrong link is known | Owner chooses (PROPOSED-RULE section 4); recommended: offer the existing "attach" step for these players, before 17 Mar 2027 |
-| AFLDB-ISSUE-448 | A changed published name of a linked AFL API player is not reported | Low | AFL API settle | Open. By reading; no changed name seen in 2025 and 2026 | A warning that names the player and both names, never a refusal |
-| AFLDB-ISSUE-449 | The 22 Under 22 import looks its players up one query at a time | Low | Awards import | Open. About 50 s a run on a rebuilt database; older than this cycle | One lookup for all names; compare the results on one manifest |
-| AFLDB-ISSUE-450 | The birth-date stage refuses a database that holds an administrator-created player with a birth date | Low | Birth-date import / rebuild | Open. Reproduced on isolated PostgreSQL; nothing is written when it refuses | Judge only the rows of the stage, or store evidence with such a player; check DEV before the first use of ISSUE-419 |
-| AFLDB-ISSUE-451 | A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s | Medium | Browser tests (desktop) | Open. 2 failures on 28 Dec in Club Archive; late address changes on 23 and 27 Dec, in Classic too, may be the same; cause not proven; the release of 28 Dec excluded | Repeat under a comparable general load, with one busy core, and on a quiet host, with a trace; do not raise a limit |
+| AFLDB-ISSUE-447 | A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB | Medium | Admin / player identity | Open. Shown in simulated cases; no wrong link is known | Confirm the attended correction procedure for used links and the manual case without a profile before 17 March 2027. |
+| AFLDB-ISSUE-451 | A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s | Medium | Browser tests (desktop) | Open. Cause unresolved after 30 controlled and five benchmark passes. | Trace a recurrence under comparable load. DEV cause gate remains in force. |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -54025,6 +54022,8 @@ implementation batch (operator, 2026-10-10): ISSUE-271 and ISSUE-272.
 ## AFLDB-ISSUE-332 — AFL API 2027 season operations (successor of ISSUE-316)
 
 - **28 Dec 2026 (cycle c1228, PR #185, merge `28ed8828`, pinned `2074d174`): the list-confirmation rule was checked; the owner has NOT accepted it; stays open.** No application code changed. Record: [332](docs/v2/evidence/cycle-20261228/332/README.md); wording and options: [PROPOSED-RULE.md](docs/v2/evidence/cycle-20261228/332/PROPOSED-RULE.md).
+
+- **29 December (c1229).** Reconciled the 15 annual totals. Of 1,344 first appearances, 1,210 were offered and 134 required manual review. No new approval. The duplicate-name checks, source recheck and owner decision still apply.
   - **231 and 79 steps** were recomputed by a second script with the same result. They count page submissions; 114 people still need a decision either way.
   - **The application's own rule, replayed over every round of 2012 to 2026** on facts read from DEV: 1,344 debutants, 0 wrong offers, also with the right person removed from AFLDB. That means below about 0.26 % of offers (95 %), not never: the rule can offer a namesake when the right person has no record under that name.
   - **The whole workflow on the real 2025 snapshot:** 68 steps against a computed 237, 0 wrong links among the 84 confirmed from the list. AFL API ids of 2025 and 2026, checked by statistics alone: none reused.
@@ -55294,6 +55293,8 @@ Historical investigation and dated instructions below are retained for provenanc
 ## AFLDB-ISSUE-351 — Unattended upgrades restart the production app and PostgreSQL; promote/rollback leave an unattended-activation window
 
 - **28 Dec 2026 (cycle c1228, PR #189, merge `0ddac9e6`, pinned `358ed500`; decision text in PR #187; preparation only; no production contact; CAND-M `3439bb3f` unchanged). Still NOT READY, no sitting date.** Records: [readiness](docs/v2/evidence/cycle-20261228/351/RELEASE-READINESS.md), [rehearsals](docs/v2/evidence/cycle-20261228/351/REHEARSALS.md), [decision text](docs/v2/evidence/cycle-20261228/backup/OWNER-DECISION.md) (**NOT ACCEPTED**; it replaces the paper of 27 December).
+
+- **29 December (c1229).** Candidate held. The earlier review list verified at 128 of 128. A preparation tool changed, so the previous handoff needs a replacement before sending. External review and owner decisions still pending.
   - **The owner prefers option 4 for continued engineering, preparation and isolated qualification only.** No risk is accepted; D-R2, OD-1 and G0 stay open. The class "owner-held copy" is unchanged word for word; its preparation d now asks for a decryption check within 7 days instead of 35.
   - **Rehearsals at `e7de7cfd`:** `d4p4` 22 of 22 in one run and `qbs` 7 of 7, both in emulated machines and in the derived form, exit 0. In ordinary containers `d4p4` passes 17 of 22, exit 1, as expected without the extra right. The 21 of 22 of 26 December was a fault of the harness (a clock of whole seconds), proved and corrected; `afldb-phase4.sh` is unchanged. Both sets are owed again at the dated revision.
   - **Astra part 1 is current and NOT SENT.** PR #190 changed the decision text that the package named, so the package was made anew against `c02658ae` (PR #191, merge `3e4cc3ab`, pinned `26cb8599`; review round 4 MERGE); 128 files verify, exit 0. **Open, low (R9):** its list of what makes it stale leaves out a change of the owner's decisions or of the installation, and a migration on any branch; check these before it is sent.
@@ -55686,6 +55687,8 @@ Historical investigation and dated instructions below are retained for provenanc
 
 **5 Dec 2026 (follow-on; disposable fixture only; all five databases untouched)** ([record](docs/v2/evidence/followon-20261205/five-issues/FIVE-ISSUES.md)). The R7 per-database query (`ISSUE-352-R7-PREPARATION.md:48-65`) had never been run; it ran verbatim on a throwaway PostgreSQL 16.15 cluster holding the seven production names, empty: output shape confirmed; the hold-back triggers and the STOP on an open connection work; the literal-prefix filter excludes a decoy name that the `LIKE` form picks up; `dropdb --if-exists` returned rc 0 for all five and the §4 acceptance check then listed only `afldb_prod` and `afldb_restore_test`. **F-1 (MED):** on PostgreSQL 16 `stats_reset` is NULL unless a database was explicitly reset, and an unclean restart zeroes `sessions` and `xact_commit` while leaving it NULL; the "`stats_reset` NULL means hold" rule (`:97`) therefore holds every database whose production value is actually NULL. Production's values are unknown: the fixture establishes PostgreSQL 16 behaviour on a disposable cluster only, so "all five held" is conditional, not a prediction. The rule fails safe and needs no amendment: the preparation already lets the owner retain a database or give a written per-database explanation (`:98-100`); a NULL leaves short only the evidence that would justify a drop. (This entry first said no resolution fits a NULL and that all five would likely be held; both are withdrawn.) Optional improvement to the drop evidence, not a rule change (not applied): record `pg_postmaster_start_time()` and derive the last unclean start from the server log. **7 Jan basis:** owner availability after leave (`r6-kernel-check-20261122/README.md:3-4`), not an elapsed-time, observation or retention requirement; it can move to any attended sitting the owner names in writing, and still needs the fresh D-HO-7 decision. **Next:** D-HO-7 at R7 under the existing rule; the optional F-1 evidence improvement (D-1) is the owner's choice, not a gate.
 
+- **29 December (c1229).** PR #193 merged the transfer correction. The disposable fixture passed 36 checks, including recovery before a space refusal. Installation, independent capacity protection and seven accepted nights remain open.
+
 - **5 Dec (pass):** R7 preparation added ([record](docs/v2/evidence/open-issues-pass-20261205/ISSUE-352-R7-PREPARATION.md)): the per-database record query (size, owner, connections, and activity evidence that is partial: disposal HOLDs until the owner resolves any missing activity evidence in writing; the SQL has been inspected, never executed) and the R7 approval text. Attended sitting on or after Thu 7 Jan 2027. (As first written this entry asked the owner to confirm Q5 as the D-HO-7 decision or give a new one; the owner's 5 Dec decision closed that choice: Q5 confers no disposal authority and a fresh written decision is required.)
 - **5 Dec, owner decision:** Q5 is not the D-HO-7 disposal decision; a fresh written disposal decision is required. All five databases are retained until the attended R7 sitting (on or after Thu 7 Jan 2027), where the per-database evidence is reviewed; any database whose activity remains unexplained is retained. D-HO-7 stays pending; archive-first and whether R7 waits for R6 are not decided ([record](docs/v2/evidence/open-issues-pass-20261205/README.md#owner-decisions-5-dec-2026)).
 
@@ -56008,6 +56011,8 @@ Historical investigation and dated instructions below are retained for provenanc
 ## AFLDB-ISSUE-362 — Auth hygiene: Caddy access logs record magic-link and admin-invite tokens; a revoked admin cookie still passes the beta gate
 
 **8 Dec 2026, owner decision (verbatim): "I approve option 1 for ISSUE-362 R5".** This fills the approval template of [R5-RETENTION-PROPOSAL.md](docs/v2/evidence/backlog-20261121/R5-RETENTION-PROPOSAL.md) §5: the pre-fix Caddy logs retained in `/var/log/afldb-r5-prefix-retained-20261124/` are disposed of at the first attended owner sitting **on or after Thu 7 Jan 2027** (for example the Tue 12 Jan weekly slot, as its own step). The disposal itself is therefore approved, and no further disposal decision is needed. **No encrypted archive was requested**, so none is made; Option 1 rests on minimum retention, and the owner can still ask for one before the sitting. **Method (owner, `sudo`, production):** pipe the review helper `r5-20270107/r5-retained-paths.sh` as `arm` to `/home/arm/ops/r5-retained-paths.sh` and compare its sha256 with `ba5ccc178387849a846063040952dbccf922aeddae3b435b23218949da7398ed`. Run `sudo bash` on it: it lists the files and runs `sha256sum -c` (record names, sizes and the result only). Then run `sudo rm -r -- /var/log/afldb-r5-prefix-retained-20261124`, remove the helper copy and record the date. **Limits (unchanged):** `rm` on ext4 is not secure erasure, and any DigitalOcean backup or snapshot of the droplet (unverified) keeps its own copy until it expires. Nothing was done on production now. **Closure:** the issue resolves when the disposal is recorded. R4 is live, and trace masking is published and stays inert on production. **Next:** the disposal sitting on or after 7 Jan 2027.
+
+- **29 December (c1229).** PR #194 added a separate history and proposal check. Use the [publication procedure](docs/development/publication.md) for every push. Hook enforcement and existing material remain open.
 
 **5 Dec 2026 (follow-on; DEV only)** ([record](docs/v2/evidence/followon-20261205/five-issues/FIVE-ISSUES.md)). `tests/deploy-release.test.ts` passed 64/64 on DEV at `f66286c3`, including the trace-sentinel test; the R5 helper still matches its pin `ba5ccc17…`. **7 Jan basis:** the earliest disposal REVIEW date, chosen so the owner's leave is covered for incident review (`R5-RETENTION-PROPOSAL.md:11-13`, `:87`); the tokens in the retained logs have been dead since about 1 Dec (`:78`); Option 2's 90-day horizon (22 Feb) is later. Moving it earlier needs production contact and an owner waiver of the leave-cover reason. **Next:** the R5 review (Option 1 or 2).
 
@@ -59350,6 +59355,8 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Open · Low · Deployment / operations · opened 27 December 2026** (cycle c1227, found in the DEV deployment; not caused by that release). File: `deploy/server-cluster.mjs`.
 
+- **29 December (c1229).** The supervisor bytes match the earlier corrected rehearsal. The isolated application checks and the service transition on DEV have separate verdicts.
+
 - **Observed:** the DEV restart of 27 December, polled every 100 ms: connections refused for 1.6 s, then the **old** build answered again for 3.2 s, then refused for 6.1 s. That is 7.7 s down over 10.9 s. DEV is restarted by SIGTERM to the primary process.
 - **Cause, by reading the code; no fix was tried or tested:** the `exit` handler (lines 90 to 116) treats only an exit **by signal** as deliberate (line 95). The workers exit with code 143, so the handler takes the stop for a crash and forks again after 1 s or more. The primary leaves 5 s after the signal. The observed return of the old build fits this.
 - **Seen before, not tracked:** ISSUE-329 noted that the workers exit with code 143 and are started again, "not investigated".
@@ -59370,43 +59377,53 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Open · Medium · Admin / player identity · opened 28 December 2026** (cycle c1228, stream 332). Files: `src/db/queries/admin-draft.ts` (`attachAflTablesIdentity`), `src/app/admin/draft/AttachIdentityPanel.tsx`.
 
+- **29 December (c1229).** PR #196 made the audited profile action available from the player editor. Concurrent attachments permitted one winner. A correction after use still requires the attended procedure and both profiles. A person with no published profile remains a manual case.
+
 - **Problem:** when a provider id is linked to the wrong person and a settle has used it, the statistics are on the wrong player. The attended correction can move them only when **both** players have their AFL Tables page attached (O-2 of ISSUE-238). A player registered from the AFL API list has none, and the attach panel is shown only on a manual draft selection.
 - **Shown** in three simulated cases with the application's own functions on isolated PostgreSQL ([script](docs/v2/evidence/cycle-20261228/332/undo-after-settle.mts)): with the page attached the correction works, without it it refuses. No real wrong link is known.
 - **Before the settle has used it** a wrong link can be undone on a page.
 - **Options** ([PROPOSED-RULE.md](docs/v2/evidence/cycle-20261228/332/PROPOSED-RULE.md), section 4): a. only the same-day checks; **b. offer the existing attach step for these players too (recommended, small);** c. let the command work without an AFL Tables page, which changes an approved safety rule.
 - **Limits of b:** it does not help when the wrongly chosen person never played, the likeliest case, because that person has no such page. An attached page cannot be taken off again on a page.
 - **Workaround:** check the confirmed players on the same day, before the next settle.
-- **Next:** the owner's choice, before 17 March 2027 (with ISSUE-332); then the change and a test.
+- **Next:** Confirm the attended correction procedure for used links and the manual case without a profile before 17 March 2027.
 
 ## AFLDB-ISSUE-448 — A changed published name of a linked AFL API player is not reported
 
-**Open · Low · AFL API settle · opened 28 December 2026** (cycle c1228, stream 332).
+**Resolved 29 December 2026 · Low · AFL API settle · opened 28 December 2026** (cycle c1228, stream 332).
+
+- **29 December (c1229).** PR #196 added an advisory to the applied settle log with both names and the player identifier. A diagnostic failure keeps the committed result and prints a warning. Operators must keep the journal for review. No identity was changed.
 
 - **Problem:** after a player is linked, the settle finds the player by provider id only. If the source later publishes another name under that id, a marriage name or a different person, nobody is told.
 - **Seen so far:** no published name changed and no id was reused among the 782 players of the 2025 and 2026 snapshots. Two seasons are no proof for later ones.
-- **Next:** a warning in the settle's report that names the player and both names. Never a refusal: a changed name is usually harmless.
+- **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
 
 ## AFLDB-ISSUE-449 — The 22 Under 22 import looks its players up one query at a time
 
-**Open · Low · Awards import · opened 28 December 2026** (cycle c1228, stream locks; older than this cycle). File: `tools/migration/import_awards.py` (`import_under_22`).
+**Resolved 29 December 2026 · Low · Awards import · opened 28 December 2026** (cycle c1228, stream locks; older than this cycle). File: `tools/migration/import_awards.py` (`import_under_22`).
+
+- **29 December (c1229).** PR #195 batched the lookup. The 330 prepared records and the full material comparison agreed on a disposable copy. The player selection gate and human decisions remain in force.
 
 - **Problem:** about 50 s a run on a rebuilt database, spent before the import takes any lock.
 - **No wrong result** is known from it, and an administrator's page does not wait for it.
-- **Next:** one lookup for all names; the same manifest must give the same rows before and after.
+- **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
 
 ## AFLDB-ISSUE-450 — The birth-date stage refuses a database that holds an administrator-created player with a birth date
 
-**Open · Low · Birth-date import / rebuild · opened 28 December 2026** (cycle c1228, stream V). File: `tools/migration/enrich_birth_dates_afltables.py`, the last check before the commit.
+**Resolved 29 December 2026 · Low · Birth-date import / rebuild · opened 28 December 2026** (cycle c1228, stream V). File: `tools/migration/enrich_birth_dates_afltables.py`, the last check before the commit.
+
+- **29 December (c1229).** PR #195 checks the fill count and evidence of the affected records in the same transaction. The unrelated administrative date, a missing fill and absent evidence have regression coverage. Clean rebuild counts remain pinned.
 
 - **Problem:** the check counts **every** player with a birth date and no evidence row (`dob_evidence_id`), not only those the stage filled. A player created by an administrator with a birth date (`createPlayerInTransaction` in `src/db/queries/players.ts`) has none. One such player stops the whole stage.
 - **Reproduced** in the promotion rehearsal of 28 December, exit 1 on the live and on the candidate copy. With only that date set to NULL: exit 0 on both, accepted decisions unchanged.
 - **Effect:** the stage is rolled back and says why; no data is lost or wrong. It is run by the rebuild of a test database (whose own final check has the same rule) and by the owner's steps of ISSUE-419. No unit or timer in `deploy/` runs it, and the promotion runbook names only the older tool. Hence Low.
 - **DEV:** its rehearsal of 24 December ended with exit 0, so DEV held no such player then. **Not read since.**
-- **Next:** judge only the rows that the stage wrote, or store evidence when an administrator enters a date; one test. Until then, count such players before the first use of ISSUE-419 on DEV.
+- **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
 
 ## AFLDB-ISSUE-451 — A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s
 
 **Open · Medium · Browser tests (desktop) · opened 28 December 2026** (cycle c1228, stream V). Test: `tests/e2e/journeys.spec.ts`, "the era explorer narrows rivalry records and match history, resets pagination, and is shareable".
+
+- **29 December (c1229).** The exact desktop journey passed 30 consecutive controlled executions and five during the awards comparison. Cause unresolved. The original traces show ten-second frame gaps at different actions. The benchmark missed the earlier peak. A visitor could face a delayed interaction. Independent review requires explicit owner approval for any exception after all other gates pass. Retain the limits and trace a recurrence.
 
 - **Observed, twice on 28 December at `23d30c7e`, both in the Club Archive design:** in the consolidated browser run (190 passed, **1 failed**, 3 skipped, exit 1), and in 1 of 20 repeats of this test alone (19 passed, **1 failed**, exit 1). The second whole run of that design passed (191 / 0 / 3). **The first run stays a failure.**
 - **What the traces show:** in both the browser drew no frame for about 10 s.
@@ -59422,4 +59439,4 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
   - Both are coincidences in time, not proofs. The test under the general load was not run.
 - **The release of 28 December is excluded:** builds of `8a308a86` and `23d30c7e` with the same server-action key are equal byte for byte in all 226 browser files, and HTML, payloads, headers and requests are the same.
 - **Not known:** whether a visitor can meet this. Hence Medium until the cause is known.
-- **Next:** on the test host, repeat the test (1) under a general load of 15 to 30, (2) with only one core kept busy, (3) on the quiet host, with a browser trace of each failure; include Classic. Read what holds the frames up. Do not raise a limit and do not add a retry before that.
+- **Next:** Capture a trace, frame timing and process activity together under the original general load. Include Classic and control the busy core separately. Keep the same limits. See the [30 and five runs](docs/v2/evidence/cycle-20261229/README.md).
