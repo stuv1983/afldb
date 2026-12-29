@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { CreateMatchForm } from '@/app/admin/data-editor/CreateMatchForm';
+import { AttachIdentityPanel } from '@/app/admin/draft/AttachIdentityPanel';
+import { listManualPlayersAwaitingIdentity } from '@/db/queries/admin-draft';
+import { hasCapability } from '@/lib/auth/capabilities';
 import { CreatePlayerForm } from '@/app/admin/data-editor/CreatePlayerForm';
 import { EditorForm } from '@/app/admin/data-editor/EditorForm';
 import { MatchSheetEditor } from '@/app/admin/data-editor/MatchSheetEditor';
@@ -39,7 +42,7 @@ export const dynamic = 'force-dynamic';
 export default async function DataEditorPage(
   { searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> },
 ) {
-  await requireCapability('data.dataEditor');
+  const admin = await requireCapability('data.dataEditor');
   const params = await searchParams;
 
   const mode = firstValue(params.mode) ?? '';
@@ -79,6 +82,10 @@ export default async function DataEditorPage(
   const row = (mode !== 'match-sheet' && entity && Number.isInteger(id) && id > 0)
     ? await getEditableRow(entity, id)
     : null;
+
+  const [awaiting] = row?.entity === 'players' && hasCapability(admin, 'data.draft.edit')
+    ? await listManualPlayersAwaitingIdentity(row.rowId)
+    : [];
 
   const adminMatchesResult = (!matchForSheet && !row && entity !== 'draft_picks')
     ? await searchAdminMatches({
@@ -197,6 +204,10 @@ export default async function DataEditorPage(
         <section className="section">
           <div className="empty"><h3>No {entity === 'players' ? 'player' : 'match'} with id {id}</h3></div>
         </section>
+      )}
+
+      {awaiting && (
+        <AttachIdentityPanel playerId={awaiting.playerId} displayName={awaiting.displayName} />
       )}
 
       {row && (

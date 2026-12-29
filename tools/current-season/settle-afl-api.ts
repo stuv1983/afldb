@@ -57,6 +57,7 @@ import {
 } from '../../src/lib/acquisition/afl-api-snapshot';
 import {
   buildAflApiSettleBundle,
+  unresolvedPlayerRowsOf,
   runSettleAflApi,
   SETTLE_BATCH_TOOL,
   SETTLE_ISSUE_OWNER,
@@ -192,6 +193,43 @@ function createImportClient(): postgres.Sql {
   const dsn = process.env.AFLDB_IMPORT_DATABASE_URL;
   if (!dsn) throw new Error('AFLDB_IMPORT_DATABASE_URL is not set.');
   return postgres(dsn, { max: 1, onnotice: () => {}, transform: { undefined: null } });
+}
+
+/** Linked provider numbers remain authoritative. Report mismatches for human review only. */
+export async function linkedNameWarnings(sql: postgres.Sql, bundle: AflApiSettleBundle): Promise<string[]> {
+  const ids = bundle.units.flatMap(({ settleRecords }) => settleRecords
+    .filter((record) => record.family === 'player_match_stats')
+    .map((record) => record.externalRecordId));
+  if (ids.length === 0) return [];
+  const observations = unresolvedPlayerRowsOf(bundle, ids);
+  const providerIds = [...new Set(observations.map(({ row }) => row.providerPlayerId))];
+  const links = await sql<{ providerId: string; playerId: number; displayName: string }[]>`
+    SELECT e.external_id AS "providerId", p.id AS "playerId", p.display_name AS "displayName"
+      FROM external_identities e
+      JOIN sources s ON s.id = e.source_id AND s.key = ${SETTLE_SOURCE_KEY}
+      JOIN players p ON p.id = e.player_id
+     WHERE e.status IN ('unique', 'resolved') AND e.external_id IN ${sql(providerIds)}
+     ORDER BY e.external_id, p.id
+  `;
+  const clean = (s: string) => s.normalize('NFC').replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim();
+  const seen = new Map<string, Set<string>>();
+  for (const { row } of observations) {
+    const name = clean([row.givenName, row.surname].filter(Boolean).join(' '));
+    if (!name) continue;
+    const names = seen.get(row.providerPlayerId) ?? new Set<string>();
+    names.add(name);
+    seen.set(row.providerPlayerId, names);
+  }
+  const warnings: string[] = [];
+  for (const link of links) {
+    const registered = clean(link.displayName);
+    for (const name of seen.get(link.providerId) ?? []) {
+      if (registered.toLowerCase() !== name.toLowerCase()) {
+        warnings.push(`NAME REVIEW: ${clean(link.providerId)} linked to #${link.playerId} ${JSON.stringify(registered)}, published as ${JSON.stringify(name)}. Check the link before any correction.`);
+      }
+    }
+  }
+  return warnings.sort();
 }
 
 /** Exported so the C4b gate (`dryRunHalts` in afl-api-c4b-rehearsal.ts) is tested against this real formatter, never a hand-written report. */
@@ -578,6 +616,12 @@ export async function runAflApiSettleCli(
       throw error;
     }
     for (const line of renderSettleExceptionReport(report)) log(line);
+    // This read follows the committed batch. No warning can change its verdict.
+    try {
+      for (const line of await linkedNameWarnings(sql, bundle)) log(line);
+    } catch {
+      log('WARNING: linked names could not be compared. Review the source snapshot.');
+    }
     return finished({ args, result, report, sourceCompleteness });
   } catch (error) {
     if (reportDestination !== null) abandonReportDestination(reportDestination);

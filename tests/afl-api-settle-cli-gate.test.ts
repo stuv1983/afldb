@@ -1072,15 +1072,17 @@ describe('V2-GAP-027 — settle-afl-api --report-out', () => {
   it('writes an apply report carrying the committed batch and the exception report', async () => {
     const { projectRoot, outDir } = setup();
     const target = join(outDir, 'apply.json');
+    const diagnostics: string[] = [];
     const { sql } = makeSqlStub();
     settle.mockResolvedValueOnce(syntheticResult({ applied: true, batchId: '4242', rollbackReason: null }));
     exceptionRead.mockResolvedValueOnce(SYNTHETIC_EXCEPTIONS);
 
     const outcome = await runAflApiSettleCli(
       ['--label', LABEL, '--apply', '--auto-apply', '--report-out', target],
-      { projectRoot, sql, ingestionControls: ENABLED_CONTROLS, log: () => {}, now: () => NOW },
+      { projectRoot, sql, ingestionControls: ENABLED_CONTROLS, log: (line) => diagnostics.push(line), now: () => NOW },
     );
 
+    expect(diagnostics.some((line) => line.startsWith('WARNING: linked names'))).toBe(true);
     expect(outcome.report).toEqual(SYNTHETIC_EXCEPTIONS);
     const report = readReport(target);
     expect(validateAflApiReconciliationReport(report)).toEqual([]);

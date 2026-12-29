@@ -57,6 +57,7 @@ import {
   sourcePickEntityKey,
   supersedeManualPickBySourceRow,
 } from '@/db/queries/admin-draft';
+import { createPlayer } from '@/db/queries/players';
 import { listUnresolvedLinks } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
@@ -963,6 +964,21 @@ describe('manual selection lifecycle (6.4, 6.5, 6.6, 6.7)', () => {
       `${created.playerId}:draft_selection_unlinked`,
       `${sourcedPlayerId}:draft_selection`,
     ].sort());
+  });
+
+  it('attaches a published profile once to an administrator-created player without a pick', async () => {
+    const person = await createPlayer({ displayName: `${MARKER} Registration`, dob: '2001-01-01' }, { adminUserId: actorId });
+    createdPlayerIds.add(person.id);
+    const [pending] = await listManualPlayersAwaitingIdentity(person.id);
+    expect(pending).toMatchObject({ playerId: person.id, selections: 0 });
+    const paths = [0, 1].map((n) => `players/R/${MARKER}-Registration${n}.html`);
+    const results = await Promise.all(paths.map((profilePath) => attachAflTablesIdentity({
+      playerId: person.id, profilePath, adminUserId: actorId, note: 'Confirmed with dated profile evidence',
+    })));
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(await listManualPlayersAwaitingIdentity(person.id)).toEqual([]);
+    const record = await overrideRow(manualEntityKey(pending.token), 'identity');
+    expect(record?.overrideValues.afltables_profile_path).toBe(paths[results.findIndex((r) => r.ok)]);
   });
 
   it('attaches an AFL Tables identity, and the settle-shaped lookup then finds that player', async () => {
