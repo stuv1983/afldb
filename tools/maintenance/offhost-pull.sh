@@ -23,6 +23,7 @@
 # as holding production secrets.
 #
 set -uo pipefail
+umask 077
 
 SRC="${1:-}"; DEST="${2:-}"; KEEP=30
 [[ "${3:-}" == --keep ]] && KEEP="${4:-}"
@@ -57,21 +58,30 @@ chmod 700 "$DEST" || exit 1
 #   AFLDB_OFFHOST_TOTAL_MIB    everything in <dest-dir>, quarantine and partial files included.
 #   AFLDB_OFFHOST_MAX_FILES    the number of files and directories in there: empty files take no space and still use up the filesystem.
 #   AFLDB_OFFHOST_RESERVE_MIB  free space that stays for the others on this filesystem.
-# The last three are checked before the transfer, with room for one file, and every half second during it; then only this rsync is ended. What can arrive in half
-# a second goes beyond the limit, so the reserve must be much larger than that.
+# Allow 16 MiB above the reserve for two seconds of payload at 8 MiB/s. Check before, during and after transfer. Slow scans or other writers can exceed
+# this margin. Require a separate filesystem or quota to enforce a hard boundary.
 MAX_MIB="${AFLDB_OFFHOST_MAX_MIB:-300}"; TOTAL_MIB="${AFLDB_OFFHOST_TOTAL_MIB:-20480}"; RESERVE_MIB="${AFLDB_OFFHOST_RESERVE_MIB:-51200}"
 MAX_FILES="${AFLDB_OFFHOST_MAX_FILES:-5000}"
-for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES"; do
+SECONDS_LIMIT="${AFLDB_OFFHOST_SECONDS:-1500}"
+for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT"; do
   [[ "$v" =~ ^[1-9][0-9]{0,5}$ ]] || { echo "offhost-pull: a limit is not a whole number of at least 1" >&2; exit 2; }
 done
 over_limit() { # KiB that must still fit; true when they do not, or when it cannot be told
   local used free files
-  used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1); free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }')
-  files=$(find "$DEST" -printf x 2> /dev/null | wc -c)
+  used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1) || return 0; free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }') || return 0
+  files=$(find "$DEST" -printf x 2> /dev/null | wc -c) || return 0
   [[ "$used" =~ ^[0-9]+$ && "$free" =~ ^[0-9]+$ && "$files" =~ ^[0-9]+$ ]] || return 0
   (( files > MAX_FILES || used + $1 > TOTAL_MIB * 1024 || free < RESERVE_MIB * 1024 + $1 ))
 }
-if over_limit $((MAX_MIB * 1024)); then
+# Use a private directory on the same filesystem. A hard stop may leave
+# temporary files. Only the next exclusive holder can reclaim them.
+stage="$DEST/.pull-stage"
+if [[ -e "$stage" || -L "$stage" ]]; then
+  [[ -d "$stage" && ! -L "$stage" && -O "$stage" ]] || exit 1
+  find "$stage" -maxdepth 1 -type f -delete || exit 1
+  rmdir "$stage" || exit 1
+fi
+if over_limit $((MAX_MIB * 1024 + 16384)); then
   log "ALERT: no room for one more dump of $MAX_MIB MiB within AFLDB_OFFHOST_TOTAL_MIB=$TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES=$MAX_FILES and AFLDB_OFFHOST_RESERVE_MIB=$RESERVE_MIB; nothing was transferred"
   exit 1
 fi
@@ -82,7 +92,7 @@ bounded() { # the command under the limits; 99 when they ended it. It runs in $(
   trap 'exit 143' TERM INT HUP
   while kill -0 "$pid" 2> /dev/null; do
     kill -0 "$$" 2> /dev/null || exit 143
-    if over_limit 0; then kill "$pid" 2> /dev/null; wait "$pid"; trap - EXIT; return 99; fi
+    if over_limit 16384; then kill "$pid" 2> /dev/null; wait "$pid"; trap - EXIT; return 99; fi
     sleep 0.5
   done
   wait "$pid"
@@ -92,12 +102,11 @@ bounded() { # the command under the limits; 99 when they ended it. It runs in $(
 }
 declare -A PRE=()
 for f in "$DEST"/*.dump "$DEST"/.rsync-partial/*.dump; do [[ -e "$f" ]] && PRE[$(basename -- "$f")]=1; done
-items=$(bounded timeout -k 15s 1800s rsync -a --whole-file --max-size="${MAX_MIB}m" --info=skip1 --partial --partial-dir=.rsync-partial --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
+mkdir -m 700 "$stage" || exit 1
+items=$(bounded timeout -k 15s "${SECONDS_LIMIT}s" rsync --temp-dir="$stage" -rt --bwlimit=8192 --no-links --no-devices --no-specials --whole-file --max-size="${MAX_MIB}m" --info=skip1 --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
   --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
 # F-B1 (c23b): rsync -a gives DEST the source root's mode (production's published directory is 0750), undoing the chmod above.
 # QUALIFY-OFFHOST §3 requires 0700, so restore it here, before any exit, whether rsync succeeded or not.
-exec 8<"$DEST" || exit 1
-flock -n 8 || { log "ALERT: destination lock unavailable"; exit 1; }
 chmod 700 "$DEST" || exit 1
 declare -A RECV=()
 while read -r iflags isize ibytes iname; do
@@ -109,8 +118,10 @@ while read -r iflags isize ibytes iname; do
     else RECV[$iname]="$ibytes $isize"; fi
   fi
 done <<< "$items"
+if (( rrc == 0 )) && over_limit 0; then rrc=99; fi
 [[ $rrc -ne 99 ]] || log "ALERT: the transfer was ended at the limit for space or files (AFLDB_OFFHOST_TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES, AFLDB_OFFHOST_RESERVE_MIB)"
 too_large=$(grep -c ' is over max-size$' <<< "$items")
+rmdir "$stage" || { log "ALERT: interrupted staging files remain"; exit 1; }
 [[ $rrc -eq 0 ]] || { log "rsync failed (exit $rrc); no receipt is issued for any file of this run"; exit 1; }
 
 mkdir -p "$DEST/quarantine"
@@ -169,7 +180,7 @@ for dump in "$DEST"/*.dump; do
   fi
   actual=$(sha256sum < "$dump" | cut -d' ' -f1)
   if [[ "$actual" == "$expected" ]] && pg_restore --list "$dump" > /dev/null 2>&1; then
-    : > "$DEST/.verified-$b"; checked=$((checked + 1)); log "verified $b"
+    : > "$DEST/.verified-$b" || { log "ALERT: verification marker failed"; exit 1; }; checked=$((checked + 1)); log "verified $b"
     if [[ -n "${RECV[$b]:-}" ]]; then
       read -r rb rs <<< "${RECV[$b]}"; log "RECEIVED $b sha256=$actual bytes=$rb size=$rs"
       { printf 'RECEIVED %s sha256=%s bytes=%s size=%s\n' "$b" "$actual" "$rb" "$rs" >&3; } 2> /dev/null || true
@@ -192,6 +203,7 @@ done
 # unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies normal retention.
 MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"
 HOLD="$DEST/.retention-hold"
+if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
 if (( prior > 0 && checked > MAX_NEW )); then  # the first (seeding) pull may verify many
   { printf 'retention hold set %s: %s new dumps verified in one run (limit %s)\n' "$(date -u +%FT%TZ)" "$checked" "$MAX_NEW"
     printf 'remove this file only after deciding what the batch below is; until then no copy is deleted\n'
