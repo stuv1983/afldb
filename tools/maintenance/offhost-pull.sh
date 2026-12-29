@@ -23,6 +23,7 @@
 # as holding production secrets.
 #
 set -uo pipefail
+umask 077
 
 SRC="${1:-}"; DEST="${2:-}"; KEEP=30
 [[ "${3:-}" == --keep ]] && KEEP="${4:-}"
@@ -34,7 +35,9 @@ fi
 SRC="${SRC%/}/"
 log() { printf '%s offhost-pull: %s\n' "$(date -u +%FT%TZ)" "$*"; }
 log "pull $SRC -> $DEST keep=$KEEP"
-chmod 700 "$DEST"
+exec 8<"$DEST" || exit 1
+flock -n 8 || { log "ALERT: destination lock unavailable"; exit 1; }
+chmod 700 "$DEST" || exit 1
 
 # Receipt (R6 r10, Astra case 1): what THIS run received, as opposed to what the directory already held. rsync itemises every
 # file it transfers (--out-format, one line per transfer: flags, file size, bytes rsync moved for it, name); --ignore-existing
@@ -49,13 +52,62 @@ chmod 700 "$DEST"
 # (5) the machine-readable receipt goes to file descriptor 3 when the caller opened it ("RECEIVED <dump> sha256=<h> bytes=<b>
 # size=<s>", one per line), and rsync and ssh run with fd 3 closed, so text the SOURCE side prints (ssh stderr, rsync messages)
 # can reach stdout/stderr but never fd 3. The stdout line stays for the log; callers must parse fd 3, never stdout.
+# Limits (AFLDB-ISSUE-352). The source decides what it offers; this machine decides what it takes. Four bounds, all of them failures (exit 1):
+#   AFLDB_OFFHOST_MAX_MIB      one file. rsync skips larger ones, which is reported below; a file that grows beyond its announced size meets the
+#                              kernel's file size limit.
+#   AFLDB_OFFHOST_TOTAL_MIB    everything in <dest-dir>, quarantine and partial files included.
+#   AFLDB_OFFHOST_MAX_FILES    the number of files and directories in there: empty files take no space and still use up the filesystem.
+#   AFLDB_OFFHOST_RESERVE_MIB  free space that stays for the others on this filesystem.
+# Allow 16 MiB above the reserve for two seconds of payload at 8 MiB/s. Check before, during and after transfer. Slow scans or other writers can exceed
+# this margin. Require a separate filesystem or quota to enforce a hard boundary.
+MAX_MIB="${AFLDB_OFFHOST_MAX_MIB:-300}"; TOTAL_MIB="${AFLDB_OFFHOST_TOTAL_MIB:-20480}"; RESERVE_MIB="${AFLDB_OFFHOST_RESERVE_MIB:-51200}"
+MAX_FILES="${AFLDB_OFFHOST_MAX_FILES:-5000}"
+SECONDS_LIMIT="${AFLDB_OFFHOST_SECONDS:-1500}"
+for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT"; do
+  [[ "$v" =~ ^[1-9][0-9]{0,5}$ ]] || { echo "offhost-pull: a limit is not a whole number of at least 1" >&2; exit 2; }
+done
+over_limit() { # KiB that must still fit; true when they do not, or when it cannot be told
+  local used free files
+  used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1) || return 0; free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }') || return 0
+  files=$(find "$DEST" -printf x 2> /dev/null | wc -c) || return 0
+  [[ "$used" =~ ^[0-9]+$ && "$free" =~ ^[0-9]+$ && "$files" =~ ^[0-9]+$ ]] || return 0
+  (( files > MAX_FILES || used + $1 > TOTAL_MIB * 1024 || free < RESERVE_MIB * 1024 + $1 ))
+}
+# Use a private directory on the same filesystem. A hard stop may leave
+# temporary files. Only the next exclusive holder can reclaim them.
+stage="$DEST/.pull-stage"
+if [[ -e "$stage" || -L "$stage" ]]; then
+  [[ -d "$stage" && ! -L "$stage" && -O "$stage" ]] || exit 1
+  find "$stage" -maxdepth 1 -type f -delete || exit 1
+  rmdir "$stage" || exit 1
+fi
+if over_limit $((MAX_MIB * 1024 + 16384)); then
+  log "ALERT: no room for one more dump of $MAX_MIB MiB within AFLDB_OFFHOST_TOTAL_MIB=$TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES=$MAX_FILES and AFLDB_OFFHOST_RESERVE_MIB=$RESERVE_MIB; nothing was transferred"
+  exit 1
+fi
+bounded() { # the command under the limits; 99 when they ended it. It runs in $( ), a process of its own: it ends with this script, and rsync with it.
+  ( trap '' XFSZ; ulimit -f $((MAX_MIB * 1024)); exec setpriv --pdeathsig TERM "$@" 8<&- ) &
+  local pid=$!
+  trap 'kill "$pid" 2> /dev/null' EXIT
+  trap 'exit 143' TERM INT HUP
+  while kill -0 "$pid" 2> /dev/null; do
+    kill -0 "$$" 2> /dev/null || exit 143
+    if over_limit 16384; then kill "$pid" 2> /dev/null; wait "$pid"; trap - EXIT; return 99; fi
+    sleep 0.5
+  done
+  wait "$pid"
+  local result=$?
+  trap - EXIT
+  return "$result"
+}
 declare -A PRE=()
 for f in "$DEST"/*.dump "$DEST"/.rsync-partial/*.dump; do [[ -e "$f" ]] && PRE[$(basename -- "$f")]=1; done
-items=$(rsync -a --whole-file --partial --partial-dir=.rsync-partial --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
+mkdir -m 700 "$stage" || exit 1
+items=$(bounded timeout -k 15s "${SECONDS_LIMIT}s" rsync --temp-dir="$stage" -rt --bwlimit=8192 --no-links --no-devices --no-specials --whole-file --max-size="${MAX_MIB}m" --info=skip1 --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
   --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
 # F-B1 (c23b): rsync -a gives DEST the source root's mode (production's published directory is 0750), undoing the chmod above.
 # QUALIFY-OFFHOST §3 requires 0700, so restore it here, before any exit, whether rsync succeeded or not.
-chmod 700 "$DEST"
+chmod 700 "$DEST" || exit 1
 declare -A RECV=()
 while read -r iflags isize ibytes iname; do
   [[ -n "${iname:-}" && "$iflags" == '>'* ]] || continue   # files received; not directory attribute lines
@@ -66,10 +118,17 @@ while read -r iflags isize ibytes iname; do
     else RECV[$iname]="$ibytes $isize"; fi
   fi
 done <<< "$items"
+if (( rrc == 0 )) && over_limit 0; then rrc=99; fi
+[[ $rrc -ne 99 ]] || log "ALERT: the transfer was ended at the limit for space or files (AFLDB_OFFHOST_TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES, AFLDB_OFFHOST_RESERVE_MIB)"
+too_large=$(grep -c ' is over max-size$' <<< "$items")
+rmdir "$stage" || { log "ALERT: interrupted staging files remain"; exit 1; }
 [[ $rrc -eq 0 ]] || { log "rsync failed (exit $rrc); no receipt is issued for any file of this run"; exit 1; }
 
 mkdir -p "$DEST/quarantine"
 bad=0 checked=0 pending=0
+if (( too_large > 0 )); then
+  bad=$((bad + 1)); log "ALERT: $too_large file(s) larger than AFLDB_OFFHOST_MAX_MIB=$MAX_MIB were NOT taken: find out why they grew"
+fi
 # Dump names carry the SOURCE host's local wall-clock time (backup.sh: STAMP="$(date +%Y%m%d-%H%M%S)", production runs in
 # Australia/Melbourne), not UTC. They are read in that zone (AFLDB-ISSUE-352, found at the first A2 pull on 2026-11-22:
 # reading them as UTC put every dump about 11 h in the future and quarantined it). AFLDB_OFFHOST_TEST_NOW is a test-only
@@ -121,7 +180,7 @@ for dump in "$DEST"/*.dump; do
   fi
   actual=$(sha256sum < "$dump" | cut -d' ' -f1)
   if [[ "$actual" == "$expected" ]] && pg_restore --list "$dump" > /dev/null 2>&1; then
-    : > "$DEST/.verified-$b"; checked=$((checked + 1)); log "verified $b"
+    : > "$DEST/.verified-$b" || { log "ALERT: verification marker failed"; exit 1; }; checked=$((checked + 1)); log "verified $b"
     if [[ -n "${RECV[$b]:-}" ]]; then
       read -r rb rs <<< "${RECV[$b]}"; log "RECEIVED $b sha256=$actual bytes=$rb size=$rs"
       { printf 'RECEIVED %s sha256=%s bytes=%s size=%s\n' "$b" "$actual" "$rb" "$rs" >&3; } 2> /dev/null || true
@@ -144,6 +203,7 @@ done
 # unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies normal retention.
 MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"
 HOLD="$DEST/.retention-hold"
+if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
 if (( prior > 0 && checked > MAX_NEW )); then  # the first (seeding) pull may verify many
   { printf 'retention hold set %s: %s new dumps verified in one run (limit %s)\n' "$(date -u +%FT%TZ)" "$checked" "$MAX_NEW"
     printf 'remove this file only after deciding what the batch below is; until then no copy is deleted\n'
