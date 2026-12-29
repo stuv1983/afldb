@@ -2095,6 +2095,44 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', message);
     };
 
+    it('checks publication history and proposal text without echoing values', () => {
+      repo = mkdtempSync(join(tmpdir(), 'publication-'));
+      git(repo, 'init', '-q', '-b', 'main');
+      git(repo, 'config', 'user.name', 'Example');
+      git(repo, 'config', 'user.email', 'ci@example.invalid');
+      commit('README.md', 'base');
+      const base = git(repo, 'rev-parse', 'HEAD');
+      const proposal = join(repo, 'proposal.txt');
+      const check = (body: string, from = base) => {
+        writeFileSync(proposal, body);
+        return spawnSync(process.execPath, [join(process.cwd(), 'tools/dev/publication.mjs'), from,
+          git(repo, 'rev-parse', 'HEAD'), proposal], { cwd: repo, encoding: 'utf8' });
+      };
+      commit('README.md', 'clean');
+      expect(check('Clean title\nClean body').status).toBe(0);
+      expect(check('Clean', 'HEAD').status).toBe(2);
+      const privatePath = ['~', '.ssh', 'example'].join('/');
+      for (const body of [privatePath + '\nSummary', 'Summary\n' + privatePath]) {
+        const result = check(body);
+        expect(result.status).toBe(1);
+        expect(result.stdout).not.toContain(privatePath);
+      }
+      commit('notes.md', '++ b/' + privatePath);
+      git(repo, 'rm', 'notes.md');
+      git(repo, 'commit', '-m', 'remove fixture');
+      expect(check('Summary').stdout).toContain('operational-path');
+      const clean = git(repo, 'rev-parse', 'HEAD');
+      commit('README.md', 'changed', privatePath);
+      expect(check('Summary', clean).status).toBe(1);
+      const last = git(repo, 'rev-parse', 'HEAD');
+      git(repo, 'config', 'user.email', mailbox('fixture', 'personal.org'));
+      writeFileSync(join(repo, 'notes.md'), 'auth_users|6|' + hex(32));
+      git(repo, 'add', 'notes.md');
+      git(repo, 'commit', '-m', 'synthetic evidence');
+      const refused = check('Summary', last);
+      expect(refused.stdout).toContain('identity');
+      expect(refused.stdout).toContain('evidence');
+    });
     it('fails a range in which a commit added a digest later removed, and never prints the value', () => {
       repo = mkdtempSync(join(tmpdir(), 'afldb-362-'));
       git(repo, 'init', '-q', '-b', 'main');
@@ -2672,5 +2710,27 @@ describe('AFLDB-ISSUE-362 commit identity', () => {
         expect(lines.join('\n')).toContain('could not check');
       }
     });
+  });
+});
+
+describe('publication boundaries', () => {
+  it('distinguishes operational locators from technical discussion', async () => {
+    const { operationalRules } = await import('../tools/dev/publication.mjs');
+    const samples = [
+      ['/mnt/', 'backups/', 'example.sql.gz'],
+      ['/srv/', 'recovery/', 'test.tar'],
+      ['~/', '.ssh/', 'example'],
+      ['staging', ' service ', 'recovery ', 'console'],
+      ['dev ', 'x'.repeat(81), ' production ', 'recovery ', 'console'],
+      ['ssh ', 'operator', '@', 'box', '.internal'],
+      ['/home/', 'sample/', '.ssh/', 'fixture'],
+      ['D:', '\\', 'offline', '\\', 'fixture', '.dump'],
+      ['admin', ' login', ' = ', 'sample'],
+      ['prod', 'uction ', 'backup ', 'mount ', 'details'],
+    ];
+    for (const parts of samples) expect(operationalRules(parts.join(''))).not.toEqual([]);
+    for (const prose of ['Use SSH for transport', 'Backups require periodic restore tests', 'The public endpoint uses TLS']) {
+      expect(operationalRules(prose)).toEqual([]);
+    }
   });
 });
