@@ -161,8 +161,8 @@ a test fails if this table and the code disagree (every cited `path:line` must h
 | reconcile | `src/lib/acquisition/afl-api-brownlow.ts:1397` | `reconcileAflApiBrownlowSeason` | nothing |
 | reconcile | `packages/acquisition/src/reconciliation-report.ts:136` | `buildAflApiReconciliationReport` | nothing |
 | reconcile | `packages/acquisition/src/reconciliation-report.ts:248` | `validateAflApiReconciliationReport` | nothing |
-| promote | `tools/current-season/settle-afl-api.ts:153` | `loadAflApiSettleBundle` | canonical |
-| promote | `tools/current-season/settle-afl-api.ts:381` | `runAflApiSettleCli` | canonical |
+| promote | `tools/current-season/settle-afl-api.ts:154` | `loadAflApiSettleBundle` | canonical |
+| promote | `tools/current-season/settle-afl-api.ts:419` | `runAflApiSettleCli` | canonical |
 | promote | `tools/current-season/settle-season-seal.ts:30` | `refuseSealedSeasonForSettle` | canonical |
 | promote | `packages/domain/src/season-seal.ts:124` | `evaluateSeasonWrite` | canonical |
 | promote | `packages/domain/src/season-seal.ts:170` | `assertSeasonWritable` | canonical |
