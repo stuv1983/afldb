@@ -1159,43 +1159,45 @@ def import_named_medals(pg, rep: Reporter, batch, clubs: ClubResolver,
 # ---------------------------------------------------------------------------
 # Group: AFLPA 22 Under 22
 # ---------------------------------------------------------------------------
-def resolve_under_22_player(
+def under_22_candidates(
     pg: psycopg.Connection,
-    row: Under22Selection,
-    club_id: int,
-) -> tuple[int | None, str, int]:
-    """Resolve only an exact name/alias corroborated by season and club.
-
-    Names locate candidates; they never establish identity on their own. A
-    trusted link requires exactly one candidate whose player-match history
-    puts that player at the source club in the selection season. This is
-    deliberately stricter than the generic upload resolver because every row
-    in this source names an AFL club and a current-season AFL player.
-    """
+    requests: list[tuple[Under22Selection, int]],
+) -> list[list[tuple[int, bool]]]:
+    """Keep source order and deduplicate direct and alias hits for each selection."""
+    groups: list[list[tuple[int, bool]]] = [[] for _ in requests]
+    if not requests:
+        return groups
     with pg.cursor() as cur:
         cur.execute(
-            """SELECT DISTINCT p.id,
-                       EXISTS (
-                         SELECT 1
-                           FROM player_match_stats pms
-                           JOIN matches m ON m.id = pms.match_id
-                          WHERE pms.player_id = p.id
-                            AND pms.club_id = %s
-                            AND m.season = %s
-                       ) AS corroborated
-                  FROM players p
-                 WHERE p.search_name = afldb_normalise_name(%s)
-                    OR EXISTS (
-                         SELECT 1
-                           FROM player_name_aliases a
-                          WHERE a.player_id = p.id
-                            AND a.search_alias = afldb_normalise_name(%s)
-                       )
-                 ORDER BY p.id""",
-            (club_id, row.season, row.player, row.player),
+            """WITH requested AS (
+                 SELECT ord, afldb_normalise_name(name) AS normalised, club_id, season
+                   FROM unnest(%s::text[], %s::integer[], %s::integer[])
+                        WITH ORDINALITY AS input(name, club_id, season, ord)
+               ), hits AS (
+                 SELECT r.ord, p.id AS player_id
+                   FROM requested r JOIN players p ON p.search_name = r.normalised
+                 UNION
+                 SELECT r.ord, a.player_id
+                   FROM requested r JOIN player_name_aliases a ON a.search_alias = r.normalised
+               )
+               SELECT r.ord, h.player_id, EXISTS (
+                 SELECT 1 FROM player_match_stats pms
+                   JOIN matches m ON m.id = pms.match_id
+                  WHERE pms.player_id = h.player_id
+                    AND pms.club_id = r.club_id AND m.season = r.season
+               )
+               FROM requested r JOIN hits h ON h.ord = r.ord
+               ORDER BY r.ord, h.player_id""",
+            ([row.player for row, _ in requests], [club for _, club in requests],
+             [row.season for row, _ in requests]),
         )
-        candidates = cur.fetchall()
+        for ordinal, player_id, corroborated in cur.fetchall():
+            groups[ordinal - 1].append((player_id, corroborated))
+    return groups
 
+
+def resolve_under_22_player(candidates: list[tuple[int, bool]]) -> tuple[int | None, str, int]:
+    """Trust only an exact name or alias with one season and club witness."""
     corroborated = [candidate[0] for candidate in candidates if candidate[1]]
     if len(corroborated) == 1:
         status = "unique" if len(candidates) == 1 else "resolved"
@@ -1339,6 +1341,7 @@ def prepare_under_22(
     confirmed_unlinked = confirmed_unlinked or {}
     prepared: dict[str, Under22Prepared] = {}
     trusted_player_seasons: dict[tuple[int, int], str] = {}
+    requests: list[tuple[Under22Selection, int]] = []
     for row in rows:
         club_id, _ = clubs.resolve(row.club, row.season)
         club = clubs.clubs.get(club_id) if club_id is not None else None
@@ -1352,7 +1355,10 @@ def prepare_under_22(
                 f"in {row.season}"
             )
 
-        player_id, status, candidate_count = resolve_under_22_player(pg, row, club_id)
+        requests.append((row, club_id))
+
+    for (row, club_id), candidates in zip(requests, under_22_candidates(pg, requests), strict=True):
+        player_id, status, candidate_count = resolve_under_22_player(candidates)
         preserved = preserved_resolutions.get(row.source_key)
         if preserved is not None:
             prior_name, prior_player_id, prior_candidates = preserved

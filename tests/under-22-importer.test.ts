@@ -169,14 +169,17 @@ describe('22 Under 22 awards import contract', () => {
   it('uses names only to find candidates and requires season/club evidence to trust one', () => {
     const resolver = between(
       importer,
-      'def resolve_under_22_player(',
-      '\n\n\ndef import_under_22(',
+      'def under_22_candidates(',
+      'Under22Prepared = tuple',
     );
+    expect(resolver).toContain('WITH ORDINALITY');
+    expect(resolver).toContain('UNION');
+    expect(resolver.match(/cur\.execute\(/g)).toHaveLength(1);
     expect(resolver).toContain('player_name_aliases');
     expect(resolver).toContain('player_match_stats');
     expect(resolver).toContain('JOIN matches m ON m.id = pms.match_id');
-    expect(resolver).toContain('pms.club_id = %s');
-    expect(resolver).toContain('m.season = %s');
+    expect(resolver).toContain('pms.club_id = r.club_id');
+    expect(resolver).toContain('m.season = r.season');
     expect(resolver).toContain('if len(corroborated) == 1:');
     expect(resolver).toContain('status = "unique" if len(candidates) == 1 else "resolved"');
     expect(resolver).toContain('return None, "ambiguous"');
@@ -209,7 +212,7 @@ describe('22 Under 22 awards import contract', () => {
     const preparer = between(importer, 'def prepare_under_22(', '\n\n\ndef import_under_22(');
     expect(preparer).toContain('preserved = preserved_resolutions.get(row.source_key)');
     expect(preparer).toContain('review the preserved manual resolution first');
-    expect(preparer).toContain('resolve_under_22_player(pg, row, club_id)');
+    expect(preparer).toContain('resolve_under_22_player(candidates)');
     expect(preparer).toContain('has no AFL identity active');
     expect(importer).toContain("AND w.link_status_value = 'resolved'");
     expect(importer.indexOf('preserved_under_22_resolutions = {')).toBeLessThan(
@@ -229,7 +232,7 @@ describe('22 Under 22 awards import contract', () => {
     expect(preparer).toContain('review the confirmed-unlinked decision first');
     // The vetted branch forces the link off, after the resolver has run.
     expect(preparer.indexOf('player_id = None\n                status = vetted_status'))
-      .toBeGreaterThan(preparer.indexOf('resolve_under_22_player(pg, row, club_id)'));
+      .toBeGreaterThan(preparer.indexOf('resolve_under_22_player(candidates)'));
     // Same "latest decision" order as common.reload_keyed(), read before any group writes.
     const loader = between(importer, 'def load_confirmed_under_22_unlinked(', '\n\n\ndef prepare_under_22(');
     expect(loader).toContain("WHERE r.target_table = 'award_winners'");
