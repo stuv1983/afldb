@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### Player records, imports and operational checks (29 December 2026, PRs #193 to #197)
+### Player records, imports and operational checks (29 December 2026, PRs #193 to #197; not on production; on DEV since 30 December 2026)
 
 - Editors with draft permission can attach a published profile from the player editor. The settle log flags a changed provider name for review while preserving the committed result (ISSUE-447, 448).
 - The awards importer looks up selections in batches. Birth-date enrichment checks the rows it filled and their evidence, allowing unrelated dates entered by administrators (ISSUE-449, 450).
@@ -32,7 +32,7 @@ commit.
 
 ### A restart no longer brings the old release back (ISSUE-446) (28 December 2026; PRs #181 and #184, merges `ee6649f0` and `23d30c7e`; not on production; on DEV since 28 December 2026)
 
-- The server cluster starts no replacement worker while it is stopping, so the old release does not answer again for a few seconds, and a restart is about 5 s shorter. The first restart that installs this still behaves as before.
+- The server cluster starts no replacement worker while it is stopping, so the old release does not answer again for a few seconds, and a restart is about 5 s shorter. The first restart that installs this still behaves as before. Seen on DEV on 30 December: 5.9 s without an answer instead of 10.8 s, and the old release did not come back.
 - A worker that a signal ends while the site is serving is replaced.
 
 ### One-time links behind the proxy (ISSUE-430) (28 December 2026; PR #180, merge `b2f7189a`; configuration, not installed on any host)
