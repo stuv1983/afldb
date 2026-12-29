@@ -308,6 +308,24 @@ def reconcile_current_disagreements(cur, label: str, player_dates: dict[int, set
         cur, disagreement_assertions(label, player_dates, player_paths, dates_by_path, current))
 
 
+def check_birth_fills(cur, source_id: int, filled: int, expected: int) -> None:
+    # Validate this batch only. An administrator can supply a date without
+    # claiming it came from a club list. The clean rebuild has its own pins.
+    if filled != expected:
+        raise RuntimeError(f"birth-date fill wrote {filled} rows, expected {expected}")
+    cur.execute(
+        """SELECT count(*) FROM tmp_birth_fill f
+             LEFT JOIN players p ON p.id = f.player_id AND p.dob = f.dob
+             LEFT JOIN player_birth_evidence e ON e.id = p.dob_evidence_id
+               AND e.player_id = f.player_id AND e.dob = f.dob AND e.source_id = %s
+            WHERE e.id IS NULL""",
+        (source_id,),
+    )
+    without_evidence = cur.fetchone()[0]
+    if without_evidence:
+        raise RuntimeError(f"{without_evidence} fills lack matching birth evidence; refusing to commit")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--label", required=True, help="snapshot label (tracked manifest name)")
@@ -489,11 +507,7 @@ def main() -> int:
                 (source_id,),
             )
             filled = cur.rowcount
-            # Fail closed on the invariant the gates assume: nothing filled may lack its link.
-            cur.execute("SELECT count(*) FROM players WHERE dob IS NOT NULL AND dob_evidence_id IS NULL")
-            without_evidence = cur.fetchone()[0]
-            if without_evidence:
-                raise RuntimeError(f"{without_evidence} players carry a dob with no dob_evidence_id; refusing to commit")
+            check_birth_fills(cur, source_id, filled, len(fill))
             batch.rows_inserted = evidence_written
             batch.rows_updated = filled
             # AFLDB-ISSUE-416 OD-G2: inside the same transaction, after the NULL-only fill (it never writes a date).

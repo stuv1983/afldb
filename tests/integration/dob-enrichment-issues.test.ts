@@ -1258,6 +1258,20 @@ out = {}
 conn = psycopg.connect(os.environ["AFLDB_IMPORT_DATABASE_URL"])
 try:
     with conn.cursor() as cur:
+        # ISSUE-450: an unrelated administrative date has no club-list evidence.
+        manual = player(cur, "manual", date(1988, 5, 1))
+        cur.execute("CREATE TEMP TABLE tmp_birth_fill (player_id integer PRIMARY KEY, dob date NOT NULL) ON COMMIT DROP")
+        m.check_birth_fills(cur, -1, 0, 0)
+        assert state(cur, manual)["dob"] == "1988-05-01"
+        cur.execute("INSERT INTO tmp_birth_fill VALUES (%s, %s)", (manual, date(1988, 5, 1)))
+        for count in (0, 1):
+            try:
+                m.check_birth_fills(cur, -1, count, 1)
+            except RuntimeError as err:
+                assert ("expected 1" if count == 0 else "matching birth evidence") in str(err)
+            else:
+                raise AssertionError("a missed fill or absent evidence must roll back")
+        cur.execute("DROP TABLE tmp_birth_fill")
         a = player(cur, "a", date(1990, 1, 1))
         b = player(cur, "b", date(1991, 1, 1))
         c = player(cur, "c", date(1992, 1, 1))
