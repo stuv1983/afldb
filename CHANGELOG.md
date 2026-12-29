@@ -32,7 +32,7 @@ commit.
 
 ### A restart no longer brings the old release back (ISSUE-446) (28 December 2026; PRs #181 and #184, merges `ee6649f0` and `23d30c7e`; not on production; on DEV since 28 December 2026)
 
-- The server cluster starts no replacement worker while it is stopping, so the old release does not answer again for a few seconds, and a restart is about 5 s shorter. The first restart that installs this still behaves as before. Seen on DEV on 30 December: 5.9 s without an answer instead of 10.8 s, and the old release did not come back.
+- The server cluster starts no replacement worker while it is stopping, so the old release does not answer again for a few seconds, and a restart is about 5 s shorter. The first restart that installs this still behaves as before. Seen on DEV on 30 December, asked on the host itself: 5.9 s from the old release to the new one instead of 10.8 s (refused for 5.9 s instead of about 7.7 s), and the old release did not come back.
 - A worker that a signal ends while the site is serving is replaced.
 
 ### One-time links behind the proxy (ISSUE-430) (28 December 2026; PR #180, merge `b2f7189a`; configuration, not installed on any host)

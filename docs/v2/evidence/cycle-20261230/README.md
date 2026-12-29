@@ -37,8 +37,8 @@ Three attempts. No test, assertion or limit inside the suite was changed.
 
 | Attempt | Result | Reason |
 | --- | --- | --- |
-| 1 | Interrupted, exit 143 | The outer limit of 7,200 s covered the preparation and two profiles. Seeded had about 40 minutes. |
-| 2 | Interrupted, exit 143. 24 files finished: 16 passed, **8 failed** | The disk of the test host was busy with other work. The outer limit ended the run. |
+| 1 | Interrupted, exit 143 | Most likely the outer limit of 7,200 s, which covered the preparation and two profiles. Seeded had about 40 minutes. |
+| 2 | Interrupted, exit 143. 24 files finished: 16 passed, **8 failed** | The disk of the test host was about 80 % busy, most likely with other work. The outer limit ended the run. |
 | 3 | **Passed**, exit 0. 100 files, 4068 / 0 / 8, in 69 min 28 s | Outer limit 16,200 s, a quiet disk. |
 
 The timeout is resolved for this run: the profile needs about 70 minutes on a quiet host and was given too little time. A busy disk can still cause it again. The other ten results were kept; the runner checked each report against the revision and the prepared database.
@@ -61,7 +61,7 @@ That record called attempt 2 interrupted and said that no count from it was used
 **Cause: very likely the clean-up step, not proven.** In each file every test was ticked and only the file was marked failed. After a file, the suite drops the file's own database. PostgreSQL first forces a checkpoint and waits for it, and the step has 30 s. The server's log for attempt 2, matched to the files by order and time, shows:
 
 - `player-discrepancy-durability`, `dob-enrichment-issues`, `gridley-aa-oracle` and `gridley-height-oracle`: the forced checkpoint took 69, 41, 50 and 42 s.
-- `gridley-corpus`, `awards-reload-links`, `import-link-races` and `v2-fixture-writer`: the drop had to queue behind a running checkpoint. Together the two took 99 s or more each time. The log does not hold the moment of the request, so the exact wait is not known.
+- `gridley-corpus`, `awards-reload-links`, `import-link-races` and `v2-fixture-writer`: the drop had to queue behind a running checkpoint. Together the two took 99 s or more each time. The log does not hold the moment of the request, so the exact wait is not known. For `awards-reload-links` and `v2-fixture-writer` the forced checkpoint alone took 204 s and 134 s, so those two were over the limit in any case.
 - Of the 16 files that passed, 13 had a wait that can be read directly: 8 to 21 s, all under the limit. Two queued behind a running checkpoint. One uses no database of its own.
 
 The text of the eight errors is lost: the run was ended before it printed its summary.
@@ -89,7 +89,7 @@ All checks ran between 22:12Z and 23:12Z on 29 December against the release abov
 | Beta gate return address | 7 of 7 and 17 of 17 |
 | Focused checks of earlier corrections, including axe | 161 of 161, no violation |
 | Focus rings, contrast, sideways scroll, two browsers, light and dark | Pass |
-| Season panels on a phone | 36 loads, all 1,688 wide tables reached and scrolled by keyboard |
+| Wide tables on a phone (season, grid solver and comparison pages) | 36 loads, all 1,688 wide tables reached and scrolled by keyboard |
 | Club pages at 390 px | 76 of 76 |
 | Keyboard walk, 1,809 steps in two browsers | No focused element covered |
 | Browser smoke | 175 passed, 0 failed, 3 skipped, as before the release |
@@ -103,6 +103,7 @@ All checks ran between 22:12Z and 23:12Z on 29 December against the release abov
 | | 28 December, old supervisor stopped | 30 December, corrected supervisor stopped |
 | --- | --- | --- |
 | Refused | 1.6 s, then 6.0 s | 5.859 s, once |
+| Refused in total | about 7.7 s | 5.859 s |
 | Old build answers again | 3.2 s | never |
 | From first refusal to the new build | 10.8 s | 5.859 s |
 

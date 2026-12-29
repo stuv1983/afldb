@@ -59358,7 +59358,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Resolved 30 December 2026 · Low · Deployment / operations · opened 27 December 2026** (cycle c1227, found in the DEV deployment; not caused by that release). File: `deploy/server-cluster.mjs`.
 
-- **30 December (c1229): proven on DEV, resolved.** The restart of 29 Dec, 22:12Z was the first deployment that stopped the corrected supervisor. (The host reboot of 30 Dec, 03:01 local, had already shown a clean stop.) Refused once, for 5.859 s; the old build never answered again (28 December: 10.8 s in all, with the old build answering for 3.2 s). The journal shows `all workers stopped` 43 ms after the signal and no `restarting in`. **Owner decision:** `RestartSec` stays at 5 s, and the 5.9 s are accepted for this release. Not on production. Two points stay as they were, without an issue of their own: the proxy's health check every 30 s, not measured this time, and the low finding R2-1 below. [Record](docs/v2/evidence/cycle-20261230/README.md).
+- **30 December (c1229): proven on DEV, resolved.** The restart of 29 Dec, 22:12Z was the first deployment that stopped the corrected supervisor. (The host reboot of 30 Dec, shortly after 03:00 local, had already shown a clean stop.) Refused once, for 5.859 s; the old build never answered again (28 December: 10.8 s in all, with the old build answering for 3.2 s). The journal shows `all workers stopped` 43 ms after the signal and no `restarting in`. **Owner decision:** `RestartSec` stays at 5 s, and the 5.9 s are accepted for this release. Not on production. Two points stay as they were, without an issue of their own: the proxy's health check every 30 s, not measured this time, and the low finding R2-1 below. [Record](docs/v2/evidence/cycle-20261230/README.md).
 
 - **29 December (c1229).** The supervisor bytes match the earlier corrected rehearsal. The isolated application checks and the service transition on DEV have separate verdicts.
 
@@ -59376,7 +59376,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
   - **DEV, 28 December:** refused 1.6 s, old build 3.2 s, refused 6.0 s. That is the old fault, as expected: the supervisor that was stopped was the old release's. **The correction is not proven on DEV.**
   - **Low, not corrected (review R2-1):** when two requests are sent one after the other on one connection without waiting (pipelined), a stop can lose the answer to the second. Neither the proxy nor browsers do this. Count open requests per connection when the file is next changed.
   - **Not in CAND-M;** see ISSUE-351.
-  - **Next:** (1) the next DEV restart: the journal must show `all workers stopped` and no `restarting in`; then resolve. (2) Owner: whether to shorten `RestartSec`. (3) Owner: the proxy's health check every 30 s kept answering 503 after a restart in 17 of the 58, up to about 35 to 40 s; a change touches the live proxy.
+  - **Next (as of 28 December; 1 and 2 done on 30 December):** (1) the next DEV restart: the journal must show `all workers stopped` and no `restarting in`; then resolve. (2) Owner: whether to shorten `RestartSec`. (3) Owner: the proxy's health check every 30 s kept answering 503 after a restart in 17 of the 58, up to about 35 to 40 s; a change touches the live proxy.
 
 ## AFLDB-ISSUE-447 — A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB
 
