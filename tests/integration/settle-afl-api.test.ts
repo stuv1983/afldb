@@ -44,6 +44,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
+import { linkedNameWarnings } from '../../tools/current-season/settle-afl-api';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { aflApiSnapshotManifestSha256, validateAflApiReconciliationReport } from '@afldb/acquisition';
@@ -1493,6 +1494,31 @@ function sqlFailingOnBatchFinalisation(real: postgres.Sql): postgres.Sql {
  * ------------------------------------------------------------------ */
 
 describe('AFLDB-ISSUE-228 S6 — settle-afl-api.ts against afldb_test', () => {
+  it('reports a changed published name once and keeps the existing provider link', async () => {
+    const bundle = buildBundle([unitSourceFor(CASE_IDS.golden)], registry, identities);
+    const [unit] = bundle.units;
+    const record = unit.settleRecords.find((r) => r.family === 'player_match_stats'
+      && r.externalRecordId.endsWith('|' + BRIDGED_PROVIDER_PLAYER_ID));
+    expect(record).toBeDefined();
+    if (!record) throw new Error('Missing linked fixture');
+    const withName = (givenName: string, surname: string) => ({
+      ...bundle,
+      units: [{ ...unit, settleRecords: [{ ...record, payload: { playerStats: { player: { playerName: { givenName, surname } } } } }] }],
+    });
+    const changed = withName('Sample', 'Changed\nFamily');
+    const [first] = changed.units;
+    const [line] = first.settleRecords;
+    const second = { ...line, externalRecordId: 'other-match|' + line.externalRecordId.split('|').slice(1).join('|') };
+    const warnings = await linkedNameWarnings(sql, { ...changed, units: [first, { ...first, settleRecords: [second] }] });
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain(BRIDGED_PROVIDER_PLAYER_ID);
+    expect(warnings[0]).toContain('Sample Changed Family');
+    expect(warnings[0]).toContain('Karl Amon');
+    expect(await linkedNameWarnings(sql, withName('karl', 'AMON (ISSUE-228 test fixture)'))).toEqual([]);
+    expect(await linkedNameWarnings(sql, withName('', ''))).toEqual([]);
+    expect(await linkedNameWarnings(sql, { ...bundle, units: [] })).toEqual([]);
+  });
+
   it('§19: a new CONCLUDED match auto-applies match, period scores and the bridged player; the unbridged player is refused without blocking it', async () => {
     const bundle = buildBundle(
       [unitSourceFor(CASE_IDS.golden)], registry, identities,

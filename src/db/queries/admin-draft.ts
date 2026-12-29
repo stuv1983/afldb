@@ -1599,7 +1599,8 @@ export async function attachAflTablesIdentityInTransaction(
            admin_user_id = ${input.adminUserId},
            updated_at = now()
      WHERE entity_type = 'players' AND entity_key = ${manualEntityKey(token)}
-       AND field_group = 'identity'
+       AND field_group = 'identity' AND is_active
+       AND override_values->>'afltables_profile_path' IS NULL
     RETURNING id
   `;
   if (updated.length === 0) {
@@ -1607,7 +1608,7 @@ export async function attachAflTablesIdentityInTransaction(
     // here would attach the identity WITHOUT its audit row while reporting
     // failure. Roll the whole attach back instead.
     throw new RollbackRefusal('conflict',
-      'That player holds a manual identity but no durable record to attach the path to.');
+      'The manual identity record is unavailable or already has a path. Refresh and check the identity.');
   }
 
   await recordDataEdit(tx, {
@@ -2103,7 +2104,7 @@ export type ManualPlayerAwaitingIdentity = {
  * D-2 importer guard measures itself against. Attaching an identity (6.5)
  * removes a player from this list AND from that guard's candidate set.
  */
-export async function listManualPlayersAwaitingIdentity(): Promise<ManualPlayerAwaitingIdentity[]> {
+export async function listManualPlayersAwaitingIdentity(playerId?: number): Promise<ManualPlayerAwaitingIdentity[]> {
   return sql<ManualPlayerAwaitingIdentity[]>`
     SELECT p.id AS "playerId", p.display_name AS "displayName", p.slug,
            to_char(p.dob, 'YYYY-MM-DD') AS dob,
@@ -2112,7 +2113,8 @@ export async function listManualPlayersAwaitingIdentity(): Promise<ManualPlayerA
       FROM players p
       JOIN external_identities m ON m.player_id = p.id AND m.status IN ('unique', 'resolved')
       JOIN sources ms ON ms.id = m.source_id AND ms.key = ${MANUAL_SOURCE_KEY}
-     WHERE NOT EXISTS (
+     WHERE (${playerId ?? null}::int IS NULL OR p.id = ${playerId ?? null})
+       AND NOT EXISTS (
              SELECT 1 FROM external_identities a
                JOIN sources asrc ON asrc.id = a.source_id AND asrc.key = 'afltables'
               WHERE a.player_id = p.id AND a.status IN ('unique', 'resolved'))

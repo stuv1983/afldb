@@ -23,6 +23,10 @@ export function AttachIdentityPanel({ playerId, displayName }: { playerId: numbe
   const handleAttach = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (!formRef.current) return;
     const formData = new FormData(formRef.current);
+    const path = String(formData.get('profilePath') ?? '').trim();
+    if (path && !window.confirm(
+      `Attach ${path} to ${displayName} (#${playerId})? Confirm the profile belongs to this person. This link persists on rebuild.`,
+    )) return;
     formData.set('playerId', String(playerId));
     attach.submit(formData, event.currentTarget);
   };
@@ -35,6 +39,7 @@ export function AttachIdentityPanel({ playerId, displayName }: { playerId: numbe
         publishes a profile for this person, attach its path here — never by name — so a future
         settle or fitzRoy import resolves onto this player instead of creating a second one.
       </p>
+      <p>Check the club, seasons and date of birth against the published profile. If another player holds that profile, stop and request an identity review.</p>
       <form ref={formRef} onSubmit={(event) => event.preventDefault()} style={{ display: 'grid', gap: '0.5rem', maxWidth: '26rem' }}>
         <label style={{ display: 'grid', gap: '0.2rem', fontSize: '0.85rem' }}>
           AFL Tables profile path
