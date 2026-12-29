@@ -1,5 +1,7 @@
 # 29 December review
 
+**Corrected and completed on 30 December, see [the later record](../cycle-20261230/README.md).** The seeded profile has since passed, all eleven profiles are verified and the DEV release took place. This page left out that eight of the 24 files finished in the second seeded attempt were marked as failed. The tables below show the state of 29 December.
+
 ## Recovery and publication
 
 The transfer helper now refuses an oversized dump, a second writer and an incomplete batch. The [acceptance procedure](../../../../tools/maintenance/bounded-pull.md) requires proof of the storage boundary before installation. The final synthetic test had 36 passes and no failures. The previous checks for receipts, retention and restore remain separate. A downloaded file alone cannot establish the release gate. No installation or policy decision occurred.
@@ -72,7 +74,7 @@ The private run directory holds a separate result for every profile. The table g
 | Profile | Passed | Failed | Skipped | Exit | Verdict | Evidence |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | tier-p | 4071 | 0 | 5 | 0 | Verified | Original report, revalidated |
-| seeded | — | — | — | 143 | Interrupted twice | Both attempt logs and interrupted summaries |
+| seeded | — | — | — | 143 | Interrupted twice, 8 of 24 finished files failed in the second | Both attempt logs and interrupted summaries |
 | schema-only | 29 | 0 | 0 | 0 | Verified | Profile result |
 | od5 | 81 | 0 | 0 | 0 | Verified | Profile result |
 | brownlow-pending-populated | 4 | 0 | 0 | 0 | Verified | Profile result |
@@ -83,7 +85,7 @@ The private run directory holds a separate result for every profile. The table g
 | populated-lifecycle | 17 | 0 | 0 | 0 | Verified | Profile result |
 | settle-promotion-phase-b | 11 | 0 | 0 | 0 | Verified | Second attempt and profile result |
 
-The second invocation ran detached. Its two-hour limit returned 124 and the runner recorded SIGTERM and exit 143 after cleanup. The first invocation took almost exactly the same time and recorded the same signal. Each wrapper status is separate from the runner verdict. The runner created a new database for the resumed suite from the verified prepared base. The second seeded attempt recorded only 24 file headings out of 100 and produced no JSON report. No count from it contributes to the totals. Host I/O pressure was elevated throughout much of the attempt. Its contribution to the slow run remains unquantified.
+The second invocation ran detached. Its two-hour limit returned 124 and the runner recorded SIGTERM and exit 143 after cleanup. The first invocation took almost exactly the same time and recorded the same signal. Each wrapper status is separate from the runner verdict. The runner created a new database for the resumed suite from the verified prepared base. The second seeded attempt recorded only 24 file headings out of 100 and produced no JSON report. Eight of the 24 were marked as failed (added on 30 December; [list and cause](../cycle-20261230/README.md)). No count from it contributes to the totals. Host I/O pressure was elevated throughout much of the attempt. Its contribution to the slow run remains unquantified.
 
 The lock refused an early selection while the interrupted runner cleaned up. Once it released the lock the remaining profiles ran. Phase B used the system interpreter because the validation checkout lacked its local Python environment. The reference loader refused to start. Matching pinned requirements and the existing cycle environment supplied the missing dependency. The rerun used a fresh private cluster, which the script removed after use. The remaining integration work requires a complete seeded execution from a clean isolated copy within the original limits and a full runner verdict using verified reports. Preserve each prior attempt and finish that gate before release.
 
