@@ -31,13 +31,16 @@ Write on paper or in a private file: the commit, date, both UUIDs, the key finge
 
 | # | Step | Mark | Go on only if | Way back |
 |---|---|---|---|---|
-| 0 | The owner has sent the installation wording of the decision document. Both computers have the commit of that wording. No production release and no change of production (one of its Phases) within two days ([S 2], precondition); reading checksums and replacing the key are allowed. **The two open items of the decision document are closed:** check below | OWNER | all four; an open item is no "later" | - |
+| 0 | The owner has sent statement B of `docs/v2/evidence/cycle-20261230b/backup/APPROVALS.md` (the workstation, steps 9 to 14, needs statement C as well). Both computers have the commit named in it. No production release and no change of production (one of its Phases) within two days ([S 2], precondition); reading checksums and replacing the key are allowed. **The two open items of the decision document are closed:** check below | OWNER | all four; an open item is no "later" | - |
 | 1 | Check the server: [S 2], with the snapshot of what must stay the same | OWNER, SUDO (reads only) | both disks are the right ones, the USB SSD has over 60 GB free, the household job does not touch the new directory | nothing was changed |
 | 2 | Check the workstation: [W 2] | OWNER | internal NTFS disk, over 100 GB free, the programs of PostgreSQL 16 are there (they usually are not: [W 2] says how, without a service), nothing on the server can reach this computer | nothing was changed |
 | 3 | Make the recovery key: [S 3], and note `encryption_key_id` ([W 4], step 3). Store the two emergency copies. **Open a test message with each of them now, make the working copy, then delete the key from the ordinary keyring**: below | OWNER, ADMIN | both copies and the working copy open it, with the passphrase as you wrote it down; the daily account cannot read the working copy; no secret key is listed any more | delete the key, its copies and the closed folder and start again; nothing is encrypted to it yet |
 
 **Before step 0: the change of the transfer step.** The nightly pull does not run from the checkout: streamanator has its own copy of `tools/maintenance/offhost-pull.sh`. So a merged change protects nothing until that copy is replaced.
-This is the only change to the present backups. It needs the owner's own approval (decision document, section 10, no. 7), then the owner does it, attended, by day and never around 03:10. Take the commit from the record in `issues.md`. The commands work for any reviewed commit:
+**First the volume, then the script:** the reviewed script refuses a destination that is not on a filesystem of its own of at most 24576 MiB.
+Create, activate and check it with the three commands of "The volume" in `tools/maintenance/bounded-pull.md` (SUDO); go on only after `CHECKED`. This writes 24 GiB to the USB SSD and must leave 50 GiB free there, or it refuses.
+
+These are the only changes to the present backups. Each needs the owner's own approval (statement A of `docs/v2/evidence/cycle-20261230b/backup/APPROVALS.md`), then the owner does it, attended, by day and never around 03:10. Take the commit from the record in `issues.md`. The commands work for any reviewed commit:
 
 ```bash
 # READ-ONLY, on streamanator, in the reviewed checkout, as the owner of the running file
@@ -62,16 +65,22 @@ The next morning a new dump must have arrived, checked as always. Then write int
 cp -p "$R.before" "$R.new" && mv "$R.new" "$R"; sha256sum "$R"    # the sum you wrote down first
 ```
 
+The volume may stay: while it is mounted it bounds the old script as well. The old script does not notice when it is not, so run `check` after every restart, or remove the volume too. To remove it, after the script: `pull-volume.sh rollback` (same section).
+
 **The open items of step 0.** `issues.md`, entry AFLDB-ISSUE-352, must say for *bound the transfer step*: closed, reviewed, the commit, **and installed on streamanator on (date)**; and for *the five low findings of the archive tool* (listed in the decision document, section 1): closed, reviewed, the commit.
 On **both** computers, in the checkout that will be installed:
 
 ```bash
 # READ-ONLY. "right commit", then "included" three times (the first is the comparison of every table). Anything less: stop
-[ "$(git rev-parse HEAD)" = '<full commit of wording A>' ] && [ -z "$(git status --porcelain)" ] && echo right commit
+[ "$(git rev-parse HEAD)" = '<full commit named in statement B>' ] && [ -z "$(git status --porcelain)" ] && echo right commit
 for c in f319610a <commit of the transfer step> 2ddeb9a7; do git merge-base --is-ancestor "$c" HEAD && echo included; done
 ```
 
-On streamanator also, because the checkout says nothing about the copy that runs:
+On streamanator also, because the checkout says nothing about the copy that runs. The volume first; its last line must be `CHECKED`:
+
+```bash
+bash tools/maintenance/pull-volume.sh check '<directory of the pull>' '<directory of the pull>.img' 24576
+```
 
 ```bash
 # READ-ONLY. Must print "the reviewed file is running". STOP: do the block above first

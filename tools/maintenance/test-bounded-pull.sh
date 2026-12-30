@@ -1,5 +1,6 @@
 #!/bin/bash
-# test-pull.sh OLD NEW IMAGE: the pull with a synthetic source and a target of 200 MiB in memory, in one unprivileged container without network.
+# test-bounded-pull.sh OLD NEW IMAGE: the pull with a synthetic source and a target of 200 MiB in memory, in one unprivileged container without network.
+# OLD is an unbounded version that already writes receipts: git show 398fad96d:tools/maintenance/offhost-pull.sh
 if [ "$1" != --inside ]; then
   old=$(realpath "$1"); new=$(realpath "$2"); me=$(realpath "$0")
   exec docker run --rm --pull=never --name "c29-bk-pull-$$" --label cycle=20261229 --read-only --network none --user "$(id -u):$(id -g)" --cap-drop ALL \
@@ -37,7 +38,7 @@ sleep 1; left=$(ps -C rsync -o stat= | grep -vc "^Z"); ok "one second later no r
 pull; ok "the next pull transfers nothing until somebody makes room, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && echo yes || echo no)"
 export AFLDB_OFFHOST_TOTAL_MIB=9000
 fresh; for i in $(seq 10 25); do dump "202611$i-022500" 15000000; done; pull; free=$(($(df -Pk /dst | awk 'NR==2{print $4}') / 1024))
-ok "many files: ended at the reserve, $free MiB of 60 left (- half a second), exit 1" "$([ $rc = 1 ] && [ $free -ge 60 ] && grep -q 'ended at the limit' /tmp/out && echo yes || echo no)"
+ok "many files: ended at the reserve, $free MiB left for a reserve of 60 (less one sample: half a second at 40 MB/s), exit 1" "$([ $rc = 1 ] && [ $free -ge 40 ] && grep -q 'ended at the limit' /tmp/out && echo yes || echo no)"
 fresh; dump 20261201-022500 5000000; head -c 130000000 /dev/zero > /dst/other; pull; rm /dst/other
 ok "too little free space at the start: nothing is transferred, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && ! one 2> /dev/null && echo yes || echo no)"
 export AFLDB_OFFHOST_TOTAL_MIB=100
@@ -74,6 +75,10 @@ dump 20261203-022500 50000
 rm /tmp/src/*20261203*.sha256
 pull
 ok "missing sidecar refuses success" "$([ "$rc" = 1 ] && [ ! -s /tmp/fd3 ] && echo yes || echo no)"
+fresh; dump 20261201-022500 5000000; pull; sum=$(sha256sum < "/dst/d/$b"); dump 20261202-022500 5000000
+AFLDB_OFFHOST_FS_MIB=199 pull; ok "a filesystem larger than allowed is refused before anything happens, exit 1" "$([ $rc = 1 ] && grep -q 'is it mounted' /tmp/out && [ ! -s /tmp/fd3 ] && [ "$(sha256sum < "/dst/d/$b")" = "$sum" ] && [ "$(ls /dst/d/*.dump | wc -l)" = 1 ] && echo yes || echo no)"
+AFLDB_OFFHOST_FS_MIB=200 pull; ok "one of exactly the allowed size is accepted" "$([ $rc = 0 ] && grep -q 'RECEIVED .*20261202' /tmp/fd3 && echo yes || echo no)"
+fresh
 printf '#!/bin/bash\nhead -c 60000000 /dev/zero > /dst/d/grown || exit 11\n' > /tmp/bin/rsync
 fresh; pull; size=$(stat -c %s /dst/d/grown)
 ok "[simulated sender] a file that grows without end stops at the kernel's limit ($size bytes), exit 1" "$([ $rc = 1 ] && [ "$size" = 20971520 ] && echo yes || echo no)"
