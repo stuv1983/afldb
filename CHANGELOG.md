@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Decision papers and release checklist (30 December 2026; records only)
+
+- Six separate backup approvals, the DEV proxy approval (ISSUE-430), the ISSUE-332 and OD-12 decision papers, one release checklist with a timeline (ISSUE-351) and a renewed Astra file list: [record](docs/v2/evidence/cycle-20261230b/README.md). No approval is recorded and nothing was installed.
+
 ### Test runs that say how they ended (ISSUE-363, ISSUE-451) (30 December 2026; test tools only)
 
 - `test:integration:all` records each finished file at once, tells an interrupted run from a passed one (`--status`), refuses a time budget that is too small (`--budget`) and stops programs a profile left behind. Dropping a per-file database has its own limit of 10 minutes and names what the server waits for.
