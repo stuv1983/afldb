@@ -340,9 +340,13 @@ async function main(): Promise<number> {
         const [a, b] = [newToken(), newToken()], navigationId = randomUUID();
         const r = await fetch(`${base}/api/health-event`, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ eventType: 'PAGE_CRASH', route: `/admin/invite/${a}`, detail: `at ${base}/beta/verify?token=${b}`, navigationId }) });
-        await pause(1500);
-        const rows = await sql<{ row: string }[]>`SELECT to_jsonb(e)::text AS row FROM app_health_events e`;
-        const text = rows.map((x) => x.row).join('\n');
+        // The row is written after the answer; on a busy disk the first one took longer than 1.5 s (30 December 2026).
+        let rows: { row: string }[] = [], text = '';
+        for (let i = 0; i < 40 && !text.includes(navigationId); i += 1) {
+          await pause(500);
+          rows = await sql<{ row: string }[]>`SELECT to_jsonb(e)::text AS row FROM app_health_events e`;
+          text = rows.map((x) => x.row).join('\n');
+        }
         return [r.status === 204 && text.includes(navigationId) && text.includes('REDACTED') && linesHolding(text, secrets).length === 0, `${r.status}, ${rows.length} rows, ${linesHolding(text, secrets).length} with a token`];
       });
       await check('search log | holds what was typed, no token from the address', async () => {
@@ -353,7 +357,12 @@ async function main(): Promise<number> {
           await tab.goto(`${base}/search?q=${marker}+most+goals&token=${newToken()}`, { waitUntil: 'load' });
           await tab.waitForTimeout(1500);
         } finally { await context.close(); }
-        const rows = await sql<{ row: string }[]>`SELECT to_jsonb(l)::text AS row FROM nl_search_log l`, text = rows.map((x) => x.row).join('\n');
+        let rows: { row: string }[] = [], text = '';
+        for (let i = 0; i < 40 && !text.includes(marker); i += 1) {
+          if (i) await pause(500);
+          rows = await sql<{ row: string }[]>`SELECT to_jsonb(l)::text AS row FROM nl_search_log l`;
+          text = rows.map((x) => x.row).join('\n');
+        }
         const hits = linesHolding(text, secrets).length;
         return [text.includes(marker) && hits === 0, `${rows.length} rows, this search ${text.includes(marker) ? 'logged' : 'NOT LOGGED'}, ${hits} with a token`];
       });

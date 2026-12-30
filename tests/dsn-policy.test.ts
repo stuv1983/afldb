@@ -31,6 +31,7 @@ import {
   createPerFileDatabase,
   createPerFileLedger,
   dropPerFileDatabase,
+  PER_FILE_DROP_LIMIT_MS,
   isDsnVariable,
   LIBPQ_CONNECTION_VARIABLES,
   MIN_SWEEP_AGE_MS,
@@ -471,6 +472,23 @@ describe('per-file databases: the SERVER is asked which port and database the ad
     } finally {
       expect(perFileDatabasesCreatedByThisProcess().has(GOOD_NAME)).toBe(false);
     }
+  });
+
+  it('a slow drop says on what the server waits; a failed one names the copy and the time', async () => {
+    const make = () => createPerFileDatabase({ env: {}, baseDsn: BASE_55651 }, { connect: scriptedAdmin(GOOD_SERVER, { sql: [], unsafe: [] }), now: () => NOW, pid: 4242, randomHex: () => 'a1b2c3d4' });
+    const admin = (drop: () => Promise<unknown>) => async () => {
+      const sql = await scriptedAdmin(GOOD_SERVER, { sql: [], unsafe: [] })();
+      return Object.assign((s: TemplateStringsArray) => (/pg_stat_activity/.test(s.join('?')) ? Promise.resolve([{ who: 'checkpointer', waits: 'IO/DataFileSync' }]) : sql(s)), { unsafe: drop, end: async () => {} }) as unknown as AdminSql;
+    };
+    const said: string[] = [];
+    const deps = { slowDropMs: 10, report: (line: string) => { said.push(line); } };
+    await dropPerFileDatabase(await make(), { env: {}, baseDsn: BASE_55651 }, { ...deps, connect: admin(() => new Promise((r) => setTimeout(r, 120))) });
+    expect(said[0]).toMatch(/the drop has taken \d+ s; checkpointer waits for IO\/DataFileSync/);
+    expect(said[1]).toMatch(/dropped after/);
+    const db = await make();
+    await expect(dropPerFileDatabase(db, { env: {}, baseDsn: BASE_55651 }, { ...deps, connect: admin(async () => { throw new Error('gone'); }) })).rejects.toThrow(new RegExp(`${GOOD_NAME} could not be dropped after 0 s: gone`));
+    expect(PER_FILE_DROP_LIMIT_MS).toBeGreaterThan(204_000);
+    await dropPerFileDatabase(db, { env: {}, baseDsn: BASE_55651 }, { connect: scriptedAdmin(GOOD_SERVER, { sql: [], unsafe: [] }) });
   });
 
   it('sweep: a server answering 5432 is refused before any listing or DROP', async () => {

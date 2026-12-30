@@ -2,17 +2,17 @@
   "version": 1,
   "about": "AFLDB integration suites: which file runs in which profile, its floor of passed tests per profile, and every expected skip by full title. Read by tools/dev/integration-suites.ts and tests/integration-suites.test.ts; see docs/testing.md.",
   "profiles": [
-    {"id":"tier-p","data":"tier-p","source":"overlay","mode":"per-file","timeoutMinutes":240,"summary":"FULL DATA: every ordinary integration file, each on its own copy of the tier P overlay"},
-    {"id":"seeded","data":"seeded","source":"base","mode":"per-file","timeoutMinutes":240,"summary":"BASIC DATA: the same files, each on its own copy of the seeded base without tier P"},
-    {"id":"schema-only","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"summary":"Coleman publication on a migrated database without reference rows (it refuses a base that holds Coleman 2001 rows)"},
-    {"id":"od5","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"contract":"od5","summary":"settle-afl-api with the OD-5 reinstate case, on an afldb_v2_rb_*_test copy"},
-    {"id":"brownlow-pending-populated","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"contract":"brownlow-pending-populated","summary":"Brownlow pending-acceptance projections on a populated copy"},
-    {"id":"brownlow-policy","data":"seeded","source":"base","mode":"shared","timeoutMinutes":180,"contract":"brownlow-policy-2025","summary":"Brownlow production correction on its dedicated clone, with the re-pinned 2025 sources"},
-    {"id":"brownlow-eligibility","data":"seeded","source":"base","mode":"shared","timeoutMinutes":90,"contract":"brownlow-eligibility-2025","summary":"Brownlow eligibility 2025 rehearsal on its dedicated clone, with the re-pinned 2025 sources"},
-    {"id":"import-role-match-lock","data":"seeded","source":"base","mode":"shared","timeoutMinutes":30,"summary":"row-lock permission of the real afldb_import role"},
-    {"id":"promotion-receipts","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"summary":"receipts promotion, swap and rollback on four afldb_v2_i322_*_test databases"},
-    {"id":"populated-lifecycle","data":"reference-only","source":"migrate-reference","mode":"shared","timeoutMinutes":60,"summary":"capture, reset and reinstatement on a migrated database with reference data"},
-    {"id":"settle-promotion-phase-b","data":"private-cluster","source":"phase-b-script","mode":"shared","timeoutMinutes":90,"summary":"ISSUE-265 Phase B through tools/dev/run-issue265-phase-b.sh on its own private cluster"}
+    {"id":"tier-p","data":"tier-p","source":"overlay","mode":"per-file","timeoutMinutes":240,"expectedMinutes":75,"summary":"FULL DATA: every ordinary integration file, each on its own copy of the tier P overlay"},
+    {"id":"seeded","data":"seeded","source":"base","mode":"per-file","timeoutMinutes":240,"expectedMinutes":75,"summary":"BASIC DATA: the same files, each on its own copy of the seeded base without tier P"},
+    {"id":"schema-only","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"expectedMinutes":5,"summary":"Coleman publication on a migrated database without reference rows (it refuses a base that holds Coleman 2001 rows)"},
+    {"id":"od5","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"expectedMinutes":12,"contract":"od5","summary":"settle-afl-api with the OD-5 reinstate case, on an afldb_v2_rb_*_test copy"},
+    {"id":"brownlow-pending-populated","data":"seeded","source":"base","mode":"shared","timeoutMinutes":60,"expectedMinutes":3,"contract":"brownlow-pending-populated","summary":"Brownlow pending-acceptance projections on a populated copy"},
+    {"id":"brownlow-policy","data":"seeded","source":"base","mode":"shared","timeoutMinutes":180,"expectedMinutes":50,"contract":"brownlow-policy-2025","summary":"Brownlow production correction on its dedicated clone, with the re-pinned 2025 sources"},
+    {"id":"brownlow-eligibility","data":"seeded","source":"base","mode":"shared","timeoutMinutes":90,"expectedMinutes":8,"contract":"brownlow-eligibility-2025","summary":"Brownlow eligibility 2025 rehearsal on its dedicated clone, with the re-pinned 2025 sources"},
+    {"id":"import-role-match-lock","data":"seeded","source":"base","mode":"shared","timeoutMinutes":30,"expectedMinutes":3,"summary":"row-lock permission of the real afldb_import role"},
+    {"id":"promotion-receipts","data":"schema-only","source":"migrate","mode":"shared","timeoutMinutes":30,"expectedMinutes":15,"summary":"receipts promotion, swap and rollback on four afldb_v2_i322_*_test databases"},
+    {"id":"populated-lifecycle","data":"reference-only","source":"migrate-reference","mode":"shared","timeoutMinutes":60,"expectedMinutes":15,"summary":"capture, reset and reinstatement on a migrated database with reference data"},
+    {"id":"settle-promotion-phase-b","data":"private-cluster","source":"phase-b-script","mode":"shared","timeoutMinutes":90,"expectedMinutes":10,"summary":"ISSUE-265 Phase B through tools/dev/run-issue265-phase-b.sh on its own private cluster"}
   ],
   "optional": [
     {"id":"gridley-aa-oracle report","reason":"coverage report with no assertion on the corpus","how":"AFLDB_AA_REPORT=<file> with tests/integration/gridley-aa-oracle.test.ts"},

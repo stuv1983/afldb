@@ -3,6 +3,7 @@ import { expect, test as base, type APIRequestContext, type TestInfo } from '@pl
 import { SiteView } from './design';
 import { siteDesign } from './fixtures';
 import { laneIsReadOnly, parseLane, readOnlyVerdict } from './lane';
+import { watchBrowser, writeStallEvidence } from './stall-evidence';
 
 export { expect } from '@playwright/test';
 export type { Locator, Page } from '@playwright/test';
@@ -17,13 +18,23 @@ export type { Locator, Page } from '@playwright/test';
  * cannot pass quietly against DEV or production. A Next router prefetch of a search link is aborted without failing:
  * the page issues it by itself. The seeded lane is not restricted: it writes only to its own disposable copy.
  *
- * `site` is the page seen through the design under test (design.ts). `designProof` runs with every test: whatever page
+ * `site` is the page seen through the design under test (design.ts). `stallEvidence` records the browser's processes and the host beside each test and
+ * writes them only when it failed. `designProof` runs with every test: whatever page
  * the test ends on must carry the markers of that design, so no test can pass on another design's page.
  */
-export const test = base.extend<{ readOnlyGuard: void; designProof: void; site: SiteView }>({
+export const test = base.extend<{ stallEvidence: void; readOnlyGuard: void; designProof: void; site: SiteView }>({
   site: async ({ page }, provide) => {
     await provide(new SiteView(page, siteDesign()));
   },
+
+  // Not in the read-only lanes: they keep no trace either, for the reason in config.ts.
+  stallEvidence: [async ({ context }, provide, testInfo) => {
+    if (laneIsReadOnly(laneOf(testInfo))) { await provide(); return; }
+    const watch = watchBrowser();
+    await provide();
+    const watched = watch.stop();
+    if (testInfo.status !== testInfo.expectedStatus) await writeStallEvidence(context, testInfo, watched);
+  }, { auto: true }],
 
   designProof: [async ({ context }, provide, testInfo) => {
     await provide();

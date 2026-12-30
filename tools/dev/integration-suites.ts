@@ -16,14 +16,17 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
-  closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync,
+  closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+import { pressure, processes, startTicks } from './host-pressure.mjs';
+import { PROGRESS_ENV, type ProgressLine } from './integration-progress-reporter';
 import { checkDedicatedTargets, DEDICATED_PROFILES, readVitestJsonReport, type VitestJsonReport } from './dedicated-suite-core';
 import {
-  crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems, overallResult,
-  PROBE_PREFIX, profileFiles, type DataClass, type Outcome, type ProfileSource, type ProfileVerdict, type SuiteManifest, type SuiteProfile,
+  budgetProblem, crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, judgeRunState, MANIFEST_PATH, manifestProblems, overallResult,
+  PROBE_PREFIX, profileFiles, type DataClass, type Outcome, type ProfileSource, type ProfileVerdict, type RunState, type SuiteManifest, type SuiteProfile,
 } from './integration-suites-core';
 
 const me = 'integration-suites';
@@ -58,24 +61,26 @@ const USAGE = `usage: npm run test:integration:all -- [options]
   --resume              keep profiles already verified in --out at this exact revision, manifest and base
   --out <dir>           reports and logs (default <AFLDB_V2_PG_ROOT>/integration/<label>)
   --phase-b-port <n>    free port for the ISSUE-265 Phase B private cluster
+  --budget <minutes>    the time you give the whole command: refused when the profiles need more, and a profile is stopped when it is over
+  --status              what the run in --out has done, from its records; exits with its real result (3 while it runs, 1 when it died)
   --allow-dirty         run on a modified working tree; never exit 0, and the result cannot be resumed
 environment: AFLDB_V2_PG_ROOT, AFLDB_V2_PG_PORT, AFLDB_V2_PG_BIN (a started isolated cluster with roles), ${BROWNLOW_ROOT}`;
 
 type Options = {
-  check: boolean; list: boolean; prepare: boolean; trustBase: boolean; resume: boolean; allowDirty: boolean;
-  label: string; base?: string; overlay?: string; bridge?: string; only?: string[]; out?: string; phaseBPort?: string;
+  check: boolean; list: boolean; prepare: boolean; trustBase: boolean; resume: boolean; allowDirty: boolean; status: boolean;
+  label: string; base?: string; overlay?: string; bridge?: string; only?: string[]; out?: string; phaseBPort?: string; budget?: number;
 };
 
 function parse(argv: string[]): Options {
-  const o: Options = { check: false, list: false, prepare: false, trustBase: false, resume: false, allowDirty: false, label: 'itall' };
+  const o: Options = { check: false, list: false, prepare: false, trustBase: false, resume: false, allowDirty: false, status: false, label: 'itall' };
   const flags: Record<string, () => void> = {
     '--check': () => { o.check = true; }, '--list': () => { o.list = true; }, '--prepare': () => { o.prepare = true; },
-    '--trust-base': () => { o.trustBase = true; }, '--resume': () => { o.resume = true; }, '--allow-dirty': () => { o.allowDirty = true; },
+    '--trust-base': () => { o.trustBase = true; }, '--resume': () => { o.resume = true; }, '--allow-dirty': () => { o.allowDirty = true; }, '--status': () => { o.status = true; },
   };
   const values: Record<string, (v: string) => void> = {
     '--label': (v) => { o.label = v; }, '--base': (v) => { o.base = v; }, '--overlay': (v) => { o.overlay = v; },
     '--bridge': (v) => { o.bridge = resolve(v); }, '--only': (v) => { o.only = v.split(',').filter(Boolean); },
-    '--out': (v) => { o.out = resolve(v); }, '--phase-b-port': (v) => { o.phaseBPort = v; },
+    '--out': (v) => { o.out = resolve(v); }, '--phase-b-port': (v) => { o.phaseBPort = v; }, '--budget': (v) => { o.budget = Number(v); },
   };
   for (let i = 0; i < argv.length; i++) {
     if (flags[argv[i]]) { flags[argv[i]](); continue; }
@@ -86,6 +91,7 @@ function parse(argv: string[]): Options {
     i++;
   }
   if (!/^[a-z0-9]{1,10}$/.test(o.label)) refuse('--label must be 1-10 of [a-z0-9]');
+  if (o.budget !== undefined && !(o.budget > 0)) refuse('--budget must be a number of minutes');
   if (o.only?.length === 0) refuse('--only names no profile');
   if (o.prepare && (o.base || o.overlay || o.bridge || o.trustBase)) refuse('--prepare builds its own base; do not pass --base, --overlay, --bridge or --trust-base');
   if ([o.base, o.overlay, o.bridge].some(Boolean) && !(o.base && o.overlay && o.bridge && o.trustBase)) {
@@ -117,11 +123,13 @@ function childEnv(extra: Record<string, string> = {}): NodeJS.ProcessEnv {
 // ---- child processes -------------------------------------------------------------------------------------------------
 const IR = [process.execPath, '--import', 'tsx', 'tools/v2/isolated-pg.ts'];
 let current: number | undefined;
+/** Set by the run: writes down which process group works now, so that the next run can stop it when this one is killed. */
+let noteChild: (pid: number) => void = () => {};
 let interrupted: NodeJS.Signals | undefined;
 const killGroup = (pid: number, signal: NodeJS.Signals) => { try { process.kill(-pid, signal); } catch { /* already gone */ } };
 
 /** Run a command in its own process group with all output in `log`, so a timeout or an interrupt also ends its children. */
-async function run(argv: string[], log: string, env: NodeJS.ProcessEnv, timeoutMinutes: number): Promise<{ code: number | null; why?: string }> {
+async function run(argv: string[], log: string, env: NodeJS.ProcessEnv, timeoutMinutes: number): Promise<{ code: number | null; why?: string; left?: string[] }> {
   if (interrupted) return { code: null, why: `interrupted by ${interrupted}` };
   const fd = openSync(log, 'a');
   try {
@@ -129,16 +137,23 @@ async function run(argv: string[], log: string, env: NodeJS.ProcessEnv, timeoutM
       const child = spawn(argv[0], argv.slice(1), { cwd: ROOT, env, detached: true, stdio: ['ignore', fd, fd] });
       const pid = child.pid;
       current = pid;
+      if (pid) noteChild(pid);
       let why: string | undefined;
       const timer = setTimeout(() => {
-        why = `stopped after ${timeoutMinutes} minutes`;
+        why = `stopped after ${Math.round(timeoutMinutes * 10) / 10} minutes`;
         if (pid) { killGroup(pid, 'SIGTERM'); setTimeout(() => killGroup(pid, 'SIGKILL'), 20_000).unref(); }
       }, timeoutMinutes * 60_000);
       const finish = (code: number | null, reason?: string) => {
         clearTimeout(timer);
         current = undefined;
-        if (pid && code === null) killGroup(pid, 'SIGKILL'); // the child died on a signal: do not leave its own children running
-        done({ code: why || interrupted ? null : code, why: why ?? reason });
+        const end = { code: why || interrupted ? null : code, why: why ?? reason };
+        if (!pid || code === null) { if (pid) killGroup(pid, 'SIGKILL'); done(end); return; } // the child died on a signal: do not leave its own children running
+        // It ended by itself. Whatever still runs in its group a moment later would go on for hours and disturb the next measurement.
+        setTimeout(() => {
+          const left = processes(/./, { inGroup: pid }).map((p) => `pid ${p.pid}, ${p.cpuSeconds} s of processor time: ${p.command.replace(/(postgres(?:ql)?:\/\/)\S+/g, '$1<hidden>')}`);
+          if (left.length) killGroup(pid, 'SIGKILL');
+          done(left.length ? { ...end, left } : end);
+        }, 500);
       };
       child.on('error', (e) => finish(null, `could not start: ${e.message}`));
       child.on('exit', (code, signal) => finish(code, signal ? `ended by ${signal}` : undefined));
@@ -229,10 +244,23 @@ function profileEnv(id: string, attempt: string, bridge: string): Record<string,
   return env;
 }
 
-type Context = { options: Options; manifest: SuiteManifest; manifestSha: string; head: string; dirty: boolean; out: string; dbs: Databases; base: string; overlay: string; bridge: string; baseIds: Partial<Record<ProfileSource, string>> };
+type Context = { options: Options; manifest: SuiteManifest; manifestSha: string; head: string; dirty: boolean; out: string; dbs: Databases; base: string; overlay: string; bridge: string; baseIds: Partial<Record<ProfileSource, string>>; note: (at: Partial<RunState>) => void };
 /** The database identity a stored result depends on; profiles on a freshly migrated database depend on none. */
 const baseIdOf = (ctx: Context, profile: SuiteProfile) => ctx.baseIds[profile.source] ?? 'none';
-type Record_ = { profile: string; outcome: Outcome; reason?: string; head: string; manifestSha: string; baseId: string; dirty: boolean; database: string; startedAt: string; endedAt: string; exit: number | null; report?: string; reportSha256?: string; verdict?: ProfileVerdict };
+type Record_ = { profile: string; outcome: Outcome; reason?: string; head: string; manifestSha: string; baseId: string; dirty: boolean; database: string; startedAt: string; endedAt: string; exit: number | null; report?: string; reportSha256?: string; verdict?: ProfileVerdict;
+  /** One line per finished file (integration-progress-reporter.ts); it survives a run that was stopped. */
+  progress?: string; leftProcesses?: string[] };
+const readProgress = (path?: string): ProgressLine[] => (path && existsSync(path) ? readFileSync(path, 'utf8') : '').split('\n').flatMap((l) => { try { return l ? [JSON.parse(l) as ProgressLine] : []; } catch { return []; } }); // a cut last line is no record
+/** What a stopped or failed profile leaves to say: counts, each message, and whether the disk was busy. */
+function progressNotes(path?: string): string[] {
+  const lines = readProgress(path);
+  if (!lines.length) return [];
+  const failed = lines.filter((l) => l.state === 'failed');
+  const io = Math.max(...lines.map((l) => l.host.io ?? 0));
+  return [`${lines.length} file(s) finished, ${failed.length} failed; last ${lines.at(-1)!.file}; highest disk pressure at a file's end ${io} %${io >= 40 ? ' (BUSY DISK: another program was using it)' : ''}`,
+    ...failed.flatMap((l) => [`failed file ${l.file} (${l.passed} passed, ${l.failed} failed${l.failed === 0 ? '; its tests passed, the file failed around them' : ''})`,
+      ...[...l.fileErrors, ...l.testErrors.map((t) => `${t.test}: ${t.message}`)].map((e) => `    ${e.split('\n').slice(0, 4).join(' | ')}`)])];
+}
 
 async function step(ctx: { attempt: string }, db: string, argv: string[], env: NodeJS.ProcessEnv): Promise<void> {
   const r = await run([...IR, 'run', db, '--', ...argv], join(ctx.attempt, 'prepare.log'), env, 90);
@@ -252,7 +280,8 @@ async function runProfile(ctx: Context, profile: SuiteProfile): Promise<Record_>
   const log = join(attempt, 'run.log');
   const env = childEnv(profileEnv(profile.id, attempt, ctx.bridge));
   let created: string[] = [];
-  let result: { code: number | null; why?: string };
+  let result: { code: number | null; why?: string; left?: string[] };
+  ctx.note({ profile: profile.id, attempt: `attempt-${n}` });
   try {
     if (profile.source === 'phase-b-script') {
       const ws = join(attempt, `afldb-${ctx.options.label}-phaseb-${n}`);
@@ -277,8 +306,10 @@ async function runProfile(ctx: Context, profile: SuiteProfile): Promise<Record_>
       for (const argv of (profile.contract && DEDICATED_PROFILES[profile.contract].prepare?.(env)) || []) await step({ attempt }, db, argv, env);
 
       record.report = join(attempt, 'vitest.json');
+      record.progress = join(attempt, 'progress.jsonl');
+      env[PROGRESS_ENV] = record.progress;
       const deselect = deselectPattern(ctx.manifest, profile.id);
-      const vitest = ['node', 'node_modules/vitest/vitest.mjs', 'run', '--reporter=default', '--reporter=json', `--outputFile.json=${record.report}`,
+      const vitest = ['node', 'node_modules/vitest/vitest.mjs', 'run', '--reporter=default', '--reporter=json', `--reporter=${fileURLToPath(new URL('./integration-progress-reporter.ts', import.meta.url))}`, `--outputFile.json=${record.report}`,
         ...(deselect ? ['-t', deselect] : []), ...profileFiles(ctx.manifest, profile.id)];
       if (profile.mode === 'per-file') {
         Object.assign(env, { AFLDB_TEST_PER_FILE_DB: 'all', AFLDB_TEST_PER_FILE_ADMIN_USER: 'afldb_v2_super',
@@ -291,6 +322,7 @@ async function runProfile(ctx: Context, profile: SuiteProfile): Promise<Record_>
     }
     record.exit = result.code;
     if (result.why) record.reason = result.why;
+    if (result.left) record.leftProcesses = result.left;
     const report = readVitestJsonReport(record.report);
     record.reportSha256 = sha256(readFileSync(record.report));
     record.verdict = evaluateProfileReport(ctx.manifest, profile.id, report, result.code, env);
@@ -374,13 +406,13 @@ function preflight(db: string, expect: 'seeded' | 'tier-p', log: string, withSou
 function lock(out: string): () => void {
   const path = join(out, 'run.lock');
   if (existsSync(path)) {
-    const pid = Number(readFileSync(path, 'utf8'));
-    let alive = true;
-    try { process.kill(pid, 0); } catch { alive = false; }
+    const pid = Number(readFileSync(path, 'utf8').split(' ')[0]);
+    const ticks = readFileSync(path, 'utf8').split(' ')[1]; // a pid alone can belong to a later program
+    const alive = startTicks(pid) !== null && (!ticks || startTicks(pid) === ticks);
     if (alive) refuse(`another run (pid ${pid}) is using ${out}`);
     unlinkSync(path);
   }
-  writeFileSync(path, String(process.pid), { flag: 'wx' });
+  writeFileSync(path, `${process.pid} ${startTicks(process.pid) ?? ''}`, { flag: 'wx' });
   return () => unlinkSync(path);
 }
 
@@ -400,6 +432,8 @@ async function main(argv: string[]): Promise<number> {
     say(`${Object.keys(manifest.files).length} files assigned to ${manifest.profiles.length} profiles; nothing was run`);
     return 0;
   }
+
+  if (options.status) return status(options);
 
   const unknown = (options.only ?? []).filter((id) => !manifest.profiles.some((p) => p.id === id));
   if (unknown.length) refuse(`unknown profile: ${unknown.join(', ')} (see --list)`);
@@ -423,6 +457,18 @@ async function main(argv: string[]): Promise<number> {
   if (!inside.startsWith('..') && !isAbsolute(inside)) refuse('--out must be outside the checkout');
   mkdirSync(out, { recursive: true });
   const unlock = lock(out);
+  const began = Date.now();
+  const before = readJson<RunState | null>(join(out, 'state.json'), null);
+  if (before?.state === 'running') say(`the run before this one ${judgeRunState(before, startTicks).line}`);
+  // A killed runner cannot end its test program, which goes on in its own process group. The start time proves that the pid is still that program.
+  const orphan = before?.state === 'running' ? before.child : undefined;
+  if (orphan?.startTicks && startTicks(orphan.pid) === orphan.startTicks) { killGroup(orphan.pid, 'SIGKILL'); say(`its test program (process group ${orphan.pid}) was still running and is stopped`); }
+  if (existsSync(join(out, 'summary.json')) && !statSync(join(out, 'summary.json')).isDirectory()) renameSync(join(out, 'summary.json'), join(out, 'summary.previous.json')); // it must not be read as this run's result
+  let state: RunState = { state: 'running', pid: process.pid, startTicks: startTicks(process.pid), startedAt: now(), updatedAt: now(), head, exit: null };
+  const note = (at: Partial<RunState>) => { state = { ...state, ...at, updatedAt: now() }; writeJson(join(out, 'state.json'), state); };
+  note({});
+  noteChild = (pid) => note({ child: { pid, startTicks: startTicks(pid) } });
+  let ended: Partial<RunState> = { exit: EXIT.failed, headline: 'the runner stopped on an error' };
   try {
     const dbs = new Databases(out, join(out, 'databases.log'));
     let base = options.base ?? ''; let overlay = options.overlay ?? ''; let bridge = options.bridge ?? ''; const baseIds: Context['baseIds'] = {}; let provenance = 'not used';
@@ -450,25 +496,52 @@ async function main(argv: string[]): Promise<number> {
       }
     }
 
-    const ctx: Context = { options, manifest, manifestSha: sha256(manifestText), head, dirty, out, dbs, base, overlay, bridge, baseIds };
+    const ctx: Context = { options, manifest, manifestSha: sha256(manifestText), head, dirty, out, dbs, base, overlay, bridge, baseIds, note };
+    const io = pressure('io');
+    if (io && io.avg60 >= 40) say(`the disks of this host are busy (${io.avg60} % of the last minute): dropping a database can then take minutes`);
     say(`revision ${head}${dirty ? ' (MODIFIED tree)' : ''}; ${selected.length} of ${manifest.profiles.length} profiles; base ${provenance}; reports in ${out}`);
+    const left = () => (options.budget as number) - (Date.now() - began) / 60_000;
+    const todo = selected.filter((p) => !(options.resume && resumable(ctx, p)));
+    say(`about ${todo.reduce((n, p) => n + p.expectedMinutes, 0)} minutes on a quiet host; an outer limit must leave clearly more, or give it as --budget`);
+    const short = options.budget === undefined ? null : budgetProblem(todo, left());
+    if (short) refuse(`--budget is too small: ${short}`);
     const records: Record<string, Record_> = {};
     const resumed: string[] = [];
     for (const profile of selected) {
       const kept = options.resume ? resumable(ctx, profile) : null;
       if (kept) { records[profile.id] = kept; resumed.push(profile.id); say(`${profile.id}: kept, verified ${kept.endedAt}`); continue; }
       if (interrupted) break;
+      const late = options.budget === undefined ? null : budgetProblem([profile], left());
+      if (late) { say(`NOT STARTED ${profile.id}: ${late}. Use --resume to complete the run`); continue; }
       say(`${now()} ${profile.id}: ${profileFiles(manifest, profile.id).length} file(s) on ${profile.data} data`);
-      const r = await runProfile(ctx, profile);
+      const r = await runProfile(ctx, options.budget === undefined ? profile : { ...profile, timeoutMinutes: Math.min(profile.timeoutMinutes, left()) });
       records[profile.id] = r;
       say(`${now()} ${profile.id}: ${r.outcome.toUpperCase()}${r.verdict ? ` ${r.verdict.passed} passed, ${r.verdict.failed} failed, ${r.verdict.skipped} skipped` : ''}${r.reason ? ` (${r.reason})` : ''}`);
     }
-    try { return summarise(ctx, records, resumed, provenance); } catch (error) {
+    try { const exit = summarise(ctx, records, resumed, provenance); ended = { exit, headline: readJson<{ headline?: string }>(join(out, 'summary.json'), {}).headline }; return exit; } catch (error) {
       const failed = Object.values(records).filter((r) => r.outcome !== 'verified').map((r) => r.profile);
       console.error(`${me}: SUMMARY FAILED, not a test: ${(error as Error).message}. ${failed.length ? `Profiles not verified: ${failed.join(', ')}` : 'Every profile that ran was verified'}; reports in ${out}`);
-      return failed.length || interrupted ? EXIT.failed : EXIT.summary;
+      const exit = failed.length || interrupted ? EXIT.failed : EXIT.summary;
+      ended = { exit, headline: 'the summary could not be made' };
+      return exit;
     }
-  } finally { unlock(); }
+  } catch (error) {
+    if (error instanceof Refusal) ended = { exit: EXIT.refused, headline: `REFUSED: ${error.message.split('\n')[0]}` };
+    throw error;
+  } finally { note({ state: 'ended', ...ended }); unlock(); }
+}
+
+/** `--status`: read-only, also while the run goes on. */
+function status(options: Options): number {
+  const out = options.out ?? (process.env.AFLDB_V2_PG_ROOT ? join(process.env.AFLDB_V2_PG_ROOT, 'integration', options.label) : refuse('--status needs --out, or AFLDB_V2_PG_ROOT and --label'));
+  const run = readJson<RunState | null>(join(out, 'state.json'), null);
+  const { exit: judged, line } = judgeRunState(run, startTicks);
+  console.log(line);
+  const other = run && run.head !== git('rev-parse', 'HEAD');
+  if (run) console.log(`  revision ${run.head}${other ? ', NOT the revision checked out here' : ''}; started ${run.startedAt}. A later run that was refused before it began is not recorded`);
+  const exit = judged === EXIT.full && other ? EXIT.partial : judged;
+  if (run?.state === 'running' && run.profile && run.attempt) for (const n of progressNotes(join(out, run.profile, run.attempt, 'progress.jsonl'))) console.log(`  ${n}`);
+  return exit;
 }
 
 function printOptional(manifest: SuiteManifest): void {
@@ -489,9 +562,11 @@ function summarise(ctx: Context, records: Record<string, Record_>, resumed: stri
   console.log('');
   for (const p of manifest.profiles) {
     const r = records[p.id];
-    if (!r) { console.log(`NOT RUN  ${p.id}: not selected${interrupted ? ' or interrupted' : ''}`); continue; }
+    if (!r) { console.log(`NOT RUN  ${p.id}: not selected${interrupted ? ', or interrupted' : ctx.options.budget ? ', or no time left in --budget' : ''}`); continue; }
     const v = r.verdict;
     console.log(`${r.outcome.toUpperCase().padEnd(8)} ${p.id}: ${v ? `${v.files.length} files, ${v.passed} passed, ${v.failed} failed, ${v.skipped} skipped` : 'no report'}; exit ${r.exit ?? 'none'}${resumed.includes(p.id) ? `; from ${r.endedAt}` : ''}${r.reason ? `; ${r.reason}` : ''}`);
+    if (r.outcome !== 'verified') for (const x of progressNotes(r.progress)) console.log(`  SEEN ${x}`);
+    for (const x of r.leftProcesses ?? []) console.log(`  LEFT ${x} (stopped)`);
     for (const x of v?.problems ?? []) console.log(`  FAIL ${x}`);
     for (const x of v?.skips ?? []) console.log(`  SKIP ${x.title} -- ${x.reason}`);
     for (const x of v?.notes ?? []) console.log(`  NOTE ${x}`);

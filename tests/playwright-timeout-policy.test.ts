@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -27,7 +27,9 @@ import {
 } from '../tools/dev/run-e2e-designs';
 import { parseDesign, witnessDesign, type SiteDesign } from './e2e/support/design';
 import { betaClaimFromEnvFile } from './e2e/support/global-setup';
+import KeepFailedEvidence from './e2e/support/stall-evidence';
 import { skipProblems } from './no-silent-skip-reporter';
+import { busyProcesses, pressure, processes, startTicks } from '../tools/dev/host-pressure.mjs';
 import {
   devSmokeLane,
   laneGrepInvert,
@@ -414,6 +416,49 @@ describe('the four-design E2E run (npm run test:e2e:designs)', () => {
     for (const config of ['admin-nav', 'nl-stress', 'telemetry-clear']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: 'any' }]");
     for (const config of ['a11y', 'admin-components']) expect(readFileSync(`playwright.${config}.config.ts`, 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts']");
     expect(readFileSync('tests/e2e/support/config.ts', 'utf8')).toContain("['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }]");
+  });
+
+  it('a failed browser run keeps its evidence out of the folder that Playwright empties, a passed one does not (AFLDB-ISSUE-451)', () => {
+    const top = mkdtempSync(join(tmpdir(), 'afldb-evidence-'));
+    try {
+      const out = join(top, 'e2e');
+      mkdirSync(join(out, 'one'), { recursive: true });
+      writeFileSync(join(out, 'one', 'trace.zip'), 'x');
+      const keep = new KeepFailedEvidence({ now: () => new Date('2026-12-30T01:02:03.004Z') });
+      keep.onBegin({ projects: [{ outputDir: out }] } as unknown as Parameters<typeof keep.onBegin>[0]);
+      keep.onEnd({ status: 'passed' } as Parameters<typeof keep.onEnd>[0]);
+      expect(readdirSync(top)).toEqual(['e2e']);
+      keep.onEnd({ status: 'failed' } as Parameters<typeof keep.onEnd>[0]);
+      expect(readFileSync(join(top, 'e2e-failed', '2026-12-30T01-02-03-004Z', 'one', 'trace.zip'), 'utf8')).toBe('x');
+      for (let day = 1; day <= 6; day += 1) {
+        const later = new KeepFailedEvidence({ now: () => new Date(Date.UTC(2027, 0, day)) });
+        later.onBegin({ projects: [{ outputDir: out }] } as unknown as Parameters<typeof keep.onBegin>[0]);
+        later.onEnd({ status: 'failed' } as Parameters<typeof keep.onEnd>[0]);
+      }
+      expect(readdirSync(join(top, 'e2e-failed')).map((n) => n.slice(0, 10))).toEqual(['2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06']);
+    } finally { rmSync(top, { recursive: true, force: true }); }
+    expect(readFileSync('tests/e2e/support/config.ts', 'utf8')).toContain("lane === 'seeded' ? [['./tests/e2e/support/stall-evidence.ts']");
+  });
+
+  it('finds left-over and busy processes from /proc, with odd names, and names only the program of a busy one', () => {
+    const stat = (pid: number, name: string, ppid: number, group: number, cpu: number, start: number) => `${pid} (${name}) S ${ppid} ${group} 1 0 -1 0 0 0 0 0 ${cpu} 0 0 0 20 0 1 0 ${start} 0`;
+    const files: Record<string, string> = {
+      '/proc/uptime': '1000.00 0', '/proc/pressure/io': 'some avg10=61.50 avg60=70.00 avg300=1 total=1\nfull avg10=1 avg60=1 avg300=1 total=1',
+      '/proc/10/stat': stat(10, 'node', 1, 10, 100, 90000), '/proc/10/cmdline': 'node\0run',
+      '/proc/11/stat': stat(11, 'headless) (shell', 10, 10, 200, 90000), '/proc/11/cmdline': '/x/headless_shell\0--type=renderer',
+      '/proc/12/stat': stat(12, 'chrome', 1, 12, 80000, 10000), '/proc/12/cmdline': '/x/chrome\0--token=private',
+      '/proc/13/stat': stat(13, 'chrome', 10, 10, 0, 90000), '/proc/13/cmdline': '',
+    };
+    const read = (p: string) => files[p] ?? null;
+    const find = (pattern: RegExp, where?: Parameters<typeof processes>[1]) => processes(pattern, where, read, () => ['10', '11', '12', '13', 'self']);
+    expect(find(/chrom|headless_shell/, { under: 10 }).map((p) => [p.pid, p.cpuSeconds, p.ageSeconds])).toEqual([[11, 2, 100]]);
+    expect(find(/chrom|headless_shell/, { notUnder: 10 }).map((p) => p.pid)).toEqual([12]);
+    expect(find(/./, { inGroup: 10 }).map((p) => p.pid)).toEqual([10, 11]);
+    expect(busyProcesses({}, find)).toEqual([{ pid: 12, name: 'chrome', ageSeconds: 900, cpuSeconds: 800 }]);
+    expect(pressure('io', read)).toEqual({ avg10: 61.5, avg60: 70 });
+    expect(pressure('io', () => null)).toBeNull();
+    expect(startTicks(12, read)).toBe('10000');
+    expect(startTicks(99, read)).toBeNull();
   });
 
   it('refuses unknown arguments and designs', () => {

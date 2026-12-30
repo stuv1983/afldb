@@ -26,6 +26,8 @@ const SOURCE_DATA: Record<ProfileSource, DataClass> = {
 
 export type SuiteProfile = {
   id: string; data: DataClass; source: ProfileSource; mode: 'per-file' | 'shared'; timeoutMinutes: number; summary: string;
+  /** The measured time on a quiet host, for the estimate and for --budget. */
+  expectedMinutes: number;
   /** A tools/dev/dedicated-suite-core.ts profile whose names, preparation and required cases also apply. */
   contract?: string;
 };
@@ -83,6 +85,7 @@ export function manifestProblems(manifest: SuiteManifest, integrationFilesOnDisk
     if (!SOURCES.includes(p.source) || SOURCE_DATA[p.source] !== p.data) problems.push(`profile '${p.id}': source '${p.source}' does not give data '${p.data}'`);
     if (p.mode !== 'per-file' && p.mode !== 'shared') problems.push(`profile '${p.id}': unknown mode '${p.mode}'`);
     if (!(p.timeoutMinutes > 0)) problems.push(`profile '${p.id}': timeoutMinutes must be positive`);
+    if (!(p.expectedMinutes > 0) || p.expectedMinutes > p.timeoutMinutes) problems.push(`profile '${p.id}': expectedMinutes must be positive and at most timeoutMinutes`);
     if (p.contract !== undefined && !DEDICATED_PROFILES[p.contract]) problems.push(`profile '${p.id}': unknown contract '${p.contract}'`);
     if (!Object.values(manifest.files).some((f) => Object.hasOwn(f.minPassed ?? {}, p.id))) problems.push(`profile '${p.id}' has no files`);
   }
@@ -240,6 +243,26 @@ export function classifyDatabase(counts: SeedCounts, signal: TierPSignal | null)
   }
   const { clubs, organizations, afltables_source: source, players, matches, draft_picks: picks, award_winners: winners } = counts;
   return clubs > 0 && organizations > 0 && source > 0 && players + matches + picks + winners === 0 ? 'reference-only' : 'partial';
+}
+
+/**
+ * What a run's state file proves. A runner that was killed cannot write its own end, so 'running' with its process gone is a failure, never a pass:
+ * a wrapper that lost the exit code (30 December 2026) reads the truth here.
+ */
+export type RunState = { state: 'running' | 'ended'; pid: number; startTicks: string | null; child?: { pid: number; startTicks: string | null }; startedAt: string; updatedAt: string; head: string; exit: number | null; headline?: string; profile?: string; attempt?: string };
+export function judgeRunState(run: RunState | null, ticksNow: (pid: number) => string | null): { exit: number; line: string } {
+  if (!run) return { exit: EXIT.refused, line: 'no run was recorded here' };
+  if (run.state === 'ended') return { exit: run.exit ?? EXIT.failed, line: `ENDED ${run.updatedAt}: ${run.headline ?? 'no headline'} (exit ${run.exit ?? 'missing'})` };
+  const alive = run.startTicks !== null && ticksNow(run.pid) === run.startTicks;
+  const where = run.profile ? ` in ${run.profile}, ${run.attempt}` : '';
+  return alive ? { exit: EXIT.partial, line: `RUNNING since ${run.startedAt}${where} (pid ${run.pid}); no result yet` }
+    : { exit: EXIT.failed, line: `DIED${where}: the runner (pid ${run.pid}, started ${run.startedAt}) is gone and recorded no end. No result; verified profiles are kept, use --resume` };
+}
+
+/** Refuses a budget that cannot hold the work: an outer limit that is too short ends a run after hours without a result. */
+export function budgetProblem(profiles: readonly SuiteProfile[], budgetMinutes: number): string | null {
+  const need = profiles.reduce((n, p) => n + p.expectedMinutes, 0);
+  return budgetMinutes >= need ? null : `${budgetMinutes} minutes are left and ${profiles.map((p) => p.id).join(', ')} need about ${need} on a quiet host`;
 }
 
 export type Outcome = 'verified' | 'failed' | 'refused' | 'not-run';
