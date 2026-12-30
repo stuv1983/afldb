@@ -1,6 +1,6 @@
 # When the writer guard lasts longer than the sitting (D-R5, review finding A11)
 
-ISSUE-351, C8 r7, 30 December 2026. **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
+ISSUE-351, C8 r8, 30 December 2026. What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
 
 ## The rule in short
 
@@ -17,12 +17,12 @@ ISSUE-351, C8 r7, 30 December 2026. **A proposal. Neither the guard nor anything
 | Public pages, search, sign-in, telemetry | work (roles `afldb_app`, `afldb_auth`) |
 | Backups, the off-host copy, row N | work (`afldb_backup`). A dump does not carry the guard |
 | Migrations | work (`afldb_owner`) |
-| Nightly AFL Tables and AFL API imports, the Brownlow settle | **refused at the login**; nothing is half written |
+| Nightly AFL API import, the Brownlow settle (AFL Tables is retired: its unit ends without doing anything) | **refused at the login**; nothing is half written |
 | E-mail intake | files are still received and stored. **Promotion is refused.** Files of match results and of player statistics get a validation error ("authority … could not be read") and must be validated again afterwards |
 | Admin edits of statistics, matches, draft, awards, links and similar | **refused**; the page shows an error and saves nothing |
 | GAP-029 stages, from any checkout | refused at the login, if they use the connection of `afldb_import` |
 
-**Backlog, not loss.** Each AFL API and AFL Tables run reads the whole season from its source, so one good run after the clear brings the data up to date. What is really lost is what only the source shows at
+**Backlog, not loss.** Each AFL API run reads the whole season from its source, so one good run after the clear brings the data up to date. What is really lost is what only the source shows at
 one moment (a value that is later overwritten there) and the time of the editors. Outside the season that is close to nothing; in the season a missed match night is visible on the site the next day.
 
 ## The eight cases
@@ -75,6 +75,15 @@ Not with what exists. The jobs, the editors and the GAP-029 tools share one role
 | `SUSPENDED`, 119 with the new release serving, and the evidence can no longer be made (a restart after acceptance, files older than four hours) | acceptance was true once, but not for this start | with an access hold again (rows 1 and 7r), rows 10 to 15 once more, then the normal clear. Without that: the emergency lift below, whose risk is smaller here, because application and ledger agree. It leaves its own comment on the role: `G state` ends with exit 4 and no clear takes it. Closed by `G set 119` and a normal clear when there is evidence again, or by the owner's recorded `COMMENT ON ROLE afldb_import IS NULL;` as the database administrator |
 | `INCONSISTENT` seen by the script of a **later candidate** | its script knows only its own release in the marker | the later packet must name `release=3439bb3f3c5e` as a marker it takes over, and test it. **To be built with that packet.** Until then this packet's script stays staged: it reads the role, but **it cannot clear once a later candidate serves**, because it does not know that release |
 
+## The label tool
+
+`apply-gap029-match-events-production.ts` of `3439bb3f` proves the identity of its reading connection only. Its writing connection may belong to any role that can update `matches`; with `afldb_owner` it writes although the guard is set.
+The correction exists on a local branch and **cannot protect this candidate**, which is frozen. Proposed control for this release (owner's decision):
+
+1. Nobody runs this tool, in any form, from `G set` until the normal clear. That is D-R5 as before; here it is the only protection.
+2. After the clear it is not run with this candidate either. `prod-stage.sh` has no stage for it, so every run would be started by hand with a typed connection, and that is the gap.
+3. No recorded reason exists to run it: its 64 labels were applied and verified in November. A new reason waits for the release that contains the correction.
+
 ## Emergency lift (NOT APPROVED; a separate, written owner decision for each use)
 
 Only in case C, E or H, or in the fourth state of the table above, when jobs or edits must run before the next sitting. Before it: `G state` read within the last ten minutes, and nobody is running or preparing a GAP-029 stage.
@@ -120,7 +129,7 @@ An estimate from the durations measured on DEV and the fixed waits in the rows; 
 | raw head, P6 (alone 31), S9, browser, journal (11 to 15) | about 40 to 45 |
 | **guard set to cleared** | **about 75 to 100** |
 
-**The window.** The nightly times of the shipped timers are 02:20 (backup), 04:30 (AFL Tables), 05:00 (AFL API) with up to 15 minutes more, Wednesday 03:30 (backup check), and every five minutes the
+**The window.** The nightly times of the shipped timers are 02:20 (backup), 04:30 (AFL Tables, retired), 05:00 (AFL API) with up to 15 minutes more, Wednesday 03:30 (backup check), and every five minutes the
 Brownlow settle and the e-mail intake. So:
 * set the guard between **09:30 and 13:00 local time**, on Tuesday to Thursday, not on a match day and not in the week of the Brownlow count;
 * that leaves the whole afternoon to finish or to decide, before the first nightly job;

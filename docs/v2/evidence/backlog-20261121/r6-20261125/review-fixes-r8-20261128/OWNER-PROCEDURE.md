@@ -117,7 +117,7 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=06fcb8f0a419e18ed3d903a4e0c32a64cb906439
+REV=d9849d293157d6db039a06fd9512b5c4d59041df
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
 P_VERIFY=77e5aa12e242f22b8dd6a02856656e0ba473f0c5fe13f61dcdaa9de440d39d3e
 P_BUNDLE=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
@@ -468,7 +468,7 @@ Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `06fcb8f0a419e18ed3d903a4e0c32a64cb906439` (`REV`) | the revision whose bytes are installed (C8 r5, 30 Dec; the installed bundle is byte-identical at `c911a53e`; before it qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
+| `d9849d293157d6db039a06fd9512b5c4d59041df` (`REV`) | the revision whose bytes are installed (C8 r5 of 30 Dec, as published with C8 r8; the installed bundle is byte-identical at `c911a53e`; before it qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
 | `77e5aa12e242f22b8dd6a02856656e0ba473f0c5fe13f61dcdaa9de440d39d3e` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (30 Dec, C8 r5: `--local-copy` and `outcome=`; 4 Dec: the release `g0` accepts 2026-12-02 and 2026-12-03, `candidate-g0` any real date in 2026–2030; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (4 Dec: the G0 core accepts any real date that is today in Melbourne) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
