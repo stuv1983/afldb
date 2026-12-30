@@ -121,6 +121,17 @@ g clear accepted "$K" "$NEW" $INVO "$(ev)"; t "another invocation given: refused
 status_pass "$NEW" $INVO; g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "the host's last status pass is another invocation's: refused" is 1 "does not end with a status pass"; status_pass "$NEW" $INVN
 su_w -c "ALTER ROLE afldb_import CONNECTION LIMIT 3"; g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "the role's other attributes were changed meanwhile: refused" is 1 "INCONSISTENT"; su_w -c "ALTER ROLE afldb_import CONNECTION LIMIT -1"
 su_w -c "UPDATE afldb_meta.schema_migrations SET name = '$FM.x' WHERE name = '$FM'" > /dev/null; g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "a renamed migration at 119: refused" is 1 "'accepted' needs ledger 119"; su_w -c "UPDATE afldb_meta.schema_migrations SET name = '$FM' WHERE name = '$FM.x'" > /dev/null
+A="clear accepted $K $NEW $INVN"
+echo '{"PRIORITY":"3"}' > "$F/unit/journal.err"; g $A "$(ev)"; t "an error in the journal since the start, although the transcripts pass: refused" is 1 "NOT SHOWN row 15: 1 journal entries" "a check that passed earlier has failed since"; host_ok
+: > "$F/unit/journal.denied"; g $A "$(ev)"; t "the journal cannot be read: refused, never taken as empty" is 1 "NOT SHOWN row 15: the journal of the service cannot be read"; host_ok
+: > "$F/unit/journal.ctl"; g $A "$(ev)"; t "the control read of the journal is empty: refused" is 1 "cannot be read"; host_ok
+printf '{"status":"degraded","database":"down"}\n503' > "$F/unit/health"; g $A "$(ev)"; t "health fails now, after an earlier pass: refused" is 1 "NOT SHOWN row 12"; host_ok
+echo SomeOtherBuild > "$F/unit/build"; g $A "$(ev)"; t "the service answers with another build: refused" is 1 "NOT SHOWN row 13"; host_ok
+cp "$F/releases/events.log" "$RUN/ev.keep"; echo '{"op":"rollback-start","id":"x"}' >> "$F/releases/events.log"; g $A "$(ev)"; t "a rollback was started after the last status pass: refused" is 1 "NOT SHOWN row 10"
+seq 9000 | sed 's/.*/{"op":"build-start","id":"filler-entry-that-makes-the-log-long","n":&}/' >> "$F/releases/events.log"; g $A "$(ev)"; t "  ... also when half a megabyte of log follows it" is 1 "NOT SHOWN row 10"; cp "$RUN/ev.keep" "$F/releases/events.log"
+cp "$F/unit/ActiveEnterTimestamp" "$RUN/ts.keep"; : > "$F/unit/ActiveEnterTimestamp"; g $A "$(ev)"; t "the start time of the service is empty: refused, not taken as midnight" is 1 "the start time of the service is unreadable"; cp "$RUN/ts.keep" "$F/unit/ActiveEnterTimestamp"
+echo "/nonexistent/env (ignore_errors=no)" > "$F/unit/EnvironmentFiles"; g $A "$(ev)"; t "the service's environment file cannot be read: refused" is 1 "the port of the service cannot be read"; host_ok
+echo 1 > "$F/unit/NRestarts"; g $A "$(ev)"; t "an automatic restart since the acceptance: refused" is 1 "running no"; echo 0 > "$F/unit/NRestarts"
 t "  ... the guard stayed through all of these" role "$ON"
 hook 'eval "$(declare -f wg_write | sed "1s/wg_write/wg_write0/")"; wg_write() { wg_psql <<< "UPDATE afldb_meta.schema_migrations SET name = '"'$FM.x' WHERE name = '$FM'"'"; wg_write0 "$@"; }' clear accepted "$K" "$NEW" $INVN "$(ev)"
 t "the ledger changes between the look and the clear: the transaction refuses" is 1 "wg: the ledger changed" "still set"; t "  ... guard kept" role "$ON"; su_w -c "UPDATE afldb_meta.schema_migrations SET name = '$FM' WHERE name = '$FM.x'" > /dev/null
@@ -129,7 +140,7 @@ DD=dddddddddddddddddddddddddddddddd; link "$OLD"; unit "$OLD" $DD; status_pass "
 g state; t "rolled back to 7d92042f at 119: clear NOT PERMITTED" is 0 "NOT PERMITTED: the database is at 119"
 g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "  ... clear accepted refused after the rollback" is 1 "The guard stays (RECOVERY-DR5.md)"; g clear aborted "$K"; t "  ... clear aborted refused after the rollback" is 1 "The guard stays (RECOVERY-DR5.md)"
 g clear accepted "$K" "$OLD" $DD "$(ev "$OLD" $DD)"; t "  ... not even with evidence for 7d92042f" is 1 "The guard stays"; t "  ... guard kept" role "$ON"
-serve_new; status_pass "$NEW" $INVN; g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "rolled forward and accepted: RESULT CLEARED" is 0 "WG RESULT CLEARED (accepted) ledger=119"; t "  ... role open, no marker" role "$OFF"
+serve_new; status_pass "$NEW" $INVN; g clear accepted "$K" "$NEW" $INVN "$(ev)"; t "rolled forward and accepted: RESULT CLEARED" is 0 "WG RESULT CLEARED (accepted) ledger=119" "host: row 13" "owner's statement, which the host cannot check: row 11"; t "  ... role open, no marker" role "$OFF"
 wr open; t "  ... the writer works again" is 0 "WRITER OPEN"
 g set 119; t "set 119 with CAND serving (before a rollback after a clear): complete" is 0 "WG RESULT SET ledger=119"; unguard
 link "$OLD"; echo failed > "$F/unit/ActiveState"; g state; t "119, 7d92042f, guard absent: DANGER, exit 4" is 4 "WG DANGER"; g set 119; t "  ... set 119 works while the service is down" is 0 "RECORD the service is not shown" "WG RESULT SET ledger=119"
@@ -139,12 +150,25 @@ g state; t "main state" is 0 "== R1 WRITER GUARD state" "WG STATE SUSPENDED"; g 
 unset WGT_MAIN; clean; export WGT_MAIN=1; g set 118 $HOLD; t "main set 118" is 0 "WG RESULT SET"; g clear aborted "$(tok)"; t "main clear aborted" is 0 "WG RESULT CLEARED"; unset WGT_MAIN; OUT=$(mig); g set 119; t "back at 119 with the guard" role "$ON"
 echo "-- 7. the evidence step"
 SIT=$RUN/sit; mkdir -p "$SIT/s9-promote"; B=${NEW#*-}
-mkev() { printf 'x %s\ninvocation = %s\nP5 RESULT ACCEPT PASS (1-5)\n' "$NEW" $INVN > "$SIT/acc-p5.txt"; echo 'RAWHEAD RESULT check PASS' > "$SIT/acc-rawhead.txt"; printf '== R1 P6 release %s invocation %s\nP6 RESULT OBSERVATION PASS (4 ticks)\n' "$NEW" $INVN > "$SIT/acc-p6.txt"
-  printf '== R1 S9 x serving %s evidence y\nS9 RESULT PASS\n' "$B" > "$SIT/s9-promote/s9.txt"; printf 'BROWSER CONFIG origin=https://beta.afldb.com mode=live out=x\nVERDICT PASS 12/12 (screenshots in x)\n' > "$SIT/acc-browser.txt"; echo 'JOURNAL PASS rc=0 entries=0' > "$SIT/acc-journal.txt"; }
+mkev() { local z; z=$(date -u -d '32 minutes ago' +%FT%TZ); printf '== R1 P5 %s\nx %s\ninvocation = %s\nP5 RESULT ACCEPT PASS (1-5)\n' "$z" "$NEW" $INVN > "$SIT/acc-p5.txt"
+  printf '== R1 rawhead check %s unaccepted=none\nRAWHEAD SERVING-BEFORE release=%s invocation=%s\nRAWHEAD RESULT check PASS\nRAWHEAD SERVING-AFTER release=%s invocation=%s\n' "$z" "$NEW" $INVN "$NEW" $INVN > "$SIT/acc-rawhead.txt"
+  { echo "== R1 P6 $z release $NEW invocation $INVN since x"; for i in 0 1 2 3; do echo "tick $i $(date -u -d "$((31 - 10 * i)) minutes ago" +%FT%TZ) ActiveState=active NRestarts=0 InvocationID=$INVN MemoryCurrent=1 cwd=x"; done; echo 'P6 RESULT OBSERVATION PASS (4 ticks)'; } > "$SIT/acc-p6.txt"
+  printf '== R1 S9 %s base x (live) serving %s evidence y\nS9 RESULT PASS\n' "$z" "$B" > "$SIT/s9-promote/s9.txt"; printf 'BROWSER CONFIG origin=https://beta.afldb.com mode=live out=x\nVERDICT PASS 12/12 (screenshots in x)\n' > "$SIT/acc-browser.txt"; echo 'JOURNAL PASS rc=0 entries=0' > "$SIT/acc-journal.txt"; }
 mkev; g evidence "$SIT" "$NEW" $INVN; E=$(sed -n 's/^WG EVIDENCE //p' <<< "$OUT"); t "six passing transcripts: evidence printed" is 0 "WG EVIDENCE wgev1:$NEW:$INVN:"
 serve_new; status_pass "$NEW" $INVN; g clear accepted "$(tok)" "$NEW" $INVN "$E"; t "  ... and clear accepts exactly that evidence" is 0 "WG RESULT CLEARED (accepted)"
 for f in acc-p5 acc-rawhead acc-p6 s9-promote/s9 acc-browser acc-journal; do mkev; safe_rm "${SIT:?}/${f:?}.txt"; g evidence "$SIT" "$NEW" $INVN; t "evidence without $f.txt: refused" is 1 "is missing"; done
 mkev; echo "P5 RESULT FAIL: ROLLBACK TRIGGER" >> "$SIT/acc-p5.txt"; g evidence "$SIT" "$NEW" $INVN; t "a failure after the pass line: refused" is 1 "not a pass"
+mkev; sed -i '1i P6 RESULT 2 tick(s) not OK' "$SIT/acc-p6.txt"; g evidence "$SIT" "$NEW" $INVN; t "a failure BEFORE the pass line, in one file: refused, contradictory" is 1 "contradicts itself"
+for x in 's/^tick 3/tick 0/|tick 0 twice and no tick 3' 's/^tick 1 \(.*\)NRestarts=0/tick 1 \1NRestarts=1/|a tick after a restart' 's/^\(tick 3 \)[^ ]*/\1'"$(date -u -d '25 minutes ago' +%FT%TZ)"'/|ticks that do not span half an hour' 's/^tick 2 \(.*\)ActiveState=active/tick 2 \1ActiveState=failed/|a tick that was not active'; do
+  mkev; sed -i "${x%%|*}" "$SIT/acc-p6.txt"; g evidence "$SIT" "$NEW" $INVN; t "${x#*|}: refused" is 1 "four good ticks"; done
+mkev; sed -i '/^tick 3/d' "$SIT/acc-p6.txt"; g evidence "$SIT" "$NEW" $INVN; t "only three ticks, although the result line passes (incomplete): refused" is 1 "four good ticks"
+mkev; sed -i "s/^tick 2 \(.*\)$INVN/tick 2 \1$INVO/" "$SIT/acc-p6.txt"; g evidence "$SIT" "$NEW" $INVN; t "one tick from another start of the service: refused" is 1 "four good ticks"
+mkev; sed -i "s/SERVING-AFTER release=$NEW/SERVING-AFTER release=3439bb3f3c5e-Another/" "$SIT/acc-rawhead.txt"; g evidence "$SIT" "$NEW" $INVN; t "the raw-head check ended on another build: refused" is 1 "does not name RAWHEAD SERVING-AFTER"
+mkev; sed -i "s/SERVING-BEFORE release=$NEW invocation=$INVN/SERVING-BEFORE release=$NEW invocation=$INVO/" "$SIT/acc-rawhead.txt"; g evidence "$SIT" "$NEW" $INVN; t "the raw-head check began before a restart: refused" is 1 "does not name RAWHEAD SERVING-BEFORE"
+mkev; sed -i "s/serving $B /serving Another /" "$SIT/s9-promote/s9.txt"; g evidence "$SIT" "$NEW" $INVN; t "the public checks of another build: refused" is 1 "does not name serving"
+mkev; sed -i "s/^== R1 P6 [^ ]*/== R1 P6 $(date -u -d '5 hours ago' +%FT%TZ)/" "$SIT/acc-p6.txt"; g evidence "$SIT" "$NEW" $INVN; t "an old run in a file copied just now: refused by the time the run printed" is 1 "started more than 4 hours ago"
+mkev; sed -i "s/^== R1 S9 [^ ]*/== R1 S9 $(date -u -d '40 minutes ago' +%FT%TZ)/" "$SIT/s9-promote/s9.txt"; g evidence "$SIT" "$NEW" $INVN; t "public checks from before the last acceptance run, copied just now: refused" is 1 "started before the last acceptance run"
+mkev; sed -i '/^== R1 P5/d' "$SIT/acc-p5.txt"; g evidence "$SIT" "$NEW" $INVN; t "a transcript without its own start line: refused" is 1 "does not show one start time"
 mkev; sed -i 's#12/12#11/12#' "$SIT/acc-browser.txt"; g evidence "$SIT" "$NEW" $INVN; t "browser 11 of 12: refused" is 1 "not a pass"
 mkev; echo "JOURNAL FAIL rc=0 entries=3" > "$SIT/acc-journal.txt"; g evidence "$SIT" "$NEW" $INVN; t "journal with entries: refused" is 1 "not a pass"
 mkev; touch -d '10 minutes ago' "$SIT/acc-browser.txt"; g evidence "$SIT" "$NEW" $INVN; t "a transcript saved before the last run of row 10 (perhaps before a restart): refused" is 1 "older than acc-p5.txt"

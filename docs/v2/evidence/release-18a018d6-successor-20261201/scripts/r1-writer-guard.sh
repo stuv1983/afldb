@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-writer-guard.sh (C8 r7, 30 Dec 2026; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
+# r1-writer-guard.sh (C8 r7, C8 r8: clear reads the host itself; 30 Dec 2026; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
 # The writer guard (D-R5): while the database and the serving release may be at different migrations, the database role afldb_import cannot log in. Every GAP-029
 # production stage writes with that role, from whatever checkout, revision or shell it is started. So do the nightly imports, the promotion of e-mail submissions and
 # most admin edits: they are refused too while the guard is set. Public pages, sign-in, telemetry and backups use other roles.
@@ -8,14 +8,16 @@
 #   set 119             root; suspend (again) at ledger 119: before a rollback after a clear, or in a later sitting that starts at 119
 #   state               root; READ-ONLY; what the role, the ledger and the serving release are, whether the release may go on, whether a clear is permitted
 #   clear aborted <TOKEN>                              root; nothing was migrated: ledger 118 and 7d92042f serving
-#   clear accepted <TOKEN> <NEW_ID> <INV> <EVIDENCE>   root; ledger 119, CAND serving and accepted (rows 10 to 15)
+#   clear accepted <TOKEN> <NEW_ID> <INV> <EVIDENCE>   root; ledger 119, CAND serving and accepted (rows 10 to 15). The host reads for itself: the start of the service,
+#                      its status pass and that nothing was activated after it, its journal since that start, its health and which build it serves. It cannot know the
+#                      raw-head check, the ticks, the public checks and the browser: those are the owner's statement, through <EVIDENCE>
 #   evidence <SIT> <NEW_ID> <INV>                      workstation; reads the saved transcripts of rows 10 to 15 and prints <EVIDENCE>
 #
 # What it writes: one transaction that sets the role NOLOGIN and stores a marker as the role's comment (release, token, time, digest of the role's other attributes);
 # clear is one transaction that sets LOGIN and removes that marker. So an interrupted run leaves either the whole change or none of it, and `state` tells which. Both
 # survive a lost session and a reboot. Nothing here ends a database session, changes another role, or lifts the guard after a time.
 # It does NOT stop: a superuser, or somebody who starts a tool with the connection of afldb_owner. (Eight of the nine GAP-029 tools refuse any role but afldb_import;
-# apply-gap029-match-events-production.ts does not check it.)
+# apply-gap029-match-events-production.ts of this candidate does not check it, so nobody runs it while the guard is set: RECOVERY-DR5.md, "The label tool".)
 # There is no mode that lifts the guard while the release and the ledger differ: see RECOVERY-DR5.md, "Emergency lift".
 # Last line: WG RESULT ... (exit 0) | WG STOP ... (1: this run changed nothing) | WG HELD ... (3: suspended, but the release may not go on)
 #            | WG UNKNOWN ... (4: also `state` when the role is inconsistent, lifted by hand, or open while the releases differ; run state; until it answers, treat the role as suspended and the release as stopped)
@@ -66,11 +68,13 @@ WG_ROLE=afldb_import; WG_REL=3439bb3f3c5e; WG_OLD=7d92042fd110-XWruOm_9nLCSMY8nG
 WG_L118=118_fixtures_unconfirmed_participants.sql; WG_N118=e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
 WG_L119=119_draftguru_gate_app_read.sql; WG_N119=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
 WG_S119=506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
-WG_ROOT=/home/arm/afldb-releases; WG_UNIT=afldb; WG_PROC=/proc; WG_DIR=/root/afldb-r1-guard; WG_EVMAX=3600; WG_ACTMIN=1800
+WG_ROOT=/home/arm/afldb-releases; WG_UNIT=afldb; WG_PROC=/proc; WG_DIR=/root/afldb-r1-guard; WG_EVMAX=3600; WG_ACTMIN=1800; WG_TICKMIN=1740
 WG_MRE="^afldb\.writer_guard\.v1 release=$WG_REL token=([0-9a-f]{32}) set=(20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z) was=login attrs=([0-9a-f]{64})\$"
 WG_XRE="^afldb\.writer_guard_exception\.v1 release=$WG_REL decision=([A-Za-z0-9_-]{1,64}) at=20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z\$"
 wg_psql() { ( cd / && env -i PATH=/usr/bin:/bin LC_ALL=C PGCONNECT_TIMEOUT=10 runuser -u postgres -- psql -X -q -At -v ON_ERROR_STOP=1 -h /var/run/postgresql -p "$WG_PORT" -d "$WG_DB" "$@" ); }   # SQL on stdin
 wg_sc() { systemctl show "$WG_UNIT" -p "$1" --value; }
+wg_jc() { journalctl -u "$WG_UNIT" --no-pager -o json -q "$@"; }
+wg_http() { ( cd / && env -i PATH=/usr/bin:/bin curl -q -s --noproxy '*' -m 15 -w '\n%{http_code}' "http://127.0.0.1:$1$2" ); }   # loopback only; body, then the code on the last line
 # everything about the role except LOGIN: a change of any of it between set and clear is not this procedure's
 WG_ATTRS="encode(sha256(convert_to(concat_ws('|', r.rolsuper, r.rolinherit, r.rolcreaterole, r.rolcreatedb, r.rolreplication, r.rolbypassrls, r.rolconnlimit, coalesce(r.rolvaliduntil::text, ''),
   coalesce((SELECT string_agg(s.setdatabase || ':' || array_to_string(s.setconfig, ','), ';' ORDER BY s.setdatabase) FROM pg_db_role_setting s WHERE s.setrole = r.oid), ''),
@@ -245,8 +249,27 @@ wg_state() { # read-only
   [ "$W_LOGIN/$W_LEDGER/$S_HEAD" != true/119/118 ] || return 4
   [ -z "$W_BAD" ] || return 4
 }
+wg_host_accept() { # ACTIVE-SINCE BUILD_ID: what the host can see of rows 10, 12, 13 and 15 by itself, now; prints one line for each; 1 = at least one is not shown
+  local since=$1 bid=$2 bad=0 j l p r i
+  l=; p=; r=$(cat "$WG_ROOT/events.log") && l=$(grep -n '"op":"status-pass"' <<< "$r" | tail -n 1 | cut -d: -f1) && [[ $l =~ ^[0-9]+$ ]] && p=$(tail -n "+$l" <<< "$r") || p=   # captured first: with pipefail a grep -q that ends early would turn a match into "nothing follows"
+  if [ -z "$p" ]; then echo "  NOT SHOWN row 10: events.log cannot be read"; bad=1
+  elif grep -qE '"op":"(adopt|promote|rollback|rollback-start)"' <<< "$p"; then echo "  NOT SHOWN row 10: events.log records an activation or a rollback after the last status pass"; bad=1
+  else echo "  host: row 10: the last status pass is this release's in this start, and no activation or rollback follows it"; fi
+  j=$(wg_jc -n 1 2> /dev/null) && [ "$(grep -c '^{' <<< "$j")" = 1 ] && j=$(wg_jc -p err --since "$since" 2> /dev/null) || j=unreadable   # the control read proves that an empty answer means "no entry"
+  if [ "$j" = unreadable ]; then echo "  NOT SHOWN row 15: the journal of the service cannot be read"; bad=1
+  elif [ -n "$j" ]; then echo "  NOT SHOWN row 15: $(grep -c '' <<< "$j") journal entries at priority err or worse since the start of the service"; bad=1
+  else echo "  host: rows 12 and 15: no journal entry at priority err or worse since $since, no automatic restart"; fi
+  l=$(wg_sc EnvironmentFiles | sed -n '1s/ (ignore_errors=.*$//p'); p=0; [ ! -r "$l" ] || { p=$(sed -n 's/^PORT=//p' "$l" | tail -n 1 | tr -d '"\r'); p=${p:-3100}; }; [[ $p =~ ^[0-9]{2,5}$ ]] || p=0
+  [ "$p" != 0 ] || { echo "  NOT SHOWN rows 12 and 13: the port of the service cannot be read from its environment file"; bad=1; }
+  for i in 1 2 3 4; do r=$(wg_http "$p" /api/health) || r=; [ "${r##*$'\n'}" = 200 ] && grep -q '"status":"ok"' <<< "$r" && grep -q '"database":"ok"' <<< "$r" || { echo "  NOT SHOWN row 12: health request $i of 4 on the host did not answer 200 with status and database ok"; bad=1; break; }; done
+  [ $bad = 1 ] || echo "  host: row 12: health is ok now, 4 of 4 requests"
+  r=$(wg_http "$p" "/_next/static/$bid/_buildManifest.js") || r=; j=$(wg_http "$p" "/_next/static/${WG_OLD#*-}/_buildManifest.js") || j=
+  if [ "${r##*$'\n'}/${j##*$'\n'}" = 200/404 ]; then echo "  host: row 13: the service answers with build $bid, and not with the old build"
+  else echo "  NOT SHOWN row 13: the build manifests answer ${r##*$'\n'} for $bid and ${j##*$'\n'} for the old build, not 200 and 404"; bad=1; fi
+  return $bad
+}
 wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
-  local form=${1:-} tok=${2:-} id=${3:-} inv=${4:-} ev=${5:-} want out ts now act set_s mark
+  local form=${1:-} tok=${2:-} id=${3:-} inv=${4:-} ev=${5:-} want out ts now act set_s mark since
   [[ $form =~ ^(aborted|accepted)$ && $tok =~ ^[0-9a-f]{32}$ ]] || { echo "WG STOP usage: clear aborted <TOKEN> | clear accepted <TOKEN> <NEW_ID> <INV> <EVIDENCE>; this run changed nothing"; return 1; }
   wg_lock || return 1
   if [ -e "$AFLDB_LEASE" ] || [ -L "$AFLDB_LEASE" ]; then   # no lease file on this boot = no release row can be running
@@ -267,12 +290,13 @@ wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
     [[ $ev =~ ^wgev1:([A-Za-z0-9_-]+):([0-9a-f]{32}):([0-9]{10}):[0-9a-f]{64}$ ]] || { echo "WG STOP the acceptance evidence is missing or malformed (r1-writer-guard.sh evidence prints it); the guard stays"; return 1; }
     ts=${BASH_REMATCH[3]}; now=$(date +%s)
     [ "${BASH_REMATCH[1]}" = "$S_ID" ] && [ "${BASH_REMATCH[2]}" = "$S_INV" ] || { echo "WG STOP the evidence names another release or restart; the guard stays"; return 1; }
-    act=$(date -d "$(wg_sc ActiveEnterTimestamp)" +%s 2> /dev/null) && set_s=$(date -d "$W_SET" +%s) || { echo "WG STOP the start time of the service is unreadable; the guard stays"; return 1; }
+    since=$(wg_sc ActiveEnterTimestamp); [[ $since =~ ^[A-Z][a-z]{2}\ 20[0-9]{2}-[0-9]{2}-[0-9]{2}\ [0-9:]{8}\ [A-Z0-9+-]+$ ]] && act=$(date -d "$since" +%s 2> /dev/null) && set_s=$(date -d "$W_SET" +%s) || { echo "WG STOP the start time of the service is unreadable; the guard stays"; return 1; }
     [ "$ts" -le $((now + 60)) ] && [ $((now - ts)) -le "$WG_EVMAX" ] && [ "$ts" -gt "$act" ] || { echo "WG STOP the evidence is stale (older than $((WG_EVMAX / 60)) minutes, from before the restart, or from the future): collect it again; the guard stays"; return 1; }
     [ $((now - act)) -ge "$WG_ACTMIN" ] || { echo "WG STOP the service has run for $(( (now - act) / 60 )) minutes; the observation of row 12 alone takes $((WG_ACTMIN / 60)), so it cannot have passed for this start; the guard stays"; return 1; }   # review F-001
     [ -r "$WG_ROOT/events.log" ] && [ "$(grep '"op":"status-pass"' "$WG_ROOT/events.log" | tail -n 1 | grep -cF "\"op\":\"status-pass\",\"id\":\"$S_ID\",\"invocationId\":\"$S_INV\"")" = 1 ] \
       || { echo "WG STOP the host's own record (events.log) does not end with a status pass of $S_ID in this invocation: row 10 did not pass here; the guard stays"; return 1; }
-    echo "  acceptance: evidence $((now - ts)) s old, for the running release and invocation. The host itself knows only the start time and the status pass of row 10; rows 11 to 15 are the owner's statement; guard set $(( (now - set_s) / 60 )) min ago"
+    wg_host_accept "$since" "${S_ID#"$WG_REL-"}" || { echo "WG STOP the host does not show a healthy, accepted release now (NOT SHOWN above), whatever the transcripts say: a check that passed earlier has failed since, or cannot be read; the guard stays; owner"; return 1; }
+    echo "  owner's statement, which the host cannot check: row 11 (raw head), the four ticks of row 12, the public answers of row 13, row 14 (browser). Evidence $((now - ts)) s old, for the running release and invocation; guard set $(( (now - set_s) / 60 )) min ago"
   fi
   mark=$W_COMMENT
   echo "WG CLEARING token=$tok: if this output ends before a WG RESULT, WG STOP or WG UNKNOWN line, run state"
@@ -289,21 +313,36 @@ wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
   wg_facts
   echo "WG RESULT CLEARED ($form) ledger=$want release=$S_ID: $WG_ROLE can log in again, as before the guard. Next: r1-m119-migrate.sh writer open, then the reconciliation checklist (RUNBOOK section 4d)"
 }
+wg_ticks() { # FILE INV: ticks 0, 1, 2 and 3 once each and in order, all of this start, active, no restart, at least WG_TICKMIN seconds from the first to the last
+  local a t i=0 first=0 last=0 n w; a=$(tr -d '\r' < "$1" | grep -E '^tick ') || return 1; ! grep -q 'NOT OK' "$1" || return 1
+  while read -r t n w _; do
+    [ "$t/$n" = "tick/$i" ] || return 1; [ -n "$w" ] && last=$(date -u -d "$w" +%s 2> /dev/null) || return 1
+    [ "$i" != 0 ] || first=$last; i=$((i + 1)); done <<< "$a"
+  [ "$i" = 4 ] && [ $((last - first)) -ge "$WG_TICKMIN" ] && [ "$(grep -F ' ActiveState=active ' <<< "$a" | grep -F ' NRestarts=0 ' | grep -cF " InvocationID=$2 ")" = 4 ]
+}
 wg_evidence() { # SIT NEW_ID INV: workstation, Git Bash; reads the transcripts the rows saved; contacts nothing
-  local sit=${1:-} id=${2:-} inv=${3:-} f now bid list= n
+  local sit=${1:-} id=${2:-} inv=${3:-} f now bid list= n t5=0
   [[ $id =~ ^$WG_REL-([A-Za-z0-9_-]{1,64})$ && $inv =~ ^[0-9a-f]{32}$ ]] && [ -d "$sit" ] || { echo "WG STOP usage: evidence <SIT directory> <NEW_ID> <INV>"; return 1; }
   bid=${id#"$WG_REL-"}; now=$(date +%s)
   ev_need() { # FILE LAST-RESULT-PATTERN ALL-RESULTS-PATTERN [MUST-CONTAIN...]
-    f=$sit/$1; local re=$2 any=$3; shift 3
+    local name=$1 re=$2 any=$3; f=$sit/$1; shift 3
     [ -f "$f" ] && [ ! -L "$f" ] || { echo "WG STOP $f is missing: that row was not run, or its output was not saved; there is no acceptance"; return 1; }
     [ $((now - $(stat -c %Y "$f"))) -le 14400 ] || { echo "WG STOP $f is more than 4 hours old: not this sitting's"; return 1; }
     [ "$(stat -c %Y "$f")" -ge "$(stat -c %Y "$sit/acc-p5.txt")" ] || { echo "WG STOP $f is older than acc-p5.txt: it was saved before the last acceptance run, so perhaps before a restart; repeat that row"; return 1; }   # review F-002
+    n=$(tr -d '\r' < "$f" | grep -cE "$any") || true
     [ "$(tr -d '\r' < "$f" | grep -E "$any" | tail -n 1 | grep -cE "$re")" = 1 ] || { echo "WG STOP the last result line in $f is not a pass"; return 1; }
+    [ "$n" = 1 ] || { echo "WG STOP $f holds $n result lines, so it contradicts itself or is more than one run: repeat that row and save that one run"; return 1; }
+    n=$(grep -oE '^== R1 (P5|P6|S9|rawhead check) 20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z' "$f" | grep -oE '20[0-9T:Z-]+$') || n=   # the time the run itself printed: a copy has a new file time
+    case $name in acc-browser.txt|acc-journal.txt) ;; *)
+      [ "$(grep -c . <<< "$n")" = 1 ] && n=$(date -u -d "$n" +%s 2> /dev/null) || { echo "WG STOP $f does not show one start time of its row"; return 1; }
+      [ $((now - n)) -le 14400 ] && [ "$n" -le $((now + 60)) ] || { echo "WG STOP the run in $f started more than 4 hours ago or in the future: not this sitting's"; return 1; }
+      [ "$name" != acc-p5.txt ] || t5=$n; [ "$n" -ge "$t5" ] || { echo "WG STOP the run in $f started before the last acceptance run (row 10): repeat that row"; return 1; };; esac
     while [ $# -gt 0 ]; do grep -qF -- "$1" "$f" || { echo "WG STOP $f does not name $1: another release's or restart's transcript"; return 1; }; shift; done
     list="$list$(sha256sum < "$f" | cut -c1-64) ${f##*/}"$'\n'; echo "  PASS ${f#"$sit/"}"; }
   ev_need acc-p5.txt '^P5 RESULT ACCEPT PASS \(1-5\)$' '^P5 RESULT |^STOP' "$id" "$inv" \
-    && ev_need acc-rawhead.txt '^RAWHEAD RESULT check PASS$' '^RAWHEAD RESULT |^STOP' \
+    && ev_need acc-rawhead.txt '^RAWHEAD RESULT check PASS$' '^RAWHEAD RESULT |^STOP' "RAWHEAD SERVING-BEFORE release=$id invocation=$inv" "RAWHEAD SERVING-AFTER release=$id invocation=$inv" \
     && ev_need acc-p6.txt '^P6 RESULT OBSERVATION PASS \(4 ticks\)$' '^P6 RESULT |^STOP' "$id" "$inv" \
+    && { wg_ticks "$sit/acc-p6.txt" "$inv" || { echo "WG STOP $sit/acc-p6.txt does not show four good ticks of this start of the service over half an hour"; false; }; } \
     && ev_need s9-promote/s9.txt '^S9 RESULT PASS$' '^S9 RESULT |^STOP' "serving $bid " \
     && ev_need acc-browser.txt '^VERDICT PASS ([0-9]+)/\1 ' '^VERDICT |^STOP' "origin=https://beta.afldb.com mode=live" \
     && ev_need acc-journal.txt '^JOURNAL PASS rc=0 entries=0$' '^JOURNAL (PASS|FAIL)|^STOP' || return 1

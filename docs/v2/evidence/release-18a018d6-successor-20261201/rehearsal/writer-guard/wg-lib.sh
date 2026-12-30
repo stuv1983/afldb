@@ -20,6 +20,7 @@ unit() { # RELEASE INVOCATION [SINCE]: the running service
   ln -sfn "$F/releases/releases/$1" "$F/proc/4242/cwd"; echo active > "$F/unit/ActiveState"; echo 0 > "$F/unit/NRestarts"; echo 4242 > "$F/unit/MainPID"; echo "$2" > "$F/unit/InvocationID"; TZ=Australia/Melbourne date -d "${3:-40 minutes ago}" "+%a %Y-%m-%d %H:%M:%S %Z" > "$F/unit/ActiveEnterTimestamp"; }
 INVO=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; INVN=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 serve_old() { link "$OLD"; unit "$OLD" $INVO; }; serve_new() { link "$NEW"; unit "$NEW" $INVN; }
+host_ok() { echo '{"MESSAGE":"up"}' > "$F/unit/journal.ctl"; : > "$F/unit/journal.err"; safe_rm "$F/unit/journal.denied"; printf '{"status":"ok","database":"ok"}\n200' > "$F/unit/health"; echo "${NEW#*-}" > "$F/unit/build"; echo PORT=3100 > "$F/unit/env"; echo "$F/unit/env (ignore_errors=no)" > "$F/unit/EnvironmentFiles"; }
 status_pass() { printf '{"ts":"2026-12-30T00:00:00.000Z","op":"status-pass","id":"%s","invocationId":"%s","nRestarts":0}\n' "$1" "$2" >> "$F/releases/events.log"; }
 hold_on() { [ -z "$HP" ] || return 0; : > "$F/access/use.lock"; echo 0123456789abcdef0123456789abcdef > "$F/access/epoch"; sleep 7200 & HP=$!; sleep 0.1; HS=$(pstart "$HP")
   echo "hold-id=$HOLD epoch=0123456789abcdef0123456789abcdef boot=$(tr -d - < /proc/sys/kernel/random/boot_id) pid=$HP pstart=$HS state=active" > "$F/access/hold"; }
@@ -31,6 +32,9 @@ F=$RUN/fake; set -uo pipefail; export LC_ALL=C R1_LIB_ONLY=1; . "$WS/scripts/r1-
 WG_DB=afldb_v2_wg_test; WG_PORT=$(cat "$WS/port"); WG_CLUSTER=afldb_v2_isolated; WG_SYSID=$(cat "$WS/sysid"); WG_OID=$(cat "$F/oid")
 WG_ROOT=$F/releases; WG_PROC=$F/proc; WG_DIR=$F/guard; AFLDB_LEASE=$F/access/use.lock; AFLDB_HOLD=$F/access/hold; AFLDB_EPOCH=$F/access/epoch
 wg_sc() { cat "$F/unit/$1"; }
+# the journal and the loopback answers of the host are files of the fixture: journal.ctl (newest entry), journal.err (entries at err or worse), health, build
+wg_jc() { [ ! -e "$F/unit/journal.denied" ] || return 1; case $1 in -n) cat "$F/unit/journal.ctl";; *) cat "$F/unit/journal.err";; esac; }
+wg_http() { case $2 in /api/health) cat "$F/unit/health";; "/_next/static/$(cat "$F/unit/build")/_buildManifest.js") printf 'x\n200';; *) printf 'x\n404';; esac; }
 wg_psql() { PGPASSFILE=$WS/pgpass PGCONNECT_TIMEOUT=10 psql -X -q -At -v ON_ERROR_STOP=1 -h 127.0.0.1 -p "$WG_PORT" -U afldb_v2_super -d "$WG_DB" "$@"; }
 afldb_root_file() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$(stat -c %u "$1")" = "$(id -u)" ]; }   # the fixture's files are the test user's, not root's
 [ -z "${WGT_HOOK:-}" ] || . "$WGT_HOOK"
@@ -53,7 +57,7 @@ quiet() { local i; for i in $(seq 100); do [ "$(DBX=postgres su_ -c "SELECT coun
 clean() { # the 118 state, 7d92042f serving, no guard, an active hold. The database is only dropped when nobody is connected to it (no FORCE)
   unguard; quiet || die "sessions are left in $DB; it is not dropped"
   DBX=postgres su_w -c "DROP DATABASE $DB" -c "CREATE DATABASE $DB TEMPLATE $TPL OWNER afldb_owner" > /dev/null || die "reset"
-  DBX=postgres su_ -c "SELECT oid FROM pg_database WHERE datname = '$DB'" > "$F/oid"; : > "$F/releases/events.log"; serve_old; hold_on; }
+  DBX=postgres su_ -c "SELECT oid FROM pg_database WHERE datname = '$DB'" > "$F/oid"; : > "$F/releases/events.log"; serve_old; host_ok; hold_on; }
 mig() { db_ok; grep -qE "^$OWN=postgres(ql)?://afldb_owner:[^@]*@127\.0\.0\.1:$PORT/$DB\$" "$ENVF" || die "the owner connection of the fixture names another database"
   (cd "$WS/co" && AFLDB_TEST_DATABASE_URL=$(sed -n "s/^$OWN=//p" .env) node --import tsx tools/db/migrate.ts --target test) 2>&1; }
 ledger() { su_ -c "SELECT count(*) FROM afldb_meta.schema_migrations"; }
