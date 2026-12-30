@@ -52,20 +52,34 @@ chmod 700 "$DEST" || exit 1
 # (5) the machine-readable receipt goes to file descriptor 3 when the caller opened it ("RECEIVED <dump> sha256=<h> bytes=<b>
 # size=<s>", one per line), and rsync and ssh run with fd 3 closed, so text the SOURCE side prints (ssh stderr, rsync messages)
 # can reach stdout/stderr but never fd 3. The stdout line stays for the log; callers must parse fd 3, never stdout.
-# Limits (AFLDB-ISSUE-352). The source decides what it offers; this machine decides what it takes. Four bounds, all of them failures (exit 1):
+# Limits (AFLDB-ISSUE-352). The source decides what it offers; this machine decides what it takes. All of them are failures (exit 1).
+# The hard one is a filesystem of its own for <dest-dir> (bounded-pull.md): the kernel then refuses the write that would exceed it, whatever this
+# script or another program does, and nothing outside it can fill up. This script refuses to start without it:
+#   AFLDB_OFFHOST_FS_MIB       the largest total size of the filesystem that holds <dest-dir>. Without the mount <dest-dir> is an ordinary directory
+#                              on a far larger disk, so a missing mount is refused too and no copy goes to the wrong place.
+# The others stop earlier and say why:
 #   AFLDB_OFFHOST_MAX_MIB      one file. rsync skips larger ones, which is reported below; a file that grows beyond its announced size meets the
 #                              kernel's file size limit.
 #   AFLDB_OFFHOST_TOTAL_MIB    everything in <dest-dir>, quarantine and partial files included.
 #   AFLDB_OFFHOST_MAX_FILES    the number of files and directories in there: empty files take no space and still use up the filesystem.
-#   AFLDB_OFFHOST_RESERVE_MIB  free space that stays for the others on this filesystem.
+#   AFLDB_OFFHOST_RESERVE_MIB  free space that stays on this filesystem, for markers, logs of a retention hold and an operator's own work.
 # Allow 16 MiB above the reserve for two seconds of payload at 8 MiB/s. Check before, during and after transfer. Slow scans or other writers can exceed
-# this margin. Require a separate filesystem or quota to enforce a hard boundary.
-MAX_MIB="${AFLDB_OFFHOST_MAX_MIB:-300}"; TOTAL_MIB="${AFLDB_OFFHOST_TOTAL_MIB:-20480}"; RESERVE_MIB="${AFLDB_OFFHOST_RESERVE_MIB:-51200}"
-MAX_FILES="${AFLDB_OFFHOST_MAX_FILES:-5000}"
+# this margin; the size of the filesystem still holds.
+MAX_MIB="${AFLDB_OFFHOST_MAX_MIB:-300}"; TOTAL_MIB="${AFLDB_OFFHOST_TOTAL_MIB:-20480}"; RESERVE_MIB="${AFLDB_OFFHOST_RESERVE_MIB:-1024}"
+MAX_FILES="${AFLDB_OFFHOST_MAX_FILES:-5000}"; FS_MIB="${AFLDB_OFFHOST_FS_MIB:-24576}"
 SECONDS_LIMIT="${AFLDB_OFFHOST_SECONDS:-1500}"
-for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT"; do
-  [[ "$v" =~ ^[1-9][0-9]{0,5}$ ]] || { echo "offhost-pull: a limit is not a whole number of at least 1" >&2; exit 2; }
+for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT" "$FS_MIB"; do
+  [[ "$v" =~ ^[1-9][0-9]{0,7}$ ]] || { echo "offhost-pull: a limit is not a whole number of at least 1" >&2; exit 2; }
 done
+bounded_fs() { # true when <dest-dir> lies on a filesystem of at most FS_MIB in total; false when it is larger or cannot be told
+  local bsize blocks
+  read -r bsize blocks < <(stat -f -c '%S %b' -- "$DEST" 2> /dev/null) || return 1
+  [[ "$bsize" =~ ^[1-9][0-9]*$ && "$blocks" =~ ^[1-9][0-9]*$ ]] && (( bsize * blocks <= FS_MIB * 1048576 ))
+}
+if ! bounded_fs; then
+  log "ALERT: $DEST is not on a filesystem of its own of at most AFLDB_OFFHOST_FS_MIB=$FS_MIB MiB (is it mounted?); nothing was transferred, no copy was changed"
+  exit 1
+fi
 over_limit() { # KiB that must still fit; true when they do not, or when it cannot be told
   local used free files
   used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1) || return 0; free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }') || return 0
