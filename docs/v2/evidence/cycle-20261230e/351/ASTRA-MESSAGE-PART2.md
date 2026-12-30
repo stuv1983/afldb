@@ -3,7 +3,7 @@
 **NOT SENT, and it cannot be sent yet.** The branch is local. First the owner publishes it; then, in a fresh clone of it, both checks must end as shown. Put the full commit of the branch in place of [REV] (twice). Copy what is between the lines.
 
 ```bash
-bash docs/v2/evidence/cycle-20261230e/351/verify-astra-files.sh    # ASTRA FILES PASS 76
+bash docs/v2/evidence/cycle-20261230e/351/verify-astra-files.sh    # ASTRA FILES PASS 77
 node tools/dev/publication.mjs 70bbb14527136515fae122b8c655794ed6b50a3b [REV] <file with the title and text of the pull request>    # Publication checks passed
 ```
 
