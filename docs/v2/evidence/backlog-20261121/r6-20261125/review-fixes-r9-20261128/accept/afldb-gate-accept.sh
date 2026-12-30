@@ -118,7 +118,7 @@ PINPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/o
 R7VPATH=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify   # (g) the wrapper packet that V7 exports
 # r11 (i): the production authority. These constants are the only production authority; no flag or variable replaces them for GO.
 AUTH_REMOTE=https://github.com/stuv1983/afldb.git AUTH_REF=refs/heads/main AUTH_RECORD=refs/tags/afldb-gate-reviewed
-AREM= AREMSET= AREFARG= ARECARG= AFLAGS=
+AREM= AREMSET= AREFARG= ARECARG= AFLAGS= OHCARG= OHCT=   # OHCARG: C8 r5 PROPOSAL, see --owner-held-copy
 while [ $# -gt 0 ]; do case $1 in
   --owner-checks) OC=${2:-}; shift 2 || usage;;  --reverify) RV=${2:-}; shift 2 || usage;;
   --version) VS=${2:-}; shift 2 || usage;;       --verdict) VD=${2:-}; shift 2 || usage;;
@@ -126,12 +126,17 @@ while [ $# -gt 0 ]; do case $1 in
   --confirm) CF=${2:-}; shift 2 || usage;;
   --pin-rev) PINREV=${2:-}; shift 2 || usage; [[ $PINREV =~ ^[0-9a-f]{7,40}$ ]] || usage "--pin-rev must be a commit id (hex)";;
   --wrapper-packet) WPARG=${2:-}; shift 2 || usage; [[ $WPARG =~ ^[0-9a-f]{64}$ ]] || usage "--wrapper-packet must be the 64-hex P_VERIFY of the reviewed pin table";;   # r12
+  --owner-held-copy) OHCARG=${2:-}; shift 2 || usage; [[ $OHCARG =~ ^[0-9a-f]{64}$ ]] || usage "--owner-held-copy must be the 64-hex sha256 of the committed policy file";;
   --now) NOWARG=${2:-}; shift 2 || usage;;
   --authority-remote) AREM=${2:-}; AREMSET=1; AFLAGS+=" $1"; shift 2 || usage;;
   --authority-ref) AREFARG=${2:-}; AFLAGS+=" $1"; shift 2 || usage; [ -n "$AREFARG" ] || usage "--authority-ref needs a ref name";;
   --authority-record) ARECARG=${2:-}; AFLAGS+=" $1"; shift 2 || usage; [ -n "$ARECARG" ] || usage "--authority-record needs a ref name";;
   --rehearsal) TR=rehearsal; shift;;             *) usage;; esac; done
 case $GATE in release-g0) G=RELEASE-G0; VMODE=g0; VV=G0;; ng-pre) G=NG-PRE; VMODE=a2; VV=A2;; *) usage;; esac
+[ -z "$OHCARG" ] || [ "$GATE" = release-g0 ] || usage "--owner-held-copy is for release-g0 only"
+[ -z "$OHCARG" ] || PINPATH=${PINPATH%/*}/OWNER-HELD-COPY
+OHCL="endpoint=owner-held-copy independent-storage=yes independent-administration=no"
+[ -z "$OHCARG" ] || OHCT=" $OHCL owner-held-copy=$OHCARG"   # on GO and NO-GO alike
 # (i) mode: production (the constants), stub (production with the test hook set: never GO), rehearsal (--authority-remote), off
 URLRE='^(https|file)://[A-Za-z0-9._~/:@%+=-]+$'; REFRE='^refs/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)+$'
 if [ "$TR" = production ]; then
@@ -160,6 +165,7 @@ else NOW=$(date -u +%FT%TZ); CLOCK=workstation; fi
 PFX="GATE ACCEPT"; [ "$TR" = rehearsal ] && PFX="GATE ACCEPT REHEARSAL"
 # the r9 wrapper names the QUALIFIED off-host endpoint and its qualification: pinned in production, FIXTURE in a rehearsal
 QK=pinned; [ "$TR" = rehearsal ] && QK=FIXTURE; OH=; OQ=
+if [ -n "$OHCARG" ]; then QK=owner-held-copy; [ "$TR" = rehearsal ] && QK=FIXTURE-$QK; fi
 MAXEV=10800    # (e) the verdict is at most 3 h after each of (a) and (b): 4.4-4.6 immediately before the gate call
 MAXCHK=3600    # (e) this check runs at most 1 h after the verdict, by this workstation's clock
 SKEW=300       # (e) a verdict more than 5 min ahead of this workstation's clock is refused
@@ -252,6 +258,7 @@ if whdr version "$C" version; then
   PP="^OWNER VERDICT VERSION PASS transport=$TR host=afldb-prod role=prod nonce=([0-9a-f]{32})( |$)"
   OL=$(grep -E '^OWNER VERDICT VERSION ' <<< "$C" | grep -vE "$PL")
   ORE="^OWNER VERDICT VERSION PASS transport=$TR host=([A-Za-z0-9.-]+) role=offhost nonce=[0-9a-f]{32} qualification=$QK qual-sha256=([0-9a-f]{64})( |$)"
+  [ -z "$OHCARG" ] || ORE="^OWNER VERDICT VERSION PASS transport=$TR host=(none) role=owner-held-copy $OHCL qualification=$QK qual-sha256=([0-9a-f]{64})( |$)"
   [ "$(wc -l <<< "$OL")" = 1 ] && [[ $OL =~ $ORE ]] && { OH=${BASH_REMATCH[1]}; OQ=${BASH_REMATCH[2]}; }
   if [ "$(cnt '^OWNER VERDICT ' "$C")" != "$(cnt '^OWNER VERDICT VERSION ' "$C")" ]; then badc "a non-VERSION verdict line is present"
   elif [ "$(cnt "$PL" "$C")" != 1 ] || [ "$(cnt "$PP" "$C")" != 1 ]; then badc "need exactly one production line 'OWNER VERDICT VERSION PASS transport=$TR host=afldb-prod role=prod nonce=...'; production lines: $(grep -E "$PL" <<< "$C" | head -n 1)"
@@ -271,7 +278,7 @@ if whdr version "$C" version; then
       elif [ -n "$PRE" ]; then badc "its own lines pass (nonce=$N at=$C_AT boot=$C_BOOT), but it is not accepted: (a) or (b) failed"
       else
         [ "$GATE" = ng-pre ] && echo "INFO version off-host line (not an NG-PRE criterion): ${OL:-none}"
-        good version "production VERSION PASS nonce=$N at=$C_AT boot=$C_BOOT, after (a) and (b), same boot as both$([ "$GATE" = release-g0 ] && echo "; off-host VERSION PASS from $OH, qual-sha256 $OQ")"
+        good version "production VERSION PASS nonce=$N at=$C_AT boot=$C_BOOT, after (a) and (b), same boot as both$([ "$GATE" = release-g0 ] && echo "; $([ -n "$OHCARG" ] && echo "owner-held-copy policy, no endpoint asked" || echo "off-host VERSION PASS from $OH"), qual-sha256 $OQ")"
       fi
     fi
   fi
@@ -298,6 +305,9 @@ if whdr verdict "$D" "$VMODE"; then
     elif DB=$(grep -E "$DR" <<< "$D" | sed -E "s/^.* bundle=([0-9a-f]{64}) .*$/\1/"); [ "$DB" != "$B_BUNDLE" ]; then bad verdict "bundle $DB is not the re-verified bundle ${B_BUNDLE:-none}"
     elif [ "$GATE" = release-g0 ] && ! [[ -n $OH && $L == *" offhost=$OH "* && $L == *" qualification=$QK qual-sha256=$OQ" ]]; then
       bad verdict "the G0 PASS does not name the off-host endpoint and qualification the version check passed (offhost=${OH:-none} qualification=$QK qual-sha256=${OQ:-none})"
+    elif [ -n "$OHCARG" ] && ! { DSHA=$(grep -E "$DR" <<< "$D" | sed -nE 's/^.* sha256=([0-9a-f]{64})( .*)?$/\1/p'); [[ $DSHA =~ ^[0-9a-f]{64}$ ]] \
+        && [[ $L == *" sha256=$DSHA "* && $L == *" copy-sha256=$DSHA "* && $L == *" $OHCL qualification=$QK "* ]]; }; then
+      bad verdict "the copy's hash is not the sha256 of production's authenticated G0 answer (${DSHA:-none}), or the class label is missing"
     else D_AE=$(grep -E "$DR" <<< "$D" | sed -nE 's/^.* access-epoch=([^ ]*)$/\1/p')
       good verdict "OWNER VERDICT $VV PASS at=$D_AT boot=$DBOOT, exit 0, after the version check"; fi
   fi
@@ -420,6 +430,7 @@ fi
 vtree() { local t; t=$(git -C "$GD" rev-parse --verify -q "$1:$R7VPATH" 2>/dev/null) && [ "$(git -C "$GD" cat-file -t "$t" 2>/dev/null)" = tree ] && echo "$t"; return 0; }
 if [ "$GATE" = release-g0 ]; then
   GD=$(cd "$(dirname "$0")" && pwd -P); PFMT=afldb-offhost-qualification-v1; [ "$TR" = rehearsal ] && PFMT=afldb-offhost-qualification-fixture-v1
+  if [ -n "$OHCARG" ]; then PFMT=afldb-owner-held-copy-v1; [ "$TR" = rehearsal ] && PFMT=afldb-owner-held-copy-fixture-v1; fi
   if [ -z "$PINREV" ]; then
     if [ "$TR" = production ]; then bad pin "release-g0 needs --pin-rev <the reviewed commit that adds the qualification pin, whose git archive export ran 4.6 and the G0 call>"
     else echo "INFO pin: --pin-rev not given (rehearsal; the pin is then bound by the wrapper's qual-sha256 only)"; fi
@@ -428,7 +439,12 @@ if [ "$GATE" = release-g0 ]; then
   else
     PSHA=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sha256sum | cut -c1-64)
     PF=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sed -n 's/^format=//p' | head -n 1)
-    if [ "$PF" != "$PFMT" ]; then bad pin "the pin at $PFULL has format=${PF:-none}; a $TR evaluation needs format=$PFMT (a fixture never satisfies production acceptance)"
+    PS=$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | sed -n 's/^sitting=//p' | head -n 1); VDT=$(lastline "$D" | sed -nE 's/^OWNER VERDICT G0 PASS .* date=([0-9-]{10}) .*$/\1/p')
+    if [ -n "$OHCARG" ] && [ "$PSHA" != "$OHCARG" ]; then bad pin "--owner-held-copy $OHCARG is not the policy committed at $PFULL ($PSHA)"
+    elif [ -n "$OHCARG" ] && ! { [ -n "$PS" ] && [ -n "$VDT" ] && { [ "$VDT" = "$PS" ] || [ "$VDT" = "$(date -u -d "$PS +1 day" +%F 2> /dev/null)" ]; }; }; then bad pin "the policy covers the sitting ${PS:-none} and the next day only; the G0 PASS is for ${VDT:-no date}"
+    elif [ -n "$OHCARG" ] && [ "$(git -C "$GD" cat-file blob "$PFULL:$PINPATH" | grep "^record-file=")" != "record-file=records/ohc-sitting-$PS.txt" ]; then bad pin "the policy does not name the owner's statement for its sitting (records/ohc-sitting-$PS.txt)"
+    elif [ -n "$OHCARG" ] && git -C "$GD" cat-file -e "HEAD:${PINPATH%/*}/QUALIFIED-ENDPOINT" 2>/dev/null; then bad pin "a qualified endpoint is also committed: this class ends when one exists"
+    elif [ "$PF" != "$PFMT" ]; then bad pin "the pin at $PFULL has format=${PF:-none}; a $TR evaluation needs format=$PFMT (a fixture never satisfies production acceptance)"
     elif [ -z "$OQ" ]; then bad pin "the pin at $PFULL hashes to $PSHA, but the version check named no qualified off-host endpoint to bind it to"
     elif [ "$PSHA" != "$OQ" ]; then bad pin "the pin committed at $PFULL hashes to $PSHA, but 4.6 and the G0 call ran with qual-sha256=$OQ: the export that ran them is not that reviewed revision (or its pin was edited)"
     elif [ -n "$AUTH_OK" ] && ! git -C "$GD" merge-base --is-ancestor "$PFULL" "$ARECC" 2>/dev/null; then
@@ -486,6 +502,8 @@ if [ -n "$D_AT" ]; then
 fi
 
 if [ ${#FAILED[@]} = 0 ]; then
-  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} wrapper-packet=$RPK owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK"; exit 0
+  [ -z "$OHCARG" ] || {
+    echo "NO SEPARATE ADMINISTRATOR: the workstation that judged also holds the copy; no endpoint is qualified (policy $OHCARG)"; }
+  echo "$PFX $G GO transport=$TR boot=$C_BOOT access-epoch=$AEX${PFULL:+ pin-rev=$PFULL}${AUTH_OK:+ checker-rev=$CHK authority-record=$ARECC} wrapper-packet=$RPK owner-checks-at=$A_TS reverify-at=$B_TS version-at=$C_AT verdict-at=$D_AT confirm-at=$E_AT checked-at=$NOW clock=$CLOCK$OHCT"; exit 0
 fi
-echo "$PFX $G NO-GO failed=$(IFS=,; echo "${FAILED[*]}") reason=\"$WHY\""; exit 1
+echo "$PFX $G NO-GO failed=$(IFS=,; echo "${FAILED[*]}") reason=\"$WHY\"$OHCT"; exit 1

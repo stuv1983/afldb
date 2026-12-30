@@ -418,10 +418,11 @@ run m119_row_backup "$CO" "$ENVF" "$BK"; t "  ... the next row 5a (a re-sit's ba
 t "  ... refs restored" refsok
 sigrun KILL; setom "$T"
 t "SIGKILL, then a fetch during the gap (origin/main back at <T>, the hold still present)" bash -c "[ \"\$(git -C '$CO' rev-parse refs/remotes/r1-hold/prep)\" = '$T' ] && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$T' ]"
-run inb m119_inventory "$CO"; t "  ... the next bracket deletes the stale hold ('REPAIR a stale'), then opens and the inventory PASSes" bash -c "[ $RC = 0 ] && grep -q '^REPAIR a stale refs/remotes/r1-hold/prep' <<< \"\$1\"" _ "$OUT"
+run inb m119_inventory "$CO"; t "  ... the next bracket repairs it (origin/main 'was PREP already', the hold deleted), then opens and the inventory PASSes" bash -c "[ $RC = 0 ] && grep -q '^REPAIR an interrupted bracket of an earlier run: .* was PREP already, refs/remotes/r1-hold/prep deleted' <<< \"\$1\"" _ "$OUT"
 t "  ... refs restored" refsok
 git -C "$CO" update-ref refs/remotes/r1-hold/prep "$CAND5"
-run inb m119_inventory "$CO"; t "a stale hold naming an older commit (CAND5), origin/main = <T>: deleted ('REPAIR a stale'), then PASS" bash -c "[ $RC = 0 ] && grep -q '^REPAIR a stale' <<< \"\$1\"" _ "$OUT"
+run inb m119_inventory "$CO"; t "C8 r6 (A03): a hold naming another commit (CAND5), origin/main = <T>: 'STOP unexplained refs', nothing repaired, both refs kept" bash -c "[ $RC = 9 ] && grep -q '^STOP unexplained refs' <<< \"\$1\" && ! grep -q '^REPAIR\|^BRACKET OPEN' <<< \"\$1\" && [ \"\$(git -C '$CO' rev-parse refs/remotes/r1-hold/prep)\" = '$CAND5' ] && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$T' ]" _ "$OUT"
+git -C "$CO" update-ref -d refs/remotes/r1-hold/prep "$CAND5"   # the harness's own fixture ref
 t "  ... refs restored" refsok
 git -C "$CO" update-ref refs/remotes/r1-hold/other "$T"
 run inb m119_inventory "$CO"; t "an unexpected ref under refs/remotes/r1-hold/ (other): STOP before any change" bash -c "[ $RC = 9 ] && grep -qF 'unexpected ref(s) under refs/remotes/r1-hold/: refs/remotes/r1-hold/other' <<< \"\$1\" && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$T' ]" _ "$OUT"
@@ -434,14 +435,17 @@ run eval 'm119_bracket_open "$CO" && setom "$X" && m119_bracket_close "$CO"; ech
 t "origin/main moved to ANOTHER commit during the row (a fetch after a new merge): the close STOPs ('cannot be closed safely') and touches nothing; state stuck" \
   bash -c "grep -qF 'STOP the bracket cannot be closed safely' <<< \"\$1\" && grep -qx 'M_BRK=stuck' <<< \"\$1\" && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$X' ] && [ \"\$(git -C '$CO' rev-parse refs/remotes/r1-hold/prep)\" = '$T' ]" _ "$OUT"
 run eval 'm119_bracket_open "$CO"'
-t "  ... the next bracket deletes the stale hold and then STOPs: origin/main is not PREP (the section 0a value); nothing opened" bash -c "[ $RC = 1 ] && grep -q '^REPAIR a stale' <<< \"\$1\" && grep -qF 'is $X, not PREP $T' <<< \"\$1\" && ! grep -q '^BRACKET OPEN' <<< \"\$1\"" _ "$OUT"
-setom "$T"; t "  ... refs (after origin/main is reset to <T> by the harness)" refsok
+t "C8 r6 (A03)  ... the next bracket: 'STOP unexplained refs'; the newer origin/main and the hold are both kept, nothing opened" bash -c "[ $RC = 1 ] && grep -q '^STOP unexplained refs' <<< \"\$1\" && ! grep -q '^REPAIR\|^BRACKET OPEN' <<< \"\$1\" && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$X' ] && [ \"\$(git -C '$CO' rev-parse refs/remotes/r1-hold/prep)\" = '$T' ]" _ "$OUT"
+setom "$T"; git -C "$CO" update-ref -d refs/remotes/r1-hold/prep "$T"; t "  ... refs (after the harness has removed its own fixture state)" refsok
 t "  ... the 119 state after every interruption" st 119
 echo "-- 6e. r1-ready.sh input 8 (the read-only pre-freeze ref check) on fixture refs, each verdict compared with the runner's inventory inside the bracket"
 RS=$WS/refscan-lib.sh; { sed -n '/^# --- C8 excluded migration (24 Dec 2026, fix A-prime)/,/^# --- end of the C8 excluded migration$/p' "$S/r1-ready.sh"; sed -n '/^r1_refscan() {/,/^}$/p' "$S/r1-ready.sh"; } > "$RS"; echo "CREATED $RS (r1-ready.sh's shipped functions, extracted)"
 xb() { sed -n '/^# --- C8 excluded migration (24 Dec 2026, fix A-prime)/,/^# --- end of the C8 excluded migration$/p' "$1" | sha256sum | cut -c1-64; }
 t "the C8 excluded-migration block is byte-identical in r1-m119-migrate.sh and r1-ready.sh ($(xb "$S/r1-ready.sh" | cut -c1-12)), and r1_refscan was extracted" bash -c "[ '$(xb "$S/r1-m119-migrate.sh")' = '$(xb "$S/r1-ready.sh")' ] && grep -q '^r1_refscan() {' '$RS'"
-rscan() { bash -c '. "$1"; r1_refscan "$2" "$3" "$4"' _ "$RS" "$CO" "$CAND" "$T"; }
+# C8 r6 (A10): the check compares the clone with origin as it is now; here origin is a private bare repository holding exactly the clone's refs/remotes/origin/*
+ROG=$WS/refs-origin.git; git init -q --bare "$ROG" && echo "$(git -C "$CO" rev-parse --path-format=absolute --git-path objects)" > "$ROG/objects/info/alternates"; echo "CREATED $ROG (fixture origin of section 6e)"
+rog() { git -C "$ROG" for-each-ref --format='delete %(refname)' refs/heads/ | git -C "$ROG" update-ref --stdin; git -C "$CO" for-each-ref --format='create refs/heads/%(refname:lstrip=3) %(objectname)' refs/remotes/origin/ | grep -v '^create refs/heads/HEAD ' | git -C "$ROG" update-ref --stdin; }
+rscan() { [ "${1:-}" = keep ] || rog; GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$ROG.insteadOf" GIT_CONFIG_VALUE_0="$(git -C "$CO" config --get remote.origin.url || echo origin)" bash -c '. "$1"; r1_refscan "$2" "$3" "$4"' _ "$RS" "$CO" "$CAND" "$T"; }
 run rscan; t "input 8 (b) on the sitting-shape clone: PASS" bash -c "[ $RC = 0 ] && grep -q 'one blob per migration name' <<< \"\$1\"" _ "$OUT"
 cmpinv() { # LABEL REF EXPECTED-CODE|PASS: a refs/remotes/origin/fx ref at REF; input 8 (b) and the in-bracket inventory must agree
   git -C "$CO" update-ref refs/remotes/origin/fx "$2"
@@ -457,6 +461,7 @@ X=$(fixc "$T" src/db/migrations/120_c8_other.sql '-- FIXTURE: a second 120' 'FIX
 cmpinv "origin/fx with a second 120 under another name" "$X" duplicate-number
 X=$(fixc "$T" src/db/migrations/notes.txt 'FIXTURE' 'FIXTURE bad name') || exit 2
 cmpinv "origin/fx with a non-migration file in src/db/migrations" "$X" invalid-name
+rog; git -C "$ROG" update-ref refs/heads/unfetched "$T"; run rscan keep; t "C8 r6 (A10): origin has a branch the clone never fetched: STOP" bash -c "[ $RC = 1 ] && grep -qF \"are not origin's as they are now\" <<< \"\$1\"" _ "$OUT"
 t "  ... refs restored after every comparison" refsok
 echo "-- 7. application rollback with ledger 119 RETAINED: CAND-M's own deploy/release.mjs on a sandbox root, the ledger head read from the real database"
 RB=$WS/rb; ROOT=$RB/root; mkdir -p "$RB/candtree" "$ROOT/releases" \

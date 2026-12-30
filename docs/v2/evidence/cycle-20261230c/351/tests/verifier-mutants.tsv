@@ -1,0 +1,28 @@
+# id	file	exact text (on one line)	replacement
+ps-standin-marking	wrapper	[ -n "${AFLDB_VERIFY_POWERSHELL:-}" ] && [ "$TRANSPORT" != rehearsal ]	false
+changed-while-read	wrapper	[ "$s0" = "$s1" ] ||	true ||
+link-refused	wrapper	[ -f "$f" ] && [ ! -L "$f" ] && [ -r "$f" ] || { O_WHY	[ -f "$f" ] && [ -r "$f" ] || { O_WHY
+disk-again-after-hash	wrapper	ohc_volume "$w" || { O_WHY="asked again	true || { O_WHY="asked again
+label-on-refusals	wrapper	  OHC_ON=1	  [ "$Q_KIND" != none ] || OHC_ON=
+file-time	wrapper	(( mt >= t0 - 300	(( 1 || mt >= t0 - 300
+hash-comparison	wrapper	&& [ "$O_SHA" = "$SHA" ] ||	||
+file-name	wrapper	[ "${f##*/}" = "$DUMP" ] ||	true ||
+dump-magic	wrapper	= PGDMP ] ||	!= x ] ||
+policy-other-day	wrapper	! ohc || [ "$D" = "${P[sitting]}" ] ||	true || [ "$D" = "${P[sitting]}" ] ||
+policy-clock	wrapper	[ "$(date -u +%s)" -lt "$e" ] ||	true ||
+policy-class-end	wrapper	[[ ! ${P[policy-expires]} > $OHC_LAST ]] ||	true ||
+policy-record	wrapper	&& [ "$(sha256sum < "$rf" | cut -c1-64)" = "${P[record-sha256]}" ] ||	||
+policy-both-classes	wrapper	  if [ "$Q_KIND" != none ]; then Q_KIND=refused; Q_WHY="an owner-held	  if false; then Q_KIND=refused; Q_WHY="an owner-held
+policy-inbound	wrapper	[ "${P[workstation-inbound]}" = none ] ||	true ||
+outcome-not-judged	wrapper	OUT=not-judged; verdict	OUT=stop; verdict
+outcome-policy-stop	wrapper	echo "-- qualification REFUSED ($Q_WHY)"; OUT=stop;	echo "-- qualification REFUSED ($Q_WHY)"; OUT=fail;
+outcome-missing-copy	wrapper	O_OUT=missing-evidence	O_OUT=invalid-evidence
+outcome-no-answer	wrapper	OUT=execution-failure;; *) OUT=invalid-evidence;; esac; }   # a call	OUT=stop;; *) OUT=invalid-evidence;; esac; }   # a call
+nogo-label	checker	$OHCT"; exit 1	"; exit 1
+checker-copy-hash	checker	&& [[ $L == *" sha256=$DSHA "* && $L == *" copy-sha256=$DSHA "* &&	&& [[ $L == *" sha256=$DSHA "* &&
+checker-policy-digest	checker	[ "$PSHA" != "$OHCARG" ]; then bad pin	false; then bad pin
+checker-endpoint-exists	checker	git -C "$GD" cat-file -e "HEAD:${PINPATH%/*}/QUALIFIED-ENDPOINT" 2>/dev/null; then bad	false; then bad
+exit-3-repeat	wrapper	124|137|143) OUT=execution-failure;;	3|124|137|143) OUT=execution-failure;;
+automated-session	wrapper	[ -z "${CLAUDECODE:-}${CI:-}" ] || verdict	true || verdict
+record-of-the-sitting	wrapper	[ "${P[record-file]}" = "records/ohc-sitting-${P[sitting]}.txt" ] ||	true ||
+checker-record-of-the-sitting	checker	!= "record-file=records/ohc-sitting-$PS.txt" ]	= never ]

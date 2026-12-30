@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
+# Changes: the D-R5 line names the writer guard; nothing else.
+# C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: the links are read after every attempt, whatever the tool's exit code, and the restart obligation is printed first (exit 4 = switched but incomplete); a rerun states what is owed; the ledger verdict is named as one about the supplied head (A01, A12).
+# C8 r5 FORM (30 Dec 2026; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f60ee471. One changed line, the same in r1-p5-accept.sh and r1-rollback.sh: the private tool directory is used by its physical path (a symbolic link in it would make CAND's release.mjs do nothing and exit 0).
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/release-17822b29-20261124/scripts/r1-rollback.sh at 18a018d6, sha256 d9e2e32a25d3adc3aa58a040c764ad2e7d19da64f0ff65d502e5494da70ba1b7.
 # Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-: the release rolled back FROM); the stale candidate 17822b29e6de... is now refused as `current`; SERVE = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (the rollback target; the OLD variable below names this release, not the stale candidate).
 # Executable changes: `current` must match releases/18a018d6c086-*; STOP, usage and PASS messages name 18a018d6 and its BUILD_ID; nothing else.
@@ -146,6 +150,7 @@ r1_bind_tools() { # CHECKOUT: sets R1_TB to a fresh private directory holding CA
   R1_TB=
   git -C "$chk" cat-file -e "$R1_TOOLS_REV^{commit}" 2> /dev/null || { echo "STOP CAND $R1_TOOLS_REV is not in $chk's object database: the tools cannot be bound; nothing was run"; return 1; }
   tb=$(mktemp -d "${TMPDIR:-/tmp}/r1-tools.XXXXXX") || { echo "STOP cannot make a private tool directory; nothing was run"; return 1; }
+  tb=$(cd -- "$tb" && pwd -P) && [ -n "$tb" ] || { echo "STOP cannot resolve the private tool directory; nothing was run"; return 1; }   # C8 r5: release.mjs does nothing, with exit 0, under a path that holds a symbolic link
   paths=$(awk '{print $2}' <<< "$R1_TOOLS_PINS")
   # shellcheck disable=SC2086
   if ! git -C "$chk" archive --format=tar "$R1_TOOLS_REV" -- $paths | tar -x -C "$tb"; then
@@ -172,21 +177,42 @@ case $MODE in
   links)
     echo "== R1 rollback links $(date -u +%FT%TZ)"
     FROM=$(readlink "$ROOT/current"); echo "current before: $FROM"
+    # C8 r6 (review A01): the restart is owed as soon as `current` names OLD, whatever release.mjs, `previous` or events.log did afterwards. So the
+    # link itself is read after the attempt, whatever the exit code, and the instruction is printed before anything else that can still fail.
+    rb_owed() { echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"; }
+    DR5="D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision. The writer guard enforces it: the owner runs r1-writer-guard.sh state (root); if it does not print WG STATE SUSPENDED, set 119 (RUNBOOK row R)."
+    if [ "$FROM" = "releases/$OLD" ]; then   # an earlier run got this far and its output may have been lost
+      if serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" 2> /dev/null; then
+        echo "ROLLBACK RESULT ALREADY RESTARTED: current names $OLD and the running service runs from it: NO restart is owed; go on with verify"
+      else echo "current already names $OLD (an earlier run moved it); the running service was not shown to run from it:"; rb_owed; fi
+      echo "RECORD previous -> $(readlink "$ROOT/previous" || echo unreadable); this run moved nothing and checked no ledger"
+      echo "$DR5"; exit 4
+    fi
     [[ $FROM =~ ^releases/3439bb3f3c5e-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an 3439bb3f release: nothing to roll back (record the state; owner)"; exit 1; }
     [ -d "$ROOT/releases/$OLD" ] || { echo "STOP the retained rollback target releases/$OLD is missing (owner)"; exit 1; }
     r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
     "$N" "$TB/deploy/release.mjs" verify "$OLD"
     ROUT=$("$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER" --accept-schema-ahead "$LEDGER" 2>&1) && RRC=0 || RRC=$?
+    CUR=$(readlink "$ROOT/current") || CUR=unreadable; PREV=$(readlink "$ROOT/previous") || PREV=unreadable
+    if [ "$CUR" != "releases/$OLD" ]; then
+      printf '%s\n' "$ROUT"
+      if [ "$CUR" = "$FROM" ]; then echo "STOP release.mjs rollback exited $RRC and current still names ${FROM#releases/}: nothing is rolled back and NO restart is owed; owner"
+      else echo "STOP release.mjs rollback exited $RRC and current is '$CUR', neither the old nor the new release: do NOT restart (the service could not start); owner at once"; fi
+      echo "links now: current -> $CUR, previous -> $PREV"; exit 1
+    fi
+    rb_owed
     printf '%s\n' "$ROUT"
-    [ "$RRC" = 0 ] || { echo "STOP release.mjs rollback exited $RRC (it refuses before it moves a link; check the links below): owner"; echo "links now: current -> $(readlink "$ROOT/current"), previous -> $(readlink "$ROOT/previous")"; exit 1; }
-    [ "$(readlink "$ROOT/current")" = "releases/$OLD" ]; [ "$(readlink "$ROOT/previous")" = "$FROM" ]; echo "PASS current -> $OLD, previous -> ${FROM#releases/}"
-    tail -n 1 "$ROOT/events.log"
-    echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"
+    INC=   # what did not complete after the switch; none of it takes the restart back
+    [ "$RRC" = 0 ] || INC="$INC release.mjs exited $RRC after it had moved current;"
+    if [ "$PREV" = "$FROM" ]; then echo "PASS current -> $OLD, previous -> ${FROM#releases/}"
+    else INC="$INC previous -> $PREV, not $FROM (do not change it by hand; verify finds the build by its id);"; fi
+    LOGL=$(tail -n 1 "$ROOT/events.log" 2> /dev/null) || LOGL=; echo "last event: ${LOGL:-(events.log is unreadable or empty)}"
+    [[ $LOGL == *'"op":"rollback","id":"'"$OLD"'"'* ]] || INC="$INC events.log does not end with this rollback;"
     # CAND-M (review F-004): the rollback's ledger line is checked only AFTER the link state and the restart instruction are printed
     LEDGER_OK="release: ledger: the database is 1 migration(s) ahead of the target ($LEDGER applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead $LEDGER"
     LL=$(grep '^release: ledger: ' <<< "$ROUT" || true)
     if [ "$(grep -cFx -- "$LEDGER_OK" <<< "$ROUT" || true)" = 1 ] && [ "$(grep -c . <<< "$LL" || true)" = 1 ]; then
-      echo "ROLLBACK LEDGER PASS: release.mjs printed the database-1-ahead-accepted line for $LEDGER (target built at 118_fixtures_unconfirmed_participants.sql)"; LRC=0
+      echo "ROLLBACK LEDGER PASS: release.mjs accepted the SUPPLIED ledger head $LEDGER as 1 ahead (target built at 118_fixtures_unconfirmed_participants.sql); the live database was not read"; LRC=0
     else
       case $LL in
         *"ledger head not supplied"*"compatibility NOT checked"*) WHY="not-checked (--ledger-head was not seen by release.mjs)";;
@@ -197,14 +223,18 @@ case $MODE in
       echo "ROLLBACK LEDGER CHECK FAIL: $WHY; release.mjs printed: ${LL:-(nothing)}"
       echo "The links ARE switched (current -> $OLD) and the OWNER RESTART instruction above stands; the database ledger compatibility of the rolled-back release was NOT confirmed by the tool: owner decides"; LRC=3
     fi
-    echo "D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision."
+    echo "$DR5"
+    if [ -n "$INC" ]; then echo "ROLLBACK INCOMPLETE:$INC the restart above is owed all the same; then verify; owner"; LRC=4; fi
     exit $LRC;;
   verify)
     INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?3439bb3f BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
     echo "== R1 rollback verify $(date -u +%FT%TZ)"
     [ "$(readlink "$ROOT/current")" = "releases/$OLD" ] || { echo "STOP current is $(readlink "$ROOT/current"), not the rollback target releases/$OLD: run links first (owner)"; exit 1; }
-    PB=$(cat "$ROOT/previous/.next/standalone/.next/BUILD_ID" 2> /dev/null) || PB=unreadable
-    [ "$NEWB" = "$PB" ] || { echo "STOP $NEWB is not the BUILD_ID of the rolled-back-from release (previous -> $(readlink "$ROOT/previous"), BUILD_ID $PB): pass that one (reviewer F-008)"; exit 1; }
+    PREV=$(readlink "$ROOT/previous") || PREV=unreadable
+    if [[ ! $PREV =~ ^releases/3439bb3f3c5e-[A-Za-z0-9_-]{1,64}$ ]]; then   # C8 r6: links stopped between the two switches
+      echo "RECORD previous -> $PREV is not the rolled-back-from release (an incomplete links run); looking for releases/3439bb3f3c5e-$NEWB instead"; PREV=releases/3439bb3f3c5e-$NEWB; fi
+    PB=$(cat "$ROOT/$PREV/.next/standalone/.next/BUILD_ID" 2> /dev/null) || PB=unreadable
+    [ "$NEWB" = "$PB" ] || { echo "STOP $NEWB is not the BUILD_ID of the rolled-back-from release ($PREV, BUILD_ID $PB): pass that one (reviewer F-008)"; exit 1; }
     [ "$(systemctl show afldb -p InvocationID --value)" = "$INV" ]; echo "PASS running invocation = the owner's rollback restart $INV"
     r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
     F=0
@@ -215,7 +245,7 @@ case $MODE in
     OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
     printf '%s\n' "$OUT" | tail -n 3
     revalidate_ordinals "$OUT" "$RC" 2026 && echo "PASS 4 season refresh 2/2 on the rolled-back release" || echo "RECORD 4 season refresh did not pass (record; owner; never restart again)"
-    [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD")" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
+    [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD"); the recovery is complete only after r1-m119-migrate.sh verify printed M119 RESULT VERIFIED (links used a supplied ledger head)" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
   *) echo "usage: links | verify <InvocationID> <3439bb3f BUILD_ID>"; exit 2;;
 esac
 }

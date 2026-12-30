@@ -176,10 +176,10 @@ run T10-pin-key-not-in-known-hosts 1 '^OWNER VERDICT G0 STOP .*step=G0b .*is not
 # ---- production pin, valid: the scheduled-transfer evidence decides
 mkq "$PIN" $PF offhost-q 203.0.113.20 "$FPQ" "$RSP"
 QS=$(sha256sum < "$PIN" | cut -c1-64)
-run T11-pinned-full-evidence-pass 0 "^OWNER VERDICT G0 PASS transport=production-stub .*offhost=offhost-q .*dispatch-at=2026-12-01T16:10:02Z received-at=2026-12-01T16:10:30Z complete-at=2026-12-01T16:10:31Z received-sha256=$SHA rehash-sha256=$SHA qualification=pinned qual-sha256=$QS\$@@^G0 SCOPE: .*qualified off-host endpoint offhost-q@@S:PINNED-KNOWN-HOSTS afldb-verify@203.0.113.20: 203.0.113.20 ssh-ed25519 [A-Za-z0-9+/=]+\|\$@@S!afldb-verify@10.0.40.100" \
+run T11-pinned-full-evidence-pass 0 "^OWNER VERDICT G0 PASS transport=production-stub .*offhost=offhost-q .*dispatch-at=2026-12-01T16:10:02Z received-at=2026-12-01T16:10:30Z complete-at=2026-12-01T16:10:31Z received-sha256=$SHA rehash-sha256=$SHA outcome=pass qualification=pinned qual-sha256=$QS\$@@^G0 SCOPE: .*qualified off-host endpoint offhost-q@@S:PINNED-KNOWN-HOSTS afldb-verify@203.0.113.20: 203.0.113.20 ssh-ed25519 [A-Za-z0-9+/=]+\|\$@@S!afldb-verify@10.0.40.100" \
   STUB_OFFHOST=offhost-q STUB_EV=full -- g0 $D
-run T12-pinned-no-dispatch 1 '^OWNER VERDICT G0 STOP .*step=G0b .*reason="possession only: .*no 03:10 root cron dispatch is linked to it \(dispatch-at missing\)" qualification=pinned' STUB_OFFHOST=offhost-q STUB_EV=nodispatch -- g0 $D
-run T13-pinned-no-completion 1 '^OWNER VERDICT G0 STOP .*step=G0b .*reason="possession only: .*has no completion record \(complete-at missing\)" qualification=pinned' STUB_OFFHOST=offhost-q STUB_EV=nocomplete -- g0 $D
+run T12-pinned-no-dispatch 1 '^OWNER VERDICT G0 STOP .*step=G0b .*reason="possession only: .*no 03:10 root cron dispatch is linked to it \(dispatch-at missing\)" outcome=missing-evidence qualification=pinned' STUB_OFFHOST=offhost-q STUB_EV=nodispatch -- g0 $D
+run T13-pinned-no-completion 1 '^OWNER VERDICT G0 STOP .*step=G0b .*reason="possession only: .*has no completion record \(complete-at missing\)" outcome=missing-evidence qualification=pinned' STUB_OFFHOST=offhost-q STUB_EV=nocomplete -- g0 $D
 run T14-pinned-no-received 1 '^OWNER VERDICT G0 STOP .*reason="possession only: .*did not itself receive this file \(no RECEIVED record and per-dump RECEIPT' STUB_OFFHOST=offhost-q STUB_EV=noreceived -- g0 $D
 run T15-pinned-no-rehash 1 '^OWNER VERDICT G0 STOP .*reason="no check-time root re-hash' STUB_OFFHOST=offhost-q STUB_EV=norehash -- g0 $D
 run T16-pinned-received-before-dispatch 1 '^OWNER VERDICT G0 STOP .*reason="inconsistent: received-at=.* precedes dispatch-at' STUB_OFFHOST=offhost-q STUB_EV=badorder -- g0 $D

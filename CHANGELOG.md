@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Answers to part 1 of the external release review (ISSUE-351, ISSUE-352) (30 December 2026; prepared, nothing approved or installed)
+
+- Release scripts, C8 r6, undated: a rollback always says whether a restart is owed; the migration row repairs only proven states, runs once at a time and prints its result last; the reboot check no longer passes a timer whose unit is missing; the migration freeze is read from the remote; a paused system timer leaves a record until it runs again; every script sent to production is compared with the manifest at that moment.
+- Nightly recovery transfer: `pull-volume.sh` and `offhost-pull.sh` share a lock and a record of the right filesystem; an interrupted way back blocks the transfer until it is finished; verification markers are copied last.
+- Details: [response](docs/v2/evidence/cycle-20261230d/351/RESPONSE-PART1.md).
+- A writer guard for D-R5 is part of the undated release scripts (ISSUE-351, finding A11): the login of the import role is suspended around migration 119. Rehearsed on an isolated database; not approved for production. [Consequences of a rollback](docs/v2/evidence/release-18a018d6-successor-20261201/RECOVERY-DR5.md).
+
 ### Decision papers and release checklist (30 December 2026; records only)
 
 - Six separate backup approvals, the DEV proxy approval (ISSUE-430), the ISSUE-332 and OD-12 decision papers, one release checklist with a timeline (ISSUE-351) and a renewed Astra file list: [record](docs/v2/evidence/cycle-20261230b/README.md). No approval is recorded and nothing was installed.

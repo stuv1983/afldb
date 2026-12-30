@@ -1,0 +1,31 @@
+# id	section (B = all of row 0 as well, X = without it)	case that must fail	file	exact text	replacement
+class-end	B	B19	r1-ready.sh	[[ ! ${P5[policy-expires]} > $R1_CLASS_END ]]	true
+both-classes	B	B08	r1-ready.sh	if [ $hasq$hasc = 11 ]	if [ $hasq$hasc = 99 ]
+f2-result	B	B30	r1-ready.sh	[ "${OF[2]}" = PASS ]	true
+f2-same-bytes	B	B31	r1-ready.sh	[ -n "$k" ] && [ "$k" = "$v" ]	true
+other-manifest	B	B36	r1-ready.sh	 && [ "${OF[3]}" = "$MAN" ]	
+other-candidate	B	B34	r1-ready.sh	 && [ "${OF[1]}" = "$CAND" ]	
+statement-changed	B	B25	r1-ready.sh	[ "${P5[record-sha256]}" = "$(blobsha HEAD "$R9/offhost/records/$rec")" ]	true
+copy-age	B	B42	r1-ready.sh	! $cp < $(day "$SD" -3)	! $cp < $(day "$SD" -30)
+decryption-age	B	B43	r1-ready.sh	! $dc < $(day "$SD" -7)	! $dc < $(day "$SD" -70)
+weekly-restore-age	B	B24	r1-ready.sh	[ "$wr" = "${P5[prod-restore-on]}" ]	true
+key-replaced	B	B41	r1-ready.sh	[[ $key < $SD ]]	true
+class-text	B	B29	r1-ready.sh	[ "$(classtext "${OF[0]}")" = "$R1_CLASS_SHA" ] || { OW="records/ohc-F1.txt	true || { OW="records/ohc-F1.txt
+regular-file	B	B50	r1-ready.sh	[[ $m =~ $re ]] || { OW="records/$1 is not a regular file"; return 1; }	re=$'blob ([0-9a-f]{40,64})\t'; [[ $m =~ $re ]]
+expired	X	B52	r1-ready.sh	[[ ! $(date -u -d "@$(($(date -u +%s) + 36000))" +%F) > $(day "$SD" +1) ]]	true
+no-policy-needed	X	B57	r1-ready.sh	  if [ $hasq = 1 ]; then ok endpoint	  if true; then ok endpoint
+n-outcome	X	N12	r1-next-morning.sh	[ "$Z_OUT" = pass ] || bad=	true || bad=
+n-class	X	N08	r1-next-morning.sh	[ "$Z_CL" = "$MC" ] && [ -n "$Z_Q" ] && [ "$Z_Q" = "$MQ" ]	true
+n-new-dump	X	N05	r1-next-morning.sh	[[ $Z_DUMP == "afldb_prod-${ND//-/}-"* ]] && [ -n "$Z_SHA" ] && [ "$Z_DUMP" != "$MP" ] && [ "$Z_SHA" != "$MS" ]	true
+n-exit	X	N10	r1-next-morning.sh	[ "$GX" = 0 ]	true
+n-not-judged	X	N24	r1-next-morning.sh	if [ "$Z_OUT" = not-judged ] ||	if
+n-label	X	N06	r1-next-morning.sh	[[ $LAST == *" $LAB owner-held-copy=$Z_Q" && $VL == *" offhost=none copy-sha256=$Z_SHA "* ]]	true
+n-interrupted	X	N21	r1-next-morning.sh	fin EXECUTION-FAILURE; }	true; }
+own-window	X	C01	OWNER-PROCEDURE.md	[ -t 0 ] && [ -z "${CLAUDECODE:-}${CI:-}" ]	true
+v7-class	X	C02	OWNER-PROCEDURE.md	else echo "none none"; fi)" "$BCLASS $OHC"	else echo "none none"; fi; :)$(:)" "$(cd "$V7X/$R9/offhost" && if [ -e OWNER-HELD-COPY ]; then echo "owner-held-copy $(sha256sum < OWNER-HELD-COPY | cut -c1-64)"; elif [ -e QUALIFIED-ENDPOINT ]; then echo "qualified-endpoint none"; else echo "none none"; fi)"
+lcopy-class	X	C06	OWNER-PROCEDURE.md	qualified-endpoint|none) [ "$LCOPY" = none ] ||	qualified-endpoint|none) true ||
+old-transcripts	X	C09	OWNER-PROCEDURE.md	mv -n -- "$AC/$f" "$AC/kept-$KEEP-$f"	rm -- "$AC/$f"
+sitting-day-ahead	B	B61	r1-ready.sh	"$(day "$SD" +3)" "$SD" || return 1	"$(day "$SD" +3)" || return 1
+any-date-ahead	B	B62	r1-ready.sh	{ [ $i = 0 ] && [ "$v" = "${4:-}" ]; }	true
+accept-window	X	C13	OWNER-PROCEDURE.md	if ! [ -t 0 ] || [ -n "${CLAUDECODE:-}${CI:-}" ]; then VD=;	if false; then VD=;
+endpoint-hand-repair	X	N36	r1-next-morning.sh	missing-evidence*' step=G0b '*|invalid-evidence*' step=G0b '*)	no-such-word)

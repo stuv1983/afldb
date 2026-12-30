@@ -47,8 +47,20 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 - **A stopped `create`** (power cut) can leave `$I.new`. It is never in use: remove it and
   run `create` again. A failed `activate` removes its unit again.
 - **Way back:** restore the old script first, then
-  `sudo bash tools/maintenance/pull-volume.sh rollback "$D" "$I"`. It copies what arrived since
-  into the directory below, compares, and keeps the file. It deletes no copy.
+  `sudo bash tools/maintenance/pull-volume.sh rollback "$D" "$I"`. It takes the volume out of every
+  later start, unmounts it, copies what arrived since into the directory below, compares, and
+  puts each verification marker last. It keeps the file and deletes no copy. A dump below with the
+  same name and other bytes stops it before anything is copied.
+- **Interrupted way back:** `$D.transition` exists. The pull and `activate` refuse until the same
+  `rollback` command has been repeated and ends with ROLLED BACK. Never remove that file by hand.
+- **Three small files beside `$D`:** `.lock` (held by every command here and by the pull),
+  `.volume` (the image and the identity of its filesystem; the pull refuses any other) and
+  `.transition`. Leave them where they are.
+- **Owners of the paths:** root works on these paths by name, so every directory above `$D` and `$I`
+  must belong to root and be writable by nobody else. Where the disk belongs to an ordinary
+  account, the script stops and names it. The owner then moves the files or accepts that account
+  for this command with `sudo AFLDB_PULL_VOLUME_TRUST=<account> bash …`: whoever controls it can
+  then change what root works on. That is a decision, not a default.
 - **Remaining:** both the volume and the copy below it lie on one disk. This bounds
   storage; it is no second copy.
 
@@ -78,11 +90,12 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 
 Run bash tools/maintenance/test-bounded-pull.sh OLD NEW IMAGE with an unbounded
 version that writes receipts (398fad96d), the candidate and a local Linux image
-providing bash: 38 checks.
+providing bash: 47 checks.
 Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume:
-52 checks in an emulated machine with systemd and three starts (install, both
+82 checks in an emulated machine with systemd and three starts (install, both
 limits, a disk filled by others, the weekly trim, a power cut during a transfer, a
-missing file, rollback). It takes about 10 minutes and changes nothing on the host. Only use the outer
+missing file, a wrong image, a foreign mount, a rollback cut before each of its steps and
+repeated). It takes about 60 minutes and changes nothing on the host. Only use the outer
 entry point. The fixture mounts synthetic storage and substitutes a header
 check for archive verification. Real restore and notification acceptance are
 separate gates.

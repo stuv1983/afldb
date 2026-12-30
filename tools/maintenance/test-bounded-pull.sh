@@ -4,7 +4,7 @@
 if [ "$1" != --inside ]; then
   old=$(realpath "$1"); new=$(realpath "$2"); me=$(realpath "$0")
   exec docker run --rm --pull=never --name "c29-bk-pull-$$" --label cycle=20261229 --read-only --network none --user "$(id -u):$(id -g)" --cap-drop ALL \
-    --security-opt no-new-privileges --memory 1g --memory-swap 1g --cpus 2 --pids-limit 200 --tmpfs /dst:size=200m,mode=1777 --tmpfs /tmp:size=500m,mode=1777,exec \
+    --security-opt no-new-privileges --memory 1g --memory-swap 1g --cpus 2 --pids-limit 200 --tmpfs /dst:size=1m,mode=1777 --tmpfs "/dst/d:size=200m,mode=700,uid=$(id -u),gid=$(id -g)" --tmpfs /tmp:size=500m,mode=1777,exec \
     -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro -v /etc/alternatives:/etc/alternatives:ro \
     -v "$old:/old.sh:ro" -v "$new:/new.sh:ro" -v "$me:/test.sh:ro" -e PATH=/usr/bin:/bin --entrypoint /usr/bin/bash "$3" /test.sh --inside
 fi
@@ -16,7 +16,9 @@ printf '#!/bin/bash\nhead -c 5 "${@: -1}" | grep -q PGDMP\n' > /tmp/bin/pg_resto
 printf '#!/bin/bash\nexec /usr/bin/rsync "$@" --bwlimit=${BW:-40m}\n' > /tmp/bin/rsync      # a link of 40 MB/s
 chmod +x /tmp/bin/*; export PATH=/tmp/bin:$PATH
 export AFLDB_OFFHOST_MAX_MIB=20 AFLDB_OFFHOST_TOTAL_MIB=100 AFLDB_OFFHOST_RESERVE_MIB=60
-fresh() { rm -rf /tmp/src /dst/d; mkdir /tmp/src /dst/d; }
+# /dst/d is the mount point itself; its lock and record lie beside it, as pull-volume.sh leaves them
+rec() { echo "fsid=$(stat -f -c %i /dst/d)" > /dst/d.volume; }; : > /dst/d.lock; rec
+fresh() { rm -rf /tmp/src; find /dst/d -mindepth 1 -delete; mkdir /tmp/src; }
 dump() { local f="/tmp/src/afldb_prod-$1.dump"; { printf PGDMP; head -c "$2" /dev/zero; } > "$f"; (cd /tmp/src && sha256sum "${f##*/}" > "$f.sha256"); }
 pull() { AFLDB_OFFHOST_TEST_NOW=1798000000 bash "$S" /tmp/src/ /dst/d 3> /tmp/fd3 > /tmp/out 2>&1; rc=$?; used=$(($(du -sk /dst/d | cut -f1) / 1024)); }
 one() { ls /dst/d/afldb_prod-20261201-022500.dump; }
@@ -37,9 +39,9 @@ ok "many files: ended at the limit for the total, $used MiB of 100 (+ half a sec
 sleep 1; left=$(ps -C rsync -o stat= | grep -vc "^Z"); ok "one second later no rsync works on ($left)" "$([ "$left" = 0 ] && echo yes || echo no)"
 pull; ok "the next pull transfers nothing until somebody makes room, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && echo yes || echo no)"
 export AFLDB_OFFHOST_TOTAL_MIB=9000
-fresh; for i in $(seq 10 25); do dump "202611$i-022500" 15000000; done; pull; free=$(($(df -Pk /dst | awk 'NR==2{print $4}') / 1024))
+fresh; for i in $(seq 10 25); do dump "202611$i-022500" 15000000; done; pull; free=$(($(df -Pk /dst/d | awk 'NR==2{print $4}') / 1024))
 ok "many files: ended at the reserve, $free MiB left for a reserve of 60 (less one sample: half a second at 40 MB/s), exit 1" "$([ $rc = 1 ] && [ $free -ge 40 ] && grep -q 'ended at the limit' /tmp/out && echo yes || echo no)"
-fresh; dump 20261201-022500 5000000; head -c 130000000 /dev/zero > /dst/other; pull; rm /dst/other
+fresh; dump 20261201-022500 5000000; head -c 130000000 /dev/zero > /dst/d/other; AFLDB_OFFHOST_TOTAL_MIB=9000 pull; rm /dst/d/other
 ok "too little free space at the start: nothing is transferred, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && ! one 2> /dev/null && echo yes || echo no)"
 export AFLDB_OFFHOST_TOTAL_MIB=100
 fresh; (cd /tmp/src && seq -f '%05g.dump.sha256' 1 40000 | xargs touch); BW=0 AFLDB_OFFHOST_MAX_FILES=300 pull; files=$(find /dst/d | wc -l)
@@ -55,7 +57,7 @@ for sig in TERM KILL INT HUP; do for who in script watch group; do
   if [ $sig$who = INTscript ]; then  # bash leaves the decision to the command it waits for: nothing ends, so the limits must still be there
     ok "SIGINT to the script alone: script, watch and transfer all go on ($after rsync processes)" "$([ $after -ge 2 ] && kill -0 $p && kill -0 $watch && echo yes || echo no)"
   else ok "SIG$sig to the $who during the transfer: $before rsync processes before, $after two seconds later, no receipt" "$([ $before -ge 2 ] && [ $after = 0 ] && [ ! -s /tmp/fd3 ] && echo yes || echo no)"; fi
-  kill -9 $p 2> /dev/null; wait $p 2> /dev/null
+  kill -9 $p 2> /dev/null; wait $p 2> /dev/null; flock -w 20 /dst/d.lock true   # what is left of the killed run ends first
 done; done
 fresh
 dump 20261201-022500 5000000
@@ -79,6 +81,8 @@ fresh; dump 20261201-022500 5000000; pull; sum=$(sha256sum < "/dst/d/$b"); dump 
 AFLDB_OFFHOST_FS_MIB=199 pull; ok "a filesystem larger than allowed is refused before anything happens, exit 1" "$([ $rc = 1 ] && grep -q 'is it mounted' /tmp/out && [ ! -s /tmp/fd3 ] && [ "$(sha256sum < "/dst/d/$b")" = "$sum" ] && [ "$(ls /dst/d/*.dump | wc -l)" = 1 ] && echo yes || echo no)"
 AFLDB_OFFHOST_FS_MIB=200 pull; ok "one of exactly the allowed size is accepted" "$([ $rc = 0 ] && grep -q 'RECEIVED .*20261202' /tmp/fd3 && echo yes || echo no)"
 fresh
+cp /tmp/bin/rsync /tmp/rsync.real
+fresh; dump 20261201-022500 5000000; AFLDB_OFFHOST_TEST_NOW=1798000000 bash "$S" /tmp/src/ /dst/d// 3> /tmp/fd3 > /tmp/out 2>&1; rc=$?; ok "a directory given with slashes at its end is the same directory" "$([ $rc = 0 ] && one > /dev/null && [ -e /dst/d/.verified-afldb_prod-20261201-022500.dump ] && echo yes || echo no)"
 printf '#!/bin/bash\nhead -c 60000000 /dev/zero > /dst/d/grown || exit 11\n' > /tmp/bin/rsync
 fresh; pull; size=$(stat -c %s /dst/d/grown)
 ok "[simulated sender] a file that grows without end stops at the kernel's limit ($size bytes), exit 1" "$([ $rc = 1 ] && [ "$size" = 20971520 ] && echo yes || echo no)"
@@ -86,6 +90,15 @@ for v in 0 x -5 1.5 ''; do AFLDB_OFFHOST_MAX_MIB=$v bash /new.sh /tmp/src/ /dst/
   if [ -z "$v" ]; then ok "an empty setting means the default (then no room here: 1)" "$([ $r = 1 ] && echo yes || echo no)"; else ok "limit '$v' refused, exit 2" "$([ $r = 2 ] && echo yes || echo no)"; fi; done
 fresh
 S=/new.sh
+dump 20261201-022500 5000000; quiet() { [ $rc = 1 ] && grep -q "$1" /tmp/out && [ ! -s /tmp/fd3 ] && [ "$(find /dst/d -mindepth 1 | wc -l)" = 0 ] && echo yes || echo no; }
+echo fsid=0123456789abcdef > /dst/d.volume; pull; ok "a mounted filesystem that is not the recorded one is refused, exit 1" "$(quiet 'is not the one recorded')"
+rm /dst/d.volume; pull; ok "no record: refused" "$(quiet 'is not the one recorded')"; ln -s /tmp/x /dst/d.volume; echo "fsid=$(stat -f -c %i /dst/d)" > /tmp/x; pull; ok "a record that is a link: refused" "$(quiet 'is not the one recorded')"; rm /dst/d.volume; rec
+: > /dst/d.transition; pull; ok "an unfinished rollback: refused" "$(quiet 'is not finished')"; rm /dst/d.transition
+mv /dst/d.lock /dst/x; pull; ok "no lock file: refused" "$(quiet 'no volume was made')"; mv /dst/x /dst/d.lock
+exec 7< /dst/d.lock; flock -n 7; pull; ok "the volume's own commands keep the pull out" "$(quiet 'lock unavailable')"; exec 7<&-
+mkdir /dst/plain; : > /dst/plain.lock; echo "fsid=$(stat -f -c %i /dst/plain)" > /dst/plain.volume; AFLDB_OFFHOST_TEST_NOW=1798000000 bash $S /tmp/src/ /dst/plain 3> /tmp/fd3 > /tmp/out 2>&1; rc=$?
+ok "an ordinary directory on a filesystem of 1 MiB, with a matching record: refused (review A16)" "$([ -z "$(ls -A /dst/plain)" ] && quiet 'is not a mount point')"
+cp /tmp/rsync.real /tmp/bin/rsync; pull; ok "control: the same pull is accepted when all of it is in order" "$([ $rc = 0 ] && grep -q '^RECEIVED' /tmp/fd3 && echo yes || echo no)"; fresh
 exec 8</dst/d
 flock -n 8 || exit 2
   pull

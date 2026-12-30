@@ -156,7 +156,7 @@ echo "== D4 REHEARSAL $(date -u +%FT%TZ) host=$(hostname) user=$(id -un) workspa
 echo "-- 0. the packet pin and the node_modules pin"
 t "SHA256SUMS: every staged member verifies (sha256sum -c --strict)" bash -c "cd '$S' && sha256sum -c --strict SHA256SUMS"
 echo "SHA256SUMS digest (the RUNBOOK section 0 pin): $(sha256sum < "$S/SHA256SUMS" | cut -c1-64), $(wc -l < "$S/SHA256SUMS") lines"
-t "the staged scripts directory holds exactly the manifest and its fifteen members (sixteen entries; C8 r3)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 16 ]"
+t "the staged scripts directory holds exactly the manifest and its sixteen members (seventeen entries; C8 r7)" bash -c "[ \"\$(find '$S' -mindepth 1 -maxdepth 1 | wc -l)\" = 17 ]"
 [ "$F" = 0 ] || { echo "STOP the staged packet does not match its manifest: nothing else is tested"; exit 1; }
 LOCKF=$(dirname "$NM")/package-lock.json; LK=$(sha256sum < "$LOCKF" 2>/dev/null | cut -c1-64)
 echo "node_modules package-lock: ${LK:-unreadable} ($LOCKF)"
@@ -279,8 +279,8 @@ for g in afldb_root_file afldb_lease_check afldb_lease; do
   t "r12 lease function $g identical in P2 and r1-m119-migrate.sh (CAND5)" bash -c "[ '$(fn "$S/r1-p2-ff.sh" $g)' = '$(fn "$S/r1-m119-migrate.sh" $g)' ]"
 done
 lzblk() { sed -n '/^# --- R6 r12 use lease/,/^# --- end of the r12 use lease$/p' "$1"; }
-lz_same() { local f; for f in r1-p3-build r1-p4-gate-promote r1-p5-accept r1-m119-migrate; do [ "$(lzblk "$S/$f.sh" | sha256sum)" = "$(lzblk "$S/r1-p2-ff.sh" | sha256sum)" ] || return 1; done; [ "$(lzblk "$S/r1-p2-ff.sh" | wc -l)" -gt 20 ]; }
-t "the whole r12 lease block (comment included) is byte-identical in P2, P3, P4, P5 and r1-m119-migrate.sh" lz_same
+lz_same() { local f; for f in r1-p3-build r1-p4-gate-promote r1-p5-accept r1-m119-migrate r1-writer-guard; do [ "$(lzblk "$S/$f.sh" | sha256sum)" = "$(lzblk "$S/r1-p2-ff.sh" | sha256sum)" ] || return 1; done; [ "$(lzblk "$S/r1-p2-ff.sh" | wc -l)" -gt 20 ]; }
+t "the whole r12 lease block (comment included) is byte-identical in P2, P3, P4, P5, r1-m119-migrate.sh and r1-writer-guard.sh (C8 r7)" lz_same
 m119blk() { sed -n '/^# --- CAND5 migration 119 state (8 Dec 2026)/,/^# --- end of the CAND5 migration 119 state$/p' "$1"; }
 m119_same() { local a b; a=$(m119blk "$S/r1-m119-migrate.sh" | sha256sum | cut -c1-64); b=$(m119blk "$S/r1-p4-gate-promote.sh" | sha256sum | cut -c1-64)
   echo "  m119 state block: $(m119blk "$S/r1-m119-migrate.sh" | wc -l) lines, sha256 $a (m119) / $b (P4)"; [ "$a" = "$b" ] && [ "$(m119blk "$S/r1-p4-gate-promote.sh" | wc -l)" -gt 40 ]; }
@@ -297,8 +297,8 @@ origin_history() { local c; for c in $BASE $CAND $CAND5 $DEV5 $PCAND $SUPC $MERG
   && git -C "$W/origin.git" merge-base --is-ancestor "$TESTED" "$OLD" && git -C "$W/origin.git" merge-base --is-ancestor "$SERVE" "$OLD"; }
 t "origin refs/heads/main = BASE = PREP = <T> $BASE (ls-remote)" origin_main_is_base
 t "origin holds PREP (= <T>), CAND-M 3439bb3f, CAND5 24a21815, DEV5 0fed73d1, a21eeb05, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP strictly descends from CAND-M, CAND-M from CAND5, CAND5 from DEV5, DEV5 from a21eeb05, a21eeb05 from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
-base_manifest() { git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" && [ "$(git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | wc -l)" = 15 ]; }
-t "SHA256SUMS at the bundle's main (BASE = <T>) is byte-identical to the staged manifest (15 lines): the reviewed main carries exactly the packet under test" base_manifest
+base_manifest() { git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" && [ "$(git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | wc -l)" = 16 ]; }
+t "SHA256SUMS at the bundle's main (BASE = <T>) is byte-identical to the staged manifest (16 lines): the reviewed main carries exactly the packet under test" base_manifest
 lock_sets() { local ckl=$W/candm-package-lock.json; git -C "$W/origin.git" show "$CAND:package-lock.json" > "$ckl" && [ "$(sha256sum < "$ckl" | cut -c1-64)" = "$CAND_LOCK_SHA" ] && "$NODE" -e '
 const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")), b = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
 const strip = (l) => { const p = { ...l.packages }; p[""] = { ...p[""] }; delete p[""].engines; return p; };
@@ -403,13 +403,15 @@ t "P4: the restart deadline is at most 30 minutes after the cutoff (checked befo
 t "P4 (Astra r1): the sitting-date check on the date of CUTOFF_LOCAL follows the 30-minute check"  before "$S/r1-p4-gate-promote.sh" '[ $((RESTART_BY - CUTOFF)) -le 1800 ]' 'r1_sitting_date "${CUTOFF_LOCAL%% *}"'
 t "P4 (Astra r1): the sitting-date check precedes r1_at_cand"                       before "$S/r1-p4-gate-promote.sh" 'r1_sitting_date "${CUTOFF_LOCAL%% *}"' 'r1_at_cand "$CHK"'
 t "P4 (Astra r1): the sitting-date check precedes the lease"                        before "$S/r1-p4-gate-promote.sh" 'r1_sitting_date "${CUTOFF_LOCAL%% *}"' 'afldb_lease "$HOLD_ID"'
+p4_guard_order() { before "$S/r1-p4-gate-promote.sh" 'm119_state "$CHK/.env" 119 ||' 'm119_guard "$CHK/.env" before-promote ||' && before "$S/r1-p4-gate-promote.sh" 'm119_guard "$CHK/.env" before-promote ||' 'deploy/release.mjs host-gate'; }
 t "P4 (CAND5, reviewer F-004): the 119-state check follows the lease"            before "$S/r1-p4-gate-promote.sh" 'afldb_lease "$HOLD_ID" || exit 1' 'm119_state "$CHK/.env" 119 ||'
 t "P4 (CAND5): the 119-state check precedes the host gate (and so the promote)"    before "$S/r1-p4-gate-promote.sh" 'm119_state "$CHK/.env" 119 ||' 'deploy/release.mjs host-gate'
+t "P4 (C8 r7): the writer guard follows the 119-state check and precedes the host gate" p4_guard_order
 t "m119: the sitting-date check precedes the lease"                                before "$S/r1-m119-migrate.sh" 'r1_sitting_date "$SITTING_DATE" || exit 1' 'afldb_lease "$HOLD_ID" || exit 1'
 t "m119: r1_at_cand precedes m119_bytes"                                           before "$S/r1-m119-migrate.sh" 'r1_at_cand "$CHK" "$CAND" || exit 1' 'm119_bytes "$CHK" "$CAND" || exit 1'
 t "m119: m119_bytes precedes the backup row"                                       before "$S/r1-m119-migrate.sh" 'm119_bytes "$CHK" "$CAND" || exit 1' 'm119_row_backup'
-m119_hook() { [ "$(mainof "$S/r1-m119-migrate.sh" | grep -cF 'm119_row_apply "$CHK" "$ENVF" "$BD" "afldb_lease_check $HOLD_ID before-migrate" || exit 1')" = 1 ]; }
-t "m119 apply passes the lease re-check as the hook run immediately before the runner writes" m119_hook
+m119_hook() { [ "$(mainof "$S/r1-m119-migrate.sh" | grep -cF 'm119_row_apply "$CHK" "$ENVF" "$BD" "m119_last_look $HOLD_ID $ENVF" || exit 1')" = 1 ] && grep -qF 'm119_last_look() { afldb_lease_check "$1" before-migrate && m119_guard "$2" before-migrate; }' "$S/r1-m119-migrate.sh"; }
+t "m119 apply passes the lease re-check and the writer guard (C8 r7) as the hook run immediately before the runner writes" m119_hook
 m119_vgate() { local v; v=$(mainof "$S/r1-m119-migrate.sh" | sed -n '/^  verify)$/,/;;$/p'); echo "  verify branch: $(grep -c . <<< "$v") lines"   # review-fixes 8 Dec, B-01
   [ "$(sed -n 2p <<< "$v")" = '    r1_sitting_date "$SITTING_DATE" || exit 1' ] && [ "$(sed -n 3p <<< "$v")" = '    m119_state "$ENVF" 119 || exit 1' ] && [ "$(mainof "$S/r1-m119-migrate.sh" | grep -c 'r1_sitting_date "$SITTING_DATE" || exit 1')" = 3 ]; }
 t "m119 verify (B-01): the sitting-date check is the branch's first command, directly before its one state read; all three modes carry it" m119_vgate
@@ -1068,8 +1070,8 @@ mut_hash_differs() { [ -n "$WANT" ] && [ "$WANT" != "$GOT" ] && [ "$WANT" = "$(s
 t "the fixture copy's sha256 differs from the manifest entry for r1-p4-gate-promote.sh (the entry exists and equals the shipped P4)" mut_hash_differs
 t "control: the manifest against a directory holding the UNMUTATED copy passes sha256sum -c --strict" bash -c "cd '$MCTL' && sha256sum -c --strict SHA256SUMS > /dev/null"
 MOUT=$(cd "$MUT" && sha256sum -c --strict SHA256SUMS 2>&1); MRC=$?; printf '%s\n' "$MOUT" | grep -v ': OK$' | sed 's/^/    /'
-mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 14 ]; }
-t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other fourteen members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
+mut_manifest_fails() { [ "$MRC" != 0 ] && grep -qx 'r1-p4-gate-promote.sh: FAILED' <<< "$MOUT" && [ "$(grep -c ': OK$' <<< "$MOUT")" = 15 ]; }
+t "the manifest against a directory holding the fixture copy FAILS (rc non-zero; r1-p4-gate-promote.sh: FAILED; the other fifteen members OK): a fixture-dated packet cannot pass the printed section 0 pin" mut_manifest_fails
 t "the manifest file itself is unchanged in that directory (the printed digest alone would NOT catch the mutation; the -c step does)" bash -c "[ \"\$(sha256sum < '$MUT/SHA256SUMS' | cut -c1-64)\" = \"\$(sha256sum < '$S/SHA256SUMS' | cut -c1-64)\" ]"
 mut_literals() { local a b; a=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$CUTOFF_LOCAL" ) 2>&1 ); b=$( ( R1_LIB_ONLY=1; . "$MP4"; p4_cutoff "$RESTART_BY_LOCAL" 'restart deadline' ) 2>&1 )
   echo "  fixture copy: cutoff $a restart-by $b"; [ "$a" = "$CEXP" ] && [[ $b =~ ^[0-9]{10}$ ]] && [ "$b" -gt "$a" ]; }
@@ -1126,6 +1128,10 @@ nm_diff() { local d; d=$(diff "$S/r1-p2-ff.sh" "$NFX/r1-p2-ff.sh"); [ "$(grep -c
 nmr() { NMO=$( ( cd "$W" && HOME=$1 bash "$NMS" "${@:2}" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'; }    # the fixture-dated copy
 nmrs() { NMO=$( ( cd "$W" && HOME=$1 bash "$NMSHIP" "${@:2}" ) 2>&1 ); NMRC=$?; printf '%s\n' "$NMO" | sed 's/^/    | /'; }  # the shipped bytes
 H32() { printf "$1%.0s" $(seq 1 32); }
+# C8 r5: the G0 line ends with outcome= and the class (qualified endpoint here; the owner-held-copy class is tested by ../../cycle-20261230c/351/tests/rows-test.sh); preserve reads the sitting's own line
+gol() { printf 'GATE ACCEPT RELEASE-G0 GO transport=production boot=%s access-epoch=%s pin-rev=X checker-rev=Y authority-record=Y wrapper-packet=Z owner-checks-at=1 reverify-at=2 version-at=3 verdict-at=%s confirm-at=5 checked-at=6 clock=c' "$(H32 c)" "$(H32 d)" "$1"; }   # VERDICT-AT
+gpv() { printf 'OWNER VERDICT G0 PASS transport=production ssh=ssh.exe date=%s invocation=%s dump=%s sha256=%s dispatch=ok g0a-nonce=%s g0a-at=%s g0a-boot=%s g0a-access-epoch=%s offhost=ok g0b-nonce=%s g0b-at=%s outcome=pass qualification=pinned qual-sha256=%s' "$1" "$(H32 1)" "afldb_prod-${1//-/}-022003.dump" "$(printf %s "$1" | sha256sum | cut -c1-64)" "$(H32 4)" "$2" "$(H32 5)" "$(H32 6)" "$(H32 7)" "$2" "$(H32 8)$(H32 8)"; }   # DATE G0A-AT
+gpass() { printf 'G0 PROD RESULT PASS\n%s\n' "$(gpv "$1" "$2")"; }   # DATE G0A-AT: a g0.txt body with its one OWNER VERDICT line
 ev44() { printf 'BOOT-ID %s\nACCESS-EPOCH %s\nOWNER CHECKS RESULT PASS (%s)\n' "$(H32 "$1")" "$(H32 "$2")" "$3" > "$4"; }
 nmsum() { (cd "$1" && find . -mindepth 1 | sort; find . -type f -exec sha256sum {} + | sort); }   # names and sha256 of everything under $1 (dotfiles, the marker, included)
 lsm() { ls "$NH" | grep '^afldb-r9-accept-morning-' | tr '\n' ' '; }                               # the morning archives that exist under the private HOME
@@ -1134,7 +1140,7 @@ t "fixture: r1-next-morning.sh is byte-identical to the shipped one, and the fix
 nm_noac() { nmr "$NH" preserve "$SDT"; [ "$NMRC" = 1 ] && grep -q 'is not a directory: there is no sitting evidence to preserve' <<< "$NMO" && [ ! -e "$DEST" ]; }
 t "preserve with no evidence directory (the date is the fixture p2's literal): exit 1, nothing moved" nm_noac
 mkdir "$AC"; ev44 a b sitting "$AC/afldb-r9-4.4.txt"; ev44 a b sitting "$AC/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting 4.6)' > "$AC/afldb-r9-4.6.txt"
-echo 'sitting g0' > "$AC/g0.txt"; echo 'GATE ACCEPT RELEASE-G0 GO transport=production (the sitting)' > "$AC/accept.txt"; echo 0 > "$AC/accept.exit"
+gpass "$SDT" 2026-12-09T02:31:07Z > "$AC/g0.txt"; echo 'GATE ACCEPT RELEASE-G0 GO transport=production (the sitting)' > "$AC/accept.txt"; echo 0 > "$AC/accept.exit"
 touch -d '2 hours ago' "$AC"/*; SH0=$(cd "$AC" && sha256sum -- * | sort)
 # Astra r1 MED 2: preserve's date is bound to the staged r1-p2-ff.sh beside the script
 nm_untouched() { [ "$(ls -A "$NH")" = afldb-r9-accept ] && [ "$(cd "$AC" && sha256sum -- * | sort)" = "$SH0" ] && [ ! -e "$AC/.r1-next-morning" ]; }
@@ -1174,24 +1180,23 @@ t "check with this morning's 4.4, 4.5 and 4.6: EVIDENCE FRESH, exit 0" nm_chk 0 
 # needs g0.txt to hold exactly ONE line that begins "OWNER VERDICT ", the PASS form, with exactly one date= equal to the date classified
 # and g0a-at= equal to the GO's verdict-at=.
 VAT=2026-12-10T02:31:07Z   # DEV FIXTURE: the GO line's verdict-at= and the wrapper line's g0a-at= (and g0b-at=)
-gol() { printf 'GATE ACCEPT RELEASE-G0 GO transport=production boot=%s access-epoch=%s pin-rev=X checker-rev=Y authority-record=Y wrapper-packet=Z owner-checks-at=1 reverify-at=2 version-at=3 verdict-at=%s confirm-at=5 checked-at=6 clock=c' "$(H32 c)" "$(H32 d)" "$1"; }   # VERDICT-AT
-gpv() { printf 'OWNER VERDICT G0 PASS transport=production ssh=ssh.exe date=%s invocation=%s dump=%s sha256=%s dispatch=ok g0a-nonce=%s g0a-at=%s g0a-boot=%s g0a-access-epoch=%s offhost=ok g0b-nonce=%s g0b-at=%s' "$1" "$(H32 1)" "$(H32 2)" "$(H32 3)" "$(H32 4)" "$2" "$(H32 5)" "$(H32 6)" "$(H32 7)" "$2"; }   # DATE G0A-AT
-gpass() { printf 'G0 PROD RESULT PASS\n%s\n' "$(gpv "$1" "$2")"; }   # DATE G0A-AT: a g0.txt body with its one OWNER VERDICT line
 GOL=$(gol "$VAT"); GOK=$(gpass 2026-12-10 "$VAT")
+gx() { if grep -q "^OWNER VERDICT G0 PASS" "$1/g0.txt"; then echo 0; else echo 1; fi > "$1/g0.exit"; }   # the wrapper's own exit code, as ws-gate-g0 keeps it
 nm_clsx() { # CLASSIFY-DATE EXIT TEXT G0-TEXT ACCEPT-LAST-LINE ACCEPT-EXIT: a refusal never prints a RESULT PASS line
-  printf '%s\n' "$4" > "$AC/g0.txt"; printf 'ACCEPT owner-checks PASS\n%s\n' "$5" > "$AC/accept.txt"; echo "$6" > "$AC/accept.exit"
-  nmr "$NH" classify "$1"; [ "$NMRC" = "$2" ] && grep -q -- "$3" <<< "$NMO" && { [ "$2" = 0 ] || ! grep -q '^NEXT-MORNING RESULT PASS' <<< "$NMO"; }; }
+  printf '%s\n' "$4" > "$AC/g0.txt"; gx "$AC"; printf 'ACCEPT owner-checks PASS\n%s\n' "$5" > "$AC/accept.txt"; echo "$6" > "$AC/accept.exit"
+  nmr "$NH" classify "$1"; [ "$NMRC" = "$2" ] && grep -q -- "$3" <<< "$NMO" && { [ "$2" = 0 ] || ! grep -q '^NEXT-MORNING RESULT PASS' <<< "$NMO"; } \
+    && case $2 in 0) [ "$(tail -n 1 <<< "$NMO")" = 'NEXT-MORNING OUTCOME PASS' ];; 1) tail -n 1 <<< "$NMO" | grep -qE '^NEXT-MORNING OUTCOME (FAIL|STOP|NOT-JUDGED|MISSING-EVIDENCE|INVALID-EVIDENCE|EXECUTION-FAILURE)$';; esac; }
 nm_cls() { nm_clsx 2026-12-10 "$@"; }   # EXIT TEXT G0-TEXT ACCEPT-LAST-LINE ACCEPT-EXIT, at the derived next morning (sitting 2026-12-09)
-nm_cls_none() { rm -f "$AC/g0.txt" "$AC/accept.txt" "$AC/accept.exit"; nmr "$NH" classify 2026-12-10; [ "$NMRC" = 1 ] && grep -q '^NEXT-MORNING RESULT EVIDENCE: .*g0.txt is missing' <<< "$NMO"; }
+nm_cls_none() { rm -f "$AC/g0.txt" "$AC/g0.exit" "$AC/accept.txt" "$AC/accept.exit"; nmr "$NH" classify 2026-12-10; [ "$NMRC" = 1 ] && grep -q '^NEXT-MORNING RESULT EVIDENCE: .*g0.txt is missing' <<< "$NMO"; }
 t "classify before the gate ran: RESULT EVIDENCE (missing), NOT a backup failure" nm_cls_none
-G0FAIL=$'FAIL scheduled origin unproven: /var/lib/afldb-backup/published/afldb_prod-20261210-022000.dump has 3997 bytes, the seal says 3996\nG0 PROD RESULT FAIL: STOP, the release is deferred, production unchanged\nAFLDB-VERIFY RESULT G0 STOP nonce=n host=afldb-prod\nOWNER VERDICT G0 STOP transport=production date=2026-12-10 step=G0a nonce=n exit=1 reason="the production verifier answered STOP"'
+G0FAIL=$'FAIL scheduled origin unproven: /example/published/afldb_prod-20261210-022000.dump has 3997 bytes, the seal says 3996\nG0 PROD RESULT FAIL: STOP, the release is deferred, production unchanged\nAFLDB-VERIFY RESULT G0 STOP nonce=n host=afldb-prod\nOWNER VERDICT G0 STOP transport=production date=2026-12-10 step=G0a nonce=n exit=1 reason="the production verifier answered STOP" outcome=fail qualification=pinned qual-sha256='"$(H32 8)$(H32 8)"
 t "classify GO (exit 0, checker-rev=, authority-record=, wrapper-packet=) with ONE real-shaped OWNER VERDICT G0 PASS line (date=2026-12-10, g0a-at= the GO's verdict-at=): RESULT PASS, exit 0" nm_cls 0 '^NEXT-MORNING RESULT PASS: GATE ACCEPT RELEASE-G0 GO' "$GOK" "$GOL" 0
 t "  ... and it names the derived next morning and the verdict date" nm_cls 0 'for 2026-12-10 (the next morning of the sitting 2026-12-09; G0 verdict date=2026-12-10), are accepted' "$GOK" "$GOL" 0
 t "classify a GO line WITHOUT wrapper-packet= (an older checker): not PASS (UNCLASSIFIED)" nm_cls 1 '^NEXT-MORNING RESULT UNCLASSIFIED' "$GOK" "${GOL/ wrapper-packet=Z/}" 0
 t "classify a GO line with exit 1: not PASS" nm_cls 1 '^NEXT-MORNING RESULT UNCLASSIFIED' "$GOK" "$GOL" 1
 # Astra r1 MED 2: the requested date is the DERIVED next calendar date of the marker's sitting; a PASS is bound to it by the verdict line.
 nm_clswrong() { # REQUESTED DERIVED SITTING G0-TEXT GO-LINE: a perfectly good PASS set, but the requested date is not the derived one
-  printf '%s\n' "$4" > "$AC/g0.txt"; printf 'ACCEPT owner-checks PASS\n%s\n' "$5" > "$AC/accept.txt"; echo 0 > "$AC/accept.exit"
+  printf '%s\n' "$4" > "$AC/g0.txt"; gx "$AC"; printf 'ACCEPT owner-checks PASS\n%s\n' "$5" > "$AC/accept.txt"; echo 0 > "$AC/accept.exit"
   local b; b=$(nmsum "$AC"); nmr "$NH" classify "$1"
   [ "$NMRC" = 2 ] && grep -qF "STOP classify $1: the next morning of the preserved sitting $3 (marker $AC/.r1-next-morning) is $2, and classify takes exactly that date (the gate's G0DATE); nothing was classified" <<< "$NMO" \
     && ! grep -q 'NEXT-MORNING RESULT' <<< "$NMO" && [ "$(nmsum "$AC")" = "$b" ]; }
@@ -1212,7 +1217,7 @@ t "classify a real-shaped G0 backup FAIL (r8 verify-final log form) with the wra
 t "classify FAIL lines WITHOUT the wrapper's authenticated STOP verdict: not a backup failure (UNCLASSIFIED; the owner reads it)" nm_cls 1 '^NEXT-MORNING RESULT UNCLASSIFIED' "$(head -n 2 <<< "$G0FAIL")" 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
 t "classify a wrapper date refusal (usage: afldb-verify-call.sh ...): RESULT BLOCKED, not a backup failure" nm_cls 1 '^NEXT-MORNING RESULT BLOCKED' 'usage: afldb-verify-call.sh [--known-hosts <file>] ... g0 <date> | a2 accepted ...' 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
 t "classify a core date refusal (STOP usage: <YYYY-MM-DD Melbourne date ...): RESULT BLOCKED" nm_cls 1 '^NEXT-MORNING RESULT BLOCKED' 'STOP usage: <YYYY-MM-DD Melbourne date of the run, 2026-11-24..29>' 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
-t "classify no qualified off-host endpoint: RESULT BLOCKED" nm_cls 1 '^NEXT-MORNING RESULT BLOCKED' 'OWNER VERDICT G0 STOP transport=production date=2026-12-10 step=g0b reason="no qualified off-host endpoint is pinned"' 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
+t "classify no qualified off-host endpoint: RESULT BLOCKED" nm_cls 1 '^NEXT-MORNING RESULT BLOCKED' 'OWNER VERDICT G0 STOP transport=production date=2026-12-10 step=g0b reason="no qualified off-host endpoint is pinned" outcome=not-judged qualification=none qual-sha256=none' 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
 t "classify NO-GO on owner-evidence parts only (owner-checks,fresh): RESULT EVIDENCE, NOT a backup failure" nm_cls 1 '^NEXT-MORNING RESULT EVIDENCE: NO-GO on owner-evidence parts only (failed=owner-checks,fresh)' 'G0 PROD RESULT PASS' 'GATE ACCEPT RELEASE-G0 NO-GO failed=owner-checks,fresh reason="x"' 1
 t "classify NO-GO failed=verdict with no recognised G0 text: UNCLASSIFIED" nm_cls 1 '^NEXT-MORNING RESULT UNCLASSIFIED' 'something else' 'GATE ACCEPT RELEASE-G0 NO-GO failed=verdict reason="x"' 1
 touch -d '3 hours ago' "$AC/g0.txt" "$AC/accept.txt" "$AC/accept.exit"
@@ -1263,7 +1268,7 @@ if [ $DATED = 1 ]; then   # DATED PACKET: the SHIPPED r1-next-morning.sh beside 
   echo "  shipped dated p2: SITTING_DATE $SL; derived next morning $SLN (GNU date) = $SLNA (plain arithmetic); neighbours $SLO, $SLN2"
   t "DATED: the derived next morning of $SL is $SLN by GNU date and $SLNA by plain arithmetic (month and year ends included), the day before is $SLO (its next day is $SL), $SLN2 is two days on, and none is $SL" bash -c "[ '$SLN' = '$SLNA' ] && [ '$SLN' != '$SL' ] && [ '$SLO' != '$SL' ] && [ '$(nextday_awk "$SLO")' = '$SL' ] && [ '$(nextday_awk "$SLN")' = '$SLN2' ]"
   ev44 a b sittingD "$ACD/afldb-r9-4.4.txt"; ev44 a b sittingD "$ACD/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting D 4.6)' > "$ACD/afldb-r9-4.6.txt"
-  echo 'sitting D g0' > "$ACD/g0.txt"; echo 'GATE ACCEPT RELEASE-G0 GO transport=production (the sitting)' > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"
+  gpass "$SL" "${SL}T02:31:07Z" > "$ACD/g0.txt"; echo 'GATE ACCEPT RELEASE-G0 GO transport=production (the sitting)' > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"
   touch -d '2 hours ago' "$ACD"/*; SHD=$(cd "$ACD" && sha256sum -- * | sort)
   nmd_untouched() { [ "$(ls -A "$NHD")" = afldb-r9-accept ] && [ "$(cd "$ACD" && sha256sum -- * | sort)" = "$SHD" ] && [ ! -e "$ACD/.r1-next-morning" ]; }
   nmd_pwrong() { nmrd preserve "$1"; [ "$NMRC" = 2 ] && grep -qF "STOP $1 is not the staged packet's sitting date (r1-p2-ff.sh beside this script has SITTING_DATE '$SL')" <<< "$NMO" && grep -qF 'nothing was moved' <<< "$NMO" && nmd_untouched; }
@@ -1274,7 +1279,7 @@ if [ $DATED = 1 ]; then   # DATED PACKET: the SHIPPED r1-next-morning.sh beside 
   sleep 1.2   # the gate files below must be strictly newer than the marker
   GOLD=$(gol "$VATD"); GOKD=$(gpass "$SLN" "$VATD")
   nmd_clsx() { # CLASSIFY-DATE: the gate files are written first, so the date check alone decides
-    printf '%s\n' "$GOKD" > "$ACD/g0.txt"; printf 'ACCEPT owner-checks PASS\n%s\n' "$GOLD" > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"; nmrd classify "$1"; }
+    printf '%s\n' "$GOKD" > "$ACD/g0.txt"; gx "$ACD"; printf 'ACCEPT owner-checks PASS\n%s\n' "$GOLD" > "$ACD/accept.txt"; echo 0 > "$ACD/accept.exit"; nmrd classify "$1"; }
   nmd_cwrong() { local b; b=$(cd "$ACD" && find . -mindepth 1 | sort; cd "$ACD" && find . -type f -exec sha256sum {} + | sort); nmd_clsx "$1"
     [ "$NMRC" = 2 ] && grep -qF "STOP classify $1: the next morning of the preserved sitting $SL (marker $ACD/.r1-next-morning) is $SLN, and classify takes exactly that date (the gate's G0DATE); nothing was classified" <<< "$NMO" && ! grep -q 'NEXT-MORNING RESULT' <<< "$NMO"; }
   for d in "$SL" "$SLO" "$SLN2"; do t "DATED shipped: classify $d (a real date, not the derived $SLN) over a complete PASS set: exit 2, 'nothing was classified', no RESULT line" nmd_cwrong "$d"; done
@@ -1293,7 +1298,7 @@ echo "  month-end cycle: fixture p2 SITTING_DATE 2026-12-31, its derived next mo
 SDT3=2026-12-31; ND3=2027-01-01; DEST3=$NH/afldb-r9-accept-sitting-$SDT3; MD3=$NH/afldb-r9-accept-morning-$ND3; VAT3=2027-01-01T02:31:07Z; nm_date "$SDT3"
 t "fixture re-dated for the month-end cycle: exactly one differing line, SITTING_DATE='$SDT3' # FIXTURE-NOT-APPROVED" nm_diff "$SDT3"
 mkdir -p "$AC"; ev44 1 2 sitting3 "$AC/afldb-r9-4.4.txt"; ev44 1 2 sitting3 "$AC/afldb-r9-4.5.txt"; echo '== afldb-verify-call (sitting 3 4.6)' > "$AC/afldb-r9-4.6.txt"
-echo 'sitting 3 g0' > "$AC/g0.txt"; touch -d '2 hours ago' "$AC"/*
+gpass "$SDT3" 2026-12-31T02:31:07Z > "$AC/g0.txt"; touch -d '2 hours ago' "$AC"/*
 nm_pres3() { nmr "$NH" preserve "$SDT3"; [ "$NMRC" = 0 ] && [ -f "$DEST3/afldb-r9-4.6.txt" ] && grep -qx "sitting=$SDT3" "$AC/.r1-next-morning" && [ "$(ls -A "$AC")" = .r1-next-morning ]; }
 t "month-end: preserve $SDT3 (= the fixture p2 literal): the sitting's files moved to afldb-r9-accept-sitting-$SDT3, the marker names $SDT3" nm_pres3
 sleep 1.2   # this morning's files must be strictly newer than the marker
@@ -1312,7 +1317,12 @@ t "month-end: close $ND3 (the derived date): the archive is exactly $MD3 (the th
 
 echo "-- R. r1-ready.sh (finding (f); Astra r1 MED 3): the shipped bytes STOP on every pending input; a FIXTURE-NOT-APPROVED copy with every input filled PASSes (input 4 = ONE complete RUNBOOK section 6 statement); no network"
 RH=$W/rhome; mkdir -p "$RH"   # a private HOME for r1-ready.sh: no next-morning marker unless a test makes one
-rdy() { RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" ${RDENV:-} bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }   # RDENV: extra NAME=VALUE for the caller's environment
+rdorigin() { # CK (C8 r6, A10): give the fixture clone an origin of its own holding exactly its refs/remotes/origin/* (main = its HEAD), as after a fetch
+  [ -d "$1/.git" ] || return 0; local o=$1.origin.git; [ -d "$o" ] || { git init -q --bare "$o" && printf '%s\n' "$1/.git/objects" > "$o/objects/info/alternates" && git -C "$1" remote add origin "$o"; } || return 1
+  git -C "$1" update-ref refs/remotes/origin/main HEAD; git -C "$o" for-each-ref --format='delete %(refname)' refs/heads/ | git -C "$o" update-ref --stdin
+  git -C "$1" for-each-ref --format='create refs/heads/%(refname:lstrip=3) %(objectname)' refs/remotes/origin/ | git -C "$o" update-ref --stdin; }
+rdy() { rdorigin "$2" || { echo "STOP fixture origin for $2"; exit 1; }
+  RDO=$( ( cd "$W" && env HOME="$RH" PATH="$SHIM:$PATH" ${RDENV:-} bash "$@" ) 2>&1 ); RDRC=$?; printf '%s\n' "$RDO" | sed 's/^/    | /'; }   # RDENV: extra NAME=VALUE for the caller's environment
 ckg() { git -C "$1" add -A && git -C "$1" -c user.name=d4-rehearsal -c user.email=d4-rehearsal@invalid commit -q --allow-empty -m "$2"; }
 PK=docs/v2/evidence/release-18a018d6-successor-20261201; R7X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128; R9X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128; R8X=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 # The bundle carries no packet commit, so a fixture owner clone CKS holds (1) an OLDER re-pin's manifest, SREVO, then (2) exactly the
@@ -1333,16 +1343,19 @@ else
   RDSD_RE="^READY sitting-date PASS $SL in P1, P2, P3, r1-rawhead.sh and r1-m119-migrate.sh"; RDWIN_RE="^READY window PASS cutoff $CU, restart by $RB (Australia/Melbourne)"
   RD5='3 input(s) pending (approval endpoint g0-date)'; RDPK='4 input(s) pending (packet approval endpoint g0-date)'; RDNM='4 input(s) pending (approval endpoint g0-date next-morning)'
 fi
-rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q "^READY packet PASS staged scripts verify; manifest $MANS = SHA256SUMS at SREV4 ${SREVS:0:12}" <<< "$RDO" \
+rd_shipped() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS" qualified-endpoint; [ "$RDRC" = 1 ] && grep -q "^READY packet PASS staged scripts verify; manifest $MANS = SHA256SUMS at SREV4 ${SREVS:0:12}" <<< "$RDO" \
   && grep -q '^READY next-morning PASS ' <<< "$RDO" && grep -q "$RDSD_RE" <<< "$RDO" && grep -q "$RDWIN_RE" <<< "$RDO" \
   && { [ $DATED = 0 ] || { ! grep -q '^PENDING sitting-date' <<< "$RDO" && ! grep -q '^PENDING window' <<< "$RDO"; }; } \
   && grep -qx "READY type-check PASS TC_EVIDENCE names CAND $CAND" <<< "$RDO" && grep -q '^PENDING approval: ' <<< "$RDO" && grep -q '^PENDING endpoint: ' <<< "$RDO" && grep -q '^PENDING g0-date: ' <<< "$RDO" \
   && grep -q '^READY refs PASS the migration delta CAND\.\.' <<< "$RDO" && grep -qF "READY RESULT STOP: $RD5" <<< "$RDO" && nonet; }
 t "r1-ready.sh on the SHIPPED bytes (SREV4 = a fixture commit of exactly those bytes; $([ $DATED = 1 ] && echo "DATED $SL: sitting-date, window and type-check PASS, three PENDING inputs approval endpoint g0-date" || echo 'PENDING literals: five PENDING inputs')): packet and next-morning PASS, type-check PASS, READY RESULT STOP, exit 1; no network" rd_shipped
-rd_args() { rdy "$S/r1-ready.sh" "$CKS" abc "$MANS"; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
+rd_args() { rdy "$S/r1-ready.sh" "$CKS" abc "$MANS" qualified-endpoint; [ "$RDRC" = 2 ] && grep -q 'STOP usage' <<< "$RDO"; }
 t "r1-ready.sh with a malformed SREV4: exit 2" rd_args
+rd_nocl() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS" "$@"; [ "$RDRC" = 2 ] && grep -q 'the backup class has no default' <<< "$RDO" && ! grep -q '^READY' <<< "$RDO"; }
+t "C8 r5: no backup class named: exit 2, nothing judged" rd_nocl
+t "C8 r5: a class that does not exist: exit 2, nothing judged" rd_nocl any
 rd_pk() { # SCRIPTDIR SREV MAN PATTERN: PENDING packet with PATTERN, six inputs pending, exit 1
-  rdy "$1/r1-ready.sh" "$CKS" "$2" "$3"; [ "$RDRC" = 1 ] && grep -q -- "^PENDING packet: $4" <<< "$RDO" && ! grep -q '^READY packet PASS' <<< "$RDO" \
+  rdy "$1/r1-ready.sh" "$CKS" "$2" "$3" qualified-endpoint; [ "$RDRC" = 1 ] && grep -q -- "^PENDING packet: $4" <<< "$RDO" && ! grep -q '^READY packet PASS' <<< "$RDO" \
   && grep -qF "READY RESULT STOP: $RDPK" <<< "$RDO" && nonet; }
 t "R2-001: an older re-pin's SREV4 and digest (as copied from a stale approval) with the new bytes staged: PENDING packet, STOP" rd_pk "$S" "$SREVO" "$OLDMAN" "the staged SHA256SUMS is $MANS, not the manifest digest argument $OLDMAN"
 t "R2-001: the staged digest with an older re-pin's SREV4: PENDING packet (SREV4's manifest differs), STOP" rd_pk "$S" "$SREVO" "$MANS" "$SREVO:$PK/scripts/SHA256SUMS in $CKS is not the manifest $MANS"
@@ -1350,7 +1363,7 @@ t "R2-001: an SREV4 that is not in the clone: PENDING packet, STOP" rd_pk "$S" "
 TP=$W/tampered; mkdir -p "$TP"; cp -a "$S"/. "$TP"/; echo '# tampered after staging' >> "$TP/r1-p2-ff.sh"
 t "R2-001: a staged member altered after the section 0 block: PENDING packet (does not verify), STOP" rd_pk "$TP" "$SREVS" "$MANS" "the staged scripts in $TP do not verify against their SHA256SUMS"
 mkdir -p "$RH/afldb-r9-accept"; printf 'sitting=2026-12-09\npreserved=x\nat=1\n' > "$RH/afldb-r9-accept/.r1-next-morning"
-rd_nm() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS"; [ "$RDRC" = 1 ] && grep -q '^PENDING next-morning: .*afldb-r9-accept/.r1-next-morning exists (2026-12-09): run that cycle.s row N step (6) close first' <<< "$RDO" \
+rd_nm() { rdy "$S/r1-ready.sh" "$CKS" "$SREVS" "$MANS" qualified-endpoint; [ "$RDRC" = 1 ] && grep -q '^PENDING next-morning: .*afldb-r9-accept/.r1-next-morning exists (2026-12-09): run that cycle.s row N step (6) close first' <<< "$RDO" \
   && grep -qF "READY RESULT STOP: $RDNM" <<< "$RDO"; }
 t "R2-002: an unclosed next-morning marker from an earlier cycle under HOME: PENDING next-morning, STOP" rd_nm
 rm -r -- "$RH/afldb-r9-accept"
@@ -1390,7 +1403,7 @@ fxsync() { # the fixture's own manifest regenerated, its bytes committed to CKX 
   local f; for f in $(awk '{print $2}' "$FX/SHA256SUMS"); do printf '%s  %s\n' "$(sha256sum < "$FX/$f" | cut -c1-64)" "$f"; done > "$W/fx.sums" && mv "$W/fx.sums" "$FX/SHA256SUMS" \
   && cp -a "$FX"/. "$CKX/$PK/scripts"/ && ckg "$CKX" 'FIXTURE scripts' && SREVX=$(git -C "$CKX" rev-parse HEAD) && MANX=$(sha256sum < "$FX/SHA256SUMS" | cut -c1-64) && apprv; }
 fxsync; PVX=$(pvof)
-rd_fx() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = "$1" ] && grep -q -- "$2" <<< "$RDO" && nonet; }
+rd_fx() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX" ${RDCL-qualified-endpoint}; [ "$RDRC" = "$1" ] && grep -q -- "$2" <<< "$RDO" && nonet; }
 rd_fx_pass() { rd_fx 0 '^READY RESULT PASS' && [ "$(grep -c '^READY [a-z0-9-]* PASS ' <<< "$RDO")" = 9 ] && grep -q '^READY refs PASS the migration delta CAND\.\.' <<< "$RDO" \
   && grep -q "^READY approval PASS $PK/APPROVAL-$SDX.md is exactly one complete statement and nothing else: CAND, $SDX 10:30-12:30, cutoff $SDX 11:30, restart by $SDX 11:35, SREV4 ${SREVX:0:12}, manifest ${MANX:0:12}, verify packet ${PVX:0:12} " <<< "$RDO" \
   && grep -q '^READY endpoint PASS pin present: ' <<< "$RDO"; }
@@ -1399,6 +1412,8 @@ canon_file() { # the committed approval is byte-for-byte the RUNBOOK template wi
     && [ "$(diff <(printf '%s\n' "$TPL") <(printf '%s\n' "$f") | grep -c '^>')" = 3 ] && [ "$(tail -n 1 <<< "$f")" = "$(tail -n 1 <<< "$TPL")" ]; }   # lines 1-3 carry the placeholders
 t "the canonical completed DEV statement: APPROVAL-$SDX.md at CKX HEAD is exactly the staged RUNBOOK section 6 template block with its placeholders filled (four lines, no heading, quotation mark, backtick or placeholder)" canon_file
 t "fixture with every input filled (own manifest and SREV4, sitting date today, window 11:30/11:35, the CANONICAL section 6 statement 10:30-12:30 naming the verify packet's sha256 as the whole file, endpoint pin, G0 accepting the sitting date and the next morning, no marker): READY RESULT PASS, exit 0, nine READY ... PASS lines (C8: refs is the ninth), 'READY approval PASS ... is exactly one complete statement and nothing else', 'READY endpoint PASS pin present:'" rd_fx_pass
+rd_cl() { RDCL=owner-held-copy rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX" owner-held-copy; [ "$RDRC" = 1 ] && grep -q '^PENDING endpoint: class owner-held-copy was asked for, but a qualified endpoint is committed' <<< "$RDO" && grep -qF 'READY RESULT STOP: 1 input(s) pending (endpoint)' <<< "$RDO" && nonet; }
+t "C8 r5: the same fixture asked for class owner-held-copy: PENDING endpoint alone (a committed endpoint ends that class), STOP" rd_cl
 sed -i "s|^RESTART_BY_LOCAL='$SDX 11:35'|RESTART_BY_LOCAL='$SDX 12:01'|" "$FX/r1-p4-gate-promote.sh"; fxsync
 t "fixture with the restart deadline 31 minutes after the cutoff: PENDING window, STOP" rd_fx 1 '^PENDING window: '
 sed -i "s|^RESTART_BY_LOCAL='$SDX 12:01'|RESTART_BY_LOCAL='$SDX 11:35'|" "$FX/r1-p4-gate-promote.sh"
@@ -1410,7 +1425,7 @@ t "fixture with TC_EVIDENCE PENDING: PENDING type-check, STOP" rd_fx 1 '^PENDING
 cp "$S/r1-p3-build.sh" "$FX/r1-p3-build.sh"; sed -i "s|^SITTING_DATE='[^']*'.*\$|SITTING_DATE='$SDX'   # FIXTURE-NOT-APPROVED|" "$FX/r1-p3-build.sh"; fxsync
 t "fixture restored: READY RESULT PASS again" rd_fx_pass
 # C8 row 0 input 8, both refusals through the real r1-ready.sh (c1226): every other input passes, so refs alone is pending.
-rd_refs() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; [ "$RDRC" = 1 ] && grep -qF -- "$1" <<< "$RDO" && grep -q '^READY RESULT STOP: 1 input(s) pending (refs): do not run row 1' <<< "$RDO" && nonet; }
+rd_refs() { rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX" ${RDCL-qualified-endpoint}; [ "$RDRC" = 1 ] && grep -qF -- "$1" <<< "$RDO" && grep -q '^READY RESULT STOP: 1 input(s) pending (refs): do not run row 1' <<< "$RDO" && nonet; }
 echo '-- FIXTURE' > "$CKX/src/db/migrations/121_fixture.sql"; fxsync
 t "C8: a migration 121 on main (CK HEAD): PENDING refs, STOP" rd_refs 'is not exactly the one excluded migration'
 rm "$CKX/src/db/migrations/121_fixture.sql"; echo '-- FIXTURE other bytes' >> "$CKX/src/db/migrations/120_data_issue_adjudications.sql"; ckg "$CKX" 'FIXTURE colliding branch'
@@ -1420,7 +1435,7 @@ git -C "$CKX" update-ref -d refs/remotes/origin/fixture-collides
 t "C8: that branch gone: READY RESULT PASS again" rd_fx_pass
 # Astra r1 MED 3: the approval row. Every negative leaves every OTHER input passing, so exactly one input (approval) is pending.
 rd_ap() { # FRAGMENT: exit 1; READY RESULT STOP names approval alone; its one PENDING line carries FRAGMENT; no READY approval PASS; no network
-  local ln; rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX"; ln=$(grep '^PENDING approval: ' <<< "$RDO")
+  local ln; rdy "$FX/r1-ready.sh" "$CKX" "$SREVX" "$MANX" ${RDCL-qualified-endpoint}; ln=$(grep '^PENDING approval: ' <<< "$RDO")
   [ "$RDRC" = 1 ] && [ "$(grep -c . <<< "$ln")" = 1 ] && grep -qF -- "$1" <<< "$ln" && grep -q '^READY RESULT STOP: 1 input(s) pending (approval): do not run row 1' <<< "$RDO" \
     && ! grep -q '^READY approval PASS' <<< "$RDO" && nonet; }
 # NEGATIVE CONTROL (owner requirement): a PARTIALLY filled template. CAND, SREV4, manifest, cutoff and restart are filled; the date, both

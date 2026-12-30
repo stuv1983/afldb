@@ -1,0 +1,131 @@
+# When the writer guard lasts longer than the sitting (D-R5, review finding A11)
+
+ISSUE-351, C8 r7, 30 December 2026. **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
+
+## The rule in short
+
+* The guard may be cleared by its own command in two states only: **nothing was migrated** (ledger 118, `7d92042f` serving), or **CAND serves and was accepted** (ledger 119).
+* In every other state the clear refuses, and that is intended: the database is at 119 while the older release serves.
+* Nothing ends the guard by time, by a reboot or by a lost session.
+* So imports and admin edits can stay refused for longer than a sitting. That must be **decided**, not discovered: the owner writes a decision in the sitting record **before the sitting is closed, and
+  at the latest at 18:00 of the same day**, before the first nightly job.
+
+## What works and what does not while the guard is set
+
+| | While the guard is set |
+|---|---|
+| Public pages, search, sign-in, telemetry | work (roles `afldb_app`, `afldb_auth`) |
+| Backups, the off-host copy, row N | work (`afldb_backup`). A dump does not carry the guard |
+| Migrations | work (`afldb_owner`) |
+| Nightly AFL Tables and AFL API imports, the Brownlow settle | **refused at the login**; nothing is half written |
+| E-mail intake | files are still received and stored. **Promotion is refused.** Files of match results and of player statistics get a validation error ("authority … could not be read") and must be validated again afterwards |
+| Admin edits of statistics, matches, draft, awards, links and similar | **refused**; the page shows an error and saves nothing |
+| GAP-029 stages, from any checkout | refused at the login, if they use the connection of `afldb_import` |
+
+**Backlog, not loss.** Each AFL API and AFL Tables run reads the whole season from its source, so one good run after the clear brings the data up to date. What is really lost is what only the source shows at
+one moment (a value that is later overwritten there) and the time of the editors. Outside the season that is close to nothing; in the season a missed match night is visible on the site the next day.
+
+## The eight cases
+
+"Clear" is the guard's own command. "Interruption" is a **proposal**: the longest time before the owner must have decided again.
+
+| Case | Application / database / role | Clear permitted? | What to do | Owner decides | Interruption |
+|---|---|---|---|---|---|
+| **A** ended before the migration | 7d92042f / 118 / suspended | yes, `clear aborted` | if row 5a had begun: first the refs (RUNBOOK §4a, "5a bracket": A1 again, or `m119-refs`), because A1 needs the guard. Then `G state`, `G clear aborted <TOKEN>`, row 15w, reconciliation list | nothing | the sitting only |
+| **B** migration tried, rolled back | 7d92042f / 118 / suspended | yes, `clear aborted`, after `G state` shows ledger 118 | as A. The migration is one transaction: it is there or it is not. If the ledger cannot be read, wait | whether to try again today | the sitting only |
+| **C** 119 is in, the new release was not activated (build, host gate or promote failed) | 7d92042f / 119 / suspended | **no** | best: finish the same sitting (rows 6 to 9). Otherwise the guard stays; section "Longer than one night" | go on, or stop with a date for the next sitting | until 18:00 the same day, then a decision |
+| **D** the new release serves, acceptance failed | CAND / 119 / suspended | **no**: the evidence cannot be made | repair and repeat the row inside its 30 minutes (RUNBOOK §4a), or roll back: case E. Application and ledger agree here, so the data risk of D-R5 is not present; but an unaccepted release may still be rolled back, and then it is | keep or roll back | 30 minutes |
+| **E** application rolled back | 7d92042f / 119 / suspended | **no** | the guard stays (or `G set 119` if it was cleared already). Section "Longer than one night" | the date of the next sitting; whether jobs must run before it | until 18:00 the same day, then a decision |
+| **F** the operator's session was lost | as it was / unknown until read / suspended | first read | new session, `adm-vars`, `guard-stage`, `G state`. Its line names one of the cases A to E. The token is printed by `G state`, so a lost record does not block the clear | nothing by itself | as the case found |
+| **G** the host restarted | the release that `current` names / as it was / **still suspended** | first read | the service must answer first; then as F. The access hold is gone: no row goes on without a new hold and a repeated row 7r | go on or stop | as the case found |
+| **H** the next release is days or weeks away | 7d92042f / 119 / suspended | **no** | section "Longer than one night" | which of the three ways, in writing, with an end date | 24 hours in the season, 7 days outside it; then decide again |
+
+An application rollback never takes migration 119 back, and nothing in this procedure restores a database.
+
+## Longer than one night: the three ways
+
+**1. Finish the release.** A new sitting starts at 119: row 5a says `ALREADY APPLIED`, and rows 6 to 15 end in a normal clear. This is the only way that ends the state itself. Prefer it.
+
+**2. Keep the guard.** Safe, with the cost in the table above. The failing timers report each night: that is expected; read them all the same, because another fault looks similar.
+
+**3. Emergency lift: jobs and editors work again, and the protection is gone.** GAP-029 stages could then run in a state D-R5 forbids. The procedure is below. It needs the owner's own recorded decision each
+time. No script offers it, on purpose.
+
+### Can the jobs run while only GAP-029 stays blocked?
+
+Not with what exists. The jobs, the editors and the GAP-029 tools share one role. What would separate them:
+
+| Way | What it needs | What is known |
+|---|---|---|
+| **A mark on the database.** The tools compare the database's own comment with "none" when they prove their target, so any comment makes every existing plan and the wrapper's profile refuse, while the jobs do not look at it | one statement, `COMMENT ON DATABASE …`, in the same transaction as an emergency lift. No new candidate, no new role | **read in the code only, not tried.** It is a second line, not a wall: a new plan that names the comment passes. To be rehearsed and reviewed before it is offered |
+| **A second login role** for the jobs and the site, with the rights of `afldb_import`, while `afldb_import` stays suspended | a new production role with the same rights and its own password, a changed `.env`, a restart. The guard then has to accept that role, because today it refuses to be set while another writer exists | not built. It adds a writer, which weakens the present guard's own check. The tool for event labels does not check who its writer is, so it would accept the new role |
+| **A role of its own for GAP-029** (option 2 of the design) | a migration for its rights, a new credential channel in `prod-stage.sh`, a changed user check in all nine tools, and that check added to the label tool. **A new candidate** | the lasting answer; for the release after this one |
+
+**Recommendation:** way 1, and a short distance between two sittings. The second login role is not worth its risk for one release.
+
+## When neither set nor clear works
+
+`G` refuses rather than guess. These are the states it does not leave by itself. Each needs the owner; none is an emergency for the data, because the guard is set or the releases agree, except the second.
+
+| `G state` says | How it came about | The way out |
+|---|---|---|
+| `INCONSISTENT`, "other attributes changed since the guard was set" | somebody changed the role (connection limit, expiry, a setting, a membership) while it was suspended | find out who and why. Compare the line "its other attributes now" with the same line in the transcript of `G set`, undo exactly that change, then `G state` must say `SUSPENDED` |
+| `INCONSISTENT`, "somebody lifted it by hand" | `ALTER ROLE … LOGIN` without this procedure | first `ALTER ROLE afldb_import NOLOGIN;` as the database administrator: the marker is still there, and `G state` says `SUSPENDED` or `HELD` again. Then find out who |
+| `INCONSISTENT`, "carries no marker" or "a comment that is not this procedure's" | another person or another procedure | never enable it from here. Its author decides |
+| `SUSPENDED`, 119 with the new release serving, and the evidence can no longer be made (a restart after acceptance, files older than four hours) | acceptance was true once, but not for this start | with an access hold again (rows 1 and 7r), rows 10 to 15 once more, then the normal clear. Without that: the emergency lift below, whose risk is smaller here, because application and ledger agree. It leaves its own comment on the role: `G state` ends with exit 4 and no clear takes it. Closed by `G set 119` and a normal clear when there is evidence again, or by the owner's recorded `COMMENT ON ROLE afldb_import IS NULL;` as the database administrator |
+| `INCONSISTENT` seen by the script of a **later candidate** | its script knows only its own release in the marker | the later packet must name `release=3439bb3f3c5e` as a marker it takes over, and test it. **To be built with that packet.** Until then this packet's script stays staged: it reads the role, but **it cannot clear once a later candidate serves**, because it does not know that release |
+
+## Emergency lift (NOT APPROVED; a separate, written owner decision for each use)
+
+Only in case C, E or H, or in the fourth state of the table above, when jobs or edits must run before the next sitting. Before it: `G state` read within the last ten minutes, and nobody is running or preparing a GAP-029 stage.
+
+The decision, in the sitting record, with every `<…>` filled:
+
+```text
+I decide to lift the writer guard of release 3439bb3f3c5e on <date and time> although the database is at 119 and 7d92042f serves.
+Reason: <reason>. Decision id: <ID>. I know that nothing then stops a GAP-029 stage, and that D-R5 still forbids every one of them.
+The guard is set again with `set 119` by <date and time> at the latest, and before any new sitting.
+```
+
+Then, in the administrator root session (`<ID>`: 4 to 64 letters, digits and hyphens; the block refuses anything else, and refuses when the role is not suspended by this release):
+
+```bash
+# BLOCK guard-lift [ADM-ROOT] (NOT APPROVED)
+ID='<ID>'; [[ $ID =~ ^[A-Za-z0-9-]{4,64}$ ]] && runuser -u postgres -- psql -X -v ON_ERROR_STOP=1 -d afldb_prod <<SQL || echo "LIFT STOP nothing was lifted, or the answer was lost: G state"
+BEGIN;
+DO \$\$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname = 'afldb_import' AND NOT r.rolcanlogin AND shobj_description(r.oid, 'pg_authid') LIKE 'afldb.writer\_guard.v1 release=3439bb3f3c5e token=%')
+    OR (SELECT system_identifier FROM pg_control_system()) <> 7674454702926115004 THEN RAISE EXCEPTION 'not the suspended role of this release in the production cluster: nothing is lifted'; END IF;
+END \$\$;
+ALTER ROLE afldb_import LOGIN;
+COMMENT ON ROLE afldb_import IS 'afldb.writer_guard_exception.v1 release=3439bb3f3c5e decision=$ID at=$(date -u +%FT%TZ)';
+COMMIT;
+SQL
+```
+
+`G state` must then print `WG STATE EXCEPTION` and, while the old release serves, `WG DANGER`, and end with exit 4. That is correct and stays so until `G set 119`. Rows 5a and 8 refuse in this state. Afterwards: row 15w and the reconciliation list.
+If the block ended without `COMMIT`, or the session was lost, `G state` says whether the role is still suspended.
+
+**Never lift it with `ALTER ROLE` alone.** Then the old marker stays, `G state` says `INCONSISTENT`, and neither set nor clear works until the owner has settled it.
+
+## How long is it in a normal sitting?
+
+An estimate from the durations measured on DEV and the fixed waits in the rows; nothing was measured on production:
+
+| Part | Minutes |
+|---|---|
+| set, backup, migration, ledger check (5g, 5a, 5b) | about 10 to 15 |
+| build and its check (6, 7) | about 15 to 25 |
+| reboot check, promote, restart, P5 (7r to 10) | about 10 to 15 |
+| raw head, P6 (alone 31), S9, browser, journal (11 to 15) | about 40 to 45 |
+| **guard set to cleared** | **about 75 to 100** |
+
+**The window.** The nightly times of the shipped timers are 02:20 (backup), 04:30 (AFL Tables), 05:00 (AFL API) with up to 15 minutes more, Wednesday 03:30 (backup check), and every five minutes the
+Brownlow settle and the e-mail intake. So:
+* set the guard between **09:30 and 13:00 local time**, on Tuesday to Thursday, not on a match day and not in the week of the Brownlow count;
+* that leaves the whole afternoon to finish or to decide, before the first nightly job;
+* tell the editors beforehand; no approval of submissions in the window;
+* the Brownlow settle runs into the guard every five minutes **if it is switched on**. Look on the day. Its failures are expected and stop with the clear;
+* the backup alert is not affected. The failure mail of the AFL API import comes only if the guard is still set at 05:00.
+
+Which of these timers are enabled on production has to be read there on the day. It was not read for this document.

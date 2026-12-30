@@ -40,7 +40,7 @@ echo "   checker sha256 $(sha256sum < "$TOP/$R9/accept/afldb-gate-accept.sh" | c
 CHKDEF=$(grep -E '^chk\(\) \{ if \[ "\$1" = "\$2" \]; then echo "PASS \$3"; else echo "STOP \$3: .*return 1; fi; \}$' "$OPDOC" | sort -u)
 [ "$(grep -c . <<< "$CHKDEF")" = 1 ] || { echo "STOP chk() is not one definition in OWNER-PROCEDURE.md"; exit 2; }
 V7BLOCK=$(awk '/^# BLOCK ws-v7 \[WS\]/{f=1} f&&/^```$/{exit} f' "$OPDOC")
-[ "$(grep -c '^PINREV=<' <<< "$V7BLOCK")" = 1 ] && grep -q '^{ unset V7 PINREV; echo "STOP ws-v7' <<< "$V7BLOCK" || { echo "STOP the ws-v7 block was not found as printed"; exit 2; }
+[ "$(grep -c '^PINREV=<' <<< "$V7BLOCK")" = 1 ] && [ "$(grep -cE '^(BCLASS|OHC)=<' <<< "$V7BLOCK")" = 2 ] && grep -q '^{ unset V7 PINREV BCLASS OHC; echo "STOP ws-v7' <<< "$V7BLOCK" || { echo "STOP the ws-v7 block was not found as printed"; exit 2; }
 echo "   ws-v7 block: $(grep -c . <<< "$V7BLOCK") lines, sha256 $(printf '%s\n' "$V7BLOCK" | sha256sum | cut -c1-64); its PINREV line: $(grep '^PINREV=<' <<< "$V7BLOCK" | cut -c1-110)..."
 
 # ---- the maintainer's repository: Q (pin added) and D (re-dated wrapper, same pin)
@@ -83,13 +83,13 @@ rec() { local id=$1 ok=$2 what=$3; NR=$((NR + 1)); [ "$ok" = 1 ] && NOK=$((NOK +
 # ---- ws-v7, printed, run in a fresh bash with the ws-vars values it reads (HOME is scratch: the block's mktemp writes under ~)
 v7() { # id pinrev expected(PASS|STOP)
   local out ok=0 blk
-  blk=$(sed "s|^PINREV=<.*>\$|PINREV=$2|" <<< "$V7BLOCK")
+  blk=$(sed "s|^PINREV=<.*>\$|PINREV=$2|; s|^BCLASS=<.*|BCLASS=qualified-endpoint|; s|^OHC=<.*|OHC=none|" <<< "$V7BLOCK")   # C8 r5: this fixture has an endpoint pin
   out=$(cd "$CK" && HOME=$TD/home CK=$CK R7=$R7 R9=$R9 P_VERIFY=$WPD P_BUNDLE=$PB bash -c "mkdir -p \"\$HOME\"; $CHKDEF
 $blk
 echo \"after: V7=\${V7:-unset} PINREV=\${PINREV:-unset}\"" 2>&1)
   printf '%s\n' "== ws-v7 PINREV=$2 (P_VERIFY=$WPD P_BUNDLE=$PB)" "$out" | scrub | sed 's/^/   /'
-  if [ "$3" = PASS ]; then grep -q "^PASS ws-v7 V7=.* export of $2, qualification pin sha256 $PQ\$" <<< "$out" && grep -q "^after: V7=.* PINREV=$2\$" <<< "$out" && ok=1
-  else grep -q '^STOP ws-v7 verify packet pin: ' <<< "$out" && grep -q '^STOP ws-v7: V7 and PINREV are unset; no wrapper call may run$' <<< "$out" && grep -q '^after: V7=unset PINREV=unset$' <<< "$out" && ok=1; fi
+  if [ "$3" = PASS ]; then grep -q "^PASS ws-v7 V7=.* export of $2, qualification pin sha256 $PQ, backup class qualified-endpoint, policy sha256 none\$" <<< "$out" && grep -q "^after: V7=.* PINREV=$2\$" <<< "$out" && ok=1
+  else grep -q '^STOP ws-v7 verify packet pin: ' <<< "$out" && grep -q '^STOP ws-v7: V7, PINREV, BCLASS and OHC are unset; no wrapper call may run$' <<< "$out" && grep -q '^after: V7=unset PINREV=unset$' <<< "$out" && ok=1; fi
   rec "$1" "$ok" "ws-v7 PINREV=${2:0:12} expected $3"; }
 v7 v7-Q "$Q" STOP
 v7 v7-D "$D" PASS

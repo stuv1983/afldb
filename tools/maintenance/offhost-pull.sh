@@ -31,13 +31,17 @@ if [[ -z "$SRC" || -z "$DEST" ]] || ! [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]]
   echo "usage: offhost-pull.sh <source> <dest-dir> [--keep N]" >&2; exit 2
 fi
 [[ "$DEST" == /* ]] || { echo "offhost-pull: <dest-dir> must be an absolute path" >&2; exit 2; }
+while [[ "$DEST" == ?*/ ]]; do DEST=${DEST%/}; done   # the volume's lock and record lie beside the directory: <dest>.lock, never <dest>/.lock
 [[ -d "$DEST" ]] || { echo "offhost-pull: $DEST is not an existing directory (a missing mount must fail, not be created)" >&2; exit 1; }
 SRC="${SRC%/}/"
 log() { printf '%s offhost-pull: %s\n' "$(date -u +%FT%TZ)" "$*"; }
 log "pull $SRC -> $DEST keep=$KEEP"
+# Two locks. The one beside the directory stays the same file while the volume is mounted or unmounted (pull-volume.sh holds it through a whole
+# transition); the one of the directory itself also keeps out a version of this script that does not know the first.
+exec 9< "$DEST.lock" || { log "ALERT: $DEST.lock is missing: no volume was made for this directory (bounded-pull.md); nothing was transferred"; exit 1; }
+flock -n 9 || { log "ALERT: destination lock unavailable"; exit 1; }
 exec 8<"$DEST" || exit 1
 flock -n 8 || { log "ALERT: destination lock unavailable"; exit 1; }
-chmod 700 "$DEST" || exit 1
 
 # Receipt (R6 r10, Astra case 1): what THIS run received, as opposed to what the directory already held. rsync itemises every
 # file it transfers (--out-format, one line per transfer: flags, file size, bytes rsync moved for it, name); --ignore-existing
@@ -54,7 +58,9 @@ chmod 700 "$DEST" || exit 1
 # can reach stdout/stderr but never fd 3. The stdout line stays for the log; callers must parse fd 3, never stdout.
 # Limits (AFLDB-ISSUE-352). The source decides what it offers; this machine decides what it takes. All of them are failures (exit 1).
 # The hard one is a filesystem of its own for <dest-dir> (bounded-pull.md): the kernel then refuses the write that would exceed it, whatever this
-# script or another program does, and nothing outside it can fill up. This script refuses to start without it:
+# script or another program does, and nothing outside it can fill up. This script refuses to start without it. Size alone does not show that: an
+# ordinary directory on some small disk would pass. So <dest-dir> must itself be a mount point, and its filesystem the one that pull-volume.sh recorded
+# beside the directory (<dest-dir>.volume); and no rollback may be unfinished (<dest-dir>.transition):
 #   AFLDB_OFFHOST_FS_MIB       the largest total size of the filesystem that holds <dest-dir>. Without the mount <dest-dir> is an ordinary directory
 #                              on a far larger disk, so a missing mount is refused too and no copy goes to the wrong place.
 # The others stop earlier and say why:
@@ -76,10 +82,20 @@ bounded_fs() { # true when <dest-dir> lies on a filesystem of at most FS_MIB in 
   read -r bsize blocks < <(stat -f -c '%S %b' -- "$DEST" 2> /dev/null) || return 1
   [[ "$bsize" =~ ^[1-9][0-9]*$ && "$blocks" =~ ^[1-9][0-9]*$ ]] && (( bsize * blocks <= FS_MIB * 1048576 ))
 }
+own_volume() { # true when <dest-dir> is the mount point of the recorded filesystem; otherwise says why
+  local want
+  if [[ -e "$DEST.transition" || -L "$DEST.transition" ]]; then log "ALERT: a rollback of the volume is not finished ($DEST.transition); nothing was transferred, no copy was changed"; return 1; fi
+  if ! mountpoint -q -- "$DEST"; then log "ALERT: $DEST is not a mount point (is it mounted?); nothing was transferred, no copy was changed"; return 1; fi
+  want=$([[ -f "$DEST.volume" && ! -L "$DEST.volume" ]] && sed -n 's/^fsid=//p' -- "$DEST.volume" 2> /dev/null)
+  if ! [[ "$want" =~ ^[0-9a-f]+$ ]] || [[ "$(stat -f -c %i -- "$DEST" 2> /dev/null)" != "$want" ]]; then
+    log "ALERT: the filesystem mounted on $DEST is not the one recorded in $DEST.volume; nothing was transferred, no copy was changed"; return 1; fi
+}
+own_volume || exit 1
 if ! bounded_fs; then
   log "ALERT: $DEST is not on a filesystem of its own of at most AFLDB_OFFHOST_FS_MIB=$FS_MIB MiB (is it mounted?); nothing was transferred, no copy was changed"
   exit 1
 fi
+chmod 700 "$DEST" || exit 1
 over_limit() { # KiB that must still fit; true when they do not, or when it cannot be told
   local used free files
   used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1) || return 0; free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }') || return 0
@@ -100,7 +116,7 @@ if over_limit $((MAX_MIB * 1024 + 16384)); then
   exit 1
 fi
 bounded() { # the command under the limits; 99 when they ended it. It runs in $( ), a process of its own: it ends with this script, and rsync with it.
-  ( trap '' XFSZ; ulimit -f $((MAX_MIB * 1024)); exec setpriv --pdeathsig TERM "$@" 8<&- ) &
+  ( trap '' XFSZ; ulimit -f $((MAX_MIB * 1024)); exec setpriv --pdeathsig TERM "$@" 8<&- 9<&- ) &
   local pid=$!
   trap 'kill "$pid" 2> /dev/null' EXIT
   trap 'exit 143' TERM INT HUP
