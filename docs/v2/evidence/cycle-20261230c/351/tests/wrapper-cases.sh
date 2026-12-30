@@ -82,7 +82,8 @@ run O55-streamanator-still-never-qualified 1 "cannot be qualified@@$N0@@$NP" STU
 mv "$PIN" "$T/withdrawn-pin"; pol
 run O56-version 0 "^OWNER VERDICT VERSION PASS .*host=afldb-prod role=prod @@^OWNER VERDICT VERSION PASS transport=production-stub host=none role=owner-held-copy $LAB qualification=owner-held-copy qual-sha256=[0-9a-f]{64}\$@@$NS" "$ON" -- version
 run O57-a2-has-no-part-in-it 2 '^STOP --local-copy is for g0' "$ON" "${PSV[@]}" -- --local-copy "$C/$DN" a2 accepted 17822b29e6de-abc r3:yes r4:no 10:00 tue:released inv:0123456789abcdef0123456789abcdef
-run O58-rehearsal-refuses-the-production-file 1 "need afldb-owner-held-copy-fixture-v1|unknown key|is missing@@$N0" "$ON" "${PSV[@]}" -- --rehearsal "$T/cfg" --key "$T/no-key" --local-copy "$C/$DN" g0 $D
+: > "$T/empty-key"   # the wrapper wants a key file that exists; this case is refused before it is used
+run O58-rehearsal-refuses-the-production-file 1 "need afldb-owner-held-copy-fixture-v1|unknown key|is missing@@$N0" "$ON" "${PSV[@]}" -- --rehearsal "$T/cfg" --key "$T/empty-key" --local-copy "$C/$DN" g0 $D
 run O59-no-way-to-give-a-hash 2 '^STOP --local-copy is for g0@@!^OWNER VERDICT' "$ON" "${PSV[@]}" -- --local-copy "$C/$DN" --copy-sha256 "$HS" g0 $D
 # the file is changed while it is hashed: a sha256sum stand-in that gives the right hash of the copy and then adds a byte to the file
 mkdir -p "$C/chg"; cp -p "$C/$DN" "$C/chg/$DN"; RS=$(command -v sha256sum)

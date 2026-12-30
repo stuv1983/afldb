@@ -98,7 +98,7 @@ On 30 December 2026. "Before" is the C8 r5 version, "after" the corrected one. L
 | `nine-tools/nt-tools.sh` (new) | A11, the nine tools of `3439bb3f` | Linux, PostgreSQL 16, synthetic | no such run | **181 of 181** |
 
 The rollback of the volume was killed before each of its 21 outside calls in turn. Each time no later start would mount it, no marker stood beside a missing dump, the pull stayed blocked, and the repeated command finished.
-Every suite ended with exit code 0. **Repeated at the final scripts of C8 r8:** rehearse-d4, printed-check, succ4-block-test, the two guard suites, cr-run and nt-tools. **Kept from C8 r7:** part1-test, r4-test and m119; the scripts they test have the same bytes.
+Every suite ended with exit code 0. **Repeated at the final scripts of C8 r8:** rehearse-d4, printed-check, succ4-block-test, the two guard suites, cr-run, nt-tools and verifier-test. **Kept from C8 r7:** part1-test, r4-test and m119; the scripts they test have the same bytes.
 **Not repeated, because their scripts did not change:** reboot-check-test, rows-test and its controls, and the two tests of the volume.
 
 ## Found on the way
