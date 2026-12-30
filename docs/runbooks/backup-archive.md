@@ -131,6 +131,7 @@ sudoedit /usr/local/lib/afldb-archive/alarm-smtp.env      # the six KEY=VALUE li
 
 The units can write to no destination until this drop-in names the directories. It also hides everything else at the top of the three disks from
 the program, which needs a capability to read the pull's private directory. What appears there later is not hidden: repeat this step then.
+The pull's volume (`bounded-pull.md`) must be mounted before this step: the service sees the mounted copies, and the file that holds them is hidden like everything else.
 
 ```bash
 # SYSTEM CHANGE: units (not enabled yet) and their drop-in

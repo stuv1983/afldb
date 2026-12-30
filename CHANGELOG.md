@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Hard storage limit for the nightly recovery transfer (ISSUE-352) (30 December 2026; prepared, not installed)
+
+- New `tools/maintenance/pull-volume.sh` keeps the transferred copies in a filesystem of a fixed size, so the transfer can never fill the disk and nothing else on the disk can take its space. `offhost-pull.sh` now refuses a destination on a larger filesystem. Tested in an emulated machine, including a power cut during a transfer and the way back.
+
 ### Player records, imports and operational checks (29 December 2026, PRs #193 to #197; not on production; on DEV since 30 December 2026)
 
 - Editors with draft permission can attach a published profile from the player editor. The settle log flags a changed provider name for review while preserving the committed result (ISSUE-447, 448).

@@ -501,7 +501,7 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     const src = join(root, 'pull-src');
     const dest = join(root, 'pull-dest');
     mkdirSync(src); mkdirSync(dest);
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
     const put = (name: string, sidecarName = name) => {
       writeFileSync(join(src, name), `dump ${name}`);
       const sha = spawnSync('sha256sum', [name], { cwd: src, encoding: 'utf8' }).stdout.split(' ')[0];
@@ -611,13 +611,28 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     expect(fd3.stdout.trim().split('\n')).toEqual([expect.stringMatching(/^RECEIVED afldb_prod-20261108-022000\.dump sha256=[0-9a-f]{64} bytes=\d+ size=\d+$/)]);
   });
 
+  it('offhost-pull: refuses a directory that is not on a bounded filesystem of its own, and touches nothing (AFLDB-ISSUE-352)', () => {
+    const src = join(root, 'fs-src');
+    const dest = join(root, 'fs-dest');
+    mkdirSync(src); mkdirSync(dest);
+    writeFileSync(join(src, 'afldb_prod-20261201-022000.dump'), 'dump');
+    writeFileSync(join(dest, 'kept'), 'x');
+    const pull = (mib: string) => spawnSync('bash', ['tools/maintenance/offhost-pull.sh', src, dest], { encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: mib } });
+    const small = pull('1');
+    expect(small.status).toBe(1);
+    expect(small.stdout).toContain('is it mounted?');
+    expect(readdirSync(dest)).toEqual(['kept']);
+    expect(pull('x').status).toBe(2);
+  });
+
   it('offhost-pull: the copy directory stays 0700 after a pull from a 0750 source root, good run or failed (c23b F-B1)', () => {
     // QUALIFY-OFFHOST §3: the copy directory is 0700. Production's published directory is 0750 (install-backup.sh), and
     // rsync -a copies the transfer root's mode onto the destination, so without the post-rsync chmod it ends 0750.
     const src = join(root, 'fb1-src');
     const dest = join(root, 'fb1-dest');
     mkdirSync(src); mkdirSync(dest);
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
     const put = (name: string) => {
       writeFileSync(join(src, name), `dump ${name}`);
       const sha = spawnSync('sha256sum', [name], { cwd: src, encoding: 'utf8' }).stdout.split(' ')[0];
