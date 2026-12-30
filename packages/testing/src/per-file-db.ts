@@ -70,6 +70,9 @@ export interface PerFileDeps {
   pid?: number;
   randomHex?: () => string;
   sleep?: (ms: number) => Promise<void>;
+  /** Where the messages of a slow drop go, and after how long. */
+  report?: (line: string) => void;
+  slowDropMs?: number;
 }
 
 /** Names created by THIS process; the only names {@link dropPerFileDatabase} will drop. */
@@ -208,7 +211,14 @@ export async function createPerFileDatabase(
   }
 }
 
-/** Drop a database this process created. Refuses every other name before any connection is opened. */
+/**
+ * How long dropping a copy may take. DROP DATABASE waits for a checkpoint of the whole cluster; on a disk that somebody else keeps busy that
+ * took up to 204 s (30 December 2026), and vitest's ordinary 30 s for a hook failed eight files in which every test had passed.
+ */
+export const PER_FILE_DROP_LIMIT_MS = 10 * 60_000;
+const SLOW_DROP_MS = 15_000;
+
+/** Drop a database this process created. Past 15 s it says on what the server waits. Refuses every other name before any connection is opened. */
 export async function dropPerFileDatabase(
   db: Pick<PerFileDatabase, 'name' | 'baseName' | 'prefix'>,
   opts: { env: Env; baseDsn: string },
@@ -219,12 +229,34 @@ export async function dropPerFileDatabase(
   const admin = await (deps.connect ?? defaultConnect)(adminDsn);
   try {
     await verifyAdminServer(admin, adminDsn);
-    await admin.unsafe(`DROP DATABASE IF EXISTS "${db.name}" WITH (FORCE)`);
+    const report = deps.report ?? ((line: string) => console.warn(line));
+    const began = Date.now();
+    const drop = admin.unsafe(`DROP DATABASE IF EXISTS "${db.name}" WITH (FORCE)`);
+    // Awaited below: a question that outlived the hook would fail a file whose tests had passed.
+    let asked: Promise<void> | undefined;
+    const slow = setTimeout(() => { asked = whatTheServerWaitsFor(adminDsn, deps).then((w) => report(`per-file database ${db.name}: the drop has taken ${Math.round((Date.now() - began) / 1000)} s; ${w}`)); }, deps.slowDropMs ?? SLOW_DROP_MS);
+    try { await drop; } catch (error) {
+      throw new Error(`per-file database ${db.name} could not be dropped after ${Math.round((Date.now() - began) / 1000)} s: ${(error as Error).message}`, { cause: error });
+    } finally { clearTimeout(slow); await asked; }
+    if (Date.now() - began >= (deps.slowDropMs ?? SLOW_DROP_MS)) report(`per-file database ${db.name}: dropped after ${Math.round((Date.now() - began) / 1000)} s`);
     CREATED_BY_THIS_PROCESS.delete(db.name);
     forgetInLedger(opts.env, db.name);
   } finally {
     await admin.end({ timeout: 5 });
   }
+}
+
+/** The drop and the checkpointer as the server sees them; a diagnosis, so a failure to ask is an answer too. */
+async function whatTheServerWaitsFor(adminDsn: string, deps: PerFileDeps): Promise<string> {
+  try {
+    const admin = await (deps.connect ?? defaultConnect)(adminDsn);
+    try {
+      const rows = await admin<{ who: string; waits: string }[]>`
+        SELECT backend_type AS who, coalesce(wait_event_type || '/' || wait_event, 'nothing (working)') AS waits FROM pg_stat_activity
+         WHERE backend_type = 'checkpointer' OR (query LIKE 'DROP DATABASE%' AND state = 'active')`;
+      return rows.map((r) => `${r.who} waits for ${r.waits}`).join(', ') || 'the server shows no drop';
+    } finally { await admin.end({ timeout: 5 }); }
+  } catch (error) { return `the server could not be asked (${(error as Error).message})`; }
 }
 
 /** Record a created database in the run ledger, if the run has one. Best effort: the sweep covers a missing entry. */

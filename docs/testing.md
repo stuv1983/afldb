@@ -404,6 +404,23 @@ do not reuse a name of a stopped run for a database of your own. Suites that are
 coverage reports, the unsourced Brownlow variants, the standalone `gridley-tierp` step and the release rehearsals) are
 listed under `optional` with their reason and printed as `NOT RUN (optional)`.
 
+**Time.** Each profile has a measured time (`expectedMinutes`) and a limit (`timeoutMinutes`) in the manifest; the command prints the sum of the first.
+Never put a shorter `timeout` around it: on 30 December 2026 one of two hours ended a run in its last profile, and the shell reported success. If time is
+short, say so with `--budget <minutes>`: the command refuses when the profiles need more, starts none that is not expected to end in time, stops one that runs over, and `--resume` does the rest.
+
+**After a run that a wrapper, a closed terminal or a reboot may have ended, ask the records, not the wrapper:**
+
+```bash
+npm run test:integration:all -- --status     # same --label or --out; works while the run goes on
+```
+
+It prints `ENDED` with the headline and exits with the run's own code, `RUNNING` (exit 3), or `DIED` (exit 1) when the process is gone and recorded no end. It is
+0 only for a full pass of the revision checked out here. A run that was refused before it began leaves no record, so compare `started` with the time of your own call. `summary.json` always belongs to the last run that reached its end; the one before is `summary.previous.json`.
+
+**What a stopped run keeps.** `progress.jsonl` beside each report has one line per finished file, written at once: counts, time, every message and the
+disk pressure at that moment. A failed profile prints them as `SEEN`, and says when a file failed although its tests passed (its clean-up did). `LEFT` names a program that a profile left running; it is stopped. The test program of a killed runner goes on; the next run in that folder stops it.
+On a busy disk `DROP DATABASE` waits for a checkpoint, up to 204 s in that run. The clean-up of the per-file copy therefore has 10 minutes of its own, and after 15 s prints what the server waits for. The limits of tests and of their own hooks are unchanged.
+
 ## 5. Commands
 
 | Run | Command (from the checkout; Linux, Node 22, `.venv`, snapshots staged) |
@@ -645,6 +662,11 @@ missing browser, before anything is built. Exit 4: the tests passed and `summary
 **Which design was rendered** is proved four times, from the markers the release tool's `designWitness` uses: the build
 record; `/` before and after the suite; global setup, which refuses a server
 whose design is not `AFLDB_E2E_DESIGN`; and an automatic fixture that checks the last page of every test.
+
+**When a journey fails** (AFLDB-ISSUE-451), beside the trace and the screenshot lies `stall-evidence.json` (seeded lane): second by second the processor time of the browser's processes and the
+host's load and pressure during the test; then, asked after the failure, whether the page still runs script and still draws (`nextFrameMs` null = script runs, drawing stands still; no answer in 3 s = the page itself hangs), its
+long tasks and frames, and when it loaded; other programs that keep a core busy, by name; and browsers left over by earlier runs. Nothing is added to the page while the test runs. A plain run copies the evidence
+of a failed run to `test-results/e2e-failed/<time>/` (seeded lane, the last five), because Playwright empties `test-results/e2e` at the next start; `test:e2e:designs` keeps its own folders.
 
 **Writing a journey.** One test runs in every design. State the behaviour in the spec and take whatever a design places or
 names differently from the `site` fixture (`tests/e2e/support/design.ts`), which holds each design's literal expectation

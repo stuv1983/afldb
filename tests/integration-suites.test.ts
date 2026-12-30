@@ -14,8 +14,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { DEDICATED_PROFILES, type VitestJsonReport } from '../tools/dev/dedicated-suite-core';
 import {
-  classifyDatabase, crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, MANIFEST_PATH, manifestProblems,
-  overallResult, profileFiles, type Outcome, type SuiteManifest,
+  classifyDatabase, crossProfileProblems, deselectPattern, duplicateKeys, evaluateProfileReport, EXIT, judgeRunState, MANIFEST_PATH, manifestProblems,
+  budgetProblem, overallResult, profileFiles, type Outcome, type SuiteManifest,
 } from '../tools/dev/integration-suites-core';
 
 const repo = join(__dirname, '..');
@@ -84,12 +84,29 @@ describe('integration suite manifest contract', () => {
   });
 });
 
+describe('a run that ended without saying so (30 December 2026)', () => {
+  const run = { state: 'running' as const, pid: 7, startTicks: '100', startedAt: 's', updatedAt: 'u', head: 'h', exit: null, profile: 'seeded', attempt: 'attempt-1' };
+  it('is running only while the SAME process lives, and never a pass', () => {
+    expect(judgeRunState(run, () => '100')).toMatchObject({ exit: EXIT.partial, line: expect.stringMatching(/^RUNNING/) });
+    for (const ticks of [null, '101']) expect(judgeRunState(run, () => ticks)).toMatchObject({ exit: EXIT.failed, line: expect.stringMatching(/^DIED in seeded, attempt-1/) });
+    expect(judgeRunState({ ...run, startTicks: null }, () => null).exit).toBe(EXIT.failed);
+    expect(judgeRunState({ ...run, state: 'ended' }, () => null).exit).toBe(EXIT.failed);
+    expect(judgeRunState({ ...run, state: 'ended', exit: 0 }, () => null).exit).toBe(0);
+    expect(judgeRunState(null, () => null).exit).toBe(EXIT.refused);
+  });
+  it('a budget must hold the measured time of what is left', () => {
+    const p = (id: string) => manifest.profiles.filter((x) => x.id === id);
+    expect(budgetProblem(p('seeded'), 75)).toBeNull();
+    expect(budgetProblem([...p('tier-p'), ...p('seeded')], 120)).toMatch(/120 minutes are left and tier-p, seeded need about 150/);
+  });
+});
+
 describe('integration suite verdicts', () => {
   const mini: SuiteManifest = {
     version: 1,
     profiles: [
-      { id: 'tier-p', data: 'tier-p', source: 'overlay', mode: 'per-file', timeoutMinutes: 1, summary: 's' },
-      { id: 'seeded', data: 'seeded', source: 'base', mode: 'per-file', timeoutMinutes: 1, summary: 's' },
+      { id: 'tier-p', data: 'tier-p', source: 'overlay', mode: 'per-file', timeoutMinutes: 1, expectedMinutes: 1, summary: 's' },
+      { id: 'seeded', data: 'seeded', source: 'base', mode: 'per-file', timeoutMinutes: 1, expectedMinutes: 1, summary: 's' },
     ],
     optional: [],
     files: {
@@ -202,9 +219,9 @@ describe.skipIf(process.platform !== 'linux')('[requires Linux: process groups, 
     write('tests/integration/suites.json', JSON.stringify({
       version: 1,
       profiles: [
-        { id: 'tier-p', data: 'tier-p', source: 'overlay', mode: 'per-file', timeoutMinutes: 2, summary: 's' },
-        { id: 'seeded', data: 'seeded', source: 'base', mode: 'per-file', timeoutMinutes: 2, summary: 's' },
-        { id: 'schema-only', data: 'schema-only', source: 'migrate', mode: 'shared', timeoutMinutes, summary: 's' },
+        { id: 'tier-p', data: 'tier-p', source: 'overlay', mode: 'per-file', timeoutMinutes: 2, expectedMinutes: 1, summary: 's' },
+        { id: 'seeded', data: 'seeded', source: 'base', mode: 'per-file', timeoutMinutes: 2, expectedMinutes: 1, summary: 's' },
+        { id: 'schema-only', data: 'schema-only', source: 'migrate', mode: 'shared', timeoutMinutes, expectedMinutes: 0.1, summary: 's' },
       ],
       optional: [{ id: 'extra', reason: 'why', how: 'how' }],
       files: { 'tests/integration/both.test.ts': { minPassed: { 'tier-p': 2, seeded: 2 } }, 'tests/integration/own.test.ts': { minPassed: { 'schema-only': 2 } } },
@@ -252,7 +269,7 @@ if (cmd === 'run') {
   };
   const databases = () => Object.keys(JSON.parse(readFileSync(at('..', 'pg', 'dbs.json'), 'utf8')) as object).sort();
   const ORIGINAL = ['afldb_v2_rb_xp_overlay_test', 'afldb_v2_xbase_test'];
-  afterEach(() => { if (top) rmSync(top, { recursive: true, force: true }); top = ''; });
+  afterEach(() => { if (top) rmSync(top, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); top = ''; });
 
   it('exits 0 with FULL PASS only for every profile, prints what is optional, and drops its databases', () => {
     setup();
@@ -350,8 +367,59 @@ if (cmd === 'run') {
     expect(r.text).toMatch(/stopped after 0\.4 minutes/);
     expect(r.status).toBe(1);
     expect(databases()).toEqual(ORIGINAL);
+    expect(go(['--status'])).toMatchObject({ status: 1, text: expect.stringMatching(/ENDED .*FAILED/) });
     const worker = Number(readFileSync(at('..', 'pid'), 'utf8'));
     await expect.poll(() => { try { process.kill(worker, 0); return 'alive'; } catch { return 'gone'; } }, { timeout: 30_000 }).toBe('gone');
+  }, 150_000);
+
+  it('keeps what each finished file said when the run is stopped, tells a file that failed around passed tests, and refuses a budget that is too small', () => {
+    setup({
+      'tests/integration/own.test.ts': `import { afterAll, expect, it } from 'vitest';\nit('works', () => expect(1).toBe(1));\nit('works too', () => expect(1).toBe(1));\nafterAll(() => { throw new Error('the clean-up of postgresql://' + 'u:s3cret' + '@h/x broke'); });\n`,
+      'tests/integration/slow.test.ts': PASS.replace("it('works too', () => expect(1).toBe(1));", "it('waits', async () => { await new Promise((r) => setTimeout(r, 60000)); }, 70000);"),
+    }, 0.4);
+    const m = JSON.parse(readFileSync(at('tests/integration/suites.json'), 'utf8')) as SuiteManifest;
+    m.files['tests/integration/slow.test.ts'] = { minPassed: { 'schema-only': 2 } };
+    write('tests/integration/suites.json', JSON.stringify(m));
+    commit();
+    const small = go(['--budget', '1']);
+    expect(small.text).toMatch(/--budget is too small: 1(\.\d+)? minutes are left|--budget is too small: 0\.\d+ minutes are left/);
+    expect(small.status).toBe(2);
+    expect(go(['--status']).status).toBe(2);
+    const r = go(['--only', 'schema-only']);
+    expect(r.text).toMatch(/stopped after 0\.4 minutes/);
+    expect(r.text).toMatch(/SEEN 1 file\(s\) finished, 1 failed/);
+    expect(r.text).toMatch(/own\.test\.ts \(2 passed, 0 failed; its tests passed, the file failed around them\)/);
+    expect(r.text).toMatch(/the clean-up of postgresql:\/\/<hidden>@h\/x broke/);
+    expect(r.text).not.toMatch(/SEEN.*s3cret/);
+    expect(r.status).toBe(1);
+  }, 150_000);
+
+  it('a runner that was killed is reported as died by --status, whatever its wrapper said; the next run says so and cleans up', async () => {
+    setup({ 'tests/integration/own.test.ts': `import { existsSync, writeFileSync } from 'node:fs';\n${PASS}it('waits once', async () => { if (existsSync('../pid')) return; writeFileSync('../pid', String(process.pid)); await new Promise((r) => setTimeout(r, 100000)); }, 110000);\n` });
+    const child = spawn(process.execPath, [...args(), '--only', 'schema-only'], { cwd: root, env: env(), stdio: 'ignore' });
+    const ended = new Promise((r) => { child.on('exit', r); });
+    while (!existsSync(at('..', 'pid')) && child.exitCode === null) await new Promise((r) => setTimeout(r, 200));
+    expect(go(['--status'])).toMatchObject({ status: 3, text: expect.stringMatching(/RUNNING .*schema-only, attempt-1/) });
+    child.kill('SIGKILL');
+    await ended;
+    try {
+      expect(go(['--status'])).toMatchObject({ status: 1, text: expect.stringMatching(/DIED in schema-only/) });
+      const next = go(['--only', 'schema-only']);
+      expect(next.text).toMatch(/the run before this one DIED in schema-only/);
+      expect(next.text).toMatch(/its test program \(process group \d+\) was still running and is stopped/);
+      expect(next.status).toBe(3);
+      expect(databases()).toEqual(ORIGINAL);
+    } finally { try { process.kill(Number(readFileSync(at('..', 'pid'), 'utf8')), 'SIGKILL'); } catch { /* gone */ } }
+  }, 150_000);
+
+  it('a program that a passed profile leaves behind is stopped and named', () => {
+    setup({ 'tests/integration/own.test.ts': `import { spawn } from 'node:child_process';\n${PASS}it('leaves one', () => { spawn('bash', ['-c', 'sleep 307; :', 'postgresql://' + 'u:s3cret' + '@h/x'], { stdio: 'ignore' }).unref(); });\n` });
+    const r = go(['--only', 'schema-only']);
+    expect(r.text).toMatch(/LEFT pid \d+, .*sleep 307 \(stopped\)/);
+    expect(r.text).toContain('postgresql://<hidden>');
+    expect(r.text).not.toContain('s3cret');
+    expect(r.status).toBe(3);
+    expect(spawnSync('pgrep', ['-f', 'sleep 307']).status).toBe(1);
   }, 150_000);
 
   it('an interrupted run is non-zero, ends its children and drops its database', async () => {

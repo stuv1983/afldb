@@ -23,7 +23,9 @@ export function e2eConfig(settings: LaneSettings): PlaywrightTestConfig {
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
-    reporter: [[process.env.CI ? 'line' : 'list'], ['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }]],
+    reporter: [[process.env.CI ? 'line' : 'list'], ['./tests/no-silent-skip-reporter.ts', { allowed: BY_DESIGN_SKIPS }],
+      // Seeded lane only: the others keep no traces, and what their failures leave must not pile up.
+      ...(lane === 'seeded' ? [['./tests/e2e/support/stall-evidence.ts'] as [string]] : [])],
     timeout: 30_000,
     expect: { timeout: 5_000 },
     globalTimeout: 30 * 60_000,

@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### Test runs that say how they ended (ISSUE-363, ISSUE-451) (30 December 2026; test tools only)
+
+- `test:integration:all` records each finished file at once, tells an interrupted run from a passed one (`--status`), refuses a time budget that is too small (`--budget`) and stops programs a profile left behind. Dropping a per-file database has its own limit of 10 minutes and names what the server waits for.
+- The proxy link check waits for its database rows instead of a fixed 1.5 s.
+- A failed browser journey keeps a record of the browser's processes, the host's load and whether the page still draws, in a folder that the next run does not empty.
+
 ### Player records, imports and operational checks (29 December 2026, PRs #193 to #197; not on production; on DEV since 30 December 2026)
 
 - Editors with draft permission can attach a published profile from the player editor. The settle log flags a changed provider name for review while preserving the committed result (ISSUE-447, 448).

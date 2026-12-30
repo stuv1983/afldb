@@ -22,6 +22,7 @@ import { afterAll, expect } from 'vitest';
 import {
   PER_FILE_AUDIT_ENV,
   PER_FILE_DB_ENV,
+  PER_FILE_DROP_LIMIT_MS,
   applyTestDsnPolicy,
   auditPerFileResidue,
   createPerFileDatabase,
@@ -76,7 +77,7 @@ if (perFileAppliesTo(perFileMode, perFileTestPath, COMMITTING_SUITES)) {
     } finally {
       await dropPerFileDatabase(database, { env: process.env, baseDsn });
     }
-  });
+  }, PER_FILE_DROP_LIMIT_MS); // the clean-up only; tests and the files' own hooks keep the limits of vitest.config.mts
 }
 
 const testUrl = process.env.AFLDB_TEST_DATABASE_URL;
