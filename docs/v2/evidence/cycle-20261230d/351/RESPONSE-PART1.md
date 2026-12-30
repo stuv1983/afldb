@@ -4,10 +4,10 @@ All corrections are on one local branch. **Nothing is approved, dated, merged, i
 
 | | |
 |---|---|
-| Scripts (`SREV4`) | `0fc12741f7556f5d6dbb166b546184d968211c50` (C8 r7), undated |
-| Manifest | `07099aba9d6db73dce4778bcd2ed7e1073741d9b578ba6b566d13d3cc11ae88c`, 16 members |
-| Base | the first commit of the branch holds the undated C8 r5 scripts unchanged (`06fcb8f0`), so every later commit shows corrections only |
-| Changed members | `r1-rollback.sh`, `r1-m119-migrate.sh`, `r1-reboot-check.sh`, `r1-ready.sh`, `r1-next-morning.sh`; for A11 the new `r1-writer-guard.sh`, and again `r1-m119-migrate.sh`, `r1-p4-gate-promote.sh` and one text in `r1-rollback.sh` |
+| Scripts (`SREV4`) | `7245b1bc5cc0cd7dda0ccb105919fd78fcc0dc79` (C8 r8), undated |
+| Manifest | `f6dc1736d3b917a3d81c71341a189fbe68c23afde7c50d452bb211f99111b417`, 16 members |
+| Commits | `d9849d293` holds everything up to C8 r7 in one commit: the 21 local commits before it named paths that need not be public, and only four lines of text differ from them. Then C8 r8, then pins and records |
+| Changed members | `r1-rollback.sh`, `r1-m119-migrate.sh`, `r1-reboot-check.sh`, `r1-ready.sh`, `r1-next-morning.sh`; for A11 the new `r1-writer-guard.sh`, `r1-rawhead.sh`, and again `r1-m119-migrate.sh`, `r1-p4-gate-promote.sh` and one text in `r1-rollback.sh` |
 | Changed outside the packet | `tools/maintenance/pull-volume.sh`, `offhost-pull.sh` and their two tests; the RUNBOOK; the pins |
 
 The review read the scripts of `f60ee471`. C8 r5 had already changed some of the points; that is said where it applies.
@@ -48,15 +48,19 @@ The review read the scripts of `f60ee471`. C8 r5 had already changed some of the
 - **Set** checks the database, the cluster, the ledger and the running release, refuses while a session of the role is open, and changes the role in one transaction together with a marker. It ends no session.
 - **State** only reads. It names the state, whether the release may go on and which clear is permitted.
 - **Clear** works in two states: nothing was migrated, or the new release serves and was accepted. It never enables a role that this procedure did not suspend. Rows 5a and 8 refuse without the guard.
-- **The clear trusts the owner's transcripts.** The host itself checks only the ledger, the running release, its age of at least 30 minutes and the status pass of row 10.
-- **The nine GAP-029 tools were not started under the guard.** That they are covered rests on reading them (all open the write connection before the first write) and on PostgreSQL refusing the role's
-  own, correct login in the rehearsal. One, `apply-gap029-match-events-production.ts`, does not check who its writer is: started with the owner's connection it would still write. The administrator is not stopped either.
-- **The cost:** imports, promotion of submissions and most admin edits are refused as long as the guard is set; in a normal sitting an estimated 75 to 100 minutes, after a rollback until the next release is accepted.
-- **Not exercised:** the `runuser` call over the local socket, a complete row 5a with the guard as one run, and the present state of the role on production.
+- **The clear checks for itself (r8).** The host reads the ledger, the running release and its age, `events.log`, the service's journal, its health and the build it serves. A check that passed earlier and fails now stops it.
+  Still the owner's word: the raw head, the ticks over 30 minutes, the public answers and the browser. [Row by row](../../cycle-20261230e/351/COMBINED-REHEARSAL.md#what-the-clear-proves).
+- **The nine GAP-029 tools were run against the guard**, with synthetic data: [coverage](../../cycle-20261230e/351/TOOL-COVERAGE.md). Six completely, three in part. The apply of the label tool was not run, because it needs an owner approval and none was made up.
+- **One tool does not check who it writes as.** Started with the connection of `afldb_owner`, the label tool writes in spite of the guard; this was shown. The frozen candidate cannot be corrected. A correction is ready for a later release; until
+  then the rule is that nobody runs it ([control](../../release-18a018d6-successor-20261201/RECOVERY-DR5.md#the-label-tool)). The administrator is not stopped either, and a session that was already open is not ended: the guard refuses to be set beside one.
+- **The migration row and the guard ran as one sequence**, over a Unix socket, with failures at each step, a rollback and a database restart: [record](../../cycle-20261230e/351/COMBINED-REHEARSAL.md).
+- **The cost:** imports, promotion of submissions and most admin edits are refused as long as the guard is set; in a normal sitting an estimated 75 to 100 minutes, after a rollback until the next release is accepted:
+  [decision paper](../../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md).
+- **Not exercised:** root's `runuser` call on production, the real application together with the guard, production's data volume, and the present state of the role there.
+- **A limit for the next candidate:** this script clears only for builds of `3439bb3f`. A later candidate's packet must take the guard over; that is not built.
 
-**Independent review** (one reviewer, read-only, 30 December): nothing critical or high; four medium, nine low, one note. The four medium: the clear proved less than the text said; old transcripts could pass;
-three states had no written way out; the repair of A03 needs the guard. Corrected, except the two last points of "not exercised". A second look at the corrections found three more low points, corrected and
-tested; those last corrections were not read again. The reviewer also read A01, A03 to A06, A10, A12, A13 and A19 in the present files and found them intact. Verdict: fit for the external review, not for production.
+**Independent review** (internal, read-only, 30 December). Of r7: nothing critical or high; four medium, nine low; corrected. Of r8, with the three last corrections of r7: one high for publication (a path the publication check refuses), one medium
+(a control for the label tool that could not be followed), nine low, one note; all corrected. The same reviewer read the corrections again: all closed, four small new points, corrected. Verdict: fit for the external review; nothing is said about production.
 
 ## Files and evidence for each finding
 
@@ -67,7 +71,7 @@ tested; those last corrections were not read again. The reviewer also read A01, 
 | A07, A08 | `r1-reboot-check.sh` | reboot-check-test | the real timers are unread | none |
 | A09 | `r1-ready.sh`, `r1-next-morning.sh`, RUNBOOK §4c | part1-test, rows-test | the installed unit is unread | approve the [read-only look](DROPLET-AGENT-CHECK.md) |
 | A10 | `r1-ready.sh`, RUNBOOK | part1-test | local repositories, not the real remote | none |
-| A11 | `r1-writer-guard.sh`, `r1-m119-migrate.sh`, `r1-p4-gate-promote.sh`, RECOVERY-DR5.md | wg-guard, wg-safety-test | above | use on production; the emergency lift, each time |
+| A11 | `r1-writer-guard.sh`, `r1-m119-migrate.sh`, `r1-p4-gate-promote.sh`, RECOVERY-DR5.md | wg-guard, wg-safety-test, cr-run, nt-tools | above | use on production; the emergency lift, each time |
 | A13 | RUNBOOK §0 and every row that sends a script | r4-test, printed-check | none known | none |
 | A14 to A18 | `pull-volume.sh`, `offhost-pull.sh` | test-pull-volume, test-bounded-pull | emulated disk | statements A to F |
 | A02, A19 to A21 | RUNBOOK text | read | none | A19: the proposed limit of 30 minutes |
@@ -88,11 +92,13 @@ On 30 December 2026. "Before" is the C8 r5 version, "after" the corrected one. L
 | `rows-test.sh`; its negative controls | rows 0, 1 and N | Linux | not repeated | **125 of 125**; 30 of 30 caught |
 | `rows-test.sh` | the same, on the owner's platform | Git Bash | not repeated | passed; the terminal cases C08 to C13 are skipped there |
 | `printed-check.sh`, `succ4-block-test.sh` | the commands as printed | Git Bash | not repeated | **82 of 82**, **13 of 13** |
-| `writer-guard/wg-guard.sh` (new) | A11 | Linux, PostgreSQL 16, synthetic | no such guard | **195 of 195** |
+| `writer-guard/wg-guard.sh` (new) | A11 | Linux, PostgreSQL 16, synthetic | no such guard | **218 of 218** |
 | `writer-guard/wg-safety-test.sh` (new) | the rehearsal's own limits on what it may delete, end or change | Linux | no such test | **33 of 33** |
+| `combined/cr-run.sh` (new) | A11 with the migration row | Linux, PostgreSQL 16 over a socket, this user's systemd | no such run | **70 of 70** |
+| `nine-tools/nt-tools.sh` (new) | A11, the nine tools of `3439bb3f` | Linux, PostgreSQL 16, synthetic | no such run | **181 of 181** |
 
 The rollback of the volume was killed before each of its 21 outside calls in turn. Each time no later start would mount it, no marker stood beside a missing dump, the pull stayed blocked, and the repeated command finished.
-Every suite ended with exit code 0. **Repeated at the final scripts of C8 r7:** part1-test, r4-test, rehearse-d4 (two old counts in the harnesses were corrected first), m119, printed-check, succ4-block-test and the two guard suites.
+Every suite ended with exit code 0. **Repeated at the final scripts of C8 r8:** rehearse-d4, printed-check, succ4-block-test, the two guard suites, cr-run and nt-tools. **Kept from C8 r7:** part1-test, r4-test and m119; the scripts they test have the same bytes.
 **Not repeated, because their scripts did not change:** reboot-check-test, rows-test and its controls, and the two tests of the volume.
 
 ## Found on the way
@@ -105,7 +111,7 @@ Every suite ended with exit code 0. **Repeated at the final scripts of C8 r7:** 
 ## What this does not show
 
 - Production was not contacted. The installed update unit of the droplet agent and the real timers there are unread.
-- The migration row ran on a **synthetic** database. No production data was used.
+- The migration row ran on **synthetic** databases. No production data was used.
 - The volume was tested in an emulated machine, not on the pull machine's disk.
 - The new row that asks the remote for its branches ran against local repositories, not against the real remote.
 

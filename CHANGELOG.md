@@ -20,7 +20,7 @@ commit.
 - Release scripts, C8 r6, undated: a rollback always says whether a restart is owed; the migration row repairs only proven states, runs once at a time and prints its result last; the reboot check no longer passes a timer whose unit is missing; the migration freeze is read from the remote; a paused system timer leaves a record until it runs again; every script sent to production is compared with the manifest at that moment.
 - Nightly recovery transfer: `pull-volume.sh` and `offhost-pull.sh` share a lock and a record of the right filesystem; an interrupted way back blocks the transfer until it is finished; verification markers are copied last.
 - Details: [response](docs/v2/evidence/cycle-20261230d/351/RESPONSE-PART1.md).
-- A writer guard for D-R5 is part of the undated release scripts (ISSUE-351, finding A11): the login of the import role is suspended around migration 119. Rehearsed on an isolated database; not approved for production. [Consequences of a rollback](docs/v2/evidence/release-18a018d6-successor-20261201/RECOVERY-DR5.md).
+- A writer guard for D-R5 is part of the undated release scripts (ISSUE-351, finding A11): the login of the import role is suspended around migration 119. Its clear checks the journal, the health and the served build on the host again (C8 r8). Rehearsed together with the migration row on an isolated database; not approved for production. [Consequences of a rollback](docs/v2/evidence/release-18a018d6-successor-20261201/RECOVERY-DR5.md).
 
 ### Decision papers and release checklist (30 December 2026; records only)
 
