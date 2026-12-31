@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: a failed update no longer closes the pause (R8-01): pause-close needs a future run, pause-close-failed a second failure and a decision; decide-by gives the last moment of a decision (R8-05).
 # C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: modes pause-open, pause-close and pause-check keep a record of the paused droplet-agent timer on the workstation; preserve refuses while it is open (A09).
 # r1-next-morning.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
 # CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: no CAND literal in this file, so no code change; this line only records the re-pin.
@@ -77,7 +78,7 @@ g0line() {
 fin() { echo "NEXT-MORNING OUTCOME $1"; [ "$1" = PASS ] && exit 0; exit 1; }   # classify's last line
 MODE=${1:-}
 # C8 r6 (review A09): the pause of droplet-agent-update.timer (OD-16) leaves a file on THIS workstation from before the pause until the closing check has seen
-# the timer running. A cut session cannot remove it; row 0 (r1-ready.sh), closure and row N stop while it is there. It contacts no host: the owner's own
+# a next run in the future. A cut session cannot remove it; row 0 (r1-ready.sh), closure and row N stop while it is there. It contacts no host: the owner's own
 # od16-state line is what closes it.
 PO=$HOME/afldb-od16-pause-outstanding
 case $MODE in
@@ -85,14 +86,40 @@ pause-open)
   SD=${2:-}; isdate "$SD" || { echo "STOP usage: pause-open <SITTING_DATE YYYY-MM-DD>"; exit 2; }
   (set -o noclobber; printf 'sitting=%s opened=%s\n' "$SD" "$(date -u +%FT%TZ)" > "$PO") 2> /dev/null || { echo "STOP $PO exists already, or cannot be written: an earlier pause was never closed (RUNBOOK section 4c steps 5 and 6)"; exit 1; }
   echo "PAUSE OUTSTANDING $PO: now od16-pause (row 0p)";;
-pause-close)
+pause-close|pause-close-failed)
+  # C8 r9 (review R8-01): two separate facts. The SCHEDULE: only a next run in the future closes a pause. The last RUN: a failed one is written down and keeps the pause
+  # outstanding until a later run ended well, or a later run failed too and the owner closes it by an own decision with that line. Everything stays in one file until one rename.
+  DEC=; if [ "$MODE" = pause-close-failed ]; then DEC=${2:-}; [[ $DEC =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "STOP usage: pause-close-failed <DECISION> '<the OD16 line>'"; exit 2; }; shift; fi
   L=${2:-}; [ -f "$PO" ] && [ ! -L "$PO" ] || { echo "STOP there is no outstanding pause ($PO)"; exit 1; }
-  NOWL=$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 date '+%F %T')
-  if [[ $L =~ ^OD16\ RUNNING\ next=[A-Z][a-z]{2}\ (20[0-9]{2}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2})\ AE[DS]T$ ]] && [[ ${BASH_REMATCH[1]} > $NOWL ]]; then :
-  elif [ "$L" = 'OD16 STOP timer=active service=failed enabled=enabled' ]; then echo "RECORD the timer is active, its last update failed: repeating the agent's update is separate work"
-  else echo "PAUSE STOP this is not od16-state's line for a running timer with a next run in the future: '${L:0:120}'. The pause stays outstanding: do steps 5 and 6 of RUNBOOK section 4c"; exit 1; fi
-  D=$PO.closed-$(date -u +%Y%m%dT%H%M%SZ); { cat "$PO"; printf 'closed=%s line=%s\n' "$(date -u +%FT%TZ)" "$L"; } > "$D" && rm -- "$PO" || { echo "STOP cannot write $D or remove $PO"; exit 1; }
-  echo "PAUSE CLOSED $D";;
+  NOWL=$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 date '+%F %T'); ts='[A-Z][a-z]{2} (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) AE[DS]T'
+  no() { echo "PAUSE STOP $1: '${L:0:160}'. The pause stays outstanding: RUNBOOK section 4c steps 5 and 6"; exit 1; }
+  F0=$(sed -n 's/^failed ran=\([0-9: -]*\) next=.*/\1/p' "$PO" | head -n 1); N0=$(sed -n 's/^failed ran=[0-9: -]* next=\([0-9: -]*\) seen=.*/\1/p' "$PO" | head -n 1)
+  re1="^OD16 RUNNING next=$ts( ran=(never|$ts))?\$"; re2="^OD16 FAILED next=$ts ran=$ts\$"
+  if [[ $L =~ $re1 ]]; then RAN=${BASH_REMATCH[4]}; [[ ${BASH_REMATCH[1]} > $NOWL ]] || no "the next run is not in the future"
+    [ -z "$F0" ] || [[ $RAN == 20* && $RAN > $F0 ]] || no "an update failed at $F0 and no later run is shown (ran=)"
+    [ -z "$DEC" ] || no "the timer runs and its last update did not fail: use pause-close"; W=running
+  elif [[ $L =~ $re2 ]]; then NX=${BASH_REMATCH[1]}; RAN=${BASH_REMATCH[2]}
+    [[ $NX > $NOWL ]] || no "the next run is not in the future"
+    [[ ! $RAN > $NOWL ]] || no "the failed run lies in the future"
+    if [ -z "$F0" ]; then
+      printf 'failed ran=%s next=%s seen=%s\n' "$RAN" "$NX" "$(date -u +%FT%TZ)" >> "$PO" || { echo "STOP cannot write $PO"; exit 1; }
+      echo "PAUSE OUTSTANDING the timer has a next run, $NX, but the update of $RAN failed. Repeat od16-state and pause-close after that run"; exit 1; fi
+    [[ $RAN > $F0 && ! $N0 > $NOWL ]] || no "no later run than the failed one of $F0 has been seen yet (it is due $N0)"
+    [ -n "$DEC" ] || no "a later run ($RAN) failed too: reading the update log and closing it is the owner's decision (pause-close-failed <DECISION>)"
+    W="failed-twice decision=$DEC first=$F0 second=$RAN"
+  else no "this is not od16-state's line for a timer with a next run"; fi
+  D=$PO.closed-$(date -u +%Y%m%dT%H%M%SZ); [ ! -e "$D" ] && printf 'closed=%s as=%s line=%s\n' "$(date -u +%FT%TZ)" "$W" "$L" >> "$PO" && mv -T -- "$PO" "$D" || { echo "STOP cannot write $PO or rename it to $D: the pause stays outstanding"; exit 1; }
+  echo "PAUSE CLOSED $D ($W)";;
+decide-by)   # C8 r9 (review R8-05): how long a failed or missing check of rows 10 to 15 may stay undecided. All times Australia/Melbourne, YYYY-MM-DD HH:MM
+  Zm=AEST-10AEDT,M10.1.0/2,M4.1.0/3; ep() { [[ $1 =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}$ ]] && [ "$(TZ=$Zm date -d "$1" '+%F %H:%M' 2> /dev/null)" = "$1" ] && TZ=$Zm date -d "$1" +%s; }
+  FA=$(ep "${2:-}") && WE=$(ep "${3:-}") && { [ -z "${4:-}" ] || HD=$(ep "$4"); } || { echo "STOP usage: decide-by '<FAILED OR MISSED AT>' '<WINDOW END>' ['<EARLIER HARD DEADLINE>'], each YYYY-MM-DD HH:MM Australia/Melbourne"; exit 2; }
+  NOWE=$(date +%s); [ "$FA" -le "$NOWE" ] || { echo "STOP the failure lies in the future: ${2}"; exit 2; }
+  BY=$((FA + 1800)); WHY="30 minutes after the failure"
+  [ $((WE - 900)) -ge "$BY" ] || { BY=$((WE - 900)); WHY="the latest safe start of a rollback, 15 minutes before the window ends"; }
+  [ -z "${HD:-}" ] || [ "$HD" -ge "$BY" ] || { BY=$HD; WHY="the earlier hard deadline given"; }
+  BL=$(TZ=$Zm date -d "@$BY" '+%F %H:%M')
+  if [ "$NOWE" -lt "$BY" ]; then echo "DECIDE BY $BL ($WHY): $(( (BY - NOWE) / 60 )) minute(s) left. A repeat of the row does not move this time"; exit 0; fi
+  echo "DECIDE NOW: $BL has passed ($WHY). No further investigation and no repeat: row Rg, then row R at once, unless the owner has already written why the new release stays"; exit 3;;
 pause-check)
   [ ! -e "$PO" ] && [ ! -L "$PO" ] || { echo "PAUSE ESCALATE droplet-agent-update.timer was paused and never shown running again: $(head -n 1 "$PO" 2> /dev/null). The owner does steps 5 and 6 of RUNBOOK section 4c now; row N does not start before that"; exit 1; }
   echo "PAUSE NONE no pause is outstanding on this workstation";;
@@ -204,5 +231,5 @@ close)
   mv -T -- "$AC" "$MD" || { echo "STOP cannot move $AC to $MD; check both by hand"; exit 1; }
   echo "NEXT-MORNING CLOSED $MD (sitting $SDM, $(find "$MD" -maxdepth 1 -type f | wc -l) files incl. the marker, kept unchanged); there is no $AC now"
   [ "$(sed -n 's/^class=//p' "$MD/.r1-next-morning" | head -n 1)" != owner-held-copy ] || echo "OWNER the plain copies of $SDM and $DND on this workstation are deleted on the day row N passes, at the latest on $(date -u -d "$SDM + 3 day" +%F); write the deletion in the sitting record";;
-*) echo "STOP usage: r1-next-morning.sh pause-open <SITTING_DATE> | pause-close '<the OD16 line>' | pause-check | preserve <SITTING_DATE> | check | classify <NEXT_DATE> | close <NEXT_DATE>"; exit 2;;
+*) echo "STOP usage: r1-next-morning.sh pause-open <SITTING_DATE> | pause-close '<the OD16 line>' | pause-close-failed <DECISION> '<the OD16 line>' | pause-check | decide-by '<FAILED AT>' '<WINDOW END>' ['<HARD DEADLINE>'] | preserve <SITTING_DATE> | check | classify <NEXT_DATE> | close <NEXT_DATE>"; exit 2;;
 esac

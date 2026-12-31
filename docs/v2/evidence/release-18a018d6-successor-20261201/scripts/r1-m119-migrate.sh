@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: the guard's marker may name an earlier lift or takeover; nothing else.
 # C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
 # Changes: backup and apply need the writer guard of row 5g (m119_guard, read as afldb_backup), apply again directly before the write; mode `writer` tries one login of the import role.
 # C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: an interrupted bracket is repaired only from the two states a run of this sitting leaves, otherwise both refs are kept and the row stops (A03); an exclusive lock for the whole row (A04); the RESULT line is printed last, after every check (A06).
@@ -128,7 +129,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 }
 # --- end of the D4 amended checks
 
-# --- CAND5 migration 119 state (8 Dec 2026): byte-identical in r1-m119-migrate.sh and r1-p4-gate-promote.sh
+# --- CAND5 migration 119 state (8 Dec 2026): byte-identical in r1-m119-migrate.sh, r1-p4-gate-promote.sh and (C8 r9) r1-rollback.sh
 # The database state that RUNBOOK row 5a moves, read in ONE read-only transaction as afldb_backup. M_DB, M_HOST and M_PORT are the
 # expected identity (production: afldb_prod on localhost:5432; a rehearsal sets its isolated fixture after sourcing with R1_LIB_ONLY=1).
 # Each check prints PASS only on its own success path and returns 1 after a STOP line; a caller uses `check ... || exit 1`. No DSN or
@@ -194,7 +195,7 @@ m119_guard() { # ENVFILE STAGE (C8 r7, review A11): the writer guard of RUNBOOK 
   local g
   g=$( ( m119_dsn "$1" AFLDB_BACKUP_DATABASE_URL afldb_backup || exit 1
     PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=20000' psql -X -q -v ON_ERROR_STOP=1 -At << 'SQL'
-SELECT 'guard|'||r.rolcanlogin||'|'||(coalesce(shobj_description(r.oid, 'pg_authid'), '') ~ '^afldb\.writer_guard\.v1 release=3439bb3f3c5e token=[0-9a-f]{32} set=[0-9TZ:-]{20} was=login attrs=[0-9a-f]{64}$')||'|'||(SELECT count(*) FROM pg_stat_activity a WHERE a.usesysid = r.oid)||'|'||(SELECT count(*) FROM pg_auth_members m WHERE m.roleid = r.oid)||'|'||(SELECT count(*) FROM pg_prepared_xacts x WHERE x.owner = 'afldb_import')||'|'||(SELECT coalesce(string_agg(o.rolname, ',' ORDER BY o.rolname), '') FROM pg_roles o WHERE o.rolcanlogin AND NOT o.rolsuper AND o.oid <> r.oid AND has_table_privilege(o.oid, 'public.matches', 'INSERT, UPDATE, DELETE')) FROM pg_roles r WHERE r.rolname = 'afldb_import';
+SELECT 'guard|'||r.rolcanlogin||'|'||(coalesce(shobj_description(r.oid, 'pg_authid'), '') ~ '^afldb\.writer_guard\.v1 release=3439bb3f3c5e token=[0-9a-f]{32} set=[0-9TZ:-]{20} was=login attrs=[0-9a-f]{64}( after=[A-Za-z0-9-]{4,64})?( from=[0-9a-f,]{12,} taken=[0-9TZ:-]{20} decision=[A-Za-z0-9-]{4,64})?$')||'|'||(SELECT count(*) FROM pg_stat_activity a WHERE a.usesysid = r.oid)||'|'||(SELECT count(*) FROM pg_auth_members m WHERE m.roleid = r.oid)||'|'||(SELECT count(*) FROM pg_prepared_xacts x WHERE x.owner = 'afldb_import')||'|'||(SELECT coalesce(string_agg(o.rolname, ',' ORDER BY o.rolname), '') FROM pg_roles o WHERE o.rolcanlogin AND NOT o.rolsuper AND o.oid <> r.oid AND has_table_privilege(o.oid, 'public.matches', 'INSERT, UPDATE, DELETE')) FROM pg_roles r WHERE r.rolname = 'afldb_import';
 SQL
   ) 2>&1 ) || { echo "STOP ($2) the writer guard could not be read: treat it as not set; nothing was changed"; return 1; }
   [ "$g" = 'guard|false|true|0|0|0|afldb_owner' ] || { echo "STOP ($2) the writer guard is not in force (login allowed | own marker | sessions | members | prepared transactions | other writers: ${g#guard|}; needed false|true|0|0|0|afldb_owner): RUNBOOK row 5g; nothing was changed"; return 1; }

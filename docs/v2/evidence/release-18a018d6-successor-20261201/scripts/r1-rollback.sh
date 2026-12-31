@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: links needs the writer guard and the serving lock (R8-02, R8-03); an explicit emergency form; verify reads the guard too.
 # C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
 # Changes: the D-R5 line names the writer guard; nothing else.
 # C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: the links are read after every attempt, whatever the tool's exit code, and the restart obligation is printed first (exit 4 = switched but incomplete); a rerun states what is owed; the ledger verdict is named as one about the supplied head (A01, A12).
@@ -11,6 +12,8 @@
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal, R1_TOOLS_REV and the FROM prefix; LEDGER 119 with --accept-schema-ahead 119_draftguru_gate_app_read.sql (the rollback leaves 119 applied; the 7d92042f release records head 118); the checks-block comment.
 # CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal, R1_TOOLS_REV and the FROM prefix; the bound-tools pins as in r1-p5-accept.sh; links prints the link state and the restart instruction whenever release.mjs rollback exits 0, then checks the rollback ledger line (exit 3 on a mismatch) and prints the D-R5 rule; the false no-dependency-change statements are corrected.
 # Release 3439bb3f, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
+# C8 r9: links moves nothing unless the writer guard is shown to be in force (read as afldb_backup), and never beside a promotion or a clear. links emergency <DECISION> is
+# only for a database that cannot be read; it says NOT GUARDED. verify reads the guard again: exit 5 = the release is right, the writers are not stopped.
 # Two modes, the owner's restart between them:
 #   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql
 #           (renames current back to the retained 7d92042f release, previous becomes the 3439bb3f release; rebuilds nothing). Then
@@ -164,6 +167,112 @@ r1_bind_tools() { # CHECKOUT: sets R1_TB to a fresh private directory holding CA
   echo "TOOLS BOUND $tb: $n files of CAND ${R1_TOOLS_REV:0:8} from the object database, each equal to its pin (deploy/release.mjs ${R1_TOOLS_PINS:0:16}...); the checkout's working tree is not executed"
 }
 # --- end of the D4 amended bound tools
+# --- CAND5 migration 119 state (8 Dec 2026): byte-identical in r1-m119-migrate.sh, r1-p4-gate-promote.sh and (C8 r9) r1-rollback.sh
+# The database state that RUNBOOK row 5a moves, read in ONE read-only transaction as afldb_backup. M_DB, M_HOST and M_PORT are the
+# expected identity (production: afldb_prod on localhost:5432; a rehearsal sets its isolated fixture after sourcing with R1_LIB_ONLY=1).
+# Each check prints PASS only on its own success path and returns 1 after a STOP line; a caller uses `check ... || exit 1`. No DSN or
+# password is printed or put on a command line: a DSN is read from its ONE .env line (never sourced) into PG* variables of a subshell.
+# CAND-M (22 Dec 2026): each state also requires the ledger NAMES digest (the exact expression of tools/v2/gap029-ops/prod-stage.sh: names joined by a newline, a trailing newline included).
+M119=119_draftguru_gate_app_read.sql; M118=118_fixtures_unconfirmed_participants.sql
+M119_SHA=506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a   # sha256 of src/db/migrations/119 at CAND (LF only, so also the canonical-LF checksum the runner stores)
+M118_NAMES=e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b; M119_NAMES=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf   # sha256 of the ledger names, each followed by a newline, in COLLATE "C" order (prod-stage.sh's expression; the 118 and 119 name sets of CAND-M, S1)
+M_DB=afldb_prod; M_HOST=localhost; M_PORT=5432; M_STATE=; M_DIGEST=; M_DSN=; M_SAFE=
+m119_dsn() { # ENVFILE KEY ROLE: call in a subshell; exports PG* from the one KEY= line after checking its identity; sets M_DSN and M_SAFE
+  local envf=$1 key=$2 role=$3 n line re='^(postgres|postgresql)://([^:@/]+):([^@]*)@([^/:?]+)(:([0-9]+))?/([^?/]+)$'
+  [ -r "$envf" ] || { echo "STOP $envf is not readable; nothing was read or changed"; return 1; }
+  n=$(grep -c "^$key=" "$envf") || n=0
+  [ "$n" = 1 ] || { echo "STOP $key must appear exactly once in $envf (found $n; value not printed); nothing was read or changed"; return 1; }
+  line=$(sed -n "s/^$key=//p" "$envf" | sed 's/^"\(.*\)"$/\1/')
+  [[ $line =~ $re ]] || { line=; echo "STOP $key has an unexpected form (value not printed); nothing was read or changed"; return 1; }
+  [ -n "${BASH_REMATCH[3]}" ] || { line=; echo "STOP $key has no password (value not printed); nothing was read or changed"; return 1; }
+  PGUSER=${BASH_REMATCH[2]}; PGHOST=${BASH_REMATCH[4]}; PGPORT=${BASH_REMATCH[6]:-5432}; PGDATABASE=${BASH_REMATCH[7]}
+  M_SAFE="$PGUSER@$PGHOST:${BASH_REMATCH[6]}/$PGDATABASE"
+  printf -v PGPASSWORD '%b' "${BASH_REMATCH[3]//\%/\\x}"; M_DSN=$line; line=
+  [ "$PGUSER" = "$role" ] && [ "$PGDATABASE" = "$M_DB" ] && [ "$PGHOST" = "$M_HOST" ] && [ "$PGPORT" = "$M_PORT" ] \
+    || { M_DSN=; PGPASSWORD=; echo "STOP $key names $PGUSER@$PGHOST:$PGPORT/$PGDATABASE, not $role@$M_HOST:$M_PORT/$M_DB; nothing was read or changed"; return 1; }
+  export PGUSER PGHOST PGPORT PGDATABASE PGPASSWORD PGCONNECT_TIMEOUT=10
+}
+m119_read() { # ENVFILE: prints the state lines (names, counts, digests and booleans only)
+  ( m119_dsn "$1" AFLDB_BACKUP_DATABASE_URL afldb_backup || exit 1
+    PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=20000' psql -X -q -v ON_ERROR_STOP=1 -At << 'SQL'
+BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+SELECT 'db|'||current_database()||'|'||current_setting('transaction_read_only');
+SELECT 'ledger|'||count(*)||'|'||max(name) FROM afldb_meta.schema_migrations;
+SELECT 'namesdigest|'||encode(sha256(convert_to(coalesce(string_agg(name, E'\n' ORDER BY name COLLATE "C") || E'\n', ''), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
+SELECT 'ledgerdigest|'||encode(sha256(convert_to(string_agg(name||' '||checksum, E'\n' ORDER BY name COLLATE "C"), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
+SELECT 'checksum119|'||coalesce((SELECT checksum FROM afldb_meta.schema_migrations WHERE name = '119_draftguru_gate_app_read.sql'), 'none');
+SELECT 'registry|'||count(*)||'|'||count(*) FILTER (WHERE name IN ('player_link_resolutions', 'data_overrides')) FROM afldb_meta.app_readable_tables;
+SELECT 'appselect|'||has_table_privilege('afldb_app', 'public.player_link_resolutions', 'SELECT')||'|'||has_table_privilege('afldb_app', 'public.data_overrides', 'SELECT');
+ROLLBACK;
+SQL
+  ); }
+m119_classify() { # ENVFILE: one read; sets M_STATE to 118, 119 or other, and M_DIGEST (the ledger digest); prints the state lines
+  local s
+  M_STATE=; M_DIGEST=
+  s=$(m119_read "$1") || { printf '%s\n' "$s" | grep '^STOP' || echo "STOP the read-only state query failed (psql); nothing was changed"; return 1; }
+  printf '%s\n' "$s" | sed 's/^/  state /'
+  grep -qx "db|$M_DB|on" <<< "$s" || { echo "STOP the state was not read from $M_DB in a read-only transaction; nothing was changed"; return 1; }
+  M_DIGEST=$(sed -n 's/^ledgerdigest|//p' <<< "$s")
+  [[ $M_DIGEST =~ ^[0-9a-f]{64}$ ]] || { echo "STOP the ledger digest is unreadable; nothing was changed"; return 1; }
+  if grep -qx "ledger|118|$M118" <<< "$s" && grep -qx "namesdigest|$M118_NAMES" <<< "$s" && grep -qx 'checksum119|none' <<< "$s" && grep -qx 'registry|55|0' <<< "$s" && grep -qx 'appselect|false|false' <<< "$s"; then M_STATE=118
+  elif grep -qx "ledger|119|$M119" <<< "$s" && grep -qx "namesdigest|$M119_NAMES" <<< "$s" && grep -qx "checksum119|$M119_SHA" <<< "$s" && grep -qx 'registry|57|2' <<< "$s" && grep -qx 'appselect|true|true' <<< "$s"; then M_STATE=119
+  else M_STATE=other; fi
+  return 0
+}
+m119_state() { # ENVFILE WANT(118|119): requires exactly the 118 state (before row 5a) or the 119 state (after it)
+  m119_classify "$1" || return 1
+  case $2/$M_STATE in
+    118/118) echo "PASS the 118 state: ledger 118 (head $M118, names digest ${M118_NAMES:0:12}), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either";;
+    119/119) echo "PASS the 119 state: ledger 119 (head $M119, names digest ${M119_NAMES:0:12}, stored checksum ${M119_SHA:0:12}), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both";;
+    118/*) echo "STOP the database is not exactly the 118 state (it reads as '$M_STATE'): nothing was changed; owner"; return 1;;
+    119/*) echo "STOP the database is not the 119 state (it reads as '$M_STATE'): RUNBOOK row 5a has not passed; nothing was changed"; return 1;;
+    *) echo "STOP m119_state: want 118 or 119"; return 1;;
+  esac
+}
+m119_guard() { # ENVFILE STAGE (C8 r7, review A11): the writer guard of RUNBOOK row 5g is set for this release, by its own marker, and afldb_import has no session; read as afldb_backup
+  local g
+  g=$( ( m119_dsn "$1" AFLDB_BACKUP_DATABASE_URL afldb_backup || exit 1
+    PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=20000' psql -X -q -v ON_ERROR_STOP=1 -At << 'SQL'
+SELECT 'guard|'||r.rolcanlogin||'|'||(coalesce(shobj_description(r.oid, 'pg_authid'), '') ~ '^afldb\.writer_guard\.v1 release=3439bb3f3c5e token=[0-9a-f]{32} set=[0-9TZ:-]{20} was=login attrs=[0-9a-f]{64}( after=[A-Za-z0-9-]{4,64})?( from=[0-9a-f,]{12,} taken=[0-9TZ:-]{20} decision=[A-Za-z0-9-]{4,64})?$')||'|'||(SELECT count(*) FROM pg_stat_activity a WHERE a.usesysid = r.oid)||'|'||(SELECT count(*) FROM pg_auth_members m WHERE m.roleid = r.oid)||'|'||(SELECT count(*) FROM pg_prepared_xacts x WHERE x.owner = 'afldb_import')||'|'||(SELECT coalesce(string_agg(o.rolname, ',' ORDER BY o.rolname), '') FROM pg_roles o WHERE o.rolcanlogin AND NOT o.rolsuper AND o.oid <> r.oid AND has_table_privilege(o.oid, 'public.matches', 'INSERT, UPDATE, DELETE')) FROM pg_roles r WHERE r.rolname = 'afldb_import';
+SQL
+  ) 2>&1 ) || { echo "STOP ($2) the writer guard could not be read: treat it as not set; nothing was changed"; return 1; }
+  [ "$g" = 'guard|false|true|0|0|0|afldb_owner' ] || { echo "STOP ($2) the writer guard is not in force (login allowed | own marker | sessions | members | prepared transactions | other writers: ${g#guard|}; needed false|true|0|0|0|afldb_owner): RUNBOOK row 5g; nothing was changed"; return 1; }
+  echo "PASS ($2) the writer guard is in force: afldb_import cannot log in, carries this release's marker and has no session"
+}
+# --- end of the CAND5 migration 119 state
+# --- C8 r9 serving lock: byte-identical in r1-p4-gate-promote.sh, r1-rollback.sh and r1-writer-guard.sh
+r1_serving_lock() { # ROOT OWNER-UID make|need SECONDS: one promotion, rollback, clear or lift at a time: an exclusive lock on fd 5 until this process and its children have ended
+  local l=$1/.r1-serving.lock
+  if [ "$3" = make ] && [ ! -e "$l" ] && [ ! -L "$l" ]; then (set -o noclobber; umask 022; : > "$l") 2> /dev/null || true; fi
+  [ ! -L "$l" ] && [ -f "$l" ] && [ "$(stat -c %u "$l")" = "$2" ] || { echo "STOP the serving lock $l is missing or is not a plain file of the release account; nothing was changed"; return 1; }
+  { exec 5< "$l"; } 2> /dev/null || { echo "STOP cannot open the serving lock $l; nothing was changed"; return 1; }
+  flock -w "$4" 5 || { echo "STOP a promotion, a rollback, a clear or a lift is running (it holds $l): wait for its result; nothing was changed"; return 1; }
+  [ "$(stat -Lc %d:%i "/proc/$$/fd/5")" = "$(stat -c %d:%i "$l")" ] || { echo "STOP the serving lock $l was replaced after it was opened; nothing was changed"; return 1; }
+}
+# --- end of the C8 r9 serving lock
+rb_dbdown() { # the server gives no answer at all, over TCP and over its socket (pg_isready 2). A refusal, a bad password or a broken .env line is an answer: the owner can set the guard as root
+  local h rc; for h in "$M_HOST" /var/run/postgresql; do rc=0; pg_isready -q -t 5 -h "$h" -p "$M_PORT" || rc=$?; echo "  pg_isready $h:$M_PORT exit $rc"; [ $rc = 2 ] || return 1; done
+}
+rb_still() { # nothing of AFLDB runs, and no restart of the host or of systemd would start it: otherwise the older release could begin by itself beside open writers (afldb has Restart=always)
+  local a e bad
+  a=$(systemctl list-units --all --plain --no-legend 'afldb*') && e=$(systemctl list-unit-files --no-legend 'afldb*') && grep -q '^afldb\.service ' <<< "$e" || { echo "STOP systemd does not list the units of AFLDB; nothing was moved"; return 1; }
+  bad=$(awk '$1 ~ /\.(service|timer|socket|path)$/ && $3 != "inactive" && $3 != "failed" { print $1 " is " $3 }' <<< "$a"; awk '$1 ~ /\.(service|timer|socket|path)$/ && $2 ~ /^enabled/ { print $1 " would start with the host" }' <<< "$e")
+  [ -z "$bad" ] || { printf '%s\n' "$bad" | sed 's/^/  /'; echo "STOP the site and every unit of AFLDB must be stopped AND disabled first (RUNBOOK section 4a, step 2): nothing was moved"; return 1; }
+  echo "  no unit of AFLDB runs, and none would start with the host"
+}
+rb_guard() { # ENVFILE LINKS-NOW [emergency DECISION]: C8 r9 (review R8-02): writers are stopped BEFORE the older release can start. 0 = in force; 5 = explicitly not guarded
+  local o
+  if o=$(m119_guard "$1" before-rollback); then echo "$o"; return 0; fi
+  printf '%s\n' "$o"
+  if [ -z "${3:-}" ]; then
+    echo "STOP ROLLBACK NOT STARTED: the writer guard is not shown to be in force. This run moved nothing; current -> $2, and nothing may be restarted now. Owner, in the root session: set 119 until WG RESULT SET (it works while the site is down), then repeat links (RUNBOOK row Rg)"; return 1; fi
+  if [ "$3" != emergency ] || ! [[ ${4:-} =~ ^[A-Za-z0-9-]{4,64}$ ]]; then echo "STOP usage: links [emergency <DECISION>]; nothing was moved"; return 1; fi
+  if ! grep -q 'the writer guard could not be read' <<< "$o" || ! rb_dbdown; then
+    echo "STOP the database server answers (or that cannot be told), so the guard can be set as root: the emergency form is only for a database that cannot be reached; nothing was moved"; return 1; fi
+  rb_still || return 1
+  echo "ROLLBACK EMERGENCY NOT GUARDED decision=$4 at=$(date -u +%FT%TZ): the database server does not answer, so NOBODY has shown that writers are stopped. This is the owner's own exception, not a guarded rollback. As soon as the database answers: set 119, before any job, edit or stage"
+  return 5
+}
 main() {
 set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
@@ -176,11 +285,15 @@ MODE=${1:?mode}
 case $MODE in
   links)
     echo "== R1 rollback links $(date -u +%FT%TZ)"
+    r1_serving_lock "$ROOT" "$(id -u)" make 30 || exit 1
+    rb_guard "$CHK/.env" "$(readlink "$ROOT/current" || echo unreadable)" "${2:-}" "${3:-}" && RBG=0 || RBG=$?
+    [ $RBG = 0 ] || [ $RBG = 5 ] || exit 1
     FROM=$(readlink "$ROOT/current"); echo "current before: $FROM"
     # C8 r6 (review A01): the restart is owed as soon as `current` names OLD, whatever release.mjs, `previous` or events.log did afterwards. So the
     # link itself is read after the attempt, whatever the exit code, and the instruction is printed before anything else that can still fail.
-    rb_owed() { echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"; }
-    DR5="D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision. The writer guard enforces it: the owner runs r1-writer-guard.sh state (root); if it does not print WG STATE SUSPENDED, set 119 (RUNBOOK row R)."
+    rb_owed() { [ "${RBG:-0}" != 5 ] || { echo "ROLLBACK RESULT LINKS MOVED, NOT GUARDED $(date -u +%FT%TZ): OWNER: do NOT restart, and enable no unit (RUNBOOK section 4a). Restart only after set 119 printed WG RESULT SET: then run links again, without 'emergency', and follow its line"; return 0; }
+      echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"; }
+    DR5="D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision. The writer guard enforces it, if it is in force (above): the owner runs r1-writer-guard.sh state (root); if it does not print WG STATE SUSPENDED, set 119 (RUNBOOK row R)."
     if [ "$FROM" = "releases/$OLD" ]; then   # an earlier run got this far and its output may have been lost
       if serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" 2> /dev/null; then
         echo "ROLLBACK RESULT ALREADY RESTARTED: current names $OLD and the running service runs from it: NO restart is owed; go on with verify"
@@ -221,10 +334,11 @@ case $MODE in
         *) WHY="an unexpected ledger line";;
       esac
       echo "ROLLBACK LEDGER CHECK FAIL: $WHY; release.mjs printed: ${LL:-(nothing)}"
-      echo "The links ARE switched (current -> $OLD) and the OWNER RESTART instruction above stands; the database ledger compatibility of the rolled-back release was NOT confirmed by the tool: owner decides"; LRC=3
+      echo "The links ARE switched (current -> $OLD) and $([ "${RBG:-0}" = 5 ] && echo "NOTHING is restarted before the guard is set" || echo "the OWNER RESTART instruction above stands"); the database ledger compatibility of the rolled-back release was NOT confirmed by the tool: owner decides"; LRC=3
     fi
     echo "$DR5"
-    if [ -n "$INC" ]; then echo "ROLLBACK INCOMPLETE:$INC the restart above is owed all the same; then verify; owner"; LRC=4; fi
+    if [ -n "$INC" ]; then echo "ROLLBACK INCOMPLETE:$INC $([ "${RBG:-0}" = 5 ] && echo "nothing is restarted before the guard is set" || echo "the restart above is owed all the same; then verify"); owner"; LRC=4; fi
+    [ "${RBG:-0}" != 5 ] || LRC=6   # an unguarded move never ends like a rollback
     exit $LRC;;
   verify)
     INV=${2:?InvocationID}; [[ $INV =~ ^[0-9a-f]{32}$ ]]; NEWB=${3:?3439bb3f BUILD_ID}; [[ $NEWB =~ ^[A-Za-z0-9_-]{1,64}$ ]]
@@ -245,8 +359,12 @@ case $MODE in
     OUT=$(cd "$TB" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1) && RC=0 || RC=$?
     printf '%s\n' "$OUT" | tail -n 3
     revalidate_ordinals "$OUT" "$RC" 2026 && echo "PASS 4 season refresh 2/2 on the rolled-back release" || echo "RECORD 4 season refresh did not pass (record; owner; never restart again)"
-    [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD"); the recovery is complete only after r1-m119-migrate.sh verify printed M119 RESULT VERIFIED (links used a supplied ledger head)" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
-  *) echo "usage: links | verify <InvocationID> <3439bb3f BUILD_ID>"; exit 2;;
+    G=0; m119_guard "$CHK/.env" after-rollback || G=1   # reported whatever the checks above said
+    if [ $F != 0 ] && [ $G != 0 ]; then echo "NOT GUARDED as well: 7d92042f is the current release at ledger 119 and writers are not shown to be stopped: owner at once: set 119"; fi
+    if [ $F = 0 ] && [ $G != 0 ]; then
+      echo "ROLLBACK RESULT VERIFIED (1-3) BUT NOT GUARDED: 7d92042f serves at ledger 119 and writers are not shown to be stopped: owner at once: set 119, then verify again"; exit 5; fi
+    [ $F = 0 ] && echo "ROLLBACK RESULT VERIFIED (1-3, writer guard in force): now r1-rawhead.sh check and S9 with $(cut -d- -f2- <<< "$OLD"); the recovery is complete only after r1-m119-migrate.sh verify printed M119 RESULT VERIFIED (links used a supplied ledger head)" || { echo "ROLLBACK RESULT VERIFY FAIL: owner; site state as printed"; exit 1; };;
+  *) echo "usage: links [emergency <DECISION>] | verify <InvocationID> <3439bb3f BUILD_ID>"; exit 2;;
 esac
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
