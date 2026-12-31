@@ -117,6 +117,11 @@ Whether production has a unit, a cron line or a private script that does was **n
 
 ## Emergency lift (NOT APPROVED; a separate, written owner decision for each use)
 
+**What ends a lift (C8 r11, review R10-03).** Not the script and not the time in the decision. The time after `until=` means: no new lift, and none that begins is completed; both are checked, the last time directly before the commit.
+**A lift that was made leaves the role open until the owner runs `G set 119`.** If nobody does, the writers stay open past the decision; `G state` then says `OVERDUE`, to whoever runs it. No timer, service or alarm does or says it.
+So the guarantee is a person: before the lift the owner names who sets the guard again, at what time, and who checks it. This design was chosen because an automatic end would need a new root timer on production, which would itself
+need an approval, a way to fail safely and a rehearsal. **The owner has not accepted this risk. Until that acceptance is written, no lift may be used on production.**
+
 Only in case C, E or H, or in the state "evidence can no longer be made" above, when jobs or edits must run before the next sitting. The times in this document (6 hours, 24 hours, 48 hours, 7 days) are times to **decide again**.
 None of them lifts anything, permits anything, or renews an earlier permission. Nobody is running or preparing a GAP-029 stage.
 
@@ -135,7 +140,7 @@ ID='<ID>'; TOK='<TOKEN>'
 
 **What the script checks at that moment,** under the lock that also stops a promotion, a rollback and a clear: the role is suspended by this release and its attributes are unchanged; the token is this suspension's; cluster, database and
 ledger; no migration running; the serving release is a known one, **and the active service runs from it (C8 r10)**; the file is root's, not dated in the future, less than an hour old, and names exactly this release, token, ledger, serving release and id. The ledger, marker, login **and the end of the decision** are checked again inside the
-transaction, the end by the database server's clock. If the decision ends in the moment of the change, the same run suspends the role again. The file is used up before the change, so one decision lifts once.
+transaction, the end by the database server's clock. If the decision ends between the change and the commit, nothing is changed; if it ends directly after the commit, the same run suspends the role again. **If that run is killed exactly then, the role stays open** (`OVERDUE`), and the owner sets it. The file is used up before the change, so one decision lifts once.
 
 **There is no lift for an outage.** If the site is down or its service does not run from the linked release, the script refuses: the decision could not name what serves. A lift in that state would be another form, with its own owner decision, its
 own rules and its own rehearsal. None is built, and none is proposed here.
