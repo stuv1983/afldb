@@ -1,6 +1,6 @@
 # When the writer guard lasts longer than the sitting (D-R5, review finding A11)
 
-ISSUE-351, C8 r8, 30 December 2026. What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
+ISSUE-351, C8 r9, 31 December 2026. What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
 
 ## The rule in short
 
@@ -34,8 +34,8 @@ one moment (a value that is later overwritten there) and the time of the editors
 | **A** ended before the migration | 7d92042f / 118 / suspended | yes, `clear aborted` | if row 5a had begun: first the refs (RUNBOOK §4a, "5a bracket": A1 again, or `m119-refs`), because A1 needs the guard. Then `G state`, `G clear aborted <TOKEN>`, row 15w, reconciliation list | nothing | the sitting only |
 | **B** migration tried, rolled back | 7d92042f / 118 / suspended | yes, `clear aborted`, after `G state` shows ledger 118 | as A. The migration is one transaction: it is there or it is not. If the ledger cannot be read, wait | whether to try again today | the sitting only |
 | **C** 119 is in, the new release was not activated (build, host gate or promote failed) | 7d92042f / 119 / suspended | **no** | best: finish the same sitting (rows 6 to 9). Otherwise the guard stays; section "Longer than one night" | go on, or stop with a date for the next sitting | until 18:00 the same day, then a decision |
-| **D** the new release serves, acceptance failed | CAND / 119 / suspended | **no**: the evidence cannot be made | repair and repeat the row inside its 30 minutes (RUNBOOK §4a), or roll back: case E. Application and ledger agree here, so the data risk of D-R5 is not present; but an unaccepted release may still be rolled back, and then it is | keep or roll back | 30 minutes |
-| **E** application rolled back | 7d92042f / 119 / suspended | **no** | the guard stays (or `G set 119` if it was cleared already). Section "Longer than one night" | the date of the next sitting; whether jobs must run before it | until 18:00 the same day, then a decision |
+| **D** the new release serves, acceptance failed | CAND / 119 / suspended | **no**: the evidence cannot be made | repair and repeat the row before the `decide-by` time (RUNBOOK §4a), or roll back: case E. Application and ledger agree here, so the data risk of D-R5 is not present; but an unaccepted release may still be rolled back, and then it is | keep or roll back | the `decide-by` time |
+| **E** application rolled back | 7d92042f / 119 / suspended | **no** | the guard was set **before** the rollback (RUNBOOK row Rg; the rollback refuses otherwise) and stays. After an emergency rollback without a database: `G set 119` the moment it answers. Section "Longer than one night" | the date of the next sitting; whether jobs must run before it | until 18:00 the same day, then a decision |
 | **F** the operator's session was lost | as it was / unknown until read / suspended | first read | new session, `adm-vars`, `guard-stage`, `G state`. Its line names one of the cases A to E. The token is printed by `G state`, so a lost record does not block the clear | nothing by itself | as the case found |
 | **G** the host restarted | the release that `current` names / as it was / **still suspended** | first read | the service must answer first; then as F. The access hold is gone: no row goes on without a new hold and a repeated row 7r | go on or stop | as the case found |
 | **H** the next release is days or weeks away | 7d92042f / 119 / suspended | **no** | section "Longer than one night" | which of the three ways, in writing, with an end date | 24 hours in the season, 7 days outside it; then decide again |
@@ -49,7 +49,7 @@ An application rollback never takes migration 119 back, and nothing in this proc
 **2. Keep the guard.** Safe, with the cost in the table above. The failing timers report each night: that is expected; read them all the same, because another fault looks similar.
 
 **3. Emergency lift: jobs and editors work again, and the protection is gone.** GAP-029 stages could then run in a state D-R5 forbids. The procedure is below. It needs the owner's own recorded decision each
-time. No script offers it, on purpose.
+time, and a file that only the owner writes; the script then lifts once.
 
 ### Can the jobs run while only GAP-029 stays blocked?
 
@@ -70,50 +70,75 @@ Not with what exists. The jobs, the editors and the GAP-029 tools share one role
 | `G state` says | How it came about | The way out |
 |---|---|---|
 | `INCONSISTENT`, "other attributes changed since the guard was set" | somebody changed the role (connection limit, expiry, a setting, a membership) while it was suspended | find out who and why. Compare the line "its other attributes now" with the same line in the transcript of `G set`, undo exactly that change, then `G state` must say `SUSPENDED` |
-| `INCONSISTENT`, "somebody lifted it by hand" | `ALTER ROLE … LOGIN` without this procedure | first `ALTER ROLE afldb_import NOLOGIN;` as the database administrator: the marker is still there, and `G state` says `SUSPENDED` or `HELD` again. Then find out who |
+| `INCONSISTENT`, "somebody lifted it by hand" | `ALTER ROLE … LOGIN` without this procedure | writers were open, so the old suspension is over and nothing accepted under it counts. At once `G set 119` (at ledger 118: `G set 118 <HOLD_ID>`): one transaction suspends the role and gives it a new token. At 118 it stops, and the role **stays open**, while an import session is open or no hold is active: let the session end or take a new hold, and repeat at once. No SQL by hand: `NOLOGIN` alone would bring the old token back. Then find out who. Rows 10 to 15 count from the new token; read the reconciliation list |
+| `WG HELD`, "the state is not clean", after `G set 119` | another way to write exists: the PROBLEM line names it. The role itself is suspended; the rollback waits | **a member of `afldb_import`:** find its user, then `REVOKE afldb_import FROM <member>;`. **A prepared transaction:** whoever prepared it ends it, or the owner decides `COMMIT PREPARED` or `ROLLBACK PREPARED`. **Another login that can write `matches`:** find its user, then `ALTER ROLE <name> NOLOGIN;` or `REVOKE` that right, and wait for its sessions. Each is the owner's own step as the database administrator, written down with its way back. Then `G set 119` again. There is no exception: while the database answers, the older release does not go current beside an open writer |
 | `INCONSISTENT`, "carries no marker" or "a comment that is not this procedure's" | another person or another procedure | never enable it from here. Its author decides |
-| `SUSPENDED`, 119 with the new release serving, and the evidence can no longer be made (a restart after acceptance, files older than four hours) | acceptance was true once, but not for this start | with an access hold again (rows 1 and 7r), rows 10 to 15 once more, then the normal clear. Without that: the emergency lift below, whose risk is smaller here, because application and ledger agree. It leaves its own comment on the role: `G state` ends with exit 4 and no clear takes it. Closed by `G set 119` and a normal clear when there is evidence again, or by the owner's recorded `COMMENT ON ROLE afldb_import IS NULL;` as the database administrator |
-| `INCONSISTENT` seen by the script of a **later candidate** | its script knows only its own release in the marker | the later packet must name `release=3439bb3f3c5e` as a marker it takes over, and test it. **To be built with that packet.** Until then this packet's script stays staged: it reads the role, but **it cannot clear once a later candidate serves**, because it does not know that release |
+| `SUSPENDED`, 119 with the new release serving, and the evidence can no longer be made (a restart after acceptance, files older than four hours) | acceptance was true once, but not for this start | with an access hold again (rows 1 and 7r), rows 10 to 15 once more, then the normal clear. Without that: the emergency lift below, whose risk is smaller here, because application and ledger agree. It leaves its own comment on the role: `G state` ends with exit 4 and no clear takes it. Closed by `G set 119`, rows 10 to 15 again and a normal clear |
+| the role is suspended by **this** release and a **later candidate** is to be released | its script knows only its own release and the one predecessor its packet names | `takeover`, next section. This packet's own script **cannot clear once a later candidate serves**, and it never will |
+| `WG DANGER … cut` after a clear or lift | the run was killed after its change, before it could look again | `G set 119` at once, then rows 10 to 15 again |
+
+## A later candidate takes the suspension over
+
+Built and rehearsed on an isolated database (C8 r9); **not approved, and not usable with this packet, which names no predecessor.** A later packet sets two constants, its own release and the one release it may follow, and is reviewed with them.
+If it brings a migration of its own, it also pins that ledger. Then, as root, with that packet's script:
+
+`takeover <TOKEN> <PREDECESSOR> <SUCCESSOR> <DECISION>`
+
+| Rule | How |
+|---|---|
+| no general acceptance | only the predecessor in the constants; both names are typed as well and must match |
+| the first suspension stays recognisable | token, time and stored attributes of the marker are kept; `from=`, `taken=` and `decision=` are added |
+| checked under the lock, in one transaction | cluster, database, role, attributes, ledger 119, the marker as it was read, no session, no migration running |
+| the two releases | the old release or a build of the predecessor must be serving; the successor is the script's own constant |
+| the role is never enabled | the transaction changes the marker only |
+| interrupted, or the answer lost | the marker is the old one or the new one; the role is suspended in both. Repeating the command says `ALREADY` |
+| no clear by itself, no end by time | the clear needs the successor serving, rows 10 to 15 **after the takeover**, and the owner's own command |
+| the successor fails | roll back (row Rg, row R): the suspension stays, now in the successor's name |
 
 ## The label tool
 
-`apply-gap029-match-events-production.ts` of `3439bb3f` proves the identity of its reading connection only. Its writing connection may belong to any role that can update `matches`; with `afldb_owner` it writes although the guard is set.
-The correction exists on a local branch and **cannot protect this candidate**, which is frozen. Proposed control for this release (owner's decision):
 
-1. Nobody runs this tool, in any form, from `G set` until the normal clear. That is D-R5 as before; here it is the only protection.
-2. After the clear it is not run with this candidate either. `prod-stage.sh` has no stage for it, so every run would be started by hand with a typed connection, and that is the gap.
-3. No recorded reason exists to run it: its 64 labels were applied and verified in November. A new reason waits for the release that contains the correction.
+`apply-gap029-match-events-production.ts` of `3439bb3f` proves the identity of its reading connection only. Its writing connection may belong to any role that can update `matches`; with `afldb_owner` it writes although the guard is set.
+The correction exists on a local branch and **cannot protect this candidate**, which is frozen. It is not independently verified and not released.
+
+**The prohibition for this release (required by the external review, part 2).** Copy it into the sitting record; it is part of the release restrictions, not of one evening:
+
+```text
+apply-gap029-match-events-production.ts of 3439bb3f is not started by anybody, in any mode (baseline, plan, apply), by hand or from any script, timer or agent,
+from before the guard is set, through deployment, rollback, recovery and normal operation, until a release with an independently verified correction serves.
+The 64 labels applied in November stay as they are. No GAP-029 tool is started with the connection of afldb_owner or of a superuser.
+The tools for rookie selections and for the pre-draft selections of ISSUE-336 are not used either, until they are qualified or one named operation is reviewed.
+```
+
+What starts it by itself: nothing in `3439bb3f`. `prod-stage.sh` has no stage for it, no unit or timer in `deploy/` names it, and in the repository only a rehearsal on an isolated database calls it (read from the source on 31 December).
+Whether production has a unit, a cron line or a private script that does was **not** read: an item for the timer inventory of row 0r. The rule binds people; no program enforces it.
 
 ## Emergency lift (NOT APPROVED; a separate, written owner decision for each use)
 
-Only in case C, E or H, or in the fourth state of the table above, when jobs or edits must run before the next sitting. Before it: `G state` read within the last ten minutes, and nobody is running or preparing a GAP-029 stage.
+Only in case C, E or H, or in the state "evidence can no longer be made" above, when jobs or edits must run before the next sitting. The times in this document (6 hours, 24 hours, 48 hours, 7 days) are times to **decide again**.
+None of them lifts anything, permits anything, or renews an earlier permission. Nobody is running or preparing a GAP-029 stage.
 
-The decision, in the sitting record, with every `<…>` filled:
+1. `G state`: it prints the token of the present suspension.
+2. **The owner** writes the decision into the sitting record, and the one line below into a file as root. No script writes it and an agent must not:
 
 ```text
-I decide to lift the writer guard of release 3439bb3f3c5e on <date and time> although the database is at 119 and 7d92042f serves.
-Reason: <reason>. Decision id: <ID>. I know that nothing then stops a GAP-029 stage, and that D-R5 still forbids every one of them.
-The guard is set again with `set 119` by <date and time> at the latest, and before any new sitting.
+I LIFT release=3439bb3f3c5e token=<TOKEN> ledger=119 serving=<the release that G state names> decision=<ID> until=<UTC time, 2027-01-31T06:00:00Z, at most 7 days ahead>
 ```
-
-Then, in the administrator root session (`<ID>`: 4 to 64 letters, digits and hyphens; the block refuses anything else, and refuses when the role is not suspended by this release):
 
 ```bash
 # BLOCK guard-lift [ADM-ROOT] (NOT APPROVED)
-ID='<ID>'; [[ $ID =~ ^[A-Za-z0-9-]{4,64}$ ]] && runuser -u postgres -- psql -X -v ON_ERROR_STOP=1 -d afldb_prod <<SQL || echo "LIFT STOP nothing was lifted, or the answer was lost: G state"
-BEGIN;
-DO \$\$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname = 'afldb_import' AND NOT r.rolcanlogin AND shobj_description(r.oid, 'pg_authid') LIKE 'afldb.writer\_guard.v1 release=3439bb3f3c5e token=%')
-    OR (SELECT system_identifier FROM pg_control_system()) <> 7674454702926115004 THEN RAISE EXCEPTION 'not the suspended role of this release in the production cluster: nothing is lifted'; END IF;
-END \$\$;
-ALTER ROLE afldb_import LOGIN;
-COMMENT ON ROLE afldb_import IS 'afldb.writer_guard_exception.v1 release=3439bb3f3c5e decision=$ID at=$(date -u +%FT%TZ)';
-COMMIT;
-SQL
+ID='<ID>'; TOK='<TOKEN>'
+( umask 077; set -o noclobber; cat > /root/afldb-r1-guard/lift-$ID.txt ) && G lift "$TOK" "$ID"    # paste the one line, then Ctrl+D
 ```
 
-`G state` must then print `WG STATE EXCEPTION` and, while the old release serves, `WG DANGER`, and end with exit 4. That is correct and stays so until `G set 119`. Rows 5a and 8 refuse in this state. Afterwards: row 15w and the reconciliation list.
-If the block ended without `COMMIT`, or the session was lost, `G state` says whether the role is still suspended.
+**What the script checks at that moment,** under the lock that also stops a promotion, a rollback and a clear: the role is suspended by this release and its attributes are unchanged; the token is this suspension's; cluster, database and
+ledger; no migration running; the serving release is a known one; the file is root's, less than an hour old, and names exactly this release, token, ledger, serving release and id. The ledger, marker and login are checked again inside the
+transaction. The file is used up before the change, so one decision lifts once.
+
+**What stays afterwards.** The role's comment holds the decision id, the time, the end and the token: `G state` says `WG STATE EXCEPTION`, `OVERDUE` after the end, `WG DANGER` while the old release serves, and ends with exit 4. Rows 5a and 8
+and the rollback refuse. If the release changed during the lift, the same run suspends the role again. Then row 15w and the reconciliation list.
+
+**Set it again:** `G set 119` by the time in the line, before any sitting, promotion or rollback, and repeat until `WG RESULT SET` (no session is left). The new marker keeps the decision id (`after=`). Nothing does this by itself.
 
 **Never lift it with `ALTER ROLE` alone.** Then the old marker stays, `G state` says `INCONSISTENT`, and neither set nor clear works until the owner has settled it.
 

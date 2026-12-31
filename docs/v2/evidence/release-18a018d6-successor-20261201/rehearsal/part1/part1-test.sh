@@ -88,6 +88,13 @@ MB=$(tr -d '\r' < "$RBK" | awk '/^# BLOCK m119-refs /{f=1} f&&/^```$/{exit} f');
 refs $CAND $T; man; t "A05: the RUNBOOK's manual repair restores an interrupted bracket" eval '[ -n "$MB" ] && are $T none'
 for c in "$NEWER $T" "$CAND $OTHER" "$T none"; do refs $c; man; t "A05: ... and changes nothing at refs ${c:0:8}.. / $(cut -d' ' -f2 <<< "$c" | cut -c1-8)" eval '[ -n "$MB" ] && [ $RC != 0 ] && are $c'; done
 
+refs $CAND $T; rm -f "$W/pid"; bash -c 'export R1_LIB_ONLY=1; . "$0"; m119_lock "$1" > "$2/l1"; sleep 5 & echo $$ > "$2/pid"; wait' "$S/r1-m119-migrate.sh" "$C" "$W" 2> /dev/null & for _ in $(seq 50); do [ -s "$W/pid" ] && break; sleep 0.1; done
+man; t "R9 A04: the manual repair while a row 5a runs: STOP, both refs as they were" eval '[ $RC != 0 ] && has "REFS STOP: row 5a" && are $CAND $T'
+kill -9 "$(cat "$W/pid")"; sleep 0.3; man; t "R9 A04: the row was killed but its child is alive: still STOP" eval '[ $RC != 0 ] && has "REFS STOP: row 5a" && are $CAND $T'
+sleep 5; man; t "R9 A04: when the child has ended: repaired" eval '[ $RC = 0 ] && has "REFS RESTORED" && are $T none'
+refs $CAND $T; rm -f "$C/.git/r1-m119.lock"; ln -s "$W/x" "$C/.git/r1-m119.lock"; man; t "R9 A04: a link in place of the lock: STOP, nothing written through it" eval '[ $RC != 0 ] && [ ! -e "$W/x" ] && are $CAND $T'; rm "$C/.git/r1-m119.lock"
+sleep 1; (cd "$C" && PREP=$T bash -c "$MB" > "$W/mb.out" 2>&1); lib 'm119_lock "$C"'; t "R9 A04: the repair does not keep the lock afterwards" eval '[ $RC = 0 ]'
+
 echo "[A10] the migration freeze"
 B=$W/o.git; K=$W/k; git init -q --bare "$B"; for d in "$B/objects" ; do realpath "$(git -C "$REPO" rev-parse --git-common-dir | sed "s#^\.git#$REPO/.git#")/objects" > "$d/info/alternates"; echo "$C/.git/objects" >> "$d/info/alternates"; done
 git -C "$B" update-ref refs/heads/main $T; git -C "$B" update-ref refs/heads/old "$CAND"; git clone -q --shared --no-checkout "$B" "$K"; git -C "$K" update-ref HEAD $T
@@ -109,5 +116,37 @@ nm pause-check; t "none outstanding" eval '[ $RC = 0 ]'; nm pause-open 2027-01-0
 nm pause-open 2027-01-05; t "a second pause while one is open: STOP" test $RC = 1; nm pause-check; t "closure: ESCALATE" eval '[ $RC = 1 ] && has ESCALATE'
 nm preserve 2027-01-05; t "row N does not start" eval '[ $RC != 0 ] && has ESCALATE'
 for l in 'OD16 PAUSED (stopped, still enabled; the update is not running)' "OD16 RUNNING next=$past" 'OD16 RUNNING next=' ''; do nm pause-close "$l"; t "not closed by '$l'" eval '[ $RC = 1 ] && [ -f "$F" ]'; done
-nm pause-close "OD16 RUNNING next=$fut"; t "closed by a running timer with a next run ahead, and kept as a record" eval '[ $RC = 0 ] && [ ! -e "$F" ] && [ "$(ls "$F".closed-* | wc -l)" = 1 ]'; nm pause-check; t "none outstanding any more" test $RC = 0
+nm pause-close "OD16 RUNNING next=$fut ran=never"; t "closed by a running timer with a next run ahead, and kept as a record" eval '[ $RC = 0 ] && [ ! -e "$F" ] && [ "$(ls "$F".closed-* | wc -l)" = 1 ]'; nm pause-check; t "none outstanding any more" test $RC = 0
+
+echo "[R8-01] a failed update is not a completed one"
+at() { TZ=Australia/Melbourne date -d "$1" '+%a %F %T %Z'; }; oh() { rm -f "$F" "$F".closed-*; nm pause-open 2027-01-05; }; held() { [ "$RC" = "$1" ] && [ -f "$F" ] && ! ls "$F".closed-* > /dev/null 2>&1; }
+oh; nm pause-close 'OD16 STOP timer=active service=failed enabled=enabled'; t "the literal that r8 accepted no longer closes" held 1
+r1=$(at '-50 minutes') n1=$(at '-5 minutes') r2=$(at '-4 minutes') n2=$(at '+56 minutes')
+nm pause-close "OD16 FAILED next=$fut ran=$r1"; t "first failure, next run ahead: written down, outstanding" eval 'held 1 && has "PAUSE OUTSTANDING" && grep -q "^failed ran=" "$F"'
+nm pause-check; t "  ... row N and closure still stop" eval '[ $RC = 1 ] && has ESCALATE'; nm preserve 2027-01-05; t "  ... preserve refuses" test $RC != 0
+nm pause-close "OD16 FAILED next=$fut ran=$r1"; t "the same failure again: not a second one" eval 'held 1 && has "no later run"'; nm pause-close-failed DEC-0001 "OD16 FAILED next=$fut ran=$r1"; t "  ... also not with a decision" held 1
+nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$r2"; t "a later failure, but the run that was announced is not due yet: refused" eval 'held 1 && has "no later run"'
+two() { oh; printf 'failed ran=%s next=%s seen=x\n' "$(TZ=Australia/Melbourne date -d '-50 minutes' '+%F %T')" "$(TZ=Australia/Melbourne date -d '-5 minutes' '+%F %T')" >> "$F"; }   # first failure 50 minutes ago, announced run 5 minutes ago
+two; nm pause-close "OD16 FAILED next=$n2 ran=$r2"; t "repeated failure without a decision: outstanding" eval 'held 1 && has "owner'"'"'s decision"'
+nm pause-close-failed "x" "OD16 FAILED next=$n2 ran=$r2"; t "  ... with a malformed decision id: usage" held 2; nm pause-close-failed DEC-0001 "OD16 FAILED next=$n1 ran=$r2"; t "  ... next run in the past: outstanding" eval 'held 1 && has "not in the future"'
+nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$(at '+10 minutes')"; t "  ... a failed run in the future: outstanding" held 1; nm pause-close-failed DEC-0001 "OD16 STOP the last update failed and the timer has no next run"; t "  ... no next run: outstanding" held 1
+nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$r2"; t "repeated failure, later run, next run ahead, a decision: closed, and the record says why" eval '[ $RC = 0 ] && [ ! -e "$F" ] && grep -q "as=failed-twice decision=DEC-0001" "$F".closed-*'
+two; nm pause-close "OD16 RUNNING next=$fut ran=$r1"; t "RUNNING after a failure, without a later run (reset-failed): outstanding" eval 'held 1 && has "no later run"'; nm pause-close "OD16 RUNNING next=$fut"; t "  ... and without its time" held 1; nm pause-close "OD16 RUNNING next=$fut ran=never"; t "  ... and with 'never'" held 1
+nm pause-close-failed DEC-0001 "OD16 RUNNING next=$fut ran=$r2"; t "the exceptional form for a run that ended well: refused" held 1; nm pause-close "OD16 RUNNING next=$fut ran=$r2"; t "resumed: a later run ended well: closed" eval '[ $RC = 0 ] && [ ! -e "$F" ]'
+for l in "OD16 FAILED next=$fut" "OD16 FAILED next= ran=$r1" "OD16 FAILED next=$fut ran=$r1; x" "x OD16 RUNNING next=$fut" "OD16 RUNNING next=$fut ran=soon" $'OD16 RUNNING next='"$fut"$'\nx'; do oh; nm pause-close "$l"; t "malformed: '${l:0:44}…': outstanding" held 1; done
+oh; mkdir "$W/mb"; printf '#!/bin/bash\nkill -9 $PPID\n' > "$W/mb/mv"; chmod +x "$W/mb/mv"; PATH=$W/mb:$PATH nm pause-close "OD16 RUNNING next=$fut"; t "closing killed before its rename: outstanding" eval '[ -f "$F" ] && ! ls "$F".closed-* > /dev/null 2>&1'
+O=$(env -i PATH="$PATH" HOME="$H" bash --norc "$S/r1-next-morning.sh" pause-check 2>&1); RC=$?; t "  ... another session of the same account sees it" eval '[ $RC = 1 ] && has ESCALATE'
+O=$(env -i PATH="$PATH" HOME="$H" bash --norc "$S/r1-next-morning.sh" pause-close "OD16 RUNNING next=$fut" 2>&1); RC=$?; t "  ... and closes it" eval '[ $RC = 0 ] && [ ! -e "$F" ]'
+MU=$(tr -d '\r' < "$RBK" | awk '/^# BLOCK od16-state /{f=1} f&&/^```$/{exit} f'); mkdir "$W/sb"; printf '#!/bin/bash\ncase "$*" in *NextElapse*) echo "$SN";; *ExecMainStart*) echo "$SR";; "is-active droplet-agent-update.timer") echo active;; "is-active droplet-agent-update.service") echo "$SS";; is-enabled*) echo enabled;; esac\n' > "$W/sb/systemctl"; chmod +x "$W/sb/systemctl"
+osl() { SS=$1 SN=$2 SR=$3 PATH=$W/sb:$PATH bash -c "$MU"; }; oh; nm pause-close "$(osl failed "$fut" "$r1")"; t "the runbook's od16-state and pause-close speak the same line: a failure" eval 'held 1 && has "PAUSE OUTSTANDING"'; oh; nm pause-close "$(osl inactive "$fut" "$r1")"; t "  ... and a running timer" test $RC = 0
+oh; nm pause-close "$(osl failed '' "$r1")"; t "  ... and no next run" held 1; rm -f "$F" "$F".closed-*
+
+echo "[R8-05] the last moment of a decision"
+mm() { TZ=Australia/Melbourne date -d "$1" '+%F %H:%M'; }; db() { nm decide-by "$@"; }
+db "$(mm '-5 minutes')" "$(mm '+120 minutes')"; t "far from the window's end: 30 minutes after the failure" eval '[ $RC = 0 ] && has "DECIDE BY $(mm "+25 minutes")" "30 minutes after"'
+db "$(mm '-5 minutes')" "$(mm '+30 minutes')"; t "near it: the latest safe start of a rollback comes first" eval '[ $RC = 0 ] && has "DECIDE BY $(mm "+15 minutes")" "latest safe start"'
+db "$(mm '-5 minutes')" "$(mm '+120 minutes')" "$(mm '+10 minutes')"; t "an earlier hard deadline comes first" eval '[ $RC = 0 ] && has "DECIDE BY $(mm "+10 minutes")" "hard deadline"'
+db "$(mm '-1 minutes')" "$(mm '+14 minutes')"; t "a failure inside the last 15 minutes: at once" eval '[ $RC = 3 ] && has "DECIDE NOW"'; db "$(mm '-1 minutes')" "$(mm '+15 minutes')"; t "exactly at the latest safe start: at once" test $RC = 3
+db "$(mm '-31 minutes')" "$(mm '+120 minutes')"; t "30 minutes are over, the window is not: at once" test $RC = 3; db "$(mm '-31 minutes')" "$(mm '+120 minutes')" "$(mm '+60 minutes')"; t "a later hard deadline does not extend it" test $RC = 3
+for a in "" "x|$(mm '+9 minutes')" "$(mm '+9 minutes')|$(mm '+99 minutes')" "2026-02-30 10:00|2026-12-31 10:00" "$(mm '-1 minutes')|"; do IFS='|' read -r a1 a2 <<< "$a"; db "$a1" "$a2"; t "malformed or in the future ('$a'): usage, no time given" eval '[ $RC = 2 ] && hasnt "DECIDE"'; done
 echo "PART1 TEST RESULT $([ $NF = 0 ] && echo PASS || echo FAIL): $NP passed, $NF failed"; [ $NF = 0 ]

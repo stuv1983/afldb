@@ -407,6 +407,13 @@ p4_guard_order() { before "$S/r1-p4-gate-promote.sh" 'm119_state "$CHK/.env" 119
 t "P4 (CAND5, reviewer F-004): the 119-state check follows the lease"            before "$S/r1-p4-gate-promote.sh" 'afldb_lease "$HOLD_ID" || exit 1' 'm119_state "$CHK/.env" 119 ||'
 t "P4 (CAND5): the 119-state check precedes the host gate (and so the promote)"    before "$S/r1-p4-gate-promote.sh" 'm119_state "$CHK/.env" 119 ||' 'deploy/release.mjs host-gate'
 t "P4 (C8 r7): the writer guard follows the 119-state check and precedes the host gate" p4_guard_order
+sl_blk() { sed -n '/^# --- C8 r9 serving lock/,/^# --- end of the C8 r9 serving lock/p' "$1"; }
+sl_same() { [ "$(sl_blk "$S/r1-rollback.sh" | grep -c .)" -gt 8 ] && [ "$(sl_blk "$S/r1-p4-gate-promote.sh" | sha256sum)" = "$(sl_blk "$S/r1-rollback.sh" | sha256sum)" ] && [ "$(sl_blk "$S/r1-writer-guard.sh" | sha256sum)" = "$(sl_blk "$S/r1-rollback.sh" | sha256sum)" ]; }
+t "C8 r9: the serving lock block is byte-identical in P4, the rollback and the writer guard" sl_same
+t "P4 (C8 r9): the serving lock follows the lease" before "$S/r1-p4-gate-promote.sh" 'afldb_lease "$HOLD_ID" || exit 1' 'r1_serving_lock "$ROOT" "$(id -u)" make 0 ||'
+t "P4 (C8 r9): the serving lock precedes the 119-state check (and so the guard check and the promote)" before "$S/r1-p4-gate-promote.sh" 'r1_serving_lock "$ROOT" "$(id -u)" make 0 ||' 'm119_state "$CHK/.env" 119 ||'
+t "rollback (C8 r9): the serving lock precedes the guard check" before "$S/r1-rollback.sh" 'r1_serving_lock "$ROOT" "$(id -u)" make 30 || exit 1' 'rb_guard "$CHK/.env"'
+t "rollback (C8 r9): the guard check precedes the first look at the links and any tool" before "$S/r1-rollback.sh" 'rb_guard "$CHK/.env"' 'FROM=$(readlink "$ROOT/current")'
 t "m119: the sitting-date check precedes the lease"                                before "$S/r1-m119-migrate.sh" 'r1_sitting_date "$SITTING_DATE" || exit 1' 'afldb_lease "$HOLD_ID" || exit 1'
 t "m119: r1_at_cand precedes m119_bytes"                                           before "$S/r1-m119-migrate.sh" 'r1_at_cand "$CHK" "$CAND" || exit 1' 'm119_bytes "$CHK" "$CAND" || exit 1'
 t "m119: m119_bytes precedes the backup row"                                       before "$S/r1-m119-migrate.sh" 'm119_bytes "$CHK" "$CAND" || exit 1' 'm119_row_backup'

@@ -30,7 +30,7 @@ git -C "$CO" for-each-ref --format='delete %(refname)' refs/cr | git -C "$CO" up
 # ---- releases, unit, hold
 mkdir -p "$F/access" "$F/guard" "$F/releases/releases" "$F/backups"
 for r in "$OLD" "$NEW" "$NEW2" "$LATER"; do mkdir -p "$F/releases/releases/$r"; cp "$H/cr-app.mjs" "$F/releases/releases/$r/"; h='  "migrationHead": "119_draftguru_gate_app_read.sql",'; [ "$r" != "$OLD" ] || h=; printf '{\n  "id": "%s",\n%s\n  "x": 1\n}\n' "$r" "$h" > "$F/releases/releases/$r/release.json"; done
-: > "$F/releases/events.log"
+: > "$F/releases/events.log"; : > "$F/releases/.r1-serving.lock"
 sc() { systemctl --user "$@"; }
 event() { printf '{"ts":"%s","op":"%s","id":"%s","invocationId":"%s"}\n' "$(date -u +%FT%T.000Z)" "$1" "$2" "$(inv)" >> "$F/releases/events.log"; }
 inv() { sc show "$UNIT" -p InvocationID --value; }
@@ -51,7 +51,7 @@ systemctl() { command systemctl --user "$@"; }; journalctl() { command journalct
 wg_psql() { ( cd / && env -i PATH=/usr/bin:/bin LC_ALL=C PGCONNECT_TIMEOUT=10 psql -X -q -At -v ON_ERROR_STOP=1 -h "$WS/sock" -p "$WG_PORT" -U afldb_v2_super -d "$WG_DB" "$@" ); }   # the shipped form, without runuser; no password exists for it
 afldb_root_file() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$(stat -c %u "$1")" = "$(id -u)" ]; }
 [ -z "${HOOK:-}" ] || eval "$HOOK"
-m=$1; shift; case $m in set) wg_set "$@";; state) wg_state;; clear) wg_clear "$@";; evidence) wg_evidence "$@";; esac
+m=$1; shift; case $m in set) wg_set "$@";; state) wg_state;; clear) wg_clear "$@";; evidence) wg_evidence "$@";; takeover) wg_takeover "$@";; lift) wg_lift "$@";; esac
 G
 export WS RUN UNIT
 log() { { echo "== $1 exit=$RC"; printf '%s\n' "$OUT"; } | sed -E 's#postgres(ql)?://[^ ]*#<dsn>#g' >> "$RAW"; }
@@ -81,13 +81,14 @@ fresh() { # ledger 118, 7d92042f serving, no guard
   for i in $(seq 100); do [ "$(DBX=postgres su_ -c "SELECT count(*) FROM pg_stat_activity WHERE datname = '$DB'")" = 0 ] && break; sleep 0.1; done
   DBX=postgres su_w -c "DROP DATABASE $DB" -c "CREATE DATABASE $DB TEMPLATE $TPL OWNER afldb_owner" > /dev/null || die reset
   DBX=postgres su_ -c "SELECT oid FROM pg_database WHERE datname = '$DB'" > "$F/oid"; : > "$F/releases/events.log"; activate "$OLD" -; }
+since() { su_ -c "SELECT shobj_description(oid, 'pg_authid') FROM pg_roles WHERE rolname = 'afldb_import'" | sed -n 's/.* set=\([^ ]*\) .*/\1/p; s/.* taken=\([^ ]*\) .*/\1/p' | tail -n 1; }
 accept() { # RELEASE: rows 10 to 15 as this rehearsal can stand in for them: the host's status pass, then six transcripts of this run; makes EV
   local b=${1#*-} i z k; k=$(inv); event status-pass "$1"; sleep 1; z=$(date -u +%FT%TZ); SIT=$F/sit; mkdir -p "$SIT/s9-promote"
   printf '== R1 P5 %s\nrelease %s\ninvocation %s\nP5 RESULT ACCEPT PASS (1-5)\n' "$z" "$1" "$k" > "$SIT/acc-p5.txt"
   printf '== R1 rawhead check %s unaccepted=none\nRAWHEAD SERVING-BEFORE release=%s invocation=%s\nRAWHEAD RESULT check PASS\nRAWHEAD SERVING-AFTER release=%s invocation=%s\n' "$z" "$1" "$k" "$1" "$k" > "$SIT/acc-rawhead.txt"
   { echo "== R1 P6 $z release $1 invocation $k since x"; for i in 0 1 2 3; do echo "tick $i $z ActiveState=active NRestarts=0 InvocationID=$k MemoryCurrent=1"; done; echo 'P6 RESULT OBSERVATION PASS (4 ticks)'; } > "$SIT/acc-p6.txt"
   printf '== R1 S9 %s base x (live) serving %s evidence y\nS9 RESULT PASS\n' "$z" "$b" > "$SIT/s9-promote/s9.txt"; printf 'BROWSER CONFIG origin=https://beta.afldb.com mode=live out=x\nVERDICT PASS 12/12 (x)\n' > "$SIT/acc-browser.txt"; echo 'JOURNAL PASS rc=0 entries=0' > "$SIT/acc-journal.txt"
-  sleep 1; g evidence "$SIT" "$1" "$k"; EV=$(sed -n 's/^WG EVIDENCE //p' <<< "$OUT"); }
+  sleep 1; g evidence "$SIT" "$1" "$k" "$(tok)" "$(since)"; EV=$(sed -n 's/^WG EVIDENCE //p' <<< "$OUT"); }
 to119() { g set 118 $HOLD; K=$(tok); m119 row5a_backup; BD=$(bdir); m119 row5a_apply "$BD"; }   # used after case 1 has shown each step
 hold_on
 
@@ -103,8 +104,8 @@ m119 row5a_apply "$BD"; t "migration 119 applied: ledger 118 -> 119" is 0 "PASS 
 g state; t "the guard is still set after the migration" is 0 "WG STATE SUSPENDED ledger=119 release-head=118 running=yes" "NOT PERMITTED"; t "  ... the import connection is still refused" refused; t "  ... 7d92042f's stand-in still serves at 119" [ "$(http /api/health)$(http /players)" = 200200 ]
 m119 row8_checks; t "row 8's questions to the database: 119 and guarded" is 0 "PASS the 119 state" "PASS (before-promote)"
 activate "$NEW" promote; sleep 3; t "activation: the new release serves and can read what 119 opened" [ "$(http /api/health)" = 200 ]
-g clear accepted "$K" "$NEW" "$(inv)" "wgev1:$NEW:$(inv):$(date +%s):$(printf a%.0s {1..64})"; t "clear before acceptance: refused, no status pass of this start" is 1 "row 10 did not pass here"
-accept "$NEW"; t "acceptance: six transcripts of this start give the evidence" is 0 "WG EVIDENCE wgev1:$NEW:$(inv):"
+g clear accepted "$K" "$NEW" "$(inv)" "wgev2:$NEW:$(inv):$K:$(date +%s):$(date +%s):$(printf a%.0s {1..64})"; t "clear before acceptance: refused, no status pass of this start" is 1 "row 10 did not pass here"
+accept "$NEW"; t "acceptance: six transcripts of this start give the evidence" is 0 "WG EVIDENCE wgev2:$NEW:$(inv):$K:"
 g clear accepted "$K" "$NEW" "$(inv)" "$EV"; t "guard CLEAR: the host confirms journal, health and build itself" is 0 "host: row 10" "host: rows 12 and 15" "host: row 12: health is ok" "host: row 13" "WG RESULT CLEARED (accepted) ledger=119"
 m119 m119_writer "$ENVF" open; t "writer access restored" is 0 "WRITER OPEN"; t "  ... a real write statement runs" writes; t "  ... every role as before the guard" [ "$R0" = "$(su_ -c "SELECT rolname, rolsuper, rolcanlogin, rolconnlimit, md5(rolpassword) FROM pg_authid WHERE rolname LIKE 'afldb%' ORDER BY 1")" ]
 
@@ -123,7 +124,7 @@ su_w -c "ALTER TABLE player_link_resolutions OWNER TO afldb_owner" > /dev/null; 
 echo "-- 4. migrated, activation fails (continues case 3)"
 activate "$NEW" promote start; t "the new release does not come up" not [ "$(sc is-active "$UNIT")" = active ]
 g state; t "state: 119, promoted, not running: may not go on, clear not permitted" is 0 "running=no" "may go on: no" "NOT PERMITTED"
-for x in "aborted $K" "accepted $K $NEW $(printf b%.0s {1..32}) wgev1:x"; do g clear $x; t "clear ${x%% *}: refused" is 1 "WG STOP"; done; t "  ... guard kept, writer refused" eval 'role "$ON" && refused'
+for x in "aborted $K" "accepted $K $NEW $(printf b%.0s {1..32}) wgev2:x"; do g clear $x; t "clear ${x%% *}: refused" is 1 "WG STOP"; done; t "  ... guard kept, writer refused" eval 'role "$ON" && refused'
 activate "$OLD" rollback; t "back to 7d92042f at 119: it serves" [ "$(http /api/health)$(http /players)" = 200200 ]; g state; t "  ... clear NOT PERMITTED, guard kept" is 0 "WG STATE SUSPENDED ledger=119 release-head=118 running=yes" "NOT PERMITTED: the database is at 119"
 
 echo "-- 5. activated, acceptance fails, rollback at 119 (continues case 4)"
@@ -152,6 +153,75 @@ HK=$KB g clear aborted "$K"; t "CLEAR killed before its transaction: still set" 
 g set 118 $HOLD; K=$(tok); m119 row5a_backup; BD=$(bdir)
 m119 killed_open; t "row 5a killed inside its bracket: the refs are left open" not refsok
 m119 row5a_apply "$BD"; t "  ... the next apply repairs them and migrates, under the same guard" is 0 "REPAIR an interrupted bracket" "M119 RESULT PASS ledger 118 -> 119"; t "  ... refs, guard" eval 'refsok && role "$ON"'
+
+# ---- C8 r9: the shipped r1-rollback.sh, whole, with its two folders, its host check and node pointed at the fixture; node stands in for CAND's release.mjs (part1-test.sh and rehearse-d4 run the real one)
+cat > "$RUN/node" <<'N'
+#!/usr/bin/env bash
+R=$F/releases; case " $* " in *" verify "*) exit 0;; *" rollback "*) echo '{"op":"rollback-start"}' >> "$R/events.log"; [ "${RBK:-}" != tool ] || kill -9 $PPID $$
+  p=$(readlink "$R/current"); ln -sfn releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU "$R/current"; [ "${RBK:-}" != switched ] || kill -9 $PPID; ln -sfn "$p" "$R/previous"
+  echo '{"op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU"}' >> "$R/events.log"
+  L=119_draftguru_gate_app_read.sql; echo "release: ledger: the database is 1 migration(s) ahead of the target ($L applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead $L";; *) exit 9;; esac
+N
+chmod 700 "$RUN/node"
+sed -e "s#^N=/home/arm/[^;]*; export PATH=[^;]*;#N=$RUN/node;#" -e "s#^CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases;#CHK=$CO; ROOT=$F/releases;#" "$S/r1-rollback.sh" > "$RUN/rb-main.sh"
+sed -n '/^main() {/,/^}/p' "$RUN/rb-main.sh" | grep -q '/home/arm' && die "the rollback still names a folder of the host"; [ "$(diff "$S/r1-rollback.sh" "$RUN/rb-main.sh" | grep -c '^>')" = 2 ] || die "the rollback was not derived as planned"
+rb() { # ARGS...: RBH = a line run before main, for a kill at a named place
+  OUT=$(HOOK2=${RBH:-} timeout 120 bash -c 'export R1_LIB_ONLY=1; . "$RUN/rb-main.sh"; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; systemctl() { case "$*" in list-unit-files*) echo "afldb.service ${UF:-disabled} enabled";; *) command systemctl --user "$@";; esac; }; hostname() { echo afldb-prod; }; id() { case $1 in -un) echo arm;; *) command id "$@";; esac; }; eval "$HOOK2"; main "$@"' rb "$@" < /dev/null 2>&1); RC=$?; log "rollback $*"; }
+export F; cur() { readlink "$F/releases/current"; }
+wsess() { ( export R1_LIB_ONLY=1 PGAPPNAME=$UNIT-w; . "$S/r1-m119-migrate.sh"; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; m119_dsn "$ENVF" AFLDB_IMPORT_DATABASE_URL afldb_import > /dev/null && exec psql -X -q -At -c "SELECT pg_sleep($1)" -c "UPDATE players SET notes = notes WHERE false" -c "SELECT 'late write'" ) > "$RUN/w.txt" 2>&1 & WP=$!; sleep 1; }
+cleared() { fresh "$1"; to119; activate "$NEW" promote; sleep 2; accept "$NEW"; g clear accepted "$K" "$NEW" "$(inv)" "$EV"; [ "$RC" = 0 ] && writes || die "the starting state was not reached"; }
+
+cleared "9. R8-02: a cleared 119 release fails, and is rolled back"
+wsess 25; sc stop "$UNIT"; t "the application is down, writers are open, one job is connected" eval 'role "$OFF" && [ "$(http /api/health)" = 000 ]'
+rb links; t "rollback without the guard: refused, nothing moved, although the site is down" eval 'is 1 "STOP ROLLBACK NOT STARTED" "nothing may be restarted now" && [ "$(cur)" = "releases/$NEW" ]'
+rb links emergency EMG-0001; t "the emergency form while the database answers: refused" eval 'is 1 "the emergency form is only for a database that cannot be reached" && [ "$(cur)" = "releases/$NEW" ]'
+for x in "a wrong password|m119_dsn() { export PGHOST=127.0.0.1 PGPORT=$PORT PGDATABASE=$DB PGUSER=afldb_backup PGPASSWORD=$RANDOM; }" "a broken .env line|m119_dsn() { echo STOP fixture; return 1; }" "a server that is starting|pg_isready() { return 1; }; m119_guard() { echo 'the writer guard could not be read'; return 1; }" "no pg_isready|pg_isready() { return 127; }; m119_guard() { echo 'the writer guard could not be read'; return 1; }"; do
+  RBH=${x#*|} rb links emergency EMG-0001; t "  ... and with ${x%%|*}: refused, not taken for an unreachable database (HIGH-1)" eval 'is 1 "the database server answers (or that cannot be told)" && [ "$(cur)" = "releases/$NEW" ]'; done
+HK='WG_POLLS=2' g set 119; t "set 119 with the site down: the role is suspended, HELD because the job is still connected" is 3 "WG HELD"; t "  ... a new login is refused" refused
+rb links; t "rollback while that job can still write: refused, nothing moved" eval 'is 1 "STOP ROLLBACK NOT STARTED" && [ "$(cur)" = "releases/$NEW" ]'
+HK='wg_write() { kill -9 $$; }' g set 119; t "set killed while it waits: the role stays suspended" role "$ON"
+wait "$WP"; t "  ... the job ended by itself (its late write was still possible: this is why the rollback waits)" grep -q 'late write' "$RUN/w.txt"; g set 119; t "then set 119: drained" is 0 "WG RESULT SET ledger=119"; K=$(tok)
+RBH='rb_guard() { kill -9 $$; }' rb links; t "rollback killed before it read the guard: nothing moved, guard set" eval '[ "$(cur)" = "releases/$NEW" ] && role "$ON"'
+RBH='r1_bind_tools() { kill -9 $$; }' rb links; t "killed after it read the guard: nothing moved, guard set" eval '[ "$(cur)" = "releases/$NEW" ] && role "$ON"'
+RBK=tool rb links; t "killed when the tool had begun: nothing moved, guard set" eval '[ "$(cur)" = "releases/$NEW" ] && role "$ON"'
+export RBK=switched; rb links; unset RBK; t "killed between the two links: the old release is current, guard set" eval '[ "$(cur)" = "releases/$OLD" ] && role "$ON"'
+activate "$OLD" -; t "  ... started from exactly there, the old release serves and no writer can log in" eval '[ "$(http /api/health)$(http /players)" = 200200 ] && refused'; sc stop "$UNIT"
+rb links; t "  ... repeated: it moves nothing and says what is owed" eval 'is 4 "in force" "OWNER NOW: RESTART" && [ "$(cur)" = "releases/$OLD" ]'
+activate "$OLD" -; g state; t "restarted: 119, the old release, guarded; the clear is not permitted" is 0 "WG STATE SUSPENDED ledger=119 release-head=118 running=yes" "NOT PERMITTED"; t "  ... no write" refused
+activate "$NEW" promote; g set 119; rb links; t "the whole rollback in one run, under the guard" is 0 "PASS (before-rollback) the writer guard is in force" "ROLLBACK RESULT LINKS SWITCHED" "ROLLBACK LEDGER PASS"
+su_w -c "ALTER ROLE afldb_import LOGIN" > /dev/null; rb links; t "links already moved, guard lifted by hand: no restart is offered" is 1 "nothing may be restarted now"; su_w -c "ALTER ROLE afldb_import NOLOGIN" > /dev/null
+
+cleared "10. R8-02: a rollback without a database is an exception, never called guarded"
+NODB=1; ipg stop > /dev/null 2>&1; rb links emergency EMG-0002; t "database down, the site still runs: the emergency form refuses, nothing moved (NEW-1)" eval 'is 1 "$UNIT.service is active" "must be stopped AND disabled first" && [ "$(cur)" = "releases/$NEW" ]'
+sc stop "$UNIT"; export UF=enabled; rb links emergency EMG-0002; unset UF; t "  ... stopped, but it would start with the host: refused" eval 'is 1 "afldb.service would start with the host" && [ "$(cur)" = "releases/$NEW" ]'
+rb links; t "database down: the plain rollback refuses" eval 'is 1 "STOP ROLLBACK NOT STARTED" && [ "$(cur)" = "releases/$NEW" ]'; rb links emergency x; t "  ... an emergency without a proper decision id: refused" is 1 "usage: links"
+rb links emergency EMG-0002; t "  ... with the owner's decision: it moves, and says NOT GUARDED" eval 'is 6 "ROLLBACK EMERGENCY NOT GUARDED decision=EMG-0002" "do NOT restart" && ! grep -qE "guard is in force|OWNER NOW: RESTART" <<< "$OUT" && [ "$(cur)" = "releases/$OLD" ]'
+rb links emergency EMG-0002; t "  ... repeated: still no restart" eval 'is 4 "do NOT restart" && ! grep -q "OWNER NOW: RESTART" <<< "$OUT"'
+ipg start > /dev/null 2>&1; unset NODB; t "the database is back, nothing was restarted: writers ARE open (what the exception means, and why the units are stopped first)" writes; g state; t "  ... state: DANGER, exit 4" is 4 "WG DANGER"
+g set 119; t "  ... set 119" is 0 "WG RESULT SET ledger=119"; t "  ... no write any more" refused; rb links; t "  ... the plain form now reads the guard and gives the restart" is 4 "in force" "OWNER NOW: RESTART"; activate "$OLD" -; t "  ... started: guarded" refused
+
+cleared "11. R8-03: rollback, promotion and clear exclude each other"
+g set 119; K=$(tok); sleep 2; accept "$NEW"; HK='eval "$(declare -f wg_write | sed "1s/wg_write/wg_write0/")"; wg_write() { : > "$RUN/inwrite"; sleep 6; wg_write0 "$@"; }'
+( g clear accepted "$K" "$NEW" "$(inv)" "$EV"; echo "$RC" > "$RUN/clear.rc"; printf '%s\n' "$OUT" > "$RUN/clear.out" ) & CP=$!; for i in $(seq 100); do [ -e "$RUN/inwrite" ] && break; sleep 0.1; done; HK=
+RBH='eval "$(declare -f r1_serving_lock | sed "s/-w \"\$4\"/-w 1/")"' rb links; t "a rollback started between the last look and the commit of a clear: refused, nothing moved" eval 'is 1 "a clear or a lift is running" && [ "$(cur)" = "releases/$NEW" ]'
+wait $CP; t "  ... that clear ended normally" eval '[ "$(cat "$RUN/clear.rc")" = 0 ] && grep -q "WG RESULT CLEARED" "$RUN/clear.out"'; rb links; t "  ... and the rollback after it needs the guard first" is 1 "STOP ROLLBACK NOT STARTED"
+g set 119; K=$(tok); sleep 2; accept "$NEW"; exec 4< "$F/releases/.r1-serving.lock"; flock 4; g clear accepted "$K" "$NEW" "$(inv)" "$EV"; exec 4<&-; t "a clear while a rollback or promotion holds the lock: refused" is 1 "serving lock"; t "  ... guard kept" role "$ON"
+HK='systemctl() { command systemctl --user "$@"; }; eval "$(declare -f wg_write | sed "1s/wg_write/wg_write0/")"; n=0; wg_write() { n=$((n+1)); wg_write0 "$@"; [ $n != 1 ] || command systemctl --user restart "$UNIT"; }' g clear accepted "$K" "$NEW" "$(inv)" "$EV"
+t "a real restart of the service in the moment of the commit: the same run suspends the role again" is 3 "WG HELD RE-SUSPENDED"; t "  ... no write" refused; K=$(tok); sleep 3; accept "$NEW"; g clear accepted "$K" "$NEW" "$(inv)" "$EV"; t "  ... accepted anew for the new start: CLEARED" is 0 "WG RESULT CLEARED (accepted)"
+
+mkdir -p "$RUN/n"; mv -T "$F/releases/.r1-serving.lock" "$RUN/n/kept"   # P4's own lock line, on a host where no promotion has run
+L4=$(grep -E '^r1_serving_lock "\$ROOT"' "$S/r1-p4-gate-promote.sh"); t "P4 has one lock line, before its first look at the database and before the promotion" eval '[ "$(grep -c . <<< "$L4")" = 1 ] && [ "$(grep -nE "^r1_serving_lock \"|^m119_state \"|release.mjs\" promote" "$S/r1-p4-gate-promote.sh" | head -n 1 | grep -c r1_serving_lock)" = 1 ]'
+( export L4; bash -c '. <(sed -n "/^r1_serving_lock() {/,/^}/p" "$1/r1-p4-gate-promote.sh"); ROOT=$2; eval "$L4"; echo held > "$3"; sleep 25' p4 "$S" "$F/releases" "$RUN/p4" ) & PP=$!; for i in $(seq 50); do [ -s "$RUN/p4" ] && break; sleep 0.1; done
+t "the promotion makes the lock file itself" test -f "$F/releases/.r1-serving.lock"; g set 119; K=$(tok); sleep 2; accept "$NEW"; g clear accepted "$K" "$NEW" "$(inv)" "$EV"; t "  ... a clear beside it: refused" is 1 "serving lock"; RBH='eval "$(declare -f r1_serving_lock | sed "s/-w \"\$4\"/-w 1/")"' rb links; t "  ... a rollback beside it: refused, nothing moved" eval 'is 1 "a promotion, a rollback" && [ "$(cur)" = "releases/$NEW" ]'
+wait $PP; bash -c '. <(sed -n "/^r1_serving_lock() {/,/^}/p" "$1/r1-p4-gate-promote.sh"); ROOT=$2; '"$L4" p4 "$S" "$F/releases"; t "  ... after it has ended the lock is free again" test $? = 0
+
+cleared "12. a later candidate takes the suspension over, over the socket"
+g set 119; K=$(tok); g state; rb links; activate "$OLD" -; SX='WG_REL=aaaabbbbcccc; WG_PRED=3439bb3f3c5e;'; LT="$K 3439bb3f3c5e aaaabbbbcccc TK-0002"
+HK="$SX wg_write() { kill -9 \$\$; }" g takeover $LT; t "killed before the change: still the predecessor's, suspended" eval 'role "$ON" && refused'; HK=$SX g state; t "  ... the later script says so" is 3 "WG STATE PREDECESSOR"
+HK="$SX "'eval "$(declare -f wg_write | sed "1s/wg_write/wg_write0/")"; wg_write() { wg_write0 "$@"; kill -9 $$; }' g takeover $LT; t "killed after the change: suspended" eval 'role "$ON" && refused'; HK=$SX g takeover $LT; t "  ... repeated: ALREADY" is 0 "TAKEOVER ALREADY token=$K"
+sc stop "$UNIT"; ipg stop > /dev/null 2>&1; ipg start > /dev/null 2>&1; activate "$LATER" promote start; HK=$SX g state; t "database restarted, and the later release does not start: suspended, no clear" is 0 "WG STATE SUSPENDED" "NOT PERMITTED"; t "  ... no write" refused
+activate "$OLD" -; t "  ... back on the old release: no write" refused; activate "$LATER" promote; sleep 2; HK=$SX accept "$LATER"; g clear accepted "$K" "$LATER" "$(inv)" "$EV"; t "this packet's script cannot clear for it" is 1 "WG STOP"
+HK=$SX g clear accepted "$K" "$LATER" "$(inv)" "$EV"; t "the later packet's script, after its own acceptance and by its own command: CLEARED" is 0 "WG RESULT CLEARED (accepted) ledger=119 release=$LATER"; t "  ... a write runs" writes
 
 sc stop "$UNIT"; su_w -c "ALTER ROLE afldb_import LOGIN" -c "COMMENT ON ROLE afldb_import IS NULL" > /dev/null
 [ -z "$(git -C "$CO" status --porcelain)" ] || die "the checkout was changed"

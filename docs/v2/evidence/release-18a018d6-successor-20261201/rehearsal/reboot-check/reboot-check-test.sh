@@ -128,6 +128,7 @@ D=$OD; echo "\$*" >> "\$D/log"
 case "\$*" in
   "is-active droplet-agent-update.timer") cat "\$D/t";; "is-active droplet-agent-update.service") cat "\$D/s";; "is-enabled droplet-agent-update.timer") cat "\$D/e";;
   "show -p NextElapseUSecRealtime --value droplet-agent-update.timer") cat "\$D/n";;
+  "show -p ExecMainStartTimestamp --value droplet-agent-update.service") echo "Thu 2026-12-24 19:02:10 AEDT";;
   "stop droplet-agent-update.timer") [ -e "\$D/stopfails" ] && exit 1; echo inactive > "\$D/t"; : > "\$D/n";;
   "start droplet-agent-update.timer") [ -e "\$D/startfails" ] && exit 1; echo active > "\$D/t"; echo "Thu 2026-12-24 23:04:10 AEDT" > "\$D/n"; [ ! -e "\$D/missed" ] || echo activating > "\$D/s";;
   *) echo "\$*" >> "\$D/forbidden"; exit 1;;
@@ -137,7 +138,7 @@ chmod +x "$OD"/bin/*
 odset() { rm -f "$OD"/{log,forbidden,broken,stopfails,startfails,missed}; echo "$1" > "$OD/t"; echo "$2" > "$OD/s"; echo "$3" > "$OD/e"; echo "$4" > "$OD/n"; }
 od() { blk "od16-$1" | env -i PATH="$OD/bin:/usr/bin:/bin" bash --noprofile --norc -s 2>&1; }
 st() { local o; o=$(od state); if [[ $o =~ ^$2$ ]]; then ok "$1: '$o'"; else no "$1: '$o' (want $2)"; fi; }
-NXT='Thu 2026-12-24 20:02:10 AEDT'; RUNN='OD16 RUNNING next=Thu 2026-12-24 [0-9:]+ AEDT'; PAU='OD16 PAUSED \(stopped, still enabled; the update is not running\)'; WAI='OD16 WAIT the update is running now \(timer (active|inactive)\): do not kill it; repeat this block'
+NXT='Thu 2026-12-24 20:02:10 AEDT'; RUNN='OD16 RUNNING next=Thu 2026-12-24 [0-9:]+ AEDT ran=Thu 2026-12-24 19:02:10 AEDT'; FAI='OD16 FAILED next=Thu 2026-12-24 [0-9:]+ AEDT ran=Thu 2026-12-24 19:02:10 AEDT'; PAU='OD16 PAUSED \(stopped, still enabled; the update is not running\)'; WAI='OD16 WAIT the update is running now \(timer (active|inactive)\): do not kill it; repeat this block'
 [ -n "$(blk od16-state)" ] && [ "$(blk od16-pause | sed 1d)" = 'sudo systemctl stop droplet-agent-update.timer' ] && [ "$(blk od16-restart | sed 1d)" = 'sudo systemctl start droplet-agent-update.timer' ] \
   && ok 'the RUNBOOK prints the three blocks; pause and restart are one command each, on this one timer' || no 'the three RUNBOOK blocks'
 odset active inactive enabled "$NXT"; st 'before the pause' "$RUNN"
@@ -162,7 +163,7 @@ rbk() { tr -d '\r' < "$RBK" | tr '\n' ' ' | tr -s ' ' | grep -qF -- "$1"; }   # 
 rbk 'two pauses at most in each run of steps 1 to 3, and **steps 1 to 3 may be run again once in a sitting, for any reason**' && ok 'R5-L1: the RUNBOOK prints how the limits combine' || no 'R5-L1: the RUNBOOK does not print how the limits combine'
 rbk 'An update that was running at the pause is not a known cause here:' && ! rbk 'or an update that was running at the pause and installed' && ok 'R5-L2: at rows 0r and 7r an update running at the pause is not a known cause' || no 'R5-L2: the RUNBOOK still offers that cause'
 rbk 'at or before row 8, with nothing promoted | as soon as' && rbk 'after row 8 promoted, or at rows 9 to 15, where the owner keeps' && ok 'R5-L3: a STOP at row 8 is in the table, promoted or not' || no 'R5-L3: a STOP at row 8 is in no table row'
-odset inactive failed enabled ''; od restart; st 'R4-L2: closing after a failed update: the timer is active, the update failed' 'OD16 STOP timer=active service=failed enabled=enabled'
+odset inactive failed enabled ''; od restart; st 'R4-L2: closing after a failed update: the timer has a next run, the update failed (C8 r9)' "$FAI"
 echo inactive > "$OD/s"; st 'R4-L2: the second look, after a good hourly run' "$RUNN"
 odset inactive inactive enabled ''; od restart; st 'R4-L4: restarted, the missed check still delayed' "$RUNN"; echo activating > "$OD/s"; st 'R4-L4: it starts after RUNNING was printed' "$WAI"
 odset inactive inactive enabled ''; touch "$OD/startfails"; od restart; st 'the restart failed: still paused, not running' "$PAU"
@@ -174,7 +175,8 @@ odset active inactive enabled ''; st 'active without a next run' 'OD16 STOP the 
 odset inactive inactive disabled ''; st 'disabled' 'OD16 STOP timer=inactive service=inactive enabled=disabled'
 odset inactive inactive masked ''; st 'masked' 'OD16 STOP timer=inactive service=inactive enabled=masked'
 odset inactive inactive not-found ''; st 'not installed' 'OD16 STOP timer=inactive service=inactive enabled=not-found'
-odset active failed enabled "$NXT"; st 'its last update failed, before the pause' 'OD16 STOP timer=active service=failed enabled=enabled'
+odset active failed enabled "$NXT"; st 'its last update failed, before the pause' "$FAI"
+odset active failed enabled ''; st 'C8 r9: its last update failed and there is no next run' 'OD16 STOP the last update failed and the timer has no next run'
 odset active inactive enabled "$NXT"; touch "$OD/broken"; o=$(od state); [[ $o == 'OD16 STOP timer=Failed to connect to bus'* ]] && ok 'systemctl does not answer: OD16 STOP' || no "systemctl does not answer: '$o'"
 
 echo "[2] STOP: found"
