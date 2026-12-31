@@ -2,7 +2,8 @@
 # test-pull-volume.sh OLD-PULL BASE-IMAGE: pull-volume.sh and offhost-pull.sh in an emulated machine (QEMU without KVM) inside an unprivileged container.
 # It needs a real root, systemd, loop devices and restarts, which a container may not have. Nothing on the host is mounted or changed; all disks of the
 # machine live in the container's memory (12 GiB limit). BASE-IMAGE is any Ubuntu 24.04 userland; only the image build uses the network.
-# Three starts with the same disks: 1 install, limits, power cut during a transfer; 2 after the cut, then the file is taken away; 3 without it, then rollback.
+# Starts with the same disks: 1 install, limits, power cut during a transfer; 2 after the cut, then the file is taken away; 3 without it, then rollback, killed before
+# each of its outside calls; from 4 on one power cut before each of them in turn, until a rollback runs through, and then the same for activate. Nothing here unmounts or repairs what a cut left behind.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 
@@ -16,10 +17,23 @@ guest() { # runs in the machine as root, from a systemd unit
   P="env PATH=/t/bin:$PATH AFLDB_OFFHOST_MAX_MIB=20 AFLDB_OFFHOST_TOTAL_MIB=150 AFLDB_OFFHOST_RESERVE_MIB=10 AFLDB_OFFHOST_FS_MIB=200"
   pull() { setpriv --reuid 1000 --regid 1000 --clear-groups $P bash "${S:-/t/new.sh}" /srv/src/ $D/ "$@"; }
   good() { (cd $D && ls afldb_prod-2026120[12]*.dump > /dev/null && sha256sum -c --quiet /t/first); }
+  # /t/below is private: a shared bind would show the volume there too, not the directory below it (C8 r8 looked at the volume)
+  low() { (cd /t/below/pull-prod && find . -type f ! -path './.rollback-stage/*' -printf '%P %s %T@\n' | sort); }   # the directory below, whatever is mounted over it
+  oldpull() { S=/t/old.sh pull; }
+  clean() { [ ! -e $D.mount ] && [ -z "$(losetup -a)" ] && ! findmnt -rno TARGET | grep -E '^/tmp/|pull-prod'; }   # no loop device and no mount is left anywhere
+  held() { # after a cut: a transition is marked; neither pull puts anything below, with the restored old script too
+    local a b; a=$(low); pull > /tmp/p 2>&1 && { echo "the new pull ran"; return 1; }
+    local y=2028; [ $N = 3 ] || y=2029; [ "${W:-}" != activate ] || y=2030   # every part names its dumps differently: the same name with other bytes is a conflict, and stops a rollback
+    dump $y$(printf %04d $((1000 + n)))-022500 60000; oldpull > /tmp/p 2>&1; r1=$?; b=$(low); mv /srv/src/afldb_prod-$y* /srv/gone/
+    [ "$a" = "$b" ] || { echo "the old pull wrote below the volume"; return 1; }
+    mountpoint -q $D || [ $r1 != 0 ] || { echo "the old pull ended well without the volume"; return 1; }; }
+  again() { r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; $V activate $D $I; }
+  arrive() { f=afldb_prod-$((20270000 + 100 + $1 % 28 + 1))-0225$(printf %02d $1).dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "cd $D && { printf PGDMP; head -c 300000 /dev/urandom; } > $f && sha256sum $f > $f.sha256 && : > .verified-$f"; }
+  whole() { ! mountpoint -q $D && [ ! -e /etc/systemd/system/$(systemd-escape -p --suffix=mount $D) ] && [ ! -e $D.transition ] && [ ! -e $D.volume ] && [ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ] && [ -e $D/.verified-$1 ] && (cd $D && sha256sum -c --quiet $1.sha256) && clean; }
   free() { echo $(( $(stat -f -c '%S*%a' /mnt/ssd) / 1024 )); }; blocks() { stat -c %b $I; }
   echo "START $N $(uname -r) systemd $(systemctl --version | awk 'NR==1{print $2}')"
   case $N in
-  1) mkdir -p /srv/src $D; chown 1000:1000 $D; chmod 700 $D; dump 20261201-022500 5000000; dump 20261202-022500 5000000
+  1) mkdir -p /srv/src /srv/gone $D; chown 1000:1000 $D; chmod 700 $D; dump 20261201-022500 5000000; dump 20261202-022500 5000000
     S=/t/old.sh t "premise: the previous script fills the ordinary directory" pull; (cd $D && sha256sum afldb_prod-*.dump > /t/first)
     no "without the volume the new script refuses" 'no volume was made' pull; t "and the copies are as before" good
     AFLDB_PULL_VOLUME_RESERVE_MIB=700 no "create refuses when the others would keep too little" 'are needed' $V create $D $I 200
@@ -33,7 +47,7 @@ guest() { # runs in the machine as root, from a systemd unit
     touch $D/late; no "activate refuses when the directory changed since" 'changed since' $V activate $D $I; rm $D/late
     U=/etc/systemd/system/$(systemd-escape -p --suffix=mount $D); no "a comparison that fails is not equality" 'comparison itself failed' env PATH=/t/bad:$PATH $V activate $D $I
     mkdir $U.d; printf '[Mount]\nOptions=loop,nosuchoption\n' > $U.d/x.conf; no "a unit setting of somebody else is refused" "is not this script's" $V activate $D $I; rm -r $U.d
-    no "a mount that fails leaves no unit behind" 'removed again' env PATH=/t/nostart:$PATH $V activate $D $I; ok "no unit" "$([ ! -e $U ]; echo $?)"; t "and the copies are as before" good; systemctl daemon-reload; systemctl reset-failed
+    no "a mount that fails leaves no unit behind" 'removed again' env PATH=/t/nostart:$PATH $V activate $D $I; ok "no unit" "$([ ! -e $U ]; echo $?)"; t "and the copies are as before" good; ok "and the directory is the pull's again" "$([ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ]; echo $?)"; systemctl daemon-reload; systemctl reset-failed
     t "activate" $V activate $D $I; t "check, as an ordinary user" setpriv --reuid 1000 --regid 1000 --clear-groups $V check $D $I 200; t "the copies are in the volume" good
     dump 20261203-022500 6000000; t "a pull into the volume" pull; t "its new copy is verified" test -e $D/.verified-afldb_prod-20261203-022500.dump
     AFLDB_OFFHOST_X=1 P="$P AFLDB_OFFHOST_FS_MIB=100" no "a volume larger than allowed is refused" 'at most AFLDB_OFFHOST_FS_MIB=100' pull
@@ -52,7 +66,7 @@ guest() { # runs in the machine as root, from a systemd unit
     t "with a trimmed volume (control)" fstrim -v $D; no "check reports the lost allocation" 'are allocated' $V check $D $I 200
     mv $I $I.away; echo "INFO the file is taken away before the next start"; sync; echo ENDSTART; systemctl poweroff;;
   3) t "the machine starts without the file" systemctl is-active multi-user.target; mountpoint -q $D; ok "nothing is mounted" "$([ $? != 0 ]; echo $?)"
-    no "the pull refuses" 'is it mounted' pull; t "the old copies below are intact" good; mv $I.away $I; systemctl reset-failed; t "started by hand it is back" bash -c "systemctl start '$(systemd-escape -p --suffix=mount $D)' && mountpoint $D"
+    mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; ok "the directory below is closed" "$([ "$(stat -c '%u:%g %a' $D)" = '0:0 700' ]; echo $?)"; a=$(low); no "the pull refuses" 'Permission denied' pull; no "so does the old script, which knows nothing of volumes" 'rsync failed' oldpull; ok "and nothing was written" "$([ "$(low)" = "$a" ]; echo $?)"; umount /t/below; t "the old copies below are intact" good; mv $I.away $I; systemctl reset-failed; t "started by hand it is back" bash -c "systemctl start '$(systemd-escape -p --suffix=mount $D)' && mountpoint $D"
     (exec 8< $D; flock 8; touch /t/held2; sleep 6) & while [ ! -e /t/held2 ]; do sleep 0.2; done; no "rollback refuses while a pull runs" 'a pull is running' $V rollback $D $I; wait
     U=$(systemd-escape -p --suffix=mount $D); up() { mountpoint -q $D && [ -e /etc/systemd/system/multi-user.target.wants/$U ] && [ ! -e $D.transition ]; }
     down() { [ ! -e /etc/systemd/system/$U ] && [ ! -e /etc/systemd/system/multi-user.target.wants/$U ] && ! mountpoint -q $D; }
@@ -64,26 +78,45 @@ guest() { # runs in the machine as root, from a systemd unit
     systemctl disable -q $U; no "check finds a volume that the next start would miss" 'is not enabled' $V check $D $I 200; systemctl enable -q $U
     sync; cp $I $I.cut; systemctl stop $U; mv $I.cut $I; dumpe2fs -h $I 2> /dev/null | grep -q needs_recovery; ok "the file is as after a power cut: its journal waits" $?
     no "a rollback whose comparison fails stops" 'comparison itself failed' env PATH=/t/bad:$PATH $V rollback $D $I; ok "and no later start covers the directory" "$(down; echo $?)"
-    no "until it is finished the pull refuses" 'is not finished' pull; no "and activate" 'is not finished' $V activate $D $I
-    X=afldb_prod-20261205-022500.dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "echo other > $D/$X"
-    no "A18: a dump below with other bytes stops the rollback" 'nothing was copied' $V rollback $D $I; ok "and no marker was put beside it" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/.verified-afldb_prod-20261204-022500.dump ]; echo $?)"; no "the pull stays blocked" 'is not finished' pull; rm $D/$X
-    dd if=/dev/zero of=/mnt/ssd/others bs=1M > /dev/null 2>&1; no "the disk below is too full for the copies: the rollback stops" 'no marker was copied' $V rollback $D $I; ok "with no marker and no half file" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/$X ]; echo $?)"; no "and the pull stays blocked" 'is not finished' pull; rm /mnt/ssd/others; sync
+    no "until it is finished the pull refuses" 'is not finished\|Permission denied' pull; no "and the restored old script" 'rsync failed' oldpull; no "and activate" 'is not finished' $V activate $D $I
+    X=afldb_prod-20261205-022500.dump; echo other > $D/$X; chown 1000:1000 $D/$X
+    no "A18: a dump below with other bytes stops the rollback" 'nothing was copied' $V rollback $D $I; ok "and no marker was put beside it" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/.verified-afldb_prod-20261204-022500.dump ]; echo $?)"; no "the pull stays blocked" 'is not finished\|Permission denied' pull; ok "nothing stays mounted after a stop" "$(clean > /dev/null; echo $?)"; rm $D/$X
+    dd if=/dev/zero of=/mnt/ssd/others bs=1M > /dev/null 2>&1; no "the disk below is too full for the copies: the rollback stops" 'no marker was copied\|cannot be made' $V rollback $D $I; ok "with no marker and no half file" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/$X ]; echo $?)"; no "and the pull stays blocked" 'is not finished\|Permission denied' pull; rm /mnt/ssd/others; sync
     t "rollback" $V rollback $D $I; mountpoint -q $D; ok "unmounted" "$([ $? != 0 ]; echo $?)"; t "the first copies" good; t "the copies that arrived later came along" bash -c "cd $D && sha256sum -c /t/all && ls afldb_prod-20261205-022500.dump"
     # A14: cut the rollback before each of its outside calls in turn (SIGKILL), from an active volume that holds a copy the directory below lacks
-    mount --bind /mnt/ssd /t/below; n=0 bad=0
-    while :; do n=$((n + 1)); [ $n -lt 60 ] || { bad=1; break; }
-      r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; $V activate $D $I > /tmp/out 2>&1 || { bad=1; echo "INFO cut $n: activate"; break; }
-      f=afldb_prod-$((20270000 + 100 + n % 28 + 1))-0225$(printf %02d $n).dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "cd $D && { printf PGDMP; head -c 300000 /dev/urandom; } > $f && sha256sum $f > $f.sha256 && : > .verified-$f"
-      echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || { echo "INFO the rollback makes $((n - 1)) outside calls; each was the last one once"; break; }
+    mount --bind /mnt/ssd /t/below; mount --make-private /t/below; n=0 bad=0
+    mkdir $D.mount; mount -t tmpfs none $D.mount; again > /tmp/out 2>&1; no "something else mounted at the script's own place is not touched" 'something else mounted' $V activate $D $I; ok "and stays" "$(mountpoint -q $D.mount; echo $?)"; umount $D.mount; rmdir $D.mount; t "activated again" $V activate $D $I
+    mkdir /tmp/tmp.foreign; mount -t tmpfs none /tmp/tmp.foreign; t "rollback beside an unrelated temporary mount" $V rollback $D $I; ok "which it left alone" "$(mountpoint -q /tmp/tmp.foreign; echo $?)"; umount /tmp/tmp.foreign; rmdir /tmp/tmp.foreign
+    while :; do n=$((n + 1)); [ $n -lt 80 ] || { bad=1; break; }
+      again > /tmp/out 2>&1 || { bad=1; echo "INFO cut $n: activate: $(tail -1 /tmp/out)"; break; }
+      arrive $n; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || { echo "INFO the rollback makes $((n - 1)) outside calls; each was the last one once"; whole $f || bad=1; break; }
       [ $r = 137 ] || { bad=1; echo "INFO cut $n ended with $r"; }
       if ! mountpoint -q $D; then down || { bad=1; echo "INFO cut $n: uncovered while a start could still cover it"; }; [ -e $D.transition ] || [ -e $D/.verified-$f ] || { bad=1; echo "INFO cut $n: uncovered, incomplete, not marked"; }; fi
       if [ -e /t/below/pull-prod/.verified-$f ] && ! (cd /t/below/pull-prod && sha256sum -c --quiet $f.sha256); then bad=1; echo "INFO cut $n: a marker without its dump"; fi
-      mountpoint -q $D || { pull > /tmp/p 2>&1 && { bad=1; echo "INFO cut $n: the pull ran"; }; }
-      for m in $(findmnt -rno TARGET | grep '^/tmp/tmp\.' || true); do umount $m; done
+      echo "INFO cut $n: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) left=$(losetup -a | wc -l)-loop,$(findmnt -rno TARGET | grep -c '\.mount$')-mount"
+      if [ -e $D.transition ] && [ "$(stat -c %u /t/below/pull-prod)" = 0 ]; then held || { bad=1; echo "INFO cut $n: not held"; }; fi
       [ ! -e $D.volume ] || $V rollback $D $I > /tmp/out 2>&1 || { bad=1; echo "INFO cut $n: not resumed: $(tail -1 /tmp/out)"; break; }
-      { down && [ ! -e $D.transition ] && [ -e $D/.verified-$f ] && (cd $D && sha256sum -c --quiet $f.sha256); } || { bad=1; echo "INFO cut $n: incomplete after the repeat"; }
-    done > /tmp/loop; sed 's/^/     /' /tmp/loop; ok "A14: cut before any of its $n steps, the rollback leaves no later mount, no early marker, no running pull, and is finished by repeating it" "$([ $bad = 0 ] && [ $n -gt 12 ]; echo $?)"; umount /t/below; rm -f $D/*202701*  $D/.verified-*202701*
-    t "the file is kept" test -f $I; ok "no unit is left" "$(ls /etc/systemd/system | grep -c pull)"; S=/t/old.sh t "the previous script works again" pull; echo ENDSTART; systemctl poweroff;;
+      whole $f || { bad=1; echo "INFO cut $n: incomplete after the repeat"; }
+    done > /tmp/loop; sed 's/^/     /' /tmp/loop; ok "A14: killed before any of its $n outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left" "$([ $bad = 0 ] && [ $n -gt 18 ]; echo $?)"
+    n=0 bad=0   # the same for activate: the way out is rollback
+    while :; do n=$((n + 1)); [ $n -lt 40 ] || { bad=1; break; }; r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V activate $D $I > /tmp/cut 2>&1; r=$?
+      [ $r = 0 ] || [ $r = 137 ] || { bad=1; echo "INFO activate cut $n ended with $r"; }; $V rollback $D $I > /tmp/out 2>&1 || { bad=1; echo "INFO activate cut $n: no way back: $(tail -1 /tmp/out)"; break; }
+      whole $f || { bad=1; echo "INFO activate cut $n: incomplete"; }; [ $r != 0 ] || break
+    done > /tmp/loop; sed 's/^/     /' /tmp/loop; ok "activate killed before any of its $n outside calls: rollback gives the directory back whole" "$([ $bad = 0 ] && [ $n -gt 8 ]; echo $?)"; umount /t/below; mkdir -p /srv/gone/d; mv /mnt/ssd/pull-prod/afldb_prod-202[78]* /mnt/ssd/pull-prod/.verified-afldb_prod-202[78]* /srv/gone/d/
+    t "the file is kept" test -f $I; ok "no unit is left" "$(ls /etc/systemd/system | grep -c pull)"; dump 20261206-022500 100000; t "the previous script works again" oldpull; t "and takes the new dump" test -s $D/afldb_prod-20261206-022500.dump
+    rm $I; mv $D.volume.rolled-back.* /srv/gone/d/; t "a new volume of the directory as it is now, for the power cuts" $V create $D $I 200; mv $D.volume $D.volume.rolled-back.0; sync; echo ENDSTART; systemctl poweroff;;
+  *) n=$(($(cat /t/pn 2> /dev/null || echo 0) + 1)); W=$(cat /t/pw 2> /dev/null || echo rollback); mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; U=$(systemd-escape -p --suffix=mount $D)   # the power went off before outside call n - 1 of W
+    p="power cut $((n - 1)) in $W"
+    if [ $n -gt 1 ]; then f=$(cat /t/f); echo "INFO $p: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) unit=$([ -e /etc/systemd/system/$U ] && echo yes || echo no)"
+      [ $W = activate ] || ok "$p: a directory that is not covered will not be covered later" "$(mountpoint -q $D || [ ! -e /etc/systemd/system/multi-user.target.wants/$U ]; echo $?)"
+      if [ -e $D.transition ] && [ "$(stat -c %u /t/below/pull-prod)" = 0 ]; then t "$p: after the start neither pull puts anything below" held; fi
+      [ ! -e $D.volume ] || t "$p: rollback finishes it" $V rollback $D $I
+      t "$p: complete, nothing left mounted" whole $f; fi
+    if [ $W = rollback ]; then t "activated for power cut $n" again; arrive $n; echo $f > /t/f; else r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; fi
+    echo $n > /t/pn; sync; echo 0 > /run/cutn; echo ENDSTART; sleep 1
+    CUTF=/run/cutn POWER=1 CUT=$n PATH=/t/cut:$PATH $V $W $D $I > /tmp/out 2>&1; ok "a $W without a cut, after $((n - 1)) with one" $?
+    if [ $W = rollback ]; then t "complete" whole $f; ok "every call had its power cut" "$([ $n -gt 18 ]; echo $?)"; echo activate > /t/pw; echo 0 > /t/pn; sync; systemctl poweroff
+    else ok "every call of activate had its power cut" "$([ $n -gt 8 ]; echo $?)"; t "and back once more" $V rollback $D $I; t "complete" whole $f; echo ENDALL; sync; systemctl poweroff; fi;;
   esac
 }
 [ "${1:-}" = --guest ] && { guest; exit; }
@@ -92,15 +125,15 @@ machine() { # runs in the container
   set -e; cd /w; mkdir r; tar -C r --numeric-owner -xpf -; install -d -m 755 r/t r/t/bin r/mnt/ssd; rm -f r/.dockerenv; for d in proc sys dev run tmp; do mkdir -p r/$d; done; chmod 1777 r/tmp
   install -m 755 /in/*.sh r/t/; printf '#!/bin/bash\nhead -c 5 "${@: -1}" | grep -q PGDMP\n' > r/t/bin/pg_restore; printf '#!/bin/bash\nexec /usr/bin/rsync "$@" ${BW:+--bwlimit=$BW}\n' > r/t/bin/rsync; mkdir r/t/bad; printf '#!/bin/bash\ncase "$*" in *--dry-run*) exit 23;; esac\nexec /usr/bin/rsync "$@"\n' > r/t/bad/rsync; mkdir r/t/below r/t/cut r/t/nostart
   printf '#!/bin/bash\n[ "$1" != start ] || exit 1\nexec /usr/bin/systemctl "$@"\n' > r/t/nostart/systemctl
-  for x in systemctl umount mount rsync rm mv rmdir sync mktemp; do printf '#!/bin/bash\nn=$(($(cat /t/cutn) + 1)); echo $n > /t/cutn; [ $n != "$CUT" ] || { kill -9 $PPID; exit 137; }\nPATH=${PATH#/t/cut:}; exec %s "$@"\n' $x > r/t/cut/$x; done
+  for x in systemctl umount mount rsync rm mv rmdir sync mktemp mkdir chown chmod; do printf '#!/bin/bash\nc=${CUTF:-/t/cutn}; n=$(($(cat $c) + 1)); echo $n > $c; [ $n != "$CUT" ] || { [ -z "$POWER" ] || { echo b > /proc/sysrq-trigger; sleep 60; }; kill -9 $PPID; exit 137; }\nPATH=${PATH#/t/cut:}; exec %s "$@"\n' $x > r/t/cut/$x; done
   chmod 755 r/t/bin/* r/t/bad/* r/t/cut/* r/t/nostart/*
   echo '/dev/vdb /mnt/ssd ext4 defaults 0 2' > r/etc/fstab
   printf '%s\n' '[Unit]' 'After=multi-user.target' '[Service]' 'Type=oneshot' 'ExecStart=/t/test-pull-volume.sh --guest' 'StandardOutput=file:/dev/ttyS1' 'StandardError=inherit' > r/etc/systemd/system/t.service
   printf '%s\n' '[Timer]' 'OnBootSec=1' '[Install]' 'WantedBy=timers.target' > r/etc/systemd/system/t.timer; mkdir -p r/etc/systemd/system/timers.target.wants; ln -s ../t.timer r/etc/systemd/system/timers.target.wants/
   mkfs.ext4 -q -m 0 -d r root.img 2G; rm -rf r; truncate -s 900M disk.img; mkfs.ext4 -q -m 0 disk.img; set +e
-  for s in 1 2 3; do timeout 4500 qemu-system-x86_64 -accel tcg,thread=multi -cpu max -m 1536 -smp 2 -nodefaults -no-user-config -display none -no-reboot -kernel /k/vmlinuz \
+  for s in $(seq 90); do timeout 6000 qemu-system-x86_64 -accel tcg,thread=multi -cpu max -m 1536 -smp 2 -nodefaults -no-user-config -display none -no-reboot -kernel /k/vmlinuz \
       -append "root=/dev/vda rw console=ttyS0 loglevel=4 panic=-1 systemd.mask=serial-getty@ttyS0.service" -drive file=root.img,format=raw,if=virtio -drive file=disk.img,format=raw,if=virtio,discard=unmap \
-      -serial file:console -serial file:out < /dev/null; tr -d '\r' < out; grep -q ENDSTART out || { echo "FAIL start $s did not finish"; tail -40 console; exit 1; }; done
+      -serial file:console -serial file:out < /dev/null; tr -d '\r' < out; grep -q ENDSTART out || { echo "FAIL start $s did not finish"; tail -40 console; exit 1; }; ! grep -q ENDALL out || break; done
 }
 [ "${1:-}" = --machine ] && { machine; exit; }
 
@@ -114,4 +147,4 @@ docker build -q --build-arg "BASE=$2" --target root -t "$tag-root" - < "$work/Do
 c=$(docker create --entrypoint /bin/true "$tag-root"); docker export "$c" | docker run --rm -i --network none --security-opt no-new-privileges --memory 12g --memory-swap 12g --cpus 4 --pids-limit 300 \
   --tmpfs /w:size=9g,mode=700 -v "$work:/in:ro" --entrypoint /bin/bash "$tag" /in/test-pull-volume.sh --machine | tee "$work/result"
 docker rm "$c" > /dev/null; p=$(grep -c '^PASS ' "$work/result"); f=$(grep -c '^FAIL ' "$work/result"); s=$(grep -c '^ENDSTART' "$work/result")
-echo "passed $p, failed $f, starts $s of 3"; [ "$f" = 0 ] && [ "$s" = 3 ] && [ "$p" -ge 82 ]
+echo "passed $p, failed $f, starts $s"; [ "$f" = 0 ] && [ "$s" -ge 32 ] && [ "$p" -ge 180 ] && grep -q '^ENDALL' "$work/result"

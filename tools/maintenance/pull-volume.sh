@@ -14,10 +14,14 @@
 # mounts with nodiscard, stays out of /etc/fstab (which is what the weekly fstrim reads), and `check` compares the allocated blocks.
 # The old content of <dir> stays untouched below the mount: that is the way back. No step deletes a copy.
 #
-# Three small files beside <dir>, never below the mount, so they mean the same before, during and after a transition:
+# While a volume belongs to <dir>, the directory below is closed: root's, mode 700. So a pull that runs without the mount fails, whichever version of the
+# script it is and whoever starts it, and writes nothing there. `create` records the owner and mode; `rollback` gives them back after every copy is proved.
+#
+# Names beside <dir>, never below the mount, so they mean the same before, during and after a transition:
 #   <dir>.lock         every command that changes something holds it from start to end; the pull holds it too (offhost-pull.sh)
 #   <dir>.volume       which image belongs to <dir>, and the identity of its filesystem. The pull refuses any other filesystem, and no filesystem at all
 #   <dir>.transition   a rollback has begun and is not finished. While it exists the pull and `activate` refuse; only a completed rollback removes it
+#   <dir>.mount        where a command mounts the image for its own copying. A killed command can leave it; the next command unmounts exactly that one
 #
 # Paths: root works by path here, so every directory above <dir> and above <image> must belong to root and be writable by nobody else. Where a disk
 # belongs to an ordinary account, the operator can name that account in AFLDB_PULL_VOLUME_TRUST; the script then says so. Whoever controls that account
@@ -33,9 +37,9 @@ what=$1 dir=$2 img=$3 mib=${4:-}
 [[ -d "$dir" && ! -L "$dir" ]] || stop "$dir is not a directory"
 [[ "$(realpath -m -- "$dir")" == "$dir" ]] || stop "$dir is not its own canonical path (a link, or . or .. in it)"
 [[ "$(realpath -m -- "$(dirname -- "$img")")/$(basename -- "$img")" == "$img" ]] || stop "$img is not its own canonical path (a link, or . or .. in it)"
-lock=$dir.lock record=$dir.volume transition=$dir.transition
+lock=$dir.lock record=$dir.volume transition=$dir.transition mnt=$dir.mount
 [[ "$img" != "$dir" && "$img" != "$dir"/* && "$dir" != "$img"/* ]] || stop "the image must lie outside $dir"
-for p in "$lock" "$record" "$transition"; do [[ "$img" != "$p" ]] || stop "$img is a name this script uses itself"; done
+for p in "$lock" "$record" "$transition" "$mnt" "$record.new" "$transition.new"; do [[ "$img" != "$p" ]] || stop "$img is a name this script uses itself"; done
 RESERVE_MIB="${AFLDB_PULL_VOLUME_RESERVE_MIB:-51200}"   # free space that must remain on the disk below, after the file exists
 [[ "$RESERVE_MIB" =~ ^[1-9][0-9]{0,7}$ ]] || stop "AFLDB_PULL_VOLUME_RESERVE_MIB is not a whole number"
 unit=$(systemd-escape -p --suffix=mount "$dir"); file=/etc/systemd/system/$unit
@@ -62,7 +66,10 @@ trusted() { # PATH: the directory PATH and everything above it
 }
 root() { [[ $EUID -eq 0 ]] || stop "run as root"; trusted "$(dirname -- "$dir")"; [[ "$(dirname -- "$img")" == "$(dirname -- "$dir")" ]] || trusted "$(dirname -- "$img")"; }
 own_file() { [[ -f "$1" && ! -L "$1" && "$(stat -c '%u %h' -- "$1")" == '0 1' ]] || stop "$1 is not a plain file of root with one name"; }
-new_file() { (set -o noclobber; cat > "$1") 2> /dev/null || stop "$1 exists already, or cannot be made"; sync -- "$1" "$(dirname -- "$1")"; }   # exclusive: O_EXCL, follows no link
+new_file() { # complete or not there at all: written under PATH.new, synced, then renamed; nothing is replaced and no link is followed
+  rm -f -- "$1.new"; (set -o noclobber; cat > "$1.new") 2> /dev/null || stop "$1.new cannot be made"; sync -- "$1.new"
+  mv -nT -- "$1.new" "$1" || true; [[ ! -e "$1.new" ]] || { rm -f -- "$1.new"; stop "$1 exists already"; }; sync -- "$(dirname -- "$1")"
+}
 
 # ---------------------------------------------------------------------------------------------------------------- exclusion
 claim() { # the lock that stays valid while the mount comes and goes
@@ -80,6 +87,7 @@ ours() { # the image on disk is the one recorded for this directory
   [[ -e "$img" && ! -L "$img" ]] || stop "$img is missing"
   own_file "$img"; own_file "$record"
   [[ "$(rec image)" == "$img" ]] || stop "the image recorded for $dir is '$(rec image)', not $img; nothing was changed"
+  [[ "$(rec owner)" =~ ^[1-9][0-9]*:[0-9]+$ && "$(rec mode)" =~ ^[0-7]{3,4}$ ]] || stop "$record does not say whose $dir is; nothing was changed"
   [[ "$(rec uuid)" =~ ^[0-9a-f-]{36}$ && "$(uuid_of "$img")" == "$(rec uuid)" ]] || stop "$img does not hold the filesystem recorded for $dir; nothing was changed"
 }
 mounted() { mountpoint -q -- "$dir"; }
@@ -89,6 +97,26 @@ mounted_ours() { # what is mounted on the directory is that image, by the kernel
   dev=$(losetup -nO BACK-MAJ:MIN,BACK-INO -- "$src" 2> /dev/null | tr -s ' ' | sed 's/^ //;s/ $//') || dev=
   [[ -n "$dev" && "$dev" == "$(stat -c '%Hd:%Ld %i' -- "$img")" ]] || stop "the filesystem mounted on $dir comes from another file than $img; nothing was changed"
 }
+close_below() { ! mounted || stop "$dir is mounted"; chown 0:0 -- "$dir"; chmod 700 -- "$dir"; }     # no account but root reaches the directory below
+open_below() { ! mounted || stop "$dir is mounted"; chmod "$(rec mode)" -- "$dir"; chown "$(rec owner)" -- "$dir"; }
+clear_mnt() { # what a killed command left at $mnt, and nothing else: root's own directory, one mount, a loop device of this image (or of a file `create` was building)
+  [[ -e "$mnt" || -L "$mnt" ]] || return 0
+  local src n f
+  [[ -d "$mnt" && ! -L "$mnt" ]] || stop "$mnt is not a directory; nothing was changed"
+  n=$({ findmnt -rno TARGET --mountpoint "$mnt" || true; } | wc -l)   # findmnt fails when there is none
+  if [[ "$n" != 0 ]]; then
+    src=$(findmnt -rno SOURCE --mountpoint "$mnt"); [[ "$n" == 1 && "$src" =~ ^/dev/loop[0-9]+$ ]] || stop "$mnt has something else mounted ('$src'); nothing was changed"
+    f=$(cat "/sys/block/${src##*/}/loop/backing_file" 2> /dev/null || true)
+    if [[ "$f" == "$img" ]]; then [[ "$(losetup -nO BACK-INO -- "$src" | tr -d ' ')" == "$(stat -c %i -- "$img")" ]] || stop "$mnt has another file than $img mounted; nothing was changed"
+    else [[ "$f" == "$img".new.????????/image || "$f" == "$img".new.????????"/image (deleted)" ]] || stop "$mnt has '$f' mounted, not a file of this script; nothing was changed"; fi
+    umount -- "$mnt" || stop "$mnt is busy; nothing else was changed"
+    echo "NOTE an earlier command had been cut off: $f was still mounted on $mnt and is unmounted"
+  fi
+  [[ "$(stat -c %u -- "$mnt")" == 0 ]] || stop "$mnt is not root's; nothing was changed"
+  rmdir -- "$mnt" || stop "$mnt is not empty; nothing was changed"
+}
+make_mnt() { mkdir -m 700 -- "$mnt" || stop "$mnt cannot be made"; tmp=$mnt; }
+copy() { find "$tmp" -mindepth 1 -maxdepth 1 -printf '%P\0' > "$work/list" && rsync -a -r --from0 --files-from="$work/list" --fsync --temp-dir="$stage" --ignore-existing "$@" "$tmp/" "$dir/"; }   # the entries, not "./": its owner would open $dir too early
 unit_text() { printf '%s\n' '[Unit]' 'Description=AFLDB off-host pull: filesystem of a fixed size (AFLDB-ISSUE-352)' '' '[Mount]' "What=$img" "Where=$dir" 'Type=ext4' \
   "Options=loop,$OPTIONS" '' '[Install]' 'WantedBy=multi-user.target'; }
 wants() { find /etc/systemd/system /run/systemd/system -mindepth 2 -name "$unit" 2> /dev/null; }   # every place that would start it
@@ -100,7 +128,7 @@ foreign_unit() { # a unit file, a drop-in or a link of that name that this scrip
   done; return 1
 }
 same() { local d; d=$(rsync -rlpgoc --delete --itemize-changes --dry-run "$1/" "$2/") || stop "the comparison itself failed"; [[ -z "$d" ]]; }   # equal names, bytes, owners and modes
-tidy() { [[ -z "$tmp" ]] || { ! mountpoint -q -- "$tmp" || umount -- "$tmp" || true; rmdir -- "$tmp" 2> /dev/null || true; }; [[ -z "$work" ]] || { rm -f -- "$work/image"; rmdir -- "$work" 2> /dev/null || true; }; }
+tidy() { [[ -z "$tmp" ]] || { ! mountpoint -q -- "$tmp" || umount -- "$tmp" || true; rmdir -- "$tmp" 2> /dev/null || true; }; [[ -z "$work" ]] || { rm -f -- "$work/image" "$work/list"; rmdir -- "$work" 2> /dev/null || true; }; }
 
 check() {
   local bad=0 t; say() { echo "$1 $2"; [[ $1 == ok ]] || bad=1; }
@@ -131,43 +159,48 @@ create)
   [[ ! -e "$img" && ! -L "$img" ]] || stop "$img exists"
   [[ ! -e "$record" && ! -L "$record" ]] || stop "$record exists: an image is recorded for $dir already ($(rec image))"
   [[ ! -e "$transition" && ! -L "$transition" ]] || stop "a rollback of $dir is not finished; repeat it"
-  ! mounted || stop "$dir is a mount already"
+  ! mounted || stop "$dir is a mount already"; clear_mnt
+  owner=$(stat -c %u:%g -- "$dir") mode=$(stat -c %a -- "$dir"); [[ "$owner" != 0:* ]] || stop "$dir belongs to root, not to the account of the pull"
   free=$(( $(stat -f -c '%S*%a' -- "$(dirname "$img")") / 1048576 )); used=$(du -sm -- "$dir" | cut -f1)
   (( free >= mib + RESERVE_MIB )) || stop "$free MiB free; $mib for the file and $RESERVE_MIB for the others are needed"
   (( used * 2 <= mib )) || stop "$dir holds $used MiB, more than half of $mib"
   # Built under a random name in a private directory, and given its own name at the end by a hard link, which refuses to replace anything.
-  trap tidy EXIT; work=$(mktemp -d -- "$img.new.XXXXXXXX"); tmp=$(mktemp -d); (set -o noclobber; : > "$work/image")
+  trap tidy EXIT; work=$(mktemp -d -- "$img.new.XXXXXXXX"); (set -o noclobber; : > "$work/image")
   nice -n 19 ionice -c 3 dd if=/dev/zero of="$work/image" bs=1M count="$mib" conv=fsync,notrunc status=none
   mkfs.ext4 -q -F -m 0 -N 20000 -E "nodiscard,lazy_itable_init=0,lazy_journal_init=0,root_owner=$(stat -c %u:%g -- "$dir")" "$work/image"
-  mount -o "loop,$OPTIONS" "$work/image" "$tmp"; rmdir "$tmp/lost+found"
+  make_mnt; mount -o "loop,$OPTIONS" "$work/image" "$tmp"; rmdir "$tmp/lost+found"
   rsync -a "$dir/" "$tmp/"; same "$dir" "$tmp" || stop "the copy differs from $dir"
-  fsid=$(stat -f -c %i -- "$tmp"); umount "$tmp"; sync -- "$work/image"; uuid=$(uuid_of "$work/image")
+  fsid=$(stat -f -c %i -- "$tmp"); umount "$tmp"; rmdir -- "$tmp"; tmp=; sync -- "$work/image"; uuid=$(uuid_of "$work/image")
   [[ "$uuid" =~ ^[0-9a-f-]{36}$ && "$fsid" =~ ^[0-9a-f]+$ && "$fsid" != 0 ]] || stop "the new filesystem has no readable identity"
   ln -T -- "$work/image" "$img" 2> /dev/null || stop "$img appeared meanwhile"; rm -f -- "$work/image"
-  printf 'image=%s\nuuid=%s\nfsid=%s\nmib=%s\n' "$img" "$uuid" "$fsid" "$mib" | new_file "$record"; chmod 644 -- "$record"
+  printf 'image=%s\nuuid=%s\nfsid=%s\nmib=%s\nowner=%s\nmode=%s\n' "$img" "$uuid" "$fsid" "$mib" "$owner" "$mode" | new_file "$record"; chmod 644 -- "$record"
   echo "CREATED $img ($mib MiB, filesystem $uuid); $dir is unchanged";;
 activate)
   root; claim; idle; ours
   [[ ! -e "$transition" && ! -L "$transition" ]] || stop "a rollback of $dir is not finished; repeat it"
   [[ ! -e "$file" && ! -L "$file" ]] || stop "$file exists"; ! p=$(foreign_unit) || stop "$p exists and is not this script's"
-  [[ -z "$(wants)" ]] || stop "$unit is enabled already: $(wants | head -n 1)"; ! mounted || stop "$dir is a mount already"
-  trap tidy EXIT; tmp=$(mktemp -d)
-  mount -o loop,ro,noload "$img" "$tmp"; same "$dir" "$tmp" || stop "$dir changed since create: remove $img and $record and create it again"; umount "$tmp"
+  [[ -z "$(wants)" ]] || stop "$unit is enabled already: $(wants | head -n 1)"; ! mounted || stop "$dir is a mount already"; clear_mnt
+  [[ "$(stat -c '%u %a' -- "$dir")" != '0 700' ]] || open_below   # closed by an activate that was cut off
+  trap tidy EXIT; make_mnt
+  mount -o loop,ro,noload "$img" "$tmp"; same "$dir" "$tmp" || stop "$dir changed since create: remove $img and $record and create it again"; umount "$tmp"; rmdir -- "$tmp"; tmp=
+  close_below   # from here on a pull without the volume is refused by the directory itself
   unit_text | new_file "$file"; chmod 644 "$file"; systemctl daemon-reload
   # Enabled only once it is mounted: a unit that fails today must not cover newer copies at some later start.
-  if ! systemctl start "$unit" || ! mounted; then systemctl stop "$unit" || true; rm -f "$file"; systemctl daemon-reload; stop "not mounted; the unit is removed again and $dir is as before"; fi
-  (mounted_ours) || { systemctl stop "$unit" || true; rm -f "$file"; systemctl daemon-reload; stop "another file was mounted; it is unmounted and the unit is removed again"; }
+  if ! systemctl start "$unit" || ! mounted; then systemctl stop "$unit" || true; rm -f "$file"; systemctl daemon-reload; open_below; stop "not mounted; the unit is removed again and $dir is as before"; fi
+  (mounted_ours) || { systemctl stop "$unit" || true; rm -f "$file"; systemctl daemon-reload; open_below; stop "another file was mounted; it is unmounted and the unit is removed again"; }
   systemctl enable "$unit"
   echo "ACTIVATED $unit";;
 check) size; check;;
 rollback)
   # Every step may be the last one before a power cut: the same command, repeated, goes on from there. Until the last step <dir>.transition keeps the
-  # pull away, so nothing new can arrive in either place.
+  # new pull away. A pull script of before the volume does not know that file: the closed directory below keeps it out. While the volume is still mounted it can
+  # only add copies there, and those are carried over.
   root; claim; ours
   ! p=$(foreign_unit) || stop "$p exists and is not this script's; nothing was changed"
   if [[ -e "$file" || -L "$file" ]]; then own_file "$file"; [[ "$(cat -- "$file")" == "$(unit_text)" ]] || stop "$file is not the unit this script writes for $dir and $img; nothing was changed"
   elif mounted && [[ ! -e "$transition" ]]; then stop "$dir is mounted without this script's unit; nothing was changed"; fi
   if mounted; then mounted_ours; exec 8<"$dir"; flock -n 8 || stop "a pull is running; it holds the lock of $dir"; exec 8<&-; fi   # released: the lock would keep the filesystem busy
+  clear_mnt
   if [[ ! -e "$transition" && ! -L "$transition" ]]; then printf 'rollback of %s begun %s\n' "$img" "$(date -u +%FT%TZ)" | new_file "$transition"; chmod 644 -- "$transition"; fi
   own_file "$transition"
   # First no start may mount it again, and that is proved; only then is the directory below uncovered.
@@ -176,8 +209,9 @@ rollback)
   [[ ! -e "$file" && -z "$(wants)" ]] || stop "$unit would still be mounted at some start ($(wants | head -n 1)); $dir was not unmounted"
   ! mounted || umount -- "$dir" || stop "$dir is busy and still mounted; no later start mounts it; repeat rollback"
   ! mounted || stop "$dir is still mounted"
+  close_below
   idle   # now the directory below, for a pull that does not know $lock
-  trap tidy EXIT; tmp=$(mktemp -d); stage=$dir/.rollback-stage
+  trap tidy EXIT; work=$(mktemp -d); make_mnt; stage=$dir/.rollback-stage
   # Not read-only: after a power cut ext4 must first replay its journal.
   mount -o "loop,$OPTIONS" "$img" "$tmp"
   if [[ -e "$stage" || -L "$stage" ]]; then [[ -d "$stage" && ! -L "$stage" ]] || stop "$stage is not a directory"; find "$stage" -mindepth 1 -maxdepth 1 -type f -delete; rmdir -- "$stage"; fi
@@ -186,15 +220,16 @@ rollback)
   d=$(grep -v '^\.' <<< "$d" || true)
   [[ -z "$d" ]] || { head -n 20 <<< "$d" >&2; stop "a copy in $dir differs from the one in $img; nothing was copied, both are kept, the pull stays blocked: compare them, then repeat rollback"; }
   mkdir -m 700 -- "$stage" || stop "nothing could be written to $dir (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
-  rsync -a --fsync --temp-dir="$stage" --ignore-existing --exclude='/.verified-*' "$tmp/" "$dir/" || stop "not every copy could be written (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
+  copy --exclude='/.verified-*' || stop "not every copy could be written (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
   d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.verified-*' "$tmp/" "$dir/") || stop "the comparison itself failed; no marker was copied; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "the copies in $dir are not complete; no marker was copied; repeat rollback"
   sync -f -- "$dir"
-  rsync -a --fsync --temp-dir="$stage" --ignore-existing --include='/.verified-*' --exclude='*' "$tmp/" "$dir/"
+  copy --include='/.verified-*' --exclude='*'
   rmdir -- "$stage"
   d=$(rsync -rlc --itemize-changes --dry-run "$tmp/" "$dir/") || stop "the comparison itself failed; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "$dir does not hold everything that $img holds; repeat rollback"
-  sync -f -- "$dir"; umount "$tmp"
+  sync -f -- "$dir"; umount "$tmp"; rmdir -- "$tmp"; tmp=
+  open_below; sync -- "$dir"   # every copy is proved; from here on the directory is the pull's again
   # The record goes last: without it a repeated rollback could not tell which image is meant.
   rm -f -- "$transition"; mv -T -- "$record" "$record.rolled-back.$(date -u +%Y%m%dT%H%M%SZ)"; sync -- "$(dirname -- "$dir")"
   echo "ROLLED BACK; $img is kept; the pull refuses until a volume is active again or its earlier script is restored";;

@@ -30,6 +30,9 @@ The disks of the pull machine have no quota support, and adding it needs them
 unmounted. The volume needs no change to an existing filesystem or partition: a
 systemd mount unit puts the file over the pull's directory, so no path changes.
 The earlier content stays untouched below the mount and is the way back.
+While a volume belongs to the directory, the directory below is closed (root's,
+mode 700). A pull that starts without the mount is refused by the directory itself,
+whatever version of the script it is.
 
 ```bash
 D=<directory of the pull>; I=$D.img
@@ -44,18 +47,28 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 - **Every month, and after a repair of the disk:** `check`. It also finds a file whose
   free blocks were given back (a manual `fstrim` of the volume does that; the weekly
   one reads `/etc/fstab` only and was tested).
-- **A stopped `create`** (power cut) can leave `$I.new`. It is never in use: remove it and
-  run `create` again. A failed `activate` removes its unit again.
-- **Way back:** restore the old script first, then
+- **A stopped `create`** (power cut, kill) can leave `$I.new.*`. It is never in use. Run any `pull-volume.sh`
+  command that changes something first: it unmounts what the stopped one left at `$D.mount`. Then remove `$I.new.*` and run
+  `create` again. A failed `activate` removes its unit and opens the directory again. An `activate` that was cut off: run `rollback`.
+  If `$I` is there without `$D.volume`, `create` was cut off at its last step: remove `$I` too.
+- **Way back:** stop the schedule of the pull (its cron line or timer) and see that none is running. Then
   `sudo bash tools/maintenance/pull-volume.sh rollback "$D" "$I"`. It takes the volume out of every
-  later start, unmounts it, copies what arrived since into the directory below, compares, and
-  puts each verification marker last. It keeps the file and deletes no copy. A dump below with the
-  same name and other bytes stops it before anything is copied.
-- **Interrupted way back:** `$D.transition` exists. The pull and `activate` refuse until the same
-  `rollback` command has been repeated and ends with ROLLED BACK. Never remove that file by hand.
-- **Three small files beside `$D`:** `.lock` (held by every command here and by the pull),
-  `.volume` (the image and the identity of its filesystem; the pull refuses any other) and
-  `.transition`. Leave them where they are.
+  later start, unmounts it, copies what arrived since into the directory below, compares,
+  puts each verification marker last, and only then gives the directory back to the pull's account.
+  It keeps the file and deletes no copy. A dump below with the same name and other bytes stops it
+  before anything is copied. **After ROLLED BACK** restore the old script and start the schedule again.
+- **Interrupted way back** (kill, lost connection, power cut, full disk): repeat the same command, as
+  often as needed, until it ends with ROLLED BACK. It finds and unmounts what it had mounted itself at
+  `$D.mount`, and stops at anything else there. Nobody unmounts or removes anything by hand, in `/tmp`
+  or elsewhere. Until every copy is proved:
+  - `$D.transition` keeps the new script and `activate` out. **The old script does not know that file.**
+  - The closed directory keeps every script out of the copies below, also after a restart. If the volume
+    is still mounted, an old script can add copies to it; the repeated command carries them over.
+    After the last comparison the directory is opened, a moment before `$D.transition` goes: a pull then finds complete copies.
+  - A pull that is refused ends with an error, so its alarm is expected during this time.
+- **Names beside `$D`:** `.lock` (held by every command here and by the new pull),
+  `.volume` (the image, the identity of its filesystem, the owner and mode of the directory; the new pull refuses any other
+  filesystem), `.transition` and, for moments, `.mount`. Leave them where they are.
 - **Owners of the paths:** root works on these paths by name, so every directory above `$D` and `$I`
   must belong to root and be writable by nobody else. Where the disk belongs to an ordinary
   account, the script stops and names it. The owner then moves the files or accepts that account
@@ -78,12 +91,12 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 4. Require a fresh receipt, matching checksum, archive listing, isolated restore,
    unchanged earlier verified copies and independently observed next-day alarm
    status. A missing receipt requires investigation even if a file exists.
-5. On failure suspend scheduling, retain logs and quarantine evidence, check
-   for surviving transfers and restore the saved script by atomic rename.
-   Verify its checksum and permissions, then roll the volume back only if it is
-   the cause: while mounted it bounds the old script too, which does not notice a
-   missing volume, so run `check` after every restart. Without it keep pulls paused
-   if the unbounded transfer could exhaust storage. Never clear a retention hold
+5. On failure suspend scheduling, retain logs and quarantine evidence, and check
+   for surviving transfers. If the volume is not the cause, keep it mounted and restore only the
+   saved script by atomic rename (checksum, permissions): the volume bounds the old script too, and
+   without the mount the closed directory refuses it. If the volume is the cause, follow "Way back" to
+   ROLLED BACK before the old script is restored and the schedule started. Without the volume keep pulls
+   paused if the unbounded transfer could exhaust storage. Never clear a retention hold
    or delete recovery material as part of rollback.
 
 ## Disposable regression
@@ -91,11 +104,12 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 Run bash tools/maintenance/test-bounded-pull.sh OLD NEW IMAGE with an unbounded
 version that writes receipts (398fad96d), the candidate and a local Linux image
 providing bash: 47 checks.
-Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume:
-82 checks in an emulated machine with systemd and three starts (install, both
-limits, a disk filled by others, the weekly trim, a power cut during a transfer, a
-missing file, a wrong image, a foreign mount, a rollback cut before each of its steps and
-repeated). It takes about 60 minutes and changes nothing on the host. Only use the outer
+Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume: an
+emulated machine with systemd. Three starts cover install, both limits, a disk filled by
+others, the weekly trim, a power cut during a transfer, a missing file, a wrong image, a foreign
+mount, and a rollback and an `activate` killed before each of their outside calls. Then one start for each of those calls,
+with the power cut there. After every cut the new and the restored old script are both run. The
+harness unmounts nothing for the script. It takes about two hours and changes nothing on the host. Only use the outer
 entry point. The fixture mounts synthetic storage and substitutes a header
 check for archive verification. Real restore and notification acceptance are
 separate gates.
