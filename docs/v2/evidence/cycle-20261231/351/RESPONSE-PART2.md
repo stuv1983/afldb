@@ -40,7 +40,7 @@ What the guard guarantees: `afldb_import` cannot log in. It says nothing about t
 | A13 | conditions | unchanged and run again; the dated packet needs the same |
 | A15, A16 | conditions | tool changed under A14, whole test repeated; open: the real image, mount and refusals at installation |
 | A17 | conditions | unchanged: parents owned by root are the default. Naming an ordinary account needs the owner's explicit decision; none was made |
-| A18 | conditions | the interruption evidence under A14; each marker follows its own dump, after each cut the new dump was compared wherever its marker stood, and the whole pair after the repeated rollback |
+| A18 | conditions | the interruption evidence under A14; each marker follows its own dump, after each cut the new dump was compared wherever its marker stood, and the whole pair after the repeated rollback. **Corrected on 31 December (r10): true for the kill loop only. After the power cuts the comparison came after the repeat; [R9-07](../../cycle-20261231b/351/RESPONSE-PART3.md)** |
 | A21 | conditions | [EXECUTIONS.md](EXECUTIONS.md) binds each driver's bytes to the revision and the result. The dated rerun is open |
 | O58 | narrower claim accepted | no register entry claims a separate test of the key's format, so none was added |
 
