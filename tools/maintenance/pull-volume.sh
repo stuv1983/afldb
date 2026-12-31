@@ -158,7 +158,7 @@ finished() { # there is no record: is this what a completed rollback leaves (its
     echo "NOTE $since later pull(s) verified copies since; $(grep -c '^\.verified-' <<< "$n" || true) older verified copies are gone from $dir, as the pull's retention removes them. $img still holds them"
   fi
   sync -- "$(dirname -- "$dir")"   # the last call of a completed rollback; it may have been the one that was cut
-  echo "ROLLED BACK already, at $at; proved again now, and nothing was changed: $img and its record, no mount, no unit, $dir with its owner, mode and copies. The pull refuses until a volume is active again or its earlier script is restored"
+  echo "ROLLED BACK already, at $at; proved again now, and no copy, owner, unit or record was changed: $img and its record, no mount, no unit, $dir with its owner, mode and copies. The pull refuses until a volume is active again or its earlier script is restored"
 }
 tidy() { [[ -z "$tmp" ]] || { ! mountpoint -q -- "$tmp" || umount -- "$tmp" || true; rmdir -- "$tmp" 2> /dev/null || true; }; [[ -z "$work" ]] || { rm -f -- "$work/image" "$work/list"; rmdir -- "$work" 2> /dev/null || true; }; }
 

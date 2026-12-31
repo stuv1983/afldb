@@ -30,8 +30,9 @@ guest() { # runs in the machine as root, from a systemd unit
   again() { r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; $V activate $D $I; }
   marks() { # every marker in the directory below the mount has its dump, with the right bytes; prints how many
     local m x c=0; for m in /t/below/pull-prod/.verified-*; do [ -e "$m" ] || continue; x=${m##*/.verified-}; (cd /t/below/pull-prod && sha256sum -c --quiet "$x.sha256") || { echo "marker without its dump: $x"; return 1; }; c=$((c + 1)); done; echo "$c marker(s), each with its dump"; }
+  others() { ls /mnt/ssd | grep -vx pull-prod.mount; }   # that place is the script's own: a killed command may leave it, the next one removes it, and clean proves that it is gone
   back() { # the same command after a completed rollback: exit 0, the already-completed result, and nothing below changed
-    local a b; a=$(low; stat -c '%u:%g %a' $D; ls /mnt/ssd); $V rollback $D $I > /tmp/back 2>&1 || { cat /tmp/back; return 1; }; b=$(low; stat -c '%u:%g %a' $D; ls /mnt/ssd)
+    local a b; a=$(low; stat -c '%u:%g %a' $D; others); $V rollback $D $I > /tmp/back 2>&1 || { cat /tmp/back; return 1; }; b=$(low; stat -c '%u:%g %a' $D; others)
     grep -q '^ROLLED BACK already' /tmp/back && [ "$a" = "$b" ] && clean || { cat /tmp/back; echo "not the completed result, or something changed"; return 1; }; }
   arrive() { f=afldb_prod-$((20270000 + 100 + $1 % 28 + 1))-0225$(printf %02d $1).dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "cd $D && { printf PGDMP; head -c 300000 /dev/urandom; } > $f && sha256sum $f > $f.sha256 && : > .verified-$f"; }
   whole() { ! mountpoint -q $D && [ ! -e /etc/systemd/system/$(systemd-escape -p --suffix=mount $D) ] && [ ! -e $D.transition ] && [ ! -e $D.volume ] && [ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ] && [ -e $D/.verified-$1 ] && (cd $D && sha256sum -c --quiet $1.sha256) && clean; }
