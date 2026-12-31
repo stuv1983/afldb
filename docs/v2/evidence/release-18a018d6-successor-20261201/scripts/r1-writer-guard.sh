@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
+# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; r10, 31 Dec 2026, answers to review part 3: the journal is read again after the last request and after the change, takeover and lift need the running release, a lift ends with its decision; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
 # The writer guard (D-R5): while the database and the serving release may be at different migrations, the database role afldb_import cannot log in. Every GAP-029
 # production stage writes with that role, from whatever checkout, revision or shell it is started. So do the nightly imports, the promotion of e-mail submissions and
 # most admin edits: they are refused too while the guard is set. Public pages, sign-in, telemetry and backups use other roles.
@@ -13,8 +13,9 @@
 #                      health and which build it serves. It cannot know the raw-head check, the ticks, the public checks and the browser: those are the owner's statement, through <EVIDENCE>
 #   evidence <SIT> <NEW_ID> <INV> <TOKEN> <SINCE>      workstation; reads the saved transcripts of rows 10 to 15 and prints <EVIDENCE>; `state` prints <TOKEN> and <SINCE>
 #   takeover <TOKEN> <PREDECESSOR> <SUCCESSOR> <DECISION>   root; the script of a LATER candidate adopts this suspension. The role stays suspended throughout. The two releases are
-#                      constants of that later packet; this packet names no predecessor, so here the mode refuses
-#   lift <TOKEN> <DECISION>   root; NOT APPROVED; the emergency lift of RECOVERY-DR5.md. Works only with the owner's own decision file for exactly this suspension, once
+#                      constants of that later packet; this packet names no predecessor, so here the mode refuses. The service must run from the linked release (r10)
+#   lift <TOKEN> <DECISION>   root; NOT APPROVED; the emergency lift of RECOVERY-DR5.md. Works only with the owner's own decision file for exactly this suspension, once, while
+#                      the decision is in force, and only while the service runs from the linked release (r10). There is NO lift and NO takeover for an outage: neither is built, and neither is approved
 #
 # What it writes: one transaction that sets the role NOLOGIN and stores a marker as the role's comment (release, token, time, digest of the role's other attributes);
 # clear is one transaction that sets LOGIN and removes that marker. So an interrupted run leaves either the whole change or none of it, and `state` tells which. Both
@@ -214,27 +215,34 @@ wg_resuspend() { # after a change that let the role log in, when what was judged
       echo "WG HELD RE-SUSPENDED token=$WG_TOK: $1. $WG_ROLE could log in for moments: read which jobs started (RUNBOOK section 4d, reconciliation). $([ $rc = 0 ] && echo 'It has no session now' || echo "$W_SESS session(s) opened meanwhile can still write: run set $WG_HEAD again"). The next clear needs rows 10 to 15 again"; return 3; fi; fi
   echo "WG UNKNOWN $1, and the role could NOT be suspended again: run set $WG_HEAD (or set 118) NOW, then state; owner"; return 4
 }
-wg_after() { # WANT-ROLE LEDGER ID INV RUN: directly after the change: is what was judged still there? 0 yes; 1 no (W_*, S_* are read); 2 unreadable
-  local i; for i in 1 2 3 4 5 6; do wg_db > /dev/null && break; [ $i != 6 ] || return 2; sleep 1; done
-  wg_serving; [ "$W_ROLE/$W_LEDGER/$S_ID/$S_INV/$S_RUN" = "$1/$2/$3/$4/$5" ]
+wg_after() { # WANT-ROLE LEDGER ID INV HEAD KIND [ACTIVE-SINCE]: directly after the change: is what was judged still there? 0 yes; 1 no (W_*, S_*, WG_JWHY are read); 2 unreadable
+  local i; WG_JWHY=; for i in 1 2 3 4 5 6; do wg_db > /dev/null && break; [ $i != 6 ] || return 2; sleep 1; done
+  wg_serving; [ "$W_ROLE/$W_LEDGER/$S_ID/$S_INV/$S_RUN/$S_HEAD/$S_KIND" = "$1/$2/$3/$4/yes/$5/$6" ] || return 1
+  [ -z "${7:-}" ] || wg_journal "$7" || return 1   # an acceptance also needs a journal that is still clean (r10, R9-03)
 }
-wg_write() { # SQL-BODY MARKER WANT_LOGIN WANT_COMMENT LEDGER_DIGEST: one transaction: re-check everything under a lock on the ledger, then the change
+wg_journal() { # ACTIVE-SINCE: 0 = the journal of the service can be read and holds no entry at priority err or worse since then; 1 = not shown, WG_JWHY says why
+  local j; WG_JWHY=
+  j=$(wg_jc -n 1 2> /dev/null) && [ "$(grep -c '^{' <<< "$j")" = 1 ] && j=$(wg_jc -p err --since "$1" 2> /dev/null) || { WG_JWHY="the journal of the service cannot be read"; return 1; }   # the control read proves that an empty answer means "no entry"
+  [ -z "$j" ] || { WG_JWHY="$(grep -c '' <<< "$j") journal entries at priority err or worse since the start of the service"; return 1; }
+}
+wg_write() { # SQL-BODY MARKER WANT_LOGIN WANT_COMMENT LEDGER_DIGEST [UNTIL]: one transaction: re-check everything under a lock on the ledger, then the change. With UNTIL, only before that time by the server's own clock
   { cat << SQL
 SET TIME ZONE 'UTC'; SET statement_timeout = '15s'; SET lock_timeout = '5s';
 BEGIN;
 LOCK TABLE afldb_meta.schema_migrations IN SHARE MODE;
-SELECT set_config('wg.comment', :'want_comment', true), set_config('wg.attrs', :'want_attrs', true), set_config('wg.names', :'want_names', true), set_config('wg.login', :'want_login', true) \g /dev/null
+SELECT set_config('wg.comment', :'want_comment', true), set_config('wg.attrs', :'want_attrs', true), set_config('wg.names', :'want_names', true), set_config('wg.login', :'want_login', true), set_config('wg.until', :'until', true) \g /dev/null
 DO \$wg\$ BEGIN
   IF (SELECT system_identifier::text FROM pg_control_system()) <> '$WG_SYSID' OR current_database() <> '$WG_DB' OR (SELECT oid::text FROM pg_database WHERE datname = current_database()) <> '$WG_OID' THEN RAISE EXCEPTION 'wg: not the expected database'; END IF;
   IF $WG_NAMES <> current_setting('wg.names') THEN RAISE EXCEPTION 'wg: the ledger changed'; END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_roles r WHERE r.rolname = '$WG_ROLE' AND r.rolcanlogin::text = current_setting('wg.login') AND $WG_ATTRS = current_setting('wg.attrs')
     AND coalesce(shobj_description(r.oid, 'pg_authid'), '') = current_setting('wg.comment')) THEN RAISE EXCEPTION 'wg: the role changed since it was read'; END IF;
+  IF clock_timestamp() >= nullif(current_setting('wg.until'), '')::timestamptz THEN RAISE EXCEPTION 'wg: the decision has expired'; END IF;
 END \$wg\$;
 $1
 COMMIT;
 SELECT 'committed|ok';
 SQL
-  } | wg_psql -v "marker=$2" -v "want_login=$3" -v "want_comment=$4" -v "want_attrs=$W_ATTRS" -v "want_names=$5" 2>&1
+  } | wg_psql -v "marker=$2" -v "want_login=$3" -v "want_comment=$4" -v "want_attrs=$W_ATTRS" -v "want_names=$5" -v "until=${6:-}" 2>&1
 }
 wg_refused() { grep -qE '^ERROR: ' <<< "$1"; }   # the server itself said no (in the read SQL error form); without that, a commit may still be on its way (review F-007)
 wg_names() { case $1 in 118) echo "$WG_N118";; 119) echo "$WG_N119";; *) echo "${WG_NX:?}";; esac; }
@@ -319,7 +327,7 @@ wg_state() { # read-only
   [ -z "$W_BAD" ] || return 4
 }
 wg_host_accept() { # ACTIVE-SINCE BUILD_ID: what the host can see of rows 10, 12, 13 and 15 by itself, now; prints one line for each; 1 = at least one is not shown
-  local since=$1 bid=$2 bad=0 j l p r i e
+  local since=$1 bid=$2 bad=0 jb=0 j l p r i e
   l=; p=; r=$(cat "$WG_ROOT/events.log") && l=$(grep -n '"op":"status-pass"' <<< "$r" | tail -n 1 | cut -d: -f1) && [[ $l =~ ^[0-9]+$ ]] && p=$(tail -n "+$l" <<< "$r") || p=   # captured first: with pipefail a grep -q that ends early would turn a match into "nothing follows"
   if [ -z "$p" ]; then echo "  NOT SHOWN row 10: events.log cannot be read"; bad=1
   elif grep -qE '"op":"(adopt|promote|rollback|rollback-start)"' <<< "$p"; then echo "  NOT SHOWN row 10: events.log records an activation or a rollback after the last status pass"; bad=1
@@ -327,10 +335,7 @@ wg_host_accept() { # ACTIVE-SINCE BUILD_ID: what the host can see of rows 10, 12
     if [ "$(head -n 1 <<< "$p" | grep -cF "\"op\":\"status-pass\",\"id\":\"$S_ID\",\"invocationId\":\"$S_INV\"")" != 1 ]; then echo "  NOT SHOWN row 10: the last status pass is another release's or another start's"; bad=1
     elif [ -z "$e" ] || ! [[ $e > $W_SINCE ]]; then echo "  NOT SHOWN row 10: the last status pass (${e:-no time}) is not from after this suspension ($W_SINCE)"; bad=1
     else echo "  host: row 10: the last status pass is this release's in this start and from after this suspension, and no activation or rollback follows it"; fi; fi
-  j=$(wg_jc -n 1 2> /dev/null) && [ "$(grep -c '^{' <<< "$j")" = 1 ] && j=$(wg_jc -p err --since "$since" 2> /dev/null) || j=unreadable   # the control read proves that an empty answer means "no entry"
-  if [ "$j" = unreadable ]; then echo "  NOT SHOWN row 15: the journal of the service cannot be read"; bad=1
-  elif [ -n "$j" ]; then echo "  NOT SHOWN row 15: $(grep -c '' <<< "$j") journal entries at priority err or worse since the start of the service"; bad=1
-  else echo "  host: rows 12 and 15: no journal entry at priority err or worse since $since, no automatic restart"; fi
+  wg_journal "$since" || { echo "  NOT SHOWN row 15: $WG_JWHY"; bad=1; jb=1; }
   l=$(wg_sc EnvironmentFiles | sed -n '1s/ (ignore_errors=.*$//p'); p=0; [ ! -r "$l" ] || { p=$(sed -n 's/^PORT=//p' "$l" | tail -n 1 | tr -d '"\r'); p=${p:-3100}; }; [[ $p =~ ^[0-9]{2,5}$ ]] || p=0
   [ "$p" != 0 ] || { echo "  NOT SHOWN rows 12 and 13: the port of the service cannot be read from its environment file"; bad=1; }
   for i in 1 2 3 4; do r=$(wg_http "$p" /api/health) || r=; [ "${r##*$'\n'}" = 200 ] && grep -q '"status":"ok"' <<< "$r" && grep -q '"database":"ok"' <<< "$r" || { echo "  NOT SHOWN row 12: health request $i of 4 on the host did not answer 200 with status and database ok"; bad=1; break; }; done
@@ -338,10 +343,13 @@ wg_host_accept() { # ACTIVE-SINCE BUILD_ID: what the host can see of rows 10, 12
   r=$(wg_http "$p" "/_next/static/$bid/_buildManifest.js") || r=; j=$(wg_http "$p" "/_next/static/${WG_OLD#*-}/_buildManifest.js") || j=
   if [ "${r##*$'\n'}/${j##*$'\n'}" = 200/404 ]; then echo "  host: row 13: the service answers with build $bid, and not with the old build"
   else echo "  NOT SHOWN row 13: the build manifests answer ${r##*$'\n'} for $bid and ${j##*$'\n'} for the old build, not 200 and 404"; bad=1; fi
+  # The requests above can take a minute and a half, and they are themselves work for the service: the journal is read again after the last of them (r10, R9-03).
+  if [ $jb = 0 ]; then if wg_journal "$since"; then echo "  host: rows 12 and 15: no journal entry at priority err or worse since $since, read before and after these requests; no automatic restart"
+    else echo "  NOT SHOWN row 15: $WG_JWHY (seen only after the requests)"; bad=1; fi; fi
   return $bad
 }
 wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
-  local form=${1:-} tok=${2:-} id=${3:-} inv=${4:-} ev=${5:-} want kind out ts first now act set_s mark since rc=0
+  local form=${1:-} tok=${2:-} id=${3:-} inv=${4:-} ev=${5:-} want kind out ts first now act set_s mark since= rc=0
   [[ $form =~ ^(aborted|accepted)$ && $tok =~ ^[0-9a-f]{32}$ ]] || { echo "WG STOP usage: clear aborted <TOKEN> | clear accepted <TOKEN> <NEW_ID> <INV> <EVIDENCE>; this run changed nothing"; return 1; }
   wg_lock || return 1
   wg_busy "$([ "$form" = accepted ] && echo need || echo if-there)" || return 1
@@ -375,29 +383,30 @@ wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
   # The last look, directly before the change: everything that was judged above, read again. From here to the end a closed terminal does not stop this run.
   trap '' HUP INT TERM PIPE
   wg_hist "CLEARING token=$tok form=$form release=$S_ID invocation=$S_INV" || { echo "WG STOP $WG_DIR/history cannot be written; the guard stays"; return 1; }
-  local attrs=$W_ATTRS sid=$S_ID sinv=$S_INV
+  local attrs=$W_ATTRS sid=$S_ID sinv=$S_INV shead=$S_HEAD
   if [ "$form" = accepted ]; then out=$(wg_host_accept "$since" "${S_ID#"$WG_REL-"}") || { grep 'NOT SHOWN' <<< "$out"; echo "WG STOP the last look no longer shows an accepted release; the guard stays"; return 1; }; fi
   # The requests above can take a minute, so the release, its start, the role and the ledger are read after them: nothing but the write follows.
   wg_db > /dev/null || { echo "WG STOP the last look could not read the database; the guard stays"; return 1; }
   wg_serving
-  [ "$W_COMMENT" = "$mark" ] && [ "$W_LOGIN" = false ] && [ -z "$W_BAD" ] && [ "$(wg_v migrator)" = 0 ] && [ "$W_LEDGER/$S_ID/$S_INV/$S_RUN/$S_KIND" = "$want/$sid/$sinv/yes/$kind" ] \
-    || { echo "WG STOP the last look differs from the first (ledger $W_LEDGER, release $S_ID, start $S_INV, running $S_RUN): the guard stays"; return 1; }
+  [ "$W_COMMENT" = "$mark" ] && [ "$W_LOGIN" = false ] && [ -z "$W_BAD" ] && [ "$(wg_v migrator)" = 0 ] && [ "$W_LEDGER/$S_ID/$S_INV/$S_RUN/$S_KIND/$S_HEAD" = "$want/$sid/$sinv/yes/$kind/$shead" ] \
+    || { echo "WG STOP the last look differs from the first (ledger $W_LEDGER, release $S_ID, start $S_INV, running $S_RUN, migration head $S_HEAD): the guard stays"; return 1; }
+  [ "$form" = aborted ] || wg_journal "$since" || { echo "WG STOP the last look no longer shows an accepted release: $WG_JWHY; the guard stays"; return 1; }   # the last read before the write
   echo "  the last look agrees with the first"
   echo "WG CLEARING token=$tok: if this output ends before a WG RESULT, WG STOP, WG HELD or WG UNKNOWN line, run state"
   out=$(wg_write "ALTER ROLE $WG_ROLE LOGIN; COMMENT ON ROLE $WG_ROLE IS NULL;" - false "$mark" "$(wg_names "$want")") || true
   if ! grep -qx 'committed|ok' <<< "$out"; then printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'; fi
-  wg_after OPEN "$want" "$sid" "$sinv" yes || rc=$?
+  wg_after OPEN "$want" "$sid" "$sinv" "$shead" "$kind" "$since" || rc=$?   # since is empty for aborted
   [ $rc != 2 ] || { echo "WG UNKNOWN the change was sent and the state cannot be read: run state until it answers; if it says OPEN: set $want at once"; return 4; }
   [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { wg_refused "$out" && { echo "WG STOP the database refused the change (above): the guard is still set"; return 1; }
     echo "WG UNKNOWN the connection ended without an answer. The guard is still set now, but the change may still arrive: run state in half a minute"; return 4; }
   [ "$W_ROLE" = OPEN ] && [ "$W_ATTRS" = "$attrs" ] || { echo "WG UNKNOWN the role reads back as $W_ROLE, not as it was before the guard: owner; run state"; return 4; }
-  [ $rc = 0 ] || { wg_resuspend "the ledger or the running release changed while the role was being enabled (now ledger $W_LEDGER, $S_ID, start ${S_INV:-?}, running $S_RUN)"; return; }
+  [ $rc = 0 ] || { wg_resuspend "$([ -n "$WG_JWHY" ] && echo "the accepted release shows an error directly after the change: $WG_JWHY" || echo "the ledger or the running release changed while the role was being enabled (now ledger $W_LEDGER, $S_ID, migration head $S_HEAD, start ${S_INV:-?}, running $S_RUN)")"; return; }
   wg_hist "CLEARED token=$tok form=$form release=$sid invocation=$sinv" || echo "  RECORD $WG_DIR/history could not be written: state will say that this clear is unconfirmed"
   wg_facts
   echo "WG RESULT CLEARED ($form) ledger=$want release=$S_ID: $WG_ROLE can log in again, as before the guard. Next: r1-m119-migrate.sh writer open, then the reconciliation checklist (RUNBOOK section 4d)"
 }
 wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release adopts the predecessor's suspension: only the marker changes; the role is never enabled, not even inside the transaction
-  local tok=${1:-} dec=${4:-} mark old now out how
+  local tok=${1:-} dec=${4:-} mark old now out how sid= sinv= shead=
   [ -n "$WG_PRED" ] || { echo "WG STOP this packet names no predecessor, so it takes nothing over (RECOVERY-DR5.md, \"A later candidate\"); this run changed nothing"; return 1; }
   [[ $tok =~ ^[0-9a-f]{32}$ && $dec =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "WG STOP usage: takeover <TOKEN> <PREDECESSOR> <SUCCESSOR> <DECISION>; this run changed nothing"; return 1; }
   [ "${2:-}/${3:-}" = "$WG_PRED/$WG_REL" ] || { echo "WG STOP this packet is reviewed for $WG_PRED -> $WG_REL, not for ${2:-?} -> ${3:-?}; this run changed nothing"; return 1; }
@@ -413,6 +422,8 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
     [ "$(wg_v migrator)" = 0 ] || { echo "WG STOP afldb_owner has a session in the database (a migration may be running); nothing was changed"; return 1; }
     [ "$W_LEDGER" = 119 ] || { echo "WG STOP the ledger is not the 119 state the predecessor leaves (it reads $W_LEDGER); nothing was changed"; return 1; }
     [ "$S_KIND" = old ] || [ "$S_KIND" = pred ] && [ "$S_HEAD" != ? ] || { echo "WG STOP the release $S_ID is neither 7d92042f nor a build of the predecessor (${S_WHY:-already the successor}): nothing was changed"; return 1; }
+    [ "$S_RUN" = yes ] || { echo "WG STOP the service is not shown to run from $S_ID ($S_WHY): a takeover needs the release that really serves; there is none for an outage (RECOVERY-DR5.md, \"A later candidate\"); nothing was changed, and the role stays suspended"; return 1; }   # r10, R9-04
+    sid=$S_ID; sinv=$S_INV; shead=$S_HEAD
     old=$W_COMMENT; now=$(date -u +%FT%TZ); mark=${old/release=$WG_PRED /release=$WG_REL }; mark=${mark%% from=*}
     mark="$mark from=${W_FROM:+$W_FROM,}$WG_PRED taken=$now decision=$dec"; wg_res; [[ $mark =~ $WG_MRE ]] || { echo "WG STOP the marker is malformed; nothing was changed"; return 1; }
     wg_hist "TAKING token=$tok from=$WG_PRED to=$WG_REL decision=$dec" || { echo "WG STOP $WG_DIR/history cannot be written; nothing was changed"; return 1; }
@@ -422,12 +433,13 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
     wg_db > /dev/null || { echo "WG UNKNOWN the state cannot be read: run state. The role was suspended before and nothing here enables it"; return 4; }
     [ "$W_COMMENT" = "$mark" ] || { wg_refused "$out" && { echo "WG STOP the database refused the change (above): the suspension is the predecessor's, as before"; return 1; }
       echo "WG UNKNOWN the connection ended without an answer: run state in half a minute. The role is suspended either way"; return 4; }
-    how=DONE; wg_hist "TAKEN token=$tok by=$WG_REL"; wg_serving; wg_facts; fi
+    how=DONE; wg_hist "TAKEN token=$tok by=$WG_REL"; wg_serving; wg_facts
+    [ "$S_ID/$S_INV/$S_HEAD/$S_RUN" = "$sid/$sinv/$shead/yes" ] || { echo "WG HELD taken over and still suspended, but the running service changed meanwhile (now $S_ID, start ${S_INV:-?}, running $S_RUN); owner: state, before anything else"; return 3; }; fi
   [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ] || { echo "WG HELD taken over, but the suspension is not complete (above); owner"; return 3; }
   echo "WG RESULT TAKEOVER $how token=$tok from=$W_FROM to=$WG_REL since=$W_SINCE: still suspended. A clear needs this release serving, accepted after $W_SINCE, and the owner's own command"
 }
 wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED: it needs a file that only the owner writes, for exactly this suspension, and uses it up
-  local tok=${1:-} dec=${2:-} f re until now mark old out rc=0 sid sinv srun
+  local tok=${1:-} dec=${2:-} f re until now mark old out rc=0 sid sinv shead kind led end at
   [[ $tok =~ ^[0-9a-f]{32}$ && $dec =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "WG STOP usage: lift <TOKEN> <DECISION>; this run changed nothing"; return 1; }
   wg_lock && wg_busy make || return 1
   wg_db || { echo "WG STOP the guard stays as it is"; return 1; }
@@ -435,24 +447,27 @@ wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED
   [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ] && [ "$W_TOKEN" = "$tok" ] || { echo "WG STOP the role is $W_ROLE, or the token is another suspension's: nothing is lifted; the guard stays"; return 1; }
   [ "$W_LEDGER" = 119 ] || [ "$W_LEDGER" = "$WG_HEAD" ] || { echo "WG STOP the ledger is $W_LEDGER: at 118 the normal clear applies, any other state is not known; the guard stays"; return 1; }
   [ "$S_HEAD" != ? ] && [ "$(wg_v migrator)" = 0 ] || { echo "WG STOP the serving release is not a known one, or afldb_owner has a session; the guard stays"; return 1; }
+  [ "$S_RUN" = yes ] || { echo "WG STOP the service is not shown to run from $S_ID ($S_WHY): the decision names the release that serves, so none is shown to be the one it means. There is no lift for an outage (RECOVERY-DR5.md); the guard stays"; return 1; }   # r10, R9-05
   f=$WG_DIR/lift-$dec.txt
   afldb_root_file "$f" || { echo "WG STOP there is no decision file $f of root's own: without the owner's written decision nothing is lifted; the guard stays"; return 1; }
   re="^I LIFT release=$WG_REL token=$tok ledger=$W_LEDGER serving=$S_ID decision=$dec until=(20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)\$"
   [ "$(grep -c '' "$f")" = 1 ] && [[ $(cat "$f") =~ $re ]] || { echo "WG STOP $f does not name exactly this release, suspension, ledger, serving release and decision in its one line; the guard stays"; return 1; }
-  until=${BASH_REMATCH[1]}; now=$(date +%s); rc=$(date -d "$until" +%s 2> /dev/null) || rc=0
-  [ $((now - $(stat -c %Y "$f"))) -le 3600 ] && [ "$rc" -gt "$now" ] && [ $((rc - now)) -le 604800 ] || { echo "WG STOP the decision is older than an hour, or its end is not within the next 7 days; the guard stays"; return 1; }
-  rc=0; old=$W_COMMENT; sid=$S_ID; sinv=$S_INV; srun=$S_RUN
+  until=${BASH_REMATCH[1]}; end=$(date -d "$until" +%s 2> /dev/null) || end=0; at=$(stat -c %Y "$f") || at=0; now=$(date +%s)
+  [ "$at" -le "$now" ] || { echo "WG STOP the decision file is dated in the future ($(date -u -d "@$at" +%FT%TZ)): it is not a decision of the last hour; the guard stays"; return 1; }
+  [ $((now - at)) -le 3600 ] && [ "$end" -gt "$now" ] && [ $((end - now)) -le 604800 ] || { echo "WG STOP the decision is older than an hour, or its end is not within the next 7 days; the guard stays"; return 1; }
+  old=$W_COMMENT; sid=$S_ID; sinv=$S_INV; shead=$S_HEAD; kind=$S_KIND; led=$W_LEDGER
   trap '' HUP INT TERM PIPE
   wg_hist "LIFTING token=$tok decision=$dec until=$until" && mv -T -- "$f" "$f.used-$(date -u +%Y%m%dT%H%M%SZ)" || { echo "WG STOP the decision could not be recorded and used up; the guard stays"; return 1; }
   mark="afldb.writer_guard_exception.v1 release=$WG_REL decision=$dec at=$(date -u +%FT%TZ) until=$until token=$tok"
   echo "WG LIFTING token=$tok decision=$dec: if this output ends before a last line, run state"
-  out=$(wg_write "ALTER ROLE $WG_ROLE LOGIN; COMMENT ON ROLE $WG_ROLE IS :'marker';" "$mark" false "$old" "$(wg_v names)") || true
+  out=$(wg_write "ALTER ROLE $WG_ROLE LOGIN; COMMENT ON ROLE $WG_ROLE IS :'marker';" "$mark" false "$old" "$(wg_v names)" "$until") || true   # the transaction itself refuses an expired decision
   grep -qx 'committed|ok' <<< "$out" || printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'
-  wg_after EXCEPTION "$W_LEDGER" "$sid" "$sinv" "$srun" || rc=$?
+  wg_after EXCEPTION "$led" "$sid" "$sinv" "$shead" "$kind" || rc=$?
   [ $rc != 2 ] || { echo "WG UNKNOWN the change was sent and the state cannot be read: run state"; return 4; }
   [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { echo "WG STOP the role is still suspended (the database refused, or the answer was lost: run state in half a minute). The decision file is used up"; return 1; }
   [ "$W_ROLE" = EXCEPTION ] || { echo "WG UNKNOWN the role reads back as $W_ROLE: owner; run state"; return 4; }
   [ $rc = 0 ] || { wg_resuspend "the ledger or the running release changed while the guard was being lifted"; return; }
+  [ "$(date +%s)" -lt "$end" ] || { wg_resuspend "the decision expired while the guard was being lifted"; return; }
   wg_hist "LIFTED token=$tok decision=$dec until=$until"; wg_facts
   echo "WG RESULT LIFTED decision=$dec until=$until: $WG_ROLE can log in and NOTHING stops a GAP-029 stage; D-R5 still forbids every one. Suspend again with set $W_LEDGER by $until, and before any rollback, promotion or new sitting; nothing does it by itself"
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r10 FORM (31 Dec 2026; answers to review part 3; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e8ca2ffb. Changes: pause-close takes only od16-state's complete line (ran= is needed), every time in it must exist, and no run may lie in the future (R9-08).
 # C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: a failed update no longer closes the pause (R8-01): pause-close needs a future run, pause-close-failed a second failure and a decision; decide-by gives the last moment of a decision (R8-05).
 # C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: modes pause-open, pause-close and pause-check keep a record of the paused droplet-agent timer on the workstation; preserve refuses while it is open (A09).
 # r1-next-morning.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row N: the next-morning
@@ -91,14 +92,20 @@ pause-close|pause-close-failed)
   # outstanding until a later run ended well, or a later run failed too and the owner closes it by an own decision with that line. Everything stays in one file until one rename.
   DEC=; if [ "$MODE" = pause-close-failed ]; then DEC=${2:-}; [[ $DEC =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "STOP usage: pause-close-failed <DECISION> '<the OD16 line>'"; exit 2; }; shift; fi
   L=${2:-}; [ -f "$PO" ] && [ ! -L "$PO" ] || { echo "STOP there is no outstanding pause ($PO)"; exit 1; }
-  NOWL=$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 date '+%F %T'); ts='[A-Z][a-z]{2} (20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) AE[DS]T'
+  NOWL=$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 date '+%F %T'); ts='([A-Z][a-z]{2} 20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) AE[DS]T'
   no() { echo "PAUSE STOP $1: '${L:0:160}'. The pause stays outstanding: RUNBOOK section 4c steps 5 and 6"; exit 1; }
   F0=$(sed -n 's/^failed ran=\([0-9: -]*\) next=.*/\1/p' "$PO" | head -n 1); N0=$(sed -n 's/^failed ran=[0-9: -]* next=\([0-9: -]*\) seen=.*/\1/p' "$PO" | head -n 1)
-  re1="^OD16 RUNNING next=$ts( ran=(never|$ts))?\$"; re2="^OD16 FAILED next=$ts ran=$ts\$"
-  if [[ $L =~ $re1 ]]; then RAN=${BASH_REMATCH[4]}; [[ ${BASH_REMATCH[1]} > $NOWL ]] || no "the next run is not in the future"
+  # C8 r10 (review R9-08): only od16-state's complete line counts, with ran= in it, and every time in it must exist in the calendar of that zone
+  real() { [ "$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 LC_ALL=C date -d "${1:4}" '+%a %F %T' 2> /dev/null)" = "$1" ]; }   # 'Thu 2026-12-31 07:00:00', weekday included
+  re1="^OD16 RUNNING next=$ts ran=(never|$ts)\$"; re2="^OD16 FAILED next=$ts ran=$ts\$"
+  if [[ $L =~ $re1 ]]; then NX=${BASH_REMATCH[1]}; RAN=${BASH_REMATCH[2]}
+    real "$NX" && { [ "$RAN" = never ] || real "${RAN:0:23}"; } || no "a time in it does not exist"; NX=${NX:4}; [ "$RAN" = never ] || RAN=${RAN:4:19}
+    [[ $NX > $NOWL ]] || no "the next run is not in the future"
+    [[ $RAN = never || ! $RAN > $NOWL ]] || no "the last run lies in the future"
     [ -z "$F0" ] || [[ $RAN == 20* && $RAN > $F0 ]] || no "an update failed at $F0 and no later run is shown (ran=)"
     [ -z "$DEC" ] || no "the timer runs and its last update did not fail: use pause-close"; W=running
   elif [[ $L =~ $re2 ]]; then NX=${BASH_REMATCH[1]}; RAN=${BASH_REMATCH[2]}
+    real "$NX" && real "$RAN" || no "a time in it does not exist"; NX=${NX:4}; RAN=${RAN:4}
     [[ $NX > $NOWL ]] || no "the next run is not in the future"
     [[ ! $RAN > $NOWL ]] || no "the failed run lies in the future"
     if [ -z "$F0" ]; then

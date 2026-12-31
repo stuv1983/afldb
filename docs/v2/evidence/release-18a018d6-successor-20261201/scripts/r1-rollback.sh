@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r10 FORM (31 Dec 2026; answers to review part 3; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e8ca2ffb. Changes: the emergency form is settled before anything is read, refuses whenever PostgreSQL answers, keeps release.mjs's own output (it tells the operator to restart) in a private file, and ends every outcome with the prohibition (R9-01, R9-02).
 # C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: links needs the writer guard and the serving lock (R8-02, R8-03); an explicit emergency form; verify reads the guard too.
 # C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
 # Changes: the D-R5 line names the writer guard; nothing else.
@@ -13,7 +14,7 @@
 # CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal, R1_TOOLS_REV and the FROM prefix; the bound-tools pins as in r1-p5-accept.sh; links prints the link state and the restart instruction whenever release.mjs rollback exits 0, then checks the rollback ledger line (exit 3 on a mismatch) and prints the D-R5 rule; the false no-dependency-change statements are corrected.
 # Release 3439bb3f, application rollback to Sunday's accepted release (never touches data, the checkout or .env). PRODUCTION, as arm.
 # C8 r9: links moves nothing unless the writer guard is shown to be in force (read as afldb_backup), and never beside a promotion or a clear. links emergency <DECISION> is
-# only for a database that cannot be read; it says NOT GUARDED. verify reads the guard again: exit 5 = the release is right, the writers are not stopped.
+# only for a database server that does not answer; it says NOT GUARDED, and never prints a restart instruction, its own or release.mjs's. verify reads the guard again: exit 5 = the release is right, the writers are not stopped.
 # Two modes, the owner's restart between them:
 #   links   release.mjs rollback --attended --to 7d92042fd110-XWruOm_9nLCSMY8nGPqYU --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql
 #           (renames current back to the retained 7d92042f release, previous becomes the 3439bb3f release; rebuilds nothing). Then
@@ -262,15 +263,20 @@ rb_still() { # nothing of AFLDB runs, and no restart of the host or of systemd w
 }
 rb_guard() { # ENVFILE LINKS-NOW [emergency DECISION]: C8 r9 (review R8-02): writers are stopped BEFORE the older release can start. 0 = in force; 5 = explicitly not guarded
   local o
+  if [ "${3:-}" = emergency ]; then rb_emergency "$4"; return; fi   # C8 r10 (R9-02): never "guarded": an intact guard is only readable when the database answers, and then the ordinary form applies
   if o=$(m119_guard "$1" before-rollback); then echo "$o"; return 0; fi
   printf '%s\n' "$o"
-  if [ -z "${3:-}" ]; then
-    echo "STOP ROLLBACK NOT STARTED: the writer guard is not shown to be in force. This run moved nothing; current -> $2, and nothing may be restarted now. Owner, in the root session: set 119 until WG RESULT SET (it works while the site is down), then repeat links (RUNBOOK row Rg)"; return 1; fi
-  if [ "$3" != emergency ] || ! [[ ${4:-} =~ ^[A-Za-z0-9-]{4,64}$ ]]; then echo "STOP usage: links [emergency <DECISION>]; nothing was moved"; return 1; fi
-  if ! grep -q 'the writer guard could not be read' <<< "$o" || ! rb_dbdown; then
-    echo "STOP the database server answers (or that cannot be told), so the guard can be set as root: the emergency form is only for a database that cannot be reached; nothing was moved"; return 1; fi
+  echo "STOP ROLLBACK NOT STARTED: the writer guard is not shown to be in force. This run moved nothing; current -> $2, and nothing may be restarted now. Owner, in the root session: set 119 until WG RESULT SET (it works while the site is down), then repeat links (RUNBOOK row Rg)"; return 1
+}
+rb_form() { # what follows `links`: nothing, or emergency and a decision id. Settled before anything is read, locked or moved
+  [ $# != 0 ] || return 0
+  [ $# = 2 ] && [ "$1" = emergency ] && [[ $2 =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "STOP usage: links [emergency <DECISION>]; nothing was read or moved"; return 1; }
+}
+rb_answers() { echo "STOP the database server answers (or that cannot be told): the emergency form is only for a database that cannot be reached, whatever the guard says. Owner: the ordinary way, RUNBOOK row Rg (state, or set 119), then links without 'emergency'; nothing was moved"; }
+rb_emergency() { # DECISION: 5 = the server does not answer and nothing of AFLDB can run; 1 = refused
+  rb_dbdown || { rb_answers; return 1; }
   rb_still || return 1
-  echo "ROLLBACK EMERGENCY NOT GUARDED decision=$4 at=$(date -u +%FT%TZ): the database server does not answer, so NOBODY has shown that writers are stopped. This is the owner's own exception, not a guarded rollback. As soon as the database answers: set 119, before any job, edit or stage"
+  echo "ROLLBACK EMERGENCY NOT GUARDED decision=$1 at=$(date -u +%FT%TZ): the database server does not answer, so NOBODY has shown that writers are stopped. This is the owner's own exception, not a guarded rollback. As soon as the database answers: set 119, before any job, edit or stage"
   return 5
 }
 main() {
@@ -285,36 +291,51 @@ MODE=${1:?mode}
 case $MODE in
   links)
     echo "== R1 rollback links $(date -u +%FT%TZ)"
+    rb_form "${@:2}" || exit 1
     r1_serving_lock "$ROOT" "$(id -u)" make 30 || exit 1
-    rb_guard "$CHK/.env" "$(readlink "$ROOT/current" || echo unreadable)" "${2:-}" "${3:-}" && RBG=0 || RBG=$?
+    EDEC=${3:-}; rb_guard "$CHK/.env" "$(readlink "$ROOT/current" || echo unreadable)" "${2:-}" "$EDEC" && RBG=0 || RBG=$?
     [ $RBG = 0 ] || [ $RBG = 5 ] || exit 1
     FROM=$(readlink "$ROOT/current"); echo "current before: $FROM"
     # C8 r6 (review A01): the restart is owed as soon as `current` names OLD, whatever release.mjs, `previous` or events.log did afterwards. So the
     # link itself is read after the attempt, whatever the exit code, and the instruction is printed before anything else that can still fail.
-    rb_owed() { [ "${RBG:-0}" != 5 ] || { echo "ROLLBACK RESULT LINKS MOVED, NOT GUARDED $(date -u +%FT%TZ): OWNER: do NOT restart, and enable no unit (RUNBOOK section 4a). Restart only after set 119 printed WG RESULT SET: then run links again, without 'emergency', and follow its line"; return 0; }
+    # C8 r10 (review R9-01): in the emergency form nothing that release.mjs prints may reach the operator unread: after a switch it says "restart NOW". Its whole output goes
+    # to a private file; only known lines without such an instruction are shown; and the prohibition is the last line of every outcome, also of an unexpected one.
+    rb_end() { [ "${RBG:-0}" != 5 ] || echo "ROLLBACK EMERGENCY END current -> $(readlink "$ROOT/current" 2> /dev/null || echo unreadable): AFLDB STAYS STOPPED. Do NOT restart or start it, and enable no unit, whatever any line or file says. Next is RUNBOOK section 4a: the database, then set 119, then links without 'emergency'"; }
+    rb_show() { # TEXT: release.mjs's own output
+      [ "${RBG:-0}" = 5 ] || { printf '%s\n' "$1"; return 0; }
+      local k; { echo "# EVIDENCE ONLY. Output of release.mjs in an EMERGENCY rollback, decision ${EDEC:-?}. Any restart instruction below does NOT apply: AFLDB stays stopped (RUNBOOK section 4a)"; printf '%s\n' "$1"; } >> "$EVF" || echo "RECORD $EVF could not be written completely"
+      k=$(grep -E '^release: (ledger: |ROLLED BACK to |REFUSED: |ERROR: |REFUSE |  REFUSE |WARNING )' <<< "$1" | grep -viE 'restart|systemctl|start ' || true)
+      [ -z "$k" ] || printf '%s\n' "$k"
+      echo "RECORD release.mjs printed $(grep -c '' <<< "$1") line(s); $(grep -c . <<< "$k" || true) shown, the rest is withheld because it can hold instructions of an ordinary rollback: $EVF sha256=$(sha256sum < "$EVF" | cut -c1-64)"; }
+    [ "${RBG:-0}" != 5 ] || trap rb_end EXIT
+    rb_owed() { [ "${RBG:-0}" != 5 ] || { echo "ROLLBACK RESULT LINKS MOVED, NOT GUARDED $(date -u +%FT%TZ): OWNER: do NOT restart, and enable no unit (RUNBOOK section 4a)"; return 0; }
       echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"; }
     DR5="D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision. The writer guard enforces it, if it is in force (above): the owner runs r1-writer-guard.sh state (root); if it does not print WG STATE SUSPENDED, set 119 (RUNBOOK row R)."
     if [ "$FROM" = "releases/$OLD" ]; then   # an earlier run got this far and its output may have been lost
-      if serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" 2> /dev/null; then
+      if [ "${RBG:-0}" != 5 ] && serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" 2> /dev/null; then
         echo "ROLLBACK RESULT ALREADY RESTARTED: current names $OLD and the running service runs from it: NO restart is owed; go on with verify"
       else echo "current already names $OLD (an earlier run moved it); the running service was not shown to run from it:"; rb_owed; fi
       echo "RECORD previous -> $(readlink "$ROOT/previous" || echo unreadable); this run moved nothing and checked no ledger"
-      echo "$DR5"; exit 4
+      echo "$DR5"; [ "${RBG:-0}" != 5 ] || exit 6; exit 4
     fi
     [[ $FROM =~ ^releases/3439bb3f3c5e-[A-Za-z0-9_-]{1,64}$ ]] || { echo "STOP current is not an 3439bb3f release: nothing to roll back (record the state; owner)"; exit 1; }
     [ -d "$ROOT/releases/$OLD" ] || { echo "STOP the retained rollback target releases/$OLD is missing (owner)"; exit 1; }
-    r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"' EXIT   # D4 amended: CAND's verified tools, never the working tree
-    "$N" "$TB/deploy/release.mjs" verify "$OLD"
+    r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"; rb_end' EXIT   # D4 amended: CAND's verified tools, never the working tree
+    if [ "${RBG:-0}" = 5 ]; then EVF=$(umask 077; mktemp "${HOME:?}/r1-rollback-emergency-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX") || { echo "STOP the private file for release.mjs's output cannot be made; nothing was moved"; exit 1; }
+      VOUT=$("$N" "$TB/deploy/release.mjs" verify "$OLD" 2>&1) && VRC=0 || VRC=$?; rb_show "$VOUT"; [ $VRC = 0 ] || { echo "STOP release.mjs verify exited $VRC: the retained release $OLD is not shown to be whole; nothing was moved"; exit 1; }
+      rb_dbdown || { rb_answers; exit 1; }   # directly before the move: the server may have come back meanwhile
+      rb_still || exit 1
+    else "$N" "$TB/deploy/release.mjs" verify "$OLD"; fi
     ROUT=$("$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER" --accept-schema-ahead "$LEDGER" 2>&1) && RRC=0 || RRC=$?
     CUR=$(readlink "$ROOT/current") || CUR=unreadable; PREV=$(readlink "$ROOT/previous") || PREV=unreadable
     if [ "$CUR" != "releases/$OLD" ]; then
-      printf '%s\n' "$ROUT"
+      rb_show "$ROUT"
       if [ "$CUR" = "$FROM" ]; then echo "STOP release.mjs rollback exited $RRC and current still names ${FROM#releases/}: nothing is rolled back and NO restart is owed; owner"
       else echo "STOP release.mjs rollback exited $RRC and current is '$CUR', neither the old nor the new release: do NOT restart (the service could not start); owner at once"; fi
       echo "links now: current -> $CUR, previous -> $PREV"; exit 1
     fi
     rb_owed
-    printf '%s\n' "$ROUT"
+    rb_show "$ROUT"
     INC=   # what did not complete after the switch; none of it takes the restart back
     [ "$RRC" = 0 ] || INC="$INC release.mjs exited $RRC after it had moved current;"
     if [ "$PREV" = "$FROM" ]; then echo "PASS current -> $OLD, previous -> ${FROM#releases/}"
