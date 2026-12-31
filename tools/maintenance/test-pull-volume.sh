@@ -28,6 +28,11 @@ guest() { # runs in the machine as root, from a systemd unit
     [ "$a" = "$b" ] || { echo "the old pull wrote below the volume"; return 1; }
     mountpoint -q $D || [ $r1 != 0 ] || { echo "the old pull ended well without the volume"; return 1; }; }
   again() { r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; $V activate $D $I; }
+  marks() { # every marker in the directory below the mount has its dump, with the right bytes; prints how many
+    local m x c=0; for m in /t/below/pull-prod/.verified-*; do [ -e "$m" ] || continue; x=${m##*/.verified-}; (cd /t/below/pull-prod && sha256sum -c --quiet "$x.sha256") || { echo "marker without its dump: $x"; return 1; }; c=$((c + 1)); done; echo "$c marker(s), each with its dump"; }
+  back() { # the same command after a completed rollback: exit 0, the already-completed result, and nothing below changed
+    local a b; a=$(low; stat -c '%u:%g %a' $D; ls /mnt/ssd); $V rollback $D $I > /tmp/back 2>&1 || { cat /tmp/back; return 1; }; b=$(low; stat -c '%u:%g %a' $D; ls /mnt/ssd)
+    grep -q '^ROLLED BACK already' /tmp/back && [ "$a" = "$b" ] && clean || { cat /tmp/back; echo "not the completed result, or something changed"; return 1; }; }
   arrive() { f=afldb_prod-$((20270000 + 100 + $1 % 28 + 1))-0225$(printf %02d $1).dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "cd $D && { printf PGDMP; head -c 300000 /dev/urandom; } > $f && sha256sum $f > $f.sha256 && : > .verified-$f"; }
   whole() { ! mountpoint -q $D && [ ! -e /etc/systemd/system/$(systemd-escape -p --suffix=mount $D) ] && [ ! -e $D.transition ] && [ ! -e $D.volume ] && [ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ] && [ -e $D/.verified-$1 ] && (cd $D && sha256sum -c --quiet $1.sha256) && clean; }
   free() { echo $(( $(stat -f -c '%S*%a' /mnt/ssd) / 1024 )); }; blocks() { stat -c %b $I; }
@@ -83,20 +88,33 @@ guest() { # runs in the machine as root, from a systemd unit
     no "A18: a dump below with other bytes stops the rollback" 'nothing was copied' $V rollback $D $I; ok "and no marker was put beside it" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/.verified-afldb_prod-20261204-022500.dump ]; echo $?)"; no "the pull stays blocked" 'is not finished\|Permission denied' pull; ok "nothing stays mounted after a stop" "$(clean > /dev/null; echo $?)"; rm $D/$X
     dd if=/dev/zero of=/mnt/ssd/others bs=1M > /dev/null 2>&1; no "the disk below is too full for the copies: the rollback stops" 'no marker was copied\|cannot be made' $V rollback $D $I; ok "with no marker and no half file" "$([ ! -e $D/.verified-$X ] && [ ! -e $D/$X ]; echo $?)"; no "and the pull stays blocked" 'is not finished\|Permission denied' pull; rm /mnt/ssd/others; sync
     t "rollback" $V rollback $D $I; mountpoint -q $D; ok "unmounted" "$([ $? != 0 ]; echo $?)"; t "the first copies" good; t "the copies that arrived later came along" bash -c "cd $D && sha256sum -c /t/all && ls afldb_prod-20261205-022500.dump"
+    # R9-06: the last line may never have arrived: the same command, repeated, proves the completed state; and it does not call another state complete
+    mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; R=$(ls -d $D.volume.rolled-back.* | tail -1); X=afldb_prod-20261205-022500.dump
+    t "R9-06: repeated after its last rename: the completed result" back; t "and once more" back
+    chmod 755 $D; no "another mode of the directory is not complete" 'as recorded' $V rollback $D $I; chmod 700 $D
+    mv $D/$X /t/; no "a missing copy is not complete" 'does not hold everything' $V rollback $D $I; mv /t/$X $D/; cp -p $D/$X /t/keep; printf x | dd of=$D/$X bs=1 seek=100 conv=notrunc 2> /dev/null; no "a copy with other bytes is not complete" 'differs from the one' $V rollback $D $I; mv /t/keep $D/$X
+    : > $D.transition; no "a marked transition is not complete" 'does not leave that' $V rollback $D $I; rm $D.transition
+    mv $I $I.real; truncate -s 200M $I; mkfs.ext4 -q -F $I; no "another filesystem in the image's place is not complete" 'does not hold the filesystem' $V rollback $D $I; mv $I.real $I
+    mv $R /t/; no "without the archived record nothing is called complete" 'no completed rollback' $V rollback $D $I; mv /t/${R##*/} $R; mount -t tmpfs none $D; no "a mounted directory is not complete" 'is a mount' $V rollback $D $I; umount $D
+    no "a comparison that fails is not completion" 'comparison itself failed' env PATH=/t/bad:$PATH $V rollback $D $I; t "after all of these: the completed result again" back
+    n=0 bad=0; while :; do n=$((n + 1)); [ $n -lt 20 ] || { bad=1; break; }; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || break; [ $r = 137 ] || { bad=1; echo "INFO check cut $n ended with $r"; }; back || bad=1; done > /tmp/loop
+    sed 's/^/     /' /tmp/loop; ok "the check itself killed before any of its $n outside calls: repeated, the same result" "$([ $bad = 0 ] && [ $n -gt 4 ]; echo $?)"
+    t "R9-07: the marker check passes on whole copies" marks; : > $D/.verified-afldb_prod-20250101-022500.dump; no "and finds a marker without its dump (control)" 'marker without its dump' marks; rm $D/.verified-afldb_prod-20250101-022500.dump; umount /t/below
     # A14: cut the rollback before each of its outside calls in turn (SIGKILL), from an active volume that holds a copy the directory below lacks
     mount --bind /mnt/ssd /t/below; mount --make-private /t/below; n=0 bad=0
     mkdir $D.mount; mount -t tmpfs none $D.mount; again > /tmp/out 2>&1; no "something else mounted at the script's own place is not touched" 'something else mounted' $V activate $D $I; ok "and stays" "$(mountpoint -q $D.mount; echo $?)"; umount $D.mount; rmdir $D.mount; t "activated again" $V activate $D $I
     mkdir /tmp/tmp.foreign; mount -t tmpfs none /tmp/tmp.foreign; t "rollback beside an unrelated temporary mount" $V rollback $D $I; ok "which it left alone" "$(mountpoint -q /tmp/tmp.foreign; echo $?)"; umount /tmp/tmp.foreign; rmdir /tmp/tmp.foreign
     while :; do n=$((n + 1)); [ $n -lt 80 ] || { bad=1; break; }
       again > /tmp/out 2>&1 || { bad=1; echo "INFO cut $n: activate: $(tail -1 /tmp/out)"; break; }
-      arrive $n; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || { echo "INFO the rollback makes $((n - 1)) outside calls; each was the last one once"; whole $f || bad=1; break; }
+      arrive $n; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || { echo "INFO the rollback makes $((n - 1)) outside calls; each was the last one once"; whole $f || bad=1; back || bad=1; break; }
       [ $r = 137 ] || { bad=1; echo "INFO cut $n ended with $r"; }
       if ! mountpoint -q $D; then down || { bad=1; echo "INFO cut $n: uncovered while a start could still cover it"; }; [ -e $D.transition ] || [ -e $D/.verified-$f ] || { bad=1; echo "INFO cut $n: uncovered, incomplete, not marked"; }; fi
       if [ -e /t/below/pull-prod/.verified-$f ] && ! (cd /t/below/pull-prod && sha256sum -c --quiet $f.sha256); then bad=1; echo "INFO cut $n: a marker without its dump"; fi
       echo "INFO cut $n: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) left=$(losetup -a | wc -l)-loop,$(findmnt -rno TARGET | grep -c '\.mount$')-mount"
       if [ -e $D.transition ] && [ "$(stat -c %u /t/below/pull-prod)" = 0 ]; then held || { bad=1; echo "INFO cut $n: not held"; }; fi
-      [ ! -e $D.volume ] || $V rollback $D $I > /tmp/out 2>&1 || { bad=1; echo "INFO cut $n: not resumed: $(tail -1 /tmp/out)"; break; }
-      whole $f || { bad=1; echo "INFO cut $n: incomplete after the repeat"; }
+      [ -e $D.volume ] || echo "INFO cut $n: the last rename was made"   # the documented command is repeated all the same
+      $V rollback $D $I > /tmp/out 2>&1 && grep -q '^ROLLED BACK' /tmp/out || { bad=1; echo "INFO cut $n: not resumed: $(tail -1 /tmp/out)"; break; }
+      back || { bad=1; echo "INFO cut $n: not repeatable"; }; whole $f || { bad=1; echo "INFO cut $n: incomplete after the repeat"; }
     done > /tmp/loop; sed 's/^/     /' /tmp/loop; ok "A14: killed before any of its $n outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left" "$([ $bad = 0 ] && [ $n -gt 18 ]; echo $?)"
     n=0 bad=0   # the same for activate: the way out is rollback
     while :; do n=$((n + 1)); [ $n -lt 40 ] || { bad=1; break; }; r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V activate $D $I > /tmp/cut 2>&1; r=$?
@@ -104,13 +122,17 @@ guest() { # runs in the machine as root, from a systemd unit
       whole $f || { bad=1; echo "INFO activate cut $n: incomplete"; }; [ $r != 0 ] || break
     done > /tmp/loop; sed 's/^/     /' /tmp/loop; ok "activate killed before any of its $n outside calls: rollback gives the directory back whole" "$([ $bad = 0 ] && [ $n -gt 8 ]; echo $?)"; umount /t/below; mkdir -p /srv/gone/d; mv /mnt/ssd/pull-prod/afldb_prod-202[78]* /mnt/ssd/pull-prod/.verified-afldb_prod-202[78]* /srv/gone/d/
     t "the file is kept" test -f $I; ok "no unit is left" "$(ls /etc/systemd/system | grep -c pull)"; dump 20261206-022500 100000; t "the previous script works again" oldpull; t "and takes the new dump" test -s $D/afldb_prod-20261206-022500.dump
+    mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; X=afldb_prod-20261201-022500.dump; no "a copy is gone, no later pull has verified one: not complete" 'does not hold everything' bash -c "mv $D/.verified-$X /t/; mv $D/$X $D/$X.sha256 /t/; find $D -name '.verified-*' -exec touch -d 2026-01-01 {} +; $V rollback $D $I"
+    touch $D/.verified-afldb_prod-20261206-022500.dump; t "a later pull's retention took an old copy whole: still the completed result" bash -c "$V rollback $D $I | tee /dev/stderr | grep -q '^ROLLED BACK already'"
+    mv /t/.verified-$X $D/; no "a marker without its dump is never explained by retention" 'removed whole' $V rollback $D $I; mv /t/$X /t/$X.sha256 $D/; t "with every copy: the completed result" back; umount /t/below
     rm $I; mv $D.volume.rolled-back.* /srv/gone/d/; t "a new volume of the directory as it is now, for the power cuts" $V create $D $I 200; mv $D.volume $D.volume.rolled-back.0; sync; echo ENDSTART; systemctl poweroff;;
   *) n=$(($(cat /t/pn 2> /dev/null || echo 0) + 1)); W=$(cat /t/pw 2> /dev/null || echo rollback); mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; U=$(systemd-escape -p --suffix=mount $D)   # the power went off before outside call n - 1 of W
     p="power cut $((n - 1)) in $W"
-    if [ $n -gt 1 ]; then f=$(cat /t/f); echo "INFO $p: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) unit=$([ -e /etc/systemd/system/$U ] && echo yes || echo no)"
+    if [ $n -gt 1 ]; then f=$(cat /t/f); echo "INFO $p: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) unit=$([ -e /etc/systemd/system/$U ] && echo yes || echo no) record=$([ -e $D.volume ] && echo active || echo archived)"
+      t "$p: before anything is repeated, every marker below has its dump" marks; echo "INFO $p: $(tail -1 /tmp/out)"   # first of all: the repeat would repair what this looks for
       [ $W = activate ] || ok "$p: a directory that is not covered will not be covered later" "$(mountpoint -q $D || [ ! -e /etc/systemd/system/multi-user.target.wants/$U ]; echo $?)"
       if [ -e $D.transition ] && [ "$(stat -c %u /t/below/pull-prod)" = 0 ]; then t "$p: after the start neither pull puts anything below" held; fi
-      [ ! -e $D.volume ] || t "$p: rollback finishes it" $V rollback $D $I
+      t "$p: the same command finishes it, or proves that it was complete" $V rollback $D $I; t "$p: and once more, as after a lost last line" back
       t "$p: complete, nothing left mounted" whole $f; fi
     if [ $W = rollback ]; then t "activated for power cut $n" again; arrive $n; echo $f > /t/f; else r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; fi
     echo $n > /t/pn; sync; echo 0 > /run/cutn; echo ENDSTART; sleep 1

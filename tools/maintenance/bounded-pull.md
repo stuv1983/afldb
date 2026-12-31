@@ -58,7 +58,10 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   It keeps the file and deletes no copy. A dump below with the same name and other bytes stops it
   before anything is copied. **After ROLLED BACK** restore the old script and start the schedule again.
 - **Interrupted way back** (kill, lost connection, power cut, full disk): repeat the same command, as
-  often as needed, until it ends with ROLLED BACK. It finds and unmounts what it had mounted itself at
+  often as needed, until it ends with ROLLED BACK. **Also when only its last line was lost:** after a completed way back
+  the same command proves the result again (the image, its archived record, no mount, no unit, the directory's owner and mode, every copy)
+  and prints `ROLLED BACK already, at <time>`. It changes nothing then, and can be run any number of times. If one of these does not
+  hold it says which, and calls nothing complete. Copies that a later pull removed by its retention are named in a `NOTE`. It finds and unmounts what it had mounted itself at
   `$D.mount`, and stops at anything else there. Nobody unmounts or removes anything by hand, in `/tmp`
   or elsewhere. Until every copy is proved:
   - `$D.transition` keeps the new script and `activate` out. **The old script does not know that file.**
@@ -68,7 +71,7 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   - A pull that is refused ends with an error, so its alarm is expected during this time.
 - **Names beside `$D`:** `.lock` (held by every command here and by the new pull),
   `.volume` (the image, the identity of its filesystem, the owner and mode of the directory; the new pull refuses any other
-  filesystem), `.transition` and, for moments, `.mount`. Leave them where they are.
+  filesystem), `.volume.rolled-back.<UTC>` (the same record after a completed way back), `.transition` and, for moments, `.mount`. Leave them where they are.
 - **Owners of the paths:** root works on these paths by name, so every directory above `$D` and `$I`
   must belong to root and be writable by nobody else. Where the disk belongs to an ordinary
   account, the script stops and names it. The owner then moves the files or accepts that account

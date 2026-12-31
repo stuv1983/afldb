@@ -5,7 +5,8 @@
 #   sudo pull-volume.sh create   <dir> <image> <MiB>   build <image>, copy <dir> into it and compare. The running pull is not changed.
 #   sudo pull-volume.sh activate <dir> <image>         mount it over <dir>, now and at every start (a systemd mount unit)
 #        pull-volume.sh check    <dir> <image> <MiB>   read-only: mounted, the recorded filesystem, right size, fully allocated, right owner
-#   sudo pull-volume.sh rollback <dir> <image>         unmount, copy what arrived since back into <dir>; the image is kept. Repeat it after any interruption
+#   sudo pull-volume.sh rollback <dir> <image>         unmount, copy what arrived since back into <dir>; the image is kept. Repeat it after any interruption;
+#                                                      after a completed one it proves the result again and changes nothing
 #
 # Why a file and not a quota: the disks of the pull machine were made without quota support. ext4 needs it switched on while unmounted, XFS needs a
 # new mount, and both would stop everything else on that disk. The file changes no existing filesystem, mount or partition.
@@ -21,6 +22,7 @@
 #   <dir>.lock         every command that changes something holds it from start to end; the pull holds it too (offhost-pull.sh)
 #   <dir>.volume       which image belongs to <dir>, and the identity of its filesystem. The pull refuses any other filesystem, and no filesystem at all
 #   <dir>.transition   a rollback has begun and is not finished. While it exists the pull and `activate` refuse; only a completed rollback removes it
+#   <dir>.volume.rolled-back.<UTC>   the same record after a completed rollback. Its last rename is the moment of completion
 #   <dir>.mount        where a command mounts the image for its own copying. A killed command can leave it; the next command unmounts exactly that one
 #
 # Paths: root works by path here, so every directory above <dir> and above <image> must belong to root and be writable by nobody else. Where a disk
@@ -128,6 +130,36 @@ foreign_unit() { # a unit file, a drop-in or a link of that name that this scrip
   done; return 1
 }
 same() { local d; d=$(rsync -rlpgoc --delete --itemize-changes --dry-run "$1/" "$2/") || stop "the comparison itself failed"; [[ -z "$d" ]]; }   # equal names, bytes, owners and modes
+finished() { # there is no record: is this what a completed rollback leaves (its last line may never have arrived)? Everything is proved again; no copy, owner, unit or record is changed
+  local p a='' at d n x since
+  for p in "$record".rolled-back.*; do [[ ! "$p" =~ \.rolled-back\.[0-9]{8}T[0-9]{6}Z$ ]] || a=$p; done   # sorted by time: the last completed one
+  [[ -n "$a" ]] || stop "$record is missing, and no completed rollback of $dir is recorded beside it; nothing was changed"
+  record=$a; ours; at=${a##*.}   # the image is still that record's: same path, same filesystem
+  [[ ! -e "$transition" && ! -L "$transition" ]] || stop "$transition is there without $dir.volume: this script does not leave that; nothing was changed"
+  ! p=$(foreign_unit) || stop "$p exists and is not this script's; nothing was changed"
+  [[ ! -e "$file" && ! -L "$file" && -z "$(wants)" ]] || stop "$unit is still there or still wanted: that is no completed rollback; nothing was changed"
+  ! mounted || stop "$dir is a mount: that is no completed rollback; nothing was changed"
+  [[ "$(stat -c '%u:%g %a' -- "$dir")" == "$(rec owner) $(rec mode)" ]] || stop "$dir is $(stat -c '%u:%g %a' -- "$dir"), not $(rec owner) $(rec mode) as recorded; nothing was changed"
+  [[ ! -e "$dir/.rollback-stage" && ! -L "$dir/.rollback-stage" ]] || stop "$dir/.rollback-stage is still there: that is no completed rollback; nothing was changed"
+  idle; clear_mnt
+  d=$(dumpe2fs -h "$img" 2> /dev/null) && ! grep -q needs_recovery <<< "$d" || stop "$img was not unmounted cleanly, or cannot be read: that is no completed rollback; nothing was changed"
+  trap tidy EXIT; make_mnt; mount -o loop,ro,noload "$img" "$tmp"
+  d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
+  umount "$tmp"; rmdir -- "$tmp"; tmp=
+  d=$(grep -v '^\.' <<< "$d" || true); n=$(sed -n 's/^[>c][fdL]+* //p' <<< "$d")   # n: what is missing altogether
+  x=$(grep -vE '^[>c][fdL]\++ ' <<< "$d" || true); [[ -z "$x" ]] || { head -n 20 <<< "$x" >&2; stop "a copy in $dir differs from the one in $img; nothing was changed"; }
+  if [[ -n "$n" ]]; then   # only a later pull may have removed old copies (its retention), and it removes dump, checksum and marker together
+    since=$(find "$dir" -maxdepth 1 -name '.verified-*.dump' -newermt "${at:0:4}-${at:4:2}-${at:6:2} ${at:9:2}:${at:11:2}:${at:13:2} UTC" | wc -l)
+    [[ "$since" != 0 ]] || { head -n 20 <<< "$n" >&2; stop "$dir does not hold everything that $img holds, and no pull has run since; nothing was changed"; }
+    while read -r x; do
+      p=${x#.verified-}; p=${p%.sha256}
+      [[ "$p" == *.dump && "$p" != */* && ! -e "$dir/$p" && ! -e "$dir/$p.sha256" && ! -e "$dir/.verified-$p" ]] || stop "$dir lacks $x, and that is not a copy that a later pull removed whole; nothing was changed"
+    done <<< "$n"
+    echo "NOTE $since later pull(s) verified copies since; $(grep -c '^\.verified-' <<< "$n" || true) older verified copies are gone from $dir, as the pull's retention removes them. $img still holds them"
+  fi
+  sync -- "$(dirname -- "$dir")"   # the last call of a completed rollback; it may have been the one that was cut
+  echo "ROLLED BACK already, at $at; proved again now, and nothing was changed: $img and its record, no mount, no unit, $dir with its owner, mode and copies. The pull refuses until a volume is active again or its earlier script is restored"
+}
 tidy() { [[ -z "$tmp" ]] || { ! mountpoint -q -- "$tmp" || umount -- "$tmp" || true; rmdir -- "$tmp" 2> /dev/null || true; }; [[ -z "$work" ]] || { rm -f -- "$work/image" "$work/list"; rmdir -- "$work" 2> /dev/null || true; }; }
 
 check() {
@@ -195,7 +227,9 @@ rollback)
   # Every step may be the last one before a power cut: the same command, repeated, goes on from there. Until the last step <dir>.transition keeps the
   # new pull away. A pull script of before the volume does not know that file: the closed directory below keeps it out. While the volume is still mounted it can
   # only add copies there, and those are carried over.
-  root; claim; ours
+  root; claim
+  if [[ ! -e "$record" && ! -L "$record" ]]; then finished; exit 0; fi   # the last rename was made: complete, or not this script's state
+  ours
   ! p=$(foreign_unit) || stop "$p exists and is not this script's; nothing was changed"
   if [[ -e "$file" || -L "$file" ]]; then own_file "$file"; [[ "$(cat -- "$file")" == "$(unit_text)" ]] || stop "$file is not the unit this script writes for $dir and $img; nothing was changed"
   elif mounted && [[ ! -e "$transition" ]]; then stop "$dir is mounted without this script's unit; nothing was changed"; fi
@@ -230,7 +264,7 @@ rollback)
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "$dir does not hold everything that $img holds; repeat rollback"
   sync -f -- "$dir"; umount "$tmp"; rmdir -- "$tmp"; tmp=
   open_below; sync -- "$dir"   # every copy is proved; from here on the directory is the pull's again
-  # The record goes last: without it a repeated rollback could not tell which image is meant.
+  # The record goes last: without it a repeated rollback could not tell which image is meant. After its rename the rollback is complete, whatever happens to the last line (`finished`).
   rm -f -- "$transition"; mv -T -- "$record" "$record.rolled-back.$(date -u +%Y%m%dT%H%M%SZ)"; sync -- "$(dirname -- "$dir")"
   echo "ROLLED BACK; $img is kept; the pull refuses until a volume is active again or its earlier script is restored";;
 *) stop "unknown command $what";;

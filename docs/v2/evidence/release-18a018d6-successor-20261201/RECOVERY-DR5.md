@@ -79,7 +79,7 @@ Not with what exists. The jobs, the editors and the GAP-029 tools share one role
 
 ## A later candidate takes the suspension over
 
-Built and rehearsed on an isolated database (C8 r9); **not approved, and not usable with this packet, which names no predecessor.** A later packet sets two constants, its own release and the one release it may follow, and is reviewed with them.
+Built and rehearsed on an isolated database (C8 r9, r10); **not approved, and not usable with this packet, which names no predecessor.** A later packet sets two constants, its own release and the one release it may follow, and is reviewed with them.
 If it brings a migration of its own, it also pins that ledger. Then, as root, with that packet's script:
 
 `takeover <TOKEN> <PREDECESSOR> <SUCCESSOR> <DECISION>`
@@ -89,7 +89,9 @@ If it brings a migration of its own, it also pins that ledger. Then, as root, wi
 | no general acceptance | only the predecessor in the constants; both names are typed as well and must match |
 | the first suspension stays recognisable | token, time and stored attributes of the marker are kept; `from=`, `taken=` and `decision=` are added |
 | checked under the lock, in one transaction | cluster, database, role, attributes, ledger 119, the marker as it was read, no session, no migration running |
-| the two releases | the old release or a build of the predecessor must be serving; the successor is the script's own constant |
+| the two releases | the old release or a build of the predecessor must be **serving**: the link names it, and the active service runs from its directory without an automatic restart (C8 r10). The successor is the script's own constant |
+| the service is stopped, failed, or runs from elsewhere | refused; the role stays suspended. **There is no takeover for an outage.** First make the old release or the predecessor's build serve (row R), then take over |
+| the service changes during the takeover | `WG HELD taken over …`: suspended in the successor's name; run `G state` before anything else |
 | the role is never enabled | the transaction changes the marker only |
 | interrupted, or the answer lost | the marker is the old one or the new one; the role is suspended in both. Repeating the command says `ALREADY` |
 | no clear by itself, no end by time | the clear needs the successor serving, rows 10 to 15 **after the takeover**, and the owner's own command |
@@ -132,8 +134,11 @@ ID='<ID>'; TOK='<TOKEN>'
 ```
 
 **What the script checks at that moment,** under the lock that also stops a promotion, a rollback and a clear: the role is suspended by this release and its attributes are unchanged; the token is this suspension's; cluster, database and
-ledger; no migration running; the serving release is a known one; the file is root's, less than an hour old, and names exactly this release, token, ledger, serving release and id. The ledger, marker and login are checked again inside the
-transaction. The file is used up before the change, so one decision lifts once.
+ledger; no migration running; the serving release is a known one, **and the active service runs from it (C8 r10)**; the file is root's, not dated in the future, less than an hour old, and names exactly this release, token, ledger, serving release and id. The ledger, marker, login **and the end of the decision** are checked again inside the
+transaction, the end by the database server's clock. If the decision ends in the moment of the change, the same run suspends the role again. The file is used up before the change, so one decision lifts once.
+
+**There is no lift for an outage.** If the site is down or its service does not run from the linked release, the script refuses: the decision could not name what serves. A lift in that state would be another form, with its own owner decision, its
+own rules and its own rehearsal. None is built, and none is proposed here.
 
 **What stays afterwards.** The role's comment holds the decision id, the time, the end and the token: `G state` says `WG STATE EXCEPTION`, `OVERDUE` after the end, `WG DANGER` while the old release serves, and ends with exit 4. Rows 5a and 8
 and the rollback refuse. If the release changed during the lift, the same run suspends the role again. Then row 15w and the reconciliation list.
