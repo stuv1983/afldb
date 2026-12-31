@@ -1,0 +1,410 @@
+# the recovery volume in an emulated machine, result lines; details stay private
+START 1 6.8.0-163-generic systemd 255
+PASS premise: the previous script fills the ordinary directory
+PASS without the volume the new script refuses (exit 1)
+PASS and the copies are as before
+PASS create refuses when the others would keep too little (exit 1)
+PASS create refuses while a pull runs (exit 1)
+PASS create refuses an image below a directory of an ordinary account (exit 1)
+PASS and below one that everybody may write (exit 1)
+PASS a path through a link (exit 1)
+PASS a directory through a link (exit 1)
+PASS an image inside the directory (exit 1)
+PASS a link in the image's place (exit 1)
+PASS and nothing was written through it
+PASS a second pull-volume.sh is kept out (exit 1)
+PASS create
+PASS no unfinished file is left
+PASS create changed nothing in the directory
+PASS a second create refuses (exit 1)
+PASS activate refuses when the directory changed since (exit 1)
+PASS a comparison that fails is not equality (exit 1)
+PASS a unit setting of somebody else is refused (exit 1)
+PASS a mount that fails leaves no unit behind (exit 1)
+PASS no unit
+PASS and the copies are as before
+PASS and the directory is the pull's again
+PASS activate
+PASS check, as an ordinary user
+PASS the copies are in the volume
+PASS a pull into the volume
+PASS its new copy is verified
+PASS a volume larger than allowed is refused (exit 1)
+PASS the kernel ends that writer
+PASS the disk below lost nothing (under 1 MiB)
+PASS the earlier copies are intact on the full volume
+PASS a pull on the full volume takes nothing (exit 1)
+PASS empty files end at the volume's own number (19979 of 40000)
+PASS somebody else filled the disk below: the pull still has its space
+PASS and its bytes are right
+PASS the weekly fstrim leaves the file allocated
+PASS a transfer is under way
+INFO power cut with 5124 KiB of a dump in transfer
+START 2 6.8.0-163-generic systemd 255
+PASS after the cut the volume is mounted by itself
+PASS check
+PASS the first copies are intact
+PASS so are the later ones
+PASS the next pull clears the remains and takes the dump
+PASS verified
+PASS with a trimmed volume (control)
+PASS check reports the lost allocation (exit 1)
+START 3 6.8.0-163-generic systemd 255
+PASS the machine starts without the file
+PASS nothing is mounted
+PASS the directory below is closed
+PASS the pull refuses (exit 1)
+PASS so does the old script, which knows nothing of volumes (exit 1)
+PASS and nothing was written
+PASS the old copies below are intact
+PASS started by hand it is back
+PASS rollback refuses while a pull runs (exit 1)
+PASS rollback is kept out by another command (exit 1)
+PASS so is the pull (exit 1)
+PASS A15: rollback with another image (exit 1)
+PASS is refused with the volume still mounted and enabled
+PASS A15: the image's name on another file than the mounted one (exit 1)
+PASS the same
+PASS a unit that was changed (exit 1)
+PASS the same
+PASS A16: another small filesystem on the directory: the pull refuses (exit 1)
+PASS and so does rollback (exit 1)
+PASS check finds a volume that the next start would miss (exit 1)
+PASS the file is as after a power cut: its journal waits
+PASS a rollback whose comparison fails stops (exit 1)
+PASS and no later start covers the directory
+PASS until it is finished the pull refuses (exit 1)
+PASS and the restored old script (exit 1)
+PASS and activate (exit 1)
+PASS A18: a dump below with other bytes stops the rollback (exit 1)
+PASS and no marker was put beside it
+PASS the pull stays blocked (exit 1)
+PASS nothing stays mounted after a stop
+PASS the disk below is too full for the copies: the rollback stops (exit 1)
+PASS with no marker and no half file
+PASS and the pull stays blocked (exit 1)
+PASS rollback
+PASS unmounted
+PASS the first copies
+PASS the copies that arrived later came along
+PASS something else mounted at the script's own place is not touched (exit 1)
+PASS and stays
+PASS activated again
+PASS rollback beside an unrelated temporary mount
+PASS which it left alone
+     INFO the rollback makes 35 outside calls; each was the last one once
+PASS A14: killed before any of its 36 outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left
+PASS activate killed before any of its 17 outside calls: rollback gives the directory back whole
+PASS the file is kept
+PASS no unit is left
+PASS the previous script works again
+PASS and takes the new dump
+PASS a new volume of the directory as it is now, for the power cuts
+START 4 6.8.0-163-generic systemd 255
+PASS activated for power cut 1
+START 5 6.8.0-163-generic systemd 255
+INFO power cut 1 in rollback: mounted below=0:700 marked=no unit=yes
+PASS power cut 1 in rollback: a directory that is not covered will not be covered later
+PASS power cut 1 in rollback: rollback finishes it
+PASS power cut 1 in rollback: complete, nothing left mounted
+PASS activated for power cut 2
+START 6 6.8.0-163-generic systemd 255
+INFO power cut 2 in rollback: mounted below=0:700 marked=no unit=yes
+PASS power cut 2 in rollback: a directory that is not covered will not be covered later
+PASS power cut 2 in rollback: rollback finishes it
+PASS power cut 2 in rollback: complete, nothing left mounted
+PASS activated for power cut 3
+START 7 6.8.0-163-generic systemd 255
+INFO power cut 3 in rollback: mounted below=0:700 marked=no unit=yes
+PASS power cut 3 in rollback: a directory that is not covered will not be covered later
+PASS power cut 3 in rollback: rollback finishes it
+PASS power cut 3 in rollback: complete, nothing left mounted
+PASS activated for power cut 4
+START 8 6.8.0-163-generic systemd 255
+INFO power cut 4 in rollback: mounted below=0:700 marked=no unit=yes
+PASS power cut 4 in rollback: a directory that is not covered will not be covered later
+PASS power cut 4 in rollback: rollback finishes it
+PASS power cut 4 in rollback: complete, nothing left mounted
+PASS activated for power cut 5
+START 9 6.8.0-163-generic systemd 255
+INFO power cut 5 in rollback: mounted below=0:700 marked=no unit=yes
+PASS power cut 5 in rollback: a directory that is not covered will not be covered later
+PASS power cut 5 in rollback: rollback finishes it
+PASS power cut 5 in rollback: complete, nothing left mounted
+PASS activated for power cut 6
+START 10 6.8.0-163-generic systemd 255
+INFO power cut 6 in rollback: mounted below=0:700 marked=yes unit=yes
+PASS power cut 6 in rollback: a directory that is not covered will not be covered later
+PASS power cut 6 in rollback: after the start neither pull puts anything below
+PASS power cut 6 in rollback: rollback finishes it
+PASS power cut 6 in rollback: complete, nothing left mounted
+PASS activated for power cut 7
+START 11 6.8.0-163-generic systemd 255
+INFO power cut 7 in rollback: mounted below=0:700 marked=yes unit=yes
+PASS power cut 7 in rollback: a directory that is not covered will not be covered later
+PASS power cut 7 in rollback: after the start neither pull puts anything below
+PASS power cut 7 in rollback: rollback finishes it
+PASS power cut 7 in rollback: complete, nothing left mounted
+PASS activated for power cut 8
+START 12 6.8.0-163-generic systemd 255
+INFO power cut 8 in rollback: not-mounted below=0:700 marked=yes unit=yes
+PASS power cut 8 in rollback: a directory that is not covered will not be covered later
+PASS power cut 8 in rollback: after the start neither pull puts anything below
+PASS power cut 8 in rollback: rollback finishes it
+PASS power cut 8 in rollback: complete, nothing left mounted
+PASS activated for power cut 9
+START 13 6.8.0-163-generic systemd 255
+INFO power cut 9 in rollback: not-mounted below=0:700 marked=yes unit=yes
+PASS power cut 9 in rollback: a directory that is not covered will not be covered later
+PASS power cut 9 in rollback: after the start neither pull puts anything below
+PASS power cut 9 in rollback: rollback finishes it
+PASS power cut 9 in rollback: complete, nothing left mounted
+PASS activated for power cut 10
+START 14 6.8.0-163-generic systemd 255
+INFO power cut 10 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 10 in rollback: a directory that is not covered will not be covered later
+PASS power cut 10 in rollback: after the start neither pull puts anything below
+PASS power cut 10 in rollback: rollback finishes it
+PASS power cut 10 in rollback: complete, nothing left mounted
+PASS activated for power cut 11
+START 15 6.8.0-163-generic systemd 255
+INFO power cut 11 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 11 in rollback: a directory that is not covered will not be covered later
+PASS power cut 11 in rollback: after the start neither pull puts anything below
+PASS power cut 11 in rollback: rollback finishes it
+PASS power cut 11 in rollback: complete, nothing left mounted
+PASS activated for power cut 12
+START 16 6.8.0-163-generic systemd 255
+INFO power cut 12 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 12 in rollback: a directory that is not covered will not be covered later
+PASS power cut 12 in rollback: after the start neither pull puts anything below
+PASS power cut 12 in rollback: rollback finishes it
+PASS power cut 12 in rollback: complete, nothing left mounted
+PASS activated for power cut 13
+START 17 6.8.0-163-generic systemd 255
+INFO power cut 13 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 13 in rollback: a directory that is not covered will not be covered later
+PASS power cut 13 in rollback: after the start neither pull puts anything below
+PASS power cut 13 in rollback: rollback finishes it
+PASS power cut 13 in rollback: complete, nothing left mounted
+PASS activated for power cut 14
+START 18 6.8.0-163-generic systemd 255
+INFO power cut 14 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 14 in rollback: a directory that is not covered will not be covered later
+PASS power cut 14 in rollback: after the start neither pull puts anything below
+PASS power cut 14 in rollback: rollback finishes it
+PASS power cut 14 in rollback: complete, nothing left mounted
+PASS activated for power cut 15
+START 19 6.8.0-163-generic systemd 255
+INFO power cut 15 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 15 in rollback: a directory that is not covered will not be covered later
+PASS power cut 15 in rollback: after the start neither pull puts anything below
+PASS power cut 15 in rollback: rollback finishes it
+PASS power cut 15 in rollback: complete, nothing left mounted
+PASS activated for power cut 16
+START 20 6.8.0-163-generic systemd 255
+INFO power cut 16 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 16 in rollback: a directory that is not covered will not be covered later
+PASS power cut 16 in rollback: after the start neither pull puts anything below
+PASS power cut 16 in rollback: rollback finishes it
+PASS power cut 16 in rollback: complete, nothing left mounted
+PASS activated for power cut 17
+START 21 6.8.0-163-generic systemd 255
+INFO power cut 17 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 17 in rollback: a directory that is not covered will not be covered later
+PASS power cut 17 in rollback: after the start neither pull puts anything below
+PASS power cut 17 in rollback: rollback finishes it
+PASS power cut 17 in rollback: complete, nothing left mounted
+PASS activated for power cut 18
+START 22 6.8.0-163-generic systemd 255
+INFO power cut 18 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 18 in rollback: a directory that is not covered will not be covered later
+PASS power cut 18 in rollback: after the start neither pull puts anything below
+PASS power cut 18 in rollback: rollback finishes it
+PASS power cut 18 in rollback: complete, nothing left mounted
+PASS activated for power cut 19
+START 23 6.8.0-163-generic systemd 255
+INFO power cut 19 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 19 in rollback: a directory that is not covered will not be covered later
+PASS power cut 19 in rollback: after the start neither pull puts anything below
+PASS power cut 19 in rollback: rollback finishes it
+PASS power cut 19 in rollback: complete, nothing left mounted
+PASS activated for power cut 20
+START 24 6.8.0-163-generic systemd 255
+INFO power cut 20 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 20 in rollback: a directory that is not covered will not be covered later
+PASS power cut 20 in rollback: after the start neither pull puts anything below
+PASS power cut 20 in rollback: rollback finishes it
+PASS power cut 20 in rollback: complete, nothing left mounted
+PASS activated for power cut 21
+START 25 6.8.0-163-generic systemd 255
+INFO power cut 21 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 21 in rollback: a directory that is not covered will not be covered later
+PASS power cut 21 in rollback: after the start neither pull puts anything below
+PASS power cut 21 in rollback: rollback finishes it
+PASS power cut 21 in rollback: complete, nothing left mounted
+PASS activated for power cut 22
+START 26 6.8.0-163-generic systemd 255
+INFO power cut 22 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 22 in rollback: a directory that is not covered will not be covered later
+PASS power cut 22 in rollback: after the start neither pull puts anything below
+PASS power cut 22 in rollback: rollback finishes it
+PASS power cut 22 in rollback: complete, nothing left mounted
+PASS activated for power cut 23
+START 27 6.8.0-163-generic systemd 255
+INFO power cut 23 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 23 in rollback: a directory that is not covered will not be covered later
+PASS power cut 23 in rollback: after the start neither pull puts anything below
+PASS power cut 23 in rollback: rollback finishes it
+PASS power cut 23 in rollback: complete, nothing left mounted
+PASS activated for power cut 24
+START 28 6.8.0-163-generic systemd 255
+INFO power cut 24 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 24 in rollback: a directory that is not covered will not be covered later
+PASS power cut 24 in rollback: after the start neither pull puts anything below
+PASS power cut 24 in rollback: rollback finishes it
+PASS power cut 24 in rollback: complete, nothing left mounted
+PASS activated for power cut 25
+START 29 6.8.0-163-generic systemd 255
+INFO power cut 25 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 25 in rollback: a directory that is not covered will not be covered later
+PASS power cut 25 in rollback: after the start neither pull puts anything below
+PASS power cut 25 in rollback: rollback finishes it
+PASS power cut 25 in rollback: complete, nothing left mounted
+PASS activated for power cut 26
+START 30 6.8.0-163-generic systemd 255
+INFO power cut 26 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 26 in rollback: a directory that is not covered will not be covered later
+PASS power cut 26 in rollback: after the start neither pull puts anything below
+PASS power cut 26 in rollback: rollback finishes it
+PASS power cut 26 in rollback: complete, nothing left mounted
+PASS activated for power cut 27
+START 31 6.8.0-163-generic systemd 255
+INFO power cut 27 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 27 in rollback: a directory that is not covered will not be covered later
+PASS power cut 27 in rollback: after the start neither pull puts anything below
+PASS power cut 27 in rollback: rollback finishes it
+PASS power cut 27 in rollback: complete, nothing left mounted
+PASS activated for power cut 28
+START 32 6.8.0-163-generic systemd 255
+INFO power cut 28 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 28 in rollback: a directory that is not covered will not be covered later
+PASS power cut 28 in rollback: after the start neither pull puts anything below
+PASS power cut 28 in rollback: rollback finishes it
+PASS power cut 28 in rollback: complete, nothing left mounted
+PASS activated for power cut 29
+START 33 6.8.0-163-generic systemd 255
+INFO power cut 29 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 29 in rollback: a directory that is not covered will not be covered later
+PASS power cut 29 in rollback: after the start neither pull puts anything below
+PASS power cut 29 in rollback: rollback finishes it
+PASS power cut 29 in rollback: complete, nothing left mounted
+PASS activated for power cut 30
+START 34 6.8.0-163-generic systemd 255
+INFO power cut 30 in rollback: not-mounted below=0:700 marked=yes unit=no
+PASS power cut 30 in rollback: a directory that is not covered will not be covered later
+PASS power cut 30 in rollback: after the start neither pull puts anything below
+PASS power cut 30 in rollback: rollback finishes it
+PASS power cut 30 in rollback: complete, nothing left mounted
+PASS activated for power cut 31
+START 35 6.8.0-163-generic systemd 255
+INFO power cut 31 in rollback: not-mounted below=1000:700 marked=yes unit=no
+PASS power cut 31 in rollback: a directory that is not covered will not be covered later
+PASS power cut 31 in rollback: rollback finishes it
+PASS power cut 31 in rollback: complete, nothing left mounted
+PASS activated for power cut 32
+START 36 6.8.0-163-generic systemd 255
+INFO power cut 32 in rollback: not-mounted below=1000:700 marked=yes unit=no
+PASS power cut 32 in rollback: a directory that is not covered will not be covered later
+PASS power cut 32 in rollback: rollback finishes it
+PASS power cut 32 in rollback: complete, nothing left mounted
+PASS activated for power cut 33
+START 37 6.8.0-163-generic systemd 255
+INFO power cut 33 in rollback: not-mounted below=1000:700 marked=yes unit=no
+PASS power cut 33 in rollback: a directory that is not covered will not be covered later
+PASS power cut 33 in rollback: rollback finishes it
+PASS power cut 33 in rollback: complete, nothing left mounted
+PASS activated for power cut 34
+START 38 6.8.0-163-generic systemd 255
+INFO power cut 34 in rollback: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 34 in rollback: a directory that is not covered will not be covered later
+PASS power cut 34 in rollback: complete, nothing left mounted
+PASS activated for power cut 35
+START 39 6.8.0-163-generic systemd 255
+INFO power cut 35 in rollback: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 35 in rollback: a directory that is not covered will not be covered later
+PASS power cut 35 in rollback: complete, nothing left mounted
+PASS activated for power cut 36
+PASS a rollback without a cut, after 35 with one
+PASS complete
+PASS every call had its power cut
+START 40 6.8.0-163-generic systemd 255
+START 41 6.8.0-163-generic systemd 255
+INFO power cut 1 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 1 in activate: rollback finishes it
+PASS power cut 1 in activate: complete, nothing left mounted
+START 42 6.8.0-163-generic systemd 255
+INFO power cut 2 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 2 in activate: rollback finishes it
+PASS power cut 2 in activate: complete, nothing left mounted
+START 43 6.8.0-163-generic systemd 255
+INFO power cut 3 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 3 in activate: rollback finishes it
+PASS power cut 3 in activate: complete, nothing left mounted
+START 44 6.8.0-163-generic systemd 255
+INFO power cut 4 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 4 in activate: rollback finishes it
+PASS power cut 4 in activate: complete, nothing left mounted
+START 45 6.8.0-163-generic systemd 255
+INFO power cut 5 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 5 in activate: rollback finishes it
+PASS power cut 5 in activate: complete, nothing left mounted
+START 46 6.8.0-163-generic systemd 255
+INFO power cut 6 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 6 in activate: rollback finishes it
+PASS power cut 6 in activate: complete, nothing left mounted
+START 47 6.8.0-163-generic systemd 255
+INFO power cut 7 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 7 in activate: rollback finishes it
+PASS power cut 7 in activate: complete, nothing left mounted
+START 48 6.8.0-163-generic systemd 255
+INFO power cut 8 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 8 in activate: rollback finishes it
+PASS power cut 8 in activate: complete, nothing left mounted
+START 49 6.8.0-163-generic systemd 255
+INFO power cut 9 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 9 in activate: rollback finishes it
+PASS power cut 9 in activate: complete, nothing left mounted
+START 50 6.8.0-163-generic systemd 255
+INFO power cut 10 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 10 in activate: rollback finishes it
+PASS power cut 10 in activate: complete, nothing left mounted
+START 51 6.8.0-163-generic systemd 255
+INFO power cut 11 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 11 in activate: rollback finishes it
+PASS power cut 11 in activate: complete, nothing left mounted
+START 52 6.8.0-163-generic systemd 255
+INFO power cut 12 in activate: not-mounted below=1000:700 marked=no unit=no
+PASS power cut 12 in activate: rollback finishes it
+PASS power cut 12 in activate: complete, nothing left mounted
+START 53 6.8.0-163-generic systemd 255
+INFO power cut 13 in activate: not-mounted below=1000:700 marked=no unit=yes
+PASS power cut 13 in activate: rollback finishes it
+PASS power cut 13 in activate: complete, nothing left mounted
+START 54 6.8.0-163-generic systemd 255
+INFO power cut 14 in activate: not-mounted below=1000:700 marked=no unit=yes
+PASS power cut 14 in activate: rollback finishes it
+PASS power cut 14 in activate: complete, nothing left mounted
+START 55 6.8.0-163-generic systemd 255
+INFO power cut 15 in activate: not-mounted below=0:700 marked=no unit=yes
+PASS power cut 15 in activate: rollback finishes it
+PASS power cut 15 in activate: complete, nothing left mounted
+START 56 6.8.0-163-generic systemd 255
+INFO power cut 16 in activate: not-mounted below=0:700 marked=no unit=yes
+PASS power cut 16 in activate: rollback finishes it
+PASS power cut 16 in activate: complete, nothing left mounted
+PASS a activate without a cut, after 16 with one
+PASS every call of activate had its power cut
+PASS and back once more
+PASS complete
+passed 299, failed 0, starts 56

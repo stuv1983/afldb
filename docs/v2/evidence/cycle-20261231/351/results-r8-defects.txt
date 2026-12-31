@@ -1,0 +1,59 @@
+# the defects shown on the unchanged r8 scripts, and the r8 volume tool in the new test; details stay private
+== wg-r8-defects 2026-12-30T22:08:38Z scripts f6dc1736d3b917a3
+WGD SHOWN R8-01: a failed update without any next run closes the pause
+WGD SHOWN R8-01: ... and row N may start
+WGD SHOWN R8-03: an acceptance from before the present suspension clears it, seconds after it was set
+WGD SHOWN R8-03: the service restarts at the commit: the role is left enabled
+WGD SHOWN R8-03: killed there too: state reports a normal open state, exit 0
+WGD SHOWN R8-03: ticks over 29 minutes count as the half hour
+WGD SHOWN R8-02: a cleared 119 release is down, writers are open, a job is connected: the rollback goes ahead and tells the owner to restart
+WGD SHOWN R8-02: ... the old release is current at 119, and the import role can still log in and write
+WGD SHOWN R8-03: a rollback runs in the middle of a clear: the old release is current and the role is enabled
+WGD SHOWN A04: the manual repair changes the refs while a row 5a holds its lock
+WGD SHOWN R8-02: the runbook tells the operator to roll back first and suspend afterwards
+WGD RESULT r8 defects: 11 shown, 0 not shown
+== r8 pull-volume.sh in the new test: the start after the restart (the run ends there, because r8 cannot take the way back twice)
+START 3 6.8.0-163-generic systemd 255
+PASS the machine starts without the file
+PASS nothing is mounted
+FAIL the directory below is closed
+FAIL the pull refuses (exit 1)
+FAIL so does the old script, which knows nothing of volumes (exit 0)
+FAIL and nothing was written
+PASS the old copies below are intact
+PASS started by hand it is back
+PASS rollback refuses while a pull runs (exit 1)
+PASS rollback is kept out by another command (exit 1)
+PASS so is the pull (exit 1)
+PASS A15: rollback with another image (exit 1)
+PASS is refused with the volume still mounted and enabled
+PASS A15: the image's name on another file than the mounted one (exit 1)
+PASS the same
+PASS a unit that was changed (exit 1)
+PASS the same
+PASS A16: another small filesystem on the directory: the pull refuses (exit 1)
+PASS and so does rollback (exit 1)
+PASS check finds a volume that the next start would miss (exit 1)
+PASS the file is as after a power cut: its journal waits
+PASS a rollback whose comparison fails stops (exit 1)
+PASS and no later start covers the directory
+PASS until it is finished the pull refuses (exit 1)
+FAIL and the restored old script (exit 0)
+PASS and activate (exit 1)
+PASS A18: a dump below with other bytes stops the rollback (exit 1)
+FAIL and no marker was put beside it
+PASS the pull stays blocked (exit 1)
+PASS nothing stays mounted after a stop
+PASS the disk below is too full for the copies: the rollback stops (exit 1)
+FAIL with no marker and no half file
+PASS and the pull stays blocked (exit 1)
+PASS rollback
+PASS unmounted
+PASS the first copies
+PASS the copies that arrived later came along
+FAIL something else mounted at the script's own place is not touched (exit 1)
+PASS and stays
+FAIL activated again
+PASS rollback beside an unrelated temporary mount
+PASS which it left alone
+FAIL A14: killed before any of its 1 outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left
