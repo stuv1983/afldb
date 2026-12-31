@@ -14,6 +14,11 @@
 # sidecar and read with pg_restore --list; a dump that fails either is moved to <dest-dir>/quarantine, never kept
 # as a good copy, and the run exits 1. A dump whose sidecar has not arrived yet is left for the next run.
 #
+# C8 r11 (review R10-01): a marker (.verified-<dump>) never outlives its dump. Retention first renames it to .removing-<dump> and syncs; only then does it
+# delete the dump. A run that was cut there is finished by the next one, before anything is transferred. A marker found without its dump is set aside
+# (quarantine/), reported, and never trusted for a later dump of that name. Names that begin with a dot are not taken from the source: it could otherwise
+# send a marker of its own.
+#
 # r10: a "RECEIVED <dump> sha256=<h> bytes=<b> size=<s>" line is printed only for a dump THIS run transferred in full and then
 # verified (see "Receipt" below); a copy that was already present is never reported as received. The same record goes to fd 3
 # when the caller opened it; callers parse fd 3 only (stdout also carries source-side text).
@@ -111,6 +116,30 @@ if [[ -e "$stage" || -L "$stage" ]]; then
   find "$stage" -maxdepth 1 -type f -delete || exit 1
   rmdir "$stage" || exit 1
 fi
+# C8 r11 (review R10-01): what earlier runs left is put in order before any marker is trusted and before a dump of the same name can arrive.
+bad=0 checked=0 pending=0
+HOLD="$DEST/.retention-hold"
+finish_removal() { # DUMP: its marker is gone already, durably. The note of the removal goes last. Only a plain dump name, never a path
+  [[ "$1" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || return 1
+  rm -f -- "$DEST/$1" "$DEST/$1.sha256" && sync -- "$DEST" && rm -f -- "$DEST/.removing-$1"
+}
+for m in "$DEST"/.removing-*; do
+  [[ -e "$m" || -L "$m" ]] || continue
+  b="${m##*/.removing-}"
+  if [[ -e "$DEST/.verified-$b" ]]; then   # this script never leaves both: the copy was verified again since (an earlier version of the script, or a rollback of the volume)
+    rm -f -- "$m" || exit 1; log "an earlier removal of $b was not finished, and the copy has a marker again: kept"
+  elif [[ -e "$HOLD" ]]; then log "an earlier removal of $b is not finished; the retention hold is in force, nothing is deleted"
+  else finish_removal "$b" || { log "ALERT: the earlier removal of $b could not be finished"; exit 1; }; log "retention: finished the interrupted removal of $b"; fi
+done
+for m in "$DEST"/.verified-*; do
+  [[ -e "$m" || -L "$m" ]] || continue
+  b="${m##*/.verified-}"
+  if [[ -f "$DEST/$b" && ! -L "$DEST/$b" ]]; then continue; fi
+  bad=$((bad + 1)); s=$(date -u +%Y%m%dT%H%M%SZ)
+  mkdir -p "$DEST/quarantine" && mv -T -- "$m" "$DEST/quarantine/orphan-$s-verified-$b" && sync -- "$DEST" || { log "ALERT: the marker of the missing $b could not be set aside; nothing was transferred"; exit 1; }
+  if [[ -e "$DEST/$b.sha256" ]]; then mv -T -- "$DEST/$b.sha256" "$DEST/quarantine/orphan-$s-$b.sha256" || exit 1; fi
+  log "ALERT: $b is gone but its verification marker was there (a removal by an earlier version that was cut off, or a loss): the marker is set aside in quarantine, a new copy will be verified"
+done
 if over_limit $((MAX_MIB * 1024 + 16384)); then
   log "ALERT: no room for one more dump of $MAX_MIB MiB within AFLDB_OFFHOST_TOTAL_MIB=$TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES=$MAX_FILES and AFLDB_OFFHOST_RESERVE_MIB=$RESERVE_MIB; nothing was transferred"
   exit 1
@@ -134,7 +163,7 @@ declare -A PRE=()
 for f in "$DEST"/*.dump "$DEST"/.rsync-partial/*.dump; do [[ -e "$f" ]] && PRE[$(basename -- "$f")]=1; done
 mkdir -m 700 "$stage" || exit 1
 items=$(bounded timeout -k 15s "${SECONDS_LIMIT}s" rsync --temp-dir="$stage" -rt --bwlimit=8192 --no-links --no-devices --no-specials --whole-file --max-size="${MAX_MIB}m" --info=skip1 --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
-  --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
+  --exclude='/.*' --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
 # F-B1 (c23b): rsync -a gives DEST the source root's mode (production's published directory is 0750), undoing the chmod above.
 # QUALIFY-OFFHOST §3 requires 0700, so restore it here, before any exit, whether rsync succeeded or not.
 chmod 700 "$DEST" || exit 1
@@ -155,7 +184,6 @@ rmdir "$stage" || { log "ALERT: interrupted staging files remain"; exit 1; }
 [[ $rrc -eq 0 ]] || { log "rsync failed (exit $rrc); no receipt is issued for any file of this run"; exit 1; }
 
 mkdir -p "$DEST/quarantine"
-bad=0 checked=0 pending=0
 if (( too_large > 0 )); then
   bad=$((bad + 1)); log "ALERT: $too_large file(s) larger than AFLDB_OFFHOST_MAX_MIB=$MAX_MIB were NOT taken: find out why they grew"
 fi
@@ -193,7 +221,7 @@ quarantine() { # basename reason
 for dump in "$DEST"/*.dump; do
   [[ -e "$dump" ]] || continue
   b="$(basename "$dump")"
-  if [[ -e "$DEST/.verified-$b" ]]; then continue; fi
+  if [[ -e "$DEST/.verified-$b" || -e "$DEST/.removing-$b" ]]; then continue; fi   # .removing-: under a retention hold only
   if [[ ! -f "$DEST/$b.sha256" ]]; then pending=$((pending + 1)); log "pending (no sidecar yet): $b"; continue; fi
   # Names are chosen by the source (review A-03): only <db>-YYYYMMDD-HHMMSS.dump, and never stamped in the future by
   # this machine's clock (one hour of skew allowed). The stamp is the source's local time ($STAMP_TZ), see above.
@@ -210,6 +238,7 @@ for dump in "$DEST"/*.dump; do
   fi
   actual=$(sha256sum < "$dump" | cut -d' ' -f1)
   if [[ "$actual" == "$expected" ]] && pg_restore --list "$dump" > /dev/null 2>&1; then
+    sync -- "$dump" "$DEST/$b.sha256" "$DEST" || { log "ALERT: $b could not be written to the disk; no marker was made"; exit 1; }   # first the bytes, then the marker
     : > "$DEST/.verified-$b" || { log "ALERT: verification marker failed"; exit 1; }; checked=$((checked + 1)); log "verified $b"
     if [[ -n "${RECV[$b]:-}" ]]; then
       read -r rb rs <<< "${RECV[$b]}"; log "RECEIVED $b sha256=$actual bytes=$rb size=$rs"
@@ -232,7 +261,6 @@ done
 # nothing and exits 1. Only an operator ends it, after deciding what the batch listed in the file is (quarantine the
 # unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies normal retention.
 MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"
-HOLD="$DEST/.retention-hold"
 if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
 if (( prior > 0 && checked > MAX_NEW )); then  # the first (seeding) pull may verify many
   { printf 'retention hold set %s: %s new dumps verified in one run (limit %s)\n' "$(date -u +%FT%TZ)" "$checked" "$MAX_NEW"
@@ -245,10 +273,12 @@ elif [[ -e "$HOLD" ]]; then
   log "ALERT: retention hold in force ($HOLD); nothing deleted until an operator reviews and removes it"
   bad=$((bad + 1))
 else
-  ls -1t "$DEST"/.verified-*.dump 2> /dev/null | tail -n +$((KEEP + 1)) | while read -r marker; do
+  while read -r marker; do
     b="$(basename "$marker")"; b="${b#.verified-}"
-    rm -f "$DEST/$b" "$DEST/$b.sha256" "$marker"; log "retention: removed $b"
-  done
+    # One rename takes the marker away and notes the removal; it is on the disk before the dump goes (review R10-01).
+    mv -T -- "$marker" "$DEST/.removing-$b" && sync -- "$DEST" && finish_removal "$b" || { log "ALERT: the removal of $b was not finished; the next run finishes it"; bad=$((bad + 1)); break; }
+    log "retention: removed $b"
+  done < <(ls -1t "$DEST"/.verified-*.dump 2> /dev/null | tail -n +$((KEEP + 1)))
 fi
 
 log "done: ${checked} newly verified, ${pending} pending, ${bad} failed; $(ls -1 "$DEST"/*.dump 2> /dev/null | wc -l) dump(s) held"

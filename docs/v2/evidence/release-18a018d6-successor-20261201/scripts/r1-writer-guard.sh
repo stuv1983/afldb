@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; r10, 31 Dec 2026, answers to review part 3: the journal is read again after the last request and after the change, takeover and lift need the running release, a lift ends with its decision; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
+# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; r10, 31 Dec 2026, answers to review part 3: the journal is read again after the last request and after the change, takeover and lift need the running release; r11, 1 Jan 2027, answers to review part 4: what the end of a lift's decision does and does not do, a repeated takeover says whether the service runs; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
 # The writer guard (D-R5): while the database and the serving release may be at different migrations, the database role afldb_import cannot log in. Every GAP-029
 # production stage writes with that role, from whatever checkout, revision or shell it is started. So do the nightly imports, the promotion of e-mail submissions and
 # most admin edits: they are refused too while the guard is set. Public pages, sign-in, telemetry and backups use other roles.
@@ -15,7 +15,8 @@
 #   takeover <TOKEN> <PREDECESSOR> <SUCCESSOR> <DECISION>   root; the script of a LATER candidate adopts this suspension. The role stays suspended throughout. The two releases are
 #                      constants of that later packet; this packet names no predecessor, so here the mode refuses. The service must run from the linked release (r10)
 #   lift <TOKEN> <DECISION>   root; NOT APPROVED; the emergency lift of RECOVERY-DR5.md. Works only with the owner's own decision file for exactly this suspension, once, while
-#                      the decision is in force, and only while the service runs from the linked release (r10). There is NO lift and NO takeover for an outage: neither is built, and neither is approved
+#                      the decision is in force, and only while the service runs from the linked release (r10). The end of the decision (until=) is checked before and at the change.
+#                      NOTHING ends a lift that was made: afterwards the role stays open until the owner runs set again by that time (r11, review R10-03). `state` says OVERDUE after it. There is NO lift and NO takeover for an outage: neither is built, and neither is approved
 #
 # What it writes: one transaction that sets the role NOLOGIN and stores a marker as the role's comment (release, token, time, digest of the role's other attributes);
 # clear is one transaction that sets LOGIN and removes that marker. So an interrupted run leaves either the whole change or none of it, and `state` tells which. Both
@@ -239,6 +240,7 @@ DO \$wg\$ BEGIN
   IF clock_timestamp() >= nullif(current_setting('wg.until'), '')::timestamptz THEN RAISE EXCEPTION 'wg: the decision has expired'; END IF;
 END \$wg\$;
 $1
+DO \$wg\$ BEGIN IF clock_timestamp() >= nullif(current_setting('wg.until'), '')::timestamptz THEN RAISE EXCEPTION 'wg: the decision has expired'; END IF; END \$wg\$;
 COMMIT;
 SELECT 'committed|ok';
 SQL
@@ -436,6 +438,9 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
     how=DONE; wg_hist "TAKEN token=$tok by=$WG_REL"; wg_serving; wg_facts
     [ "$S_ID/$S_INV/$S_HEAD/$S_RUN" = "$sid/$sinv/$shead/yes" ] || { echo "WG HELD taken over and still suspended, but the running service changed meanwhile (now $S_ID, start ${S_INV:-?}, running $S_RUN); owner: state, before anything else"; return 3; }; fi
   [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ] || { echo "WG HELD taken over, but the suspension is not complete (above); owner"; return 3; }
+  if [ $how = ALREADY ] && { [ "$S_RUN" != yes ] || [ "$S_HEAD" = ? ]; }; then   # r11 (review R9-04): the suspension is one fact, a service that runs is another
+    echo "WG HELD TAKEOVER ALREADY token=$tok from=$W_FROM to=$WG_REL since=$W_SINCE: taken over by an earlier run and still suspended, but the service is NOT shown to run from $S_ID (${S_WHY:-unknown release}): this says nothing about a healthy release; owner: state, before anything else"; return 3; fi
+  echo "WG SERVING the service runs from $S_ID"
   echo "WG RESULT TAKEOVER $how token=$tok from=$W_FROM to=$WG_REL since=$W_SINCE: still suspended. A clear needs this release serving, accepted after $W_SINCE, and the owner's own command"
 }
 wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED: it needs a file that only the owner writes, for exactly this suspension, and uses it up

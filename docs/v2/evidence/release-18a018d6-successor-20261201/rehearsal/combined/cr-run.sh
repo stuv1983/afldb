@@ -158,6 +158,7 @@ m119 row5a_apply "$BD"; t "  ... the next apply repairs them and migrates, under
 cat > "$RUN/node" <<'N'
 #!/usr/bin/env bash
 R=$F/releases; case " $* " in *" verify "*) exit 0;; *" rollback "*) echo '{"op":"rollback-start"}' >> "$R/events.log"; [ "${RBK:-}" != tool ] || kill -9 $PPID $$
+  if [ "${RBK:-}" = lost ]; then echo "release: a line before the kill"; m=$(cat "$F/../mainpid" 2> /dev/null || cat "$RUN/mainpid"); case $(tr '\0' ' ' < "/proc/$m/cmdline") in *rb-main.sh*) kill -9 "$m";; *) exit 9;; esac; sleep 1; echo "release: a line after the kill"; fi
   p=$(readlink "$R/current"); ln -sfn releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU "$R/current"; [ "${RBK:-}" != switched ] || kill -9 $PPID; ln -sfn "$p" "$R/previous"
   echo '{"op":"rollback","id":"7d92042fd110-XWruOm_9nLCSMY8nGPqYU"}' >> "$R/events.log"
   L=119_draftguru_gate_app_read.sql; echo "release: ledger: the database is 1 migration(s) ahead of the target ($L applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead $L";; *) exit 9;; esac
@@ -200,8 +201,16 @@ su_w -c "ALTER ROLE afldb_import LOGIN" > /dev/null; rb links; t "links already 
 
 cleared "10. R8-02: a rollback without a database is an exception, never called guarded"
 NODB=1; ipg stop > /dev/null 2>&1; rb links emergency EMG-0002; t "database down, the site still runs: the emergency form refuses, nothing moved (NEW-1)" eval 'is 1 "$UNIT.service is active" "must be stopped AND disabled first" && [ "$(cur)" = "releases/$NEW" ]'
+last() { grep -qE '^ROLLBACK EMERGENCY END .*Do NOT restart' <<< "$(tail -n 1 <<< "$OUT")"; }; t "R9-01: ... and that refusal ends with the prohibition" last
 sc stop "$UNIT"; export UF=enabled; rb links emergency EMG-0002; unset UF; t "  ... stopped, but it would start with the host: refused" eval 'is 1 "afldb.service would start with the host" && [ "$(cur)" = "releases/$NEW" ]'
-rb links; t "database down: the plain rollback refuses" eval 'is 1 "STOP ROLLBACK NOT STARTED" && [ "$(cur)" = "releases/$NEW" ]'; rb links emergency x; t "  ... an emergency without a proper decision id: refused" is 1 "usage: links"
+rb links; t "database down: the plain rollback refuses" eval 'is 1 "STOP ROLLBACK NOT STARTED" && [ "$(cur)" = "releases/$NEW" ]'; rb links emergency x; t "  ... an emergency without a proper decision id: refused" is 1 "usage: links"; t "R9-01: ... with the prohibition last" last
+# C8 r11 (review R9-01): refusals and errors before the tool runs, and a run that is killed while it runs
+export RUN; RBH='readlink() { return 1; }' rb links emergency EMG-0002; t "R9-01: current cannot be read: stopped, the prohibition last" eval '[ "$RC" != 0 ] && last && [ "$(cur)" = "releases/$NEW" ]'
+exec 4< "$F/releases/.r1-serving.lock"; flock 4; rb links emergency EMG-0002; exec 4<&-; t "R9-01: the serving lock is taken: refused, the prohibition last" eval 'is 1 "it holds $F/releases/.r1-serving.lock" && last && [ "$(cur)" = "releases/$NEW" ]'
+RBH='r1_bind_tools() { echo "STOP fixture: no tools"; return 1; }' rb links emergency EMG-0002; t "R9-01: the tools cannot be bound: refused, the prohibition last" eval 'is 1 "STOP fixture" && last && [ "$(cur)" = "releases/$NEW" ]'
+RBH='mktemp() { case "$*" in *r1-rollback-emergency*) return 1;; *) command mktemp "$@";; esac; }' rb links emergency EMG-0002; t "R9-01: no private file can be made: refused, the prohibition last" eval 'is 1 "cannot be made" && last && [ "$(cur)" = "releases/$NEW" ]'
+P0=$(readlink "$F/releases/previous"); RBK=lost RBH='echo $$ > "$RUN/mainpid"' rb links emergency EMG-0002; E=$(ls -t "$RUN/home"/r1-rollback-emergency-* | head -n 1); t "R9-01: the script is killed while the tool runs: no last line, and the private file, named before the move, has what the tool printed before and after" eval '! grep -q "ROLLBACK EMERGENCY END" <<< "$OUT" && grep -qF "goes to $E while it runs" <<< "$OUT" && head -n 1 "$E" | grep -q "EVIDENCE ONLY" && grep -q "a line before the kill" "$E" && grep -q "a line after the kill" "$E"'
+ln -sfn "releases/$NEW" "$F/releases/current"; ln -sfn "$P0" "$F/releases/previous"
 rb links emergency EMG-0002; t "  ... with the owner's decision: it moves, and says NOT GUARDED" eval 'is 6 "ROLLBACK EMERGENCY NOT GUARDED decision=EMG-0002" "do NOT restart" && ! grep -qE "guard is in force|OWNER NOW: RESTART" <<< "$OUT" && [ "$(cur)" = "releases/$OLD" ]'
 rb links emergency EMG-0002; t "  ... repeated: still no restart, and never the exit code of a rollback" eval 'is 6 "do NOT restart" && ! grep -q "OWNER NOW: RESTART" <<< "$OUT"'
 ipg start > /dev/null 2>&1; unset NODB; t "the database is back, nothing was restarted: writers ARE open (what the exception means, and why the units are stopped first)" writes; g state; t "  ... state: DANGER, exit 4" is 4 "WG DANGER"

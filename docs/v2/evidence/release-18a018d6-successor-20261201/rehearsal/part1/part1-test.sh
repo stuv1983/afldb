@@ -17,6 +17,7 @@ echo "[A01] the rollback's links block, cut out of the script, with CAND's own r
 OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEW=3439bb3f3c5e-FixtureBuild; TB=$W/tb; mkdir "$TB"; git -C "$REPO" archive "$CAND" deploy tools/build package.json | tar -x -C "$TB"
 RBLK=$(sed -n '/^    FROM=\$(readlink "\$ROOT\/current"); echo "current before: \$FROM"$/,/^    exit \$LRC;;$/p' "$S/r1-rollback.sh" | sed '$ s/;;$//')
 t "the block was found" test "$(wc -l <<< "$RBLK")" -gt 20
+eval "$(sed -n '/^rb_end() {/,/^main() {$/p' "$S/r1-rollback.sh" | sed '$d')"; t "its two helpers were found" eval 'declare -F rb_end rb_tool > /dev/null'
 cat > "$W/fault.mjs" <<'M'
 import fs from 'node:fs'; import { syncBuiltinESMExports } from 'node:module';
 const at = process.env.RB_FAULT; const { renameSync, appendFileSync, rmSync, symlinkSync } = fs; const log = console.log; let n = 0;
@@ -45,7 +46,7 @@ M
 grep -q "const MANIFEST = 'MANIFEST.sha256'" "$TB/deploy/release.mjs" || sed -i "s/MANIFEST.sha256/$(sed -n "s/^const MANIFEST = '\(.*\)';.*/\1/p" "$TB/deploy/release.mjs")/" "$W/mk.mjs"
 root() { R=$W/root; rm -rf "$R"; mkdir -p "$R/releases"; "$NODE" "$W/mk.mjs" "$R" $NEW 119_draftguru_gate_app_read.sql && "$NODE" "$W/mk.mjs" "$R" $OLD 118_fixtures_unconfirmed_participants.sql && ln -s releases/$NEW "$R/current" && ln -s releases/$OLD "$R/previous" && : > "$R/events.log"; }
 links() { O=$( ( set -euo pipefail; trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR; export RB_ROOT=$R RB_FAULT=${1:-none} RB_HOW=${2:-throw}; N=$W/node; CHK=$W; ROOT=$R; LEDGER=119_draftguru_gate_app_read.sql; SUP_OLD=x
-  if [ "${EM:-0}" = 1 ]; then RBG=5; EDEC=EMG-0001; HOME=$W/eh; mkdir -p "$HOME"; rb_dbdown() { return "${DBUP:-0}"; }; rb_still() { :; }; rb_answers() { echo "STOP the database server answers; nothing was moved"; }; fi
+  if [ "${EM:-0}" = 1 ]; then RBG=5; EMG=1; RBM=0; trap rb_end EXIT; EDEC=EMG-0001; HOME=$W/eh; mkdir -p "$HOME"; rb_dbdown() { return "${DBUP:-0}"; }; rb_still() { :; }; rb_answers() { echo "STOP the database server answers; nothing was moved"; }; fi
   r1_bind_tools() { R1_TB=$W/tbl; rm -rf "$R1_TB"; cp -a "$TB" "$R1_TB"; }; serving_identity() { return "${SERVING:-1}"; }; eval "$RBLK" ) 2>&1); RC=$?; }
 owed() { has 'ROLLBACK RESULT LINKS SWITCHED' 'OWNER NOW: RESTART block' && [ "$(readlink "$R/current")" = releases/$OLD ]; }
 no_owed() { hasnt 'LINKS SWITCHED' 'OWNER NOW' && [ "$(readlink "$R/current")" = releases/$NEW ] && [ "$RC" = 1 ]; }
@@ -135,7 +136,7 @@ nm pause-close "OD16 FAILED next=$fut ran=$r1"; t "first failure, next run ahead
 nm pause-check; t "  ... row N and closure still stop" eval '[ $RC = 1 ] && has ESCALATE'; nm preserve 2027-01-05; t "  ... preserve refuses" test $RC != 0
 nm pause-close "OD16 FAILED next=$fut ran=$r1"; t "the same failure again: not a second one" eval 'held 1 && has "no later run"'; nm pause-close-failed DEC-0001 "OD16 FAILED next=$fut ran=$r1"; t "  ... also not with a decision" held 1
 nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$r2"; t "a later failure, but the run that was announced is not due yet: refused" eval 'held 1 && has "no later run"'
-two() { oh; printf 'failed ran=%s next=%s seen=x\n' "$(TZ=Australia/Melbourne date -d '-50 minutes' '+%F %T')" "$(TZ=Australia/Melbourne date -d '-5 minutes' '+%F %T')" >> "$F"; }   # first failure 50 minutes ago, announced run 5 minutes ago
+two() { oh; printf 'failed ran=%s next=%s seen=x\n' "$(at '-50 minutes')" "$(at '-5 minutes')" >> "$F"; }   # first failure 50 minutes ago, announced run 5 minutes ago
 two; nm pause-close "OD16 FAILED next=$n2 ran=$r2"; t "repeated failure without a decision: outstanding" eval 'held 1 && has "owner'"'"'s decision"'
 nm pause-close-failed "x" "OD16 FAILED next=$n2 ran=$r2"; t "  ... with a malformed decision id: usage" held 2; nm pause-close-failed DEC-0001 "OD16 FAILED next=$n1 ran=$r2"; t "  ... next run in the past: outstanding" eval 'held 1 && has "not in the future"'
 nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$(at '+10 minutes')"; t "  ... a failed run in the future: outstanding" held 1; nm pause-close-failed DEC-0001 "OD16 STOP the last update failed and the timer has no next run"; t "  ... no next run: outstanding" held 1
@@ -143,6 +144,17 @@ nm pause-close-failed DEC-0001 "OD16 FAILED next=$n2 ran=$r2"; t "repeated failu
 two; nm pause-close "OD16 RUNNING next=$fut ran=$r1"; t "RUNNING after a failure, without a later run (reset-failed): outstanding" eval 'held 1 && has "no later run"'; nm pause-close "OD16 RUNNING next=$fut"; t "  ... and without its time" held 1; nm pause-close "OD16 RUNNING next=$fut ran=never"; t "  ... and with 'never'" held 1
 nm pause-close-failed DEC-0001 "OD16 RUNNING next=$fut ran=$r2"; t "the exceptional form for a run that ended well: refused" held 1; nm pause-close "OD16 RUNNING next=$fut ran=$r2"; t "resumed: a later run ended well: closed" eval '[ $RC = 0 ] && [ ! -e "$F" ]'
 for l in "OD16 FAILED next=$fut" "OD16 FAILED next= ran=$r1" "OD16 FAILED next=$fut ran=$r1; x" "x OD16 RUNNING next=$fut" "OD16 RUNNING next=$fut ran=soon" "OD16 RUNNING next=$fut" "OD16 RUNNING next=$fut ran=" "OD16 RUNNING next=$fut ran=$(at '+10 minutes')" "OD16 RUNNING next=$fut ran=Tue 2026-02-30 10:00:00 AEDT" "OD16 RUNNING next=Tue 2027-02-30 10:00:00 AEDT ran=$r1" "OD16 RUNNING next=Fri 2027-13-01 10:00:00 AEDT ran=$r1" "OD16 RUNNING next=$fut ran=Tue 2026-12-01 25:00:00 AEDT" "OD16 RUNNING next=$fut ran=Mon 2026-12-01 10:00:00 AEDT" "OD16 RUNNING next=Sun 2027-10-03 02:30:00 AEDT ran=$r1" "OD16 FAILED next=Tue 2027-02-30 10:00:00 AEDT ran=$r1" "OD16 FAILED next=$fut ran=Tue 2026-02-30 10:00:00 AEDT" $'OD16 RUNNING next='"$fut"$'\nx'; do oh; nm pause-close "$l"; t "malformed or impossible: '${l:0:92}': outstanding, nothing written" eval 'held 1 && ! grep -q "^failed" "$F"'; done
+# C8 r11 (R10-04): the label must be right for the date, and instants are compared
+sw() { case $1 in *AEDT) echo "${1%AEDT}AEST";; *) echo "${1%AEST}AEDT";; esac; }
+for l in "OD16 RUNNING next=$(sw "$fut") ran=$r1" "OD16 RUNNING next=$fut ran=$(sw "$r1")" "OD16 RUNNING next=$fut ran=Wed 2026-01-14 07:00:00 AEST" "OD16 RUNNING next=$fut ran=Tue 2026-07-14 07:00:00 AEDT" "OD16 FAILED next=$fut ran=Wed 2026-01-14 07:00:00 AEST" "OD16 FAILED next=$(sw "$fut") ran=$r1"; do oh; nm pause-close "$l"; t "R10-04: the wrong season's label: '${l:0:92}': outstanding, nothing written" eval 'held 1 && has "AEST/AEDT is wrong" && ! grep -q "^failed" "$F"'; done
+mkdir "$W/db"; printf '#!/bin/bash\n[ "$*" != +%%s ] || { echo "$FAKE"; exit 0; }\nexec %s "$@"\n' "$(command -v date)" > "$W/db/date"; chmod +x "$W/db/date"   # a clock for "now" only
+rh() { FAKE=$(date -d '2027-04-04 04:00:00 +1000' +%s) PATH=$W/db:$PATH nm "$@"; }; NXR='next=Sun 2027-04-04 07:00:00 AEST'   # 4 April 2027: 02:00 to 03:00 happens twice, first as AEDT
+rep() { oh; printf 'failed ran=%s next=%s seen=x\n' "$1" "Sun 2027-04-04 03:30:00 AEST" >> "$F"; }
+rep 'Sun 2027-04-04 02:10:00 AEDT'; rh pause-close "OD16 RUNNING $NXR ran=Sun 2027-04-04 02:05:00 AEST"; t "R10-04: repeated hour: a run 55 minutes after the failure, with an earlier clock time: closes" eval '[ $RC = 0 ] && [ ! -e "$F" ]'
+rep 'Sun 2027-04-04 02:05:00 AEST'; rh pause-close "OD16 RUNNING $NXR ran=Sun 2027-04-04 02:50:00 AEDT"; t "R10-04: ... a run 15 minutes BEFORE the failure, with a later clock time: outstanding" eval 'held 1 && has "no later run"'
+rh pause-close-failed DEC-0001 "OD16 FAILED $NXR ran=Sun 2027-04-04 02:50:00 AEDT"; t "R10-04: ... and it is no second failure" eval 'held 1 && has "no later run"'
+rep 'Sun 2027-04-04 02:10:00 AEDT'; rh pause-close-failed DEC-0001 "OD16 FAILED $NXR ran=Sun 2027-04-04 02:05:00 AEST"; t "R10-04: ... a true second failure in the second pass, with a decision: closed" eval '[ $RC = 0 ] && grep -q "as=failed-twice" "$F".closed-*'
+oh; printf 'failed ran=%s next=%s seen=x\n' '2027-04-04 02:10:00' '2027-04-04 03:10:00' >> "$F"; nm pause-close "OD16 RUNNING next=$fut ran=$r1"; t "R10-04: a recorded failure without its zone cannot be judged: outstanding" eval 'held 1 && has "cannot be read"'
 oh; nm pause-close "OD16 RUNNING next=$fut ran=$r1"; t "R9-08 control: the complete line with a past run closes" eval '[ $RC = 0 ] && [ ! -e "$F" ]'
 oh; mkdir "$W/mb"; printf '#!/bin/bash\nkill -9 $PPID\n' > "$W/mb/mv"; chmod +x "$W/mb/mv"; PATH=$W/mb:$PATH nm pause-close "OD16 RUNNING next=$fut ran=never"; t "closing killed before its rename: outstanding" eval '[ -f "$F" ] && ! ls "$F".closed-* > /dev/null 2>&1'
 O=$(env -i PATH="$PATH" HOME="$H" bash --norc "$S/r1-next-morning.sh" pause-check 2>&1); RC=$?; t "  ... another session of the same account sees it" eval '[ $RC = 1 ] && has ESCALATE'

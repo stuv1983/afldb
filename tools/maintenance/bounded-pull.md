@@ -61,7 +61,9 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   often as needed, until it ends with ROLLED BACK. **Also when only its last line was lost:** after a completed way back
   the same command proves the result again (the image, its archived record, no mount, no unit, the directory's owner and mode, every copy)
   and prints `ROLLED BACK already, at <time>`. It changes nothing then, and can be run any number of times. If one of these does not
-  hold it says which, and calls nothing complete. Copies that a later pull removed by its retention are named in a `NOTE`. It finds and unmounts what it had mounted itself at
+  hold it says which, and calls nothing complete. **`UNVERIFIED`, exit 3:** a copy that the volume held is not below any more. A later pull may have
+  removed it by its retention, or it was lost: nothing on the disk tells which. The line names each one. Compare them with the pull's log
+  (`retention: removed …`) and decide; the image still holds them. Do not remove it before that. It finds and unmounts what it had mounted itself at
   `$D.mount`, and stops at anything else there. Nobody unmounts or removes anything by hand, in `/tmp`
   or elsewhere. Until every copy is proved:
   - `$D.transition` keeps the new script and `activate` out. **The old script does not know that file.**
@@ -69,6 +71,8 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
     is still mounted, an old script can add copies to it; the repeated command carries them over.
     After the last comparison the directory is opened, a moment before `$D.transition` goes: a pull then finds complete copies.
   - A pull that is refused ends with an error, so its alarm is expected during this time.
+- **Markers that prove nothing** (`.verified-X` without `X`, or beside other bytes) are never carried between volume and directory: `create` stops at one,
+  the way back leaves it out and says so. The next pull verifies such a dump anew.
 - **Names beside `$D`:** `.lock` (held by every command here and by the new pull),
   `.volume` (the image, the identity of its filesystem, the owner and mode of the directory; the new pull refuses any other
   filesystem), `.volume.rolled-back.<UTC>` (the same record after a completed way back), `.transition` and, for moments, `.mount`. Leave them where they are.
@@ -79,6 +83,15 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   then change what root works on. That is a decision, not a default.
 - **Remaining:** both the volume and the copy below it lie on one disk. This bounds
   storage; it is no second copy.
+
+## Retention and its markers
+
+A verification marker must never outlive its dump: a later file of that name would count as verified. So the pull renames
+`.verified-X` to `.removing-X`, writes that to the disk, and only then deletes the dump, its sidecar and the note. The next pull finishes a
+removal that was cut off, before it transfers anything. Under a retention hold it deletes nothing and leaves the note.
+A marker without its dump, left by an earlier version, goes to `quarantine/orphan-…` with an alarm (exit 1, once). Dot files of the
+source are never taken: until this version a source could send `.verified-X` itself, and its dump then counted as verified.
+**Every version from `e905915a9` to `d9849d293` has both faults, also the one last recorded as installed (SHA-256 `a3775aea…`).**
 
 ## Attended change window
 
@@ -106,13 +119,14 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
 
 Run bash tools/maintenance/test-bounded-pull.sh OLD NEW IMAGE with an unbounded
 version that writes receipts (398fad96d), the candidate and a local Linux image
-providing bash: 47 checks.
+providing bash: 56 checks. It refuses to run its inner part anywhere but in its own container.
 Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume: an
 emulated machine with systemd. Three starts cover install, both limits, a disk filled by
 others, the weekly trim, a power cut during a transfer, a missing file, a wrong image, a foreign
 mount, and a rollback and an `activate` killed before each of their outside calls. Then one start for each of those calls,
-with the power cut there. After every cut the new and the restored old script are both run. The
-harness unmounts nothing for the script. It takes about two hours and changes nothing on the host. Only use the outer
+with the power cut there, and one before each step of the pull's retention. The power is cut from outside: the machine asks over a serial line, and the
+container kills its own emulator. Inside, everything that formats, mounts, deletes or cuts first proves that it is this one machine. After every cut the new and the restored old script are both run. The
+harness unmounts nothing for the script. It takes about three hours and changes nothing on the host. Only use the outer
 entry point. The fixture mounts synthetic storage and substitutes a header
 check for archive verification. Real restore and notification acceptance are
 separate gates.

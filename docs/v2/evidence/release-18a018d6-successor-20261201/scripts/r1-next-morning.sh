@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r11 FORM (1 Jan 2027; answers to review part 4; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e22ab23a. Changes: AEST or AEDT must be right for the date, and times are compared as instants, also in the repeated hour (R10-04).
 # C8 r10 FORM (31 Dec 2026; answers to review part 3; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e8ca2ffb. Changes: pause-close takes only od16-state's complete line (ran= is needed), every time in it must exist, and no run may lie in the future (R9-08).
 # C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: a failed update no longer closes the pause (R8-01): pause-close needs a future run, pause-close-failed a second failure and a decision; decide-by gives the last moment of a decision (R8-05).
 # C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: modes pause-open, pause-close and pause-check keep a record of the paused droplet-agent timer on the workstation; preserve refuses while it is open (A09).
@@ -92,26 +93,30 @@ pause-close|pause-close-failed)
   # outstanding until a later run ended well, or a later run failed too and the owner closes it by an own decision with that line. Everything stays in one file until one rename.
   DEC=; if [ "$MODE" = pause-close-failed ]; then DEC=${2:-}; [[ $DEC =~ ^[A-Za-z0-9-]{4,64}$ ]] || { echo "STOP usage: pause-close-failed <DECISION> '<the OD16 line>'"; exit 2; }; shift; fi
   L=${2:-}; [ -f "$PO" ] && [ ! -L "$PO" ] || { echo "STOP there is no outstanding pause ($PO)"; exit 1; }
-  NOWL=$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 date '+%F %T'); ts='([A-Z][a-z]{2} 20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) AE[DS]T'
+  NOWE=$(date +%s); ts='([A-Z][a-z]{2} 20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} AE[DS]T)'
   no() { echo "PAUSE STOP $1: '${L:0:160}'. The pause stays outstanding: RUNBOOK section 4c steps 5 and 6"; exit 1; }
-  F0=$(sed -n 's/^failed ran=\([0-9: -]*\) next=.*/\1/p' "$PO" | head -n 1); N0=$(sed -n 's/^failed ran=[0-9: -]* next=\([0-9: -]*\) seen=.*/\1/p' "$PO" | head -n 1)
   # C8 r10 (review R9-08): only od16-state's complete line counts, with ran= in it, and every time in it must exist in the calendar of that zone
-  real() { [ "$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 LC_ALL=C date -d "${1:4}" '+%a %F %T' 2> /dev/null)" = "$1" ]; }   # 'Thu 2026-12-31 07:00:00', weekday included
+  # C8 r11 (review R10-04): the instant of 'Thu 2026-12-31 07:00:00 AEDT'. The label gives the offset, and the instant, written again in that zone, must be the same text: so a wrong
+  # weekday, a day or an hour that does not exist and a label of the other season all fail, and the two passes of the repeated hour are two instants
+  inst() { local o e; case ${1##* } in AEST) o=+1000;; AEDT) o=+1100;; *) return 1;; esac
+    e=$(LC_ALL=C date -d "${1:4:19} $o" +%s 2> /dev/null) && [ "$(TZ=AEST-10AEDT,M10.1.0/2,M4.1.0/3 LC_ALL=C date -d "@$e" '+%a %F %T %Z')" = "$1" ] && printf '%s\n' "$e"; }
+  F0=$(sed -n 's/^failed ran=\(.*\) next=.* seen=.*/\1/p' "$PO" | head -n 1); N0=$(sed -n 's/^failed ran=.* next=\(.*\) seen=.*/\1/p' "$PO" | head -n 1); F0E=; N0E=
+  if grep -q '^failed' "$PO"; then F0E=$(inst "$F0") && N0E=$(inst "$N0") || no "the recorded failure in $PO cannot be read"; fi
   re1="^OD16 RUNNING next=$ts ran=(never|$ts)\$"; re2="^OD16 FAILED next=$ts ran=$ts\$"
   if [[ $L =~ $re1 ]]; then NX=${BASH_REMATCH[1]}; RAN=${BASH_REMATCH[2]}
-    real "$NX" && { [ "$RAN" = never ] || real "${RAN:0:23}"; } || no "a time in it does not exist"; NX=${NX:4}; [ "$RAN" = never ] || RAN=${RAN:4:19}
-    [[ $NX > $NOWL ]] || no "the next run is not in the future"
-    [[ $RAN = never || ! $RAN > $NOWL ]] || no "the last run lies in the future"
-    [ -z "$F0" ] || [[ $RAN == 20* && $RAN > $F0 ]] || no "an update failed at $F0 and no later run is shown (ran=)"
+    NXE=$(inst "$NX") && { [ "$RAN" = never ] && RANE=0 || RANE=$(inst "$RAN"); } || no "a time in it does not exist, or its AEST/AEDT is wrong for that date"
+    [ "$NXE" -gt "$NOWE" ] || no "the next run is not in the future"
+    [ "$RANE" -le "$NOWE" ] || no "the last run lies in the future"
+    [ -z "$F0E" ] || [ "$RANE" -gt "$F0E" ] || no "an update failed at $F0 and no later run is shown (ran=)"
     [ -z "$DEC" ] || no "the timer runs and its last update did not fail: use pause-close"; W=running
   elif [[ $L =~ $re2 ]]; then NX=${BASH_REMATCH[1]}; RAN=${BASH_REMATCH[2]}
-    real "$NX" && real "$RAN" || no "a time in it does not exist"; NX=${NX:4}; RAN=${RAN:4}
-    [[ $NX > $NOWL ]] || no "the next run is not in the future"
-    [[ ! $RAN > $NOWL ]] || no "the failed run lies in the future"
-    if [ -z "$F0" ]; then
+    NXE=$(inst "$NX") && RANE=$(inst "$RAN") || no "a time in it does not exist, or its AEST/AEDT is wrong for that date"
+    [ "$NXE" -gt "$NOWE" ] || no "the next run is not in the future"
+    [ "$RANE" -le "$NOWE" ] || no "the failed run lies in the future"
+    if [ -z "$F0E" ]; then
       printf 'failed ran=%s next=%s seen=%s\n' "$RAN" "$NX" "$(date -u +%FT%TZ)" >> "$PO" || { echo "STOP cannot write $PO"; exit 1; }
       echo "PAUSE OUTSTANDING the timer has a next run, $NX, but the update of $RAN failed. Repeat od16-state and pause-close after that run"; exit 1; fi
-    [[ $RAN > $F0 && ! $N0 > $NOWL ]] || no "no later run than the failed one of $F0 has been seen yet (it is due $N0)"
+    [ "$RANE" -gt "$F0E" ] && [ "$N0E" -le "$NOWE" ] || no "no later run than the failed one of $F0 has been seen yet (it is due $N0)"
     [ -n "$DEC" ] || no "a later run ($RAN) failed too: reading the update log and closing it is the owner's decision (pause-close-failed <DECISION>)"
     W="failed-twice decision=$DEC first=$F0 second=$RAN"
   else no "this is not od16-state's line for a timer with a next run"; fi

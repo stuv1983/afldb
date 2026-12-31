@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# C8 r11 FORM (1 Jan 2027; answers to review part 4; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e22ab23a. Changes: the emergency form's last line with the prohibition is armed before anything else, so early refusals and errors end with it too; release.mjs's output reaches the private file while it runs (R9-01).
 # C8 r10 FORM (31 Dec 2026; answers to review part 3; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 e8ca2ffb. Changes: the emergency form is settled before anything is read, refuses whenever PostgreSQL answers, keeps release.mjs's own output (it tells the operator to restart) in a private file, and ends every outcome with the prohibition (R9-01, R9-02).
 # C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: links needs the writer guard and the serving lock (R8-02, R8-03); an explicit emergency form; verify reads the guard too.
 # C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
@@ -279,8 +280,18 @@ rb_emergency() { # DECISION: 5 = the server does not answer and nothing of AFLDB
   echo "ROLLBACK EMERGENCY NOT GUARDED decision=$1 at=$(date -u +%FT%TZ): the database server does not answer, so NOBODY has shown that writers are stopped. This is the owner's own exception, not a guarded rollback. As soon as the database answers: set 119, before any job, edit or stage"
   return 5
 }
+rb_end() { # the last line of every outcome of the emergency form (review R9-01): also of a refusal, an error and a signal that bash can act on. SIGKILL alone leaves none
+  [ "${EMG:-0}" = 1 ] || return 0
+  if [ "${RBM:-0}" = 0 ]; then echo "ROLLBACK EMERGENCY END current -> $(readlink "${ROOT:-/nonexistent}/current" 2> /dev/null || echo unreadable): refused before release.mjs was asked to move anything. Do NOT restart or start AFLDB because of this run, and enable no unit, whatever any line or file says. Next is RUNBOOK section 4a"
+  else echo "ROLLBACK EMERGENCY END current -> $(readlink "$ROOT/current" 2> /dev/null || echo unreadable): AFLDB STAYS STOPPED. Do NOT restart or start it, and enable no unit, whatever any line or file says. Next is RUNBOOK section 4a: the database, then set 119, then links without 'emergency'"; fi
+}
+rb_tool() { # COMMAND...: runs release.mjs; TOUT = its output, exit code its own. In the emergency form every line is in the private file as soon as it is printed, also when this script is killed meanwhile
+  if [ "${RBG:-0}" != 5 ]; then TOUT=$("$@" 2>&1); return; fi
+  TOUT=$("$@" 2>&1 | tee -p -a -- "$EVF"; exit "${PIPESTATUS[0]}")
+}
 main() {
 set -euo pipefail; export LC_ALL=C
+EMG=0; RBM=0; if [ "${1:-}" = links ] && [ "${2:-}" = emergency ]; then EMG=1; trap rb_end EXIT; fi
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; SC=systemctl
 CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
@@ -300,18 +311,16 @@ case $MODE in
     # link itself is read after the attempt, whatever the exit code, and the instruction is printed before anything else that can still fail.
     # C8 r10 (review R9-01): in the emergency form nothing that release.mjs prints may reach the operator unread: after a switch it says "restart NOW". Its whole output goes
     # to a private file; only known lines without such an instruction are shown; and the prohibition is the last line of every outcome, also of an unexpected one.
-    rb_end() { [ "${RBG:-0}" != 5 ] || echo "ROLLBACK EMERGENCY END current -> $(readlink "$ROOT/current" 2> /dev/null || echo unreadable): AFLDB STAYS STOPPED. Do NOT restart or start it, and enable no unit, whatever any line or file says. Next is RUNBOOK section 4a: the database, then set 119, then links without 'emergency'"; }
     rb_show() { # TEXT: release.mjs's own output
       [ "${RBG:-0}" = 5 ] || { printf '%s\n' "$1"; return 0; }
-      local k; { echo "# EVIDENCE ONLY. Output of release.mjs in an EMERGENCY rollback, decision ${EDEC:-?}. Any restart instruction below does NOT apply: AFLDB stays stopped (RUNBOOK section 4a)"; printf '%s\n' "$1"; } >> "$EVF" || echo "RECORD $EVF could not be written completely"
+      local k; [[ "$(cat "$EVF" 2> /dev/null)" == *"$1"* ]] || echo "RECORD $EVF could not be written completely"
       k=$(grep -E '^release: (ledger: |ROLLED BACK to |REFUSED: |ERROR: |REFUSE |  REFUSE |WARNING )' <<< "$1" | grep -viE 'restart|systemctl|start ' || true)
       [ -z "$k" ] || printf '%s\n' "$k"
       echo "RECORD release.mjs printed $(grep -c '' <<< "$1") line(s); $(grep -c . <<< "$k" || true) shown, the rest is withheld because it can hold instructions of an ordinary rollback: $EVF sha256=$(sha256sum < "$EVF" | cut -c1-64)"; }
-    [ "${RBG:-0}" != 5 ] || trap rb_end EXIT
     rb_owed() { [ "${RBG:-0}" != 5 ] || { echo "ROLLBACK RESULT LINKS MOVED, NOT GUARDED $(date -u +%FT%TZ): OWNER: do NOT restart, and enable no unit (RUNBOOK section 4a)"; return 0; }
       echo "ROLLBACK RESULT LINKS SWITCHED $(date -u +%FT%TZ): OWNER NOW: RESTART block (runbook section 4.2)"; }
     DR5="D-R5: no GAP-029 production stage may run while the serving release's migration head (118, 7d92042f) differs from the live ledger head (119); this lasts until a roll-forward, a new reviewed release or a recorded owner decision. The writer guard enforces it, if it is in force (above): the owner runs r1-writer-guard.sh state (root); if it does not print WG STATE SUSPENDED, set 119 (RUNBOOK row R)."
-    if [ "$FROM" = "releases/$OLD" ]; then   # an earlier run got this far and its output may have been lost
+    if [ "$FROM" = "releases/$OLD" ]; then RBM=1   # an earlier run got this far and its output may have been lost
       if [ "${RBG:-0}" != 5 ] && serving_identity afldb "$(realpath "$ROOT/releases/$OLD")" "$SUP_OLD" 2> /dev/null; then
         echo "ROLLBACK RESULT ALREADY RESTARTED: current names $OLD and the running service runs from it: NO restart is owed; go on with verify"
       else echo "current already names $OLD (an earlier run moved it); the running service was not shown to run from it:"; rb_owed; fi
@@ -322,11 +331,13 @@ case $MODE in
     [ -d "$ROOT/releases/$OLD" ] || { echo "STOP the retained rollback target releases/$OLD is missing (owner)"; exit 1; }
     r1_bind_tools "$CHK" || exit 1; TB=$R1_TB; trap 'rm -rf -- "$TB"; rb_end' EXIT   # D4 amended: CAND's verified tools, never the working tree
     if [ "${RBG:-0}" = 5 ]; then EVF=$(umask 077; mktemp "${HOME:?}/r1-rollback-emergency-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX") || { echo "STOP the private file for release.mjs's output cannot be made; nothing was moved"; exit 1; }
-      VOUT=$("$N" "$TB/deploy/release.mjs" verify "$OLD" 2>&1) && VRC=0 || VRC=$?; rb_show "$VOUT"; [ $VRC = 0 ] || { echo "STOP release.mjs verify exited $VRC: the retained release $OLD is not shown to be whole; nothing was moved"; exit 1; }
+      echo "# EVIDENCE ONLY. Output of release.mjs in an EMERGENCY rollback, decision ${EDEC:-?}. Any restart instruction below does NOT apply: AFLDB stays stopped (RUNBOOK section 4a)" >> "$EVF" || { echo "STOP the private file $EVF cannot be written; nothing was moved"; exit 1; }
+      echo "RECORD release.mjs's own output goes to $EVF while it runs; if this script is killed, read it there, and do NOT restart anything"
+      rb_tool "$N" "$TB/deploy/release.mjs" verify "$OLD" && VRC=0 || VRC=$?; rb_show "$TOUT"; [ $VRC = 0 ] || { echo "STOP release.mjs verify exited $VRC: the retained release $OLD is not shown to be whole; nothing was moved"; exit 1; }
       rb_dbdown || { rb_answers; exit 1; }   # directly before the move: the server may have come back meanwhile
       rb_still || exit 1
     else "$N" "$TB/deploy/release.mjs" verify "$OLD"; fi
-    ROUT=$("$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER" --accept-schema-ahead "$LEDGER" 2>&1) && RRC=0 || RRC=$?
+    RBM=1; rb_tool "$N" "$TB/deploy/release.mjs" rollback --attended --to "$OLD" --ledger-head "$LEDGER" --accept-schema-ahead "$LEDGER" && RRC=0 || RRC=$?; ROUT=$TOUT
     CUR=$(readlink "$ROOT/current") || CUR=unreadable; PREV=$(readlink "$ROOT/previous") || PREV=unreadable
     if [ "$CUR" != "releases/$OLD" ]; then
       rb_show "$ROUT"

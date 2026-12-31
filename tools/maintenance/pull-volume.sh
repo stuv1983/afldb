@@ -6,7 +6,8 @@
 #   sudo pull-volume.sh activate <dir> <image>         mount it over <dir>, now and at every start (a systemd mount unit)
 #        pull-volume.sh check    <dir> <image> <MiB>   read-only: mounted, the recorded filesystem, right size, fully allocated, right owner
 #   sudo pull-volume.sh rollback <dir> <image>         unmount, copy what arrived since back into <dir>; the image is kept. Repeat it after any interruption;
-#                                                      after a completed one it proves the result again and changes nothing
+#                                                      after a completed one it proves the result again and changes nothing. If copies are missing by then
+#                                                      it ends with UNVERIFIED (exit 3): it cannot know whether a later pull removed them or they were lost
 #
 # Why a file and not a quota: the disks of the pull machine were made without quota support. ext4 needs it switched on while unmounted, XFS needs a
 # new mount, and both would stop everything else on that disk. The file changes no existing filesystem, mount or partition.
@@ -46,7 +47,7 @@ RESERVE_MIB="${AFLDB_PULL_VOLUME_RESERVE_MIB:-51200}"   # free space that must r
 [[ "$RESERVE_MIB" =~ ^[1-9][0-9]{0,7}$ ]] || stop "AFLDB_PULL_VOLUME_RESERVE_MIB is not a whole number"
 unit=$(systemd-escape -p --suffix=mount "$dir"); file=/etc/systemd/system/$unit
 OPTIONS=nodev,nosuid,noexec,noatime,nodiscard
-tmp='' work=''
+tmp='' work='' bad_marks=()
 size() { [[ "$mib" =~ ^[1-9][0-9]{0,6}$ ]] || stop "the size in MiB is missing"; }
 
 # ---------------------------------------------------------------------------------------------------------------- who may change the paths
@@ -130,8 +131,22 @@ foreign_unit() { # a unit file, a drop-in or a link of that name that this scrip
   done; return 1
 }
 same() { local d; d=$(rsync -rlpgoc --delete --itemize-changes --dry-run "$1/" "$2/") || stop "the comparison itself failed"; [[ -z "$d" ]]; }   # equal names, bytes, owners and modes
+own_dump() { # TREE MARKER: that marker's own dump is there, and it is the one its own sidecar describes: one line, this name, these bytes
+  local x=${2##*/.verified-} h n
+  [[ -f "$1/$x" && ! -L "$1/$x" && -f "$1/$x.sha256" && ! -L "$1/$x.sha256" && "$(wc -l < "$1/$x.sha256")" == 1 ]] || return 1
+  read -r h n < "$1/$x.sha256"; [[ "${n#\*}" == "$x" && "$h" =~ ^[0-9a-f]{64}$ && "$(sha256sum < "$1/$x" | cut -d' ' -f1)" == "$h" ]]
+}
+untrue() { # TREE: sets bad_marks to the markers in it that no dump of their own supports (review R10-01). Such a marker is never carried over: without it a pull verifies the dump itself
+  local m; bad_marks=()
+  for m in "$1"/.verified-*; do
+    [[ -e "$m" || -L "$m" ]] || continue
+    if own_dump "$1" "$m"; then continue; fi
+    [[ "${m##*/}" =~ ^\.verified-[A-Za-z0-9_-]+\.dump$ ]] || stop "$img holds a marker with a name that no pull writes: ${m##*/}"
+    bad_marks+=("--exclude=/${m##*/}"); echo "NOTE ${m##*/} in $img has no dump of its own, or not the bytes its checksum names: the marker is not trusted and not in $dir from there"
+  done
+}
 finished() { # there is no record: is this what a completed rollback leaves (its last line may never have arrived)? Everything is proved again; no copy, owner, unit or record is changed
-  local p a='' at d n x since
+  local p a='' at d n x
   for p in "$record".rolled-back.*; do [[ ! "$p" =~ \.rolled-back\.[0-9]{8}T[0-9]{6}Z$ ]] || a=$p; done   # sorted by time: the last completed one
   [[ -n "$a" ]] || stop "$record is missing, and no completed rollback of $dir is recorded beside it; nothing was changed"
   record=$a; ours; at=${a##*.}   # the image is still that record's: same path, same filesystem
@@ -144,18 +159,14 @@ finished() { # there is no record: is this what a completed rollback leaves (its
   idle; clear_mnt
   d=$(dumpe2fs -h "$img" 2> /dev/null) && ! grep -q needs_recovery <<< "$d" || stop "$img was not unmounted cleanly, or cannot be read: that is no completed rollback; nothing was changed"
   trap tidy EXIT; make_mnt; mount -o loop,ro,noload "$img" "$tmp"
-  d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
+  untrue "$tmp"; d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
   umount "$tmp"; rmdir -- "$tmp"; tmp=
   d=$(grep -v '^\.' <<< "$d" || true); n=$(sed -n 's/^[>c][fdL]+* //p' <<< "$d")   # n: what is missing altogether
   x=$(grep -vE '^[>c][fdL]\++ ' <<< "$d" || true); [[ -z "$x" ]] || { head -n 20 <<< "$x" >&2; stop "a copy in $dir differs from the one in $img; nothing was changed"; }
-  if [[ -n "$n" ]]; then   # only a later pull may have removed old copies (its retention), and it removes dump, checksum and marker together
-    since=$(find "$dir" -maxdepth 1 -name '.verified-*.dump' -newermt "${at:0:4}-${at:4:2}-${at:6:2} ${at:9:2}:${at:11:2}:${at:13:2} UTC" | wc -l)
-    [[ "$since" != 0 ]] || { head -n 20 <<< "$n" >&2; stop "$dir does not hold everything that $img holds, and no pull has run since; nothing was changed"; }
-    while read -r x; do
-      p=${x#.verified-}; p=${p%.sha256}
-      [[ "$p" == *.dump && "$p" != */* && ! -e "$dir/$p" && ! -e "$dir/$p.sha256" && ! -e "$dir/.verified-$p" ]] || stop "$dir lacks $x, and that is not a copy that a later pull removed whole; nothing was changed"
-    done <<< "$n"
-    echo "NOTE $since later pull(s) verified copies since; $(grep -c '^\.verified-' <<< "$n" || true) older verified copies are gone from $dir, as the pull's retention removes them. $img still holds them"
+  if [[ -n "$n" ]]; then   # C8 r11 (review R10-02): the script of before the volume, which pulls here after a rollback, leaves no record of what it removed. So nothing here can tell retention from loss
+    head -n 40 <<< "$n" >&2
+    echo "UNVERIFIED: the rollback of $at is recorded as completed, but $(grep -c '' <<< "$n") file(s) that $img holds are not in $dir (above). Nothing here shows why: a later pull's retention may have removed them, or they were lost. Compare them with the log of the pull; $img still holds them; nothing was changed" >&2
+    exit 3
   fi
   sync -- "$(dirname -- "$dir")"   # the last call of a completed rollback; it may have been the one that was cut
   echo "ROLLED BACK already, at $at; proved again now, and no copy, owner, unit or record was changed: $img and its record, no mount, no unit, $dir with its owner, mode and copies. The pull refuses until a volume is active again or its earlier script is restored"
@@ -196,6 +207,10 @@ create)
   free=$(( $(stat -f -c '%S*%a' -- "$(dirname "$img")") / 1048576 )); used=$(du -sm -- "$dir" | cut -f1)
   (( free >= mib + RESERVE_MIB )) || stop "$free MiB free; $mib for the file and $RESERVE_MIB for the others are needed"
   (( used * 2 <= mib )) || stop "$dir holds $used MiB, more than half of $mib"
+  for m in "$dir"/.verified-*; do   # review R10-01: a volume never begins with a marker that nothing supports
+    [[ -e "$m" || -L "$m" ]] || continue
+    own_dump "$dir" "$m" || stop "${m##*/} in $dir has no dump of its own with the bytes its checksum names: run a pull (the present script sets a marker without a dump aside), or look into that copy; nothing was made"
+  done
   # Built under a random name in a private directory, and given its own name at the end by a hard link, which refuses to replace anything.
   trap tidy EXIT; work=$(mktemp -d -- "$img.new.XXXXXXXX"); (set -o noclobber; : > "$work/image")
   nice -n 19 ionice -c 3 dd if=/dev/zero of="$work/image" bs=1M count="$mib" conv=fsync,notrunc status=none
@@ -249,8 +264,9 @@ rollback)
   # Not read-only: after a power cut ext4 must first replay its journal.
   mount -o "loop,$OPTIONS" "$img" "$tmp"
   if [[ -e "$stage" || -L "$stage" ]]; then [[ -d "$stage" && ! -L "$stage" ]] || stop "$stage is not a directory"; find "$stage" -mindepth 1 -maxdepth 1 -type f -delete; rmdir -- "$stage"; fi
+  untrue "$tmp"
   # Conflicts are looked for before anything is written: a marker must never appear beside a dump that it does not describe.
-  d=$(rsync -rlc --existing --itemize-changes --dry-run "$tmp/" "$dir/") || stop "the comparison itself failed; $img is not mounted and will not be; repeat rollback"
+  d=$(rsync -rlc --existing --itemize-changes --dry-run "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; $img is not mounted and will not be; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true)
   [[ -z "$d" ]] || { head -n 20 <<< "$d" >&2; stop "a copy in $dir differs from the one in $img; nothing was copied, both are kept, the pull stays blocked: compare them, then repeat rollback"; }
   mkdir -m 700 -- "$stage" || stop "nothing could be written to $dir (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
@@ -258,9 +274,9 @@ rollback)
   d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.verified-*' "$tmp/" "$dir/") || stop "the comparison itself failed; no marker was copied; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "the copies in $dir are not complete; no marker was copied; repeat rollback"
   sync -f -- "$dir"
-  copy --include='/.verified-*' --exclude='*'
+  copy "${bad_marks[@]}" --include='/.verified-*' --exclude='*'
   rmdir -- "$stage"
-  d=$(rsync -rlc --itemize-changes --dry-run "$tmp/" "$dir/") || stop "the comparison itself failed; repeat rollback"
+  d=$(rsync -rlc --itemize-changes --dry-run "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "$dir does not hold everything that $img holds; repeat rollback"
   sync -f -- "$dir"; umount "$tmp"; rmdir -- "$tmp"; tmp=
   open_below; sync -- "$dir"   # every copy is proved; from here on the directory is the pull's again
