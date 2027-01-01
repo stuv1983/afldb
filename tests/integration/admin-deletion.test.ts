@@ -33,6 +33,7 @@ import {
   type AccountDeletionResult,
   type AccountDeletionTestHooks,
 } from '@/db/queries/admin-deletion';
+import { issueTemporaryPasswordInTransaction } from '@/db/queries/admin-credentials';
 import { redeemInviteInTransaction, revokeOpenInvite, storePendingEnrolment } from '@/db/queries/admin-invites';
 import { runLifecycleSteps } from '@/db/queries/admin-users';
 
@@ -571,11 +572,12 @@ describe('refusals change nothing', () => {
 });
 
 describe('two administrators at once', () => {
-  /** Runs `second` while `first` holds the lifecycle lock, proven blocked. */
-  async function race<T>(
-    first: (hooks: { afterLock: () => Promise<void> }) => Promise<AccountDeletionResult>,
+  /** Runs `second` while `first` holds its locks, proven blocked. */
+  async function race<F, T>(
+    first: (hooks: { afterLock: () => Promise<void> }) => Promise<F>,
     second: () => Promise<T>,
-  ): Promise<[AccountDeletionResult, T]> {
+    waitsFor = 'advisory',
+  ): Promise<[F, T]> {
     const [holder, waiter] = [await pidOf(sql1), await pidOf(sql2)];
     let later: Promise<T> | undefined;
     const one = await first({
@@ -583,11 +585,11 @@ describe('two administrators at once', () => {
         later = second();
         later.catch(() => undefined);
         await waitForBlock(holder, waiter);
-        // The row locks alone would block it too: it is the lifecycle lock that it waits for.
+        // The row locks alone would block a lifecycle change too: it is the lifecycle lock that it waits for.
         const waiting = await observer<{ type: string }[]>`
           SELECT locktype AS type FROM pg_locks WHERE pid = ${waiter} AND NOT granted
         `;
-        expect(waiting.map((w) => w.type)).toEqual(['advisory']);
+        expect(waiting.map((w) => w.type)).toEqual([waitsFor]);
       },
     });
     return [one, await later!];
@@ -635,6 +637,46 @@ describe('two administrators at once', () => {
     const [left] = await observer<{ role: string }[]>`SELECT role FROM auth_users WHERE id = ${a.id}`;
     expect(left.role).toBe('super_admin');
   });
+
+  /** b changes a while a deletes b: whoever is second is refused, and one super admin who can sign in is left. */
+  async function againstTheActor(
+    change: (sql: postgres.Sql, b: Account, a: Account, hooks: object) => Promise<unknown>,
+    deletionFirst: boolean, refusal: object, waitsFor?: string,
+  ) {
+    const a = await account('super_admin');
+    const b = await account('super_admin');
+    const scope = { countScope: [a.id, b.id] };
+    const [one, two] = deletionFirst
+      ? await race((hooks) => remove(sql1, input(a, b), { ...hooks, ...scope }), () => change(sql2, b, a, scope), waitsFor)
+      : await race((hooks) => change(sql1, b, a, { ...hooks, ...scope }), () => remove(sql2, input(a, b), scope), waitsFor);
+    expect(one).toMatchObject({ ok: true });
+    expect(two).toMatchObject({ ok: false, ...refusal });
+    expect([await exists(a.id), await exists(b.id)]).toEqual([true, !deletionFirst]);
+    const [{ usable }] = await observer<{ usable: number }[]>`
+      SELECT count(*)::int AS usable FROM auth_users
+       WHERE id = ANY(${[a.id, b.id]}) AND role = 'super_admin' AND disabled_at IS NULL AND NOT must_change_password`;
+    expect(usable).toBe(1);
+  }
+
+  const deactivate = (sql: postgres.Sql, actor: Account, target: Account, hooks: object) =>
+    sql.begin((tx) => runLifecycleSteps(tx, {
+      action: 'deactivate', actorId: actor.id, actorLabel: actor.email, targetId: target.id,
+      expectedRole: 'super_admin', expectedActive: true, reason: 'race test', confirmEmail: target.email,
+    }, hooks));
+  it('a deactivation of the deleting administrator: after the deletion it is refused', () =>
+    againstTheActor(deactivate, true, { code: 'forbidden' }));
+  it('a deactivation of the deleting administrator: before the deletion it stops the deletion', () =>
+    againstTheActor(deactivate, false, { code: 'forbidden' }));
+
+  // A password reset takes the two row locks and not the lifecycle lock.
+  const reset = (sql: postgres.Sql, actor: Account, target: Account, hooks: object) =>
+    sql.begin((tx) => issueTemporaryPasswordInTransaction(tx, {
+      actorId: actor.id, actorSessionTokenHash: actor.token, targetId: target.id, newPasswordHash: 'scrypt$test$temporary',
+    }, hooks));
+  it('a password reset of the deleting administrator: after the deletion it is refused', () =>
+    againstTheActor(reset, true, { reason: 'actor_stale' }, 'transactionid'));
+  it('a password reset of the deleting administrator: before the deletion it stops the deletion', () =>
+    againstTheActor(reset, false, { code: 'forbidden' }, 'transactionid'));
 });
 
 describe('who may do it in the database', () => {

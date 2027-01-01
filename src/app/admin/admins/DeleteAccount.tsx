@@ -1,11 +1,12 @@
 'use client';
 
-import { startTransition, useActionState, useState } from 'react';
+import { startTransition, useActionState, useState, type RefObject } from 'react';
 
 import {
   deleteAccount, previewAccountDeletion,
   type DeletionPreviewState, type DeletionState,
 } from '@/app/admin/admins/delete-actions';
+import { useConfirmationFocus } from '@/components/admin/use-confirmation-focus';
 import {
   deletionEligibility,
   isActive,
@@ -24,7 +25,8 @@ import {
  * A success removes this card, so the result is reported upwards and the
  * list prints it. The password and code are never kept: React clears the
  * uncontrolled fields when the action returns, and only the typed email,
- * which is not a secret, survives a refusal.
+ * which is not a secret, survives a refusal. The open form is a component of
+ * its own, so Cancel forgets the address and the last refusal with it.
  */
 export function DeleteAccount({
   account, actor, viableOtherSuperAdmins, onDeleted,
@@ -35,25 +37,19 @@ export function DeleteAccount({
   onDeleted: (message: string) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const [confirmEmail, setConfirmEmail] = useState('');
+  const { openerRef, panelRef } = useConfirmationFocus<HTMLElement>(open);
   const [preview, loadPreview, loading] = useActionState<DeletionPreviewState, FormData>(
     previewAccountDeletion, {},
   );
-  const [state, submit, pending] = useActionState<DeletionState, FormData>(async (previous, formData) => {
-    const next = await deleteAccount(previous, formData);
-    if (next.deletedId !== undefined && next.message) onDeleted(next.message);
-    return next;
-  }, {});
 
   if (account.id === actor.id) return null;
   const decision = deletionEligibility(actor, account, viableOtherSuperAdmins);
-  const headingId = `delete-heading-${account.id}`;
-  const active = isActive(account);
 
   if (!open) {
     return (
       <div className="delete-account">
         <button
+          ref={openerRef}
           className="btn btn-secondary btn-danger"
           type="button"
           disabled={!decision.allowed}
@@ -77,11 +73,45 @@ export function DeleteAccount({
     );
   }
 
+  return (
+    <DeleteForm
+      account={account}
+      panelRef={panelRef}
+      preview={preview}
+      loading={loading}
+      onDeleted={onDeleted}
+      onCancel={() => setOpen(false)}
+    />
+  );
+}
+
+/** What is removed and kept, and the three things asked for. Mounted only while it is open. */
+function DeleteForm({
+  account, panelRef, preview, loading, onDeleted, onCancel,
+}: {
+  account: LifecycleAccountState & { email: string };
+  panelRef: RefObject<HTMLElement | null>;
+  preview: DeletionPreviewState;
+  loading: boolean;
+  onDeleted: (message: string) => void;
+  onCancel: () => void;
+}) {
+  const [confirmEmail, setConfirmEmail] = useState('');
+  const [state, submit, pending] = useActionState<DeletionState, FormData>(async (previous, formData) => {
+    const next = await deleteAccount(previous, formData);
+    if (next.deletedId !== undefined && next.message) onDeleted(next.message);
+    return next;
+  }, {});
+  const headingId = `delete-heading-${account.id}`;
+  const errorId = `delete-error-${account.id}`;
+  // The refusal does not say which of the two secrets was wrong, so it describes every field and marks none invalid.
+  const describedBy = state.error ? errorId : undefined;
+  const active = isActive(account);
   const references = preview.references ?? [];
   const total = references.reduce((sum, ref) => sum + ref.count, 0);
 
   return (
-    <section className="delete-account delete-account-open" aria-labelledby={headingId}>
+    <section ref={panelRef} className="delete-account delete-account-open" aria-labelledby={headingId}>
       <h3 id={headingId}>Permanently delete {account.email}</h3>
       <p>
         This cannot be undone, by you or anybody else.
@@ -140,6 +170,7 @@ export function DeleteAccount({
           spellCheck={false}
           value={confirmEmail}
           onChange={(event) => setConfirmEmail(event.target.value)}
+          aria-describedby={describedBy}
         />
         <label htmlFor={`delete-password-${account.id}`}>Your password</label>
         <input
@@ -148,6 +179,7 @@ export function DeleteAccount({
           type="password"
           required
           autoComplete="current-password"
+          aria-describedby={describedBy}
         />
         <label htmlFor={`delete-totp-${account.id}`}>A new code from your authenticator</label>
         <input
@@ -158,8 +190,9 @@ export function DeleteAccount({
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={7}
+          aria-describedby={describedBy}
         />
-        {state.error && <p className="notice" role="alert">{state.error}</p>}
+        {state.error && <p className="notice" id={errorId} role="alert">{state.error}</p>}
         <div className="delete-account-actions">
           <button
             className="btn btn-danger"
@@ -172,7 +205,7 @@ export function DeleteAccount({
             className="btn btn-secondary"
             type="button"
             disabled={pending}
-            onClick={() => { setOpen(false); setConfirmEmail(''); }}
+            onClick={onCancel}
           >
             Cancel
           </button>

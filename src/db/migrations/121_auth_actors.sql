@@ -44,11 +44,18 @@
 -- it as SECURITY DEFINER. afldb_app and afldb_import get nothing. Mirrored
 -- in tools/maintenance/privileges.sql.
 --
+-- Locks: ACCESS EXCLUSIVE on every table with an author, held to the end of
+-- the transaction. lock_timeout below makes a busy table end the migration
+-- with nothing changed, instead of queueing every reader behind it: run it
+-- with the writers stopped, and run it again if it was refused.
+--
 -- Deployment order: this migration and db:privileges BEFORE the code that
 -- deletes accounts. The code before it works unchanged on this schema.
 -- Rollback: possible only while no actor is deleted, by repointing the
 -- constraints back; afterwards the ledgers hold ids auth_users lacks.
 -- =====================================================================
+
+SET LOCAL lock_timeout = '10s';
 
 CREATE TABLE auth_actors (
   id         integer     PRIMARY KEY,

@@ -102,7 +102,7 @@ export const FIXTURE_USER_IDS: readonly number[] = FIXTURE_USERS.map((u) => u.id
 export const FIXTURE_EMAILS: readonly string[] = [...new Set(FIXTURE_USERS.map((u) => u.email))];
 export const FIXTURE_AUDIT_IDS: readonly number[] = FIXTURE_AUDITS.map((a) => a.id);
 
-/** The only two foreign keys into auth_users the closure may hold references through. */
+/** The only two foreign keys into an account (or, since migration 121, its actor) the closure may hold references through. */
 export const AUDIT_FK = 'public.auth_audit_log.actor_user_id';
 export const SESSION_FK = 'public.auth_sessions.user_id';
 
@@ -610,8 +610,10 @@ export function postgresIssue248Db(tx: TransactionSql): Issue248Db {
   return {
     async readState(actorEmail, lock) {
       if (lock) {
-        // Locking the accounts also blocks any new row referencing them (FK KEY SHARE).
+        // Locking the accounts, and their actors since migration 121, also blocks any new row referencing them (FK KEY SHARE).
         await tx`SELECT id FROM auth_users WHERE id = ANY(${USER_IDS}) OR lower(email) = ANY(${EMAILS}) FOR UPDATE`;
+        const [{ actors }] = await tx<{ actors: boolean }[]>`SELECT to_regclass('public.auth_actors') IS NOT NULL AS actors`;
+        if (actors) await tx`SELECT id FROM auth_actors WHERE id = ANY(${USER_IDS}) FOR UPDATE`;
         await tx`SELECT id FROM admin_invites WHERE id = ${FIXTURE_INVITE.id} OR lower(email) = ANY(${EMAILS}) FOR UPDATE`;
         await tx`SELECT id FROM auth_audit_log WHERE id = ANY(${AUDIT_IDS}) OR actor_user_id = ANY(${USER_IDS}) FOR UPDATE`;
         await tx`SELECT id FROM auth_sessions WHERE id = ANY(${SESSION_IDS}) OR user_id = ANY(${USER_IDS}) FOR UPDATE`;
@@ -640,6 +642,7 @@ export function postgresIssue248Db(tx: TransactionSql): Issue248Db {
           FROM auth_sessions
          WHERE id = ANY(${SESSION_IDS}) OR user_id = ANY(${USER_IDS})
          ORDER BY id`;
+      // Since migration 121 (AFLDB-ISSUE-452) every attribution points at auth_actors and only the sessions at auth_users.
       const fkDefs = await tx<{ schema: string; table: string; column: string; arity: number }[]>`
         SELECT n.nspname AS schema, r.relname AS table, a.attname AS column,
                cardinality(c.conkey)::int AS arity
@@ -647,7 +650,8 @@ export function postgresIssue248Db(tx: TransactionSql): Issue248Db {
           JOIN pg_class r ON r.oid = c.conrelid
           JOIN pg_namespace n ON n.oid = r.relnamespace
           JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1]
-         WHERE c.contype = 'f' AND c.confrelid = 'public.auth_users'::regclass
+         WHERE c.contype = 'f' AND c.conrelid <> 'public.auth_users'::regclass
+           AND c.confrelid IN ('public.auth_users'::regclass, to_regclass('public.auth_actors'))
          ORDER BY 1, 2, 3`;
       const foreignKeys: ForeignKeyRef[] = [];
       for (const fk of fkDefs) {

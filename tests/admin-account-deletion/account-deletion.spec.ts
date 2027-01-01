@@ -133,16 +133,25 @@ test('refuses a wrong password and a wrong code alike, keeps the typed address a
   const target = await account('admin', 'target');
   const page = await bossPage(browser);
   const form = await openForm(page, target);
+  await expect(form.getByLabel(/to confirm/)).toBeFocused(); // the button that opened it is gone
   for (const wrong of [{ password: 'wrong password' }, { code: '000000' }]) {
     await fill(form, target.email, wrong);
     await form.getByRole('button', { name: 'Delete this account permanently' }).click();
     await expect(form.getByRole('alert')).toContainText('password or authenticator code was not accepted');
+    await expect(form.getByLabel('Your password')).toHaveAccessibleDescription(/was not accepted/);
     await expect(form.getByLabel('Your password')).toHaveValue('');
     await expect(form.getByLabel(/to confirm/)).toHaveValue(target.email);
   }
   expect(await exists(target.id)).toBe(true);
   await form.getByRole('button', { name: 'Cancel' }).click();
   await expect(form).toBeHidden();
+  const opener = (await card(page, target.email)).getByRole('button', { name: 'Delete permanently…' });
+  await expect(opener).toBeFocused();
+  // By keyboard again: a fresh form, without the address or the refusal of the cancelled one.
+  await page.keyboard.press('Enter');
+  await expect(form.getByLabel(/to confirm/)).toBeFocused();
+  await expect(form.getByLabel(/to confirm/)).toHaveValue('');
+  await expect(form.getByRole('alert')).toHaveCount(0);
 });
 
 test('deletes a deactivated super admin from the closed list', async ({ browser }) => {
@@ -171,9 +180,9 @@ test('a signed-out browser cannot reach the page', async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 
-for (const [name, width, height] of [['desktop', 1440, 900], ['tablet', 834, 1112], ['phone', 390, 844], ['narrow', 320, 640]] as const) {
+for (const [name, width, height] of [['desktop', 1440, 900], ['tablet', 834, 1112], ['phone', 390, 844], ['small phone', 375, 667], ['narrow', 320, 640]] as const) {
   test(`fits and stays usable at ${name} width`, async ({ browser }) => {
-    const target = await account('admin', `a-rather-long-administrator-address-${name}`);
+    const target = await account('admin', `a-rather-long-administrator-address-${name.replace(' ', '-')}`);
     for (const colorScheme of ['light', 'dark'] as const) {
       const page = await bossPage(browser, { viewport: { width, height }, colorScheme });
       const form = await openForm(page, target);

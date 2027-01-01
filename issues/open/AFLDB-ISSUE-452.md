@@ -29,8 +29,11 @@ request, for review only. No merge, no application of migration 121 to DEV or pr
 
 ## Deployment, when approved
 
-1. Backup. 2. Migration 121 (short exclusive locks on every table with an author; all existing rows are checked). 3. `db:privileges`. 4. The application.
-The application before this change works unchanged on the new schema. Going back: the old application at any time; the schema only while nothing has been deleted.
+1. Backup. 2. Stop the writers (timers, imports). 3. Migration 121: exclusive locks on every table with an author until it ends, and every existing row is checked. If a lock is not free within 10 s it ends with nothing changed; run it again.
+4. `db:privileges`. 5. The application, then the writers.
+
+**Going back.** The application before this change runs on the new schema. Once an account has been deleted it has gaps: its lists of invitations and submissions join `auth_users`, so entries of a deleted account are missing there and that submission
+page finds no row (the data is not touched), and it lacks the check that stops an enrolment whose invitation was closed meanwhile. The schema itself can go back only while nothing has been deleted.
 
 ## Validation
 
