@@ -167,6 +167,8 @@ guest() { # runs in the machine as root, from a systemd unit
     mkdir -p /t/all2 && mount -o loop,ro,noload $I /t/all2; t "every copy of the image is put back" setpriv --reuid 1000 --regid 1000 --clear-groups rsync -a --ignore-existing /t/all2/ $D/; umount /t/all2; mv $D/$X $D/$X.sha256 /t/; del "/t/.verified-$X"
     ok "premise: the marker is there and its dump is not" "$([ -e $D/.verified-$X ] && [ ! -e $D/$X ]; echo $?)"; no "a marker without its dump is not complete" 'UNVERIFIED' $V rollback $D $I; mv /t/$X /t/$X.sha256 $D/; t "with every copy: the completed result" back; umount /t/below
     # R10-01: markers in the image that nothing supports are not carried over, and a volume does not begin with one
+    # The copies of the loops came back with the image. They leave again: the power cuts below make dumps with the same names and other bytes, and the tool rightly refuses that
+    mkdir /srv/gone/e; mv $D/afldb_prod-202[78]* $D/.verified-afldb_prod-202[78]* /srv/gone/e/; ok "premise: no dump of the loops is left, and the first copies are" "$([ "$(ls -A $D | grep -c 'prod-202[78]')" = 0 ] && good; echo $?)"
     del "$I"; mv $D.volume.rolled-back.* /srv/gone/d/; Y=afldb_prod-20270301-022500.dump Z=afldb_prod-20270302-022500.dump
     : > "$D/.verified-$Y"; no "R10-01: create refuses a directory with a marker that has no dump" 'no dump of its own' $V create $D $I 200; ok "R10-01: ... and made nothing" "$([ ! -e $I ] && [ ! -e $D.volume ]; echo $?)"; del "$D/.verified-$Y"
     t "a volume for the marker cases" $V create $D $I 200; t "activated for them" $V activate $D $I; mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below
