@@ -547,12 +547,10 @@ describe('AFLDB-ISSUE-186: the retired contributor role cannot authenticate, but
   });
 
   it('test H: uploaded_by/reviewed_by FK attribution to a contributor row is untouched by retirement', async () => {
-    // This issue changes no schema and mutates no data_submissions row; the
-    // FK that makes that history durable is migration 023's, unmodified
-    // here. Proven the same way the deactivation case above proves it: the
-    // referencing row exists and the referenced account cannot be deleted
-    // out from under it -- retirement narrows WHO can sign in, never what
-    // a past submission is attributed to.
+    // Retirement narrows WHO can sign in, never what a past submission is
+    // attributed to. Since migration 121 (AFLDB-ISSUE-452) that holds even
+    // when the account is deleted: the row keeps naming the permanent actor,
+    // and the actor itself cannot be removed from under it.
     const target = await createAccount({ role: 'contributor' });
     const [submission] = await observer<{ id: number }[]>`
       INSERT INTO data_submissions (dataset, filename, content, content_sha256, uploaded_by, row_count)
@@ -560,17 +558,15 @@ describe('AFLDB-ISSUE-186: the retired contributor role cannot authenticate, but
       RETURNING id
     `;
     try {
-      await expect(observer.begin(async (tx) => {
-        await tx`DELETE FROM auth_users WHERE id = ${target.id}`;
-      })).rejects.toMatchObject({ code: '23503' });
+      await observer`DELETE FROM auth_users WHERE id = ${target.id}`;
+      await expect(observer`DELETE FROM auth_actors WHERE id = ${target.id}`)
+        .rejects.toMatchObject({ code: '23503' });
 
       const [row] = await observer<{ uploadedBy: number }[]>`
         SELECT uploaded_by AS "uploadedBy" FROM data_submissions WHERE id = ${submission.id}
       `;
       expect(row.uploadedBy).toBe(target.id);
     } finally {
-      // Must run before afterEach's DELETE FROM auth_users, or this
-      // fixture's own FK would refuse that cleanup for every later test.
       await observer`DELETE FROM data_submissions WHERE id = ${submission.id}`;
     }
   });

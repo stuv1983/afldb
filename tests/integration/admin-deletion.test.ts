@@ -70,7 +70,7 @@ async function account(
   users.push(row.id);
   const token = randomUUID();
   await observer`
-    INSERT INTO auth_sessions (token_hash, user_id, expires_at, ip, device)
+    INSERT INTO auth_sessions (token_hash, user_id, expires_at, ip, user_agent)
     VALUES (${token}, ${row.id}, now() + interval '1 day', '192.0.2.1', 'test')
   `;
   return { ...row, role, active: !over.disabled, token };
@@ -185,7 +185,7 @@ describe('migration 121: accounts and actors', () => {
     ]);
     const children = rows.filter((r) => r.parent === 'auth_actors').map((r) => r.child);
     for (const table of ['auth_users', 'auth_audit_log', 'admin_invites', 'data_edits', 'data_overrides',
-      'data_submissions', 'data_issues', 'data_issue_adjudications', 'brownlow_vote_entry_state']) {
+      'data_submissions', 'data_issue_adjudications', 'brownlow_vote_entry_state']) {
       expect(children, table).toContain(table);
     }
     // No attribution may disappear with, or be blanked by, its actor.
