@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### Administrator accounts can be deleted permanently (ISSUE-452) (1 January 2027; local branch, migration 121, not merged, not on DEV or production)
+### Administrator accounts can be deleted permanently (ISSUE-452) (2 January 2027; draft pull request, migration 121, not merged, not on DEV or production)
 
 - On `/admin/admins` a super admin can delete another admin or super admin for good, also a deactivated one. It asks for the address, the password and a new authenticator code. Nobody can delete their own account or the last super admin who can sign in.
 - The account, its credentials and its sessions are removed. Everything it edited, reviewed or decided stays unchanged and shows "Deleted account #N".
