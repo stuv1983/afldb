@@ -323,7 +323,8 @@ export function deletionMessage(
     case 'confirmation':
       return "Type the account's email exactly to confirm. Nothing was deleted.";
     case 'failed':
-      return 'The account was not deleted. Nothing was changed.';
+      // The connection may have gone during COMMIT, so this cannot say which.
+      return 'The result could not be confirmed. Reload this page to see whether the account still exists.';
     default:
       return lifecycleMessage(code, context);
   }

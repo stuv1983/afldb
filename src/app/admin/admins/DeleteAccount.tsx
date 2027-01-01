@@ -95,8 +95,8 @@ export function DeleteAccount({
         </li>
         <li>
           <strong>Kept:</strong> everything it edited, reviewed or uploaded, unchanged, shown as
-          “Deleted account #{account.id}”. Older audit entries keep the address they recorded at
-          the time.
+          “Deleted account #{account.id}”. Audit entries and invitations keep the address they
+          recorded at the time. Beta access for the address is separate.
         </li>
         <li>
           <strong>The address</strong> can be invited again later. That makes a new account, with

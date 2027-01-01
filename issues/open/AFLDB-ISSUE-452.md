@@ -1,0 +1,37 @@
+# AFLDB-ISSUE-452 — Permanent deletion of administrator accounts
+
+Owner requirement of 1 January 2027: remove old, unused admin and super admin accounts for good, in the administration interface. Until now an
+account could only be deactivated: every attribution was a foreign key into `auth_users`, and `afldb_auth` held no `DELETE`.
+
+## Design
+
+| Decision | Reason |
+|---|---|
+| Split the account (`auth_users`) from the actor (`auth_actors`: number, created, deleted) | The account can really go while history keeps a true, permanent author |
+| All attribution keys point at `auth_actors`; only `auth_sessions` still points at `auth_users` | No cascade into data, no blanked or reassigned author, no disabled constraint |
+| Triggers register and retire actors; a retired number is refused | No writer of accounts has to know the table; a restored sequence cannot give a new person an old history |
+| `auth_users.id → auth_actors.id` is deferred | The actor is registered after the account row; `ON CONFLICT DO UPDATE` must not leave stray actors |
+| One transaction under the existing lifecycle lock | A deletion and a demotion cannot together remove the last super admin |
+| Password and authenticator code again, compared with the locked row; the code is spent | A stolen session or an open browser cannot delete anybody |
+| Closing the invitation is part of the enrolment's own transaction | An enrolment in flight cannot bring the account back |
+| Audit row without the address, in the same transaction | No row, no deletion; no unnecessary personal data |
+
+What is removed and kept, for the operator: `docs/admin-and-beta.md`, "Deleting an administrator permanently".
+
+Files: `src/db/migrations/121_auth_actors.sql`, `src/db/queries/admin-deletion.ts`, `src/app/admin/admins/delete-actions.ts` and
+`DeleteAccount.tsx`, `src/lib/auth/admin-lifecycle.ts`, `tools/maintenance/privileges.sql`, `tools/db/promotion-inventory.ts`.
+
+## Constraint on publishing
+
+The release rule of ISSUE-351 forbids a migration numbered 121 or above on any `origin` branch until its row N closes
+(`docs/v2/evidence/cycle-20261224b/351/RELEASE-READINESS.md`). So `claude/issue-452-account-deletion` stays on the workstation. ISSUE-432 and ISSUE-425
+also planned to use 121; whichever goes second takes the next number (file name, `profile.production.env`, `tests/gap029-ops.test.ts`).
+
+## Deployment, when approved
+
+1. Backup. 2. Migration 121 (short exclusive locks on every table with an author; all existing rows are checked). 3. `db:privileges`. 4. The application.
+The application before this change works unchanged on the new schema. Going back: the old application at any time; the schema only while nothing has been deleted.
+
+## Validation
+
+@VALIDATION@

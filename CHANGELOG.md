@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Administrator accounts can be deleted permanently (ISSUE-452) (1 January 2027; local branch, migration 121, not merged, not on DEV or production)
+
+- On `/admin/admins` a super admin can delete another admin or super admin for good, also a deactivated one. It asks for the address, the password and a new authenticator code. Nobody can delete their own account or the last super admin who can sign in.
+- The account, its credentials and its sessions are removed. Everything it edited, reviewed or decided stays unchanged and shows "Deleted account #N".
+- Migration 121 adds `auth_actors`, a permanent number for every account without personal data, and points every attribution at it.
+- An invitation that is revoked while somebody is enrolling no longer creates the account.
+
 ### Decision papers and release checklist (30 December 2026; records only)
 
 - Six separate backup approvals, the DEV proxy approval (ISSUE-430), the ISSUE-332 and OD-12 decision papers, one release checklist with a timeline (ISSUE-351) and a renewed Astra file list: [record](docs/v2/evidence/cycle-20261230b/README.md). No approval is recorded and nothing was installed.

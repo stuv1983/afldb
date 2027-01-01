@@ -227,6 +227,11 @@ AFLDB_OWNER_DATABASE_URL="<owner DSN, candidate>" npm run db:privileges
 # 5. Verify against the incident record: ledger head (SELECT max(name) FROM afldb_meta.schema_migrations equals the
 #    pre-incident head), row counts of players, matches, player_match_stats, auth_users, data_edits; and that afldb_app
 #    cannot read auth_users (has_table_privilege('afldb_app','auth_users','SELECT') = false).
+#    Accounts deleted after the dump are back in it, with password, authenticator, sessions and open invitations (AFLDB-ISSUE-452).
+#    If the old database can still be read, list them there and delete each on /admin/admins straight after the start:
+#      SELECT id, deleted_at FROM auth_actors WHERE deleted_at > '<dump time>';
+#    Until then, before the start: UPDATE auth_users SET disabled_at = now() WHERE id IN (...);  and revoke their sessions and invitations.
+#    If it cannot be read, compare the restored account list with who should have access.
 # 6. Swap (the app is stopped; terminate stragglers), then start and gate.
 sudo -u postgres psql -c "ALTER DATABASE afldb_prod RENAME TO afldb_prod_broken_<stamp>"
 sudo -u postgres psql -c "ALTER DATABASE afldb_prod_restore_<stamp> RENAME TO afldb_prod"

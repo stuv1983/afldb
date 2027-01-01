@@ -36,6 +36,9 @@ import {
 import { redeemInviteInTransaction } from '@/db/queries/admin-invites';
 import { runLifecycleSteps } from '@/db/queries/admin-users';
 
+import { readLedger } from '../../tools/migration/rebuild_afl_api_adjudications';
+import { readLiveRegistrationState } from '../../tools/migration/rebuild_manual_registrations';
+
 const url = process.env.AFLDB_TEST_DATABASE_URL!;
 const authUrl = process.env.AFLDB_TEST_AUTH_DATABASE_URL;
 if (!authUrl) {
@@ -303,6 +306,46 @@ describe('a deletion removes the account and keeps its history', () => {
     expect([...await snapshot()]).toEqual(before);
   });
 
+  it('the rebuild capture still names a deleted author, without the address', async () => {
+    const actor = await account('super_admin');
+    const target = await account('admin');
+    const key = `i452:${randomUUID()}`;
+    overrideKeys.push(key);
+    await observer`
+      INSERT INTO data_overrides (entity_type, entity_key, field_group, override_values, admin_user_id)
+      VALUES ('players', ${key}, 'i452_fixture', ${observer.json({ value: 1 })}, ${target.id})
+    `;
+    const captured = async () => (await observer.begin((tx) => readLiveRegistrationState(tx)))
+      .overrides.find((row) => row.entityKey === key);
+    expect(await captured()).toMatchObject({ adminUserId: target.id, adminEmail: target.email, adminRole: 'admin' });
+    await remove(sql1, input(actor, target));
+    expect(await captured()).toMatchObject({
+      adminUserId: target.id, adminEmail: `deleted-account-${target.id}@deleted.invalid`, adminRole: 'contributor',
+    });
+  });
+
+  it('the rebuild ledger capture keeps a row whose author was deleted', async () => {
+    const target = await account('admin');
+    await observer.begin(async (tx) => {
+      // Constraints on evidence and identities are not the subject: a copy of the table that only the capture reads.
+      await tx`CREATE TEMP TABLE afl_api_identity_adjudications (LIKE public.afl_api_identity_adjudications) ON COMMIT DROP`;
+      const columns = await tx<{ name: string }[]>`
+        SELECT attname AS name FROM pg_attribute
+         WHERE attrelid = 'pg_temp.afl_api_identity_adjudications'::regclass AND attnum > 0 AND attnotnull
+      `;
+      for (const { name } of columns) {
+        await tx`ALTER TABLE pg_temp.afl_api_identity_adjudications ALTER COLUMN ${tx(name)} DROP NOT NULL`;
+      }
+      await tx`INSERT INTO pg_temp.afl_api_identity_adjudications (id, admin_user_id, created_at) VALUES (1, ${target.id}, now())`;
+      await tx`DELETE FROM public.auth_users WHERE id = ${target.id}`;
+      const { rows } = await readLedger(tx);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({
+        adminUserId: target.id, adminEmail: `deleted-account-${target.id}@deleted.invalid`, adminRole: 'contributor',
+      });
+    });
+  });
+
   it('a reused address is a new account: new id, no history, no role from the old one', async () => {
     const actor = await account('super_admin');
     const target = await account('super_admin');
@@ -353,6 +396,50 @@ describe('nothing is left that could bring the account back', () => {
       passwordHash: 'x', totpSecret: 'y', totpStep: 1,
     } as Parameters<typeof redeemInviteInTransaction>[1]))).rejects.toThrow(/INVITE_CLOSED/);
     expect(await observer`SELECT 1 FROM auth_users WHERE lower(email) = lower(${target.email})`).toEqual([]);
+  });
+});
+
+describe('an enrolment and a deletion of the same address at the same time', () => {
+  const redemption = (id: number, target: Account, actor: Account) => ({
+    invite: { id, email: target.email, role: 'admin', canManageAdmins: false, invitedBy: actor.id },
+    passwordHash: 'x', totpSecret: 'y', totpStep: 1,
+  } as Parameters<typeof redeemInviteInTransaction>[1]);
+  const byEmail = (email: string) => observer`SELECT 1 FROM auth_users WHERE lower(email) = lower(${email})`;
+
+  it('the deletion first: the waiting enrolment creates nothing', async () => {
+    const actor = await account('super_admin');
+    const target = await account('admin');
+    const id = await invite(target.email, actor.id);
+    const [holder, waiter] = [await pidOf(sql1), await pidOf(sql2)];
+    let enrolment: Promise<unknown> | undefined;
+    const deletion = await remove(sql1, input(actor, target), {
+      afterLock: async () => {
+        enrolment = sql2.begin((tx) => redeemInviteInTransaction(tx, redemption(id, target, actor)))
+          .then((value) => value, (error: Error) => error);
+        await waitForBlock(holder, waiter);
+      },
+    });
+    expect(deletion).toMatchObject({ ok: true });
+    expect(String(await enrolment)).toMatch(/INVITE_CLOSED/);
+    expect(await byEmail(target.email)).toEqual([]);
+  });
+
+  it('the enrolment first: the waiting deletion removes the account it reset', async () => {
+    const actor = await account('super_admin');
+    const target = await account('admin');
+    const id = await invite(target.email, actor.id);
+    const [holder, waiter] = [await pidOf(sql2), await pidOf(sql1)];
+    let deletion: Promise<AccountDeletionResult> | undefined;
+    const enrolment = await sql2.begin((tx) => redeemInviteInTransaction(tx, redemption(id, target, actor), {
+      afterLock: async () => {
+        deletion = remove(sql1, input(actor, target));
+        deletion.catch(() => undefined);
+        await waitForBlock(holder, waiter);
+      },
+    }));
+    expect(enrolment).toMatchObject({ ok: true });
+    expect(await deletion).toMatchObject({ ok: true });
+    expect(await byEmail(target.email)).toEqual([]);
   });
 });
 
@@ -468,6 +555,11 @@ describe('two administrators at once', () => {
         later = second();
         later.catch(() => undefined);
         await waitForBlock(holder, waiter);
+        // The row locks alone would block it too: it is the lifecycle lock that it waits for.
+        const waiting = await observer<{ type: string }[]>`
+          SELECT locktype AS type FROM pg_locks WHERE pid = ${waiter} AND NOT granted
+        `;
+        expect(waiting.map((w) => w.type)).toEqual(['advisory']);
       },
     });
     return [one, await later!];

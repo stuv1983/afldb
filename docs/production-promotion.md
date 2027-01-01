@@ -56,7 +56,8 @@ promoted by accident.
 
 | Table | Subsystem | Production-only | Treatment | Why |
 |---|---|---|---|---|
-| `auth_users` | auth | yes | **reinstate** (first) | Identities, hashes, TOTP secrets, roles. The authentication boundary. |
+| `auth_actors` | auth | yes | **reinstate** (first) | Permanent actor numbers, no personal data (migration 121, AFLDB-ISSUE-452). Every attribution points here, also those of deleted accounts. A dump made before migration 121 does not have it: restoring `auth_users` then creates one per account. |
+| `auth_users` | auth | yes | **reinstate** (second) | Identities, hashes, TOTP secrets, roles. The authentication boundary. |
 | `admin_invites` | auth | yes | reinstate | Outstanding invites keep working. FK → `auth_users`. |
 | `auth_sessions` | auth | yes | **reset** | Never crosses a database identity. Everyone logs in again. |
 | `auth_audit_log` | auth | yes | reinstate **+ marker** | Full history, then a `database.promoted` row so the log records the cutover itself. |
@@ -99,7 +100,7 @@ promoted rows already in production are protected by G3 (§6/§7 below), not by 
 authoritative source is `external_identities` itself, never a bridge artefact. (Its LIVE copy is
 nevertheless freeze-protected against writes between F0 and the swap: §4.0.)
 
-Reinstatement order is foreign-key order and is generated, not typed: `auth_users`, then
+Reinstatement order is foreign-key order and is generated, not typed: `auth_actors`, `auth_users`, then
 every table that references it and `external_grid_sources`, then `data_submission_rows`,
 `nl_search_review`, `nl_search_feedback`, `app_health_events` and `external_grids`, then
 `external_grid_axes` last. A table declared **historical-only** for the environment being

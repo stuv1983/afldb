@@ -36,7 +36,8 @@ async function signIn(page: Page, who: Account): Promise<void> {
   await sql`UPDATE auth_users SET totp_last_step = NULL WHERE id = ${who.id}`;
   await page.goto('/admin/login');
   const decline = page.getByRole('button', { name: 'Decline' });
-  if (await decline.count() > 0) await decline.click();
+  // It appears after hydration and would cover the page on a phone; the answer is kept in the context's state.
+  await decline.waitFor({ timeout: 10_000 }).then(() => decline.click(), () => undefined);
   await page.locator('input[name="email"]').fill(who.email);
   await page.locator('input[name="password"]').fill(PASSWORD);
   await page.locator('input[name="totp"]').fill(totpCode(who.secret));
@@ -183,8 +184,8 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['tablet', 834, 111
       expect(box.x + box.width).toBeLessThanOrEqual(width);
       for (const control of await form.locator('input:not([type=hidden]), button').all()) {
         const c = (await control.boundingBox())!;
-        expect(c.x + c.width).toBeLessThanOrEqual(box.x + box.width);
-        expect(c.height).toBeGreaterThanOrEqual(24);
+        expect(c.x + c.width).toBeLessThanOrEqual(box.x + box.width - 8); // inside the padding, not on the border
+        expect(c.height).toBeGreaterThanOrEqual(40);
       }
       // The five themes and two layouts an administrator can choose also apply here; none may push the form out.
       for (const layout of SITE_LAYOUTS) {

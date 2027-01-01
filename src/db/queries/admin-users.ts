@@ -20,14 +20,11 @@ import { auditInTransaction } from '@/lib/auth/session';
  * The administrators read model and the account lifecycle transaction
  * (AFLDB-ISSUE-155 Phase B, §26.7 and §26.10).
  *
- * There is no delete. §26.4 enumerates every foreign key that points at
- * `auth_users` -- `data_edits.admin_user_id`, `player_link_resolutions`,
- * `data_overrides` and the staging observation spine are NOT NULL, and all
- * of them are NO ACTION -- so a delete would either be refused by
- * PostgreSQL or, if it were made to succeed, would erase the attribution
- * those tables exist to keep. `afldb_auth` holds no DELETE on the table
- * either. Deactivation is the lifecycle primitive, and `disabled_at` was
- * already honoured by `getAdminUser` and `adminLogin` before this phase.
+ * There is no delete here. Permanent deletion is a separate transaction
+ * with its own proof, admin-deletion.ts (AFLDB-ISSUE-452): since migration
+ * 121 attributions reference `auth_actors`, which outlives the account.
+ * Deactivation is the reversible primitive, and `disabled_at` was already
+ * honoured by `getAdminUser` and `adminLogin` before this phase.
  *
  * `applyLifecycleMutation` takes its `sql` handle as an argument rather
  * than binding the module-level auth pool. The Server Actions hand it

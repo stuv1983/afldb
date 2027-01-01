@@ -396,7 +396,9 @@ export async function readLiveRegistrationState(tx: TransactionSql): Promise<Liv
            o.override_values::text AS "overrideValues",
            to_char(o.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "createdAt",
            to_char(o.updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "updatedAt",
-           o.admin_user_id AS "adminUserId", u.email AS "adminEmail", u.role AS "adminRole"
+           o.admin_user_id AS "adminUserId",
+           coalesce(u.email, ${DELETED_ACTOR_EMAIL_PREFIX}::text || o.admin_user_id || ${DELETED_ACTOR_EMAIL_SUFFIX}::text) AS "adminEmail",
+           coalesce(u.role, ${DELETED_ACTOR_ROLE}::text) AS "adminRole"
       FROM data_overrides o
       LEFT JOIN auth_users u ON u.id = o.admin_user_id
      WHERE o.entity_type = 'players'
@@ -547,6 +549,17 @@ export function planRegistrationReplay(
 // ---------------------------------------------------------------------------
 // Attribution actors
 // ---------------------------------------------------------------------------
+
+/**
+ * How a capture names the author of a record whose account was permanently deleted
+ * (AFLDB-ISSUE-452): the record keeps `auth_actors.id`, and no email or role is left to carry. The
+ * stand-in is unique per actor, is not an address anybody can hold (`.invalid`), and comes back as a
+ * disabled attribution-only account in the role that cannot sign in. Used by this capture and the
+ * ISSUE-235 ledger's; without it one deleted author would refuse every later rebuild.
+ */
+export const DELETED_ACTOR_EMAIL_PREFIX = 'deleted-account-';
+export const DELETED_ACTOR_EMAIL_SUFFIX = '@deleted.invalid';
+export const DELETED_ACTOR_ROLE: LifecycleRole = 'contributor';
 
 /** An attribution-only account to create: email and role, and nothing else. */
 export type AttributionOnlyActor = { email: string; role: LifecycleRole };

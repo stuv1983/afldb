@@ -866,6 +866,8 @@ describe('reinstatement order and generated SQL', () => {
     expect(sql).not.toContain("'auth_sessions'");
     expect(sql).toContain('setval');
     expect(sql).toContain("attidentity <> ''");
+    // AFLDB-ISSUE-452: past every deleted account too, whose number only auth_actors still holds; after the generic loop.
+    expect(sql).toMatch(/END LOOP;[\s\S]*max\(id\) FROM public\.auth_actors[\s\S]*setval\(pg_get_serial_sequence\('public\.auth_users', 'id'\), mx \+ 1, false\)/);
   });
 
   it('writes an explicit cutover marker that names what was reinstated, reset and left as a gap', () => {
