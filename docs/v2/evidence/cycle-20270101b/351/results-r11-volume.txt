@@ -1,0 +1,144 @@
+# the recovery volume with the unchanged r11 tools, to the third start: the failures are the defects
+START 1 6.8.0-163-generic systemd 255
+PASS premise: the previous script fills the ordinary directory
+PASS without the volume the new script refuses (exit 1)
+PASS and the copies are as before
+PASS create refuses when the others would keep too little (exit 1)
+PASS create refuses while a pull runs (exit 1)
+PASS create refuses an image below a directory of an ordinary account (exit 1)
+PASS and below one that everybody may write (exit 1)
+PASS a path through a link (exit 1)
+PASS a directory through a link (exit 1)
+PASS an image inside the directory (exit 1)
+PASS a link in the image's place (exit 1)
+PASS and nothing was written through it
+PASS a second pull-volume.sh is kept out (exit 1)
+PASS create
+PASS no unfinished file is left
+PASS create changed nothing in the directory
+PASS a second create refuses (exit 1)
+PASS activate refuses when the directory changed since (exit 1)
+PASS a comparison that fails is not equality (exit 1)
+PASS a unit setting of somebody else is refused (exit 1)
+PASS a mount that fails leaves no unit behind (exit 1)
+PASS no unit
+PASS and the copies are as before
+PASS and the directory is the pull's again
+PASS activate
+PASS check, as an ordinary user
+PASS the copies are in the volume
+PASS a pull into the volume
+PASS its new copy is verified
+PASS a volume larger than allowed is refused (exit 1)
+PASS the kernel ends that writer
+PASS the disk below lost nothing (under 1 MiB)
+PASS the earlier copies are intact on the full volume
+PASS a pull on the full volume takes nothing (exit 1)
+PASS empty files end at the volume's own number (19979 of 40000)
+PASS somebody else filled the disk below: the pull still has its space
+PASS and its bytes are right
+PASS the weekly fstrim leaves the file allocated
+PASS a transfer is under way
+START 2 6.8.0-163-generic systemd 255
+PASS after the cut the volume is mounted by itself
+PASS check
+PASS the first copies are intact
+PASS so are the later ones
+PASS the next pull clears the remains and takes the dump
+PASS verified
+PASS with a trimmed volume (control)
+PASS check reports the lost allocation (exit 1)
+START 3 6.8.0-163-generic systemd 255
+PASS the machine starts without the file
+PASS nothing is mounted
+PASS the directory below is closed
+PASS the pull refuses (exit 1)
+PASS so does the old script, which knows nothing of volumes (exit 1)
+PASS and nothing was written
+PASS the old copies below are intact
+PASS started by hand it is back
+PASS rollback refuses while a pull runs (exit 1)
+PASS rollback is kept out by another command (exit 1)
+PASS so is the pull (exit 1)
+PASS A15: rollback with another image (exit 1)
+PASS is refused with the volume still mounted and enabled
+PASS A15: the image's name on another file than the mounted one (exit 1)
+PASS the same
+PASS a unit that was changed (exit 1)
+PASS the same
+PASS A16: another small filesystem on the directory: the pull refuses (exit 1)
+PASS and so does rollback (exit 1)
+PASS check finds a volume that the next start would miss (exit 1)
+PASS the file is as after a power cut: its journal waits
+PASS a rollback whose comparison fails stops (exit 1)
+PASS and no later start covers the directory
+PASS until it is finished the pull refuses (exit 1)
+PASS and the restored old script (exit 1)
+PASS and activate (exit 1)
+PASS A18: a dump below with other bytes stops the rollback (exit 1)
+PASS and no marker was put beside it
+PASS the pull stays blocked (exit 1)
+PASS nothing stays mounted after a stop
+PASS the disk below is too full for the copies: the rollback stops (exit 1)
+PASS with no marker and no half file
+PASS and the pull stays blocked (exit 1)
+PASS rollback
+PASS unmounted
+PASS the first copies
+PASS the copies that arrived later came along
+PASS R9-06: repeated after its last rename: the completed result
+PASS and once more
+PASS another mode of the directory is not complete (exit 1)
+PASS a missing copy is not complete (exit 3)
+PASS a copy with other bytes is not complete (exit 1)
+PASS a marked transition is not complete (exit 1)
+PASS another filesystem in the image's place is not complete (exit 1)
+PASS without the archived record nothing is called complete (exit 1)
+PASS a mounted directory is not complete (exit 1)
+PASS a comparison that fails is not completion (exit 1)
+PASS after all of these: the completed result again
+PASS the check itself killed before any of its 8 outside calls: repeated, the same result
+PASS R9-07: the marker check passes on whole copies
+PASS and finds a marker without its dump (control) (exit 1)
+PASS premise: that sidecar is valid for sha256sum -c, but it names another dump
+PASS R9-07: and finds a marker whose sidecar names another existing dump (control) (exit 1)
+PASS R11-05: the check of one dump, which the loops use, finds it too (control) (exit 1)
+PASS R11-05: ... and other bytes under the right name (control) (exit 1)
+PASS something else mounted at the script's own place is not touched (exit 1)
+PASS and stays
+PASS activated again
+PASS rollback beside an unrelated temporary mount
+PASS which it left alone
+PASS A14: killed before any of its 36 outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left
+PASS activate killed before any of its 17 outside calls: rollback gives the directory back whole
+PASS the file is kept
+PASS no unit is left
+PASS the previous script works again
+PASS and takes the new dump
+PASS a copy is gone, no later pull has verified one: not complete (exit 3)
+PASS R10-02: a later pull verified a copy, and an unrelated whole copy is gone: not called complete (exit 3)
+PASS R10-02: exit 3, the copy is named, and no word of completion
+PASS premise: more than 40 names of the image are missing below (111)
+FAIL R11-04: exit 3, the right number, every one of the 111 missing names on a line of its own, no word of completion
+PASS a true later pull with the earlier script, whose retention removes copies
+PASS R10-02: also then: it cannot be told, and it says so (exit 3)
+PASS R10-02: nothing was left mounted by that
+PASS every copy of the image is put back
+PASS premise: the marker is there and its dump is not
+PASS a marker without its dump is not complete (exit 3)
+PASS with every copy: the completed result
+PASS premise: no dump of the loops is left, and the first copies are
+PASS R10-01: create refuses a directory with a marker that has no dump (exit 1)
+PASS R10-01: ... and made nothing
+PASS a volume for the marker cases
+PASS activated for them
+FAIL R10-01: a volume with a marker without its dump, and one whose sidecar names another dump: rollback
+PASS R10-01: ... both are named and not trusted
+FAIL R10-01: ... no such marker below, the dump itself was kept
+PASS R10-01: ... every marker below has its own dump
+FAIL R10-01: ... and the repeat gives the completed result
+FAIL R11-01: the hold and the open batch came along, every line, the pull's own
+FAIL R11-01: a later pull went on with both: still the completed result
+FAIL R11-01: a hold that is gone is named (exit 0)
+PASS a new volume of the directory as it is now, for the power cuts
+passed 132, failed 7, starts 3
