@@ -1,6 +1,6 @@
 # AFLDB Current Issues Index
 
-**1 January 2027** (production not contacted; CAND-M `3439bb3f` unchanged). [What each open issue waits for](docs/v2/evidence/cycle-20270101c/OPEN-ISSUES.md). Opened 452: permanent deletion of administrator accounts, implemented on a local branch with migration 121, which ISSUE-351 does not allow on `origin` yet ([runbook](issues/open/AFLDB-ISSUE-452.md)). Opened 453: long test files lost their database session; fixed in draft PR #205. 447: the attach panel was driven in a browser at two widths.
+**1 January 2027** (production not contacted; CAND-M `3439bb3f` unchanged). [What each open issue waits for](docs/v2/evidence/cycle-20270101c/OPEN-ISSUES.md). Opened 452: permanent deletion of administrator accounts, implemented on a branch of its own with migration 121 ([runbook](issues/open/AFLDB-ISSUE-452.md)). **2 January, owner:** one exception to the rule of ISSUE-351, for a draft pull request of that branch only; it must leave `origin` again before the release freeze ([exception and proposed order of the migrations](docs/v2/evidence/cycle-20270102/MIGRATION-ORDER.md)). Opened 453: long test files lost their database session; fixed in draft PR #205. 447: the attach panel was driven in a browser at two widths.
 
 Open 26: 332, 351, 352, 357, 362, 367, 376, 383, 384, 405, 406, 408, 414, 419, 425, 426, 428, 429, 430, 431, 432, 436, 447, 451, 452, 453 (24 at the start, +452 +453).
 
