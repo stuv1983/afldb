@@ -1,6 +1,6 @@
 # The message for the owner to send to Astra, part 6
 
-**Not sent, and not ready to send:** the branch is not on GitHub yet. After the publication, `[REV]` becomes the published commit, and the sentence about the check from GitHub is filled in. Then copy what is between the lines.
+**Not sent.** The owner sends it: copy what is between the lines. The revision is published, and the check in a fresh clone from GitHub passed ([record](EXECUTIONS.md)).
 
 ---
 
@@ -10,11 +10,13 @@ Hi Astra,
 
 Thank you for part 5, and for reading the three changed release scripts in full. You ended it with FAIL on C8 r11 and asked for one narrow, undated revision with the same candidate. Here it is. Nothing has been released, installed, merged or approved, and production was not contacted.
 
-Start here, at https://github.com/stuv1983/afldb.git, commit [REV], draft PR #203 (https://github.com/stuv1983/afldb/pull/203):
+Start here, at https://github.com/stuv1983/afldb.git, commit 2e8dc1dbd0960d1f901cfc60b74363b6e9f1628a, draft PR #203 (https://github.com/stuv1983/afldb/pull/203):
 
 - Answers, finding by finding: docs/v2/evidence/cycle-20270101b/351/RESPONSE-PART5.md
 - Which bytes ran, with what result, failed runs included: docs/v2/evidence/cycle-20270101b/351/EXECUTIONS.md
 - File list with checksums: docs/v2/evidence/cycle-20270101b/351/ASTRA-FILES.tsv
+
+Please review exactly that commit. The head of the PR is one commit further and changes only records: this message, a section in EXECUTIONS.md on the check from GitHub, and the issue lists.
 
 What is under review:
 
@@ -32,7 +34,7 @@ What changed:
 5. R11-05: one check compares a marker with its own dump, in all three places of the volume test.
 6. Your section 7: whether the earlier pull script may ever run again is written down as a decision of mine that is open. Until I make it, the schedule stays suspended.
 
-Each new negative case ran on the unchanged r11 bytes first.
+Each new negative case ran on the unchanged r11 bytes first. Every affected suite then passed on the pinned r12 bytes, among them the complete volume test (489 of 489, 63 starts). In a fresh clone from GitHub at the commit above, all checksums match, the 136 rows of the file list, the 82 printed commands and the 13 checks of the staging block pass.
 
 Two things you did not ask for:
 
