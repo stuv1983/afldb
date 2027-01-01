@@ -326,7 +326,7 @@ whose session, role or credentials changed meanwhile. A refusal changes nothing 
 | **Kept, unchanged** | Every edit, override, ruling, submission, publication, invitation and audit row | Football data and its history never depend on who still has an account |
 | **Kept, unchanged** | Addresses that older audit rows and invitations recorded at the time | The audit log is append-only. This includes the deleted person's address |
 
-- History shows "Deleted account #N". The audit row `admin.deleted` holds the number, the role, whether it was active, and counts. It does not hold the address.
+- History shows "Deleted account #N". The award and Coleman views of the Operations centre show "user #N", for every account, deleted or not. The audit row `admin.deleted` holds the number, the role, whether it was active, and counts. It does not hold the address.
 - The number is never used again, and the address can be invited again. That is a new account: new number, no history, only the role of the new invitation.
 - The beta door does not read the database. A deleted administrator's browser may still pass it for up to 12 hours, as after a deactivation; `/admin`
   is closed at once. A beta access code or an address on the beta list is separate: remove it under Beta access.

@@ -329,3 +329,36 @@ export async function redeemInviteInTransaction(
   if (spent.length !== 1) throw new Error(INVITE_CLOSED_MARKER);
   return { ok: true, userId: user.id };
 }
+
+/**
+ * Step 1 of an enrolment: keep the chosen password's hash and the new TOTP secret in the invite row until a live
+ * code proves them. Only into an invite that is still open: the caller read it before the slow hashing, and a
+ * revocation or an account deletion since then has wiped these columns for good (AFLDB-ISSUE-452).
+ * False when the invite was closed meanwhile, and then nothing is stored.
+ */
+export async function storePendingEnrolment(
+  sql: postgres.Sql,
+  input: { inviteId: number; passwordHash: string; totpSecret: string },
+): Promise<boolean> {
+  const stored = await sql<{ id: number }[]>`
+    UPDATE admin_invites
+       SET pending_password_hash = ${input.passwordHash}, pending_totp_secret = ${input.totpSecret}
+     WHERE id = ${input.inviteId} AND used_at IS NULL AND revoked_at IS NULL
+    RETURNING id
+  `;
+  return stored.length === 1;
+}
+
+/**
+ * Revoke one open invite and wipe the credentials of an enrolment that was not finished: nothing can redeem them
+ * any more, so nothing may keep them. Null when the invite is unknown, used or already revoked.
+ */
+export async function revokeOpenInvite(sql: postgres.Sql, inviteId: number): Promise<{ email: string } | null> {
+  const [row] = await sql<{ email: string }[]>`
+    UPDATE admin_invites
+       SET revoked_at = now(), pending_password_hash = NULL, pending_totp_secret = NULL
+     WHERE id = ${inviteId} AND used_at IS NULL AND revoked_at IS NULL
+    RETURNING email
+  `;
+  return row ?? null;
+}

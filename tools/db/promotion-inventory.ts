@@ -346,8 +346,8 @@ export type StagedMayBeEmpty = {
 export const PROMOTION_CONTRACT: readonly TableTreatment[] = [
   // --- Auth identity and authorisation (migrations 023, 029, 030, 033, 040) -----------
   // Migration 121 (AFLDB-ISSUE-452). Before auth_users, whose deferred foreign key and insert trigger both
-  // name it: with the actors present the trigger only confirms them, and a deleted actor stays deleted. A dump
-  // taken before migration 121 has no such table; the trigger then registers one actor per restored account.
+  // name it: with the actors present the trigger only confirms them, and a deleted actor stays deleted. A
+  // database without this table (before migration 121) is refused at the freeze: migrate production first.
   {
     schema: 'public', name: 'auth_actors', subsystem: 'auth', category: 'application',
     productionOnly: true, treatment: 'reinstate', compare: 'equal', order: 5,

@@ -11,6 +11,7 @@ import {
   type InviteRedemptionRefusal,
   type InviteRedemptionResult,
   redeemInviteInTransaction,
+  storePendingEnrolment,
 } from '@/db/queries/admin-invites';
 import {
   MIN_PASSWORD_LENGTH,
@@ -105,17 +106,7 @@ export async function beginEnrolment(
   // Nothing sensitive round-trips through the browser between steps: the
   // hash and secret live only in this row until a live code proves the
   // invitee actually captured the QR code (see confirmEnrolment).
-  //
-  // Only into an invite that is still open: it was read before the hashing
-  // above, and a revocation or an account deletion since then has wiped these
-  // columns for good (AFLDB-ISSUE-452).
-  const stored = await authSql<{ id: number }[]>`
-    UPDATE admin_invites
-       SET pending_password_hash = ${passwordHash}, pending_totp_secret = ${secret}
-     WHERE id = ${invite.id} AND used_at IS NULL AND revoked_at IS NULL
-    RETURNING id
-  `;
-  if (stored.length !== 1) {
+  if (!(await storePendingEnrolment(authSql, { inviteId: invite.id, passwordHash, totpSecret: secret }))) {
     return { step: 'password', error: 'This invite link is invalid, used or expired.' };
   }
 

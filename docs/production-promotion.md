@@ -56,7 +56,7 @@ promoted by accident.
 
 | Table | Subsystem | Production-only | Treatment | Why |
 |---|---|---|---|---|
-| `auth_actors` | auth | yes | **reinstate** (first) | Permanent actor numbers, no personal data (migration 121, AFLDB-ISSUE-452). Every attribution points here, also those of deleted accounts. A dump made before migration 121 does not have it: restoring `auth_users` then creates one per account. |
+| `auth_actors` | auth | yes | **reinstate** (first) | Permanent actor numbers, no personal data (migration 121, AFLDB-ISSUE-452). Every attribution points here, also those of deleted accounts. Migrate production to 121 before a promotion: a database without this table is refused at the freeze, before anything is changed. |
 | `auth_users` | auth | yes | **reinstate** (second) | Identities, hashes, TOTP secrets, roles. The authentication boundary. |
 | `admin_invites` | auth | yes | reinstate | Outstanding invites keep working. FK → `auth_users`. |
 | `auth_sessions` | auth | yes | **reset** | Never crosses a database identity. Everyone logs in again. |

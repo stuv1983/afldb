@@ -33,7 +33,7 @@ import {
   type AccountDeletionResult,
   type AccountDeletionTestHooks,
 } from '@/db/queries/admin-deletion';
-import { redeemInviteInTransaction } from '@/db/queries/admin-invites';
+import { redeemInviteInTransaction, revokeOpenInvite, storePendingEnrolment } from '@/db/queries/admin-invites';
 import { runLifecycleSteps } from '@/db/queries/admin-users';
 
 import { readLedger } from '../../tools/migration/rebuild_afl_api_adjudications';
@@ -396,6 +396,34 @@ describe('nothing is left that could bring the account back', () => {
       passwordHash: 'x', totpSecret: 'y', totpStep: 1,
     } as Parameters<typeof redeemInviteInTransaction>[1]))).rejects.toThrow(/INVITE_CLOSED/);
     expect(await observer`SELECT 1 FROM auth_users WHERE lower(email) = lower(${target.email})`).toEqual([]);
+  });
+});
+
+describe('the two writes of an invitation outside a deletion', () => {
+  const pending = async (id: number) => (await observer<{ revoked: boolean; hash: string | null; secret: string | null }[]>`
+    SELECT revoked_at IS NOT NULL AS revoked, pending_password_hash AS hash, pending_totp_secret AS secret
+      FROM admin_invites WHERE id = ${id}`)[0];
+
+  it('a revocation wipes the credentials of a half-finished enrolment, once, and of that invitation only', async () => {
+    const issuer = await account('super_admin');
+    const closed = await invite(`i452-${randomUUID()}@example.test`, issuer.id, { pending: true });
+    const other = await invite(`i452-${randomUUID()}@example.test`, issuer.id, { pending: true });
+    expect(await revokeOpenInvite(sql1, closed)).not.toBeNull();
+    expect(await pending(closed)).toEqual({ revoked: true, hash: null, secret: null });
+    expect(await pending(other)).toEqual({ revoked: false, hash: 'pending-hash', secret: 'pending-secret' });
+    expect(await revokeOpenInvite(sql1, closed)).toBeNull();
+  });
+
+  it('an enrolment stores credentials in an open invitation, and nothing in a revoked or used one', async () => {
+    const issuer = await account('super_admin');
+    const open = await invite(`i452-${randomUUID()}@example.test`, issuer.id);
+    const revoked = await invite(`i452-${randomUUID()}@example.test`, issuer.id, { revoked: true });
+    const used = await invite(`i452-${randomUUID()}@example.test`, issuer.id);
+    await observer`UPDATE admin_invites SET used_at = now() WHERE id = ${used}`;
+    const store = (inviteId: number) => storePendingEnrolment(sql1, { inviteId, passwordHash: 'new-hash', totpSecret: 'new-secret' });
+    expect([await store(open), await store(revoked), await store(used)]).toEqual([true, false, false]);
+    expect(await pending(open)).toEqual({ revoked: false, hash: 'new-hash', secret: 'new-secret' });
+    for (const id of [revoked, used]) expect(await pending(id)).toMatchObject({ hash: null, secret: null });
   });
 });
 

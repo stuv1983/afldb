@@ -944,6 +944,22 @@ describe('the retired contributor role cannot be granted through an invite (AFLD
     expect(staged).toBeUndefined();
   });
 
+  it('beginEnrolment shows no secret when the invite was closed while it hashed (AFLDB-ISSUE-452)', async () => {
+    // The read finds a live invite; the guarded UPDATE, which the pool mock answers with no row, does not.
+    inviteRow.row = {
+      id: 9, email: 'closed-meanwhile@example.test', role: 'admin', canManageAdmins: false, pendingTotpSecret: null,
+    };
+    const form = new FormData();
+    form.set('token', 'irrelevant-token');
+    form.set('password', 'a perfectly fine password');
+    form.set('confirmPassword', 'a perfectly fine password');
+
+    const result = await beginEnrolment({ step: 'password' }, form);
+
+    expect(poolQueries.filter((q) => q.strings.join('').includes('SET pending_password_hash'))).toHaveLength(1);
+    expect(result).toEqual({ step: 'password', error: 'This invite link is invalid, used or expired.' });
+  });
+
   it('confirmEnrolment refuses the same stale invite at its own step too', async () => {
     inviteRow.row = {
       id: 9, email: 'stale-invite@example.test', role: 'contributor',
