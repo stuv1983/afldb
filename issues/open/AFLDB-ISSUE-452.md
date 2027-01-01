@@ -1,0 +1,49 @@
+# AFLDB-ISSUE-452 — Permanent deletion of administrator accounts
+
+Owner requirement of 1 January 2027: remove old, unused admin and super admin accounts for good, in the administration interface. Until now an
+account could only be deactivated: every attribution was a foreign key into `auth_users`, and `afldb_auth` held no `DELETE`.
+
+## Design
+
+| Decision | Reason |
+|---|---|
+| Split the account (`auth_users`) from the actor (`auth_actors`: number, created, deleted) | The account can really go while history keeps a true, permanent author |
+| All attribution keys point at `auth_actors`; only `auth_sessions` still points at `auth_users` | No cascade into data, no blanked or reassigned author, no disabled constraint |
+| Triggers register and retire actors; a retired number is refused | No writer of accounts has to know the table; a restored sequence cannot give a new person an old history |
+| `auth_users.id → auth_actors.id` is deferred | The actor is registered after the account row; `ON CONFLICT DO UPDATE` must not leave stray actors |
+| One transaction under the existing lifecycle lock | A deletion and a demotion cannot together remove the last super admin |
+| Password and authenticator code again, compared with the locked row; the code is spent | A stolen session or an open browser cannot delete anybody |
+| Closing the invitation is part of the enrolment's own transaction | An enrolment in flight cannot bring the account back |
+| Audit row without the address, in the same transaction | No row, no deletion; no unnecessary personal data |
+
+What is removed and kept, for the operator: `docs/admin-and-beta.md`, "Deleting an administrator permanently".
+
+Files: `src/db/migrations/121_auth_actors.sql`, `src/db/queries/admin-deletion.ts`, `src/app/admin/admins/delete-actions.ts` and
+`DeleteAccount.tsx`, `src/lib/auth/admin-lifecycle.ts`, `tools/maintenance/privileges.sql`, `tools/db/promotion-inventory.ts`.
+
+## Publication
+
+The release rule of ISSUE-351 forbids a migration numbered 121 or above on any `origin` branch until its row N closes. On 2 January 2027 the owner made one exception: this branch may stand on `origin` as a draft pull
+request, for review only. No merge, no application of migration 121 to DEV or production, no change of the release candidate. Before the release freeze the branch leaves `origin` again. The order with the migrations of ISSUE-425, 426 and 432:
+`docs/v2/evidence/cycle-20270102/MIGRATION-ORDER.md`.
+
+## Deployment, when approved
+
+1. Backup. 2. Migration 121 (short exclusive locks on every table with an author; all existing rows are checked). 3. `db:privileges`. 4. The application.
+The application before this change works unchanged on the new schema. Going back: the old application at any time; the schema only while nothing has been deleted.
+
+## Validation
+
+All on 1 January 2027, with synthetic accounts only. DEV means a private folder and a PostgreSQL 16 of its own on that host; no shared database was touched.
+
+| Check | Result |
+|---|---|
+| Typecheck; lint gate | no error outside a package missing on the workstation; passed |
+| Unit tests of accounts, sign-in, invitations, promotion, grants, rebuild | passed |
+| Migration 121 and the grants, applied twice | passed |
+| Deletion (32), lifecycle (50), privileges (47), foreign-key indexes (3) on PostgreSQL | 132 of 132 |
+| Browser: 9 journeys, 4 widths, 5 themes, both layouts, light and dark | 9 of 9 |
+| Full integration set on seeded and full data | not finished yet when this was written |
+
+Independent review (Claude, 1 January): no critical or high finding, one medium and seven low; all corrected, with tests where a test can show it. Not done: a real
+screen reader, DEV itself, production.
