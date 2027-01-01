@@ -1,5 +1,9 @@
 # AFLDB Current Issues Index
 
+**1 January 2027** (production not contacted; CAND-M `3439bb3f` unchanged). [What each open issue waits for](docs/v2/evidence/cycle-20270101c/OPEN-ISSUES.md). Opened 452: permanent deletion of administrator accounts, implemented on a local branch with migration 121, which ISSUE-351 does not allow on `origin` yet ([runbook](issues/open/AFLDB-ISSUE-452.md)).
+
+Open 25: 332, 351, 352, 357, 362, 367, 376, 383, 384, 405, 406, 408, 414, 419, 425, 426, 428, 429, 430, 431, 432, 436, 447, 451, 452.
+
 **30 December 2026, low-usage cycle (c1230)** (production not contacted; DEV read only; CAND-M `3439bb3f` unchanged; no migration; **no approval recorded**). PRs #200 (352, hard storage limit of the nightly transfer) and #201 (363/451, runs that say how they ended), one independent review, every finding corrected. New papers for the owner: six separate backup statements, the DEV proxy change, ISSUE-332, OD-12, one release checklist and the Astra message (not sent): [record](docs/v2/evidence/cycle-20261230b/README.md). Nothing was installed.
 
 Open 24: unchanged. [Compact table](docs/v2/evidence/cycle-20261230b/OPEN-ISSUES.md).

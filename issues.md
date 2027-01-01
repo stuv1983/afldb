@@ -173,6 +173,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-436 | A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE | Low | Tooling / operations documents | **27 Dec (c1227):** promotion runbook section 7.6 written with options A, B and C (PR #167); no choice made. Earlier: **26 Dec (c1226):** measured; the test-base recipe is fixed (`VACUUM (ANALYZE)`); no requirement justified for a restored copy (PR #161). Earlier: Open. Reproduced for the test base; for the promotion runbook by reading only, not measured | **Next (c1227):** owner chooses A (recommended), B or C; if A or B, read production's `autovacuum` setting at the promotion. Then resolve. Earlier: **Next (c1226), owner:** runbook option A, B or C ([options](docs/v2/evidence/cycle-20261226/436/PROMOTION-PROPOSAL.md)). Earlier: `VACUUM (ANALYZE)` in the test-base steps; decide on a step in the promotion runbook, with a measurement |
 | AFLDB-ISSUE-447 | A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB | Medium | Admin / player identity | Open. Shown in simulated cases; no wrong link is known | Confirm the attended correction procedure for used links and the manual case without a profile before 17 March 2027. |
 | AFLDB-ISSUE-451 | A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s | Medium | Browser tests (desktop) | Open. Cause unresolved after 30 controlled and five benchmark passes. | Trace a recurrence under comparable load. The cause requirement was waived for the DEV release of 30 December only; it holds for every later release. |
+| AFLDB-ISSUE-452 | Administrator accounts could only be deactivated, never deleted | Medium | Admin / accounts, schema | Implemented, reviewed and tested on a local branch; **cannot be pushed** while ISSUE-351 forbids migration 121 on `origin` | Owner: allow the push, or wait for row N of ISSUE-351. Then PR, merge, DEV |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -59434,6 +59435,16 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 - **Effect:** the stage is rolled back and says why; no data is lost or wrong. It is run by the rebuild of a test database (whose own final check has the same rule) and by the owner's steps of ISSUE-419. No unit or timer in `deploy/` runs it, and the promotion runbook names only the older tool. Hence Low.
 - **DEV:** its rehearsal of 24 December ended with exit 0, so DEV held no such player then. **Not read since.**
 - **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
+
+## AFLDB-ISSUE-452 — Administrator accounts could only be deactivated, never deleted
+
+**Open · Medium · Admin / accounts, schema · opened 1 January 2027** (owner requirement). Runbook: `issues/open/AFLDB-ISSUE-452.md`. For the operator: `docs/admin-and-beta.md`, "Deleting an administrator permanently".
+
+- **Problem:** old and unused admin and super admin accounts stayed in the database with address, password hash and authenticator secret. Every attribution was a foreign key into `auth_users`, and `afldb_auth` held no `DELETE`.
+- **Correction (local branch `claude/issue-452-account-deletion`):** migration 121 separates the account from a permanent actor number without personal data (`auth_actors`) and points every attribution at it. A super admin deletes an account after typing its address and giving password and a new authenticator code. Not possible: the own account, the last super admin who can sign in. All history stays unchanged.
+- **Also corrected:** an invitation revoked during an enrolment could still create the account and keep its half-finished credentials.
+- **Blocked:** ISSUE-351 allows no migration numbered 121 or above on any `origin` branch until its row N closes. The branch is local; no pull request; not on DEV or production.
+- **Next:** the owner allows the push or waits for row N; then PR, merge, migration on DEV, acceptance with disposable accounts.
 
 ## AFLDB-ISSUE-451 — A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s
 
