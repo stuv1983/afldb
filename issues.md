@@ -175,6 +175,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-451 | A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s | Medium | Browser tests (desktop) | Open. Cause unresolved after 30 controlled and five benchmark passes. | Trace a recurrence under comparable load. The cause requirement was waived for the DEV release of 30 December only; it holds for every later release. |
 | AFLDB-ISSUE-452 | Administrator accounts could only be deactivated, never deleted | Medium | Admin / accounts, schema | Implemented on a branch of its own; the owner allowed a **draft** pull request on 2 January 2027, no merge and no application of migration 121 | Final validation and review; then the owner's approval of the merge, after row N of ISSUE-351 |
 | AFLDB-ISSUE-453 | Long integration test files lose their database session after 30 to 60 minutes | Low | Test infrastructure | Fixed and tested in draft PR #205 | Merge #205, then close |
+| AFLDB-ISSUE-454 | A database promotion refuses every AFL API link to a person registered in AFLDB | Medium | Promotion / player identity | Open. Read in the code, refusal tested; no promotion is planned | The owner's answer on step 4 of the ISSUE-447 plan, before the next promotion |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -59396,6 +59397,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Open · Medium · Admin / player identity · opened 28 December 2026** (cycle c1228, stream 332). Files: `src/db/queries/admin-draft.ts` (`attachAflTablesIdentity`), `src/app/admin/draft/AttachIdentityPanel.tsx`.
 
+- **2 January 2027, proposal.** O-2 of ISSUE-238 was read again: rebuilds keep registered people since ISSUE-245, and the promotion obstacle that O-2 wanted to avoid exists already for ordinary links (ISSUE-454). Precise wording of an exception with six conditions, plan, risks and the owner's statement: [447-RULE-AMENDMENT.md](docs/v2/evidence/cycle-20270102/447-RULE-AMENDMENT.md). Nothing was implemented, because it changes an approved safety rule. **Next:** the owner's answer.
 - **2 January 2027.** The attach panel in the player editor was driven on a production build and an isolated database, at 1280 and 375 px, with synthetic players: shown for a player without an AFL Tables page, a wrong path refused with a message, a valid one attached with its audit row, the panel gone afterwards, no sideways scrolling. Not done on DEV itself. **Still open:** a person without such a page (option c) changes a safety rule approved in ISSUE-238, which is the owner's decision.
 - **29 December (c1229).** PR #196 made the audited profile action available from the player editor. Concurrent attachments permitted one winner. A correction after use still requires the attended procedure and both profiles. A person with no published profile remains a manual case.
 
@@ -59438,6 +59440,16 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 - **Effect:** the stage is rolled back and says why; no data is lost or wrong. It is run by the rebuild of a test database (whose own final check has the same rule) and by the owner's steps of ISSUE-419. No unit or timer in `deploy/` runs it, and the promotion runbook names only the older tool. Hence Low.
 - **DEV:** its rehearsal of 24 December ended with exit 0, so DEV held no such player then. **Not read since.**
 - **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
+
+## AFLDB-ISSUE-454 — A database promotion refuses every AFL API link to a person registered in AFLDB
+
+**Open · Medium · Promotion / player identity · opened 2 January 2027** (found while preparing ISSUE-447). Files: `src/lib/acquisition/afl-api-adjudication.ts` (`classifyAflApiG2`), `tools/db/promotion-check.ts`.
+
+- **Problem:** the promotion check grades a confirmed link `UNEVALUABLE`, and refuses, when the identity recorded with it is AFLDB's own (`manual_admin_edit:<token>`). That is right today: registered people are put back only after the switch, so the check cannot find them. But every player whom an administrator registers and links under ISSUE-332 adds such an entry, and the record is append-only: attaching an AFL Tables page later does not change it.
+- **Evidence:** read in the code; the refusal itself is covered by `tests/db-promotion-check.test.ts`. Not run on a real promotion. How many such entries production holds is not known.
+- **Effect:** none on daily running, releases or rebuilds (a rebuild puts registered people back first, ISSUE-245). The next replacement of the production database stops before the switch.
+- **Direction:** put registrations into the rebuilt database before the check, as the rebuild does; step 4 of the [plan](docs/v2/evidence/cycle-20270102/447-RULE-AMENDMENT.md). It changes a gate approved with ISSUE-237, so the owner decides first.
+- **Next:** the owner's answer (option A or B of that page); needed before the first promotion after such links exist.
 
 ## AFLDB-ISSUE-453 — Long integration test files lose their database session after 30 to 60 minutes
 
