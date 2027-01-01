@@ -3,8 +3,7 @@
  * §26.15). Everything here needs a database and can be proven nowhere else:
  * that the compare-and-set really matches, that the required audit row and
  * the mutation really share one transaction, that a deactivated account
- * really cannot authenticate, that the foreign keys really refuse to let it
- * be deleted, and that two concurrent super admins really cannot both
+ * really cannot authenticate, and that two concurrent super admins really cannot both
  * remove the last one.
  *
  * The unit half — which statements are issued, in which order, on which
@@ -443,7 +442,7 @@ describe('required audit and the mutation share one outcome', () => {
 });
 
 describe('a deactivated account keeps its history and loses its access', () => {
-  it('cannot sign in, holds no live session, and is still refused by the delete', async () => {
+  it('cannot sign in, holds no live session, and its history would survive a deletion', async () => {
     const actor = await createAccount({ role: 'super_admin' });
     const target = await createAccount({ role: 'admin' });
     await createSession(target.id);
@@ -470,17 +469,14 @@ describe('a deactivated account keeps its history and loses its access', () => {
     // 2. And no session survives to carry it past getAdminUser either.
     expect(await liveSessionCount(target.id)).toBe(0);
 
-    // 3. The attribution is intact, and the row cannot be deleted: this is
-    //    why the lifecycle is deactivation and there is no delete path.
+    // 3. The attribution is intact. Until migration 121 its foreign key made
+    //    the account undeletable; permanent deletion has its own suite,
+    //    admin-deletion.test.ts (AFLDB-ISSUE-452).
     const history = await observer<{ count: number }[]>`
       SELECT count(*)::int AS count FROM auth_audit_log
        WHERE actor_user_id = ${target.id} AND action = 'admin.login'
     `;
     expect(history[0].count).toBe(1);
-
-    await expect(observer.begin(async (tx) => {
-      await tx`DELETE FROM auth_users WHERE id = ${target.id}`;
-    })).rejects.toMatchObject({ code: '23503' });
   });
 });
 

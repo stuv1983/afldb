@@ -41,8 +41,8 @@ import { auditInTransaction } from '@/lib/auth/session';
 // tools/migration/import_awards.py. Key 1 is honour_team_members identity;
 // key 2 is this one. Frozen literals, never derived by hashing a string:
 // two implementations must contend on identical numbers.
-const LIFECYCLE_LOCK_NAMESPACE = 717275; // 0xAF1DB
-const LIFECYCLE_LOCK_KEY = 2; // auth_users role/status lifecycle writers
+export const LIFECYCLE_LOCK_NAMESPACE = 717275; // 0xAF1DB
+export const LIFECYCLE_LOCK_KEY = 2; // auth_users role/status lifecycle writers
 
 /** Raised when the compare-and-set UPDATE matches no row; see runLifecycleSteps. */
 const CONFLICT_MARKER = 'AFLDB_LIFECYCLE_CONFLICT';
@@ -366,7 +366,7 @@ export async function runLifecycleSteps(
   };
 }
 
-async function countViableSuperAdminsExcept(
+export async function countViableSuperAdminsExcept(
   tx: postgres.TransactionSql,
   targetId: number,
   scope?: number[],
@@ -413,7 +413,7 @@ export async function applyLifecycleMutation(
   }
 }
 
-function classifyLifecycleFailure(error: unknown): 'conflict' | 'failed' {
+export function classifyLifecycleFailure(error: unknown): 'conflict' | 'failed' {
   if (error instanceof Error && error.message === CONFLICT_MARKER) return 'conflict';
   const pgCode = (error as { code?: unknown } | null)?.code;
   // 57014 query_canceled: the 5 s statement_timeout fired, which on this

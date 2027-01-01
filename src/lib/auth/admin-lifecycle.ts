@@ -13,9 +13,10 @@
  * answer only decides whether a button renders enabled and what the
  * explanation beside it says.
  *
- * Deactivation, never deletion: there is no `delete` action in the union
- * below, and §26.4 records why (every attribution FK to `auth_users` is
- * NO ACTION, several of them NOT NULL, and `afldb_auth` holds no DELETE).
+ * Deletion is not one of the four actions below: it has its own policy at
+ * the foot of this file (AFLDB-ISSUE-452), because it cannot be undone, asks
+ * for the actor's credentials again and leaves no account behind. Until
+ * migration 121 there was none at all (§26.4).
  */
 
 export type LifecycleRole = 'contributor' | 'admin' | 'super_admin';
@@ -270,4 +271,68 @@ export function normaliseLifecycleReason(raw: unknown): string | null {
 
 export function isLifecycleRole(value: unknown): value is LifecycleRole {
   return value === 'contributor' || value === 'admin' || value === 'super_admin';
+}
+
+// --- Permanent deletion (AFLDB-ISSUE-452) ----------------------------------
+
+/**
+ * Whether this actor may permanently delete this account, given how many
+ * OTHER viable super admins exist. Any other account qualifies, active or
+ * deactivated and whatever its role, as long as a super admin who can sign
+ * in is left. Same order of answers as `lifecycleEligibility`, and the same
+ * division of labour: the page asks it to word a button, the transaction
+ * asks it again under the lifecycle lock.
+ */
+export function deletionEligibility(
+  actor: LifecycleAccountState,
+  target: LifecycleAccountState,
+  viableOtherSuperAdmins: number,
+): LifecycleDecision {
+  if (actor.id === target.id) return refuse('self');
+  if (!canActOnLifecycle(actor)) return refuse('forbidden');
+  if (target.role === 'super_admin' && viableOtherSuperAdmins < 1) return refuse('last_super_admin');
+  return ALLOWED;
+}
+
+export type DeletionFailureCode =
+  | Exclude<LifecycleFailureCode, 'invalid_state'>
+  /** Wrong password or authenticator code, or a code already used. */
+  | 'reauth_failed'
+  /** The actor's credentials or session changed after they were checked. */
+  | 'reauth_stale'
+  | 'rate_limited'
+  | 'confirmation';
+
+export function deletionMessage(
+  code: DeletionFailureCode,
+  context: { email?: string | null } = {},
+): string {
+  switch (code) {
+    case 'not_found':
+      return 'No such account. It may already have been deleted. Nothing was changed.';
+    case 'self':
+      return 'This is your own account. Another super admin must delete it.';
+    case 'reauth_failed':
+      return 'Your password or authenticator code was not accepted. Nothing was deleted. '
+        + 'A code works once: wait for the next one.';
+    case 'reauth_stale':
+      return 'Your session or credentials changed while this was being checked. '
+        + 'Nothing was deleted. Sign in again.';
+    case 'rate_limited':
+      return 'Too many attempts. Wait fifteen minutes. Nothing was deleted.';
+    case 'confirmation':
+      return "Type the account's email exactly to confirm. Nothing was deleted.";
+    case 'failed':
+      return 'The account was not deleted. Nothing was changed.';
+    default:
+      return lifecycleMessage(code, context);
+  }
+}
+
+/**
+ * What a history view prints where a deleted account's email used to be.
+ * The id is the permanent actor id, so two deleted accounts stay apart.
+ */
+export function deletedAccountLabel(actorId: number): string {
+  return `Deleted account #${actorId}`;
 }

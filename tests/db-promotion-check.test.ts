@@ -424,7 +424,7 @@ describe('the contract covers every non-football table the migrations create', (
 
   it('every issue-named table has an explicit treatment', () => {
     for (const name of [
-      'auth_users', 'auth_sessions', 'admin_invites', 'auth_audit_log', 'beta_access_codes',
+      'auth_actors', 'auth_users', 'auth_sessions', 'admin_invites', 'auth_audit_log', 'beta_access_codes',
       'beta_allowed_emails', 'beta_login_tokens', 'site_settings', 'app_health_events',
       'nl_search_log', 'data_edits', 'data_overrides',
     ]) {
@@ -768,15 +768,15 @@ describe('the production-only state contract', () => {
 });
 
 describe('reinstatement order and generated SQL', () => {
-  it('reinstates auth_users first and children after their parents', () => {
+  it('reinstates auth_actors, then auth_users, and children after their parents', () => {
     const order = reinstatedPublicTables();
-    expect(order[0]).toBe('auth_users');
+    expect(order.slice(0, 2)).toEqual(['auth_actors', 'auth_users']); // migration 121, AFLDB-ISSUE-452
     const at = (n: string) => order.indexOf(n);
     expect(at('data_submission_rows')).toBeGreaterThan(at('data_submissions'));
     expect(at('nl_search_review')).toBeGreaterThan(at('nl_search_log'));
     expect(at('nl_search_feedback')).toBeGreaterThan(at('nl_search_log'));
     expect(at('app_health_events')).toBeGreaterThan(at('nl_search_log'));
-    for (const n of order) expect(at(n)).toBeGreaterThanOrEqual(at('auth_users'));
+    for (const n of order) if (n !== 'auth_actors') expect(at(n)).toBeGreaterThanOrEqual(at('auth_users'));
     expect(order).not.toContain('auth_sessions');
     expect(order).not.toContain('promotion_decisions');
     expect(order).not.toContain('player_link_match_candidates');
@@ -7598,20 +7598,21 @@ describe('AFLDB-ISSUE-250 — the promotion freeze', () => {
     // omits it (truncatedPublicTables() is unchanged; only truncateStatementTables() drops it).
     // 43 -> 44 with migration 120 (AFLDB-ISSUE-421): data_issue_adjudications is one more reinstated contract table,
     // 43 + external_identities.
-    it('a fresh F0 holds 44 tables (43 + external_identities), with a count and a digest for external_identities', async () => {
-      expect(freezeDigestTables()).toHaveLength(44);
+    // 44 -> 45 with migration 121 (AFLDB-ISSUE-452): auth_actors, 44 + external_identities.
+    it('a fresh F0 holds 45 tables (44 + external_identities), with a count and a digest for external_identities', async () => {
+      expect(freezeDigestTables()).toHaveLength(45);
       expect(freezeDigestTables().map((t) => t.key)).toContain('public.brownlow_correction_receipts');
       expect(freezeDigestTables().map((t) => t.key)).toContain('public.data_issue_adjudications');
       expect(truncatedPublicTables()).toContain('brownlow_correction_receipts');
       const record = recordFor(baseline());
-      expect(record.tables).toHaveLength(44);
+      expect(record.tables).toHaveLength(45);
       expect(record.tables.find((t) => t.table === IDENT)).toEqual({ table: IDENT, rows: 19321, digest: DIGEST_A });
       // the record is produced by the generic frozen phase from a live read, with no second digest format
       const opts = baseOpts({ phase: 'frozen', database: 'afldb_prod', freezeManifest: join(dir, 'm.json'), freezeRecordOut: join(dir, 'r.json') });
       writeFileSync(opts.freezeManifest!, JSON.stringify(manifest));
       await runFrozenPhase(fakeQuery(frozenDb({ tables: baseline() })), opts, new Report());
       const written = parseFreezeRecord(readFileSync(opts.freezeRecordOut!, 'utf8'), 'prod');
-      expect(written.tables).toHaveLength(44);
+      expect(written.tables).toHaveLength(45);
       expect(written.tables.find((t) => t.table === IDENT)).toMatchObject({ rows: 19321, digest: DIGEST_A });
     });
 
@@ -7673,7 +7674,7 @@ describe('AFLDB-ISSUE-250 — the promotion freeze', () => {
 
     it('an old 41-table freeze record fails closed under the current contract (never synthesised, never downgraded)', async () => {
       const old41 = new Map([...baseline()].filter(([k]) => k !== IDENT));
-      expect(old41.size).toBe(43);                                              // the record minus external_identities (44 - 1, AFLDB-ISSUE-421)
+      expect(old41.size).toBe(44);                                              // the record minus external_identities (45 - 1, AFLDB-ISSUE-452)
       const oldRecord = recordFor(old41);
       expect(() => parseFreezeRecord(JSON.stringify(oldRecord), 'prod')).toThrow(/different table set/);
       // even a record object that bypassed the parser is refused by the gate: external_identities is not in it

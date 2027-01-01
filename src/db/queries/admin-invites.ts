@@ -224,6 +224,8 @@ type LockedRow = {
 
 /** Raised when the guarded upsert refuses a row that cannot then be read back. */
 const VANISHED_MARKER = 'AFLDB_INVITE_REDEMPTION_TARGET_VANISHED';
+/** Raised when the invite was used or revoked after it was read; the whole enrolment rolls back. */
+export const INVITE_CLOSED_MARKER = 'AFLDB_INVITE_REDEMPTION_INVITE_CLOSED';
 
 /**
  * The redemption transaction body. Call it inside a transaction the caller
@@ -314,10 +316,16 @@ export async function redeemInviteInTransaction(
     UPDATE auth_sessions SET revoked_at = now()
      WHERE user_id = ${user.id} AND revoked_at IS NULL
   `;
-  await tx`
+  // The invite is spent only if it is still open. It was read before this
+  // transaction: deleting the account at this address (AFLDB-ISSUE-452), or
+  // an explicit revocation, may have closed it since. Without this check an
+  // invitation already on its second page could bring a deleted account back.
+  const spent = await tx<{ id: number }[]>`
     UPDATE admin_invites
        SET used_at = now(), pending_password_hash = NULL, pending_totp_secret = NULL
-     WHERE id = ${invite.id}
+     WHERE id = ${invite.id} AND used_at IS NULL AND revoked_at IS NULL
+    RETURNING id
   `;
+  if (spent.length !== 1) throw new Error(INVITE_CLOSED_MARKER);
   return { ok: true, userId: user.id };
 }

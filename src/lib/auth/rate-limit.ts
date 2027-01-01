@@ -69,6 +69,17 @@ export class RateLimiter {
   }
 
   /**
+   * Gives back one hit recorded by `check`. For a caller that must count
+   * only failures AND cannot be overrun by parallel requests: it charges
+   * before the slow verification and refunds after a success (`peek` first,
+   * `check` on failure lets a burst through while none has failed yet).
+   */
+  refund(key: string): void {
+    const hit = this.hits.get(key);
+    if (hit && hit.count > 0) hit.count -= 1;
+  }
+
+  /**
    * Drop expired entries at most once per window, so sweeping is O(1)
    * amortised rather than O(n) on every request.
    */

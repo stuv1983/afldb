@@ -1095,6 +1095,26 @@ label {
   border-color: var(--loss);
   color: var(--bg);
 }
+/* Permanent account deletion (AFLDB-ISSUE-452): set apart from the reversible controls above it. */
+.delete-account {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.delete-account-note { font-size: 0.8125rem; margin: 0.35rem 0 0; }
+.delete-account-open {
+  max-width: 34rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--loss);
+  border-radius: 6px;
+}
+.delete-account-open h3 { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+.delete-account-open p, .delete-account-open li { font-size: 0.875rem; overflow-wrap: anywhere; }
+.delete-account-open ul { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+.delete-account-open label { display: block; margin: 0.75rem 0 0.25rem; overflow-wrap: anywhere; }
+.delete-account-open input:not([type='hidden']) { width: 100%; box-sizing: border-box; }
+.delete-account-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+
 .btn.btn-danger:not(.btn-secondary) {
   background: var(--loss);
   border-color: var(--loss);

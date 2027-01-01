@@ -4,6 +4,7 @@ import { ValueDiff } from '@/app/admin/audit/ValueDiff';
 import type { DataEditTableName } from '@/db/queries/audit-log';
 import { listDataEditHistory } from '@/db/queries/audit-reader';
 import { entityHistoryHref, formatAuditTimestamp } from '@/lib/audit-view';
+import { deletedAccountLabel } from '@/lib/auth/admin-lifecycle';
 
 /** How many entries read inline before the reader is sent to the full viewer. */
 const INLINE_LIMIT = 10;
@@ -55,7 +56,7 @@ export async function RecordHistory({
                     {formatAuditTimestamp(edit.createdAt)}
                   </span>
                 </h3>
-                <span className="muted">by {edit.adminEmail ?? `admin #${edit.adminUserId}`}</span>
+                <span className="muted">by {edit.adminEmail ?? deletedAccountLabel(edit.adminUserId)}</span>
               </div>
               {edit.note && <p className="section-note">{edit.note}</p>}
               <ValueDiff oldValues={edit.oldValues} newValues={edit.newValues} />

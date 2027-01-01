@@ -13,6 +13,7 @@ import {
   getBrownlowSeasonAdminMeta,
   resolveAdminEmails,
 } from '@/db/queries/admin-brownlow-ui';
+import { deletedAccountLabel } from '@/lib/auth/admin-lifecycle';
 import { requireCapability } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
@@ -41,10 +42,10 @@ export default async function BrownlowSeasonsPage() {
     const row = meta.get(season);
     if (!row) return { label: '—', at: null };
     if (row.publishedBy !== null) {
-      return { label: emails.get(row.publishedBy) ?? `user #${row.publishedBy}`, at: row.publishedAt };
+      return { label: emails.get(row.publishedBy) ?? deletedAccountLabel(row.publishedBy), at: row.publishedAt };
     }
     if (row.updatedBy !== null) {
-      return { label: emails.get(row.updatedBy) ?? `user #${row.updatedBy}`, at: row.updatedAt };
+      return { label: emails.get(row.updatedBy) ?? deletedAccountLabel(row.updatedBy), at: row.updatedAt };
     }
     return { label: '—', at: row.updatedAt };
   };

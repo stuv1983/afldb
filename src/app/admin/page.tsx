@@ -37,9 +37,10 @@ export default async function AdminDashboard() {
       rowCount: number | null; uploadedAt: Date; email: string;
     }[]>`
       SELECT s.id, s.dataset, s.filename, s.status::text, s.row_count AS "rowCount",
-             s.uploaded_at AS "uploadedAt", u.email
+             s.uploaded_at AS "uploadedAt",
+             coalesce(u.email, 'Deleted account #' || s.uploaded_by) AS email
         FROM data_submissions s
-        JOIN auth_users u ON u.id = s.uploaded_by
+        LEFT JOIN auth_users u ON u.id = s.uploaded_by
        ORDER BY s.uploaded_at DESC
        LIMIT 25
     `,

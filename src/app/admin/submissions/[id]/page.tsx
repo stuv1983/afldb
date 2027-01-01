@@ -41,12 +41,12 @@ export default async function SubmissionPage({
   }[]>`
     SELECT s.id, s.dataset, s.filename, s.status::text,
            s.row_count AS "rowCount", s.uploaded_at AS "uploadedAt",
-           s.uploaded_by AS "uploadedBy", up.email AS "uploaderEmail",
-           rev.email AS "reviewerEmail",
+           s.uploaded_by AS "uploadedBy", coalesce(up.email, 'Deleted account #' || s.uploaded_by) AS "uploaderEmail",
+           coalesce(rev.email, 'Deleted account #' || s.reviewed_by) AS "reviewerEmail",
            s.promoted_at AS "promotedAt", s.import_batch_id AS "importBatchId",
            s.error, s.validation_report AS report
       FROM data_submissions s
-      JOIN auth_users up ON up.id = s.uploaded_by
+      LEFT JOIN auth_users up ON up.id = s.uploaded_by
       LEFT JOIN auth_users rev ON rev.id = s.reviewed_by
      WHERE s.id = ${id}
   `;

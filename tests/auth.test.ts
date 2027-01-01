@@ -68,6 +68,8 @@ const redemptionDb = vi.hoisted(() => {
     locked: [] as LockedAccountRow[],
     upsertReturns: [{ id: 77 }] as { id: number }[],
     reread: [] as { role: string }[],
+    /** The invite was revoked or used after it was read. */
+    inviteClosed: false,
     connections: 0,
     connectionOptions: [] as unknown[],
     failOn: null as string | null,
@@ -77,6 +79,7 @@ const redemptionDb = vi.hoisted(() => {
       state.locked = [];
       state.upsertReturns = [{ id: 77 }];
       state.reread = [];
+      state.inviteClosed = false;
       state.connections = 0;
       state.connectionOptions.length = 0;
       state.failOn = null;
@@ -96,6 +99,8 @@ vi.mock('postgres', () => ({
       if (text.includes('FOR UPDATE')) return Promise.resolve(redemptionDb.locked);
       if (text.includes('INSERT INTO auth_users')) return Promise.resolve(redemptionDb.upsertReturns);
       if (text.includes('SELECT role FROM auth_users')) return Promise.resolve(redemptionDb.reread);
+      // Spending the invite answers with its row while it is still open (AFLDB-ISSUE-452).
+      if (text.includes('UPDATE admin_invites')) return Promise.resolve(redemptionDb.inviteClosed ? [] : [{ id: values[0] }]);
       return Promise.resolve([]);
     };
     return {
@@ -1084,6 +1089,15 @@ describe('invite redemption is authorised at the account write (AFLDB-ISSUE-270)
     expect(auditActions()).toEqual(['admin.invite_accepted']);
   }
 
+  it('rolls back, enrolling nobody, when the invite was revoked after it was read (AFLDB-ISSUE-452)', async () => {
+    stageInvite();
+    redemptionDb.locked = [delegatedIssuer()];
+    redemptionDb.inviteClosed = true;
+    const outcome = await redeem();
+    expect(outcome.redirectedTo).toBeNull();
+    expect(auditActions()).not.toContain('admin.invite_accepted');
+  });
+
   it('locks the stored issuer and the target together, in id order, before any write', async () => {
     stageInvite();
     redemptionDb.locked = [delegatedIssuer()];
@@ -1896,6 +1910,11 @@ const RETAINED_ROLE_GUARDS: Record<string, { guards: RoleGuard[]; because: strin
     guards: ['requireSuperAdmin'],
     because: 'ISSUE-156 §11 P2 keeps the explicit super-admin boundary and asserts '
       + 'people.admins.lifecycle beside it, not instead of it',
+  },
+  'src/app/admin/admins/delete-actions.ts': {
+    guards: ['requireSuperAdmin'],
+    because: 'permanent deletion (ISSUE-452) keeps the same explicit super-admin boundary as the lifecycle '
+      + 'actions, with people.admins.lifecycle asserted beside it',
   },
   'src/app/admin/password/page.tsx': {
     guards: ['requireSignedIn'],

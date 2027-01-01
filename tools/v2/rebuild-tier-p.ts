@@ -181,6 +181,7 @@ export async function resolveProfile(s: postgres.Sql | postgres.TransactionSql, 
  * as docs/v2/evidence/issue363-20261121/host-scripts/fp.sql does, so an untouched table's line equals that script's line.
  */
 export const VOLATILE_COLUMNS: Readonly<Record<string, readonly string[]>> = {
+  'public.auth_actors': ['created_at'],
   'public.auth_users': ['created_at'],
   'public.data_edits': ['created_at'],
   'public.data_overrides': ['created_at', 'updated_at'],
