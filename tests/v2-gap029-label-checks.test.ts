@@ -129,7 +129,7 @@ describe('tier P overlay: rookie resolution and the content fingerprint', () => 
     expect(fingerprintSql('staging', 'we"ird')).toContain('"staging"."we""ird"');
   });
   it('declares the written tables only, and a digest that ignores key order', () => {
-    expect(Object.keys(VOLATILE_COLUMNS).sort()).toEqual(['public.auth_users', 'public.data_edits', 'public.data_overrides', 'public.draft_picks']);
+    expect(Object.keys(VOLATILE_COLUMNS).sort()).toEqual(['public.auth_actors', 'public.auth_users', 'public.data_edits', 'public.data_overrides', 'public.draft_picks']);
     expect(fingerprintDigest({ b: '1:2', a: '3:4' })).toBe(fingerprintDigest({ a: '3:4', b: '1:2' }));
     expect(fingerprintDigest({ a: '3:4' })).not.toBe(fingerprintDigest({ a: '3:5' }));
     expect(TOKEN_PATTERN).toMatch(/\{8\}-.*\{12\}/);
