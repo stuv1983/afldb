@@ -63,7 +63,9 @@ const blockedTitle = (title: string) => (OWNER_INPUT ? title : `${BLOCKED}${titl
 // case takes about 156 s; on the Linux verification host the suite runs about 2.7x slower, past the old 120-240 s
 // budgets. One timed-out case leaves the shared clone part-changed and the rest then fail. No assertion depends on this.
 const CASE_BUDGET_MS = 600_000;
-const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+// AFLDB-ISSUE-453: postgres.js replaces a connection after a random 30 to 60 minutes unless max_lifetime is off. This file
+// runs for longer, and its pg_temp functions, with the triggers on them, go with the session that created them.
+const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, max_lifetime: null, onnotice: () => {} });
 const executor = postgresExecutor(sql);
 const revision = 'a'.repeat(40); // synthetic approval; NEVER a production execution authority
 const registry = loadSeasonRegistry();
