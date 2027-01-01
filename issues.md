@@ -171,9 +171,10 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-431 | Let administrators void a provider fixture that the provider has replaced | Low | Admin fixtures | Open. **Not shipped; replaced by ISSUE-432.** `claude/c24b-431` must never be merged | None of its own; close when ISSUE-432 is delivered |
 | AFLDB-ISSUE-432 | Record that a superseded or postponed fixture was withdrawn or replaced by another | Medium | Admin fixtures, schema | **27 Dec (c1227):** merge notes only (PR #174); the branch was not touched or pushed. Earlier: Open. Finished and reviewed on a local, unpushed branch only (`350b49ef`); the owner accepted the risk and the labels and approved migration 121 on 25 Dec. Nothing on `main` or origin, nothing applied to a shared database | Held until ISSUE-351 row N closes. Then: check the migration number, remake and retest the trial merge (two code changes for ISSUE-437 and three for ISSUE-433 L-14), push, merge, DEV in a later release; production after a full promotion rehearsal, in its own release |
 | AFLDB-ISSUE-436 | A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE | Low | Tooling / operations documents | **27 Dec (c1227):** promotion runbook section 7.6 written with options A, B and C (PR #167); no choice made. Earlier: **26 Dec (c1226):** measured; the test-base recipe is fixed (`VACUUM (ANALYZE)`); no requirement justified for a restored copy (PR #161). Earlier: Open. Reproduced for the test base; for the promotion runbook by reading only, not measured | **Next (c1227):** owner chooses A (recommended), B or C; if A or B, read production's `autovacuum` setting at the promotion. Then resolve. Earlier: **Next (c1226), owner:** runbook option A, B or C ([options](docs/v2/evidence/cycle-20261226/436/PROMOTION-PROPOSAL.md)). Earlier: `VACUUM (ANALYZE)` in the test-base steps; decide on a step in the promotion runbook, with a measurement |
-| AFLDB-ISSUE-447 | A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB | Medium | Admin / player identity | Open. Shown in simulated cases; no wrong link is known | Confirm the attended correction procedure for used links and the manual case without a profile before 17 March 2027. |
+| AFLDB-ISSUE-447 | A wrong AFL API link that a settle has used cannot be corrected from a page for a player registered in AFLDB | Medium | Admin / player identity | Open. Shown in simulated cases; no wrong link is known. Attach panel verified in a browser on 2 January 2027 | Confirm the attended correction procedure for used links and the manual case without a profile before 17 March 2027. |
 | AFLDB-ISSUE-451 | A browser test of the club comparison page fails now and then: the browser draws nothing for about 10 s | Medium | Browser tests (desktop) | Open. Cause unresolved after 30 controlled and five benchmark passes. | Trace a recurrence under comparable load. The cause requirement was waived for the DEV release of 30 December only; it holds for every later release. |
 | AFLDB-ISSUE-452 | Administrator accounts could only be deactivated, never deleted | Medium | Admin / accounts, schema | Implemented, reviewed and tested on a local branch; **cannot be pushed** while ISSUE-351 forbids migration 121 on `origin` | Owner: allow the push, or wait for row N of ISSUE-351. Then PR, merge, DEV |
+| AFLDB-ISSUE-453 | Long integration test files lose their database session after 30 to 60 minutes | Low | Test infrastructure | Fixed and tested in draft PR #205 | Merge #205, then close |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -59394,6 +59395,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Open · Medium · Admin / player identity · opened 28 December 2026** (cycle c1228, stream 332). Files: `src/db/queries/admin-draft.ts` (`attachAflTablesIdentity`), `src/app/admin/draft/AttachIdentityPanel.tsx`.
 
+- **2 January 2027.** The attach panel in the player editor was driven on a production build and an isolated database, at 1280 and 375 px, with synthetic players: shown for a player without an AFL Tables page, a wrong path refused with a message, a valid one attached with its audit row, the panel gone afterwards, no sideways scrolling. Not done on DEV itself. **Still open:** a person without such a page (option c) changes a safety rule approved in ISSUE-238, which is the owner's decision.
 - **29 December (c1229).** PR #196 made the audited profile action available from the player editor. Concurrent attachments permitted one winner. A correction after use still requires the attended procedure and both profiles. A person with no published profile remains a manual case.
 
 - **Problem:** when a provider id is linked to the wrong person and a settle has used it, the statistics are on the wrong player. The attended correction can move them only when **both** players have their AFL Tables page attached (O-2 of ISSUE-238). A player registered from the AFL API list has none, and the attach panel is shown only on a manual draft selection.
@@ -59436,6 +59438,17 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 - **DEV:** its rehearsal of 24 December ended with exit 0, so DEV held no such player then. **Not read since.**
 - **Validation:** See the [29 December cycle evidence](docs/v2/evidence/cycle-20261229/README.md).
 
+## AFLDB-ISSUE-453 — Long integration test files lose their database session after 30 to 60 minutes
+
+**Open · Low · Test infrastructure · opened 2 January 2027.** Fix in draft PR #205. Files: `tests/integration/v2-brownlow-production-correction.test.ts`, `tests/integration/draft-lock.ts`.
+
+- **Problem:** the full integration run of 2 January (11 profiles, 8,363 passed, **1 failed**, 13 skipped, exit 1) failed in `brownlow-policy` with `trigger "test_receipt_failure" ... does not exist`.
+- **Cause (shown):** postgres.js replaces a connection after a random 30 to 60 minutes. The trigger uses a function in `pg_temp` and went with its session. In the server log the trigger fires on one session and the `DROP TRIGGER` comes 54 ms later from another. With a lifetime of 2 s the same error appears; with the limit off it does not. No application code is involved.
+- **Same flaw, no failure seen:** the table locks in `draft-lock.ts` end with their session, without an error. `draftguru-import` takes 34 minutes.
+- **Fix:** `max_lifetime: null` for these connections. No assertion changed.
+- **Validation:** `brownlow-policy` 8 of 8 in 2,498 s, longer than the failing run; the lock helper holds and releases. The other ten profiles passed before the change and were not repeated.
+- **Next:** merge #205, then close.
+
 ## AFLDB-ISSUE-452 — Administrator accounts could only be deactivated, never deleted
 
 **Open · Medium · Admin / accounts, schema · opened 1 January 2027** (owner requirement). Runbook: `issues/open/AFLDB-ISSUE-452.md`. For the operator: `docs/admin-and-beta.md`, "Deleting an administrator permanently".
@@ -59443,6 +59456,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 - **Problem:** old and unused admin and super admin accounts stayed in the database with address, password hash and authenticator secret. Every attribution was a foreign key into `auth_users`, and `afldb_auth` held no `DELETE`.
 - **Correction (local branch `claude/issue-452-account-deletion`):** migration 121 separates the account from a permanent actor number without personal data (`auth_actors`) and points every attribution at it. A super admin deletes an account after typing its address and giving password and a new authenticator code. Not possible: the own account, the last super admin who can sign in. All history stays unchanged.
 - **Also corrected:** an invitation revoked during an enrolment could still create the account and keep its half-finished credentials.
+- **Second independent review (2 January 2027), of the final code:** accepted with five low findings, none about who may delete, the last super admin or the history. All corrected: an explicitly revoked invitation now loses its half-finished password hash and authenticator secret too; tests for an invitation closed during an enrolment and for a result that cannot be confirmed; two documents. Suites on PostgreSQL 194 of 194 and the browser suite on a production build 9 of 9 at the final revision.
 - **Blocked:** ISSUE-351 allows no migration numbered 121 or above on any `origin` branch until its row N closes. The branch is local; no pull request; not on DEV or production.
 - **Next:** the owner allows the push or waits for row N; then PR, merge, migration on DEV, acceptance with disposable accounts.
 
