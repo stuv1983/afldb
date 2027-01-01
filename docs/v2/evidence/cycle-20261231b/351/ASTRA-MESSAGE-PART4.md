@@ -46,3 +46,5 @@ Thanks,
 Stu
 
 ---
+
+**Correction, 1 January 2027 (not part of the message):** point 4 says that a lift ends with its decision. Only the permission to lift does; the owner ends the lift with `set 119` ([answers to part 4](../../cycle-20270101/351/RESPONSE-PART4.md), R10-03).

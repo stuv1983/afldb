@@ -1,0 +1,9 @@
+# the defects shown on the unchanged r10 release scripts; details stay private
+== wg-r10-defects 2026-12-31T21:40:11Z scripts ce817782bf248218
+WGD SHOWN R9-01: an early refusal of the emergency form ends without the prohibition
+WGD SHOWN R9-01: ... and so does an error while the link is read
+WGD SHOWN R9-04: a repeated takeover during an outage ends like a success
+WGD SHOWN R10-03: the decision ends before the commit and the run is killed: the role is open
+WGD SHOWN R10-04: the other season's label closes the pause
+WGD SHOWN R10-04: repeated hour: a run 15 minutes BEFORE the failure counts as a later one
+WGD RESULT r10 defects: 6 shown, 0 not shown

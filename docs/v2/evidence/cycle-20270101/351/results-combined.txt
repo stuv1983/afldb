@@ -1,0 +1,176 @@
+# migration row, guard, serving lock and rollback together, with the candidate's own release.mjs in case 13, result lines; details stay private
+== cr-run 2026-12-31T22:56:00Z guard d52f68190cd63742 m119 6d39d1aa5995701f CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 PREP 70bbb14527136515fae122b8c655794ed6b50a3b
+-- 1. the whole sequence
+CRR PASS the guard's connection is a Unix socket with peer authentication
+CRR PASS 7d92042f's stand-in serves at ledger 118
+CRR PASS state: OPEN, the release may not go on
+CRR PASS guard SET
+CRR PASS independent STATE in a new process: SUSPENDED, may go on, same token
+CRR PASS the import connection is refused
+CRR PASS row 5g's own writer check
+CRR PASS migration preparation: backup under the guard, refs restored
+CRR PASS   ... refs
+CRR PASS migration 119 applied: ledger 118 -> 119
+CRR PASS   ... refs, ledger
+CRR PASS the guard is still set after the migration
+CRR PASS   ... the import connection is still refused
+CRR PASS   ... 7d92042f's stand-in still serves at 119
+CRR PASS row 8's questions to the database: 119 and guarded
+CRR PASS activation: the new release serves and can read what 119 opened
+CRR PASS clear before acceptance: refused, no status pass of this start
+CRR PASS acceptance: six transcripts of this start give the evidence
+CRR PASS guard CLEAR: the host confirms journal, health and build itself
+CRR PASS writer access restored
+CRR PASS   ... a real write statement runs
+CRR PASS   ... every role as before the guard
+-- 2. migration refused
+CRR PASS no guard: row 5a refuses before anything
+CRR PASS   ... no backup, ledger 118
+CRR PASS no backup of this row: refused
+CRR PASS   ... ledger 118, refs, guard kept
+CRR PASS other migration bytes: refused
+CRR PASS   ... ledger 118, guard kept
+CRR PASS nothing was migrated: clear aborted, the writer works
+CRR PASS   ... a write runs
+-- 3. the migration's transaction fails in the database
+CRR PASS the runner fails: STOP, no RESULT
+CRR PASS   ... rolled back: ledger 118, registry 55, refs restored, guard kept
+CRR PASS   ... state: 118, clear aborted permitted
+CRR PASS cause removed, same guard and backup: applied
+-- 4. migrated, activation fails (continues case 3)
+CRR PASS the new release does not come up
+CRR PASS state: 119, promoted, not running: may not go on, clear not permitted
+CRR PASS clear aborted: refused
+CRR PASS clear accepted: refused
+CRR PASS   ... guard kept, writer refused
+CRR PASS back to 7d92042f at 119: it serves
+CRR PASS   ... clear NOT PERMITTED, guard kept
+-- 5. activated, acceptance fails, rollback at 119 (continues case 4)
+CRR PASS the new release serves, but wrote an error to its journal
+CRR PASS transcripts that claim a pass do not help: the host reads the journal itself and refuses
+CRR PASS a restart after acceptance: the old evidence is refused
+CRR PASS health fails after an earlier pass: refused
+CRR PASS a rollback was begun after the pass: refused
+CRR PASS rolled back: clear accepted refused
+CRR PASS   ... clear aborted refused
+CRR PASS   ... at 119 with 7d92042f the import role is still refused
+CRR PASS   ... the site's stand-in serves
+-- 6. database restart, reconnection (continues case 5)
+CRR PASS database down: UNKNOWN, treated as suspended
+CRR PASS   ... clear: nothing sent
+CRR PASS after the restart, from a new process: the same guard, the token is printed again
+CRR PASS   ... the import connection is refused
+-- 7. recovery through a later release (continues case 6)
+CRR PASS a new sitting at 119: row 5a says ALREADY APPLIED
+CRR PASS a candidate with another commit is not known to this script: refused (the limit of RECOVERY-DR5.md)
+CRR PASS   ... guard kept
+CRR PASS a second build of CAND, accepted: CLEARED with the first sitting's token
+CRR PASS   ... a write runs
+-- 8. interrupted SET and CLEAR, over the socket
+CRR PASS SET killed before its transaction: nothing changed
+CRR PASS SET killed after its commit: suspended, with its marker
+CRR PASS   ... a new session finds it complete
+CRR PASS   ... set again: the same guard
+CRR PASS CLEAR killed before its transaction: still set
+CRR PASS CLEAR killed after its commit: open, no marker
+CRR PASS   ... state says OPEN
+CRR PASS   ... a write runs
+CRR PASS row 5a killed inside its bracket: the refs are left open
+CRR PASS   ... the next apply repairs them and migrates, under the same guard
+CRR PASS   ... refs, guard
+-- 9. R8-02: a cleared 119 release fails, and is rolled back
+CRR PASS the application is down, writers are open, one job is connected
+CRR PASS rollback without the guard: refused, nothing moved, although the site is down
+CRR PASS the emergency form while the database answers: refused
+CRR PASS   ... and with a wrong password: refused, not taken for an unreachable database (HIGH-1)
+CRR PASS   ... and with a broken .env line: refused, not taken for an unreachable database (HIGH-1)
+CRR PASS   ... and with a server that is starting: refused, not taken for an unreachable database (HIGH-1)
+CRR PASS   ... and with no pg_isready: refused, not taken for an unreachable database (HIGH-1)
+CRR PASS (the database answers and the guard is intact)
+CRR PASS R9-02: guard intact, site stopped, unit enabled: the emergency form is refused and points to the ordinary way
+CRR PASS R9-02: guard intact, site stopped, unit disabled: the emergency form is refused and points to the ordinary way
+CRR PASS R9-02: guard intact, site running: refused
+CRR PASS R9-02: guard intact, 'links emergency': usage, nothing read or moved
+CRR PASS R9-02: guard intact, 'links emergency x': usage, nothing read or moved
+CRR PASS R9-02: guard intact, 'links emergency EMG_0003': usage, nothing read or moved
+CRR PASS R9-02: guard intact, 'links emergency EMG-0003 more': usage, nothing read or moved
+CRR PASS R9-02: guard intact, 'links now': usage, nothing read or moved
+CRR PASS R9-02: guard intact, 'links EMG-0003': usage, nothing read or moved
+CRR PASS R9-02: the database comes back between the first look and the move: refused, nothing moved
+CRR PASS (back to an open guard and a connected job)
+CRR PASS set 119 with the site down: the role is suspended, HELD because the job is still connected
+CRR PASS   ... a new login is refused
+CRR PASS rollback while that job can still write: refused, nothing moved
+CRR PASS set killed while it waits: the role stays suspended
+CRR PASS   ... the job ended by itself (its late write was still possible: this is why the rollback waits)
+CRR PASS then set 119: drained
+CRR PASS rollback killed before it read the guard: nothing moved, guard set
+CRR PASS killed after it read the guard: nothing moved, guard set
+CRR PASS killed when the tool had begun: nothing moved, guard set
+CRR PASS killed between the two links: the old release is current, guard set
+CRR PASS   ... started from exactly there, the old release serves and no writer can log in
+CRR PASS   ... repeated: it moves nothing and says what is owed
+CRR PASS restarted: 119, the old release, guarded; the clear is not permitted
+CRR PASS   ... no write
+CRR PASS the whole rollback in one run, under the guard
+CRR PASS links already moved, guard lifted by hand: no restart is offered
+-- 10. R8-02: a rollback without a database is an exception, never called guarded
+CRR PASS database down, the site still runs: the emergency form refuses, nothing moved (NEW-1)
+CRR PASS R9-01: ... and that refusal ends with the prohibition
+CRR PASS   ... stopped, but it would start with the host: refused
+CRR PASS database down: the plain rollback refuses
+CRR PASS   ... an emergency without a proper decision id: refused
+CRR PASS R9-01: ... with the prohibition last
+CRR PASS R9-01: current cannot be read: stopped, the prohibition last
+CRR PASS R9-01: the serving lock is taken: refused, the prohibition last
+CRR PASS R9-01: the tools cannot be bound: refused, the prohibition last
+CRR PASS R9-01: no private file can be made: refused, the prohibition last
+CRR PASS R9-01: the script is killed while the tool runs: no last line, and the private file, named before the move, has what the tool printed before and after
+CRR PASS   ... with the owner's decision: it moves, and says NOT GUARDED
+CRR PASS   ... repeated: still no restart, and never the exit code of a rollback
+CRR PASS the database is back, nothing was restarted: writers ARE open (what the exception means, and why the units are stopped first)
+CRR PASS   ... state: DANGER, exit 4
+CRR PASS   ... set 119
+CRR PASS   ... no write any more
+CRR PASS   ... the plain form now reads the guard and gives the restart
+CRR PASS   ... started: guarded
+-- 11. R8-03: rollback, promotion and clear exclude each other
+CRR PASS a rollback started between the last look and the commit of a clear: refused, nothing moved
+CRR PASS   ... that clear ended normally
+CRR PASS   ... and the rollback after it needs the guard first
+CRR PASS a clear while a rollback or promotion holds the lock: refused
+CRR PASS   ... guard kept
+CRR PASS a real restart of the service in the moment of the commit: the same run suspends the role again
+CRR PASS   ... no write
+CRR PASS   ... accepted anew for the new start: CLEARED
+CRR PASS R9-03: an error during the last requests, same start: the role does not stay open (refused, or suspended again)
+CRR PASS   ... no write
+CRR INFO R9-03 ended with exit 1
+CRR PASS   ... a new start without errors, accepted anew: CLEARED
+CRR PASS P4 has one lock line, before its first look at the database and before the promotion
+CRR PASS the promotion makes the lock file itself
+CRR PASS   ... a clear beside it: refused
+CRR PASS   ... a rollback beside it: refused, nothing moved
+CRR PASS   ... after it has ended the lock is free again
+-- 12. a later candidate takes the suspension over, over the socket
+CRR PASS killed before the change: still the predecessor's, suspended
+CRR PASS   ... the later script says so
+CRR PASS killed after the change: suspended
+CRR PASS   ... repeated: ALREADY
+CRR PASS database restarted, and the later release does not start: suspended, no clear
+CRR PASS   ... no write
+CRR PASS   ... back on the old release: no write
+CRR PASS this packet's script cannot clear for it
+CRR PASS the later packet's script, after its own acceptance and by its own command: CLEARED
+CRR PASS   ... a write runs
+-- 13. R9-01: the emergency form with CAND's own release.mjs, not a stand-in
+CRR PASS the tool in the clone is the pinned one
+CRR PASS R9-01: the real tool moved both links and wrote its events
+CRR PASS R9-01: the whole transcript holds no instruction to restart, and ends with the prohibition
+CRR PASS   ... the tool did print one: it is in the private file, under a warning, with the checksum named
+CRR PASS   ... nothing was started
+CRR PASS   ... repeated: nothing moved, no instruction, the prohibition last
+CRR PASS   ... the retained release is damaged: refused before the move, prohibition last
+CRR PASS control: the ordinary form, guarded, with the same tool does show its instruction
+CRR PASS   ... started then: it serves, and no writer can log in
+CRR RESULT cr-run: 159 passed, 0 failed

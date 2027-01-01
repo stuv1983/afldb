@@ -45,3 +45,7 @@ None by a second reader. The author read the changes again after the runs. For r
 ## Not decided
 
 The guard on production, each emergency lift, OD-12, the backup statements A to F, option 4 and the date are the owner's.
+
+## Correction, 1 January 2027 (C8 r11)
+
+Row R9-05: only the permission to lift ends with the decision. A lift that was made does not end by itself; the owner ends it with `set 119` ([answers to part 4](../../cycle-20270101/351/RESPONSE-PART4.md), R10-03).

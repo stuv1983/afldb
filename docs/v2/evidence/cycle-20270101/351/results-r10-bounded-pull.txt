@@ -1,0 +1,58 @@
+# the same test with the unchanged r10 tool: the failures are the defects
+PASS old: an ordinary dump is received and verified, exit 0
+PASS old: a second pull changes nothing, exit 0
+PASS new: an ordinary dump is received and verified, exit 0
+PASS new: a second pull changes nothing, exit 0
+PASS old: premise: sixteen files of 15 MB fill the target (200 MiB)
+PASS one file too large: not taken, reported, exit 1; the good one is there
+PASS many files: ended at the limit for the total, 71 MiB of 100 (+ half a second), exit 1, no receipt
+PASS one second later no rsync works on (0)
+PASS the next pull transfers nothing until somebody makes room, exit 1
+PASS many files: ended at the reserve, 85 MiB left for a reserve of 60 (less one sample: half a second at 40 MB/s), exit 1
+PASS too little free space at the start: nothing is transferred, exit 1
+PASS 40,000 empty files: ended at the limit for their number, 2162 arrived for a limit of 300 (+ half a second), exit 1
+PASS too many files at the start: nothing is transferred, exit 1
+PASS SIGTERM to the script during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGTERM to the watch during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGTERM to the group during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGKILL to the script during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGKILL to the watch during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGKILL to the group during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGINT to the script alone: script, watch and transfer all go on (3 rsync processes)
+PASS SIGINT to the watch during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGINT to the group during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGHUP to the script during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGHUP to the watch during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS SIGHUP to the group during the transfer: 3 rsync processes before, 0 two seconds later, no receipt
+PASS deadline ends transfer without receipt or partial
+PASS restart verifies new dump and preserves previous backup
+PASS reclaim interrupted staging files only
+PASS missing sidecar refuses success
+PASS a filesystem larger than allowed is refused before anything happens, exit 1
+PASS one of exactly the allowed size is accepted
+PASS a directory given with slashes at its end is the same directory
+PASS [simulated sender] a file that grows without end stops at the kernel's limit (20971520 bytes), exit 1
+PASS limit '0' refused, exit 2
+PASS limit 'x' refused, exit 2
+PASS limit '-5' refused, exit 2
+PASS limit '1.5' refused, exit 2
+PASS an empty setting means the default (then no room here: 1)
+PASS a mounted filesystem that is not the recorded one is refused, exit 1
+PASS no record: refused
+PASS a record that is a link: refused
+PASS an unfinished rollback: refused
+PASS no lock file: refused
+PASS the volume's own commands keep the pull out
+PASS an ordinary directory on a filesystem of 1 MiB, with a matching record: refused (review A16)
+PASS control: the same pull is accepted when all of it is in order
+FAIL R10-01: retention killed before each of its 3 steps: no marker without its dump, a false replacement is never taken as verified, the next pull finishes the removal, the genuine copies stay
+PASS R10-01: without a cut: the oldest dump goes with its sidecar and marker, exit 0
+FAIL R10-01: a marker that an earlier version left, and a false replacement arrives: set aside, reported, the replacement is quarantined, exit 1
+FAIL R10-01: ... and a true replacement: verified anew in the same run (exit 1 for the finding), then exit 0
+FAIL R10-01: under a retention hold an unfinished removal deletes nothing and gives no new marker
+FAIL R10-01: ... and after the hold it is finished
+FAIL R10-01: a copy that was verified again since is kept
+FAIL R10-01: a note with a name that no pull writes removes nothing, exit 1
+FAIL own finding: markers that the SOURCE sends are not taken, its false dump is quarantined, its other dump stays
+PASS concurrent run refused
+passed 48, failed 8
