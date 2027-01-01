@@ -17,7 +17,7 @@ echo "[A01] the rollback's links block, cut out of the script, with CAND's own r
 OLD=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEW=3439bb3f3c5e-FixtureBuild; TB=$W/tb; mkdir "$TB"; git -C "$REPO" archive "$CAND" deploy tools/build package.json | tar -x -C "$TB"
 RBLK=$(sed -n '/^    FROM=\$(readlink "\$ROOT\/current"); echo "current before: \$FROM"$/,/^    exit \$LRC;;$/p' "$S/r1-rollback.sh" | sed '$ s/;;$//')
 t "the block was found" test "$(wc -l <<< "$RBLK")" -gt 20
-eval "$(sed -n '/^rb_end() {/,/^main() {$/p' "$S/r1-rollback.sh" | sed '$d')"; t "its two helpers were found" eval 'declare -F rb_end rb_tool > /dev/null'
+eval "$(sed -n '/^rb_end() {/,/^main() {$/p' "$S/r1-rollback.sh" | sed '$d')"; t "its helpers were found" eval 'declare -F rb_end rb_tool > /dev/null'
 cat > "$W/fault.mjs" <<'M'
 import fs from 'node:fs'; import { syncBuiltinESMExports } from 'node:module';
 const at = process.env.RB_FAULT; const { renameSync, appendFileSync, rmSync, symlinkSync } = fs; const log = console.log; let n = 0;
@@ -46,8 +46,11 @@ M
 grep -q "const MANIFEST = 'MANIFEST.sha256'" "$TB/deploy/release.mjs" || sed -i "s/MANIFEST.sha256/$(sed -n "s/^const MANIFEST = '\(.*\)';.*/\1/p" "$TB/deploy/release.mjs")/" "$W/mk.mjs"
 root() { R=$W/root; rm -rf "$R"; mkdir -p "$R/releases"; "$NODE" "$W/mk.mjs" "$R" $NEW 119_draftguru_gate_app_read.sql && "$NODE" "$W/mk.mjs" "$R" $OLD 118_fixtures_unconfirmed_participants.sql && ln -s releases/$NEW "$R/current" && ln -s releases/$OLD "$R/previous" && : > "$R/events.log"; }
 links() { O=$( ( set -euo pipefail; trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR; export RB_ROOT=$R RB_FAULT=${1:-none} RB_HOW=${2:-throw}; N=$W/node; CHK=$W; ROOT=$R; LEDGER=119_draftguru_gate_app_read.sql; SUP_OLD=x
-  if [ "${EM:-0}" = 1 ]; then RBG=5; EMG=1; RBM=0; trap rb_end EXIT; EDEC=EMG-0001; HOME=$W/eh; mkdir -p "$HOME"; rb_dbdown() { return "${DBUP:-0}"; }; rb_still() { :; }; rb_answers() { echo "STOP the database server answers; nothing was moved"; }; fi
-  r1_bind_tools() { R1_TB=$W/tbl; rm -rf "$R1_TB"; cp -a "$TB" "$R1_TB"; }; serving_identity() { return "${SERVING:-1}"; }; eval "$RBLK" ) 2>&1); RC=$?; }
+  SB=$TB; TB=; XT=rb_end; ! declare -F rb_exit > /dev/null || XT=rb_exit   # TB is the block's own variable: its exit removes what it names
+  # C8 r12 (R11-03): CLEAN=1: the tool directory cannot be removed. RECF=verify|rollback: during that call of the tool the private file, made and begun before, can no longer be written (RECH=gone: it is taken away); RECF=status: everything is written, and the recorder still fails
+  case ${RECF:-} in '') ;; status) tee() { command tee "$@"; return 3; };; *) eval "$(declare -f rb_tool | sed '1s/rb_tool/rb_tool0/')"; rb_tool() { case "$* " in *"/release.mjs $RECF "*) if [ "${RECH:-}" = gone ]; then rm -f -- "$EVF"; else chmod 400 "$EVF"; fi;; esac; rb_tool0 "$@"; };; esac
+  if [ "${EM:-0}" = 1 ]; then RBG=5; EMG=1; RBM=0; trap $XT EXIT; EDEC=EMG-0001; HOME=$W/eh; mkdir -p "$HOME"; rb_dbdown() { return "${DBUP:-0}"; }; rb_still() { :; }; rb_answers() { echo "STOP the database server answers; nothing was moved"; }; fi
+  r1_bind_tools() { R1_TB=$W/tbl; rm -rf "$R1_TB"; cp -a "$SB" "$R1_TB"; [ "${CLEAN:-0}" = 0 ] || { mkdir "$R1_TB/x"; : > "$R1_TB/x/y"; chmod 500 "$R1_TB/x"; }; }; serving_identity() { return "${SERVING:-1}"; }; eval "$RBLK" ) 2>&1); RC=$?; }
 owed() { has 'ROLLBACK RESULT LINKS SWITCHED' 'OWNER NOW: RESTART block' && [ "$(readlink "$R/current")" = releases/$OLD ]; }
 no_owed() { hasnt 'LINKS SWITCHED' 'OWNER NOW' && [ "$(readlink "$R/current")" = releases/$NEW ] && [ "$RC" = 1 ]; }
 root; links; t "control: nothing fails: the restart is owed, exit 0" eval 'owed && [ $RC = 0 ] && has "ROLLBACK LEDGER PASS" "D-R5:" && hasnt INCOMPLETE'
@@ -65,6 +68,18 @@ SERVING=0 EM=1 links; t "R9-01 emergency again, although a service seems to run 
 root; DBUP=1 EM=1 links; t "R9-02 the database answers directly before the move: refused, nothing moved" eval 'ni && [ $RC = 1 ] && [ "$(readlink "$R/current")" = releases/$NEW ]'
 for how in throw kill; do for f in before-event-1 before-current; do root; EM=1 links $f $how; t "R9-01 emergency, $how $f: nothing moved, no instruction, exit 1" eval 'ni && [ $RC = 1 ] && [ "$(readlink "$R/current")" = releases/$NEW ]'; done
   for f in after-current before-previous after-previous before-event-2 after-events; do root; EM=1 links $f $how; t "R9-01 emergency, $how $f: moved, no instruction, exit 6" eval 'ni && [ $RC = 6 ] && has "ROLLBACK INCOMPLETE:" && [ "$(readlink "$R/current")" = releases/$OLD ]'; done; done
+# C8 r12 (review R11-03): the prohibition depends neither on the clean-up nor on the recording, and neither changes the result
+left() { has "RECORD the private tool directory $W/tbl could not be removed"; }; unlock() { chmod -f 700 "$W/tbl/x"; }; rb_moved() { [ "$(readlink "$R/current")" = releases/$1 ]; }
+root; CLEAN=1 EM=1 links; t "R11-03 emergency, moved, and the tool directory cannot be removed: exit 6 as without that, the failure is named, the prohibition last" eval 'ni && [ $RC = 6 ] && left && rb_moved $OLD'; unlock
+root; CLEAN=1 DBUP=1 EM=1 links; t "R11-03 emergency, refused, and the same failure: exit 1 as without it, the prohibition last" eval 'ni && [ $RC = 1 ] && left && rb_moved $NEW'; unlock
+root; CLEAN=1 EM=1 links after-current; t "R11-03 emergency, the tool fails after the move, and the same failure: exit 6, both named, the prohibition last" eval 'ni && [ $RC = 6 ] && left && has "ROLLBACK INCOMPLETE: release.mjs exited" && rb_moved $OLD'; unlock
+root; CLEAN=1 links; t "R11-03 ordinary form, the same failure: the restart is owed, exit 0, the failure is named" eval 'owed && [ $RC = 0 ] && left && hasnt EMERGENCY'; unlock
+root; RECF=rollback EM=1 links; t "R11-03 emergency, the private file can no longer be written during the move: moved, exit 6, the recorder's own exit is named, the prohibition last" eval 'ni && [ $RC = 6 ] && has "RECORDING FAILED" "the recorder (tee) ended with exit 1" "does not hold all" && rb_moved $OLD'
+root; RECF=rollback RECH=gone EM=1 links; t "R11-03 emergency, the private file is gone during the move: named, exit 6, the prohibition last" eval 'ni && [ $RC = 6 ] && has "RECORDING FAILED" "its first line, written when it was made, is not there" && rb_moved $OLD'
+root; RECF=status EM=1 links; t "R11-03 emergency, all is written but the recorder reports an error before the move: named, stopped, nothing moved, the prohibition last" eval 'ni && [ $RC = 1 ] && has "RECORDING FAILED" "exit 3" "nothing was moved yet" && hasnt "does not hold all" && rb_moved $NEW'
+root; RECF=verify EM=1 links; t "R11-03 emergency, the private file can no longer be written before the move: stopped, nothing moved, the prohibition last" eval 'ni && [ $RC = 1 ] && has "RECORDING FAILED" "nothing was moved yet" && rb_moved $NEW'
+root; RECF=rollback CLEAN=1 EM=1 links after-current kill; t "R11-03 emergency, tool, recorder and clean-up all fail: all three named, exit 6, the prohibition last" eval 'ni && [ $RC = 6 ] && left && has "RECORDING FAILED" "ROLLBACK INCOMPLETE: release.mjs exited 137" && rb_moved $OLD'; unlock
+root; EM=1 links; t "R11-03 control: nothing fails: no RECORD of a failure" eval 'ni && [ $RC = 6 ] && hasnt "RECORDING FAILED" "could not be removed" && [ ! -e "$W/tbl" ]'
 root; EM=1 links foreign; t "R9-01 emergency, current names neither release: no instruction, exit 1" eval 'ni && [ $RC = 1 ] && has "do NOT restart"'
 root; links foreign; t "current names neither release: do NOT restart" eval 'has "do NOT restart" && hasnt "OWNER NOW" && [ $RC = 1 ]'
 root; links before-previous; VBLK=$(sed -n '/^    PREV=\$(readlink "\$ROOT\/previous") || PREV=unreadable$/,/^    \[ "\$NEWB" = "\$PB" \]/p' "$S/r1-rollback.sh")

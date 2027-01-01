@@ -130,6 +130,15 @@ foreign_unit() { # a unit file, a drop-in or a link of that name that this scrip
     [[ ! -e "$p/$unit" && ! -L "$p/$unit" ]] || { echo "$p/$unit"; return 0; }
   done; return 1
 }
+# The pull's own two notes change between create and rollback, so other content is no conflict of copies (C8 r12). Below there is afterwards every line of both: a hold, or an open batch, is never lost by a way back
+notes=(--exclude=/.retention-hold '--exclude=/.retention-batch*')
+merge_notes() {
+  local x; for x in .retention-hold .retention-batch; do
+    [[ -f "$tmp/$x" && ! -L "$tmp/$x" ]] || continue
+    if cmp -s -- "$tmp/$x" "$dir/$x"; then continue; fi
+    [[ -f "$dir/$x" && ! -L "$dir/$x" ]] && awk '!seen[$0]++' "$dir/$x" "$tmp/$x" > "$stage/$x" && chown --reference="$tmp/$x" -- "$stage/$x" && chmod --reference="$tmp/$x" -- "$stage/$x" && sync -- "$stage/$x" && mv -T -- "$stage/$x" "$dir/$x" || return 1
+  done
+}
 same() { local d; d=$(rsync -rlpgoc --delete --itemize-changes --dry-run "$1/" "$2/") || stop "the comparison itself failed"; [[ -z "$d" ]]; }   # equal names, bytes, owners and modes
 own_dump() { # TREE MARKER: that marker's own dump is there, and it is the one its own sidecar describes: one line, this name, these bytes
   local x=${2##*/.verified-} h n
@@ -159,12 +168,12 @@ finished() { # there is no record: is this what a completed rollback leaves (its
   idle; clear_mnt
   d=$(dumpe2fs -h "$img" 2> /dev/null) && ! grep -q needs_recovery <<< "$d" || stop "$img was not unmounted cleanly, or cannot be read: that is no completed rollback; nothing was changed"
   trap tidy EXIT; make_mnt; mount -o loop,ro,noload "$img" "$tmp"
-  untrue "$tmp"; d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
+  untrue "$tmp"; d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' --exclude='/.retention-batch*' "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
   umount "$tmp"; rmdir -- "$tmp"; tmp=
   d=$(grep -v '^\.' <<< "$d" || true); n=$(sed -n 's/^[>c][fdL]+* //p' <<< "$d")   # n: what is missing altogether
-  x=$(grep -vE '^[>c][fdL]\++ ' <<< "$d" || true); [[ -z "$x" ]] || { head -n 20 <<< "$x" >&2; stop "a copy in $dir differs from the one in $img; nothing was changed"; }
+  x=$(grep -vE '^[>c][fdL](\++ |[^ ]* \.retention-hold$)' <<< "$d" || true); [[ -z "$x" ]] || { head -n 20 <<< "$x" >&2; stop "a copy in $dir differs from the one in $img; nothing was changed"; }
   if [[ -n "$n" ]]; then   # C8 r11 (review R10-02): the script of before the volume, which pulls here after a rollback, leaves no record of what it removed. So nothing here can tell retention from loss
-    head -n 40 <<< "$n" >&2
+    printf '%s\n' "$n" >&2   # every name (review R11-04)
     echo "UNVERIFIED: the rollback of $at is recorded as completed, but $(grep -c '' <<< "$n") file(s) that $img holds are not in $dir (above). Nothing here shows why: a later pull's retention may have removed them, or they were lost. Compare them with the log of the pull; $img still holds them; nothing was changed" >&2
     exit 3
   fi
@@ -266,17 +275,18 @@ rollback)
   if [[ -e "$stage" || -L "$stage" ]]; then [[ -d "$stage" && ! -L "$stage" ]] || stop "$stage is not a directory"; find "$stage" -mindepth 1 -maxdepth 1 -type f -delete; rmdir -- "$stage"; fi
   untrue "$tmp"
   # Conflicts are looked for before anything is written: a marker must never appear beside a dump that it does not describe.
-  d=$(rsync -rlc --existing --itemize-changes --dry-run "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; $img is not mounted and will not be; repeat rollback"
+  d=$(rsync -rlc --existing --itemize-changes --dry-run "${bad_marks[@]}" "${notes[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; $img is not mounted and will not be; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true)
   [[ -z "$d" ]] || { head -n 20 <<< "$d" >&2; stop "a copy in $dir differs from the one in $img; nothing was copied, both are kept, the pull stays blocked: compare them, then repeat rollback"; }
   mkdir -m 700 -- "$stage" || stop "nothing could be written to $dir (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
   copy --exclude='/.verified-*' || stop "not every copy could be written (is the disk below full?); no marker was copied, $img is kept; repeat rollback"
-  d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.verified-*' "$tmp/" "$dir/") || stop "the comparison itself failed; no marker was copied; repeat rollback"
+  d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.verified-*' "${notes[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; no marker was copied; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "the copies in $dir are not complete; no marker was copied; repeat rollback"
+  merge_notes || stop "a note of the pull (.retention-hold, .retention-batch) could not be carried over; no marker was copied; repeat rollback"
   sync -f -- "$dir"
   copy "${bad_marks[@]}" --include='/.verified-*' --exclude='*'
   rmdir -- "$stage"
-  d=$(rsync -rlc --itemize-changes --dry-run "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; repeat rollback"
+  d=$(rsync -rlc --itemize-changes --dry-run "${bad_marks[@]}" "${notes[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; repeat rollback"
   d=$(grep -v '^\.' <<< "$d" || true); [[ -z "$d" ]] || stop "$dir does not hold everything that $img holds; repeat rollback"
   sync -f -- "$dir"; umount "$tmp"; rmdir -- "$tmp"; tmp=
   open_below; sync -- "$dir"   # every copy is proved; from here on the directory is the pull's again

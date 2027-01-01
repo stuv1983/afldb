@@ -56,13 +56,13 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   later start, unmounts it, copies what arrived since into the directory below, compares,
   puts each verification marker last, and only then gives the directory back to the pull's account.
   It keeps the file and deletes no copy. A dump below with the same name and other bytes stops it
-  before anything is copied. **After ROLLED BACK** restore the old script and start the schedule again.
+  before anything is copied. **After ROLLED BACK** the schedule stays stopped until the owner has decided which script runs next: "The earlier script" below.
 - **Interrupted way back** (kill, lost connection, power cut, full disk): repeat the same command, as
   often as needed, until it ends with ROLLED BACK. **Also when only its last line was lost:** after a completed way back
   the same command proves the result again (the image, its archived record, no mount, no unit, the directory's owner and mode, every copy)
   and prints `ROLLED BACK already, at <time>`. It changes nothing then, and can be run any number of times. If one of these does not
   hold it says which, and calls nothing complete. **`UNVERIFIED`, exit 3:** a copy that the volume held is not below any more. A later pull may have
-  removed it by its retention, or it was lost: nothing on the disk tells which. The line names each one. Compare them with the pull's log
+  removed it by its retention, or it was lost: nothing on the disk tells which. Every missing name is printed, each on a line of its own, before that line (since C8 r12 without a limit of 40). Compare them with the pull's log
   (`retention: removed …`) and decide; the image still holds them. Do not remove it before that. It finds and unmounts what it had mounted itself at
   `$D.mount`, and stops at anything else there. Nobody unmounts or removes anything by hand, in `/tmp`
   or elsewhere. Until every copy is proved:
@@ -73,6 +73,8 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   - A pull that is refused ends with an error, so its alarm is expected during this time.
 - **Markers that prove nothing** (`.verified-X` without `X`, or beside other bytes) are never carried between volume and directory: `create` stops at one,
   the way back leaves it out and says so. The next pull verifies such a dump anew.
+- **The pull's own notes** (`.retention-hold`, `.retention-batch`) may differ between volume and directory. The way back keeps every line of both, before any marker: a hold below
+  that was ended in the volume is then there again, and the operator ends it again.
 - **Names beside `$D`:** `.lock` (held by every command here and by the new pull),
   `.volume` (the image, the identity of its filesystem, the owner and mode of the directory; the new pull refuses any other
   filesystem), `.volume.rolled-back.<UTC>` (the same record after a completed way back), `.transition` and, for moments, `.mount`. Leave them where they are.
@@ -93,6 +95,31 @@ A marker without its dump, left by an earlier version, goes to `quarantine/orpha
 source are never taken: until this version a source could send `.verified-X` itself, and its dump then counted as verified.
 **Every version from `e905915a9` to `d9849d293` has both faults, also the one last recorded as installed (SHA-256 `a3775aea…`).**
 
+### An excessive batch, and a run that failed
+
+More than `AFLDB_OFFHOST_MAX_NEW` (3) new dumps are an excessive batch. The pull then writes `.retention-hold` and deletes nothing until an operator has decided. Three rules since C8 r12 (review R11-01):
+- New dumps are counted **from the last pull that ended in order**, not per run. Before each new marker its name goes to `.retention-batch`, on the disk. A run that fails, or is cut off anywhere, leaves that note, and the next one counts on.
+- The hold is written, on the disk, **before the first marker above the limit**. If it cannot be written, that marker is not made, and the run ends with an alarm. So an orphaned marker, a pending sidecar, a failed verification or a
+  power cut in the same run take nothing away from the protection.
+- While a hold is there, every further verified dump is added to its list. Only the operator ends it: decide about each listed dump, put the unwanted ones in quarantine (dump, sidecar, marker), then remove the hold.
+
+Two consequences. After four or more days on which no pull ended in order, a hold is to be expected, also when every dump is genuine. And if the very first pull into an empty directory is cut off, the next one sets a hold, because the copies that
+are there by then count as earlier ones: look at the list, then remove the hold.
+
+## The earlier script: a decision that is open (owner)
+
+The script last recorded as installed (`a3775aea…`) and the one in `398fad96d` have the faults of C8 r11 and of C8 r12: markers that outlive their dump, markers taken from the source, and an excessive batch that a failed or cut run hides.
+Step 5 and the way back below speak of restoring it. **Whether it may run again at all is the owner's decision, and nobody has made it.** Until it is written down, the schedule stays **suspended** after a failed installation or a way back. The choices:
+
+| Choice | What it means |
+|---|---|
+| A. Suspend | no pull until a corrected script is accepted. Each day without a pull is a day without a second copy; backups on the source continue |
+| B. Restore it, attended only | a person starts each pull with `--keep 9999`, so that retention deletes nothing, looks at the free space first, and reads the log afterwards. No schedule |
+| C. Restore it with its schedule | the faults above run unattended. The owner accepts them in writing, with an end date |
+
+**Whatever is chosen, the schedule must stay suspended** while one of these holds: a `.retention-hold` is there, or a `.retention-batch` (the earlier script does not know that note and would prune past it); a `.removing-*` note or a marker
+without its dump is there; the way back has not ended with ROLLED BACK, or ends `UNVERIFIED`; no volume bounds the transfer and it could exhaust the storage; the failure is not explained yet.
+
 ## Attended change window
 
 1. Confirm the wrapper is idle and prevent scheduled overlap. Save the installed
@@ -108,18 +135,18 @@ source are never taken: until this version a source could send `.verified-X` its
    unchanged earlier verified copies and independently observed next-day alarm
    status. A missing receipt requires investigation even if a file exists.
 5. On failure suspend scheduling, retain logs and quarantine evidence, and check
-   for surviving transfers. If the volume is not the cause, keep it mounted and restore only the
-   saved script by atomic rename (checksum, permissions): the volume bounds the old script too, and
-   without the mount the closed directory refuses it. If the volume is the cause, follow "Way back" to
-   ROLLED BACK before the old script is restored and the schedule started. Without the volume keep pulls
-   paused if the unbounded transfer could exhaust storage. Never clear a retention hold
+   for surviving transfers. If the volume is not the cause, keep it mounted: it bounds the
+   earlier script too, and without the mount the closed directory refuses it. If the volume is the cause,
+   follow "Way back" to ROLLED BACK first. **Do not restore the saved script or start the schedule without
+   the owner's written choice under "The earlier script";** a restore is an atomic rename with checksum and permissions.
+   Without the volume keep pulls paused if the unbounded transfer could exhaust storage. Never clear a retention hold
    or delete recovery material as part of rollback.
 
 ## Disposable regression
 
 Run bash tools/maintenance/test-bounded-pull.sh OLD NEW IMAGE with an unbounded
 version that writes receipts (398fad96d), the candidate and a local Linux image
-providing bash: 56 checks. It refuses to run its inner part anywhere but in its own container.
+providing bash: 72 checks. It refuses to run its inner part anywhere but in its own container.
 Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume: an
 emulated machine with systemd. Three starts cover install, both limits, a disk filled by
 others, the weekly trim, a power cut during a transfer, a missing file, a wrong image, a foreign

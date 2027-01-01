@@ -159,6 +159,39 @@ del /dst/d/.retention-hold; nosrc; pull --keep 30; ok "R10-01: ... and after the
 three; : > "/dst/d/.removing-$X"; pull; ok "R10-01: a copy that was verified again since is kept" "$([ $rc = 0 ] && [ -e "/dst/d/$X" ] && [ -e "/dst/d/.verified-$X" ] && [ ! -e "/dst/d/.removing-$X" ] && echo yes || echo no)"
 three; : > /dst/d/.removing-notadump; pull; ok "R10-01: a note with a name that no pull writes removes nothing, exit 1" "$([ $rc = 1 ] && [ -e /dst/d/.removing-notadump ] && grep -q 'could not be finished' /tmp/out && genuine && echo yes || echo no)"
 fresh; dump 20261102-022500 50000; other; : > "/tmp/src/.verified-$X"; : > /tmp/src/.removing-afldb_prod-20261102-022500.dump; pull; r1=$rc; pull; ok "own finding: markers that the SOURCE sends are not taken, its false dump is quarantined, its other dump stays" "$([ $r1 = 1 ] && [ ! -e "/dst/d/.verified-$X" ] && [ ! -e "/dst/d/$X" ] && [ -e "/dst/d/quarantine/$X" ] && [ -e /dst/d/afldb_prod-20261102-022500.dump ] && [ ! -e /dst/d/.removing-afldb_prod-20261102-022500.dump ] && echo yes || echo no)"
+# C8 r12 (review R11-01): an excessive batch stays protected, whatever else goes wrong in its run, and wherever that run is cut
+H=/dst/d/.retention-hold; G="afldb_prod-20261101-022500.dump afldb_prod-20261102-022500.dump afldb_prod-20261103-022500.dump"
+kept() { local x; for x in $G; do [ -f "/dst/d/$x" ] && [ -e "/dst/d/.verified-$x" ] || { echo "gone: $x"; return 1; }; done; (cd /dst/d && sha256sum -c --quiet /tmp/genuine3) 2>&1; }   # all three genuine copies, whole, with their markers
+base() { three; (cd /dst/d && sha256sum $G) > /tmp/genuine3; }
+flood() { local i; for i in "$@"; do dump "202612$i-022500" "600$i"; done; }
+listed() { local i; for i in "$@"; do grep -qx "afldb_prod-202612$i-022500.dump" $H || { echo "not in the hold: $i"; return 1; }; done; }
+later() { # LABEL DAYS...: two more pulls that only keep two copies: refused both times, everything still there, the whole batch in the hold
+  local l=$1 a b; shift; pull --keep 2; a=$rc; pull --keep 2; b=$rc; ok "$l" "$([ $a$b = 11 ] && [ -e $H ] && kept && listed "$@" && grep -q 'retention hold in force' /tmp/out && echo yes || echo no)"; }
+base; flood 01 02 03 04 05; pull --keep 2; ok "R11-01: control: five new dumps alone: hold, nothing deleted, exit 1" "$([ $rc = 1 ] && [ -e $H ] && kept && echo yes || echo no)"; later "R11-01: ... and the next pulls keep everything" 01 02 03 04 05
+base; flood 01 02 03 04 05; : > /dst/d/.verified-afldb_prod-20250101-022500.dump; pull --keep 2; ok "R11-01: five new dumps and an orphaned marker in one run: the hold is there, exit 1" "$([ $rc = 1 ] && grep -q 'is gone but its verification marker' /tmp/out && [ -e $H ] && kept && echo yes || echo no)"
+later "R11-01: ... the next clean pulls delete nothing and keep the hold (orphan)" 01 02 03 04 05
+base; flood 01 02 03 04 05; dump 20261206-022500 60000; mv /tmp/src/afldb_prod-20261206-022500.dump.sha256 /tmp/late; pull --keep 2; ok "R11-01: five new dumps and a pending sidecar in one run: the hold is there, exit 1" "$([ $rc = 1 ] && grep -q 'pending (no sidecar yet)' /tmp/out && [ -e $H ] && kept && echo yes || echo no)"
+mv /tmp/late /tmp/src/afldb_prod-20261206-022500.dump.sha256; later "R11-01: ... the sidecar arrives: the next clean pulls delete nothing and keep the hold (pending)" 01 02 03 04 05 06
+base; flood 01 02 03 04 05; dump 20261206-022500 60000; echo "$(printf '0%.0s' {1..64})  afldb_prod-20261206-022500.dump" > /tmp/src/afldb_prod-20261206-022500.dump.sha256; pull --keep 2; ok "R11-01: five new dumps and a failed verification in one run: the hold is there, exit 1" "$([ $rc = 1 ] && grep -q 'FAILED verification' /tmp/out && [ -e $H ] && kept && echo yes || echo no)"
+del /tmp/src/afldb_prod-20261206-022500.dump /tmp/src/afldb_prod-20261206-022500.dump.sha256; later "R11-01: ... the next clean pulls delete nothing and keep the hold (failed verification)" 01 02 03 04 05
+base; flood 01 02; dump 20261203-022500 60000; mv /tmp/src/afldb_prod-20261203-022500.dump.sha256 /tmp/late; pull --keep 2; r1=$rc; flood 04 05; pull --keep 2; r2=$rc; mv /tmp/late /tmp/src/afldb_prod-20261203-022500.dump.sha256
+ok "R11-01: two runs that fail, each below the limit: exit 1 twice, nothing deleted" "$([ $r1$r2 = 11 ] && kept && echo yes || echo no)"; later "R11-01: ... together they are above it: the next clean pulls delete nothing (several failed runs)" 01 02 03 04 05
+# the run is cut before each of its steps, so also after enough markers exist and before anything else
+k=0 bad=0; : > /tmp/loop; : > /tmp/cutfail
+while :; do k=$((k + 1)); [ $k -lt 90 ] || { bad=1; break; }
+  base; flood 01 02 03 04 05; : > /tmp/armed; echo 0 > /tmp/cutn; export CUT=$k
+  AFLDB_OFFHOST_TEST_NOW=1798000000 PATH=/tmp/cut:$PATH setsid -w bash -c 'echo $$ > /tmp/cutpid; exec bash "$0" /tmp/src/ /dst/d --keep 2' "$S" 3> /tmp/fd3 > /tmp/out 2>&1; rc=$?
+  [ $rc = 137 ] || break
+  n=$(ls /dst/d/.verified-afldb_prod-202612* 2> /dev/null | wc -l); h=$([ -e $H ] && echo hold || echo none); [ "$n" -le 3 ] || [ $h = hold ] || { bad=1; echo "cut $k: $n new markers and no hold" >> /tmp/loop; }
+  pull --keep 2; r1=$rc; pull --keep 2; m=$(kept; [ -e $H ] || echo "no hold"; [ ! -e $H ] || listed 01 02 03 04 05); [ -z "$m" ] && [ $r1$rc = 11 ] || { bad=1; echo "cut $k ($n new markers, $h): the next pulls ended with $r1 $rc: $m" | tr '\n' ' ' >> /tmp/loop; echo >> /tmp/loop; }
+done; unset CUT; [ ! -s /tmp/cutfail ] || bad=1; echo "INFO $((k - 1)) cuts; the run without one ended with $rc"; cat /tmp/loop /tmp/cutfail > /tmp/out
+ok "R11-01: an excessive run cut before each of its steps: the next pulls delete nothing, and the hold names the whole batch" "$([ $bad = 0 ] && [ $rc = 1 ] && [ $k -gt 6 ] && echo yes || echo no)"
+base; flood 01 02 03 04 05; pull --keep 2; for i in 01 02 03 04 05; do del "/tmp/src/afldb_prod-202612$i-022500.dump" "/tmp/src/afldb_prod-202612$i-022500.dump.sha256" "/dst/d/afldb_prod-202612$i-022500.dump" "/dst/d/afldb_prod-202612$i-022500.dump.sha256" "/dst/d/.verified-afldb_prod-202612$i-022500.dump"; done
+pull --keep 2; r1=$rc; del $H; flood 11; pull --keep 4; r2=$rc; nosrc; pull --keep 3; ok "R11-01: only the operator ends it: refused before, and after the batch and the hold are gone normal retention again (exit 1 0 0)" "$([ $r1$r2$rc = 100 ] && [ ! -e $H ] && [ ! -e /dst/d/.retention-batch ] && [ "$(ls /dst/d/*.dump | wc -l)" = 3 ] && [ ! -e "/dst/d/$X" ] && genuine && echo yes || echo no)"
+base; flood 01 02; dump 20261203-022500 60000; mv /tmp/src/afldb_prod-20261203-022500.dump.sha256 /tmp/late; pull --keep 5; r1=$rc; mv /tmp/late /tmp/src/afldb_prod-20261203-022500.dump.sha256; nosrc; pull --keep 5; ok "R11-01: control: three new dumps over a failed run and a good one: no hold, normal retention, no note left" "$([ $r1$rc = 10 ] && [ ! -e $H ] && [ ! -e /dst/d/.retention-batch ] && [ ! -e "/dst/d/$X" ] && genuine && echo yes || echo no)"
+fresh; flood 01 02 03 04 05 06; pull; ok "R11-01: control: the first pull into an empty directory may verify six" "$([ $rc = 0 ] && [ ! -e $H ] && [ ! -e /dst/d/.retention-batch ] && echo yes || echo no)"
+base; flood 01 02 03 04 05; mkdir $H; pull --keep 2; ok "R11-01: the hold cannot be written: no marker above the limit, nothing deleted, exit 1" "$([ $rc = 1 ] && kept && [ "$(ls /dst/d/.verified-afldb_prod-202612* 2> /dev/null | wc -l)" -le 3 ] && ! grep -q 'retention: removed' /tmp/out && echo yes || echo no)"; rmdir $H
+pull --keep 2; ok "R11-01: ... and when it can be written again, it is" "$([ $rc = 1 ] && [ -f $H ] && kept && listed 01 02 03 04 05 && echo yes || echo no)"
 fresh
 exec 8</dst/d
 flock -n 8 || exit 2

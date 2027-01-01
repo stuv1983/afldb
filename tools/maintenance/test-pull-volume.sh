@@ -51,17 +51,19 @@ guest() { # runs in the machine as root, from a systemd unit
     [ "$a" = "$b" ] || { echo "the old pull wrote below the volume"; return 1; }
     mountpoint -q $D || [ $r1 != 0 ] || { echo "the old pull ended well without the volume"; return 1; }; }
   again() { r=$(ls -d $D.volume.rolled-back.* | tail -1); mv $r $D.volume; $V activate $D $I; }
+  own() { # DIRECTORY DUMP: that very dump is there, and its sidecar is one line with its name and its hash (C8 r11, review R9-07; the one check for every use since C8 r12, R11-05).
+    # sha256sum -c would check whatever file the sidecar names
+    local h n; [ -f "$1/$2" ] && [ ! -L "$1/$2" ] || { echo "marker without its dump: $2"; return 1; }
+    [ "$(wc -l < "$1/$2.sha256")" = 1 ] && read -r h n < "$1/$2.sha256" && [ "${n#\*}" = "$2" ] || { echo "its checksum file names another dump: $2"; return 1; }
+    [ "$(sha256sum < "$1/$2" | cut -d' ' -f1)" = "$h" ] || { echo "marker beside other bytes: $2"; return 1; }; }
   marks() { # every marker in the directory below the mount has its dump, with the right bytes; prints how many
-    # C8 r11 (review R9-07): sha256sum -c would check whatever file the sidecar names, so name and hash are compared with the marker's own dump
-    local d=${1:-/t/below/pull-prod} m x h n c=0; for m in "$d"/.verified-*; do [ -e "$m" ] || continue; x=${m##*/.verified-}; [ -f "$d/$x" ] && [ ! -L "$d/$x" ] || { echo "marker without its dump: $x"; return 1; }
-      [ "$(wc -l < "$d/$x.sha256")" = 1 ] && read -r h n < "$d/$x.sha256" && [ "${n#\*}" = "$x" ] || { echo "its checksum file names another dump: $x"; return 1; }
-      [ "$(sha256sum < "$d/$x" | cut -d' ' -f1)" = "$h" ] || { echo "marker beside other bytes: $x"; return 1; }; c=$((c + 1)); done; echo "$c marker(s), each with its dump"; }
+    local d=${1:-/t/below/pull-prod} m c=0; for m in "$d"/.verified-*; do [ -e "$m" ] || continue; own "$d" "${m##*/.verified-}" || return 1; c=$((c + 1)); done; echo "$c marker(s), each with its dump"; }
   others() { ls /mnt/ssd | grep -vx pull-prod.mount; }   # that place is the script's own: a killed command may leave it, the next one removes it, and clean proves that it is gone
   back() { # the same command after a completed rollback: exit 0, the already-completed result, and nothing below changed
     local a b; a=$(low; stat -c '%u:%g %a' $D; others); $V rollback $D $I > /tmp/back 2>&1 || { cat /tmp/back; return 1; }; b=$(low; stat -c '%u:%g %a' $D; others)
     grep -q '^ROLLED BACK already' /tmp/back && [ "$a" = "$b" ] && clean || { cat /tmp/back; echo "not the completed result, or something changed"; return 1; }; }
   arrive() { f=afldb_prod-$((20270000 + 100 + $1 % 28 + 1))-0225$(printf %02d $1).dump; setpriv --reuid 1000 --regid 1000 --clear-groups bash -c "cd $D && { printf PGDMP; head -c 300000 /dev/urandom; } > $f && sha256sum $f > $f.sha256 && : > .verified-$f"; }
-  whole() { ! mountpoint -q $D && [ ! -e /etc/systemd/system/$(systemd-escape -p --suffix=mount $D) ] && [ ! -e $D.transition ] && [ ! -e $D.volume ] && [ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ] && [ -e $D/.verified-$1 ] && (cd $D && sha256sum -c --quiet $1.sha256) && clean; }
+  whole() { ! mountpoint -q $D && [ ! -e /etc/systemd/system/$(systemd-escape -p --suffix=mount $D) ] && [ ! -e $D.transition ] && [ ! -e $D.volume ] && [ "$(stat -c '%u:%g %a' $D)" = '1000:1000 700' ] && [ -e $D/.verified-$1 ] && own $D "$1" && clean; }
   free() { echo $(( $(stat -f -c '%S*%a' /mnt/ssd) / 1024 )); }; blocks() { stat -c %b $I; }
   retention() { # R10-01: the power goes off before outside call n - 1 of a pull's retention, in the active volume. Nothing is synced for the script
     local n p k; n=$(($(cat /t/pn) + 1)); p="power cut $((n - 1)) in the retention"; P="$P AFLDB_OFFHOST_TEST_NOW=1830000000"
@@ -138,7 +140,7 @@ guest() { # runs in the machine as root, from a systemd unit
     n=0 bad=0; while :; do n=$((n + 1)); [ $n -lt 20 ] || { bad=1; break; }; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || break; [ $r = 137 ] || { bad=1; echo "INFO check cut $n ended with $r"; }; back || bad=1; done > /tmp/loop
     sed 's/^/     /' /tmp/loop; ok "the check itself killed before any of its $n outside calls: repeated, the same result" "$([ $bad = 0 ] && [ $n -gt 4 ]; echo $?)"
     t "R9-07: the marker check passes on whole copies" marks; : > $D/.verified-afldb_prod-20250101-022500.dump; no "and finds a marker without its dump (control)" 'marker without its dump' marks; Y=afldb_prod-20250101-022500.dump
-    { printf PGDMP; head -c 5000 /dev/urandom; } > "$D/$Y"; cp "$D/$X.sha256" "$D/$Y.sha256"; t "premise: that sidecar is valid for sha256sum -c, but it names another dump" bash -c "cd $D && sha256sum -c $Y.sha256"; no "R9-07: and finds a marker whose sidecar names another existing dump (control)" 'names another dump' marks; del "$D/$Y" "$D/$Y.sha256" "$D/.verified-$Y"; umount /t/below
+    { printf PGDMP; head -c 5000 /dev/urandom; } > "$D/$Y"; cp "$D/$X.sha256" "$D/$Y.sha256"; t "premise: that sidecar is valid for sha256sum -c, but it names another dump" bash -c "cd $D && sha256sum -c $Y.sha256"; no "R9-07: and finds a marker whose sidecar names another existing dump (control)" 'names another dump' marks; no "R11-05: the check of one dump, which the loops use, finds it too (control)" 'names another dump' own $D "$Y"; cp "$D/$X" "$D/$Y.x"; h_=$(sha256sum < "$D/$X" | cut -d' ' -f1); echo "$h_  $Y" > "$D/$Y.sha256"; no "R11-05: ... and other bytes under the right name (control)" 'beside other bytes' own $D "$Y"; del "$D/$Y.x"; del "$D/$Y" "$D/$Y.sha256" "$D/.verified-$Y"; umount /t/below
     # A14: cut the rollback before each of its outside calls in turn (SIGKILL), from an active volume that holds a copy the directory below lacks
     mount --bind /mnt/ssd /t/below; mount --make-private /t/below; n=0 bad=0
     mkdir $D.mount; mount -t tmpfs none $D.mount; again > /tmp/out 2>&1; no "something else mounted at the script's own place is not touched" 'something else mounted' $V activate $D $I; ok "and stays" "$(mountpoint -q $D.mount; echo $?)"; umount $D.mount; rmdir $D.mount; t "activated again" $V activate $D $I
@@ -148,7 +150,7 @@ guest() { # runs in the machine as root, from a systemd unit
       arrive $n; echo 0 > /t/cutn; env CUT=$n PATH=/t/cut:$PATH $V rollback $D $I > /tmp/cut 2>&1; r=$?; [ $r != 0 ] || { echo "INFO the rollback makes $((n - 1)) outside calls; each was the last one once"; whole $f || bad=1; back || bad=1; break; }
       [ $r = 137 ] || { bad=1; echo "INFO cut $n ended with $r"; }
       if ! mountpoint -q $D; then down || { bad=1; echo "INFO cut $n: uncovered while a start could still cover it"; }; [ -e $D.transition ] || [ -e $D/.verified-$f ] || { bad=1; echo "INFO cut $n: uncovered, incomplete, not marked"; }; fi
-      if [ -e /t/below/pull-prod/.verified-$f ] && ! (cd /t/below/pull-prod && sha256sum -c --quiet $f.sha256); then bad=1; echo "INFO cut $n: a marker without its dump"; fi
+      [ ! -e /t/below/pull-prod/.verified-$f ] || own /t/below/pull-prod "$f" || { bad=1; echo "INFO cut $n: before the repeat, a marker without its own dump"; }
       echo "INFO cut $n: $(mountpoint -q $D && echo mounted || echo not-mounted) below=$(stat -c %u:%a /t/below/pull-prod) marked=$([ -e $D.transition ] && echo yes || echo no) left=$(losetup -a | wc -l)-loop,$(findmnt -rno TARGET | grep -c '\.mount$')-mount"
       if [ -e $D.transition ] && [ "$(stat -c %u /t/below/pull-prod)" = 0 ]; then held || { bad=1; echo "INFO cut $n: not held"; }; fi
       [ -e $D.volume ] || echo "INFO cut $n: the last rename was made"   # the documented command is repeated all the same
@@ -163,6 +165,9 @@ guest() { # runs in the machine as root, from a systemd unit
     t "the file is kept" test -f $I; ok "no unit is left" "$(ls /etc/systemd/system | grep -c pull)"; dump 20261206-022500 100000; t "the previous script works again" oldpull; t "and takes the new dump" test -s $D/afldb_prod-20261206-022500.dump
     mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; X=afldb_prod-20261201-022500.dump; no "a copy is gone, no later pull has verified one: not complete" 'UNVERIFIED: the rollback of .* is recorded as completed, but [1-9][0-9]* file(s) that' bash -c "mv $D/.verified-$X /t/; mv $D/$X $D/$X.sha256 /t/; find $D -name '.verified-*' -exec touch -d 2026-01-01 {} +; $V rollback $D $I"
     touch $D/.verified-afldb_prod-20261206-022500.dump; no "R10-02: a later pull verified a copy, and an unrelated whole copy is gone: not called complete" 'UNVERIFIED: the rollback of .* is recorded as completed' $V rollback $D $I; ok "R10-02: exit 3, the copy is named, and no word of completion" "$($V rollback $D $I > /tmp/out 2>&1; [ $? = 3 ] && ! grep -q '^ROLLED BACK' /tmp/out && grep -qx "$X" /tmp/out; echo $?)"
+    mkdir -p /t/all2 && mount -o loop,ro,noload $I /t/all2; (cd /t/all2 && ls -A) | LC_ALL=C sort > /t/inimg; umount /t/all2; (cd $D && ls -A) | LC_ALL=C sort > /t/indir; LC_ALL=C comm -23 /t/inimg /t/indir > /t/miss; m_=$(wc -l < /t/miss)
+    ok "premise: more than 40 names of the image are missing below ($m_)" "$([ "$m_" -gt 40 ]; echo $?)"
+    ok "R11-04: exit 3, the right number, every one of the $m_ missing names on a line of its own, no word of completion" "$($V rollback $D $I > /tmp/out 2>&1; [ $? = 3 ] && grep -q "completed, but $m_ file(s) that" /tmp/out && [ "$(grep -xFf /t/miss /tmp/out | sort -u | wc -l)" = "$m_" ] && ! grep -q '^ROLLED BACK' /tmp/out; echo $?)"
     dump 20261207-022500 100000; t "a true later pull with the earlier script, whose retention removes copies" oldpull --keep 3; no "R10-02: also then: it cannot be told, and it says so" 'Nothing here shows why' $V rollback $D $I; ok "R10-02: nothing was left mounted by that" "$(clean > /dev/null; echo $?)"
     mkdir -p /t/all2 && mount -o loop,ro,noload $I /t/all2; t "every copy of the image is put back" setpriv --reuid 1000 --regid 1000 --clear-groups rsync -a --ignore-existing /t/all2/ $D/; umount /t/all2; mv $D/$X $D/$X.sha256 /t/; del "/t/.verified-$X"
     ok "premise: the marker is there and its dump is not" "$([ -e $D/.verified-$X ] && [ ! -e $D/$X ]; echo $?)"; no "a marker without its dump is not complete" 'UNVERIFIED' $V rollback $D $I; mv /t/$X /t/$X.sha256 $D/; t "with every copy: the completed result" back; umount /t/below
@@ -171,10 +176,14 @@ guest() { # runs in the machine as root, from a systemd unit
     mkdir /srv/gone/e; mv $D/afldb_prod-202[78]* $D/.verified-afldb_prod-202[78]* /srv/gone/e/; ok "premise: no dump of the loops is left, and the first copies are" "$([ "$(ls -A $D | grep -c 'prod-202[78]')" = 0 ] && good; echo $?)"
     del "$I"; mv $D.volume.rolled-back.* /srv/gone/d/; Y=afldb_prod-20270301-022500.dump Z=afldb_prod-20270302-022500.dump
     : > "$D/.verified-$Y"; no "R10-01: create refuses a directory with a marker that has no dump" 'no dump of its own' $V create $D $I 200; ok "R10-01: ... and made nothing" "$([ ! -e $I ] && [ ! -e $D.volume ]; echo $?)"; del "$D/.verified-$Y"
+    printf '%s\n' 'retention hold set A' one.dump > $D/.retention-hold; chown 1000:1000 $D/.retention-hold   # C8 r12: the pull's own notes change between create and rollback; that is no conflict, and none of them is lost
     t "a volume for the marker cases" $V create $D $I 200; t "activated for them" $V activate $D $I; mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below
     : > "$D/.verified-$Y"; { printf PGDMP; head -c 5000 /dev/urandom; } > "$D/$Z"; cp "$D/$X.sha256" "$D/$Z.sha256"; : > "$D/.verified-$Z"; chown 1000:1000 "$D/$Z" "$D/$Z.sha256" "$D/.verified-$Z" "$D/.verified-$Y"
+    echo two.dump >> $D/.retention-hold; echo three.dump > $D/.retention-batch; chown 1000:1000 $D/.retention-batch
     t "R10-01: a volume with a marker without its dump, and one whose sidecar names another dump: rollback" $V rollback $D $I; ok "R10-01: ... both are named and not trusted" "$([ "$(grep -c '^NOTE .verified-.* is not trusted' /tmp/out)" = 2 ]; echo $?)"
-    ok "R10-01: ... no such marker below, the dump itself was kept" "$([ ! -e $D/.verified-$Y ] && [ ! -e $D/.verified-$Z ] && [ -e $D/$Z ]; echo $?)"; t "R10-01: ... every marker below has its own dump" marks; t "R10-01: ... and the repeat gives the completed result" back; umount /t/below
+    ok "R10-01: ... no such marker below, the dump itself was kept" "$([ ! -e $D/.verified-$Y ] && [ ! -e $D/.verified-$Z ] && [ -e $D/$Z ]; echo $?)"; t "R10-01: ... every marker below has its own dump" marks; t "R10-01: ... and the repeat gives the completed result" back
+    ok "R11-01: the hold and the open batch came along, every line, the pull's own" "$([ "$(tr '\n' ' ' < $D/.retention-hold)" = 'retention hold set A one.dump two.dump ' ] && [ "$(cat $D/.retention-batch)" = three.dump ] && [ "$(stat -c '%u:%g' $D/.retention-hold $D/.retention-batch | sort -u)" = 1000:1000 ]; echo $?)"
+    echo later.dump >> $D/.retention-hold; del "$D/.retention-batch"; t "R11-01: a later pull went on with both: still the completed result" back; mv $D/.retention-hold /t/; no "R11-01: a hold that is gone is named" '^.retention-hold$' $V rollback $D $I; del /t/.retention-hold; umount /t/below
     del "$D/$Z" "$D/$Z.sha256" "$I"; mv $D.volume.rolled-back.* /srv/gone/d/; t "a new volume of the directory as it is now, for the power cuts" $V create $D $I 200; mv $D.volume $D.volume.rolled-back.0; sync; echo ENDSTART; off;;
   *) if [ "$(cat /t/pw 2> /dev/null)" = retention ]; then retention; return; fi
     n=$(($(cat /t/pn 2> /dev/null || echo 0) + 1)); W=$(cat /t/pw 2> /dev/null || echo rollback); mkdir -p /t/below; mount --bind /mnt/ssd /t/below; mount --make-private /t/below; U=$(systemd-escape -p --suffix=mount $D)   # the power went off before outside call n - 1 of W
@@ -238,4 +247,4 @@ docker build -q --build-arg "BASE=$2" --target root -t "$tag-root" - < "$work/Do
 c=$(docker create --entrypoint /bin/true "$tag-root"); [[ "$c" =~ ^[0-9a-f]{64}$ ]] || exit 1; docker export "$c" | docker run --rm -i --cidfile "$work/cid" --network none --security-opt no-new-privileges --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add FSETID --cap-add SETFCAP -e "LAST_START=${LAST_START:-100}" --memory 12g --memory-swap 12g --cpus 4 --pids-limit 300 \
   --tmpfs /w:size=9g,mode=700 --mount "type=bind,src=$work,dst=/in,readonly" --entrypoint /bin/bash "$tag" /in/test-pull-volume.sh --machine | tee "$work/result"
 p=$(grep -c '^PASS ' "$work/result"); f=$(grep -c '^FAIL ' "$work/result"); s=$(grep -c '^ENDSTART' "$work/result")
-echo "passed $p, failed $f, starts $s"; [ "$f" = 0 ] && [ "$s" -ge 60 ] && [ "$p" -ge 440 ] && grep -q '^ENDALL' "$work/result"
+echo "passed $p, failed $f, starts $s"; [ "$f" = 0 ] && [ "$s" -ge 60 ] && [ "$p" -ge 480 ] && grep -q '^ENDALL' "$work/result"

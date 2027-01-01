@@ -19,6 +19,9 @@
 # (quarantine/), reported, and never trusted for a later dump of that name. Names that begin with a dot are not taken from the source: it could otherwise
 # send a marker of its own.
 #
+# C8 r12 (review R11-01): new dumps are counted from the last pull that ended in order, in .retention-batch, and the hold is written before the first marker
+# above the limit. So neither a failed run nor a cut one can hide an excessive batch from the next retention.
+#
 # r10: a "RECEIVED <dump> sha256=<h> bytes=<b> size=<s>" line is printed only for a dump THIS run transferred in full and then
 # verified (see "Receipt" below); a copy that was already present is never reported as received. The same record goes to fd 3
 # when the caller opened it; callers parse fd 3 only (stdout also carries source-side text).
@@ -118,7 +121,7 @@ if [[ -e "$stage" || -L "$stage" ]]; then
 fi
 # C8 r11 (review R10-01): what earlier runs left is put in order before any marker is trusted and before a dump of the same name can arrive.
 bad=0 checked=0 pending=0
-HOLD="$DEST/.retention-hold"
+HOLD="$DEST/.retention-hold" BATCHF="$DEST/.retention-batch" MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}" new_hold=0
 finish_removal() { # DUMP: its marker is gone already, durably. The note of the removal goes last. Only a plain dump name, never a path
   [[ "$1" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || return 1
   rm -f -- "$DEST/$1" "$DEST/$1.sha256" && sync -- "$DEST" && rm -f -- "$DEST/.removing-$1"
@@ -140,6 +143,36 @@ for m in "$DEST"/.verified-*; do
   if [[ -e "$DEST/$b.sha256" ]]; then mv -T -- "$DEST/$b.sha256" "$DEST/quarantine/orphan-$s-$b.sha256" || exit 1; fi
   log "ALERT: $b is gone but its verification marker was there (a removal by an earlier version that was cut off, or a loss): the marker is set aside in quarantine, a new copy will be verified"
 done
+# C8 r12 (review R11-01): the count of new dumps belongs to the batch, not to one run. A run that failed or was cut off leaves its names in .retention-batch, and the next one counts on.
+put_note() { # FILE: the input becomes the whole content of FILE, on the disk before this returns; a cut leaves the old content or the new one
+  cat > "$BATCHF.new" && sync -- "$BATCHF.new" && mv -T -- "$BATCHF.new" "$1" && sync -- "$DEST"
+}
+hold_names() { # DUMP...: adds the names that the hold does not list yet
+  local old x; local -a add=()
+  old=$(cat -- "$HOLD") || return 1
+  for x in "$@"; do grep -qxF -- "$x" <<< "$old" || add+=("$x"); done
+  (( ${#add[@]} == 0 )) || printf '%s\n' "$old" "${add[@]}" | put_note "$HOLD"
+}
+admit() { # DUMP: called BEFORE its marker is made, so that no marker above the limit ever exists without the hold. 1 = the note could not be written: no marker then
+  if [[ -e "$HOLD" ]]; then hold_names "$1"; return; fi
+  (( prior > 0 )) || return 0   # the first (seeding) pull may verify many: there is no earlier copy to protect
+  batch+=("$1"); printf '%s\n' "${batch[@]}" | put_note "$BATCHF" || return 1
+  (( ${#batch[@]} > MAX_NEW )) || return 0
+  printf '%s\n' "retention hold set $(date -u +%FT%TZ): more than $MAX_NEW new dumps were verified since the last pull that ended in order" \
+    'remove this file only after deciding what the batch below is; until then no copy is deleted' "${batch[@]}" | put_note "$HOLD" || return 1
+  new_hold=1; log "ALERT: more than $MAX_NEW new dumps: $HOLD is written, nothing will be deleted"; rm -f -- "$BATCHF"
+}
+batch=()
+rm -f -- "$BATCHF.new" || exit 1
+if [[ -e "$BATCHF" || -L "$BATCHF" ]]; then
+  names=$(cat -- "$BATCHF") || { log "ALERT: $BATCHF cannot be read: what earlier runs verified is not known; nothing was transferred"; exit 1; }
+  while read -r b; do [[ -z "$b" || ! -e "$DEST/.verified-$b" ]] || batch+=("$b"); done < <(sort -u <<< "$names")   # without a marker it was not verified, or is gone again
+  if [[ -e "$HOLD" ]]; then   # cut off between the hold and the removal of the note
+    { (( ${#batch[@]} == 0 )) || hold_names "${batch[@]}"; } && rm -f -- "$BATCHF" || { log "ALERT: $HOLD could not be completed; nothing was transferred"; exit 1; }
+    batch=()
+  else log "the last pull did not end in order: ${#batch[@]} dump(s) that earlier runs verified still count as new"; fi
+fi
+carried=${#batch[@]}
 if over_limit $((MAX_MIB * 1024 + 16384)); then
   log "ALERT: no room for one more dump of $MAX_MIB MiB within AFLDB_OFFHOST_TOTAL_MIB=$TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES=$MAX_FILES and AFLDB_OFFHOST_RESERVE_MIB=$RESERVE_MIB; nothing was transferred"
   exit 1
@@ -239,6 +272,7 @@ for dump in "$DEST"/*.dump; do
   actual=$(sha256sum < "$dump" | cut -d' ' -f1)
   if [[ "$actual" == "$expected" ]] && pg_restore --list "$dump" > /dev/null 2>&1; then
     sync -- "$dump" "$DEST/$b.sha256" "$DEST" || { log "ALERT: $b could not be written to the disk; no marker was made"; exit 1; }   # first the bytes, then the marker
+    admit "$b" || { log "ALERT: the note of the new dump $b could not be written ($BATCHF or $HOLD); no marker was made, nothing is deleted"; exit 1; }
     : > "$DEST/.verified-$b" || { log "ALERT: verification marker failed"; exit 1; }; checked=$((checked + 1)); log "verified $b"
     if [[ -n "${RECV[$b]:-}" ]]; then
       read -r rb rs <<< "${RECV[$b]}"; log "RECEIVED $b sha256=$actual bytes=$rb size=$rs"
@@ -255,23 +289,23 @@ done
 # valid-looking dumps from a compromised source cannot evict the genuine copies in one pull. Residual: a source that
 # adds one dump a day for KEEP days is indistinguishable from normal operation; the off-host alert covers that.
 #
-# The alert is DURABLE (AFLDB-ISSUE-352 closeout): the flood's markers are written before the count is known, so a
-# skip that lasted one run let the next, unchanged pull count zero new dumps and prune the very copies the alert had
-# protected. The alert therefore writes <dest-dir>/.retention-hold, and while that file exists every run deletes
-# nothing and exits 1. Only an operator ends it, after deciding what the batch listed in the file is (quarantine the
-# unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies normal retention.
-MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"
+# The alert is DURABLE (AFLDB-ISSUE-352 closeout): a skip that lasted one run let the next, unchanged pull count zero
+# new dumps and prune the very copies the alert had protected. So there is <dest-dir>/.retention-hold, and while that
+# file exists every run deletes nothing and exits 1. Only an operator ends it, after deciding what the batch listed in
+# the file is (quarantine the unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies
+# normal retention. C8 r12 (review R11-01): the hold is written by `admit` above, before the first marker that exceeds
+# the limit, whatever becomes of the run afterwards; here it is only reported.
+if (( new_hold )); then
+  if (( carried )); then log "ALERT: $((carried + checked)) new dumps verified since the last pull that ended in order, $checked of them in this run (limit $MAX_NEW); retention hold set, nothing deleted"
+  else log "ALERT: $checked new dumps verified in one run (limit $MAX_NEW); retention hold set, nothing deleted"; fi
+fi
 if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
-if (( prior > 0 && checked > MAX_NEW )); then  # the first (seeding) pull may verify many
-  { printf 'retention hold set %s: %s new dumps verified in one run (limit %s)\n' "$(date -u +%FT%TZ)" "$checked" "$MAX_NEW"
-    printf 'remove this file only after deciding what the batch below is; until then no copy is deleted\n'
-    find "$DEST" -maxdepth 1 -name '.verified-*.dump' -newermt "@$now" -printf '%f\n' | sed 's/^\.verified-//' | sort
-  } >> "$HOLD" || log "ALERT: could not write $HOLD; a later run could prune"
-  log "ALERT: $checked new dumps verified in one run (limit $MAX_NEW); retention hold set, nothing deleted"
-  bad=$((bad + 1))
+if (( new_hold )); then bad=$((bad + 1))
 elif [[ -e "$HOLD" ]]; then
   log "ALERT: retention hold in force ($HOLD); nothing deleted until an operator reviews and removes it"
   bad=$((bad + 1))
+elif [[ -e "$BATCHF" ]] && ! { rm -f -- "$BATCHF" && sync -- "$DEST"; }; then   # this run ended in order and within the limit: the batch is closed, and only then is anything deleted
+  log "ALERT: $BATCHF could not be removed; nothing deleted"; bad=$((bad + 1))
 else
   while read -r marker; do
     b="$(basename "$marker")"; b="${b#.verified-}"
