@@ -21,11 +21,11 @@ What is removed and kept, for the operator: `docs/admin-and-beta.md`, "Deleting 
 Files: `src/db/migrations/121_auth_actors.sql`, `src/db/queries/admin-deletion.ts`, `src/app/admin/admins/delete-actions.ts` and
 `DeleteAccount.tsx`, `src/lib/auth/admin-lifecycle.ts`, `tools/maintenance/privileges.sql`, `tools/db/promotion-inventory.ts`.
 
-## Constraint on publishing
+## Publication
 
-The release rule of ISSUE-351 forbids a migration numbered 121 or above on any `origin` branch until its row N closes
-(`docs/v2/evidence/cycle-20261224b/351/RELEASE-READINESS.md`). So `claude/issue-452-account-deletion` stays on the workstation. ISSUE-432 and ISSUE-425
-also planned to use 121; whichever goes second takes the next number (file name, `profile.production.env`, `tests/gap029-ops.test.ts`).
+The release rule of ISSUE-351 forbids a migration numbered 121 or above on any `origin` branch until its row N closes. On 2 January 2027 the owner made one exception: this branch may stand on `origin` as a draft pull
+request, for review only. No merge, no application of migration 121 to DEV or production, no change of the release candidate. Before the release freeze the branch leaves `origin` again. The order with the migrations of ISSUE-425, 426 and 432:
+`docs/v2/evidence/cycle-20270102/MIGRATION-ORDER.md`.
 
 ## Deployment, when approved
 

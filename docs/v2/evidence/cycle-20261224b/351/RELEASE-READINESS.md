@@ -51,6 +51,7 @@ Row 0's own ref check, run at 2026-12-24T07:19Z in an isolated clone of `origin`
 refs hold one file per migration name and number; no branch on `origin` carries a migration numbered 121 or above; the three deleted branches are absent.
 
 **Rule until row N closes: no migration numbered 121 or above on any `origin` branch, and no change to 120 or earlier.** Row 0 and row 5a stop the release if one reaches `main`, or if any branch collides.
+(2 January 2027: the owner made one exception, for the draft pull request of ISSUE-452; that branch leaves `origin` before the freeze: [record](../../cycle-20270102/MIGRATION-ORDER.md).)
 A non-colliding 121 on an unmerged branch would pass the check, so that part of the rule depends on people. The result is true for that moment; row 0 repeats it.
 
 ## 4. Schedule
