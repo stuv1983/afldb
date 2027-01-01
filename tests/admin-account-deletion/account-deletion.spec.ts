@@ -138,6 +138,7 @@ test('refuses a wrong password and a wrong code alike, keeps the typed address a
     await fill(form, target.email, wrong);
     await form.getByRole('button', { name: 'Delete this account permanently' }).click();
     await expect(form.getByRole('alert')).toContainText('password or authenticator code was not accepted');
+    await expect(form.getByLabel('Your password')).toBeFocused();
     await expect(form.getByLabel('Your password')).toHaveAccessibleDescription(/was not accepted/);
     await expect(form.getByLabel('Your password')).toHaveValue('');
     await expect(form.getByLabel(/to confirm/)).toHaveValue(target.email);

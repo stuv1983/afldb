@@ -33,7 +33,7 @@ request, for review only. No merge, no application of migration 121 to DEV or pr
 4. `db:privileges`. 5. The application, then the writers.
 
 **Going back.** The application before this change runs on the new schema. Once an account has been deleted it has gaps: its lists of invitations and submissions join `auth_users`, so entries of a deleted account are missing there and that submission
-page finds no row (the data is not touched), and it lacks the check that stops an enrolment whose invitation was closed meanwhile. The schema itself can go back only while nothing has been deleted.
+page finds no row (the data is not touched), and it lacks the check that stops an enrolment whose invitation was closed meanwhile. Its rebuild capture refuses when a deleted account wrote an entry of the identity ledger. The schema itself can go back only while nothing has been deleted.
 
 ## Validation
 

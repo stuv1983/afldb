@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useActionState, useState, type RefObject } from 'react';
+import { startTransition, useActionState, useEffect, useRef, useState, type RefObject } from 'react';
 
 import {
   deleteAccount, previewAccountDeletion,
@@ -102,6 +102,11 @@ function DeleteForm({
     if (next.deletedId !== undefined && next.message) onDeleted(next.message);
     return next;
   }, {});
+  // The button is disabled while it works and loses the focus then: a refusal puts it on the first field to type again.
+  const passwordRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (state.error) passwordRef.current?.focus();
+  }, [state]);
   const headingId = `delete-heading-${account.id}`;
   const errorId = `delete-error-${account.id}`;
   // The refusal does not say which of the two secrets was wrong, so it describes every field and marks none invalid.
@@ -179,6 +184,7 @@ function DeleteForm({
           type="password"
           required
           autoComplete="current-password"
+          ref={passwordRef}
           aria-describedby={describedBy}
         />
         <label htmlFor={`delete-totp-${account.id}`}>A new code from your authenticator</label>
