@@ -72,7 +72,7 @@ NSTG=0
 unstage() { # OUTPUT: remove the staging directory the section 0 block made in that shell (only a /tmp/afldb-d4-succ.XXXXXX path)
   local d; d=$(sed -n 's/^SUCC4 VERIFIED \(\/tmp\/afldb-d4-succ\.[A-Za-z0-9]\{6\}\)\/x\/docs\/.*/\1/p' <<< "$1")
   if [ -n "$d" ] && [ -d "$d" ]; then rm -r -- "$d" && NSTG=$((NSTG+1)); fi; }
-SUBS() { sed -e "s|<END>|2027-01-01T22:00|g" -e "s|<TOKEN>|$RBTOK|g" -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
+SUBS() { sed -e "s|<CLASS>|qualified-endpoint|g" -e "s|<END>|2027-01-01T22:00|g" -e "s|<TOKEN>|$RBTOK|g" -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
   -e "s|<LOG>|/home/arm/afldb-build-3439bb3f.log|g" -e "s|<NEW_ID>|3439bb3f3c5e-PrintedCheckBuild0000|g" -e "s|<BACKUP_DIR>|/home/arm/backups/afldb-r1-m119-pre-20261208T000000Z|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
   -e "s|<NEW_BUILD>|PrintedCheckBuild0000|g" -e "s|<SREV4>|$SREV4|g" -e "s|<manifest digest>|$MAN|g" -e 's|`||g' -e 's|^ *R[12]: ||'; }
 # Dated packet, section P fixture: a bare origin and a no-checkout clone (alternates onto this worktree's object store); main = the peeled
@@ -255,17 +255,19 @@ if [ -n "$NWD" ]; then
   nwsum() { (cd "$1" && find . -mindepth 1 | sort; find . -type f -exec sha256sum {} + | sort); }
   nwh32() { printf "$1%.0s" $(seq 1 32); }
   nwout() { tr '\n' '|' <<< "$NWO" | cut -c1-260; }
-  nws_date() { sed "s|^SITTING_DATE='[^']*' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$NWD/p2.orig" > "$NWD/stg/r1-p2-ff.sh.new" && mv "$NWD/stg/r1-p2-ff.sh.new" "$NWD/stg/r1-p2-ff.sh"; }
+  nws_date() { NWSD=$1; sed "s|^SITTING_DATE='[^']*' .*\$|SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED|" "$NWD/p2.orig" > "$NWD/stg/r1-p2-ff.sh.new" && mv "$NWD/stg/r1-p2-ff.sh.new" "$NWD/stg/r1-p2-ff.sh"; }
   NSL=$(sed -n "s/^SITTING_DATE='\([^']*\)' .*\$/\1/p" "$NWD/p2.orig"); NOTSL=2026-12-09; [ "$NSL" != "$NOTSL" ] || NOTSL=2026-12-08   # the staged literal, and a date that is not it
   nws_onediff() { local d; d=$(diff "$NWD/p2.orig" "$NWD/stg/r1-p2-ff.sh"); [ "$(grep -c '^>' <<< "$d")" = 1 ] && [ "$(grep -c '^<' <<< "$d")" = 1 ] && grep -qx "> SITTING_DATE='$1'   # FIXTURE-NOT-APPROVED" <<< "$d"; }
+  nws_v() { printf 'OWNER VERDICT G0 PASS transport=production ssh=ssh.exe date=%s invocation=%s dump=%s sha256=%s dispatch=ok g0a-nonce=%s g0a-at=%s g0a-boot=%s g0a-access-epoch=%s offhost=ok g0b-nonce=%s g0b-at=%s outcome=pass qualification=pinned qual-sha256=%s\n' \
+      "$1" "$(nwh32 1)" "afldb_prod-${1//-/}-022003.dump" "$(printf %s "$1" | sha256sum | cut -c1-64)" "$(nwh32 4)" "$2" "$(nwh32 5)" "$(nwh32 6)" "$(nwh32 7)" "$2" "$(nwh32 8)$(nwh32 8)"; }   # DATE G0A-AT: the wrapper's line (C8 r5: outcome= and the class at its end)
+  NWSD=2026-12-09   # the fixture sitting's own date
   nws_sit() { local d=$NWH/afldb-r9-accept; mkdir -p "$d" && printf 'BOOT-ID %s\nACCESS-EPOCH %s\nOWNER CHECKS RESULT PASS (sitting)\n' "$(nwh32 a)" "$(nwh32 b)" > "$d/afldb-r9-4.4.txt" \
-    && cp "$d/afldb-r9-4.4.txt" "$d/afldb-r9-4.5.txt" && echo 'sitting 4.6' > "$d/afldb-r9-4.6.txt" && echo 'sitting g0' > "$d/g0.txt" && echo 'sitting accept' > "$d/accept.txt" && echo 0 > "$d/accept.exit" && touch -d '2 hours ago' "$d"/*; }
+    && cp "$d/afldb-r9-4.4.txt" "$d/afldb-r9-4.5.txt" && echo 'sitting 4.6' > "$d/afldb-r9-4.6.txt" && nws_v "$NWSD" 2026-12-01T02:31:07Z > "$d/g0.txt" && echo 'sitting accept' > "$d/accept.txt" && echo 0 > "$d/accept.exit" && touch -d '2 hours ago' "$d"/*; }
   nws_gate() { # VERDICT-DATE: this morning's gate files (a real-shaped G0 PASS line dated $1 whose g0a-at= is the GO's verdict-at=), newer than the marker
     local d=$NWH/afldb-r9-accept
-    { echo 'G0 PROD RESULT PASS'; printf 'OWNER VERDICT G0 PASS transport=production ssh=ssh.exe date=%s invocation=%s dump=%s sha256=%s dispatch=ok g0a-nonce=%s g0a-at=%s g0a-boot=%s g0a-access-epoch=%s offhost=ok g0b-nonce=%s g0b-at=%s\n' \
-      "$1" "$(nwh32 1)" "$(nwh32 2)" "$(nwh32 3)" "$(nwh32 4)" "$NWV" "$(nwh32 5)" "$(nwh32 6)" "$(nwh32 7)" "$NWV"; } > "$d/g0.txt"
+    { echo 'G0 PROD RESULT PASS'; nws_v "$1" "$NWV"; } > "$d/g0.exit.tmp"; mv "$d/g0.exit.tmp" "$d/g0.txt"; echo 0 > "$d/g0.exit"
     printf 'ACCEPT owner-checks PASS\nGATE ACCEPT RELEASE-G0 GO transport=production boot=%s access-epoch=%s pin-rev=X checker-rev=Y authority-record=Y wrapper-packet=Z owner-checks-at=1 reverify-at=2 version-at=3 verdict-at=%s confirm-at=5 checked-at=6 clock=c\n' "$(nwh32 c)" "$(nwh32 d)" "$NWV" > "$d/accept.txt"
-    echo 0 > "$d/accept.exit"; touch -d 'now + 1 minute' "$d/g0.txt" "$d/accept.txt" "$d/accept.exit"; }
+    echo 0 > "$d/accept.exit"; touch -d 'now + 1 minute' "$d/g0.txt" "$d/g0.exit" "$d/accept.txt" "$d/accept.exit"; }
   # (1) the STAGED shipped bytes: preserve of a date that is not the staged p2's SITTING_DATE literal (PENDING, or the dated packet's date) refuses and moves nothing
   nws_sit; B0=$(nwsum "$NWH")
   nwr preserve "$NOTSL"
@@ -292,7 +294,7 @@ if [ -n "$NWD" ]; then
     if [ "$NWRC" = 2 ] && grep -qF "is $nd, and classify takes exactly that date (the gate's G0DATE); nothing was classified" <<< "$NWO" && ! grep -q 'NEXT-MORNING RESULT' <<< "$NWO" && [ "$(nwsum "$ac")" = "$b" ]
     then ok "N-ws $sd: classify $bad (not the derived $nd) over a complete PASS set: exit 2, 'nothing was classified', no RESULT line, files untouched"; else no "N-ws $sd: classify $bad: rc=$NWRC $(nwout)"; fi
     nwr classify "$nd"
-    if [ "$NWRC" = 0 ] && grep -q '^NEXT-MORNING RESULT PASS: GATE ACCEPT RELEASE-G0 GO' <<< "$NWO" && grep -qF "for $nd (the next morning of the sitting $sd; G0 verdict date=$nd), are accepted" <<< "$NWO"
+    if [ "$NWRC" = 0 ] && grep -q '^NEXT-MORNING RESULT PASS: GATE ACCEPT RELEASE-G0 GO' <<< "$NWO" && [ "$(tail -n 1 <<< "$NWO")" = 'NEXT-MORNING OUTCOME PASS' ] && grep -qF "for $nd (the next morning of the sitting $sd; G0 verdict date=$nd), are accepted" <<< "$NWO"
     then ok "N-ws $sd: classify $nd (derived) with a real-shaped OWNER VERDICT G0 PASS date=$nd and a matching GO: RESULT PASS, exit 0"; else no "N-ws $sd: classify $nd: rc=$NWRC $(nwout)"; fi
     nws_gate "$wd"; nwr classify "$nd"
     if [ "$NWRC" = 1 ] && grep -qF "NEXT-MORNING RESULT WRONG-DATE: the gate accepted a G0 verdict for $wd, not $nd (the next morning of the sitting $sd)" <<< "$NWO" && ! grep -q 'NEXT-MORNING RESULT PASS' <<< "$NWO"

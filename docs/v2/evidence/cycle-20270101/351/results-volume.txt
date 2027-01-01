@@ -1,0 +1,546 @@
+# the recovery volume with the r11 tools, complete
+START 1 6.8.0-163-generic systemd 255
+PASS premise: the previous script fills the ordinary directory
+PASS without the volume the new script refuses (exit 1)
+PASS and the copies are as before
+PASS create refuses when the others would keep too little (exit 1)
+PASS create refuses while a pull runs (exit 1)
+PASS create refuses an image below a directory of an ordinary account (exit 1)
+PASS and below one that everybody may write (exit 1)
+PASS a path through a link (exit 1)
+PASS a directory through a link (exit 1)
+PASS an image inside the directory (exit 1)
+PASS a link in the image's place (exit 1)
+PASS and nothing was written through it
+PASS a second pull-volume.sh is kept out (exit 1)
+PASS create
+PASS no unfinished file is left
+PASS create changed nothing in the directory
+PASS a second create refuses (exit 1)
+PASS activate refuses when the directory changed since (exit 1)
+PASS a comparison that fails is not equality (exit 1)
+PASS a unit setting of somebody else is refused (exit 1)
+PASS a mount that fails leaves no unit behind (exit 1)
+PASS no unit
+PASS and the copies are as before
+PASS and the directory is the pull's again
+PASS activate
+PASS check, as an ordinary user
+PASS the copies are in the volume
+PASS a pull into the volume
+PASS its new copy is verified
+PASS a volume larger than allowed is refused (exit 1)
+PASS the kernel ends that writer
+PASS the disk below lost nothing (under 1 MiB)
+PASS the earlier copies are intact on the full volume
+PASS a pull on the full volume takes nothing (exit 1)
+PASS empty files end at the volume's own number (19979 of 40000)
+PASS somebody else filled the disk below: the pull still has its space
+PASS and its bytes are right
+PASS the weekly fstrim leaves the file allocated
+PASS a transfer is under way
+START 2 6.8.0-163-generic systemd 255
+PASS after the cut the volume is mounted by itself
+PASS check
+PASS the first copies are intact
+PASS so are the later ones
+PASS the next pull clears the remains and takes the dump
+PASS verified
+PASS with a trimmed volume (control)
+PASS check reports the lost allocation (exit 1)
+START 3 6.8.0-163-generic systemd 255
+PASS the machine starts without the file
+PASS nothing is mounted
+PASS the directory below is closed
+PASS the pull refuses (exit 1)
+PASS so does the old script, which knows nothing of volumes (exit 1)
+PASS and nothing was written
+PASS the old copies below are intact
+PASS started by hand it is back
+PASS rollback refuses while a pull runs (exit 1)
+PASS rollback is kept out by another command (exit 1)
+PASS so is the pull (exit 1)
+PASS A15: rollback with another image (exit 1)
+PASS is refused with the volume still mounted and enabled
+PASS A15: the image's name on another file than the mounted one (exit 1)
+PASS the same
+PASS a unit that was changed (exit 1)
+PASS the same
+PASS A16: another small filesystem on the directory: the pull refuses (exit 1)
+PASS and so does rollback (exit 1)
+PASS check finds a volume that the next start would miss (exit 1)
+PASS the file is as after a power cut: its journal waits
+PASS a rollback whose comparison fails stops (exit 1)
+PASS and no later start covers the directory
+PASS until it is finished the pull refuses (exit 1)
+PASS and the restored old script (exit 1)
+PASS and activate (exit 1)
+PASS A18: a dump below with other bytes stops the rollback (exit 1)
+PASS and no marker was put beside it
+PASS the pull stays blocked (exit 1)
+PASS nothing stays mounted after a stop
+PASS the disk below is too full for the copies: the rollback stops (exit 1)
+PASS with no marker and no half file
+PASS and the pull stays blocked (exit 1)
+PASS rollback
+PASS unmounted
+PASS the first copies
+PASS the copies that arrived later came along
+PASS R9-06: repeated after its last rename: the completed result
+PASS and once more
+PASS another mode of the directory is not complete (exit 1)
+PASS a missing copy is not complete (exit 3)
+PASS a copy with other bytes is not complete (exit 1)
+PASS a marked transition is not complete (exit 1)
+PASS another filesystem in the image's place is not complete (exit 1)
+PASS without the archived record nothing is called complete (exit 1)
+PASS a mounted directory is not complete (exit 1)
+PASS a comparison that fails is not completion (exit 1)
+PASS after all of these: the completed result again
+PASS the check itself killed before any of its 8 outside calls: repeated, the same result
+PASS R9-07: the marker check passes on whole copies
+PASS and finds a marker without its dump (control) (exit 1)
+PASS premise: that sidecar is valid for sha256sum -c, but it names another dump
+PASS R9-07: and finds a marker whose sidecar names another existing dump (control) (exit 1)
+PASS something else mounted at the script's own place is not touched (exit 1)
+PASS and stays
+PASS activated again
+PASS rollback beside an unrelated temporary mount
+PASS which it left alone
+PASS A14: killed before any of its 36 outside calls, the rollback leaves no later mount, no early marker, nothing below from either pull, and the same command alone finishes it, with no mount and no loop device left
+PASS activate killed before any of its 17 outside calls: rollback gives the directory back whole
+PASS the file is kept
+PASS no unit is left
+PASS the previous script works again
+PASS and takes the new dump
+PASS a copy is gone, no later pull has verified one: not complete (exit 3)
+PASS R10-02: a later pull verified a copy, and an unrelated whole copy is gone: not called complete (exit 3)
+PASS R10-02: exit 3, the copy is named, and no word of completion
+PASS a true later pull with the earlier script, whose retention removes copies
+PASS R10-02: also then: it cannot be told, and it says so (exit 3)
+PASS R10-02: nothing was left mounted by that
+PASS every copy of the image is put back
+PASS premise: the marker is there and its dump is not
+PASS a marker without its dump is not complete (exit 3)
+PASS with every copy: the completed result
+PASS premise: no dump of the loops is left, and the first copies are
+PASS R10-01: create refuses a directory with a marker that has no dump (exit 1)
+PASS R10-01: ... and made nothing
+PASS a volume for the marker cases
+PASS activated for them
+PASS R10-01: a volume with a marker without its dump, and one whose sidecar names another dump: rollback
+PASS R10-01: ... both are named and not trusted
+PASS R10-01: ... no such marker below, the dump itself was kept
+PASS R10-01: ... every marker below has its own dump
+PASS R10-01: ... and the repeat gives the completed result
+PASS a new volume of the directory as it is now, for the power cuts
+START 4 6.8.0-163-generic systemd 255
+PASS activated for power cut 1
+START 5 6.8.0-163-generic systemd 255
+PASS power cut 1 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 1 in rollback: a directory that is not covered will not be covered later
+PASS power cut 1 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 1 in rollback: and once more, as after a lost last line
+PASS power cut 1 in rollback: complete, nothing left mounted
+PASS activated for power cut 2
+START 6 6.8.0-163-generic systemd 255
+PASS power cut 2 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 2 in rollback: a directory that is not covered will not be covered later
+PASS power cut 2 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 2 in rollback: and once more, as after a lost last line
+PASS power cut 2 in rollback: complete, nothing left mounted
+PASS activated for power cut 3
+START 7 6.8.0-163-generic systemd 255
+PASS power cut 3 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 3 in rollback: a directory that is not covered will not be covered later
+PASS power cut 3 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 3 in rollback: and once more, as after a lost last line
+PASS power cut 3 in rollback: complete, nothing left mounted
+PASS activated for power cut 4
+START 8 6.8.0-163-generic systemd 255
+PASS power cut 4 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 4 in rollback: a directory that is not covered will not be covered later
+PASS power cut 4 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 4 in rollback: and once more, as after a lost last line
+PASS power cut 4 in rollback: complete, nothing left mounted
+PASS activated for power cut 5
+START 9 6.8.0-163-generic systemd 255
+PASS power cut 5 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 5 in rollback: a directory that is not covered will not be covered later
+PASS power cut 5 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 5 in rollback: and once more, as after a lost last line
+PASS power cut 5 in rollback: complete, nothing left mounted
+PASS activated for power cut 6
+START 10 6.8.0-163-generic systemd 255
+PASS power cut 6 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 6 in rollback: a directory that is not covered will not be covered later
+PASS power cut 6 in rollback: after the start neither pull puts anything below
+PASS power cut 6 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 6 in rollback: and once more, as after a lost last line
+PASS power cut 6 in rollback: complete, nothing left mounted
+PASS activated for power cut 7
+START 11 6.8.0-163-generic systemd 255
+PASS power cut 7 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 7 in rollback: a directory that is not covered will not be covered later
+PASS power cut 7 in rollback: after the start neither pull puts anything below
+PASS power cut 7 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 7 in rollback: and once more, as after a lost last line
+PASS power cut 7 in rollback: complete, nothing left mounted
+PASS activated for power cut 8
+START 12 6.8.0-163-generic systemd 255
+PASS power cut 8 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 8 in rollback: a directory that is not covered will not be covered later
+PASS power cut 8 in rollback: after the start neither pull puts anything below
+PASS power cut 8 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 8 in rollback: and once more, as after a lost last line
+PASS power cut 8 in rollback: complete, nothing left mounted
+PASS activated for power cut 9
+START 13 6.8.0-163-generic systemd 255
+PASS power cut 9 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 9 in rollback: a directory that is not covered will not be covered later
+PASS power cut 9 in rollback: after the start neither pull puts anything below
+PASS power cut 9 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 9 in rollback: and once more, as after a lost last line
+PASS power cut 9 in rollback: complete, nothing left mounted
+PASS activated for power cut 10
+START 14 6.8.0-163-generic systemd 255
+PASS power cut 10 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 10 in rollback: a directory that is not covered will not be covered later
+PASS power cut 10 in rollback: after the start neither pull puts anything below
+PASS power cut 10 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 10 in rollback: and once more, as after a lost last line
+PASS power cut 10 in rollback: complete, nothing left mounted
+PASS activated for power cut 11
+START 15 6.8.0-163-generic systemd 255
+PASS power cut 11 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 11 in rollback: a directory that is not covered will not be covered later
+PASS power cut 11 in rollback: after the start neither pull puts anything below
+PASS power cut 11 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 11 in rollback: and once more, as after a lost last line
+PASS power cut 11 in rollback: complete, nothing left mounted
+PASS activated for power cut 12
+START 16 6.8.0-163-generic systemd 255
+PASS power cut 12 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 12 in rollback: a directory that is not covered will not be covered later
+PASS power cut 12 in rollback: after the start neither pull puts anything below
+PASS power cut 12 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 12 in rollback: and once more, as after a lost last line
+PASS power cut 12 in rollback: complete, nothing left mounted
+PASS activated for power cut 13
+START 17 6.8.0-163-generic systemd 255
+PASS power cut 13 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 13 in rollback: a directory that is not covered will not be covered later
+PASS power cut 13 in rollback: after the start neither pull puts anything below
+PASS power cut 13 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 13 in rollback: and once more, as after a lost last line
+PASS power cut 13 in rollback: complete, nothing left mounted
+PASS activated for power cut 14
+START 18 6.8.0-163-generic systemd 255
+PASS power cut 14 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 14 in rollback: a directory that is not covered will not be covered later
+PASS power cut 14 in rollback: after the start neither pull puts anything below
+PASS power cut 14 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 14 in rollback: and once more, as after a lost last line
+PASS power cut 14 in rollback: complete, nothing left mounted
+PASS activated for power cut 15
+START 19 6.8.0-163-generic systemd 255
+PASS power cut 15 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 15 in rollback: a directory that is not covered will not be covered later
+PASS power cut 15 in rollback: after the start neither pull puts anything below
+PASS power cut 15 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 15 in rollback: and once more, as after a lost last line
+PASS power cut 15 in rollback: complete, nothing left mounted
+PASS activated for power cut 16
+START 20 6.8.0-163-generic systemd 255
+PASS power cut 16 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 16 in rollback: a directory that is not covered will not be covered later
+PASS power cut 16 in rollback: after the start neither pull puts anything below
+PASS power cut 16 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 16 in rollback: and once more, as after a lost last line
+PASS power cut 16 in rollback: complete, nothing left mounted
+PASS activated for power cut 17
+START 21 6.8.0-163-generic systemd 255
+PASS power cut 17 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 17 in rollback: a directory that is not covered will not be covered later
+PASS power cut 17 in rollback: after the start neither pull puts anything below
+PASS power cut 17 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 17 in rollback: and once more, as after a lost last line
+PASS power cut 17 in rollback: complete, nothing left mounted
+PASS activated for power cut 18
+START 22 6.8.0-163-generic systemd 255
+PASS power cut 18 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 18 in rollback: a directory that is not covered will not be covered later
+PASS power cut 18 in rollback: after the start neither pull puts anything below
+PASS power cut 18 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 18 in rollback: and once more, as after a lost last line
+PASS power cut 18 in rollback: complete, nothing left mounted
+PASS activated for power cut 19
+START 23 6.8.0-163-generic systemd 255
+PASS power cut 19 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 19 in rollback: a directory that is not covered will not be covered later
+PASS power cut 19 in rollback: after the start neither pull puts anything below
+PASS power cut 19 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 19 in rollback: and once more, as after a lost last line
+PASS power cut 19 in rollback: complete, nothing left mounted
+PASS activated for power cut 20
+START 24 6.8.0-163-generic systemd 255
+PASS power cut 20 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 20 in rollback: a directory that is not covered will not be covered later
+PASS power cut 20 in rollback: after the start neither pull puts anything below
+PASS power cut 20 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 20 in rollback: and once more, as after a lost last line
+PASS power cut 20 in rollback: complete, nothing left mounted
+PASS activated for power cut 21
+START 25 6.8.0-163-generic systemd 255
+PASS power cut 21 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 21 in rollback: a directory that is not covered will not be covered later
+PASS power cut 21 in rollback: after the start neither pull puts anything below
+PASS power cut 21 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 21 in rollback: and once more, as after a lost last line
+PASS power cut 21 in rollback: complete, nothing left mounted
+PASS activated for power cut 22
+START 26 6.8.0-163-generic systemd 255
+PASS power cut 22 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 22 in rollback: a directory that is not covered will not be covered later
+PASS power cut 22 in rollback: after the start neither pull puts anything below
+PASS power cut 22 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 22 in rollback: and once more, as after a lost last line
+PASS power cut 22 in rollback: complete, nothing left mounted
+PASS activated for power cut 23
+START 27 6.8.0-163-generic systemd 255
+PASS power cut 23 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 23 in rollback: a directory that is not covered will not be covered later
+PASS power cut 23 in rollback: after the start neither pull puts anything below
+PASS power cut 23 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 23 in rollback: and once more, as after a lost last line
+PASS power cut 23 in rollback: complete, nothing left mounted
+PASS activated for power cut 24
+START 28 6.8.0-163-generic systemd 255
+PASS power cut 24 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 24 in rollback: a directory that is not covered will not be covered later
+PASS power cut 24 in rollback: after the start neither pull puts anything below
+PASS power cut 24 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 24 in rollback: and once more, as after a lost last line
+PASS power cut 24 in rollback: complete, nothing left mounted
+PASS activated for power cut 25
+START 29 6.8.0-163-generic systemd 255
+PASS power cut 25 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 25 in rollback: a directory that is not covered will not be covered later
+PASS power cut 25 in rollback: after the start neither pull puts anything below
+PASS power cut 25 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 25 in rollback: and once more, as after a lost last line
+PASS power cut 25 in rollback: complete, nothing left mounted
+PASS activated for power cut 26
+START 30 6.8.0-163-generic systemd 255
+PASS power cut 26 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 26 in rollback: a directory that is not covered will not be covered later
+PASS power cut 26 in rollback: after the start neither pull puts anything below
+PASS power cut 26 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 26 in rollback: and once more, as after a lost last line
+PASS power cut 26 in rollback: complete, nothing left mounted
+PASS activated for power cut 27
+START 31 6.8.0-163-generic systemd 255
+PASS power cut 27 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 27 in rollback: a directory that is not covered will not be covered later
+PASS power cut 27 in rollback: after the start neither pull puts anything below
+PASS power cut 27 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 27 in rollback: and once more, as after a lost last line
+PASS power cut 27 in rollback: complete, nothing left mounted
+PASS activated for power cut 28
+START 32 6.8.0-163-generic systemd 255
+PASS power cut 28 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 28 in rollback: a directory that is not covered will not be covered later
+PASS power cut 28 in rollback: after the start neither pull puts anything below
+PASS power cut 28 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 28 in rollback: and once more, as after a lost last line
+PASS power cut 28 in rollback: complete, nothing left mounted
+PASS activated for power cut 29
+START 33 6.8.0-163-generic systemd 255
+PASS power cut 29 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 29 in rollback: a directory that is not covered will not be covered later
+PASS power cut 29 in rollback: after the start neither pull puts anything below
+PASS power cut 29 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 29 in rollback: and once more, as after a lost last line
+PASS power cut 29 in rollback: complete, nothing left mounted
+PASS activated for power cut 30
+START 34 6.8.0-163-generic systemd 255
+PASS power cut 30 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 30 in rollback: a directory that is not covered will not be covered later
+PASS power cut 30 in rollback: after the start neither pull puts anything below
+PASS power cut 30 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 30 in rollback: and once more, as after a lost last line
+PASS power cut 30 in rollback: complete, nothing left mounted
+PASS activated for power cut 31
+START 35 6.8.0-163-generic systemd 255
+PASS power cut 31 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 31 in rollback: a directory that is not covered will not be covered later
+PASS power cut 31 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 31 in rollback: and once more, as after a lost last line
+PASS power cut 31 in rollback: complete, nothing left mounted
+PASS activated for power cut 32
+START 36 6.8.0-163-generic systemd 255
+PASS power cut 32 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 32 in rollback: a directory that is not covered will not be covered later
+PASS power cut 32 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 32 in rollback: and once more, as after a lost last line
+PASS power cut 32 in rollback: complete, nothing left mounted
+PASS activated for power cut 33
+START 37 6.8.0-163-generic systemd 255
+PASS power cut 33 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 33 in rollback: a directory that is not covered will not be covered later
+PASS power cut 33 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 33 in rollback: and once more, as after a lost last line
+PASS power cut 33 in rollback: complete, nothing left mounted
+PASS activated for power cut 34
+START 38 6.8.0-163-generic systemd 255
+PASS power cut 34 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 34 in rollback: a directory that is not covered will not be covered later
+PASS power cut 34 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 34 in rollback: and once more, as after a lost last line
+PASS power cut 34 in rollback: complete, nothing left mounted
+PASS activated for power cut 35
+START 39 6.8.0-163-generic systemd 255
+PASS power cut 35 in rollback: before anything is repeated, every marker below has its dump
+PASS power cut 35 in rollback: a directory that is not covered will not be covered later
+PASS power cut 35 in rollback: the same command finishes it, or proves that it was complete
+PASS power cut 35 in rollback: and once more, as after a lost last line
+PASS power cut 35 in rollback: complete, nothing left mounted
+PASS activated for power cut 36
+PASS a rollback without a cut, after 35 with one
+PASS complete
+PASS every call had its power cut
+START 40 6.8.0-163-generic systemd 255
+START 41 6.8.0-163-generic systemd 255
+PASS power cut 1 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 1 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 1 in activate: and once more, as after a lost last line
+PASS power cut 1 in activate: complete, nothing left mounted
+START 42 6.8.0-163-generic systemd 255
+PASS power cut 2 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 2 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 2 in activate: and once more, as after a lost last line
+PASS power cut 2 in activate: complete, nothing left mounted
+START 43 6.8.0-163-generic systemd 255
+PASS power cut 3 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 3 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 3 in activate: and once more, as after a lost last line
+PASS power cut 3 in activate: complete, nothing left mounted
+START 44 6.8.0-163-generic systemd 255
+PASS power cut 4 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 4 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 4 in activate: and once more, as after a lost last line
+PASS power cut 4 in activate: complete, nothing left mounted
+START 45 6.8.0-163-generic systemd 255
+PASS power cut 5 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 5 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 5 in activate: and once more, as after a lost last line
+PASS power cut 5 in activate: complete, nothing left mounted
+START 46 6.8.0-163-generic systemd 255
+PASS power cut 6 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 6 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 6 in activate: and once more, as after a lost last line
+PASS power cut 6 in activate: complete, nothing left mounted
+START 47 6.8.0-163-generic systemd 255
+PASS power cut 7 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 7 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 7 in activate: and once more, as after a lost last line
+PASS power cut 7 in activate: complete, nothing left mounted
+START 48 6.8.0-163-generic systemd 255
+PASS power cut 8 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 8 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 8 in activate: and once more, as after a lost last line
+PASS power cut 8 in activate: complete, nothing left mounted
+START 49 6.8.0-163-generic systemd 255
+PASS power cut 9 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 9 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 9 in activate: and once more, as after a lost last line
+PASS power cut 9 in activate: complete, nothing left mounted
+START 50 6.8.0-163-generic systemd 255
+PASS power cut 10 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 10 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 10 in activate: and once more, as after a lost last line
+PASS power cut 10 in activate: complete, nothing left mounted
+START 51 6.8.0-163-generic systemd 255
+PASS power cut 11 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 11 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 11 in activate: and once more, as after a lost last line
+PASS power cut 11 in activate: complete, nothing left mounted
+START 52 6.8.0-163-generic systemd 255
+PASS power cut 12 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 12 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 12 in activate: and once more, as after a lost last line
+PASS power cut 12 in activate: complete, nothing left mounted
+START 53 6.8.0-163-generic systemd 255
+PASS power cut 13 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 13 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 13 in activate: and once more, as after a lost last line
+PASS power cut 13 in activate: complete, nothing left mounted
+START 54 6.8.0-163-generic systemd 255
+PASS power cut 14 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 14 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 14 in activate: and once more, as after a lost last line
+PASS power cut 14 in activate: complete, nothing left mounted
+START 55 6.8.0-163-generic systemd 255
+PASS power cut 15 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 15 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 15 in activate: and once more, as after a lost last line
+PASS power cut 15 in activate: complete, nothing left mounted
+START 56 6.8.0-163-generic systemd 255
+PASS power cut 16 in activate: before anything is repeated, every marker below has its dump
+PASS power cut 16 in activate: the same command finishes it, or proves that it was complete
+PASS power cut 16 in activate: and once more, as after a lost last line
+PASS power cut 16 in activate: complete, nothing left mounted
+PASS a activate without a cut, after 16 with one
+PASS every call of activate had its power cut
+PASS and back once more
+PASS complete
+START 57 6.8.0-163-generic systemd 255
+PASS activated for the retention
+PASS three dumps to keep
+PASS one more dump
+START 58 6.8.0-163-generic systemd 255
+PASS power cut 1 in the retention: before anything else, every marker in the volume has its own dump
+PASS power cut 1 in the retention: every other copy is as it was
+PASS power cut 1 in the retention: a false replacement of that name is not taken as verified, and no removal is left open
+PASS power cut 1 in the retention: the next pull ends in order
+PASS power cut 1 in the retention: every marker still has its own dump
+PASS power cut 1 in the retention: and every other copy is as it was
+PASS one more dump
+START 59 6.8.0-163-generic systemd 255
+PASS power cut 2 in the retention: before anything else, every marker in the volume has its own dump
+PASS power cut 2 in the retention: every other copy is as it was
+PASS power cut 2 in the retention: a false replacement of that name is not taken as verified, and no removal is left open
+PASS power cut 2 in the retention: the next pull ends in order
+PASS power cut 2 in the retention: every marker still has its own dump
+PASS power cut 2 in the retention: and every other copy is as it was
+PASS one more dump
+START 60 6.8.0-163-generic systemd 255
+PASS power cut 3 in the retention: before anything else, every marker in the volume has its own dump
+PASS power cut 3 in the retention: every other copy is as it was
+PASS power cut 3 in the retention: a false replacement of that name is not taken as verified, and no removal is left open
+PASS power cut 3 in the retention: the next pull ends in order
+PASS power cut 3 in the retention: every marker still has its own dump
+PASS power cut 3 in the retention: and every other copy is as it was
+PASS one more dump
+START 61 6.8.0-163-generic systemd 255
+PASS power cut 4 in the retention: before anything else, every marker in the volume has its own dump
+PASS power cut 4 in the retention: every other copy is as it was
+PASS power cut 4 in the retention: a false replacement of that name is not taken as verified, and no removal is left open
+PASS power cut 4 in the retention: the next pull ends in order
+PASS power cut 4 in the retention: every marker still has its own dump
+PASS power cut 4 in the retention: and every other copy is as it was
+PASS one more dump
+START 62 6.8.0-163-generic systemd 255
+PASS power cut 5 in the retention: before anything else, every marker in the volume has its own dump
+PASS power cut 5 in the retention: every other copy is as it was
+PASS power cut 5 in the retention: a false replacement of that name is not taken as verified, and no removal is left open
+PASS power cut 5 in the retention: the next pull ends in order
+PASS power cut 5 in the retention: every marker still has its own dump
+PASS power cut 5 in the retention: and every other copy is as it was
+PASS one more dump
+PASS a retention without a cut, after 5 with one
+PASS it removed the oldest dump whole
+PASS every call of the retention had its power cut
+PASS every marker has its own dump
+PASS and every other copy is as it was
+passed 482, failed 0, starts 63

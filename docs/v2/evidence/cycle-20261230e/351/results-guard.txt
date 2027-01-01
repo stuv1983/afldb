@@ -1,0 +1,230 @@
+# result lines of the final run at 7245b1bc5cc0 (30 December 2026); details stay private
+== wg-guard 2026-12-30T11:57:06Z script efe47c0770e9ede5 postgres 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- 1. normal set, state, clear (aborted) at 118
+WGR PASS state before: OPEN at 118, rows 5a to 8 may not go on
+WGR PASS set 118: RESULT SET with a token
+WGR PASS   ... the role cannot log in and carries the marker
+WGR PASS   ... an independent login with the real connection is refused by PostgreSQL for the guard's reason
+WGR PASS   ... the other four roles still log in
+WGR PASS   ... public read-only access: afldb_app still reads matches
+WGR PASS   ... of all roles' attributes and passwords exactly one value changed: LOGIN of afldb_import
+WGR PASS   ... no table privilege changed
+WGR PASS state: SUSPENDED, may go on, clear aborted permitted
+WGR PASS state works in a session that cannot write, and changes nothing
+WGR PASS set again: the same guard, same token, nothing written
+WGR PASS the guard acts on every database of the cluster: a second database refuses the role too
+WGR PASS clear with another token: refused
+WGR PASS   ... guard kept
+WGR PASS clear accepted at 118: refused
+WGR PASS   ... guard kept
+WGR PASS clear aborted: RESULT CLEARED
+WGR PASS   ... role open, no marker
+WGR PASS   ... attributes and passwords of all roles are as before the guard
+WGR PASS   ... the import role logs in and may write again
+WGR PASS clear again: refused, nothing to clear
+WGR PASS a later set makes a new token
+WGR PASS   ... the old token does not clear it
+-- 2. refusals of set
+WGR PASS no active hold: refused
+WGR PASS   ... unchanged
+WGR PASS wrong cluster: refused
+WGR PASS   ... unchanged
+WGR PASS wrong database identity: refused
+WGR PASS another database of the same cluster: refused
+WGR PASS   ... unchanged
+WGR PASS database not reachable: refused
+WGR PASS set 119 at 118: refused
+WGR PASS a renamed migration (count and head as expected): refused
+WGR PASS   ... unchanged
+WGR PASS current names CAND at ledger 118: refused
+WGR PASS an unknown release: refused
+WGR PASS the process runs another release than the link: refused
+WGR PASS an automatic restart: refused
+WGR PASS   ... unchanged through all of these
+WGR PASS the role was disabled before: refused, not adopted
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear does not enable a role this procedure did not disable
+WGR PASS   ... still disabled
+WGR PASS a foreign comment: refused
+WGR PASS   ... comment kept
+WGR PASS a login role that is a member of afldb_import (an alternate identity): refused
+WGR PASS   ... unchanged
+WGR PASS another login role that can write matches: refused
+-- 3. existing sessions, pools, long transactions, concurrency
+WGR PASS an open session before set (a pool's idle connection): refused, nothing changed
+WGR PASS   ... unchanged
+WGR PASS   ... the session was not ended
+WGR PASS a session that slips in between the look and the commit: HELD, exit 3
+WGR PASS   ... suspended
+WGR PASS   ... NOLOGIN does not end it: it is still there
+WGR PASS   ... state HELD, exit 3, may not go on
+WGR PASS   ... set again while it lives: still HELD
+WGR PASS   ... after it ended: the same set completes
+WGR PASS a long write transaction: refused, nothing changed
+WGR PASS   ... unchanged
+WGR PASS   ... the transaction was not ended
+WGR PASS 20 concurrent connection attempts while set: all refused
+WGR PASS a second set or clear at the same time: refused
+WGR PASS clear while a release row holds the use lease: refused
+WGR PASS   ... guard kept
+WGR PASS clear while afldb_owner (the migration runner's role) is connected: refused
+-- 4. interruptions
+WGR PASS set killed before the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... state shows none of it: OPEN
+WGR PASS   ... role unchanged
+WGR PASS   ... set again succeeds
+WGR PASS set killed during the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... the kill met an open transaction behind the change (the server showed it waiting before COMMIT)
+WGR PASS   ... state shows none of it: OPEN
+WGR PASS   ... role unchanged
+WGR PASS   ... set again succeeds
+WGR PASS set killed after the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... state shows the whole change: SUSPENDED, marker present
+WGR PASS   ... set again completes with the same token
+WGR PASS clear killed before the write: still SUSPENDED
+WGR PASS clear killed after the write: OPEN, whole, no marker left
+WGR PASS   ... clear again says there is nothing to clear
+WGR PASS the connection is lost after the commit (the answer never arrives): set reads the role back and completes
+WGR PASS the connection is lost before the commit: UNKNOWN, because a commit could still arrive; exit 4
+WGR PASS   ... unchanged
+WGR PASS the database is lost after the change was sent: WG UNKNOWN, exit 4
+WGR PASS   ... once it answers: SUSPENDED
+WGR PASS PostgreSQL stopped: state UNKNOWN, treat the role as suspended and the release as stopped
+WGR PASS PostgreSQL started again: still SUSPENDED, same token
+WGR PASS a host restart (no hold, no lease file, a new invocation): still SUSPENDED
+WGR PASS   ... and it can be cleared when nothing was migrated
+-- 5. the release rows refuse without the guard
+WGR PASS r1-m119-migrate.sh, no guard: STOP
+WGR PASS r1-m119-migrate.sh, disabled without the marker: STOP
+WGR PASS r1-m119-migrate.sh, guard set: PASS, read as afldb_backup
+WGR PASS r1-m119-migrate.sh, lifted by hand with the marker left: STOP
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear refuses it
+WGR PASS r1-m119-migrate.sh, another release's marker: STOP
+WGR PASS r1-p4-gate-promote.sh, no guard: STOP
+WGR PASS r1-p4-gate-promote.sh, disabled without the marker: STOP
+WGR PASS r1-p4-gate-promote.sh, guard set: PASS, read as afldb_backup
+WGR PASS r1-p4-gate-promote.sh, lifted by hand with the marker left: STOP
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear refuses it
+WGR PASS r1-p4-gate-promote.sh, another release's marker: STOP
+WGR PASS r1-m119-migrate.sh, guard set but a session is open: STOP
+WGR PASS r1-p4-gate-promote.sh, guard set but a session is open: STOP
+WGR PASS   ... after it ended: PASS
+WGR PASS   ... another login role that can write appeared: STOP
+WGR PASS writer open: the login of .env works
+WGR PASS writer refused without a guard: STOP
+WGR PASS writer refused with the guard: RESULT
+WGR PASS writer open with the guard: STOP
+WGR PASS row 5a asks for the guard in backup and in apply, before the bracket, and again in the last look before the write
+WGR PASS P4 asks for it before the host gate and the promote
+-- 6. a failed migration, a successful one, activation, acceptance, rollback
+WGR PASS the migration fails under the guard: the runner exits non-zero and the ledger is still 118
+WGR PASS   ... state: SUSPENDED at 118, clear aborted permitted
+WGR PASS the migration succeeds under the guard: afldb_owner does not need the suspended role
+WGR PASS   ... a full backup as afldb_backup works under the guard and does not carry it
+WGR PASS committed, not promoted (activation failed): clear NOT PERMITTED
+WGR PASS   ... clear aborted refused
+WGR PASS   ... clear accepted refused
+WGR PASS   ... guard kept
+WGR PASS promoted, not restarted: clear NOT PERMITTED
+WGR PASS   ... refused
+WGR PASS release.json names another head: refused
+WGR PASS serving CAND, but the host never recorded a status pass (acceptance failed): refused
+WGR PASS no evidence: refused
+WGR PASS evidence older than an hour: refused
+WGR PASS evidence from before the restart: refused
+WGR PASS the service has run for 20 minutes, so row 12 cannot have passed: refused
+WGR PASS evidence from the future: refused
+WGR PASS evidence for another build: refused
+WGR PASS another invocation given: refused
+WGR PASS the host's last status pass is another invocation's: refused
+WGR PASS the role's other attributes were changed meanwhile: refused
+WGR PASS a renamed migration at 119: refused
+WGR PASS an error in the journal since the start, although the transcripts pass: refused
+WGR PASS the journal cannot be read: refused, never taken as empty
+WGR PASS the control read of the journal is empty: refused
+WGR PASS health fails now, after an earlier pass: refused
+WGR PASS the service answers with another build: refused
+WGR PASS a rollback was started after the last status pass: refused
+WGR PASS   ... also when half a megabyte of log follows it
+WGR PASS the start time of the service is empty: refused, not taken as midnight
+WGR PASS the service's environment file cannot be read: refused
+WGR PASS an automatic restart since the acceptance: refused
+WGR PASS   ... the guard stayed through all of these
+WGR PASS the ledger changes between the look and the clear: the transaction refuses
+WGR PASS   ... guard kept
+WGR PASS set 119 on a guard that is there: complete, same token
+WGR PASS rolled back to 7d92042f at 119: clear NOT PERMITTED
+WGR PASS   ... clear accepted refused after the rollback
+WGR PASS   ... clear aborted refused after the rollback
+WGR PASS   ... not even with evidence for 7d92042f
+WGR PASS   ... guard kept
+WGR PASS rolled forward and accepted: RESULT CLEARED
+WGR PASS   ... role open, no marker
+WGR PASS   ... the writer works again
+WGR PASS set 119 with CAND serving (before a rollback after a clear): complete
+WGR PASS 119, 7d92042f, guard absent: DANGER, exit 4
+WGR PASS   ... set 119 works while the service is down
+WGR PASS 119, 7d92042f, a session open: the login is suspended at once and the run ends HELD
+WGR PASS   ... suspended
+WGR PASS   ... the session was not ended
+WGR PASS   ... complete after it ended
+-- 6b. the script's own main
+WGR PASS main state
+WGR PASS main set 118 without a hold id: usage, exit 2
+WGR PASS main set 119 with an argument: usage
+WGR PASS main lift: there is no such mode
+WGR PASS main clear without arguments: usage
+WGR PASS main set 118
+WGR PASS main clear aborted
+WGR PASS back at 119 with the guard
+-- 7. the evidence step
+WGR PASS six passing transcripts: evidence printed
+WGR PASS   ... and clear accepts exactly that evidence
+WGR PASS evidence without acc-p5.txt: refused
+WGR PASS evidence without acc-rawhead.txt: refused
+WGR PASS evidence without acc-p6.txt: refused
+WGR PASS evidence without s9-promote/s9.txt: refused
+WGR PASS evidence without acc-browser.txt: refused
+WGR PASS evidence without acc-journal.txt: refused
+WGR PASS a failure after the pass line: refused
+WGR PASS a failure BEFORE the pass line, in one file: refused, contradictory
+WGR PASS tick 0 twice and no tick 3: refused
+WGR PASS a tick after a restart: refused
+WGR PASS ticks that do not span half an hour: refused
+WGR PASS a tick that was not active: refused
+WGR PASS only three ticks, although the result line passes (incomplete): refused
+WGR PASS one tick from another start of the service: refused
+WGR PASS the raw-head check ended on another build: refused
+WGR PASS the raw-head check began before a restart: refused
+WGR PASS the public checks of another build: refused
+WGR PASS an old run in a file copied just now: refused by the time the run printed
+WGR PASS public checks from before the last acceptance run, copied just now: refused
+WGR PASS a transcript without its own start line: refused
+WGR PASS browser 11 of 12: refused
+WGR PASS journal with entries: refused
+WGR PASS a transcript saved before the last run of row 10 (perhaps before a restart): refused
+WGR PASS transcripts of another restart: refused
+WGR PASS a transcript older than 4 hours: refused
+-- 8. the emergency exception is visible, never made by the script
+WGR PASS the emergency block on a role that is not suspended: refused
+WGR PASS   ... role as before
+WGR PASS   ... in another cluster: refused
+WGR PASS   ... guard kept
+WGR PASS   ... with the decision id not filled in: nothing sent
+WGR PASS   ... guard kept
+WGR PASS the role enabled by hand alone: INCONSISTENT, exit 4
+WGR PASS   ... the written way back: SUSPENDED again
+WGR PASS a setting added: INCONSISTENT, and the setting is printed
+WGR PASS another attribute changed: INCONSISTENT, and the present values are printed
+WGR PASS   ... that change undone: SUSPENDED again
+WGR PASS the emergency block on the suspended role
+WGR PASS   ... no stop
+WGR PASS a hand-made exception: state EXCEPTION and DANGER, exit 4
+WGR PASS   ... the promote still refuses
+WGR PASS   ... a later set replaces it
+WGR PASS   ... guard
+WGR PASS the shipped script as it is, on another host and not as root: refused
+WGR PASS   ... the same with its constants set in the environment
+WGR RESULT wg-guard: 218 passed, 0 failed

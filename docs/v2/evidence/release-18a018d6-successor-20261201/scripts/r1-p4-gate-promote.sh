@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# C8 r9 FORM (31 Dec 2026; answers to review part 2; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 7245b1bc. Changes: the serving lock, held from before the guard is read until the promote has ended; the guard's marker may name an earlier lift or takeover.
+# C8 r7 FORM (30 Dec 2026; answers to review part 1, finding A11; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 19d62434.
+# Changes: the promote needs the writer guard of row 5g (m119_guard, in the shared migration 119 block); nothing else.
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
 # Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
 # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
@@ -146,7 +149,7 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 }
 # --- end of the D4 amended checks
 
-# --- CAND5 migration 119 state (8 Dec 2026): byte-identical in r1-m119-migrate.sh and r1-p4-gate-promote.sh
+# --- CAND5 migration 119 state (8 Dec 2026): byte-identical in r1-m119-migrate.sh, r1-p4-gate-promote.sh and (C8 r9) r1-rollback.sh
 # The database state that RUNBOOK row 5a moves, read in ONE read-only transaction as afldb_backup. M_DB, M_HOST and M_PORT are the
 # expected identity (production: afldb_prod on localhost:5432; a rehearsal sets its isolated fixture after sourcing with R1_LIB_ONLY=1).
 # Each check prints PASS only on its own success path and returns 1 after a STOP line; a caller uses `check ... || exit 1`. No DSN or
@@ -208,7 +211,27 @@ m119_state() { # ENVFILE WANT(118|119): requires exactly the 118 state (before r
     *) echo "STOP m119_state: want 118 or 119"; return 1;;
   esac
 }
+m119_guard() { # ENVFILE STAGE (C8 r7, review A11): the writer guard of RUNBOOK row 5g is set for this release, by its own marker, and afldb_import has no session; read as afldb_backup
+  local g
+  g=$( ( m119_dsn "$1" AFLDB_BACKUP_DATABASE_URL afldb_backup || exit 1
+    PGOPTIONS='-c default_transaction_read_only=on -c statement_timeout=20000' psql -X -q -v ON_ERROR_STOP=1 -At << 'SQL'
+SELECT 'guard|'||r.rolcanlogin||'|'||(coalesce(shobj_description(r.oid, 'pg_authid'), '') ~ '^afldb\.writer_guard\.v1 release=3439bb3f3c5e token=[0-9a-f]{32} set=[0-9TZ:-]{20} was=login attrs=[0-9a-f]{64}( after=[A-Za-z0-9-]{4,64})?( from=[0-9a-f,]{12,} taken=[0-9TZ:-]{20} decision=[A-Za-z0-9-]{4,64})?$')||'|'||(SELECT count(*) FROM pg_stat_activity a WHERE a.usesysid = r.oid)||'|'||(SELECT count(*) FROM pg_auth_members m WHERE m.roleid = r.oid)||'|'||(SELECT count(*) FROM pg_prepared_xacts x WHERE x.owner = 'afldb_import')||'|'||(SELECT coalesce(string_agg(o.rolname, ',' ORDER BY o.rolname), '') FROM pg_roles o WHERE o.rolcanlogin AND NOT o.rolsuper AND o.oid <> r.oid AND has_table_privilege(o.oid, 'public.matches', 'INSERT, UPDATE, DELETE')) FROM pg_roles r WHERE r.rolname = 'afldb_import';
+SQL
+  ) 2>&1 ) || { echo "STOP ($2) the writer guard could not be read: treat it as not set; nothing was changed"; return 1; }
+  [ "$g" = 'guard|false|true|0|0|0|afldb_owner' ] || { echo "STOP ($2) the writer guard is not in force (login allowed | own marker | sessions | members | prepared transactions | other writers: ${g#guard|}; needed false|true|0|0|0|afldb_owner): RUNBOOK row 5g; nothing was changed"; return 1; }
+  echo "PASS ($2) the writer guard is in force: afldb_import cannot log in, carries this release's marker and has no session"
+}
 # --- end of the CAND5 migration 119 state
+# --- C8 r9 serving lock: byte-identical in r1-p4-gate-promote.sh, r1-rollback.sh and r1-writer-guard.sh
+r1_serving_lock() { # ROOT OWNER-UID make|need SECONDS: one promotion, rollback, clear or lift at a time: an exclusive lock on fd 5 until this process and its children have ended
+  local l=$1/.r1-serving.lock
+  if [ "$3" = make ] && [ ! -e "$l" ] && [ ! -L "$l" ]; then (set -o noclobber; umask 022; : > "$l") 2> /dev/null || true; fi
+  [ ! -L "$l" ] && [ -f "$l" ] && [ "$(stat -c %u "$l")" = "$2" ] || { echo "STOP the serving lock $l is missing or is not a plain file of the release account; nothing was changed"; return 1; }
+  { exec 5< "$l"; } 2> /dev/null || { echo "STOP cannot open the serving lock $l; nothing was changed"; return 1; }
+  flock -w "$4" 5 || { echo "STOP a promotion, a rollback, a clear or a lift is running (it holds $l): wait for its result; nothing was changed"; return 1; }
+  [ "$(stat -Lc %d:%i "/proc/$$/fd/5")" = "$(stat -c %d:%i "$l")" ] || { echo "STOP the serving lock $l was replaced after it was opened; nothing was changed"; return 1; }
+}
+# --- end of the C8 r9 serving lock
 main() {
 set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
@@ -225,7 +248,9 @@ RESTART_BY=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { printf '%s\n
 r1_sitting_date "${CUTOFF_LOCAL%% *}" || { echo "STOP P4 runs only on the approved sitting date (the date of CUTOFF_LOCAL): do not promote; production unchanged"; exit 1; }   # Astra r1 (R2-008)
 r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND 3439bb3f (or git status failed): do not promote; production unchanged"; exit 1; }
 afldb_lease "$HOLD_ID" || exit 1
+r1_serving_lock "$ROOT" "$(id -u)" make 0 || { echo "STOP do not promote; production unchanged"; exit 1; }   # C8 r9 (R8-03): never beside a rollback, a clear or a lift
 m119_state "$CHK/.env" 119 || { echo "STOP the database is not in the 119 state (RUNBOOK row 5a has not passed): do not promote; production unchanged"; exit 1; }   # CAND5 re-pin (reviewer F-004): CAND is built at migration head 119
+m119_guard "$CHK/.env" before-promote || { echo "STOP the writer guard is not in force (review A11): do not promote; production unchanged"; exit 1; }
 NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]
 p4_before_cutoff "$CUTOFF" "$NOW_MS" || { echo "STOP past the promotion cutoff ($CUTOFF_LOCAL Australia/Melbourne): do not promote; production unchanged; reschedule"; exit 1; }
 echo "== R1 P4 host-gate $(date -u +%FT%TZ)"

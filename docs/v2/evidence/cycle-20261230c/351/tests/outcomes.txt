@@ -1,0 +1,14 @@
+part1 not-judged T01-unconfigured-info-stop T02-streamanator-full-pass-is-stop T64-header-wrapper-packet-g0 T68-packet-restored T69-regenerated-packet-new-digest
+part1 stop T04-pin-host-streamanator T05-pin-address-10.0.40.100 T06-pin-streamanators-host-key T07-pin-record-digest-mismatch T08-fixture-format-as-pin T09-pin-malformed-hostkey T10-pin-key-not-in-known-hosts T27-fixture-naming-streamanator T28-pin-format-as-fixture T31a-rehearsal-refuses-production-pin T31c-production-refuses-fixture-at-pin-location T59-kh-pinned-not-enrolled-default-has-it
+part1 pass T11-pinned-full-evidence-pass T24-fixture-full-evidence-pass T31b-rehearsal-fixture-at-pin-location T32-stub-label-g0-pass T56-kh-pinned-g0-pass T79-release-g0-next-morning-still-passes
+part1 missing-evidence T12-pinned-no-dispatch T13-pinned-no-completion T14-pinned-no-received T15-pinned-no-rehash T25-fixture-no-dispatch T26-fixture-no-completion
+part1 invalid-evidence T16-pinned-received-before-dispatch T17-pinned-late-completion T18-pinned-dispatch-outside-window T19-pinned-received-sha-differs T21-pinned-wrong-result-host
+part1 fail T20-pinned-core-stop
+part1 execution-failure T58-kh-pinned-g0-production-not-enrolled
+part2 not-judged O01-no-policy-file-nothing-changes
+part2 pass O03-pass-sitting-day O04-pass-next-morning-with-its-own-file O52-restore-nine-days-old O53-day-after-the-sitting
+part2 missing-evidence O06-no-file-given O09-missing-file
+part2 invalid-evidence O05-next-morning-with-yesterdays-file O07-other-bytes-right-name O08-right-bytes-other-name O10-directory O11-empty-file O12-truncated-file O13-network-drive O14-removable-drive O15-usb-disk O16-mounted-image O17-iscsi O18-not-encrypted O19-encryption-unknown O20-junction-or-link O21-cloud-placeholder O22-share O24-extra-text O26-file-time-before-the-dump O27-file-time-in-the-future O28-hash-matches-but-not-a-dump O29-replayed-answer O30-old-answer O32-other-host-answers O33-answer-for-another-day O34-other-verifier-bundle O60-file-changed-while-it-was-read O64-folder-exchanged-after-the-hash
+part2 execution-failure O23-no-answer O25-no-powershell O31d-production-core-killed-exit-124
+part2 fail O31-production-says-stop O31b-production-says-stop-exit-1
+part2 stop O31e-production-found-itself-changed-exit-3 O65-automated-session-CLAUDECODE O65-automated-session-CI O68-another-record-than-the-sittings O31c-production-refuses-the-date-exit-2 O35-not-the-class-label O36-claims-another-endpoint O37-inbound-route O38-host-key-belongs-to-an-endpoint O39-key-missing O40-qualification-format O41-fixture-format O42-class-ends-30-june O43-expires-before-next-morning O44-signed-after-the-sitting O45-weekly-restore-too-old O46-restore-in-the-future O47-not-a-date O48-unsigned-record O49-other-date O50-key-twice O51-expired-by-the-clock O54-qualified-endpoint-ends-the-class O55-streamanator-still-never-qualified O58-rehearsal-refuses-the-production-file

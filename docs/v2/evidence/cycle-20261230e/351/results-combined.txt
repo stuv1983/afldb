@@ -1,0 +1,81 @@
+# result lines of the final run at 7245b1bc5cc0 (30 December 2026); details stay private
+== cr-run 2026-12-30T11:57:06Z guard efe47c0770e9ede5 m119 63a8f3151f8c64af CAND 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 PREP 70bbb14527136515fae122b8c655794ed6b50a3b
+-- 1. the whole sequence
+CRR PASS the guard's connection is a Unix socket with peer authentication
+CRR PASS 7d92042f's stand-in serves at ledger 118
+CRR PASS state: OPEN, the release may not go on
+CRR PASS guard SET
+CRR PASS independent STATE in a new process: SUSPENDED, may go on, same token
+CRR PASS the import connection is refused
+CRR PASS row 5g's own writer check
+CRR PASS migration preparation: backup under the guard, refs restored
+CRR PASS   ... refs
+CRR PASS migration 119 applied: ledger 118 -> 119
+CRR PASS   ... refs, ledger
+CRR PASS the guard is still set after the migration
+CRR PASS   ... the import connection is still refused
+CRR PASS   ... 7d92042f's stand-in still serves at 119
+CRR PASS row 8's questions to the database: 119 and guarded
+CRR PASS activation: the new release serves and can read what 119 opened
+CRR PASS clear before acceptance: refused, no status pass of this start
+CRR PASS acceptance: six transcripts of this start give the evidence
+CRR PASS guard CLEAR: the host confirms journal, health and build itself
+CRR PASS writer access restored
+CRR PASS   ... a real write statement runs
+CRR PASS   ... every role as before the guard
+-- 2. migration refused
+CRR PASS no guard: row 5a refuses before anything
+CRR PASS   ... no backup, ledger 118
+CRR PASS no backup of this row: refused
+CRR PASS   ... ledger 118, refs, guard kept
+CRR PASS other migration bytes: refused
+CRR PASS   ... ledger 118, guard kept
+CRR PASS nothing was migrated: clear aborted, the writer works
+CRR PASS   ... a write runs
+-- 3. the migration's transaction fails in the database
+CRR PASS the runner fails: STOP, no RESULT
+CRR PASS   ... rolled back: ledger 118, registry 55, refs restored, guard kept
+CRR PASS   ... state: 118, clear aborted permitted
+CRR PASS cause removed, same guard and backup: applied
+-- 4. migrated, activation fails (continues case 3)
+CRR PASS the new release does not come up
+CRR PASS state: 119, promoted, not running: may not go on, clear not permitted
+CRR PASS clear aborted: refused
+CRR PASS clear accepted: refused
+CRR PASS   ... guard kept, writer refused
+CRR PASS back to 7d92042f at 119: it serves
+CRR PASS   ... clear NOT PERMITTED, guard kept
+-- 5. activated, acceptance fails, rollback at 119 (continues case 4)
+CRR PASS the new release serves, but wrote an error to its journal
+CRR PASS transcripts that claim a pass do not help: the host reads the journal itself and refuses
+CRR PASS a restart after acceptance: the old evidence is refused
+CRR PASS health fails after an earlier pass: refused
+CRR PASS a rollback was begun after the pass: refused
+CRR PASS rolled back: clear accepted refused
+CRR PASS   ... clear aborted refused
+CRR PASS   ... at 119 with 7d92042f the import role is still refused
+CRR PASS   ... the site's stand-in serves
+-- 6. database restart, reconnection (continues case 5)
+CRR PASS database down: UNKNOWN, treated as suspended
+CRR PASS   ... clear: nothing sent
+CRR PASS after the restart, from a new process: the same guard, the token is printed again
+CRR PASS   ... the import connection is refused
+-- 7. recovery through a later release (continues case 6)
+CRR PASS a new sitting at 119: row 5a says ALREADY APPLIED
+CRR PASS a candidate with another commit is not known to this script: refused (the limit of RECOVERY-DR5.md)
+CRR PASS   ... guard kept
+CRR PASS a second build of CAND, accepted: CLEARED with the first sitting's token
+CRR PASS   ... a write runs
+-- 8. interrupted SET and CLEAR, over the socket
+CRR PASS SET killed before its transaction: nothing changed
+CRR PASS SET killed after its commit: suspended, with its marker
+CRR PASS   ... a new session finds it complete
+CRR PASS   ... set again: the same guard
+CRR PASS CLEAR killed before its transaction: still set
+CRR PASS CLEAR killed after its commit: open, no marker
+CRR PASS   ... state says OPEN
+CRR PASS   ... a write runs
+CRR PASS row 5a killed inside its bracket: the refs are left open
+CRR PASS   ... the next apply repairs them and migrates, under the same guard
+CRR PASS   ... refs, guard
+CRR RESULT cr-run: 70 passed, 0 failed

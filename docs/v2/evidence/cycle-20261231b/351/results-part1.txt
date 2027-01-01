@@ -1,0 +1,160 @@
+# timer pause, decide-by, rollback, m119-refs, result lines; details stay private
+== part1-test 2026-12-31T05:36:34Z scripts manifest ce817782bf248218 main 70bbb1452713
+P1T PASS the block was found
+P1T PASS control: nothing fails: the restart is owed, exit 0
+P1T PASS A12: the ledger line says that the head was supplied and the live database not read
+P1T PASS throw before-event-1: nothing moved: no restart is asked for, exit 1
+P1T PASS throw before-current: nothing moved: no restart is asked for, exit 1
+P1T PASS throw after-current: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS throw before-previous: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS throw after-previous: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS throw before-event-2: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS throw after-events: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS kill before-event-1: nothing moved: no restart is asked for, exit 1
+P1T PASS kill before-current: nothing moved: no restart is asked for, exit 1
+P1T PASS kill after-current: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS kill before-previous: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS kill after-previous: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS kill before-event-2: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS kill after-events: current is the old release: the restart is owed, and the rest is named
+P1T PASS   ... and stands first
+P1T PASS   ... the same command again (the session was lost) asks for it again
+P1T PASS again after the restart: no second restart
+P1T PASS R9-01 emergency, nothing fails: moved, no instruction, exit 6
+P1T PASS R9-01 emergency again, although a service seems to run from the old release: still the prohibition
+P1T PASS R9-02 the database answers directly before the move: refused, nothing moved
+P1T PASS R9-01 emergency, throw before-event-1: nothing moved, no instruction, exit 1
+P1T PASS R9-01 emergency, throw before-current: nothing moved, no instruction, exit 1
+P1T PASS R9-01 emergency, throw after-current: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, throw before-previous: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, throw after-previous: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, throw before-event-2: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, throw after-events: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, kill before-event-1: nothing moved, no instruction, exit 1
+P1T PASS R9-01 emergency, kill before-current: nothing moved, no instruction, exit 1
+P1T PASS R9-01 emergency, kill after-current: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, kill before-previous: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, kill after-previous: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, kill before-event-2: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, kill after-events: moved, no instruction, exit 6
+P1T PASS R9-01 emergency, current names neither release: no instruction, exit 1
+P1T PASS current names neither release: do NOT restart
+P1T PASS verify after a half finished links run finds the build by its id
+P1T PASS   ... and refuses another id
+P1T PASS control: opens and closes
+P1T PASS an interrupted run (origin/main CAND, hold PREP) is repaired, then opened
+P1T PASS the same after a fetch (origin/main PREP)
+P1T PASS A03: a hold that is not the verified PREP: STOP, both refs as they were
+P1T PASS A03: origin/main is neither CAND nor PREP: STOP, both refs as they were
+P1T PASS A03: a hold of an earlier sitting: STOP, kept
+P1T PASS A03: the held commit carries a 121: STOP before any ref is changed
+P1T PASS A04: a second row 5a while the first runs: STOP
+P1T PASS A04: the first was killed but its child is alive: still STOP
+P1T PASS A04: when the child has ended: free
+P1T PASS A04: a link in its place: STOP, nothing written through it
+P1T PASS A04 A06: backup and apply take the lock before the first look, and the row is their last act
+P1T PASS A06 control: RESULT is the last line
+P1T PASS A06: the final checkout check fails: no RESULT, and it says that the database part had passed
+P1T PASS A05: the RUNBOOK's manual repair restores an interrupted bracket
+P1T PASS A05: ... and changes nothing at refs 28da73bf.. / 70bbb145
+P1T PASS A05: ... and changes nothing at refs 3439bb3f.. / 8a618e4a
+P1T PASS A05: ... and changes nothing at refs 70bbb145.. / none
+P1T PASS R9 A04: the manual repair while a row 5a runs: STOP, both refs as they were
+P1T PASS R9 A04: the row was killed but its child is alive: still STOP
+P1T PASS R9 A04: when the child has ended: repaired
+P1T PASS R9 A04: a link in place of the lock: STOP, nothing written through it
+P1T PASS R9 A04: the repair does not keep the lock afterwards
+P1T PASS control: a clean origin
+P1T PASS a branch on origin that the clone has not fetched: STOP
+P1T PASS an unmerged branch with a 121 that collides with nothing: STOP
+P1T PASS a branch deleted on origin and still in the clone: STOP
+P1T PASS   ... after the fetch: PASS
+P1T PASS a 121 merged to main: STOP
+P1T PASS origin does not answer: STOP
+P1T PASS the clone's refs cannot be listed: STOP
+P1T PASS a branch's migrations cannot be listed: STOP
+P1T PASS control again
+P1T PASS none outstanding
+P1T PASS opened before the pause
+P1T PASS a second pause while one is open: STOP
+P1T PASS closure: ESCALATE
+P1T PASS row N does not start
+P1T PASS not closed by 'OD16 PAUSED (stopped, still enabled; the update is not running)'
+P1T PASS not closed by 'OD16 RUNNING next=Thu 2026-12-31 15:37:08 AEDT'
+P1T PASS not closed by 'OD16 RUNNING next='
+P1T PASS not closed by ''
+P1T PASS closed by a running timer with a next run ahead, and kept as a record
+P1T PASS none outstanding any more
+P1T PASS the literal that r8 accepted no longer closes
+P1T PASS first failure, next run ahead: written down, outstanding
+P1T PASS   ... row N and closure still stop
+P1T PASS   ... preserve refuses
+P1T PASS the same failure again: not a second one
+P1T PASS   ... also not with a decision
+P1T PASS a later failure, but the run that was announced is not due yet: refused
+P1T PASS repeated failure without a decision: outstanding
+P1T PASS   ... with a malformed decision id: usage
+P1T PASS   ... next run in the past: outstanding
+P1T PASS   ... a failed run in the future: outstanding
+P1T PASS   ... no next run: outstanding
+P1T PASS repeated failure, later run, next run ahead, a decision: closed, and the record says why
+P1T PASS RUNNING after a failure, without a later run (reset-failed): outstanding
+P1T PASS   ... and without its time
+P1T PASS   ... and with 'never'
+P1T PASS the exceptional form for a run that ended well: refused
+P1T PASS resumed: a later run ended well: closed
+P1T PASS malformed or impossible: 'OD16 FAILED next=Thu 2026-12-31 17:37:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 FAILED next= ran=Thu 2026-12-31 15:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 FAILED next=Thu 2026-12-31 17:37:08 AEDT ran=Thu 2026-12-31 15:47:08 AEDT; x': outstanding, nothing written
+P1T PASS malformed or impossible: 'x OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=soon': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=Thu 2026-12-31 16:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=Tue 2026-02-30 10:00:00 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Tue 2027-02-30 10:00:00 AEDT ran=Thu 2026-12-31 15:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Fri 2027-13-01 10:00:00 AEDT ran=Thu 2026-12-31 15:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=Tue 2026-12-01 25:00:00 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT ran=Mon 2026-12-01 10:00:00 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Sun 2027-10-03 02:30:00 AEDT ran=Thu 2026-12-31 15:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 FAILED next=Tue 2027-02-30 10:00:00 AEDT ran=Thu 2026-12-31 15:47:08 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 FAILED next=Thu 2026-12-31 17:37:08 AEDT ran=Tue 2026-02-30 10:00:00 AEDT': outstanding, nothing written
+P1T PASS malformed or impossible: 'OD16 RUNNING next=Thu 2026-12-31 17:37:08 AEDT
+P1T PASS R9-08 control: the complete line with a past run closes
+P1T PASS closing killed before its rename: outstanding
+P1T PASS   ... another session of the same account sees it
+P1T PASS   ... and closes it
+P1T PASS the runbook's od16-state and pause-close speak the same line: a failure
+P1T PASS   ... and a running timer
+P1T PASS   ... and no next run
+P1T PASS far from the window's end: 30 minutes after the failure
+P1T PASS near it: the latest safe start of a rollback comes first
+P1T PASS an earlier hard deadline comes first
+P1T PASS a failure inside the last 15 minutes: at once
+P1T PASS exactly at the latest safe start: at once
+P1T PASS 30 minutes are over, the window is not: at once
+P1T PASS a later hard deadline does not extend it
+P1T PASS malformed or in the future (''): usage, no time given
+P1T PASS malformed or in the future ('x|2026-12-31 16:46'): usage, no time given
+P1T PASS malformed or in the future ('2026-12-31 16:46|2026-12-31 18:16'): usage, no time given
+P1T PASS malformed or in the future ('2026-02-30 10:00|2026-12-31 10:00'): usage, no time given
+P1T PASS malformed or in the future ('2026-12-31 16:36|'): usage, no time given
+PART1 TEST RESULT PASS: 157 passed, 0 failed

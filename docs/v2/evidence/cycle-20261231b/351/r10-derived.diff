@@ -1,0 +1,56 @@
+--- 3170caa92f2c/m119-host.sh
++++ derived/m119-host.sh
+@@ -55 +55 @@
+-#   * Workspace /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-<UTC> (stream 351 of cycle c24b, mode 700; C8 r3) and port 55905 (its range).
++#   * Workspace /mnt/ssd/afldb-wg-20261231g/m119/c8r10-m119-<UTC> (stream 351 of cycle c24b, mode 700; C8 r3) and port 55905 (its range).
+@@ -61 +61 @@
+-case $WS in /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-*) ;; *) echo "STOP workspace name must be /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-<UTC> (got $WS)"; exit 2;; esac
++case $WS in /mnt/ssd/afldb-wg-20261231g/m119/c8r10-m119-*) ;; *) echo "STOP workspace name must be /mnt/ssd/afldb-wg-20261231g/m119/c8r10-m119-<UTC> (got $WS)"; exit 2;; esac
+@@ -66,2 +65,0 @@
+-DDIR=/mnt/ssd/afldb-offhost-prod; DNAME=afldb_prod-20261222-022645.dump; DUMP0=$DDIR/$DNAME; MARK=$DDIR/.verified-$DNAME
+-DSHA=99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11; DUMP=$WS/dump/$DNAME
+@@ -77,5 +74,0 @@
+-[ -f "$MARK" ] || { echo "STOP the verification marker $MARK is absent: the dump is not the verified off-host copy"; exit 2; }
+-echo "PRE marker $MARK present ($(stat -c '%s bytes, mode %a' "$MARK")); it names the dump sha: $(grep -qF "$DSHA" "$MARK" && echo yes || echo 'no (informational: its format is the off-host job's own)')"
+-[ "$(sha256sum < "$DUMP0" | cut -c1-64)" = "$DSHA" ] || { echo "STOP the 22 Dec off-host dump does not hash to $DSHA"; exit 2; }
+-DSZ=$(stat -c %s "$DUMP0"); AVB=$(df -B1 --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')
+-[ "$AVB" -gt $(( DSZ * 2 )) ] || { echo "STOP free space $AVB bytes is not more than twice the dump ($DSZ bytes): the copy and the restore would not fit"; exit 2; }
+@@ -86 +79 @@
+-echo "PRE dump $DUMP0 sha256 $DSHA ($DSZ bytes); node_modules $NM lock ${LKH} (hash printed in full); free $(df -BG --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')"
++echo "PRE synthetic database: no production dump is read; node_modules $NM lock $LKH"
+@@ -113,3 +105,0 @@
+-mkdir -m 700 "$WS/dump" && cp -- "$DUMP0" "$DUMP" && [ "$(sha256sum < "$DUMP" | cut -c1-64)" = "$DSHA" ] && [ "$(sha256sum < "$DUMP0" | cut -c1-64)" = "$DSHA" ] \
+-  || { echo "STOP the dump copy $DUMP does not hash to $DSHA (or the original changed)"; exit 2; }
+-echo "CREATED $WS/dump (mode 700) and its copy $DUMP ($(stat -c %s "$DUMP") bytes, sha256 $DSHA verified; the original $DUMP0 was only read and still hashes to the same value)"
+@@ -120 +110,5 @@
+-ipg run "$DB" -- node tools/v2/gap029-ops/restore.mjs "$DUMP" "$DSHA" 2>&1 | sed 's/^/  restore /'; [ "${PIPESTATUS[0]}" = 0 ] || { echo "STOP restore"; ipg stop > /dev/null 2>&1; exit 2; }
++mv "$PGT/src/db/migrations/119_draftguru_gate_app_read.sql" "$WS/119.held" || exit 2
++ipg run "$DB" -- bash -c 'AFLDB_TEST_DATABASE_URL=$AFLDB_OWNER_DATABASE_URL node --import tsx tools/db/migrate.ts --target test' > "$WS/migrate.txt" 2>&1; RCM=$?
++mv "$WS/119.held" "$PGT/src/db/migrations/119_draftguru_gate_app_read.sql"; tail -n 3 "$WS/migrate.txt" | sed 's/^/  migrate /'
++[ "$RCM" = 0 ] || { echo "STOP migrations 001-118"; ipg stop > /dev/null 2>&1; exit 2; }
++echo "SYNTHETIC $DB built from CAND-M migrations 001 to 118 in the isolated cluster"
+@@ -161 +155 @@
+-t "the restored 22 Dec production state classifies as EXACTLY 118 (ledger 118, names digest e3ffb49e, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)" st 118
++t "the synthetic state classifies as EXACTLY 118 (ledger 118, names digest e3ffb49e, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)" st 118
+@@ -511 +505 @@
+-echo "LEFT IN PLACE (the orchestrator deletes these; nothing outside $WS was created or changed; the production dump original $DUMP0 was only read): $WS and, inside it: co pgt bk pg dump shim rename.sh candm-package-lock.json m119.bundle scripts state.txt psql-calls ipg-setup.txt fx-*.sh"
++echo "LEFT IN PLACE (the orchestrator deletes these; nothing outside $WS was created or changed): $WS and, inside it: co pgt bk pg dump shim rename.sh candm-package-lock.json m119.bundle scripts state.txt psql-calls ipg-setup.txt fx-*.sh"
+--- 3170caa92f2c/m119-run.sh
++++ derived/m119-run.sh
+@@ -22 +22 @@
+-WT=$(cd "$(dirname "$0")" && git rev-parse --show-toplevel) || { echo "STOP no worktree"; exit 2; }
++WT=D:/dev/afldb-worktrees/c8r10-part3 || { echo "STOP no worktree"; exit 2; }
+@@ -27 +27 @@
+-EV=$WT/$P/evidence/m119; mkdir -p "$EV"; OUT=$EV/$RID-run.txt; [ ! -e "$OUT" ] || { echo "STOP $OUT exists"; exit 2; }
++EV=D:/dev/afldb-worktrees/c8r10-part3/docs/v2/evidence/cycle-20261231b/351; OUT=$EV/$RID-run.txt; [ ! -e "$OUT" ] || { echo "STOP $OUT exists"; exit 2; }
+@@ -32,2 +32,2 @@
+-git -C "$WT" show "$T:$P/rehearsal/m119/m119-host.sh" | tr -d '\r' > "$KD/ship/m119-host.sh" && [ -s "$KD/ship/m119-host.sh" ] || { echo "STOP host script"; exit 2; }
+-cmp -s <(tr -d '\r' < "$0") <(git -C "$WT" show "$T:$P/rehearsal/m119/m119-run.sh" | tr -d '\r') || { echo "STOP the running $0 is not $T's m119-run.sh"; exit 2; }
++cat "${M119_HOST:?}" > "$KD/ship/m119-host.sh" && [ -s "$KD/ship/m119-host.sh" ] || { echo "STOP host script"; exit 2; }
++true || cmp -s <(tr -d '\r' < "$0") <(git -C "$WT" show "$T:$P/rehearsal/m119/m119-run.sh" | tr -d '\r') || { echo "STOP the running $0 is not $T's m119-run.sh"; exit 2; }
+@@ -39 +39 @@
+-WSN=repin-c8-m119-$(date -u +%Y%m%dT%H%M%SZ); WSD=/mnt/ssd/afldb-cycle-20261224b/351; HVY=/mnt/ssd/afldb-cycle-20261224b/heavy.sh
++WSN=c8r10-m119-$(date -u +%Y%m%dT%H%M%SZ); WSD=/mnt/ssd/afldb-wg-20261231g/m119; HVY=/mnt/ssd/afldb-cycle-20261228/q.sh
+@@ -45 +45 @@
+-  "W=$WSD/$WSN && [ -d $WSD ] && [ -x $HVY ] && mkdir -m 700 \"\$W\" && tar --no-overwrite-dir -C \"\$W\" -xf - && exec $HVY 351:m119 -- bash \"\$W/m119-host.sh\" \"\$W\" $T" 2>&1 | tee -a "$OUT"
++  "W=$WSD/$WSN && [ -d $WSD ] && [ -x $HVY ] && mkdir -m 700 \"\$W\" && tar --no-overwrite-dir -C \"\$W\" -xf - && exec $HVY heavy 351:m119 -- bash \"\$W/m119-host.sh\" \"\$W\" $T" 2>&1 | tee -a "$OUT"

@@ -1,0 +1,18 @@
+# the defects shown on the unchanged r9 scripts; details stay private
+== wg-r9-defects 2026-12-31T05:20:14Z scripts aba223f675eb9d57
+WGD SHOWN R9-02: PostgreSQL answers and the guard is intact: the emergency form runs, as an ordinary guarded rollback
+WGD SHOWN R9-02: ... also with a word that is no mode
+WGD SHOWN R9-01: the emergency form forbids the restart, and then the pinned tool orders it
+WGD SHOWN R9-01: ... and that order stands after the prohibition
+WGD SHOWN R9-03: an error during the last requests, same start: the role is enabled
+WGD SHOWN R9-03: an error in the moment of the commit: the role stays enabled
+WGD SHOWN R9-03: the release's own record changes at the last look: the role is enabled
+WGD SHOWN R9-04: takeover while the service has failed: done
+WGD SHOWN R9-05: lift while the service has failed: lifted
+WGD SHOWN R9-05: a decision file dated three days ahead: lifted
+WGD SHOWN R9-05: the decision has expired when the change is made: lifted
+WGD SHOWN R9-08: a line without ran= closes the pause
+WGD SHOWN R9-08: a line with a last run in the future closes the pause
+WGD SHOWN R9-08: a line with a last run on 30 February closes the pause
+WGD SHOWN R9-08: a line with a next run on 30 February closes the pause
+WGD RESULT r9 defects: 15 shown, 0 not shown

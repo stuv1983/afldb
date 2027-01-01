@@ -1,5 +1,12 @@
 # OWNER-PROCEDURE: an independent root path for production (R6 r8, 28 Nov 2026; amended r9 and r10, 28 Nov 2026, and r11, r12 and r13, 29 Nov 2026)
 
+**C8 r5 amendment (30 Dec 2026; PROPOSAL, unmerged, NOT REVIEWED BY ASTRA, NOT INSTALLED, NOTHING APPROVED).** Record:
+`docs/v2/evidence/cycle-20261230c/351/C8-R5-CHANGE-RECORD.md`; how the owner uses it: that packet's RUNBOOK §5a. `ws-v7` takes the backup class
+(`BCLASS`) and, for the class `owner-held-copy`, the digest of that sitting's policy file (`OHC`); `ws-gate-g0` takes the workstation's own copy
+(`LCOPY`) and puts earlier transcripts aside instead of overwriting them; `ws-accept` names the same policy to the checker and, for that class, runs
+only in a window the owner opened. For a qualified endpoint fill in `qualified-endpoint`, `none` and `none`. `REV`, `P_VERIFY` and `P_ACCEPT` change;
+`P_BUNDLE` and every other pin do not, so nothing is reinstalled. `P_VERIFY f0b2da80…`, `P_ACCEPT 9e57adfe…` and `REV c911a53e…` are superseded once this is merged.
+
 **Qualify-before-sitting amendment (4 Dec 2026; PREPARED, NOT REVIEWED BY ASTRA, NOT INSTALLED).** Record:
 `docs/v2/evidence/qualify-before-sitting-20261204/README.md`. The G0 core `bundle/g0-core.sh` no longer carries the sitting date: it
 accepts any real calendar date and still only on that Melbourne day. The wrapper's `candidate-g0` accepts any real date in 2026–2030, so
@@ -110,13 +117,13 @@ R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 R11=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r11-20261129
 R12=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129
-REV=c911a53e9856e2650a1bffa6126a8ccf94e62c7a
+REV=d9849d293157d6db039a06fd9512b5c4d59041df
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
+P_VERIFY=77e5aa12e242f22b8dd6a02856656e0ba473f0c5fe13f61dcdaa9de440d39d3e
 P_BUNDLE=a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
-P_ACCEPT=9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5
+P_ACCEPT=2eba6ac692cf807ff2289ed654c05d51e72694fcc87d3e408a883d700d928b82
 AC=~/afldb-r9-accept
 KH=~/.ssh/afldb_owner_known_hosts
 chk() { if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "STOP $3: '$1' is not '$2'"; return 1; fi; }
@@ -185,7 +192,7 @@ R8=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128
 R10=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r10-20261128
 P_BACKUP=e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d
-P_VERIFY=f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2
+P_VERIFY=77e5aa12e242f22b8dd6a02856656e0ba473f0c5fe13f61dcdaa9de440d39d3e
 P_OWNERCHECKS=70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f
 P_PHASE4=d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80
 TAR_SHA=<the TAR_SHA value ws-stage printed on the workstation>
@@ -230,20 +237,27 @@ echo "PASS adm-verify-stage (the fingerprint above must equal the paper value of
 ```bash
 # BLOCK ws-v7 [WS] (r11): the ONE export every wrapper call runs from (3.13, 4.6, the gate call, the confirm call)
 PINREV=<the current reviewed head (the commit afldb-gate-reviewed peels to, checked out in CK), holding the qualification pin and the current reviewed verify packet; the pin commit QREV is provenance only (QUALIFY-OFFHOST section 4 steps 4 and 6, 4 Dec 2026); while no endpoint is qualified, the tested revision REV>
+BCLASS=<the backup class of this sitting: qualified-endpoint or owner-held-copy (the fourth argument of row 0), or none while neither file is committed (diagnostic calls only)>
+OHC=<for owner-held-copy the 64-hex value after policy-sha256= in row 0's READY endpoint line; for every other class the word none>
 unset V7; P7=$(git -C "$CK" rev-parse --verify --quiet "$PINREV^{commit}") && V7X=$(mktemp -d ~/afldb-v7.XXXXXX) &&
 git -C "$CK" archive --format=tar "$P7" $R7/verify $R9/offhost | tar -x -C "$V7X" &&
 chk "$(sha256sum < "$V7X/$R7/verify/SHA256SUMS" | cut -c1-64)" "$P_VERIFY" "ws-v7 verify packet pin" && (cd "$V7X/$R7/verify" && sha256sum -c --strict --quiet SHA256SUMS) &&
 chk "$(sed -n 's/^BUNDLE_SHA=\([0-9a-f]\{64\}\).*/\1/p' "$V7X/$R7/verify/afldb-verify-call.sh")" "$P_BUNDLE" "ws-v7 wrapper BUNDLE_SHA" &&
+chk "$(cd "$V7X/$R9/offhost" && if [ -e QUALIFIED-ENDPOINT ] && [ -e OWNER-HELD-COPY ]; then echo two-classes; elif [ -e OWNER-HELD-COPY ]; then echo "owner-held-copy $(sha256sum < OWNER-HELD-COPY | cut -c1-64)"; elif [ -e QUALIFIED-ENDPOINT ]; then echo "qualified-endpoint none"; else echo "none none"; fi)" "$BCLASS $OHC" "ws-v7 backup class and policy" &&
 PINREV=$P7 && V7=$V7X/$R7/verify &&
-echo "PASS ws-v7 V7=$V7 export of $PINREV, qualification pin sha256 $(if [ -f "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" ]; then sha256sum < "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" | cut -c1-64; else echo none; fi)" ||
-{ unset V7 PINREV; echo "STOP ws-v7: V7 and PINREV are unset; no wrapper call may run"; }
+echo "PASS ws-v7 V7=$V7 export of $PINREV, qualification pin sha256 $(if [ -f "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" ]; then sha256sum < "$V7X/$R9/offhost/QUALIFIED-ENDPOINT" | cut -c1-64; else echo none; fi), backup class $BCLASS, policy sha256 $OHC" ||
+{ unset V7 PINREV BCLASS OHC; echo "STOP ws-v7: V7, PINREV, BCLASS and OHC are unset; no wrapper call may run"; }
 ```
 
 The verify key pair `~/.ssh/afldb_verify` is made once, before `ws-sendkey`, by `ssh-keygen -t ed25519 -f ~/.ssh/afldb_verify -C afldb-verify`
 (verify README §10); `ws-sendkey` STOPs without it. `TAR_SHA` is typed again in every new `adm-vars`, from the `ws-stage` line.
 
-`V7` and `PINREV` are set only after every check passed; a STOP unsets both, so no later block can run an unchecked export. The pin
-sha256 printed is `none` when the export has no pin (then G0 STOPs with `qualification=none`, by design). `V7` is not
+`V7` and `PINREV` are set only after every check passed; a STOP unsets both, so no later block can run an unchecked export.
+
+C8 r5: `BCLASS` and `OHC` say which backup class you expect. The block compares them with what the export really holds: another class, both files at once, or
+a policy whose bytes changed since row 0 is a STOP. Neither value makes a class valid; the wrapper and the checker judge the committed file.
+
+The pin sha256 printed is `none` when the export has no pin (then G0 STOPs with `qualification=none`, by design). `V7` is not
 redefined anywhere: a later block that needs the wrapper uses `"$V7/afldb-verify-call.sh"`, and one that needs the checker uses
 `"$CK/$R9/accept/afldb-gate-accept.sh"`.
 
@@ -261,10 +275,19 @@ grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$
 ```bash
 # BLOCK ws-gate-g0 [WS] (contacts production; r12 header checks): release G0 (and R6 A-4r7), then the confirm call after the one-minute spacing of section 0
 G0DATE=<the gate date, YYYY-MM-DD>
-bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; cat "$AC/g0.txt"; sleep 61
+LCOPY=<for owner-held-copy the full path of THIS date's dump, a file named afldb_prod-YYYYMMDD-02HHMM.dump, on this workstation's own disk; for every other class the word none>
+G0OK=yes; case "$BCLASS" in owner-held-copy) [ -n "$LCOPY" ] && [ "$LCOPY" != none ] || { G0OK=no; echo "STOP ws-gate-g0: the class owner-held-copy needs LCOPY"; }
+  [ -t 0 ] && [ -z "${CLAUDECODE:-}${CI:-}" ] || { G0OK=no; echo "STOP ws-gate-g0: under this class the owner makes this call personally, in the owner's own window (condition 5); this is not an interactive window of the owner's"; };;
+  qualified-endpoint|none) [ "$LCOPY" = none ] || { G0OK=no; echo "STOP ws-gate-g0: LCOPY is for the class owner-held-copy only"; };; *) G0OK=no; echo "STOP ws-gate-g0: BCLASS is not set: run ws-v7";; esac
+[ -n "$V7" ] || { G0OK=no; echo "STOP ws-gate-g0: V7 is not set: run ws-v7"; }
+if [ "$G0OK" = yes ]; then KEEP=$(date -u +%Y%m%dT%H%M%SZ); for f in g0.txt g0.exit confirm.txt accept.txt accept.exit; do [ ! -e "$AC/$f" ] || mv -n -- "$AC/$f" "$AC/kept-$KEEP-$f"; done; ls "$AC"/{g0,confirm,accept}.{txt,exit} 2>/dev/null | grep -q . && { G0OK=no; echo "STOP ws-gate-g0: an earlier transcript could not be put aside"; }; fi
+if [ "$G0OK" = yes ]; then
+if [ "$BCLASS" = owner-held-copy ]; then bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" --local-copy "$LCOPY" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"
+else bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" g0 "$G0DATE" > "$AC/g0.txt" 2>&1; echo $? > "$AC/g0.exit"; fi; cat "$AC/g0.txt"; sleep 61
 bash "$V7/afldb-verify-call.sh" --known-hosts "$KH" version > "$AC/confirm.txt" 2>&1; cat "$AC/confirm.txt"
 grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/g0.txt" && echo "PASS ws-gate-g0 G0 call wrapper-packet=P_VERIFY" || echo "STOP ws-gate-g0 G0 call: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"
 grep -qE "^== afldb-verify-call [^ ]+ mode=[^ ]+ transport=[^ ]+ pinned-bundle=$P_BUNDLE wrapper-packet=$P_VERIFY key=" "$AC/confirm.txt" && echo "PASS ws-gate-g0 confirm call wrapper-packet=P_VERIFY" || echo "STOP ws-gate-g0 confirm call: the wrapper header does not carry wrapper-packet=$P_VERIFY (not the reviewed packet, or a wrapper older than r12): do not run ws-accept"
+fi
 ```
 
 ```bash
@@ -284,10 +307,11 @@ The confirm call comes at least a minute after the gate call (§0 'Connections';
 ```bash
 # BLOCK ws-accept [WS] (r11; r12 --wrapper-packet; reads the authoritative remote): the checker, from CK, immediately after the confirm call
 GATE=<release-g0 for the release gate, or ng-pre for R6>
-rm -f "$AC/accept.txt" "$AC/accept.exit"
+KEEP=$(date -u +%Y%m%dT%H%M%SZ); for f in accept.txt accept.exit; do [ ! -e "$AC/$f" ] || mv -- "$AC/$f" "$AC/kept-$KEEP-$f"; done
 case "$GATE" in release-g0) VD=g0; PR=--pin-rev;; ng-pre) VD=a2; PR=;; *) VD=;; esac
+OHA=(); if [ "$BCLASS" = owner-held-copy ]; then if ! [ -t 0 ] || [ -n "${CLAUDECODE:-}${CI:-}" ]; then VD=; echo "STOP ws-accept: under this class the owner makes this call personally, in the owner's own window (condition 5)"; elif [ "$GATE" = release-g0 ]; then OHA=(--owner-held-copy "$OHC"); else VD=; echo "STOP ws-accept: the class owner-held-copy serves release G0 and row N only, never R6"; fi; fi
 [ -n "$VD" ] && (cd "$CK/$R9/accept" && chk "$(sha256sum < SHA256SUMS | cut -c1-64)" "$P_ACCEPT" "checker pin" && sha256sum -c --strict SHA256SUMS) &&
-bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/$VD.txt" --verdict-exit "$(cat "$AC/$VD.exit")" --confirm "$AC/confirm.txt" --wrapper-packet "$P_VERIFY" ${PR:+"$PR" "$PINREV"} > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt" 2>/dev/null || echo "STOP ws-accept: GATE is neither release-g0 nor ng-pre, or the checker pin failed"
+bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/afldb-r9-4.4.txt" --reverify "$AC/afldb-r9-4.5.txt" --version "$AC/afldb-r9-4.6.txt" --verdict "$AC/$VD.txt" --verdict-exit "$(cat "$AC/$VD.exit")" --confirm "$AC/confirm.txt" --wrapper-packet "$P_VERIFY" ${PR:+"$PR" "$PINREV"} "${OHA[@]}" > "$AC/accept.txt" 2>&1; echo $? > "$AC/accept.exit"; cat "$AC/accept.txt" 2>/dev/null || echo "STOP ws-accept: GATE is neither release-g0 nor ng-pre, or the checker pin failed"
 ```
 
 `GATE=ng-pre` judges the A-2 verdict (`$AC/a2.txt`) and passes no `--pin-rev`. Only a final line
@@ -295,7 +319,10 @@ bash "$CK/$R9/accept/afldb-gate-accept.sh" --gate "$GATE" --owner-checks "$AC/af
 `checker-rev=` and `authority-record=` with the same commit** (`git ls-remote https://github.com/stuv1983/afldb.git
 refs/tags/afldb-gate-reviewed^{}` shows it), is GO. A GO line without those two fields came from a checker older than r11, which
 cannot see a revocation: it is **not** an acceptance. r12: the GO line also carries `wrapper-packet=`, which must equal `P_VERIFY`; a GO
-line without it came from a checker older than r12, which does not bind the wrapper packet: it is **not** an acceptance either. Write down
+line without it came from a checker older than r12, which does not bind the wrapper packet: it is **not** an acceptance either. C8 r5: under the
+class owner-held-copy the GO line must also END with `endpoint=owner-held-copy independent-storage=yes independent-administration=no
+owner-held-copy=<OHC>`. **GO is what the machine checked. Your acceptance is a separate act:** read the line, keep the transcript, and write your
+decision to go on in the sitting record yourself. Write down
 its `access-epoch=`, `boot=`, `checker-rev=` and (release) `pin-rev=` values: the next block needs the first two, and the release or
 R6 record keeps all four.
 
@@ -441,13 +468,13 @@ Superseded r12 values, never to be used: revision `fb42486215d074dbe7d4a2774caf5
 
 | Value | What it pins | Expected `[WS]` command (`ws-stage` runs each one) |
 |---|---|---|
-| `c911a53e9856e2650a1bffa6126a8ccf94e62c7a` (`REV`) | the revision whose bytes are installed (qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
+| `d9849d293157d6db039a06fd9512b5c4d59041df` (`REV`) | the revision whose bytes are installed (C8 r5 of 30 Dec, as published with C8 r8; the installed bundle is byte-identical at `c911a53e`; before it qualify-before-sitting, 4 Dec: date-independent G0 core; was the dated packet `3ba4f3ea`, before it r14 `b83a7130`) | `git rev-parse --verify "$REV^{commit}"` |
 | `e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d` (`P_BACKUP`) | `$R7/backup/SHA256SUMS` | `git show "$REV:$R7/backup/SHA256SUMS" \| sha256sum` |
-| `f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (4 Dec: the release `g0` accepts 2026-12-02 and 2026-12-03, `candidate-g0` any real date in 2026–2030; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
+| `77e5aa12e242f22b8dd6a02856656e0ba473f0c5fe13f61dcdaa9de440d39d3e` (`P_VERIFY`) | `$R7/verify/SHA256SUMS` (30 Dec, C8 r5: `--local-copy` and `outcome=`; 4 Dec: the release `g0` accepts 2026-12-02 and 2026-12-03, `candidate-g0` any real date in 2026–2030; r11: the wrapper gained `--known-hosts`; r12: it verifies its own packet and prints `wrapper-packet=`) | `git show "$REV:$R7/verify/SHA256SUMS" \| sha256sum` |
 | `a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6` (`P_BUNDLE`) | `$R7/verify/bundle/SHA256SUMS` = the wrapper's `BUNDLE_SHA` (4 Dec: the G0 core accepts any real date that is today in Melbourne) (verify README §1) | `git show "$REV:$R7/verify/bundle/SHA256SUMS" \| sha256sum` |
 | `70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f` (`P_OWNERCHECKS`) | `$R8/owner-checks/SHA256SUMS` | `git show "$REV:$R8/owner-checks/SHA256SUMS" \| sha256sum` |
 | `d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80` (`P_PHASE4`) | `$R10/phase4/SHA256SUMS` (r11 content: the access lock, `hold` and `hold-status`; r12: the use lease and `use`) | `git show "$REV:$R10/phase4/SHA256SUMS" \| sha256sum` |
-| `9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (r11 content: the authority check; r12: part (j), the wrapper packet; r13: (j) reads the packet only from the validated header) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
+| `2eba6ac692cf807ff2289ed654c05d51e72694fcc87d3e408a883d700d928b82` (`P_ACCEPT`) | `$R9/accept/SHA256SUMS` (30 Dec, C8 r5: `--owner-held-copy`; r11 content: the authority check; r12: part (j), the wrapper packet; r13: (j) reads the packet only from the validated header) | `git show "$REV:$R9/accept/SHA256SUMS" \| sha256sum` |
 
 Paths used below: `R7`, `R8`, `R9`, `R10`, `R11` and `R12` exactly as §A `ws-vars` sets them on [WS] and `adm-vars` sets them in
 [ADM-ROOT].

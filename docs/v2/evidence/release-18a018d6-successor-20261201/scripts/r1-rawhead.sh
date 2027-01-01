@@ -186,6 +186,10 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # and a new review. Never an argument or an environment variable.
 SITTING_DATE='PENDING'      # the approved sitting date, Australia/Melbourne, YYYY-MM-DD; PENDING until Stu approves a sitting date and window (owner input)
 
+rh_serving() { # LABEL (C8 r8, for the evidence of row 15c): which release and which start of the service the samples were taken from; read-only
+  local l i; l=$(readlink /home/arm/afldb-releases/current 2> /dev/null) || l=releases/unreadable; i=$(systemctl show afldb -p InvocationID --value 2> /dev/null) || i=unreadable
+  echo "$1 release=${l#releases/} invocation=${i:-unreadable}"
+}
 main() {
 set -euo pipefail; export LC_ALL=C
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
@@ -198,7 +202,9 @@ if [ "$MODE" = baseline ]; then r1_sitting_date "$SITTING_DATE" || exit 1
 else [[ $SITTING_DATE =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "STOP sitting date $SITTING_DATE: check mode needs the dated baseline file"; exit 1; }; fi
 echo "== R1 rawhead $MODE $(date -u +%FT%TZ) unaccepted=$UNACC"
 P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}; [[ $P =~ ^[0-9]+$ ]]
+rh_serving "RAWHEAD SERVING-BEFORE"
 rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-3439bb3f-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
+rh_serving "RAWHEAD SERVING-AFTER"
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
 main "$@" < /dev/null

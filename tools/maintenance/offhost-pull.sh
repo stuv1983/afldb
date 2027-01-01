@@ -14,6 +14,14 @@
 # sidecar and read with pg_restore --list; a dump that fails either is moved to <dest-dir>/quarantine, never kept
 # as a good copy, and the run exits 1. A dump whose sidecar has not arrived yet is left for the next run.
 #
+# C8 r11 (review R10-01): a marker (.verified-<dump>) never outlives its dump. Retention first renames it to .removing-<dump> and syncs; only then does it
+# delete the dump. A run that was cut there is finished by the next one, before anything is transferred. A marker found without its dump is set aside
+# (quarantine/), reported, and never trusted for a later dump of that name. Names that begin with a dot are not taken from the source: it could otherwise
+# send a marker of its own.
+#
+# C8 r12 (review R11-01): new dumps are counted from the last pull that ended in order, in .retention-batch, and the hold is written before the first marker
+# above the limit. So neither a failed run nor a cut one can hide an excessive batch from the next retention.
+#
 # r10: a "RECEIVED <dump> sha256=<h> bytes=<b> size=<s>" line is printed only for a dump THIS run transferred in full and then
 # verified (see "Receipt" below); a copy that was already present is never reported as received. The same record goes to fd 3
 # when the caller opened it; callers parse fd 3 only (stdout also carries source-side text).
@@ -31,13 +39,17 @@ if [[ -z "$SRC" || -z "$DEST" ]] || ! [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]]
   echo "usage: offhost-pull.sh <source> <dest-dir> [--keep N]" >&2; exit 2
 fi
 [[ "$DEST" == /* ]] || { echo "offhost-pull: <dest-dir> must be an absolute path" >&2; exit 2; }
+while [[ "$DEST" == ?*/ ]]; do DEST=${DEST%/}; done   # the volume's lock and record lie beside the directory: <dest>.lock, never <dest>/.lock
 [[ -d "$DEST" ]] || { echo "offhost-pull: $DEST is not an existing directory (a missing mount must fail, not be created)" >&2; exit 1; }
 SRC="${SRC%/}/"
 log() { printf '%s offhost-pull: %s\n' "$(date -u +%FT%TZ)" "$*"; }
 log "pull $SRC -> $DEST keep=$KEEP"
+# Two locks. The one beside the directory stays the same file while the volume is mounted or unmounted (pull-volume.sh holds it through a whole
+# transition); the one of the directory itself also keeps out a version of this script that does not know the first.
+exec 9< "$DEST.lock" || { log "ALERT: $DEST.lock is missing: no volume was made for this directory (bounded-pull.md); nothing was transferred"; exit 1; }
+flock -n 9 || { log "ALERT: destination lock unavailable"; exit 1; }
 exec 8<"$DEST" || exit 1
 flock -n 8 || { log "ALERT: destination lock unavailable"; exit 1; }
-chmod 700 "$DEST" || exit 1
 
 # Receipt (R6 r10, Astra case 1): what THIS run received, as opposed to what the directory already held. rsync itemises every
 # file it transfers (--out-format, one line per transfer: flags, file size, bytes rsync moved for it, name); --ignore-existing
@@ -54,7 +66,9 @@ chmod 700 "$DEST" || exit 1
 # can reach stdout/stderr but never fd 3. The stdout line stays for the log; callers must parse fd 3, never stdout.
 # Limits (AFLDB-ISSUE-352). The source decides what it offers; this machine decides what it takes. All of them are failures (exit 1).
 # The hard one is a filesystem of its own for <dest-dir> (bounded-pull.md): the kernel then refuses the write that would exceed it, whatever this
-# script or another program does, and nothing outside it can fill up. This script refuses to start without it:
+# script or another program does, and nothing outside it can fill up. This script refuses to start without it. Size alone does not show that: an
+# ordinary directory on some small disk would pass. So <dest-dir> must itself be a mount point, and its filesystem the one that pull-volume.sh recorded
+# beside the directory (<dest-dir>.volume); and no rollback may be unfinished (<dest-dir>.transition):
 #   AFLDB_OFFHOST_FS_MIB       the largest total size of the filesystem that holds <dest-dir>. Without the mount <dest-dir> is an ordinary directory
 #                              on a far larger disk, so a missing mount is refused too and no copy goes to the wrong place.
 # The others stop earlier and say why:
@@ -76,10 +90,20 @@ bounded_fs() { # true when <dest-dir> lies on a filesystem of at most FS_MIB in 
   read -r bsize blocks < <(stat -f -c '%S %b' -- "$DEST" 2> /dev/null) || return 1
   [[ "$bsize" =~ ^[1-9][0-9]*$ && "$blocks" =~ ^[1-9][0-9]*$ ]] && (( bsize * blocks <= FS_MIB * 1048576 ))
 }
+own_volume() { # true when <dest-dir> is the mount point of the recorded filesystem; otherwise says why
+  local want
+  if [[ -e "$DEST.transition" || -L "$DEST.transition" ]]; then log "ALERT: a rollback of the volume is not finished ($DEST.transition); nothing was transferred, no copy was changed"; return 1; fi
+  if ! mountpoint -q -- "$DEST"; then log "ALERT: $DEST is not a mount point (is it mounted?); nothing was transferred, no copy was changed"; return 1; fi
+  want=$([[ -f "$DEST.volume" && ! -L "$DEST.volume" ]] && sed -n 's/^fsid=//p' -- "$DEST.volume" 2> /dev/null)
+  if ! [[ "$want" =~ ^[0-9a-f]+$ ]] || [[ "$(stat -f -c %i -- "$DEST" 2> /dev/null)" != "$want" ]]; then
+    log "ALERT: the filesystem mounted on $DEST is not the one recorded in $DEST.volume; nothing was transferred, no copy was changed"; return 1; fi
+}
+own_volume || exit 1
 if ! bounded_fs; then
   log "ALERT: $DEST is not on a filesystem of its own of at most AFLDB_OFFHOST_FS_MIB=$FS_MIB MiB (is it mounted?); nothing was transferred, no copy was changed"
   exit 1
 fi
+chmod 700 "$DEST" || exit 1
 over_limit() { # KiB that must still fit; true when they do not, or when it cannot be told
   local used free files
   used=$(du -sk -- "$DEST" 2> /dev/null | cut -f1) || return 0; free=$(df -Pk -- "$DEST" 2> /dev/null | awk 'NR == 2 { print $4 }') || return 0
@@ -95,12 +119,66 @@ if [[ -e "$stage" || -L "$stage" ]]; then
   find "$stage" -maxdepth 1 -type f -delete || exit 1
   rmdir "$stage" || exit 1
 fi
+# C8 r11 (review R10-01): what earlier runs left is put in order before any marker is trusted and before a dump of the same name can arrive.
+bad=0 checked=0 pending=0
+HOLD="$DEST/.retention-hold" BATCHF="$DEST/.retention-batch" MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}" new_hold=0
+finish_removal() { # DUMP: its marker is gone already, durably. The note of the removal goes last. Only a plain dump name, never a path
+  [[ "$1" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || return 1
+  rm -f -- "$DEST/$1" "$DEST/$1.sha256" && sync -- "$DEST" && rm -f -- "$DEST/.removing-$1"
+}
+for m in "$DEST"/.removing-*; do
+  [[ -e "$m" || -L "$m" ]] || continue
+  b="${m##*/.removing-}"
+  if [[ -e "$DEST/.verified-$b" ]]; then   # this script never leaves both: the copy was verified again since (an earlier version of the script, or a rollback of the volume)
+    rm -f -- "$m" || exit 1; log "an earlier removal of $b was not finished, and the copy has a marker again: kept"
+  elif [[ -e "$HOLD" ]]; then log "an earlier removal of $b is not finished; the retention hold is in force, nothing is deleted"
+  else finish_removal "$b" || { log "ALERT: the earlier removal of $b could not be finished"; exit 1; }; log "retention: finished the interrupted removal of $b"; fi
+done
+for m in "$DEST"/.verified-*; do
+  [[ -e "$m" || -L "$m" ]] || continue
+  b="${m##*/.verified-}"
+  if [[ -f "$DEST/$b" && ! -L "$DEST/$b" ]]; then continue; fi
+  bad=$((bad + 1)); s=$(date -u +%Y%m%dT%H%M%SZ)
+  mkdir -p "$DEST/quarantine" && mv -T -- "$m" "$DEST/quarantine/orphan-$s-verified-$b" && sync -- "$DEST" || { log "ALERT: the marker of the missing $b could not be set aside; nothing was transferred"; exit 1; }
+  if [[ -e "$DEST/$b.sha256" ]]; then mv -T -- "$DEST/$b.sha256" "$DEST/quarantine/orphan-$s-$b.sha256" || exit 1; fi
+  log "ALERT: $b is gone but its verification marker was there (a removal by an earlier version that was cut off, or a loss): the marker is set aside in quarantine, a new copy will be verified"
+done
+# C8 r12 (review R11-01): the count of new dumps belongs to the batch, not to one run. A run that failed or was cut off leaves its names in .retention-batch, and the next one counts on.
+put_note() { # FILE: the input becomes the whole content of FILE, on the disk before this returns; a cut leaves the old content or the new one
+  cat > "$BATCHF.new" && sync -- "$BATCHF.new" && mv -T -- "$BATCHF.new" "$1" && sync -- "$DEST"
+}
+hold_names() { # DUMP...: adds the names that the hold does not list yet
+  local old x; local -a add=()
+  old=$(cat -- "$HOLD") || return 1
+  for x in "$@"; do grep -qxF -- "$x" <<< "$old" || add+=("$x"); done
+  (( ${#add[@]} == 0 )) || printf '%s\n' "$old" "${add[@]}" | put_note "$HOLD"
+}
+admit() { # DUMP: called BEFORE its marker is made, so that no marker above the limit ever exists without the hold. 1 = the note could not be written: no marker then
+  if [[ -e "$HOLD" ]]; then hold_names "$1"; return; fi
+  (( prior > 0 )) || return 0   # the first (seeding) pull may verify many: there is no earlier copy to protect
+  batch+=("$1"); printf '%s\n' "${batch[@]}" | put_note "$BATCHF" || return 1
+  (( ${#batch[@]} > MAX_NEW )) || return 0
+  printf '%s\n' "retention hold set $(date -u +%FT%TZ): more than $MAX_NEW new dumps were verified since the last pull that ended in order" \
+    'remove this file only after deciding what the batch below is; until then no copy is deleted' "${batch[@]}" | put_note "$HOLD" || return 1
+  new_hold=1; log "ALERT: more than $MAX_NEW new dumps: $HOLD is written, nothing will be deleted"; rm -f -- "$BATCHF"
+}
+batch=()
+rm -f -- "$BATCHF.new" || exit 1
+if [[ -e "$BATCHF" || -L "$BATCHF" ]]; then
+  names=$(cat -- "$BATCHF") || { log "ALERT: $BATCHF cannot be read: what earlier runs verified is not known; nothing was transferred"; exit 1; }
+  while read -r b; do [[ -z "$b" || ! -e "$DEST/.verified-$b" ]] || batch+=("$b"); done < <(sort -u <<< "$names")   # without a marker it was not verified, or is gone again
+  if [[ -e "$HOLD" ]]; then   # cut off between the hold and the removal of the note
+    { (( ${#batch[@]} == 0 )) || hold_names "${batch[@]}"; } && rm -f -- "$BATCHF" || { log "ALERT: $HOLD could not be completed; nothing was transferred"; exit 1; }
+    batch=()
+  else log "the last pull did not end in order: ${#batch[@]} dump(s) that earlier runs verified still count as new"; fi
+fi
+carried=${#batch[@]}
 if over_limit $((MAX_MIB * 1024 + 16384)); then
   log "ALERT: no room for one more dump of $MAX_MIB MiB within AFLDB_OFFHOST_TOTAL_MIB=$TOTAL_MIB, AFLDB_OFFHOST_MAX_FILES=$MAX_FILES and AFLDB_OFFHOST_RESERVE_MIB=$RESERVE_MIB; nothing was transferred"
   exit 1
 fi
 bounded() { # the command under the limits; 99 when they ended it. It runs in $( ), a process of its own: it ends with this script, and rsync with it.
-  ( trap '' XFSZ; ulimit -f $((MAX_MIB * 1024)); exec setpriv --pdeathsig TERM "$@" 8<&- ) &
+  ( trap '' XFSZ; ulimit -f $((MAX_MIB * 1024)); exec setpriv --pdeathsig TERM "$@" 8<&- 9<&- ) &
   local pid=$!
   trap 'kill "$pid" 2> /dev/null' EXIT
   trap 'exit 143' TERM INT HUP
@@ -118,7 +196,7 @@ declare -A PRE=()
 for f in "$DEST"/*.dump "$DEST"/.rsync-partial/*.dump; do [[ -e "$f" ]] && PRE[$(basename -- "$f")]=1; done
 mkdir -m 700 "$stage" || exit 1
 items=$(bounded timeout -k 15s "${SECONDS_LIMIT}s" rsync --temp-dir="$stage" -rt --bwlimit=8192 --no-links --no-devices --no-specials --whole-file --max-size="${MAX_MIB}m" --info=skip1 --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
-  --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
+  --exclude='/.*' --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
 # F-B1 (c23b): rsync -a gives DEST the source root's mode (production's published directory is 0750), undoing the chmod above.
 # QUALIFY-OFFHOST §3 requires 0700, so restore it here, before any exit, whether rsync succeeded or not.
 chmod 700 "$DEST" || exit 1
@@ -139,7 +217,6 @@ rmdir "$stage" || { log "ALERT: interrupted staging files remain"; exit 1; }
 [[ $rrc -eq 0 ]] || { log "rsync failed (exit $rrc); no receipt is issued for any file of this run"; exit 1; }
 
 mkdir -p "$DEST/quarantine"
-bad=0 checked=0 pending=0
 if (( too_large > 0 )); then
   bad=$((bad + 1)); log "ALERT: $too_large file(s) larger than AFLDB_OFFHOST_MAX_MIB=$MAX_MIB were NOT taken: find out why they grew"
 fi
@@ -177,7 +254,7 @@ quarantine() { # basename reason
 for dump in "$DEST"/*.dump; do
   [[ -e "$dump" ]] || continue
   b="$(basename "$dump")"
-  if [[ -e "$DEST/.verified-$b" ]]; then continue; fi
+  if [[ -e "$DEST/.verified-$b" || -e "$DEST/.removing-$b" ]]; then continue; fi   # .removing-: under a retention hold only
   if [[ ! -f "$DEST/$b.sha256" ]]; then pending=$((pending + 1)); log "pending (no sidecar yet): $b"; continue; fi
   # Names are chosen by the source (review A-03): only <db>-YYYYMMDD-HHMMSS.dump, and never stamped in the future by
   # this machine's clock (one hour of skew allowed). The stamp is the source's local time ($STAMP_TZ), see above.
@@ -194,6 +271,8 @@ for dump in "$DEST"/*.dump; do
   fi
   actual=$(sha256sum < "$dump" | cut -d' ' -f1)
   if [[ "$actual" == "$expected" ]] && pg_restore --list "$dump" > /dev/null 2>&1; then
+    sync -- "$dump" "$DEST/$b.sha256" "$DEST" || { log "ALERT: $b could not be written to the disk; no marker was made"; exit 1; }   # first the bytes, then the marker
+    admit "$b" || { log "ALERT: the note of the new dump $b could not be written ($BATCHF or $HOLD); no marker was made, nothing is deleted"; exit 1; }
     : > "$DEST/.verified-$b" || { log "ALERT: verification marker failed"; exit 1; }; checked=$((checked + 1)); log "verified $b"
     if [[ -n "${RECV[$b]:-}" ]]; then
       read -r rb rs <<< "${RECV[$b]}"; log "RECEIVED $b sha256=$actual bytes=$rb size=$rs"
@@ -210,29 +289,30 @@ done
 # valid-looking dumps from a compromised source cannot evict the genuine copies in one pull. Residual: a source that
 # adds one dump a day for KEEP days is indistinguishable from normal operation; the off-host alert covers that.
 #
-# The alert is DURABLE (AFLDB-ISSUE-352 closeout): the flood's markers are written before the count is known, so a
-# skip that lasted one run let the next, unchanged pull count zero new dumps and prune the very copies the alert had
-# protected. The alert therefore writes <dest-dir>/.retention-hold, and while that file exists every run deletes
-# nothing and exits 1. Only an operator ends it, after deciding what the batch listed in the file is (quarantine the
-# unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies normal retention.
-MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"
-HOLD="$DEST/.retention-hold"
+# The alert is DURABLE (AFLDB-ISSUE-352 closeout): a skip that lasted one run let the next, unchanged pull count zero
+# new dumps and prune the very copies the alert had protected. So there is <dest-dir>/.retention-hold, and while that
+# file exists every run deletes nothing and exits 1. Only an operator ends it, after deciding what the batch listed in
+# the file is (quarantine the unwanted dumps by hand, then `rm <dest-dir>/.retention-hold`); the next run then applies
+# normal retention. C8 r12 (review R11-01): the hold is written by `admit` above, before the first marker that exceeds
+# the limit, whatever becomes of the run afterwards; here it is only reported.
+if (( new_hold )); then
+  if (( carried )); then log "ALERT: $((carried + checked)) new dumps verified since the last pull that ended in order, $checked of them in this run (limit $MAX_NEW); retention hold set, nothing deleted"
+  else log "ALERT: $checked new dumps verified in one run (limit $MAX_NEW); retention hold set, nothing deleted"; fi
+fi
 if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
-if (( prior > 0 && checked > MAX_NEW )); then  # the first (seeding) pull may verify many
-  { printf 'retention hold set %s: %s new dumps verified in one run (limit %s)\n' "$(date -u +%FT%TZ)" "$checked" "$MAX_NEW"
-    printf 'remove this file only after deciding what the batch below is; until then no copy is deleted\n'
-    find "$DEST" -maxdepth 1 -name '.verified-*.dump' -newermt "@$now" -printf '%f\n' | sed 's/^\.verified-//' | sort
-  } >> "$HOLD" || log "ALERT: could not write $HOLD; a later run could prune"
-  log "ALERT: $checked new dumps verified in one run (limit $MAX_NEW); retention hold set, nothing deleted"
-  bad=$((bad + 1))
+if (( new_hold )); then bad=$((bad + 1))
 elif [[ -e "$HOLD" ]]; then
   log "ALERT: retention hold in force ($HOLD); nothing deleted until an operator reviews and removes it"
   bad=$((bad + 1))
+elif [[ -e "$BATCHF" ]] && ! { rm -f -- "$BATCHF" && sync -- "$DEST"; }; then   # this run ended in order and within the limit: the batch is closed, and only then is anything deleted
+  log "ALERT: $BATCHF could not be removed; nothing deleted"; bad=$((bad + 1))
 else
-  ls -1t "$DEST"/.verified-*.dump 2> /dev/null | tail -n +$((KEEP + 1)) | while read -r marker; do
+  while read -r marker; do
     b="$(basename "$marker")"; b="${b#.verified-}"
-    rm -f "$DEST/$b" "$DEST/$b.sha256" "$marker"; log "retention: removed $b"
-  done
+    # One rename takes the marker away and notes the removal; it is on the disk before the dump goes (review R10-01).
+    mv -T -- "$marker" "$DEST/.removing-$b" && sync -- "$DEST" && finish_removal "$b" || { log "ALERT: the removal of $b was not finished; the next run finishes it"; bad=$((bad + 1)); break; }
+    log "retention: removed $b"
+  done < <(ls -1t "$DEST"/.verified-*.dump 2> /dev/null | tail -n +$((KEEP + 1)))
 fi
 
 log "done: ${checked} newly verified, ${pending} pending, ${bad} failed; $(ls -1 "$DEST"/*.dump 2> /dev/null | wc -l) dump(s) held"

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
+# C8 r6 FORM (30 Dec 2026; answers to review part 1; engineering only: nothing is approved by it; UNDATED; PREPARED, NOT RUN): predecessor this file at SREV4 06fcb8f0. Changes: a timer with no next run is judged only when its unit is loaded and its state understood (A07); a due or running timer or a cron file that the RUNBOOK tables do not name is a DECISION, and the owner line asks for exit codes (A08).
 # r1-reboot-check.sh (C8 r4, 24 Dec 2026, cycle c24b stream 351, precondition B22; added in C8 r3; UNDATED; PREPARED, NOT RUN, NOT APPROVED):
+# C8 r5 FORM (30 Dec 2026; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f60ee471. Closes the gaps of RUNBOOK 4b: cron files with
+# jobs are listed; pg_ctlcluster, service, init and telinit forms are matched in cron and in timers; a timer's unit that runs now is listed under any name; /tmp and TMPDIR.
 # could production reboot, or be upgraded or restarted by its own maintenance, before this sitting ends? CAND-M 3439bb3f's frozen
 # `release.mjs host-gate` (row 8) sees only apt-daily-upgrade.timer, a running apt, a pending reboot and the needrestart hold; this row
 # adds logind's scheduled shutdown, unattended-upgrades' Automatic-Reboot, every reboot or upgrade timer and an overdue kernel.
@@ -19,7 +22,7 @@
 #   REBOOT RESULT STOP: n item(s)         exit 1  do not start (0r) or do not promote (7r)
 # A usage error exits 2. No RESULT line at all (a dropped connection) is a STOP. The horizon is <END> plus 30 minutes.
 # NOT visible to arm, printed as OWNER lines: root's and other users' crontabs, at jobs, and the hosting provider's own maintenance notices.
-# NOT covered: what a script does under a neutral name (a due timer is only listed, in "RECORD other timers due": the operator reads each one), arm's own
+# NOT covered: what a script does under a neutral name (it is only listed, in the three RECORD lines "other timers due", "timer units running now" and "cron files with jobs": the operator reads each one), arm's own
 # crontab and systemd user timers (arm has no unattended root), and the time of a cron line (a reboot, upgrade or restart line is a STOP whenever it runs).
 # Test seams: R1_LIB_ONLY=1 when sourced defines the functions and returns; RB_ROOT=<dir> prefixes every file path, and then the RESULT line
 # starts with FIXTURE, so a fixture run can never print the operator's PASS line.
@@ -52,6 +55,22 @@ rb_tools() { # the text tools and here-strings the checks filter with: a missing
   [ "$bad" = 0 ] || { rb_unknown "text tools: ${bad#0 } did not work here (missing, or /tmp full): nothing was judged"; return 1; }
 }
 
+rb_tmp() { # rows 11 (P5) and the rollback run CAND's release.mjs from a private directory under ${TMPDIR:-/tmp}; that program does nothing, with exit 0, when its path holds a symbolic link
+  local t p=${RB_ROOT:-}/tmp
+  rb_run readlink -f -- "$p"; t=$RB_O
+  if ! rb_clean || [ -z "$t" ]; then rb_unknown "temporary files: readlink -f $p: $(rb_why)"
+  elif [ "$t" != "$p" ]; then rb_stop "temporary files: $p is really $t (a link): it was a plain directory when this release was prepared; owner"
+  elif [ -n "${TMPDIR:-}" ]; then rb_stop "temporary files: TMPDIR is set to '$(printf '%s' "$TMPDIR" | tr -c '\40-\176' '?' | cut -c1-80)' in this login; it was not set when this release was prepared; owner"
+  elif [ ! -d "$p" ] || [ ! -w "$p" ] || [ ! -x "$p" ]; then rb_stop "temporary files: $p is not a directory arm can write"
+  else rb_pass "temporary files: $p is a plain, writable directory and TMPDIR is not set"; fi
+}
+
+RB_RESTART='pg_ctlcluster [^;]*(restart|stop)|(^|[^a-z_-])pg_ctl [^;]*(restart|stop)|invoke-rc\.d [^;]*(restart|stop)|(^|[^a-z_-])service [^;]*(restart|stop)|(^|[^a-z_-])(tel)?init [06]([^0-9]|$)|/etc/init\.d/[^ ;]+ (restart|stop)'   # restarts besides systemctl (C8 r5)
+# C8 r6 (review A08): the timers and cron files that RUNBOOK section 4b records as read, and as doing nothing that matters here. Whatever is not in these
+# lists and is due, running or has jobs needs the owner's written disposition (DECISION); it is never only a RECORD line. Not in the lists on purpose:
+# droplet-agent-update (it can install packages), the three timers recorded without a next run, and cron.daily/do-agent (never read).
+RB_TIMERS=' sysstat-collect sysstat-summary afldb-isr-prune fwupd-refresh apt-daily motd-news update-notifier-motd update-notifier-download dpkg-db-backup man-db systemd-tmpfiles-clean fstrim e2scrub_all logrotate afldb-backup afldb-backup-verify afldb-settle-afl-api apt-daily-upgrade '
+RB_CRON=' crontab cron.d/e2scrub_all cron.d/sysstat cron.daily/apport cron.daily/apt-compat cron.daily/dpkg cron.daily/logrotate cron.daily/man-db cron.daily/sysstat '
 RB_PENDING=unknown
 rb_required() { # the pending-reboot indicator; sets RB_PENDING
   local d=${RB_ROOT:-}/run k=${RB_ROOT:-}/etc/kernel/postinst.d f p since
@@ -137,9 +156,9 @@ rb_running() { # an upgrade running now
 }
 
 rb_timers() { # NOW HORIZON: every timer that reboots, upgrades or restarts, judged by its name and by what its unit runs
-  local now=$1 hz=$2 o line u a n x xok why cls st seen=0 bad=0 due=
+  local now=$1 hz=$2 o line u a n x xok why cls st seen=0 bad=0 due= now_=
   local name_re='reboot|upgrade|shutdown|poweroff|needrestart'
-  local exec_re='(^|[^a-z_-])(reboot|poweroff|halt|kexec)([^a-z_-]|$)|shutdown|unattended-upgrade|(dist|full)-upgrade|apt(-get)? [^;]*(upgrade|install)|apt\.systemd\.daily install|needrestart|systemctl [^;]*(restart|stop|kill)'
+  local exec_re='(^|[^a-z_-])(reboot|poweroff|halt|kexec)([^a-z_-]|$)|shutdown|unattended-upgrade|(dist|full)-upgrade|apt(-get)? [^;]*(upgrade|install)|apt\.systemd\.daily install|needrestart|systemctl [^;]*(restart|stop|kill)|'"$RB_RESTART"
   rb_run systemctl list-timers --all --no-pager -o json; o=$RB_O
   if ! rb_clean || [[ $o != '[{'*'}]' ]]; then rb_unknown "timers: systemctl list-timers $(rb_why), or not a list of timers"; return; fi
   while IFS= read -r line; do
@@ -164,8 +183,16 @@ rb_timers() { # NOW HORIZON: every timer that reboots, upgrades or restarts, jud
     if [[ $u$a =~ reboot ]] || grep -qiE '(^|[^a-z_-])(reboot|poweroff|halt|kexec)([^a-z_-]|$)|shutdown' <<< "$x"; then cls=reboot
     elif grep -qiE "$name_re" <<< "$u $a" || grep -qiE "$exec_re" <<< "$x"; then cls=upgrade; fi
     if [ -n "$cls" ] && [ "$xok" = 1 ] && [[ ! $st =~ ^(inactive|failed)$ ]]; then rb_stop "$a ($cls) is running now ($st)"; bad=1; continue; fi
-    if [ "$n" = 0 ]; then   # no next run and not running: it never fires
-      { [ "$xok" = 1 ] && { [ -n "$a" ] || [ "$st" = inactive ]; }; } || { rb_unknown "$u has no next run and the state of what it runs cannot be read ($why)"; bad=1; }
+    if [ -z "$cls" ] && [ "$xok" = 1 ] && [ -n "$a" ] && [[ ! $st =~ ^(inactive|failed)$ ]]; then   # C8 r5: whatever its name and its next run
+      now_="$now_ $a($st)"
+      [[ $RB_TIMERS == *" ${a%.service} "* ]] || rb_decision "$a is running now ($st) and is not a recorded production timer's unit: read what it does and write its disposition down, or wait until it has ended and repeat"
+    fi
+    if [ "$n" = 0 ]; then   # no next run: it never fires, if what it would run is there (C8 r6, review A07: a unit that is not found also answers 'inactive')
+      if [ -n "$a" ]; then
+        { [ "$xok" = 1 ] && grep -qx 'LoadState=loaded' <<< "$x" && [[ $st =~ ^(inactive|failed|active|activating|deactivating|reloading)$ ]]; } \
+          || { rb_unknown "$u has no next run and what it runs is not a loaded unit in a known state ($why, answer '$(grep -E '^(LoadState|ActiveState)=' <<< "$x" | tr '\n' ' ')')"; bad=1; }
+      elif [ "$xok" = 1 ] && [ "$st" = inactive ]; then rb_decision "$u has no next run, names no unit and is inactive: its own file is probably gone; explain it before going on"
+      else rb_unknown "$u has no next run and the state of what it runs cannot be read ($why)"; bad=1; fi
       continue
     fi
     if [ -z "$cls" ] && { [ "$xok" = 0 ] || [ -z "$a" ] || ! grep -q '^LoadState=loaded$' <<< "$x"; }; then
@@ -176,15 +203,18 @@ rb_timers() { # NOW HORIZON: every timer that reboots, upgrades or restarts, jud
     if [ -n "$cls" ] && [ "$n" -le "$hz" ]; then rb_stop "$u ($cls) is due $(rb_at "$n"), before the horizon $(rb_at "$hz")"; bad=1
     elif [ "$cls" = reboot ] && [ "$RB_PENDING" != no ]; then rb_stop "$u (reboot) is active, next $(rb_at "$n"), and a reboot is pending (or that is unknown)"; bad=1
     elif [ -n "$cls" ]; then rb_decision "$u ($cls) is not a stock production timer; next $(rb_at "$n"), after the horizon: explain it before going on"
-    elif [ "$n" -le "$hz" ]; then due="$due $u"; fi
+    elif [ "$n" -le "$hz" ]; then due="$due $u"
+      [[ $RB_TIMERS == *" ${u%.timer} "* ]] || [ "$u" = droplet-agent-update.timer ] || rb_decision "$u is due $(rb_at "$n"), before the horizon, and is not a recorded production timer: read what it runs and write its disposition down"
+    fi
   done <<< "$(sed -e 's/^\[//' -e 's/\]$//' -e 's/},{/}\n{/g' <<< "$o")"
   if [ "$seen" = 0 ]; then rb_unknown "apt-daily-upgrade.timer is not listed (it was active on 14 and 22 Nov 2026)"; bad=1; fi
   echo "RECORD other timers due before the horizon (read each: could what it runs reboot, upgrade or restart anything?):${due:- none}"
+  echo "RECORD timer units running now (read each, as above):${now_:- none}"
   [ "$bad" = 1 ] || rb_pass "no timer known to reboot, upgrade or restart is due before $(rb_at "$hz")"
 }
 
 rb_cron() { # the system cron files arm can read. Cron times are NOT evaluated, so a matching line is a STOP whenever it runs
-  local r=${RB_ROOT:-}/etc f d h bad=0 list
+  local r=${RB_ROOT:-}/etc f d h bad=0 list jobs=
   if [ ! -r "$r/crontab" ] || [ ! -d "$r/cron.d" ] || [ ! -x "$r" ]; then rb_unknown "system cron: $r/crontab or $r/cron.d is missing or not readable"; return; fi
   list=("$r/crontab"); [ ! -e "$r/anacrontab" ] && [ ! -L "$r/anacrontab" ] || list+=("$r/anacrontab")
   for d in cron.d cron.hourly cron.daily cron.weekly cron.monthly; do
@@ -196,9 +226,13 @@ rb_cron() { # the system cron files arm can read. Cron times are NOT evaluated, 
     if [ ! -f "$f" ] || [ ! -r "$f" ]; then rb_unknown "system cron: $f is not a readable file"; bad=1; continue; fi
     rb_run grep -avE '^[[:space:]]*#' "$f"
     if [[ ! $RB_RC =~ ^[01]$ ]] || [ -n "$RB_E" ]; then rb_unknown "system cron: $f: grep $(rb_why)"; bad=1; continue; fi
-    h=$(sed 's/^[[:space:]]*@reboot//' <<< "$RB_O" | grep -iE 'reboot|shutdown|poweroff|kexec|(^|[^a-z_-])halt([^a-z_-]|$)|upgrade|needrestart|(^|[^a-z_-])apt(-get)? |systemctl [^;]*(restart|stop)')
+    h=$(sed 's/^[[:space:]]*@reboot//' <<< "$RB_O" | grep -iE 'reboot|shutdown|poweroff|kexec|(^|[^a-z_-])halt([^a-z_-]|$)|upgrade|needrestart|(^|[^a-z_-])apt(-get)? |systemctl [^;]*(restart|stop)|'"$RB_RESTART")
+    if grep -qvE '^[[:space:]]*($|[A-Za-z_][A-Za-z0-9_]*[[:space:]]*=)' <<< "$RB_O"; then jobs="$jobs ${f#"$r"/}"
+      [ -n "$h" ] || [[ $RB_CRON == *" ${f#"$r"/} "* ]] || rb_decision "$(printf '%s' "${f#"$r"/}" | tr -c '\40-\176' '?') has cron jobs and is not a recorded production cron file: read it and write its disposition down"
+    fi
     if [ -n "$h" ]; then rb_stop "$f holds a reboot, upgrade or restart line (its time is not evaluated): $(tr '\n' '|' <<< "$h" | cut -c1-200)"; bad=1; fi
   done
+  echo "RECORD cron files with jobs (read each on the host: could what it runs reboot, upgrade or restart anything?):$(printf '%s' "${jobs:- none}" | tr -c '\40-\176' '?')"
   [ "$bad" = 1 ] || rb_pass "/etc/crontab, anacrontab, cron.d and cron.hourly to cron.monthly hold no reboot, upgrade or restart line"
 }
 
@@ -246,12 +280,12 @@ rb_main() {
   hz=$((e + 1800))
   echo "== R1 REBOOT CHECK $mode $(rb_at "$now"); window end $(rb_at "$e"); horizon $(rb_at "$hz"); read-only"
   rb_tools || { echo "${pre}REBOOT RESULT STOP: $RB_S item(s), and $RB_D for decision"; return 1; }
-  rb_required; rb_scheduled; rb_apt_config; rb_needrestart; rb_running; rb_timers "$now" "$hz"; rb_cron; rb_kernel; rb_token
+  rb_tmp; rb_required; rb_scheduled; rb_apt_config; rb_needrestart; rb_running; rb_timers "$now" "$hz"; rb_cron; rb_kernel; rb_token
   if [ "$mode" = promote ] && [ -n "$RB_TOKEN" ]; then
     if [ "$RB_TOKEN" = "$tok" ]; then rb_pass "no reboot, and no restart of afldb or PostgreSQL, since row 0r"
     else rb_stop "the host rebooted, or afldb or PostgreSQL restarted, since row 0r (now $RB_TOKEN)"; fi
   fi
-  echo "OWNER (arm cannot read these): in the admin session 'sudo crontab -l -u root; sudo ls /var/spool/cron/crontabs; sudo atq' (and 'sudo crontab -l -u <user>' for each user listed) must show nothing that reboots, upgrades or restarts before the horizon; and no provider maintenance notice may cover the window"
+  echo "OWNER (arm cannot read these): in the admin session run 'sudo ls /var/spool/cron/crontabs; echo rc=$?', 'sudo atq; echo rc=$?', 'sudo crontab -l -u root; echo rc=$?' (and the same for each user listed) and copy the answers with their rc: they must show nothing that reboots, upgrades or restarts before the horizon. An empty answer counts only with rc=0, or for crontab with rc=1 and 'no crontab for <user>'; anything else was not looked at: STOP; and no provider maintenance notice may cover the window"
   [ -z "$RB_TOKEN" ] || echo "REBOOT TOKEN $RB_TOKEN"
   if [ "$RB_S" != 0 ]; then echo "${pre}REBOOT RESULT STOP: $RB_S item(s), and $RB_D for decision"; return 1; fi
   if [ "$RB_D" != 0 ]; then echo "${pre}REBOOT RESULT DECISION: $RB_D item(s)"; return 3; fi

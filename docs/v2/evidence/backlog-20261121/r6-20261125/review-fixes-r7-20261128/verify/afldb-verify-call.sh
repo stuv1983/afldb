@@ -94,6 +94,26 @@ INFO_NAME=streamanator; INFO_ADDR=10.0.40.100
 DENY_RE='^(streamanator(\..*)?|10\.0\.40\.100)$'
 DENY_WHY="streamanator (10.0.40.100) cannot be qualified: its arm is in sudo, docker and lxd, so it is root-equivalent there (recorded 28 Nov 2026, R8 OWNER-PROCEDURE 8); re-qualifying it needs a reviewed wrapper change"
 QPIN_REL=../../review-fixes-r9-20261128/offhost/QUALIFIED-ENDPOINT
+# C8 r5 PROPOSAL (27 and 30 Dec 2026; never effective without the owner's signed decision and Astra's review): release G0 class "owner-held copy".
+# No endpoint is asked. This workstation hashes the dump on its OWN disk and compares it with production's authenticated G0a answer of
+# the same run. It has its own policy file and format. No statement, log or hash from streamanator is read. streamanator stays refused.
+OHC_REL=../../review-fixes-r9-20261128/offhost/OWNER-HELD-COPY; OHC_KIND=owner-held-copy; OHC_LAST=2027-06-30; OHC_RESTORE_DAYS=9; LCOPY= OHC_ON=   # OHC_ON: a policy file is present, so every verdict line carries the class label, also a refusal
+OHC_LABEL="endpoint=owner-held-copy independent-storage=yes independent-administration=no"
+PSBIN=${AFLDB_VERIFY_POWERSHELL:-C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe}
+# One line about the volume that really holds the file. A share, a mapped or subst letter, a mounted image, a USB disk, a link or junction
+# anywhere in the path, a cloud placeholder or an unencrypted volume does not give the one accepted line. An external enclosure that
+# Windows reports as a fixed NVMe, SATA or RAID disk (Thunderbolt, eSATA) is NOT told apart from an internal one.
+# shellcheck disable=SC2016
+OHC_PS='$ErrorActionPreference = "Stop"
+try {
+  $p = $env:AFLDB_OHC_PATH; if ($p -notmatch "^[A-Za-z]:\\[^:]+$") { "OHC-VOLUME path=not-local"; exit 1 }
+  $i = Get-Item -LiteralPath $p -Force; $a = [int64]$i.Attributes; $recall = "no"; if ($a -band 0x441000) { $recall = "yes" }
+  $reparse = "no"; $q = $i; while ($q) { if (([int64]$q.Attributes) -band 0x400) { $reparse = "yes" }; if ($q -is [IO.FileInfo]) { $q = $q.Directory } else { $q = $q.Parent } }
+  $r = [IO.Path]::GetPathRoot($i.FullName); $d = New-Object IO.DriveInfo $r
+  $k = @(Get-Partition -DriveLetter $r[0] -ErrorAction SilentlyContinue | Get-Disk); if ($k.Count -ne 1) { "OHC-VOLUME path=no-single-disk"; exit 1 }
+  $b = (New-Object -ComObject Shell.Application).NameSpace($r).Self.ExtendedProperty("System.Volume.BitLockerProtection")
+  "OHC-VOLUME path=local drive=$($d.DriveType) bus=$($k[0].BusType) bitlocker=$b reparse=$reparse recall=$recall"
+} catch { "OHC-VOLUME path=unreadable"; exit 1 }'
 AEDT=39600   # Australia/Melbourne's daylight-time UTC offset (s), the default before a date is known; g0/candidate-g0 replace it by mel_off <date> (4 Dec 2026)
 # mel_off <YYYY-MM-DD>: Australia/Melbourne's UTC offset (s) at 03:10 local on that date, by the Victorian rule (AEDT +11:00 from the
 # first Sunday of October, AEST +10:00 from the first Sunday of April; at 03:10 both change days are already on the new offset). Git
@@ -111,6 +131,7 @@ while :; do case ${1:-} in
   --rehearsal) CFG=${2:-}; TRANSPORT=rehearsal; shift 2 || usage;;
   --key) [ "$TRANSPORT" = rehearsal ] || usage; KEY=${2:-}; shift 2 || usage;;
   --qualification-fixture) QFIX=${2:-}; shift 2 || usage; [ -n "$QFIX" ] || usage;;
+  --local-copy) [ -z "$LCOPY" ] || usage; LCOPY=${2:-}; shift 2 || usage; [ -n "$LCOPY" ] || usage;;
   --known-hosts) [ -z "$KHF" ] || usage; KHF=${2:-}; shift 2 || usage; [ -n "$KHF" ] || usage;;
   *) break;; esac; done
 # r9 (independent review R9-F-3): AFLDB_VERIFY_SSH replaces the ssh client (a test hook). On production transport its verdicts are
@@ -119,6 +140,10 @@ while :; do case ${1:-} in
 if [ -n "${AFLDB_VERIFY_SSH:-}" ] && [ "$TRANSPORT" = production ]; then
   TRANSPORT=production-stub
   echo "STUB WARNING: AFLDB_VERIFY_SSH=$AFLDB_VERIFY_SSH replaces the ssh client; every verdict below is transport=production-stub and is NOT a production verdict (unset AFLDB_VERIFY_SSH for a real call)"
+fi
+if [ -n "${AFLDB_VERIFY_POWERSHELL:-}" ] && [ "$TRANSPORT" != rehearsal ]; then   # the same rule for the volume check's test hook
+  TRANSPORT=production-stub
+  echo "STUB WARNING: AFLDB_VERIFY_POWERSHELL replaces the Windows volume check; every verdict below is transport=production-stub and is NOT a production verdict"
 fi
 if [ -n "$QFIX" ] && [ "$TRANSPORT" != rehearsal ]; then
   echo "STOP --qualification-fixture is accepted with --rehearsal only: production transport never takes a fixture qualification (simulated independence is not owner evidence)"; exit 2; fi
@@ -213,7 +238,78 @@ qual_load() {
   if [ "$TRANSPORT" = rehearsal ]; then Q_KIND=FIXTURE; Q_OFF=${P[rehearsal-utc-offset]}; else Q_KIND=pinned; fi
   return 0
 }
-qf() { printf 'qualification=%s qual-sha256=%s' "$Q_KIND" "$Q_SHA"; }
+qf() { [ -z "$OHC_ON" ] || printf '%s ' "$OHC_LABEL"; printf 'qualification=%s qual-sha256=%s' "$Q_KIND" "$Q_SHA"; }
+ohc() { [ "$Q_KIND" = "$OHC_KIND" ] || [ "$Q_KIND" = "FIXTURE-$OHC_KIND" ]; }
+ohc_day() { [[ $1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && [ "$(date -u -d "$1" +%F 2> /dev/null)" = "$1" ]; }
+ohc_next() { date -u -d "$1 +1 day" +%F; }
+# ohc_load: after qual_load. No policy file: nothing changes. Else it must be complete and valid, and the only one, or every G0 and version STOPs.
+ohc_load() {
+  local f=$SELF_DIR/$OHC_REL want=afldb-owner-held-copy-v1 k v line rf e
+  local keys="format endpoint independent-storage independent-administration workstation-inbound record-file record-sha256 accepted-on policy-expires sitting prod-restore-on"
+  [ -e "$f" ] || [ -L "$f" ] || return "$Q_RC"
+  OHC_ON=1
+  if [ "$Q_KIND" != none ]; then Q_KIND=refused; Q_WHY="an owner-held-copy policy and a qualification are both present: exactly one may exist"; return 1; fi
+  P=(); Q_KIND=refused
+  [ -f "$f" ] && [ ! -L "$f" ] && [ -r "$f" ] || { Q_WHY="the owner-held-copy policy is not a readable regular file"; return 1; }
+  Q_SHA=$(sha256sum < "$f" | cut -c1-64)
+  [ "$(wc -c < "$f")" -le 4096 ] || { Q_WHY="the owner-held-copy policy is larger than 4096 bytes"; return 1; }
+  [ "$(tr -cd '\r' < "$f" | wc -c)" = 0 ] || { Q_WHY="the owner-held-copy policy has carriage returns (LF only)"; return 1; }
+  while IFS= read -r line || [ -n "$line" ]; do
+    [[ -z $line || $line == '#'* ]] && continue
+    [[ $line =~ ^([a-z0-9-]{1,40})=([!-~]{1,200})$ ]] || { Q_WHY="malformed line in the owner-held-copy policy"; return 1; }
+    k=${BASH_REMATCH[1]}; v=${BASH_REMATCH[2]}
+    [ -z "${P[$k]+x}" ] || { Q_WHY="key $k appears twice"; return 1; }
+    P[$k]=$v
+  done < "$f"
+  if [ "$TRANSPORT" = rehearsal ]; then want=afldb-owner-held-copy-fixture-v1; keys="$keys rehearsal-utc-offset"; fi
+  for k in "${!P[@]}"; do [[ " $keys " == *" $k "* ]] || { Q_WHY="unknown key $k in an owner-held-copy policy"; return 1; }; done
+  for k in $keys; do [ -n "${P[$k]:-}" ] || { Q_WHY="key $k is missing"; return 1; }; done
+  [ "${P[format]}" = "$want" ] || { Q_WHY="format=${P[format]}, need $want ($TRANSPORT transport)"; return 1; }
+  [ "endpoint=${P[endpoint]} independent-storage=${P[independent-storage]} independent-administration=${P[independent-administration]}" = "$OHC_LABEL" ] || { Q_WHY="the policy must say exactly: $OHC_LABEL"; return 1; }
+  [ "${P[workstation-inbound]}" = none ] || { Q_WHY="workstation-inbound= must be none: no share, login or backup job from streamanator reaches this workstation"; return 1; }
+  [ "$TRANSPORT" != rehearsal ] || [[ ${P[rehearsal-utc-offset]} =~ ^-?[0-9]{1,6}$ ]] || { Q_WHY="rehearsal-utc-offset= is not an integer"; return 1; }
+  for k in accepted-on policy-expires sitting prod-restore-on; do ohc_day "${P[$k]}" || { Q_WHY="$k= is not a date"; return 1; }; done
+  [[ ! ${P[policy-expires]} > $OHC_LAST ]] || { Q_WHY="policy-expires= is after $OHC_LAST, the end of this class"; return 1; }
+  [[ ! ${P[accepted-on]} > ${P[sitting]} ]] || { Q_WHY="accepted-on= is after sitting="; return 1; }
+  [[ ! $(ohc_next "${P[sitting]}") > ${P[policy-expires]} ]] || { Q_WHY="the policy expires on ${P[policy-expires]}, before the day after the sitting"; return 1; }
+  [[ ! ${P[prod-restore-on]} > ${P[sitting]} && ! ${P[prod-restore-on]} < $(date -u -d "${P[sitting]} -$OHC_RESTORE_DAYS days" +%F) ]] \
+    || { Q_WHY="prod-restore-on= must be within $OHC_RESTORE_DAYS days before the sitting"; return 1; }
+  [[ ${P[record-file]} =~ ^records/[A-Za-z0-9_][A-Za-z0-9._-]{0,99}$ && ${P[record-sha256]} =~ ^[0-9a-f]{64}$ ]] || { Q_WHY="record-file= or record-sha256= is malformed"; return 1; }
+  rf=$(dirname -- "$f")/${P[record-file]}
+  [ -f "$rf" ] && [ ! -L "$rf" ] && [ "$(sha256sum < "$rf" | cut -c1-64)" = "${P[record-sha256]}" ] || { Q_WHY="the signed decision ${P[record-file]} is missing or does not hash to record-sha256"; return 1; }
+  [ "${P[record-file]}" = "records/ohc-sitting-${P[sitting]}.txt" ] || { Q_WHY="record-file= must be the owner's statement for this sitting, records/ohc-sitting-${P[sitting]}.txt"; return 1; }
+  if [ "$TRANSPORT" = rehearsal ]; then Q_OFF=${P[rehearsal-utc-offset]}; e=$Q_OFF; else e=$(mel_off "$(ohc_next "$(ohc_next "${P[sitting]}")")") || { Q_WHY="cannot compute the end of the policy"; return 1; }; fi
+  e=$(( $(date -u -d "${P[sitting]} +2 days" +%s) - e ))
+  [ "$(date -u +%s)" -lt "$e" ] || { Q_WHY="the owner-held-copy policy for the sitting of ${P[sitting]} expired at $(iso "$e")"; return 1; }
+  Q_HOST=none; Q_RECSHA=${P[record-sha256]}; Q_KIND=$OHC_KIND; [ "$TRANSPORT" != rehearsal ] || Q_KIND=FIXTURE-$OHC_KIND
+}
+# ohc_copy: the file at --local-copy against DUMP and SHA of the authenticated G0a answer. Sets O_WHY, O_SHA, O_BYTES. The hash is computed
+# here and nowhere else; the content is looked at only after the hash matches.
+ohc_volume() { # windows-path: exactly the one accepted answer
+  local v; v=$(AFLDB_OHC_PATH="$1" "$PSBIN" -NoProfile -NonInteractive -Command "$OHC_PS" 2> /dev/null < /dev/null | tr -d '\r')
+  [[ $v =~ ^OHC-VOLUME\ path=local\ drive=Fixed\ bus=(NVMe|SATA|SAS|RAID|ATA)\ bitlocker=1\ reparse=no\ recall=no$ ]] \
+    || { case $v in ''|*path=unreadable*) O_OUT=execution-failure;; esac; O_WHY="the file is not on this workstation's own encrypted fixed disk: $(printf '%s' "${v:-no answer from Windows}" | tr -c '\40-\176' '?' | cut -c1-160)"; return 1; }
+}
+ohc_copy() {
+  local f w v s0 s1 mt t0
+  O_WHY=; O_SHA=none; O_BYTES=0; O_OUT=missing-evidence
+  [ -n "$LCOPY" ] || { O_WHY="no --local-copy <file> was given"; return 1; }
+  [[ $LCOPY != *[[:cntrl:]]* ]] || { O_WHY="the path has control characters"; return 1; }
+  f=$(upath "$LCOPY"); [ -e "$f" ] || [ -L "$f" ] || { O_WHY="--local-copy is not a readable regular file: there is no such file"; return 1; }
+  O_OUT=invalid-evidence
+  [ -f "$f" ] && [ ! -L "$f" ] && [ -r "$f" ] || { O_WHY="--local-copy is not a readable regular file"; return 1; }
+  [ "${f##*/}" = "$DUMP" ] || { O_WHY="the file is not named $DUMP, the dump G0a named for $D"; return 1; }
+  w=$f; ! command -v cygpath > /dev/null 2>&1 || w=$(cygpath -aw -- "$f")
+  ohc_volume "$w" || return 1
+  s0=$(stat -c '%d:%i:%s:%Y' -- "$f") && O_SHA=$(sha256sum < "$f" | cut -c1-64) && s1=$(stat -c '%d:%i:%s:%Y' -- "$f") || { O_OUT=execution-failure; O_WHY="the file cannot be read"; return 1; }
+  [ "$s0" = "$s1" ] || { O_WHY="the file changed while it was read"; return 1; }
+  ohc_volume "$w" || { O_WHY="asked again after the hash: $O_WHY"; return 1; }   # the folder was not exchanged for another place meanwhile
+  [[ $O_SHA =~ ^[0-9a-f]{64}$ ]] && [ "$O_SHA" = "$SHA" ] || { O_WHY="the file on this workstation hashes to $O_SHA, not to G0a's sha256"; return 1; }
+  [ "$(head -c 5 -- "$f" | tr -c '\40-\176' '?')" = PGDMP ] || { O_WHY="the file is not a PostgreSQL custom-format dump"; return 1; }
+  O_BYTES=$(cut -d: -f3 <<< "$s0"); mt=${s0##*:}; v=${DUMP#afldb_prod-????????-}; v=${v%.dump}
+  t0=$(( $(date -u -d "$D ${v:0:2}:${v:2:2}:${v:4:2} UTC" +%s) - Q_OFF )) || { O_WHY="cannot read the time in $DUMP"; return 1; }   # can only stop, never pass: file times can be set
+  (( mt >= t0 - 300 && mt <= $(date -u +%s) + 300 )) || { O_WHY="the file time $(iso "$mt") is before the dump was made ($(iso "$t0")) or in the future"; return 1; }
+}
 # r10 (Astra case 2): CANDIDATE evidence collection, the step BEFORE any pin exists. `candidate-g0 <date> --host H --address A
 # --hostkey SHA256:<fp> [--utc-offset S (rehearsal only)]` and `candidate-version --host H --address A --hostkey SHA256:<fp>`
 # run the same authenticated calls as g0 / version against an UNPINNED candidate endpoint, with the same endpoint refusals as a pin
@@ -334,10 +430,26 @@ call() {
 }
 # argfields <name=value>...: every listed RESULT field must equal the request.
 argfields() { local kv; for kv in "$@"; do [ "${V[f.${kv%%=*}]:-}" = "${kv#*=}" ] || { V_WHY="RESULT ${kv%%=*}=${V[f.${kv%%=*}]:-} differs from the request (${kv#*=})"; return 1; }; done; }
+# C8 r5 (30 Dec 2026): every OWNER VERDICT G0 line says in ONE word what kind of result it is, directly before the class label and the
+# qualification fields that end the line, so that row N (r1-next-morning.sh) never has to understand a reason text:
+#   pass               the gate passed
+#   fail               a verifier judged the backup or its copy and answered no
+#   stop               refused before anything was judged (policy, qualification, host key, date)
+#   not-judged         there is no qualified endpoint and no owner-held-copy policy: the off-host half was not judged
+#   missing-evidence   something the gate must look at is not there
+#   invalid-evidence   it is there and is wrong, altered, stale or not bound to this call
+#   execution-failure  a call or a tool did not answer
+#   unclassified       a STOP that names no kind (a defect of this script): never a pass
+OUT=
+out_call() { case $V_WHY in "0 RESULT lines"*|"no nonce") OUT=execution-failure;; *) OUT=invalid-evidence;; esac; }   # a call that did not authenticate
+out_exit() { # a verifier answered STOP: its exit code. 3 = its self-check of its own installation failed: never "repeat"
+  case ${V[exit]:-} in 1|10) OUT=fail;; 124|137|143) OUT=execution-failure;; *) OUT=stop;; esac
+  [ "${V[exit]:-}" != 3 ] || echo "WARNING exit=3: the verifier on ${V[host]:-that host} found its OWN installation changed. The backup was not judged. Possible incident: the owner reads this before anything is repeated"; }
+out_ev() { case $E_WHY in *missing\)) OUT=missing-evidence;; *) OUT=invalid-evidence;; esac; }                          # the scheduled-transfer evidence
 verdict() { # MODE PASS|STOP fields...   (r9: G0 verdicts, and A2 verdicts of a fixture run, end with the qualification fields)
   local m=$1 v=$2 q=; shift 2
-  case $m in G0) q=" $(qf)";; A2) [ -z "$QFIX" ] || q=" $(qf)";; esac
-  [ -z "$CAND" ] || q=" $(qf)"
+  case $m in G0) [ "$v" != PASS ] || OUT=pass; [ "$v" = PASS ] || [ "$OUT" != pass ] || OUT=; q=" outcome=${OUT:-unclassified} $(qf)";; A2) [ -z "$QFIX" ] || q=" $(qf)";; esac
+  [ -z "$CAND" ] || q=" $(qf)"   # candidate evidence is no gate result: no outcome=
   if [ -n "$CAND" ]; then   # r10: candidate collection never prints an OWNER VERDICT line and never exits 0
     echo "CANDIDATE EVIDENCE $m $([ "$v" = PASS ] && echo COMPLETE || echo INCOMPLETE) transport=$TRANSPORT ssh=${SSHBIN##*/} $*$q candidate-hostkey=$Q_HK (NOT a gate verdict: evidence for the owner's qualification record of an UNPINNED candidate; no runbook step and no acceptance check accepts this line)"
     [ "$v" = PASS ] && exit 3; exit 1
@@ -375,8 +487,9 @@ HMODE=$MODE
 case $MODE in
   candidate-g0) CAND=1; cand_load 1 "$@"; Q_RC=$?; set -- "$CDATE"; MODE=g0;;
   candidate-version) CAND=1; cand_load 0 "$@"; Q_RC=$?; set --; MODE=candidate-version;;
-  *) qual_load; Q_RC=$?;;
+  *) qual_load; Q_RC=$?; ohc_load; Q_RC=$?;;
 esac
+[ -z "$LCOPY" ] || { [ "$HMODE" = g0 ] && { ohc || [ "$Q_RC" != 0 ]; }; } || { echo "STOP --local-copy is for g0 under a committed owner-held-copy policy only"; exit 2; }
 echo "== afldb-verify-call $(date -u +%FT%TZ) mode=$HMODE transport=$TRANSPORT pinned-bundle=$BUNDLE_SHA wrapper-packet=$WPK key=$KEY $(qf)$KH_HDR"   # r12: wrapper-packet=
 [ -z "$CAND" ] || echo "CANDIDATE MODE: the endpoint below is NOT qualified; this call collects evidence for the owner's qualification record only and can never give a gate verdict (QUALIFY-OFFHOST.md section 3)"
 case $MODE in
@@ -394,18 +507,28 @@ case $MODE in
     [ $# = 1 ] && [[ $1 =~ ^(2026-12-02|2026-12-03)$ ]] || usage; D=$1
     fi
     if [ "$TRANSPORT" != rehearsal ]; then Q_OFF=$(mel_off "$D") && [[ $Q_OFF =~ ^(36000|39600)$ ]] || { echo "STOP cannot compute the Melbourne UTC offset of $D"; exit 2; }; fi
-    if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
+    if [ "$Q_RC" != 0 ]; then echo "-- qualification REFUSED ($Q_WHY)"; OUT=stop; verdict G0 STOP "date=$D step=qualification reason=\"qualification refused: $Q_WHY\""; fi
+    OUT=stop
+    ! ohc || [ -z "${CLAUDECODE:-}${CI:-}" ] || verdict G0 STOP "date=$D step=owner reason=\"under the class owner-held-copy the owner makes this call personally; this is an automated session (CLAUDECODE or CI is set)\""   # condition 5; a tripwire, no proof of who types
+    ! ohc || [ "$D" = "${P[sitting]}" ] || [ "$D" = "$(ohc_next "${P[sitting]}")" ] || verdict G0 STOP "date=$D step=qualification reason=\"the owner-held-copy policy covers the sitting ${P[sitting]} and the next day only, not $D\""
     case $Q_KIND in
+      *"$OHC_KIND") echo "-- class: owner-held copy ($OHC_LABEL) record-sha256=$Q_RECSHA policy-sha256=$Q_SHA; no endpoint is asked";;
       none) echo "-- qualification: NONE (no qualified off-host endpoint; G0 cannot PASS)";;
       *) echo "-- qualification: $Q_KIND host=$Q_HOST address=$Q_ADDR hostkey=$Q_HK record-sha256=$Q_RECSHA pin-sha256=$Q_SHA";;
     esac
     echo "-- G0a: production, g0 $D"
-    if ! call "$PROD_T" G0 "$PROD_NAME" g0 "$D" || ! argfields "date=$D"; then verdict G0 STOP "date=$D step=G0a nonce=${V[nonce]:-} reason=\"$V_WHY\""; fi
+    if ! call "$PROD_T" G0 "$PROD_NAME" g0 "$D" || ! argfields "date=$D"; then out_call; verdict G0 STOP "date=$D step=G0a nonce=${V[nonce]:-} reason=\"$V_WHY\""; fi
     A_N=${V[nonce]}; A_AT=${V[at]}; A_BOOT=${V[boot]}; A_AE=${V[f.access-epoch]:-none}
-    [ "${V[verdict]}" = PASS ] || verdict G0 STOP "date=$D step=G0a nonce=$A_N at=$A_AT exit=${V[exit]} reason=\"the production verifier answered STOP\""
-    DUMP=${V[f.dump]:-}; SHA=${V[f.sha256]:-}; INV=${V[f.invocation]:-}; DISP=${V[f.dispatch]:-}
+    out_exit; [ "${V[verdict]}" = PASS ] || verdict G0 STOP "date=$D step=G0a nonce=$A_N at=$A_AT exit=${V[exit]} reason=\"the production verifier answered STOP\""
+    OUT=invalid-evidence; DUMP=${V[f.dump]:-}; SHA=${V[f.sha256]:-}; INV=${V[f.invocation]:-}; DISP=${V[f.dispatch]:-}
     [[ $DUMP =~ ^afldb_prod-${D//-/}-02[0-9]{4}\.dump$ && $SHA =~ ^[0-9a-f]{64}$ && $INV =~ ^[0-9a-f]{32}$ && $DISP =~ ^(scheduled|catch-up)$ ]] \
       || verdict G0 STOP "date=$D step=G0a nonce=$A_N reason=\"the authenticated G0a PASS carries no valid dump/sha256/invocation/dispatch\""
+    if ohc; then
+      echo "-- G0 copy: this workstation hashes its own file and compares it with the authenticated G0a RESULT above (dump $DUMP, sha256 $SHA)"
+      ohc_copy || { OUT=$O_OUT; verdict G0 STOP "date=$D step=copy g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=none copy-sha256=$O_SHA reason=\"$O_WHY\""; }
+      echo "G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced $DUMP with sha256 $SHA on production, and that this workstation itself computed the same sha256 from a file on its own encrypted fixed disk ($O_BYTES bytes). NOT ESTABLISHED: a separate administrator (this workstation judges and holds the copy; whoever controls it can make this line say PASS), that the disk is inside the case, a 03:10 schedule, a qualified endpoint. On the owner's record, not checked here: the owner made this call personally and keeps the transcript; no route from streamanator into this workstation; production's last weekly restore on ${P[prod-restore-on]}. Keep the file until row N has passed, then delete it"
+      verdict G0 PASS "date=$D invocation=$INV dump=$DUMP sha256=$SHA dispatch=$DISP g0a-nonce=$A_N g0a-at=$A_AT g0a-boot=$A_BOOT g0a-access-epoch=$A_AE offhost=none copy-sha256=$O_SHA copy-bytes=$O_BYTES copy-checked-at=$(date -u +%FT%TZ)"
+    fi
     if [ "$Q_KIND" = none ]; then
       echo "-- G0b: NO QUALIFIED OFF-HOST ENDPOINT. The unqualified endpoint $INFO_NAME is asked for INFORMATION ONLY (possession at most; its arm is root-equivalent there): g0b $D $DUMP $SHA"
       SHOW_PFX='[unqualified endpoint, information only] '
@@ -413,15 +536,15 @@ case $MODE in
       else INFO=unauthenticated; IWHY=$V_WHY; fi
       SHOW_PFX=
       echo "INFORMATION (unqualified endpoint $INFO_NAME, never GO evidence): answered $INFO; $IWHY"
-      verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=none offhost-info=$INFO reason=\"no qualified off-host endpoint: an answer from $INFO_NAME, a PASS included, is information only (its arm is root-equivalent there, 28 Nov 2026); qualify an independent endpoint by QUALIFY-OFFHOST.md\""
+      OUT=not-judged; verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=none offhost-info=$INFO reason=\"no qualified off-host endpoint: an answer from $INFO_NAME, a PASS included, is information only (its arm is root-equivalent there, 28 Nov 2026); qualify an independent endpoint by QUALIFY-OFFHOST.md\""
     fi
-    qual_hostkey || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=$Q_HOST reason=\"$Q_WHY\""
+    OUT=stop; qual_hostkey || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N dump=$DUMP sha256=$SHA offhost=$Q_HOST reason=\"$Q_WHY\""
     echo "-- G0b: $([ -n "$CAND" ] && echo "UNPINNED CANDIDATE endpoint" || echo "qualified off-host endpoint") $Q_HOST at $Q_ADDR (qualification=$Q_KIND), g0b $D $DUMP $SHA (values from the authenticated G0a RESULT line only)"
-    if ! call "$Q_T" G0B "$Q_HOST" g0b "$D" "$DUMP" "$SHA" || ! argfields "date=$D" "dump=$DUMP" "sha256=$SHA"; then
+    if ! call "$Q_T" G0B "$Q_HOST" g0b "$D" "$DUMP" "$SHA" || ! argfields "date=$D" "dump=$DUMP" "sha256=$SHA"; then out_call
       verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N g0b-nonce=${V[nonce]:-} dump=$DUMP sha256=$SHA offhost=$Q_HOST reason=\"$V_WHY\""; fi
-    g0b_evidence
+    g0b_evidence; out_exit
     [ "${V[verdict]}" = PASS ] || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N g0b-nonce=${V[nonce]} exit=${V[exit]} dump=$DUMP sha256=$SHA offhost=$Q_HOST $(evf) reason=\"the off-host verifier answered STOP${E_WHY:+; $E_WHY}\""
-    [ -z "$E_WHY" ] || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N g0b-nonce=${V[nonce]} dump=$DUMP sha256=$SHA offhost=$Q_HOST $(evf) reason=\"$E_WHY\""
+    out_ev; [ -z "$E_WHY" ] || verdict G0 STOP "date=$D step=G0b g0a-nonce=$A_N g0b-nonce=${V[nonce]} dump=$DUMP sha256=$SHA offhost=$Q_HOST $(evf) reason=\"$E_WHY\""
     FX=; [ "$Q_KIND" != FIXTURE ] || FX="; qualification=FIXTURE: the endpoint's independence is SIMULATED by a rehearsal fixture, which is fixture evidence and never owner evidence"
     [ -z "$CAND" ] || echo "CANDIDATE SCOPE: the unpinned candidate $Q_HOST at $Q_ADDR (host key $Q_HK) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, an invocation of it that RECEIVED $DUMP (sha256 $SHA) at ${V[f.received-at]} and completed at ${V[f.complete-at]} with a per-dump RECEIPT, and a root re-hash at check time. This is evidence for the qualification record (Q7) and nothing else: independence (Q1-Q5) is not established by it, and no gate accepts it"
     [ -n "$CAND" ] || echo "G0 SCOPE: a PASS establishes that the sealed timer run (root seal, PID 1) produced $DUMP with sha256 $SHA on production, and that the qualified off-host endpoint $Q_HOST (pin sha256 $Q_SHA, record sha256 $Q_RECSHA) reports through its root-owned verifier a 03:10 root cron dispatch at ${V[f.dispatch-at]}, a transfer by that dispatch that received and verified these bytes at ${V[f.received-at]} and completed at ${V[f.complete-at]}, and a root re-hash at check time; the pull-log lines linking dispatch, receipt and completion are written by the off-host pull account; the endpoint's independence rests on the owner's qualification record$FX"
@@ -442,6 +565,7 @@ case $MODE in
     else echo "OWNER VERDICT VERSION STOP transport=$TRANSPORT host=$PROD_NAME role=prod reason=\"$V_WHY\" $(qf)"; VSTOP=1; fi
     if [ "$Q_RC" != 0 ]; then echo "OWNER VERDICT VERSION STOP transport=$TRANSPORT host=none role=offhost reason=\"qualification refused: $Q_WHY\" $(qf)"; VSTOP=1
     elif [ "$Q_KIND" = none ]; then echo "OWNER VERDICT VERSION STOP transport=$TRANSPORT host=none role=offhost reason=\"no qualified off-host endpoint\" $(qf)"; VSTOP=1
+    elif ohc; then echo "OWNER VERDICT VERSION PASS transport=$TRANSPORT host=none role=owner-held-copy $(qf)"   # the policy file is valid; there is no endpoint to ask
     elif ! qual_hostkey; then echo "OWNER VERDICT VERSION STOP transport=$TRANSPORT host=$Q_HOST role=offhost reason=\"$Q_WHY\" $(qf)"; VSTOP=1
     elif call "$Q_T" VERSION "$Q_HOST" version && argfields "role=offhost" && { [ "${V[verdict]}" = PASS ] || { V_WHY="the verifier answered VERSION STOP"; false; }; }; then
       echo "OWNER VERDICT VERSION PASS transport=$TRANSPORT host=$Q_HOST role=offhost nonce=${V[nonce]} $(qf)"

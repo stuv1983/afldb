@@ -497,11 +497,22 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     expect(status(ok.dir).status).toBe(0); // unset: unchanged
   });
 
+  // The pull refuses a directory that is not the recorded volume's mount point (bounded-pull.md). A unit test cannot mount, so the two
+  // tests of its other duties record the directory's own filesystem and answer for `mountpoint`; the refusal has its own test below.
+  const asVolume = (dest: string) => {
+    writeFileSync(`${dest}.lock`, '');
+    writeFileSync(`${dest}.volume`, `fsid=${spawnSync('stat', ['-f', '-c', '%i', dest], { encoding: 'utf8' }).stdout}`);
+    const mounted = `${dest}-bin`;
+    mkdirSync(mounted);
+    writeFileSync(join(mounted, 'mountpoint'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+    return mounted;
+  };
+
   it('offhost-pull: binds each sidecar to its dump, refuses future stamps, and a flood cannot evict genuine copies (review A-03)', () => {
     const src = join(root, 'pull-src');
     const dest = join(root, 'pull-dest');
     mkdirSync(src); mkdirSync(dest);
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
+    const env = { ...process.env, PATH: `${asVolume(dest)}:${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
     const put = (name: string, sidecarName = name) => {
       writeFileSync(join(src, name), `dump ${name}`);
       const sha = spawnSync('sha256sum', [name], { cwd: src, encoding: 'utf8' }).stdout.split(' ')[0];
@@ -617,6 +628,7 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     mkdirSync(src); mkdirSync(dest);
     writeFileSync(join(src, 'afldb_prod-20261201-022000.dump'), 'dump');
     writeFileSync(join(dest, 'kept'), 'x');
+    writeFileSync(`${dest}.lock`, '');
     const pull = (mib: string) => spawnSync('bash', ['tools/maintenance/offhost-pull.sh', src, dest], { encoding: 'utf8',
       env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: mib } });
     const small = pull('1');
@@ -632,7 +644,7 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     const src = join(root, 'fb1-src');
     const dest = join(root, 'fb1-dest');
     mkdirSync(src); mkdirSync(dest);
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
+    const env = { ...process.env, PATH: `${asVolume(dest)}:${bin}:${process.env.PATH}`, AFLDB_OFFHOST_FS_MIB: '99999999' }; // an ordinary directory here; the bound has its own tests
     const put = (name: string) => {
       writeFileSync(join(src, name), `dump ${name}`);
       const sha = spawnSync('sha256sum', [name], { cwd: src, encoding: 'utf8' }).stdout.split(' ')[0];
