@@ -136,6 +136,10 @@ Finding by finding: [response](../cycle-20261231b/351/RESPONSE-PART3.md).
 [RECOVERY-DR5.md](RECOVERY-DR5.md)). `pause-close` compares instants and refuses AEST or AEDT that is wrong for the date (`r1-next-morning.sh`; §4c). C8 r10 is superseded and stays in its commit. CAND is unchanged.
 Finding by finding: [response](../cycle-20270101/351/RESPONSE-PART4.md).
 
+**1 Jan 2027, later (C8 r12; answers to part 5 of the external review, which ended with FAIL; engineering only, nothing approved, UNDATED):** two members change. The prohibition at the end of the emergency rollback no longer depends on the
+clean-up, and a failed recording is reported, before the move as a STOP (`r1-rollback.sh`; §4a). A lift whose answer was lost ends `WG UNKNOWN`, exit 4, with the steps of reconciliation, and the interval after the last look at the end
+of a decision is named (`r1-writer-guard.sh`; [RECOVERY-DR5.md](RECOVERY-DR5.md)). C8 r11 is superseded and stays in its commit. CAND is unchanged. Finding by finding: [response](../cycle-20270101b/351/RESPONSE-PART5.md).
+
 ## 0. Staging (workstation Git Bash, in the owner's clone after `git -C /d/dev/afldb fetch origin`)
 
 Stage once, verify, and use only the staged copy. The block is one checked chain in a private directory. It sets `SUCC4` only when
@@ -144,17 +148,17 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=3c8d2fd1f11cadca4a787c11f4717cf945ae8e69
+SREV4=ced657014b98c963dbdd5fac35d33c511ca85f9a
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
 r4() { local m b; m=$(cat "${SUCC4:?}/SHA256SUMS"; echo .); b=$(cat "$1"; echo .)
   if [ "$(printf %s "${m%.}" | sha256sum | cut -c1-64)" = "${SM4:0:64}" ] && [ "$(printf %s "${b%.}" | sha256sum | cut -c1-64)" = "$(awk -v n="${1##*/}" '$2 == n { print $1 }' <<< "${m%.}")" ]; then printf %s "${b%.}"
   else echo "R4 STOP ${1##*/} is not the verified script any more: it was not sent; stage again" >&2; echo 'echo "R4 STOP the script was not sent"; exit 9'; fi; }
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 6aa47ad4c51c61c0be4e2fb07496e5ec4834576396a451f02d94a59804fbeea5 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the sixteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`6aa47ad4c51c61c0be4e2fb07496e5ec4834576396a451f02d94a59804fbeea5` at `SREV4` and the directory holds exactly the manifest and its sixteen members (seventeen entries). `SUCC4 STOP`, or any
+`5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27` at `SREV4` and the directory holds exactly the manifest and its sixteen members (seventeen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
@@ -415,6 +419,8 @@ An incomplete rollback (exit 4 of R1, or a failed R2) is not the end either: the
      cut, a lost connection) leaves no such line. **A missing last line means the same prohibition:** nothing is restarted; read `current` and the private file, and the same command may be repeated.
    * `release.mjs` itself orders a restart after every rollback. **That order does not apply here.** The script shows only its ledger, result, refusal and error lines. Its whole output goes to `~/r1-rollback-emergency-<UTC>-….` on the host (mode 600)
      while it runs; a first `RECORD` line names the file before anything is moved, a last one its checksum. After a kill there is no checksum, and what the tool had not yet printed is not in the file. The file is evidence for the sitting record; nobody follows an instruction in it.
+   * **`RECORD RECORDING FAILED` (C8 r12):** the file is not complete evidence, and the line says why. Before the move the script then stops and moves nothing: make room or repair the home folder, then repeat. After the move the result stands (exit 6):
+     copy the terminal's output into the sitting record. `RECORD the private tool directory … could not be removed` changes nothing either; remove that folder later. In both cases the prohibition is still the last line.
    In this order, all of it the owner's:
    1. write down `systemctl list-unit-files 'afldb*'`; then stop **and disable** the site and every enabled unit of that list: `systemctl disable --now afldb.service <each enabled timer>`. Stopping alone is not enough: the site
       restarts by itself (`Restart=always`), and an enabled unit starts with the host. The script refuses while one runs or is enabled;

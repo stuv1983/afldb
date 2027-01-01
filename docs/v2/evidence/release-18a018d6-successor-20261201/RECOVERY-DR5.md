@@ -1,6 +1,6 @@
 # When the writer guard lasts longer than the sitting (D-R5, review finding A11)
 
-ISSUE-351, C8 r9, 31 December 2026. What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
+ISSUE-351, C8 r12, 1 January 2027 (first version: C8 r9). What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
 
 ## The rule in short
 
@@ -117,7 +117,7 @@ Whether production has a unit, a cron line or a private script that does was **n
 
 ## Emergency lift (NOT APPROVED; a separate, written owner decision for each use)
 
-**What ends a lift (C8 r11, review R10-03).** Not the script and not the time in the decision. The time after `until=` means: no new lift, and none that begins is completed; both are checked, the last time directly before the commit.
+**What ends a lift (C8 r11, review R10-03).** Not the script and not the time in the decision. The time after `until=` means: no new lift, and none that the database still sees as running at its last look is completed. That last look is the last statement before `COMMIT`. **Between it and the completion of the commit there is an interval that nothing closes** (C8 r12, review R11-02).
 **A lift that was made leaves the role open until the owner runs `G set 119`.** If nobody does, the writers stay open past the decision; `G state` then says `OVERDUE`, to whoever runs it. No timer, service or alarm does or says it.
 So the guarantee is a person: before the lift the owner names who sets the guard again, at what time, and who checks it. This design was chosen because an automatic end would need a new root timer on production, which would itself
 need an approval, a way to fail safely and a rehearsal. **The owner has not accepted this risk. Until that acceptance is written, no lift may be used on production.**
@@ -140,7 +140,20 @@ ID='<ID>'; TOK='<TOKEN>'
 
 **What the script checks at that moment,** under the lock that also stops a promotion, a rollback and a clear: the role is suspended by this release and its attributes are unchanged; the token is this suspension's; cluster, database and
 ledger; no migration running; the serving release is a known one, **and the active service runs from it (C8 r10)**; the file is root's, not dated in the future, less than an hour old, and names exactly this release, token, ledger, serving release and id. The ledger, marker, login **and the end of the decision** are checked again inside the
-transaction, the end by the database server's clock. If the decision ends between the change and the commit, nothing is changed; if it ends directly after the commit, the same run suspends the role again. **If that run is killed exactly then, the role stays open** (`OVERDUE`), and the owner sets it. The file is used up before the change, so one decision lifts once.
+transaction, the end by the database server's clock. If the decision ends before the last look, which is the last statement before `COMMIT`, nothing is changed. **If it ends after that look, while the commit is still completing, the change is made all the same:** normally a matter of moments, longer if the server or its disk stalls there.
+The same run compares the time once more afterwards and suspends the role again. **If that run is killed or loses the host before it has done so, the role stays open** (`OVERDUE`), and the owner sets it. The file is used up before the change, so one decision lifts once.
+
+### An answer that was lost (C8 r12, review R11-02)
+
+`WG STOP` means that the script refused, or that the database itself said no: nothing was changed. **`WG UNKNOWN`, exit 4,** means that the change was sent and no answer came. A role that still reads as suspended proves nothing then: the change can arrive later.
+Until it is settled the writers count as **possibly open**: no stage, job, edit, promotion or rollback starts. In this order, by the owner, in the root session:
+
+1. Wait half a minute, then `G state`.
+2. **`WG STATE EXCEPTION`:** the lift arrived and is in force until its `until=`. Wanted: the person named before sets the guard again by that time. Not wanted: `G set 119` at once, until `WG RESULT SET`.
+3. **`WG STATE SUSPENDED`:** wait half a minute and run `G state` again. Only two such answers in a row, half a minute apart, count as "it did not arrive".
+4. **No answer, or any other state:** not settled. Repair the connection or the database first, then begin again at 1. Nobody runs `ALTER ROLE` by hand.
+5. The decision file is used up in every case. Another lift needs a new written decision.
+6. Write into the sitting record: both answers of `G state` with their times, and from when to when the role may have been open. If it was open at any time: the reconciliation list (RUNBOOK §4d).
 
 **There is no lift for an outage.** If the site is down or its service does not run from the linked release, the script refuses: the decision could not name what serves. A lift in that state would be another form, with its own owner decision, its
 own rules and its own rehearsal. None is built, and none is proposed here.
