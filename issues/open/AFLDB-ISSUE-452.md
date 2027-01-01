@@ -34,4 +34,16 @@ The application before this change works unchanged on the new schema. Going back
 
 ## Validation
 
-@VALIDATION@
+All on 1 January 2027, with synthetic accounts only. DEV means a private folder and a PostgreSQL 16 of its own on that host; no shared database was touched.
+
+| Check | Result |
+|---|---|
+| Typecheck; lint gate | no error outside a package missing on the workstation; passed |
+| Unit tests of accounts, sign-in, invitations, promotion, grants, rebuild | passed |
+| Migration 121 and the grants, applied twice | passed |
+| Deletion (32), lifecycle (50), privileges (47), foreign-key indexes (3) on PostgreSQL | 132 of 132 |
+| Browser: 9 journeys, 4 widths, 5 themes, both layouts, light and dark | 9 of 9 |
+| Full integration set on seeded and full data | not finished yet when this was written |
+
+Independent review (Claude, 1 January): no critical or high finding, one medium and seven low; all corrected, with tests where a test can show it. Not done: a real
+screen reader, DEV itself, production.
