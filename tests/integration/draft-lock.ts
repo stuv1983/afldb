@@ -39,6 +39,9 @@ const DRAFT_RELOAD_LOCK = 780_001;
 const HONOURS_RELOAD_LOCK = 780_002;
 const BIRTH_DATE_ENRICH_LOCK = 780_003;
 
+// Every holder below turns max_lifetime off (AFLDB-ISSUE-453): postgres.js would otherwise replace the connection after a
+// random 30 to 60 minutes, and PostgreSQL releases a session's advisory locks with the session, without an error here.
+
 let draftHolder: postgres.Sql | null = null;
 let honoursHolder: postgres.Sql | null = null;
 let birthDateHolder: postgres.Sql | null = null;
@@ -49,6 +52,7 @@ export async function lockDraftTables(dsn: string): Promise<void> {
   if (draftHolder) throw new Error('the draft table lock is already held by this file');
   const client = postgres(dsn, {
     max: 1,
+    max_lifetime: null,
     onnotice: () => {},
   });
   await client`SELECT pg_advisory_lock(${DRAFT_RELOAD_LOCK})`;
@@ -73,6 +77,7 @@ export async function lockHonoursTables(dsn: string): Promise<void> {
   if (honoursHolder) throw new Error('the honours table lock is already held by this file');
   const client = postgres(dsn, {
     max: 1,
+    max_lifetime: null,
     onnotice: () => {},
   });
   await client`SELECT pg_advisory_lock(${HONOURS_RELOAD_LOCK})`;
@@ -97,6 +102,7 @@ export async function lockBirthDateEnrichment(dsn: string): Promise<void> {
   if (birthDateHolder) throw new Error('the birth-date enrichment lock is already held by this file');
   const client = postgres(dsn, {
     max: 1,
+    max_lifetime: null,
     onnotice: () => {},
   });
   await client`SELECT pg_advisory_lock(${BIRTH_DATE_ENRICH_LOCK})`;
