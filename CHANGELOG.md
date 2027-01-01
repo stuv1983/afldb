@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Long integration tests keep their database session (ISSUE-453) (2 January 2027; tests only)
+
+- The driver replaces a connection after a random 30 to 60 minutes. The Brownlow correction suite then lost a trigger it had made, and the table locks that test files hold could end early without an error. Those connections are now kept for the whole file.
+
 ### Decision papers and release checklist (30 December 2026; records only)
 
 - Six separate backup approvals, the DEV proxy approval (ISSUE-430), the ISSUE-332 and OD-12 decision papers, one release checklist with a timeline (ISSUE-351) and a renewed Astra file list: [record](docs/v2/evidence/cycle-20261230b/README.md). No approval is recorded and nothing was installed.
