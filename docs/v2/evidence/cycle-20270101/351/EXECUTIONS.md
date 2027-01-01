@@ -54,7 +54,12 @@ Compared on the DEV host before the volume runs and after the last one: the same
 
 ## Check in a fresh clone
 
-Not yet done.
+Done on 1 January 2027 on the workstation, in a new clone (`git clone --no-local --single-branch`) of the **local** branch at `b20cbf52dbf4f5ca925a93cdec61704cc4c58f55`. The branch was not on GitHub then, so this proves that the commits are complete, not that GitHub serves them; it is to be repeated from there after publication.
+
+- The script folder passes `sha256sum -c --strict`, 16 of 16, and the manifest is the pinned one. The packet is unchanged since its commit; of scripts, drivers and tools, only the volume test changed after `3c8d2fd1…`.
+- The SHA-256 of 15 of the 16 drivers and tools named above equals the file in the clone. The sixteenth is the volume test that ran on r10: that one is the file at `3c8d2fd1…`.
+- Printed commands, from the clone: 82 of 82. Staging block, from the clone: 13 of 13. The block runs as printed and so reads the workstation's usual repository for its archive.
+- The file list `ASTRA-FILES.tsv` was made after this file. `verify-astra-files.sh` checks each of its rows against the Git objects.
 
 ## Result lines
 
