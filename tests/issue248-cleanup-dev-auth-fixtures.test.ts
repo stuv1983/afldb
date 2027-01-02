@@ -819,7 +819,8 @@ describe('AFLDB-ISSUE-248 source contract', () => {
   });
 
   it('reads the foreign keys from the catalogue, not from a hand-kept list', () => {
-    expect(TOOL_SOURCE).toMatch(/c\.contype = 'f' AND c\.confrelid = 'public\.auth_users'::regclass/);
+    // Since migration 121 the attributions point at auth_actors (AFLDB-ISSUE-452): a census of auth_users alone would see only the sessions.
+    expect(TOOL_SOURCE).toMatch(/c\.contype = 'f' AND c\.conrelid <> 'public\.auth_users'::regclass\s+AND c\.confrelid IN \('public\.auth_users'::regclass, to_regclass\('public\.auth_actors'\)\)/);
   });
 
   it('is wired as npm run db:issue248:cleanup-dev-auth-fixtures', () => {

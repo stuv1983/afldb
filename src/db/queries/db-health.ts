@@ -140,6 +140,7 @@ export type TableRowCount = {
  * in "what is in the database" right alongside the statistical tables.
  */
 export const OPERATIONAL_TABLES = [
+  'auth_actors',
   'auth_users',
   'auth_sessions',
   'auth_audit_log',

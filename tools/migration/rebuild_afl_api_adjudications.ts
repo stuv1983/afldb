@@ -154,6 +154,9 @@ import {
   insertAttributionOnlyActor,
   manualRegistrationVerificationProblems,
   readLiveRegistrationState,
+  DELETED_ACTOR_EMAIL_PREFIX,
+  DELETED_ACTOR_EMAIL_SUFFIX,
+  DELETED_ACTOR_ROLE,
   registrationCaptureStructureProblems,
   registrationTuple,
   registrationsFromLive,
@@ -1362,11 +1365,12 @@ export async function readLedger(
            a.evidence_sha256 AS "evidenceSha256",
            a.surname_disagreement_acknowledged AS "surnameDisagreementAcknowledged",
            a.supersedes_id::text AS "supersedesId", a.admin_user_id AS "adminUserId",
-           u.email AS "adminEmail", u.role AS "adminRole", a.note,
+           coalesce(u.email, ${DELETED_ACTOR_EMAIL_PREFIX}::text || a.admin_user_id || ${DELETED_ACTOR_EMAIL_SUFFIX}::text) AS "adminEmail",
+           coalesce(u.role, ${DELETED_ACTOR_ROLE}::text) AS "adminRole", a.note,
            a.previous_player_identity AS "previousPlayerIdentity",
            to_char(a.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "createdAt"
       FROM afl_api_identity_adjudications a
-      JOIN auth_users u ON u.id = a.admin_user_id
+      LEFT JOIN auth_users u ON u.id = a.admin_user_id
      ORDER BY a.id
   `;
   const [{ total }] = await tx<{ total: number }[]>`

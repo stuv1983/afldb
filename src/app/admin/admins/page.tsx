@@ -40,10 +40,10 @@ export default async function AdminsPage() {
     canManage
       ? authSql<InviteRow[]>`
           SELECT i.id, i.email, i.role, i.can_manage_admins AS "canManageAdmins",
-                 inv.email AS "invitedByEmail", i.created_at AS "createdAt",
+                 coalesce(inv.email, 'Deleted account #' || i.invited_by) AS "invitedByEmail", i.created_at AS "createdAt",
                  i.expires_at AS "expiresAt", i.used_at AS "usedAt", i.revoked_at AS "revokedAt"
             FROM admin_invites i
-            JOIN auth_users inv ON inv.id = i.invited_by
+            LEFT JOIN auth_users inv ON inv.id = i.invited_by
            ORDER BY i.created_at DESC
            LIMIT 100
         `
@@ -62,9 +62,8 @@ export default async function AdminsPage() {
         <h1>Administrators</h1>
         <p className="subtitle">
           {admin.role === 'super_admin'
-            ? 'Promote, demote, deactivate or reactivate an account, invite new admins, '
-              + 'reset a forgotten password, or sign a live session out. Accounts are '
-              + 'never deleted.'
+            ? 'Promote, demote, deactivate, reactivate or permanently delete an account, '
+              + 'invite new admins, reset a forgotten password, or sign a live session out.'
             : canManage
               ? 'Invite new admins below, reset a forgotten password, or sign your own '
                 + 'session out.'

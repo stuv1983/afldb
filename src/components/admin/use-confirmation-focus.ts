@@ -6,9 +6,9 @@ import { useEffect, useRef } from 'react';
  * Opening moves focus to the panel's first text field, never to the destructive button. Closing gives it back to the
  * button, unless the administrator has already moved focus elsewhere.
  */
-export function useConfirmationFocus(open: boolean) {
+export function useConfirmationFocus<Panel extends HTMLElement = HTMLDivElement>(open: boolean) {
   const openerRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<Panel>(null);
   const wasOpen = useRef(false);
   useEffect(() => {
     if (open) {

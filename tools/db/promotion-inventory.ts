@@ -345,12 +345,23 @@ export type StagedMayBeEmpty = {
  */
 export const PROMOTION_CONTRACT: readonly TableTreatment[] = [
   // --- Auth identity and authorisation (migrations 023, 029, 030, 033, 040) -----------
+  // Migration 121 (AFLDB-ISSUE-452). Before auth_users, whose deferred foreign key and insert trigger both
+  // name it: with the actors present the trigger only confirms them, and a deleted actor stays deleted. A
+  // database without this table (before migration 121) is refused at the freeze: migrate production first.
+  {
+    schema: 'public', name: 'auth_actors', subsystem: 'auth', category: 'application',
+    productionOnly: true, treatment: 'reinstate', compare: 'equal', order: 5,
+    note: 'Permanent anonymous actor identities (id, created, deleted): what every administrative '
+      + 'attribution references. Production-only; losing a deleted actor would break the history of a '
+      + 'deleted account. Reinstated first, before auth_users.',
+  },
   {
     schema: 'public', name: 'auth_users', subsystem: 'auth', category: 'application',
     productionOnly: true, treatment: 'reinstate', compare: 'equal', order: 10,
+    restoreAfter: ['auth_actors'],
     note: 'Administrator identities, password hashes, TOTP secrets and roles. The '
       + 'authentication boundary: a rebuilt copy holds integration-test fixtures and '
-      + 'must never become production. Reinstated first — everything below references it.',
+      + 'must never become production. Reinstated before everything that is attributed to it.',
   },
   {
     schema: 'public', name: 'admin_invites', subsystem: 'auth', category: 'application',
@@ -3168,6 +3179,11 @@ BEGIN
     PERFORM setval(seq, mx + 1, false);
     RAISE NOTICE '% restarted at %', seq, mx + 1;
   END LOOP;
+  -- AFLDB-ISSUE-452: an account id is never reused, so the sequence also starts past every DELETED
+  -- account, which auth_actors remembers and auth_users does not.
+  SELECT greatest(coalesce((SELECT max(id) FROM public.auth_actors), 0),
+                  coalesce((SELECT max(id) FROM public.auth_users), 0)) INTO mx;
+  PERFORM setval(pg_get_serial_sequence('public.auth_users', 'id'), mx + 1, false);
 END $$;
 `;
 }

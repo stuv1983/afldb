@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Administrator accounts can be deleted permanently (ISSUE-452) (2 January 2027; draft pull request, migration 121, not merged, not on DEV or production)
+
+- On `/admin/admins` a super admin can delete another admin or super admin for good, also a deactivated one. It asks for the address, the password and a new authenticator code. Nobody can delete their own account or the last super admin who can sign in.
+- The account, its credentials and its sessions are removed. Everything it edited, reviewed or decided stays unchanged and shows "Deleted account #N".
+- Migration 121 adds `auth_actors`, a permanent number for every account without personal data, and points every attribution at it.
+- An invitation that is revoked while somebody is enrolling no longer creates the account.
+
 ### Long integration tests keep their database session (ISSUE-453) (2 January 2027; tests only)
 
 - The driver replaces a connection after a random 30 to 60 minutes. The Brownlow correction suite then lost a trigger it had made, and the table locks that test files hold could end early without an error. Those connections are now kept for the whole file.

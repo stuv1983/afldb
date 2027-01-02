@@ -11,6 +11,7 @@ import {
   formatAuditTimestamp,
   isAuditRowId,
 } from '@/lib/audit-view';
+import { deletedAccountLabel } from '@/lib/auth/admin-lifecycle';
 import { requireCapability } from '@/lib/auth/session';
 import { formatNumber } from '@/lib/format';
 
@@ -77,7 +78,7 @@ export default async function EntityHistoryPage(
               </span>
             </h2>
             <span className="muted">
-              by {edit.adminEmail ?? `admin #${edit.adminUserId}`}
+              by {edit.adminEmail ?? deletedAccountLabel(edit.adminUserId)}
             </span>
           </div>
           {edit.note && <p className="section-note">{edit.note}</p>}

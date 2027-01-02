@@ -305,11 +305,41 @@ which is how anyone notices a reset that was issued and never used.
 Audited as `admin.password_reset`, `admin.password_changed` and
 `admin.password_change_failed`.
 
+### Deleting an administrator permanently
+
+Since AFLDB-ISSUE-452 (migration 121) a super admin can delete any other account on `/admin/admins`, active or deactivated. It is not
+deactivation: it cannot be undone. Use **Deactivate** to stop access and keep the account.
+
+**How.** "Delete permanently…" on the account's card shows how many historical records name it. Type its address, your own password and a new
+authenticator code. A code already used, at sign-in or for another deletion, is refused: wait for the next one. Five wrong attempts in fifteen
+minutes (per worker process) stop further attempts.
+
+**Refused:** your own account; the last super admin who can sign in (deactivated or unenrolled ones do not count); a page that is out of date; an actor
+whose session, role or credentials changed meanwhile. A refusal changes nothing and is audited as `admin.delete_refused`.
+
+| | What | Why |
+|---|---|---|
+| **Removed** | The `auth_users` row: address, role, delegation, password hash, authenticator secret | This is the account |
+| **Removed** | Every `auth_sessions` row of it, with IP address and browser | Belongs to the account; the sessions stop at once |
+| **Revoked** | Open invitations to the address or sent by the account; half-finished enrolment passwords and secrets are wiped | They could bring the account back |
+| **Kept** | `auth_actors`: the account's number, when it was created, when it was deleted. Nothing else | Every record that names the account points at it |
+| **Kept, unchanged** | Every edit, override, ruling, submission, publication, invitation and audit row | Football data and its history never depend on who still has an account |
+| **Kept, unchanged** | Addresses that older audit rows and invitations recorded at the time | The audit log is append-only. This includes the deleted person's address |
+
+- History shows "Deleted account #N". The award and Coleman views of the Operations centre show "user #N", for every account, deleted or not. The audit row `admin.deleted` holds the number, the role, whether it was active, and counts. It does not hold the address.
+- The number is never used again, and the address can be invited again. That is a new account: new number, no history, only the role of the new invitation.
+- The beta door does not read the database. A deleted administrator's browser may still pass it for up to 12 hours, as after a deactivation; `/admin`
+  is closed at once. A beta access code or an address on the beta list is separate: remove it under Beta access.
+- Backups made before the deletion still contain the account. Restoring one brings it back: delete it again.
+- A rebuild of a test database names a deleted author `deleted-account-<N>@deleted.invalid`, disabled and without credentials.
+
 ### Moving an administrator to a new address
 
 An account's address cannot be edited, on purpose: portable records (manual registrations, identity decisions) name their author by address,
 and a rebuild re-creates a disabled account for an address it no longer finds. So a move is **a second account, then a deactivation**, with
 the screens above. The old account keeps its id, its edits and its audit history, and can be reactivated. Needs a super admin session.
+Once the new account works, the old one can also be deleted permanently (above); its records then name "Deleted account #N", and a rebuild
+no longer knows its address.
 
 1. **Check who you are.** On `/admin/admins`, confirm which account is yours and that another active super admin exists or will (the new account).
 2. **Invite the new address** with the same role (and delegation). Open the link yourself at once, in a private window: choose a new password

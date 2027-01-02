@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { authSql } from '@/db/authClient';
+import { revokeOpenInvite } from '@/db/queries/admin-invites';
 import { generateToken, sha256Hex } from '@/lib/auth/crypto';
 import { type AdminUser, audit, requireCapability } from '@/lib/auth/session';
 
@@ -103,11 +104,7 @@ export async function revokeInvite(
   const id = Number(formData.get('id'));
   if (!Number.isInteger(id)) return { error: 'Bad invite id.' };
 
-  const [row] = await authSql<{ email: string }[]>`
-    UPDATE admin_invites SET revoked_at = now()
-     WHERE id = ${id} AND used_at IS NULL AND revoked_at IS NULL
-    RETURNING email
-  `;
+  const row = await revokeOpenInvite(authSql, id);
   if (!row) return { error: 'Already used, already revoked, or not found.' };
 
   await audit('admin.invite_revoked', { inviteId: id, email: row.email },

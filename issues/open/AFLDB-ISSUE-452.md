@@ -29,21 +29,27 @@ request, for review only. No merge, no application of migration 121 to DEV or pr
 
 ## Deployment, when approved
 
-1. Backup. 2. Migration 121 (short exclusive locks on every table with an author; all existing rows are checked). 3. `db:privileges`. 4. The application.
-The application before this change works unchanged on the new schema. Going back: the old application at any time; the schema only while nothing has been deleted.
+1. Backup. 2. Stop the writers (timers, imports). 3. Migration 121: exclusive locks on every table with an author until it ends, and every existing row is checked. If a lock is not free within 10 s it ends with nothing changed; run it again.
+4. `db:privileges`. 5. The application, then the writers.
+
+**Going back.** The application before this change runs on the new schema. Once an account has been deleted it has gaps: its lists of invitations and submissions join `auth_users`, so entries of a deleted account are missing there and that submission
+page finds no row (the data is not touched), and it lacks the check that stops an enrolment whose invitation was closed meanwhile. Its rebuild capture refuses when a deleted account wrote an entry of the identity ledger. The schema itself can go back only while nothing has been deleted.
 
 ## Validation
 
-All on 1 January 2027, with synthetic accounts only. DEV means a private folder and a PostgreSQL 16 of its own on that host; no shared database was touched.
+1 and 2 January 2027, with synthetic accounts only. DEV means a private folder and a PostgreSQL 16 of its own on that host; no shared database was touched.
 
-| Check | Result |
-|---|---|
-| Typecheck; lint gate | no error outside a package missing on the workstation; passed |
-| Unit tests of accounts, sign-in, invitations, promotion, grants, rebuild | passed |
-| Migration 121 and the grants, applied twice | passed |
-| Deletion (32), lifecycle (50), privileges (47), foreign-key indexes (3) on PostgreSQL | 132 of 132 |
-| Browser: 9 journeys, 4 widths, 5 themes, both layouts, light and dark | 9 of 9 |
-| Full integration set on seeded and full data | not finished yet when this was written |
+| Check | Revision | Result |
+|---|---|---|
+| Full integration set, 11 profiles | `49a57a86f` | 8,376 passed, 0 failed, 13 skipped |
+| Tests without a database | `49a57a86f` | 15,633 passed, 0 failed, 24 skipped |
+| Browser suite on a production build, 320 to 1440 px | `7457adff1` | 10 of 10 |
+| Typecheck; lint gate | `7457adff1` | clean; passed |
+| PostgreSQL suites of accounts, sign-in, grants and keys, with four races | `f496c0d73` | 198 of 198 |
+| Lock limit of migration 121, with the real runner against a held lock | `f496c0d73` or later | ends after 10.4 s with nothing changed; the second run works |
+| Full integration set before the review corrections | `f416dbaf8` | 8,368 passed, 0 failed, 13 skipped |
 
-Independent review (Claude, 1 January): no critical or high finding, one medium and seven low; all corrected, with tests where a test can show it. Not done: a real
-screen reader, DEV itself, production.
+`49a57a86f` differs from `7457adff1` by changelog lines only. The 13 skipped tests are not about accounts: they need comparison files or a mode that this run does not have.
+
+Independent reviews: 1 January, one medium and seven low findings; 2 January, five low; then at `f416dbaf8` one medium and five low, at `2b89891ce` one low, at `49a57a86f` none. All corrected, or named in the pull
+request. Not done: a real screen reader, a browser other than Chromium, DEV itself, production.

@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 
 import { revokeSession, type AdminSessionState } from '@/app/admin/admins/actions';
+import { DeleteAccount } from '@/app/admin/admins/DeleteAccount';
 import { LifecycleControls } from '@/app/admin/admins/LifecycleControls';
 import type { LifecycleState } from '@/app/admin/admins/lifecycle-actions';
 import {
@@ -129,6 +130,7 @@ function roleLabel(admin: Admin): string {
 
 function AccountCard({
   admin, viewer, canManage, actor, viableOtherSuperAdmins, lifecycleResult, onLifecycleResult,
+  onDeleted,
 }: {
   admin: Admin;
   viewer: { id: number; role: LifecycleRole };
@@ -139,6 +141,7 @@ function AccountCard({
   /** This account's last lifecycle result, if it is the one that has one. */
   lifecycleResult: LifecycleState | null;
   onLifecycleResult: (state: LifecycleState) => void;
+  onDeleted: (message: string) => void;
 }) {
   const isSelf = admin.id === viewer.id;
   const active = isActive(admin);
@@ -230,6 +233,15 @@ function AccountCard({
           onResult={onLifecycleResult}
         />
       )}
+
+      {actor && !isSelf && (
+        <DeleteAccount
+          account={admin}
+          actor={actor}
+          viableOtherSuperAdmins={viableOtherSuperAdmins}
+          onDeleted={onDeleted}
+        />
+      )}
     </CollapsibleTable>
   );
 }
@@ -269,9 +281,15 @@ export function AdminSessionsClient({
     { accountId: number; state: LifecycleState } | null
   >(null);
 
+  // A deleted account has no card left to report on, so its confirmation is
+  // printed above the list, and takes the focus the vanished button held.
+  const [deletion, setDeletion] = useState<string | null>(null);
+  const deletionRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (deletion) deletionRef.current?.focus(); }, [deletion]);
+
   const card = (admin: Admin) => (
     <AccountCard
-      key={admin.email}
+      key={admin.id}
       admin={admin}
       viewer={viewer}
       canManage={canManage}
@@ -281,19 +299,23 @@ export function AdminSessionsClient({
         lifecycleResult?.accountId === admin.id ? lifecycleResult.state : null
       }
       onLifecycleResult={(state) => setLifecycleResult({ accountId: admin.id, state })}
+      onDeleted={setDeletion}
     />
   );
 
   return (
     <>
+      {deletion && (
+        <p className="notice" role="status" tabIndex={-1} ref={deletionRef}>{deletion}</p>
+      )}
       {active.map(card)}
 
       {deactivated.length > 0 && (
         <>
           <h2 style={{ marginTop: '2rem' }}>Deactivated accounts</h2>
           <p className="muted" style={{ fontSize: '0.8125rem', marginTop: 0 }}>
-            These accounts cannot sign in. They are kept, not deleted, so everything they
-            edited, reviewed or resolved still names them.
+            These accounts cannot sign in. They keep their email and credentials and can be
+            reactivated, until a super admin deletes them permanently.
           </p>
           {deactivated.map(card)}
         </>

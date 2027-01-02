@@ -525,6 +525,11 @@ describe('load_reference_data.py', () => {
         // populated-roots guard counts it rather than being blocked by it.
         'afl_api_identity_adjudications',
         'app_health_events',
+        // 121 (AFLDB-ISSUE-452). Permanent actor numbers, written only by the
+        // triggers on auth_users. It has no foreign key of its own, so no
+        // TRUNCATE ... CASCADE of the reference loader can reach it; foreign-key
+        // checks of afldb_import's writes run as the table owner.
+        'auth_actors',
         // 111 (AFLDB V2 Stage 4, curated awards). The proposal table and its
         // decision ledger name their award, player and club by natural identity
         // (slug / durable player identity string), so they carry NO foreign key

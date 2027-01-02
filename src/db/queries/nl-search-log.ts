@@ -381,7 +381,7 @@ export async function getNlSearchDetail(id: number): Promise<NlSearchDetail | nu
            r.notes                  AS "reviewNotes",
            r.fixed_in_version       AS "reviewFixedInVersion",
            r.reviewed_at            AS "reviewedAt",
-           u.email                  AS "reviewedByEmail"
+           coalesce(u.email, 'Deleted account #' || r.reviewed_by) AS "reviewedByEmail"
       FROM nl_search_log l
       LEFT JOIN nl_search_review r ON r.search_log_id = l.id
       LEFT JOIN auth_users u       ON u.id = r.reviewed_by

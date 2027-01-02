@@ -26,6 +26,7 @@ import {
   type AuditTab,
   type AuditView,
 } from '@/lib/audit-view';
+import { deletedAccountLabel } from '@/lib/auth/admin-lifecycle';
 import { requireCapability } from '@/lib/auth/session';
 import { formatNumber } from '@/lib/format';
 
@@ -197,7 +198,8 @@ function AuthEventRow({ event }: { event: AuthAuditEvent }) {
         {event.actorLabel ?? <span className="muted">—</span>}
         {event.actorUserId !== null && (
           <span className="audit-meta">
-            #{event.actorUserId}{showCurrentEmail ? ` · now ${event.actorEmail}` : ''}
+            #{event.actorUserId}{event.actorEmail === null ? ' · account deleted' : ''}
+            {showCurrentEmail ? ` · now ${event.actorEmail}` : ''}
           </span>
         )}
         {event.ip && <span className="audit-meta">{event.ip}</span>}
@@ -295,7 +297,7 @@ function DataEditRow({ edit }: { edit: DataEditRecord }) {
         )}
         {edit.note && <span className="audit-meta">Note: {edit.note}</span>}
       </td>
-      <td className="audit-wrap muted">{edit.adminEmail ?? `#${edit.adminUserId}`}</td>
+      <td className="audit-wrap muted">{edit.adminEmail ?? deletedAccountLabel(edit.adminUserId)}</td>
     </tr>
   );
 }

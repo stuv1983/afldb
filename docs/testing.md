@@ -761,6 +761,12 @@ confirmation or the player-link dialog opens and closes, and what is announced. 
 server, database or session. Server actions are stubs, so it says nothing about what an action does. To add a component, render
 it in `page.tsx`.
 
+### Permanent account deletion (`tests/admin-account-deletion`, AFLDB-ISSUE-452)
+
+`playwright.account-deletion.config.ts` deletes accounts, so it is not part of `npm run test:e2e`. It refuses to start unless it runs
+under `tools/v2/isolated-pg.ts run <afldb_v2_*_test> --` with `AFLDB_E2E_BASE_URL` naming a server on loopback that reads the same
+database, with the beta gate off. It makes its own accounts. `AFLDB_E2E_EVIDENCE_DIR` says where screenshots go.
+
 ## 12. Backup archive (`tests/archive`, AFLDB-ISSUE-352)
 
 `tests/archive-tool.test.ts` runs `tests/archive/harness.py` in the DB-free suite (Linux, not root; skipped on Windows). Each case says

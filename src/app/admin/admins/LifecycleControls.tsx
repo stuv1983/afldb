@@ -164,9 +164,9 @@ function DemoteAction({
 /**
  * Deactivation: typed email plus a short reason (§26.2.8).
  *
- * The account is kept, and so is everything it has ever done -- there is
- * no delete here and none anywhere else. What ends is the ability to sign
- * in, immediately and for every live session.
+ * The account is kept, and so is everything it has ever done; removing it
+ * for good is DeleteAccount.tsx. What ends is the ability to sign in,
+ * immediately and for every live session.
  *
  * Both fields are controlled, because React resets an uncontrolled form
  * once its action returns: a refusal ("type the email exactly") would

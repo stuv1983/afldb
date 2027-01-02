@@ -542,7 +542,10 @@ DO $$
 DECLARE
   spec CONSTANT text[][] := ARRAY[
     -- table,                  privileges                              migration
-    ['auth_users',             'SELECT, INSERT, UPDATE'],           -- 023
+    -- DELETE since migration 121 (AFLDB-ISSUE-452): an account may be
+    -- deleted; its history stays on auth_actors, which this role only reads.
+    ['auth_users',             'SELECT, INSERT, UPDATE, DELETE'],   -- 023, 121
+    ['auth_actors',            'SELECT'],                           -- 121
     ['auth_sessions',          'SELECT, INSERT, UPDATE'],           -- 023
     ['auth_audit_log',         'SELECT, INSERT'],                   -- 023
     ['beta_access_codes',      'SELECT, INSERT, UPDATE, DELETE'],   -- 023, 091
@@ -854,6 +857,42 @@ BEGIN
         (SELECT proowner FROM pg_proc WHERE oid = 'public.assert_viable_super_admin_actor(integer)'::regprocedure)
       );
   END;
+END
+$$;
+
+-- ---------------------------------------------------------------------
+-- AFLDB-ISSUE-452 -- the functions of migration 121
+-- ---------------------------------------------------------------------
+-- auth_actor_reference_counts(integer) is SECURITY DEFINER and read-only:
+-- afldb_auth alone may execute it. The three trigger functions are executed
+-- by their triggers and by nobody directly. `pg_restore --no-privileges`
+-- would leave all four executable by PUBLIC.
+DO $$
+DECLARE
+  f text;
+BEGIN
+  IF to_regprocedure('public.auth_actor_reference_counts(integer)') IS NULL THEN
+    RAISE NOTICE 'auth_actors functions: absent (pre-121); run npm run db:migrate, then this script';
+    RETURN;
+  END IF;
+  FOREACH f IN ARRAY ARRAY['auth_actor_reference_counts(integer)', 'register_auth_actor()',
+                           'retire_auth_actor()', 'guard_auth_actor()'] LOOP
+    BEGIN
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'afldb_owner') THEN
+        EXECUTE format('ALTER FUNCTION public.%s OWNER TO afldb_owner', f);
+      END IF;
+      EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC', f);
+    EXCEPTION WHEN insufficient_privilege THEN
+      RAISE NOTICE '%: NOT reconciled. Rerun as afldb_owner or postgres', f;
+    END;
+  END LOOP;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'afldb_auth') THEN
+    BEGIN
+      GRANT EXECUTE ON FUNCTION public.auth_actor_reference_counts(integer) TO afldb_auth;
+    EXCEPTION WHEN insufficient_privilege THEN
+      RAISE NOTICE 'auth_actor_reference_counts(): EXECUTE NOT granted. Rerun as afldb_owner or postgres';
+    END;
+  END IF;
 END
 $$;
 

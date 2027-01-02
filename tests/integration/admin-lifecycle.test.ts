@@ -3,8 +3,7 @@
  * §26.15). Everything here needs a database and can be proven nowhere else:
  * that the compare-and-set really matches, that the required audit row and
  * the mutation really share one transaction, that a deactivated account
- * really cannot authenticate, that the foreign keys really refuse to let it
- * be deleted, and that two concurrent super admins really cannot both
+ * really cannot authenticate, and that two concurrent super admins really cannot both
  * remove the last one.
  *
  * The unit half — which statements are issued, in which order, on which
@@ -443,7 +442,7 @@ describe('required audit and the mutation share one outcome', () => {
 });
 
 describe('a deactivated account keeps its history and loses its access', () => {
-  it('cannot sign in, holds no live session, and is still refused by the delete', async () => {
+  it('cannot sign in, holds no live session, and its history would survive a deletion', async () => {
     const actor = await createAccount({ role: 'super_admin' });
     const target = await createAccount({ role: 'admin' });
     await createSession(target.id);
@@ -470,17 +469,14 @@ describe('a deactivated account keeps its history and loses its access', () => {
     // 2. And no session survives to carry it past getAdminUser either.
     expect(await liveSessionCount(target.id)).toBe(0);
 
-    // 3. The attribution is intact, and the row cannot be deleted: this is
-    //    why the lifecycle is deactivation and there is no delete path.
+    // 3. The attribution is intact. Until migration 121 its foreign key made
+    //    the account undeletable; permanent deletion has its own suite,
+    //    admin-deletion.test.ts (AFLDB-ISSUE-452).
     const history = await observer<{ count: number }[]>`
       SELECT count(*)::int AS count FROM auth_audit_log
        WHERE actor_user_id = ${target.id} AND action = 'admin.login'
     `;
     expect(history[0].count).toBe(1);
-
-    await expect(observer.begin(async (tx) => {
-      await tx`DELETE FROM auth_users WHERE id = ${target.id}`;
-    })).rejects.toMatchObject({ code: '23503' });
   });
 });
 
@@ -551,12 +547,10 @@ describe('AFLDB-ISSUE-186: the retired contributor role cannot authenticate, but
   });
 
   it('test H: uploaded_by/reviewed_by FK attribution to a contributor row is untouched by retirement', async () => {
-    // This issue changes no schema and mutates no data_submissions row; the
-    // FK that makes that history durable is migration 023's, unmodified
-    // here. Proven the same way the deactivation case above proves it: the
-    // referencing row exists and the referenced account cannot be deleted
-    // out from under it -- retirement narrows WHO can sign in, never what
-    // a past submission is attributed to.
+    // Retirement narrows WHO can sign in, never what a past submission is
+    // attributed to. Since migration 121 (AFLDB-ISSUE-452) that holds even
+    // when the account is deleted: the row keeps naming the permanent actor,
+    // and the actor itself cannot be removed from under it.
     const target = await createAccount({ role: 'contributor' });
     const [submission] = await observer<{ id: number }[]>`
       INSERT INTO data_submissions (dataset, filename, content, content_sha256, uploaded_by, row_count)
@@ -564,17 +558,15 @@ describe('AFLDB-ISSUE-186: the retired contributor role cannot authenticate, but
       RETURNING id
     `;
     try {
-      await expect(observer.begin(async (tx) => {
-        await tx`DELETE FROM auth_users WHERE id = ${target.id}`;
-      })).rejects.toMatchObject({ code: '23503' });
+      await observer`DELETE FROM auth_users WHERE id = ${target.id}`;
+      await expect(observer`DELETE FROM auth_actors WHERE id = ${target.id}`)
+        .rejects.toMatchObject({ code: '23503' });
 
       const [row] = await observer<{ uploadedBy: number }[]>`
         SELECT uploaded_by AS "uploadedBy" FROM data_submissions WHERE id = ${submission.id}
       `;
       expect(row.uploadedBy).toBe(target.id);
     } finally {
-      // Must run before afterEach's DELETE FROM auth_users, or this
-      // fixture's own FK would refuse that cleanup for every later test.
       await observer`DELETE FROM data_submissions WHERE id = ${submission.id}`;
     }
   });

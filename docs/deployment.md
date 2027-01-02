@@ -813,7 +813,8 @@ rebuild with nothing destroyed. It refuses on any state the replay could not rep
   destroy and nothing would re-create, which is the AFLDB-ISSUE-245 loss itself;
 - a later source-keyed correction (`afltables:<path>`) of a registered player: player
   corrections are not carried, and the creation record alone would not reproduce that player;
-- an actor with no email, a role outside `auth_users_role_check`, or one actor captured in two
+- an actor with no email (a permanently deleted author is no such case: the capture gives it a stand-in address,
+  AFLDB-ISSUE-452), a role outside `auth_users_role_check`, or one actor captured in two
   roles across the registrations and the ledger;
 - the AFLDB-ISSUE-237 D5/D7/D13 and OD-6 importer refusals, and the ISSUE-235 ledger rules;
 - (AFLDB-ISSUE-238) a ledger that breaks the correction contract, checked straight after the

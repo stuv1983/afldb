@@ -32,6 +32,7 @@
     "tests/integration/admin-coaches.test.ts": {"minPassed":{"tier-p":18,"seeded":18}},
     "tests/integration/admin-draft.test.ts": {"minPassed":{"tier-p":56,"seeded":56}},
     "tests/integration/admin-fixtures.test.ts": {"minPassed":{"tier-p":50,"seeded":50}},
+    "tests/integration/admin-deletion.test.ts": { "minPassed": { "tier-p": 38, "seeded": 38 } },
     "tests/integration/admin-lifecycle.test.ts": {"minPassed":{"tier-p":50,"seeded":50}},
     "tests/integration/admin-season-lists.test.ts": {"minPassed":{"tier-p":43,"seeded":43}},
     "tests/integration/admin-special-records.test.ts": {"minPassed":{"tier-p":43,"seeded":43}},
