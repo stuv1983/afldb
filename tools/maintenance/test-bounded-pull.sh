@@ -61,7 +61,9 @@ ok "too little free space at the start: nothing is transferred, exit 1" "$([ $rc
 export AFLDB_OFFHOST_TOTAL_MIB=100
 fresh; (cd /tmp/src && seq -f '%05g.dump.sha256' 1 40000 | xargs touch); BW=0 AFLDB_OFFHOST_MAX_FILES=300 pull; files=$(find /dst/d | wc -l)
 ok "40,000 empty files: ended at the limit for their number, $files arrived for a limit of 300 (+ half a second), exit 1" "$([ $rc = 1 ] && [ $files -gt 300 ] && [ $files -lt 30000 ] && grep -q 'ended at the limit' /tmp/out && echo yes || echo no)"
-AFLDB_OFFHOST_MAX_FILES=300 pull; ok "too many files at the start: nothing is transferred, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && [ "$(find /dst/d | wc -l)" = $files ] && echo yes || echo no)"
+# The transfer above is cut off, and now and then that leaves a partial file in .pull-stage, which the next pull removes. It is always there here, and is not compared (C8 r13)
+there() { find /dst/d -path /dst/d/.pull-stage -prune -o -print | LC_ALL=C sort; }; there > /tmp/there; mkdir -p -m 700 /dst/d/.pull-stage; : > /dst/d/.pull-stage/02144.dump.sha256.AbCdEf
+AFLDB_OFFHOST_MAX_FILES=300 pull; ok "too many files at the start: nothing is transferred, what arrived before stays, a partial file of the cut transfer is removed, exit 1" "$([ $rc = 1 ] && grep -q 'nothing was transferred' /tmp/out && there | cmp -s - /tmp/there && [ ! -e /dst/d/.pull-stage ] && echo yes || echo no)"
 working() { ps -C rsync -o stat= | grep -vc '^Z'; }
 for sig in TERM KILL INT HUP; do for who in script watch group; do
   fresh; for i in $(seq 10 14); do dump "202611$i-022500" 15000000; done
