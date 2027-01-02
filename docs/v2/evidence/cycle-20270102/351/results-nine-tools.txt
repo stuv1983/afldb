@@ -1,0 +1,197 @@
+# nine write tools, result lines; details stay private
+== nt-tools 2027-01-02T05:30:26Z tools 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 guard 841d83a1a4928fcd fixture c5b315c109434266
+-- events-candidate (saveEdit, the write path of apply-gap029-match-events-production.ts)
+WGR PASS events-candidate: a label while the guard is set: refused by PostgreSQL
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... the guard is still set
+WGR PASS events-candidate: guard CLEARED
+WGR PASS events-candidate: THE GAP: with afldb_owner as the writer the candidate's write path SAVES
+WGR PASS   ... the database changed
+WGR PASS events-candidate: after the clear, as afldb_import: saved
+WGR PASS   ... the match carries the label, with one audit row
+-- events-corrected (saveEdit, the write path of apply-gap029-match-events-production.ts)
+WGR PASS events-corrected: a label while the guard is set: refused by PostgreSQL
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... the guard is still set
+WGR PASS events-corrected: guard CLEARED
+WGR PASS events-corrected: writer afldb_owner: refused
+WGR PASS   ... no row and no sequence changed
+WGR PASS events-corrected: writer afldb_app: refused
+WGR PASS   ... no row and no sequence changed
+WGR PASS events-corrected: writer superuser: refused
+WGR PASS   ... no row and no sequence changed
+WGR PASS events-corrected: after 'ALTER ROLE afldb_import CREATEROLE': refused
+WGR PASS   ... no row and no sequence changed
+WGR PASS events-corrected: after 'GRANT afldb_owner TO afldb_import': refused
+WGR PASS   ... no row and no sequence changed
+WGR PASS events-corrected: after the clear, as afldb_import: saved
+WGR PASS   ... the match carries the label, with one audit row
+-- labelplan-candidate (apply-gap029-match-events-production.ts, baseline and plan)
+WGR PASS labelplan-candidate: baseline (as afldb_backup) works while the guard is set
+WGR PASS labelplan-candidate: baseline of the restored copy
+WGR PASS labelplan-candidate: THE GAP: the candidate plans with afldb_owner configured as the writer and says nothing
+WGR PASS labelplan-candidate: plan as afldb_import: 64 to label
+WGR PASS   ... no row and no sequence changed
+WGR PASS labelplan-candidate: apply without an approval: refused, nothing written
+WGR PASS   ... no row and no sequence changed
+-- labelplan-corrected (apply-gap029-match-events-production.ts, baseline and plan)
+WGR PASS labelplan-corrected: baseline (as afldb_backup) works while the guard is set
+WGR PASS labelplan-corrected: baseline of the restored copy
+WGR PASS labelplan-corrected: plan with afldb_owner as the writer: refused
+WGR PASS   ... no plan file
+WGR PASS labelplan-corrected: plan with afldb_app as the writer: refused
+WGR PASS labelplan-corrected: plan with a superuser as the writer: refused
+WGR PASS labelplan-corrected: plan while the guard is set: refused, with the reason
+WGR PASS   ... no plan file
+WGR PASS labelplan-corrected: plan as afldb_import: 64 to label
+WGR PASS   ... no row and no sequence changed
+WGR PASS labelplan-corrected: apply without an approval: refused, nothing written
+WGR PASS   ... no row and no sequence changed
+-- captaincy (gap029-captaincy-additions-production.ts)
+WGR PASS captaincy: plan (read-only, as afldb_backup) succeeds
+WGR PASS captaincy: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS captaincy: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS captaincy: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS captaincy: guard SET
+WGR PASS captaincy: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS captaincy: guard CLEARED
+WGR PASS captaincy: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+-- rookies (gap029-rookie-selections-production.ts)
+WGR PASS rookies: plan (read-only, as afldb_backup) succeeds
+WGR PASS rookies: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS rookies: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS rookies: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS rookies: guard SET
+WGR PASS rookies: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS rookies: guard CLEARED
+WGR PASS rookies: the same plan after the clear: logs in, passes the writer check, then stops at the actor check (a test account may not act; not worked around)
+WGR PASS   ... no row and no sequence changed
+-- pick (createManualPickInTransaction, the write function of gap029-rookie-selections-production.ts)
+WGR PASS pick: while the guard is set: refused by PostgreSQL
+WGR PASS   ... no row and no sequence changed
+WGR PASS pick: after the clear, as afldb_import: saved
+WGR PASS   ... and the database did change
+-- i336 (issue336-predraft-insert-production.ts)
+WGR PASS i336: plan (read-only, as afldb_backup) succeeds
+WGR PASS i336: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i336: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i336: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i336: guard SET
+WGR PASS i336: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS i336: guard CLEARED
+WGR PASS i336: the same plan after the clear: logs in, passes the writer check, then stops at the actor check (a test account may not act; not worked around)
+WGR PASS   ... no row and no sequence changed
+-- i350 (issue350-season-open-production.ts)
+WGR PASS i350: plan (read-only, as afldb_backup) succeeds
+WGR PASS i350: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i350: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i350: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i350: guard SET
+WGR PASS i350: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS i350: guard CLEARED
+WGR PASS i350: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+-- draftlink (gap029-draft-link-production.py)
+WGR PASS draftlink: plan (read-only, as afldb_backup) succeeds
+WGR PASS draftlink: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS draftlink: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS draftlink: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS draftlink: guard SET
+WGR PASS draftlink: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS draftlink: guard CLEARED
+WGR PASS draftlink: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+-- sibling (gap029-sibling-pair-production.py)
+WGR PASS sibling: plan (read-only, as afldb_backup) succeeds
+WGR PASS sibling: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS sibling: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS sibling: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS sibling: guard SET
+WGR PASS sibling: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS sibling: guard CLEARED
+WGR PASS sibling: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+-- i333 (issue333-coach-assignments-production.py)
+WGR PASS i333: plan (read-only, as afldb_backup) succeeds
+WGR PASS i333: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i333: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i333: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS i333: guard SET
+WGR PASS i333: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS i333: guard CLEARED
+WGR PASS i333: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+-- o2 (o2-converged-findings-production.py)
+WGR PASS o2: plan (read-only, as afldb_backup) succeeds
+WGR PASS o2: writer afldb_owner: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS o2: writer afldb_app: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS o2: writer superuser: refused before mutation
+WGR PASS   ... no row and no sequence changed
+WGR PASS o2: guard SET
+WGR PASS o2: apply while the guard is set: exit 1, REFUSED_BEFORE_MUTATION
+WGR PASS   ... no row and no sequence changed
+WGR PASS   ... no outcome record that could be read as a write
+WGR PASS   ... the guard is still set
+WGR PASS   ... the tool's own state mode, while the guard is set: BASELINE
+WGR PASS o2: guard CLEARED
+WGR PASS o2: the same plan after the clear: COMMITTED_VERIFIED
+WGR PASS   ... state: PLANNED RESULT PRESENT
+WGR PASS   ... and the database did change
+WGR RESULT nt-tools: 181 passed, 0 failed

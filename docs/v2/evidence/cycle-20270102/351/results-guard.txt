@@ -1,0 +1,435 @@
+# writer guard, result lines; details stay private
+== wg-guard 2027-01-02T05:30:08Z script 841d83a1a4928fcd postgres 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- 1. normal set, state, clear (aborted) at 118
+WGR PASS state before: OPEN at 118, rows 5a to 8 may not go on
+WGR PASS set 118: RESULT SET with a token
+WGR PASS   ... the role cannot log in and carries the marker
+WGR PASS   ... an independent login with the real connection is refused by PostgreSQL for the guard's reason
+WGR PASS   ... the other four roles still log in
+WGR PASS   ... public read-only access: afldb_app still reads matches
+WGR PASS   ... of all roles' attributes and passwords exactly one value changed: LOGIN of afldb_import
+WGR PASS   ... no table privilege changed
+WGR PASS state: SUSPENDED, may go on, clear aborted permitted
+WGR PASS state works in a session that cannot write, and changes nothing
+WGR PASS set again: the same guard, same token, nothing written
+WGR PASS the guard acts on every database of the cluster: a second database refuses the role too
+WGR PASS clear with another token: refused
+WGR PASS   ... guard kept
+WGR PASS clear accepted at 118: refused
+WGR PASS   ... guard kept
+WGR PASS clear aborted: RESULT CLEARED
+WGR PASS   ... role open, no marker
+WGR PASS   ... attributes and passwords of all roles are as before the guard
+WGR PASS   ... the import role logs in and may write again
+WGR PASS clear again: refused, nothing to clear
+WGR PASS a later set makes a new token
+WGR PASS   ... the old token does not clear it
+-- 2. refusals of set
+WGR PASS no active hold: refused
+WGR PASS   ... unchanged
+WGR PASS wrong cluster: refused
+WGR PASS   ... unchanged
+WGR PASS wrong database identity: refused
+WGR PASS another database of the same cluster: refused
+WGR PASS   ... unchanged
+WGR PASS database not reachable: refused
+WGR PASS set 119 at 118: refused
+WGR PASS a renamed migration (count and head as expected): refused
+WGR PASS   ... unchanged
+WGR PASS current names CAND at ledger 118: refused
+WGR PASS an unknown release: refused
+WGR PASS the process runs another release than the link: refused
+WGR PASS an automatic restart: refused
+WGR PASS   ... unchanged through all of these
+WGR PASS the role was disabled before: refused, not adopted
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear does not enable a role this procedure did not disable
+WGR PASS   ... still disabled
+WGR PASS a foreign comment: refused
+WGR PASS   ... comment kept
+WGR PASS a login role that is a member of afldb_import (an alternate identity): refused
+WGR PASS   ... unchanged
+WGR PASS another login role that can write matches: refused
+-- 3. existing sessions, pools, long transactions, concurrency
+WGR PASS an open session before set (a pool's idle connection): refused, nothing changed
+WGR PASS   ... unchanged
+WGR PASS   ... the session was not ended
+WGR PASS a session that slips in between the look and the commit: HELD, exit 3
+WGR PASS   ... suspended
+WGR PASS   ... NOLOGIN does not end it: it is still there
+WGR PASS   ... state HELD, exit 3, may not go on
+WGR PASS   ... set again while it lives: still HELD
+WGR PASS   ... after it ended: the same set completes
+WGR PASS a long write transaction: refused, nothing changed
+WGR PASS   ... unchanged
+WGR PASS   ... the transaction was not ended
+WGR PASS 20 concurrent connection attempts while set: all refused
+WGR PASS a second set or clear at the same time: refused
+WGR PASS clear while a release row holds the use lease: refused
+WGR PASS   ... guard kept
+WGR PASS clear while afldb_owner (the migration runner's role) is connected: refused
+-- 4. interruptions
+WGR PASS set killed before the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... state shows none of it: OPEN
+WGR PASS   ... role unchanged
+WGR PASS   ... set again succeeds
+WGR PASS set killed during the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... the kill met an open transaction behind the change (the server showed it waiting before COMMIT)
+WGR PASS   ... state shows none of it: OPEN
+WGR PASS   ... role unchanged
+WGR PASS   ... set again succeeds
+WGR PASS set killed after the write: the last line said to run state, and there is no RESULT
+WGR PASS   ... state shows the whole change: SUSPENDED, marker present
+WGR PASS   ... set again completes with the same token
+WGR PASS clear killed before the write: suspended, and UNRESOLVED, because nothing shows that it was not sent (r13)
+WGR PASS   ... clear again: refused until set has settled it
+WGR PASS   ... set 118 settles it: a new token
+WGR PASS   ... SUSPENDED again
+WGR PASS clear killed after the write: OPEN, whole, no marker left
+WGR PASS   ... clear again says there is nothing to clear
+WGR PASS the connection is lost after the commit (the answer never arrives): set reads the role back and completes
+WGR PASS the connection is lost before the commit: UNKNOWN, because a commit could still arrive; exit 4
+WGR PASS   ... unchanged
+WGR PASS the database is lost after the change was sent: WG UNKNOWN, exit 4
+WGR PASS   ... once it answers: SUSPENDED
+WGR PASS PostgreSQL stopped: state UNKNOWN, treat the role as suspended and the release as stopped
+WGR PASS PostgreSQL started again: still SUSPENDED, same token
+WGR PASS a host restart (no hold, no lease file, a new invocation): still SUSPENDED
+WGR PASS   ... and it can be cleared when nothing was migrated
+-- 5. the release rows refuse without the guard
+WGR PASS r1-m119-migrate.sh, no guard: STOP
+WGR PASS r1-m119-migrate.sh, disabled without the marker: STOP
+WGR PASS r1-m119-migrate.sh, guard set: PASS, read as afldb_backup
+WGR PASS r1-m119-migrate.sh, lifted by hand with the marker left: STOP
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear refuses it
+WGR PASS r1-m119-migrate.sh, another release's marker: STOP
+WGR PASS r1-p4-gate-promote.sh, no guard: STOP
+WGR PASS r1-p4-gate-promote.sh, disabled without the marker: STOP
+WGR PASS r1-p4-gate-promote.sh, guard set: PASS, read as afldb_backup
+WGR PASS r1-p4-gate-promote.sh, lifted by hand with the marker left: STOP
+WGR PASS   ... state INCONSISTENT
+WGR PASS   ... clear refuses it
+WGR PASS r1-p4-gate-promote.sh, another release's marker: STOP
+WGR PASS r1-m119-migrate.sh, guard set but a session is open: STOP
+WGR PASS r1-p4-gate-promote.sh, guard set but a session is open: STOP
+WGR PASS   ... after it ended: PASS
+WGR PASS   ... another login role that can write appeared: STOP
+WGR PASS writer open: the login of .env works
+WGR PASS writer refused without a guard: STOP
+WGR PASS writer refused with the guard: RESULT
+WGR PASS writer open with the guard: STOP
+WGR PASS row 5a asks for the guard in backup and in apply, before the bracket, and again in the last look before the write
+WGR PASS P4 asks for it before the host gate and the promote
+-- 6. a failed migration, a successful one, activation, acceptance, rollback
+WGR PASS the migration fails under the guard: the runner exits non-zero and the ledger is still 118
+WGR PASS   ... state: SUSPENDED at 118, clear aborted permitted
+WGR PASS the migration succeeds under the guard: afldb_owner does not need the suspended role
+WGR PASS   ... a full backup as afldb_backup works under the guard and does not carry it
+WGR PASS committed, not promoted (activation failed): clear NOT PERMITTED
+WGR PASS   ... clear aborted refused
+WGR PASS   ... clear accepted refused
+WGR PASS   ... guard kept
+WGR PASS promoted, not restarted: clear NOT PERMITTED
+WGR PASS   ... refused
+WGR PASS release.json names another head: refused
+WGR PASS serving CAND, but the host never recorded a status pass (acceptance failed): refused
+WGR PASS no evidence: refused
+WGR PASS evidence older than an hour: refused
+WGR PASS evidence from before the restart: refused
+WGR PASS the service has run for 20 minutes, so row 12 cannot have passed: refused
+WGR PASS evidence from the future: refused
+WGR PASS evidence for another build: refused
+WGR PASS another invocation given: refused
+WGR PASS the host's last status pass is another invocation's: refused
+WGR PASS the role's other attributes were changed meanwhile: refused
+WGR PASS a renamed migration at 119: refused
+WGR PASS an error in the journal since the start, although the transcripts pass: refused
+WGR PASS the journal cannot be read: refused, never taken as empty
+WGR PASS the control read of the journal is empty: refused
+WGR PASS health fails now, after an earlier pass: refused
+WGR PASS the service answers with another build: refused
+WGR PASS a rollback was started after the last status pass: refused
+WGR PASS   ... also when half a megabyte of log follows it
+WGR PASS the start time of the service is empty: refused, not taken as midnight
+WGR PASS the service's environment file cannot be read: refused
+WGR PASS an automatic restart since the acceptance: refused
+WGR PASS   ... the guard stayed through all of these
+WGR PASS the ledger changes between the look and the clear: the transaction refuses
+WGR PASS   ... guard kept
+WGR PASS set 119 on a guard that is there: complete, same token
+WGR PASS rolled back to 7d92042f at 119: clear NOT PERMITTED
+WGR PASS   ... clear accepted refused after the rollback
+WGR PASS   ... clear aborted refused after the rollback
+WGR PASS   ... not even with evidence for 7d92042f
+WGR PASS   ... guard kept
+WGR PASS rolled forward and accepted: RESULT CLEARED
+WGR PASS   ... role open, no marker
+WGR PASS   ... the writer works again
+WGR PASS set 119 with CAND serving (before a rollback after a clear): complete
+WGR PASS 119, 7d92042f, guard absent: DANGER, exit 4
+WGR PASS   ... set 119 works while the service is down
+WGR PASS 119, 7d92042f, a session open: the login is suspended at once and the run ends HELD
+WGR PASS   ... suspended
+WGR PASS   ... the session was not ended
+WGR PASS   ... complete after it ended
+-- 6b. the script's own main
+WGR PASS main state
+WGR PASS main set 118 without a hold id: usage, exit 2
+WGR PASS main set 119 with an argument: usage
+WGR PASS main lift without a token and a decision: usage
+WGR PASS main takeover without its four words: usage
+WGR PASS main clear without arguments: usage
+WGR PASS main set 118
+WGR PASS main clear aborted
+WGR PASS back at 119 with the guard
+-- 7. the evidence step
+WGR PASS six passing transcripts: evidence printed
+WGR PASS   ... and clear accepts exactly that evidence
+WGR PASS evidence without acc-p5.txt: refused
+WGR PASS evidence without acc-rawhead.txt: refused
+WGR PASS evidence without acc-p6.txt: refused
+WGR PASS evidence without s9-promote/s9.txt: refused
+WGR PASS evidence without acc-browser.txt: refused
+WGR PASS evidence without acc-journal.txt: refused
+WGR PASS a failure after the pass line: refused
+WGR PASS a failure BEFORE the pass line, in one file: refused, contradictory
+WGR PASS tick 0 twice and no tick 3: refused
+WGR PASS a tick after a restart: refused
+WGR PASS ticks that do not span half an hour: refused
+WGR PASS a tick that was not active: refused
+WGR PASS only three ticks, although the result line passes (incomplete): refused
+WGR PASS one tick from another start of the service: refused
+WGR PASS the raw-head check ended on another build: refused
+WGR PASS the raw-head check began before a restart: refused
+WGR PASS the public checks of another build: refused
+WGR PASS an old run in a file copied just now: refused by the time the run printed
+WGR PASS public checks from before the last acceptance run, copied just now: refused
+WGR PASS a transcript without its own start line: refused
+WGR PASS browser 11 of 12: refused
+WGR PASS journal with entries: refused
+WGR PASS a transcript saved before the last run of row 10 (perhaps before a restart): refused
+WGR PASS transcripts of another restart: refused
+WGR PASS a transcript older than 4 hours: refused
+WGR PASS R8-03: ticks one second short of the half hour: refused
+WGR PASS R8-03: transcripts from before this suspension: refused
+-- 8. R8-03: the acceptance belongs to this suspension, and is looked at twice
+WGR PASS control: accepted since this suspension: CLEARED, after a second look
+WGR PASS suspended again after the clear: a new token
+WGR PASS   ... the acceptance of before does not lift it (its status pass is older)
+WGR PASS   ... guard kept
+WGR PASS a status pass from before this suspension: refused
+WGR PASS evidence made for another suspension: refused
+WGR PASS an acceptance begun before this suspension: refused
+WGR PASS a suspension younger than the observation: refused
+WGR PASS no serving lock on the host: refused
+WGR PASS a link in its place: refused
+WGR PASS while a promotion or rollback holds the lock: refused
+WGR PASS   ... guard kept through all of these
+WGR PASS the service is restarted between the two looks: refused
+WGR PASS   ... guard kept
+WGR PASS the link goes back between the two looks: refused
+WGR PASS an error reaches the journal between the two looks: refused
+WGR PASS   ... guard kept
+WGR PASS R9-03: an error during the very last request, same start: refused
+WGR PASS   ... guard kept
+WGR PASS R9-03: an error after the last request and before the write: refused
+WGR PASS   ... guard kept
+WGR PASS R9-03: the release's own record names another migration head at the last look: refused
+WGR PASS   ... guard kept
+WGR PASS R9-03: an error in the journal in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended
+WGR PASS R9-03: an unreadable journal in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended
+WGR PASS R9-03: another migration head in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended
+WGR PASS the service is restarted in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended, with a new token
+WGR PASS   ... and the old acceptance does not clear it
+WGR PASS the service is rolled back in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended, with a new token
+WGR PASS   ... and the old acceptance does not clear it
+WGR PASS the service is failed in the moment of the commit: the same run suspends the role again
+WGR PASS   ... suspended, with a new token
+WGR PASS   ... and the old acceptance does not clear it
+WGR PASS   ... a job logged in during those moments: HELD, and it is named as still able to write
+WGR PASS   ... suspended
+WGR PASS killed directly after the commit, with the service restarted: no last line
+WGR PASS   ... the role is open (this cannot be closed from outside the database)
+WGR PASS   ... state says so: DANGER, exit 4
+WGR PASS   ... set 119: suspended again
+WGR PASS   ... state is quiet again
+WGR PASS the terminal closes (HUP, TERM) at the write: the run finishes and confirms
+WGR PASS   ... no danger is reported
+WGR PASS a serving release that nobody knows, guard set: may not go on
+-- 8b. at 119 another way to write does not stop the suspension; it ends HELD and the rollback waits (independent review, MED-2)
+WGR PASS a member of the role: suspended all the same, HELD
+WGR PASS   ... the rollback's check refuses
+WGR PASS   ... after the written step: SET
+WGR PASS another login that can write: suspended all the same, HELD
+WGR PASS   ... then SET
+WGR PASS restarted DURING the second look's requests: seen before the change, refused (MED-3)
+WGR PASS   ... never enabled
+WGR PASS lift on a host without a serving lock: it makes one and holds it
+-- 9. a later candidate takes the suspension over
+WGR PASS this packet's own script names no predecessor: refused
+WGR PASS the later script sees the predecessor's suspension: may not go on
+WGR PASS   ... set does not replace it
+WGR PASS   ... clear does not lift it
+WGR PASS   ... marker untouched
+WGR PASS another predecessor typed: refused
+WGR PASS another successor typed: refused
+WGR PASS another token: refused
+WGR PASS a packet for another predecessor: refused
+WGR PASS a damaged marker: refused
+WGR PASS role drift: refused
+WGR PASS lifted by hand: refused
+WGR PASS another cluster: refused
+WGR PASS another ledger: refused
+WGR PASS an unknown release serves: refused
+WGR PASS a migration may be running: refused
+WGR PASS while a promotion or rollback runs: refused
+WGR PASS the database does not answer: refused
+WGR PASS   ... through all of these the marker and the login are as before
+WGR PASS R9-04: takeover while the service stopped: refused
+WGR PASS R9-04: takeover while the service runs from another directory: refused
+WGR PASS R9-04: takeover while the service failed to start: refused
+WGR PASS R9-04: takeover while the service was restarted by systemd: refused
+WGR PASS   ... marker and login as before
+WGR PASS killed before the write: the predecessor's marker, suspended
+WGR PASS killed after the write: the new marker, suspended
+WGR PASS   ... the statement that ran holds no LOGIN
+WGR PASS   ... repeated: ALREADY, the same token
+WGR PASS   ... repeated under another decision: refused
+WGR PASS   ... repeated again: nothing written
+WGR PASS R9-04: repeated while the service stopped: HELD, not a result
+WGR PASS R9-04: repeated while the service runs from another directory: HELD, not a result
+WGR PASS R9-04: repeated while the service failed to start: HELD, not a result
+WGR PASS R9-04: repeated while the service was restarted by systemd: HELD, not a result
+WGR PASS   ... and with the service back: ALREADY
+WGR PASS the predecessor's script no longer knows it, and does not open it
+WGR PASS   ... its clear refuses
+WGR PASS after a restart of the database: SUSPENDED, the successor's
+WGR PASS the successor does not start: clear NOT PERMITTED
+WGR PASS   ... rolled back to 7d92042f: still suspended
+WGR PASS the successor serves, accepted before the takeover: refused
+WGR PASS   ... suspended
+WGR PASS   ... clear aborted: refused
+WGR PASS accepted since the takeover, with the owner's command and the first token: CLEARED
+WGR PASS   ... role open, no marker
+WGR PASS R9-04: the service changes in the moment of the takeover: suspended, HELD, and named
+WGR PASS taken over while the predecessor's build serves
+WGR PASS a successor with its own migration: its ledger is recognised, the predecessor's build is behind it
+WGR PASS   ... no clear for the predecessor's build
+WGR PASS   ... another checksum of that migration: an unknown ledger
+-- 10. the emergency lift: only with the owner's file, for exactly this suspension, once
+WGR PASS no decision file: nothing is lifted
+WGR PASS another token: refused
+WGR PASS the file names another release: refused
+WGR PASS the file names another suspension: refused
+WGR PASS the file names another ledger: refused
+WGR PASS the file names another serving release: refused
+WGR PASS the file names another decision: refused
+WGR PASS a second line in the file: refused
+WGR PASS an end in the past: refused
+WGR PASS an end after more than 7 days: refused
+WGR PASS a decision older than an hour: refused
+WGR PASS a link in place of the file: refused
+WGR PASS R9-05: lift while the service stopped: refused, the file unused
+WGR PASS R9-05: lift while the service runs from another directory: refused, the file unused
+WGR PASS R9-05: lift while the service failed to start: refused, the file unused
+WGR PASS R9-05: lift while the service was restarted by systemd: refused, the file unused
+WGR PASS R9-05: a decision file dated in the future: refused, unused
+WGR PASS   ... also days ahead
+WGR PASS R9-05: the decision expires between the check and the write: the transaction itself refuses
+WGR PASS R9-05: it expires after the commit: suspended again
+WGR PASS R10-03: the decision expires between the change and the commit, and the run is killed: the role was never opened
+WGR PASS R11-02: the connection ends without an answer, the role reads suspended: UNKNOWN, exit 4, with the steps, and no WG STOP
+WGR PASS   ... nothing arrived: suspended, the same token, the file used up
+WGR PASS R11-02: that answer was lost and the change arrives four seconds later: the run had said UNKNOWN, state shows the lift
+WGR PASS   ... set 119 ends it, as the steps say
+WGR PASS R11-02: the answer is lost after the commit: read back, LIFTED
+WGR PASS R11-02: the database is gone after the change was sent: UNKNOWN, exit 4, with the steps
+WGR PASS R12-02: the answer to a lift is lost and its transaction stays open in the server: UNKNOWN, and the steps name set as the only end
+WGR PASS R12-02: first look half a minute later, the original still open: UNRESOLVED, exit 4
+WGR PASS R12-02: set 119 meanwhile: it waits, is refused and says UNKNOWN, not settled; no RESULT, no STOP
+WGR PASS R12-02: another lift meanwhile: refused, its file unused
+WGR PASS R12-02: a clear meanwhile: refused
+WGR PASS R12-02: second look, another half minute later, the original still open: still UNRESOLVED
+WGR PASS R12-02: ... then it arrives, after both looks: the role is open
+WGR PASS   ... state: EXCEPTION, by that very lift
+WGR PASS   ... set 119 ends it
+WGR PASS   ... and state is quiet
+WGR PASS R12-02: the original transaction ends without a commit: still UNRESOLVED, because nobody has shown it
+WGR PASS   ... now set 119 is confirmed: SETTLED
+WGR PASS   ... SUSPENDED, exit 0
+WGR PASS R12-02: the lift has not even reached the server: UNRESOLVED
+WGR PASS   ... set 119: SETTLED, a new token
+WGR PASS   ... then the lift arrives and the database refuses it: made for the old token
+WGR PASS   ... nothing has changed
+WGR PASS R12-02: the answer to the settling set is lost too: UNKNOWN, not settled
+WGR PASS   ... still UNRESOLVED
+WGR PASS   ... lost after its commit: read back, SETTLED
+WGR PASS R12-02: the settling set is late itself: UNKNOWN
+WGR PASS   ... once it has arrived it has settled the lift all the same
+WGR PASS R12-02: a takeover meanwhile: refused
+WGR PASS R12-02: control: the server itself refused the lift: that is its end, nothing is unresolved
+WGR PASS R12-02: the answer to a clear is lost, its transaction open: UNKNOWN, only set settles it
+WGR PASS   ... UNRESOLVED
+WGR PASS   ... set 119 meanwhile: not settled
+WGR PASS   ... it arrives: open
+WGR PASS   ... set 119: suspended
+WGR PASS R12-02: a clear that has not reached the server; the same clear again: refused
+WGR PASS   ... settled
+WGR PASS   ... it arrives and is refused: suspended
+WGR PASS   ... the old token and its evidence clear nothing
+WGR PASS   ... an acceptance for the new token: CLEARED
+WGR PASS R12-02: the history is gone: whether a lift was sent is not known: UNRESOLVED
+WGR PASS   ... set 119 settles that too
+WGR PASS   ... SUSPENDED
+WGR PASS R12-02: the history cannot be read: UNRESOLVED
+WGR PASS   ... readable again: SUSPENDED, the same token
+WGR PASS started in a directory that holds 'q': set 119 works
+WGR PASS   ... and a release that is not a known one is refused
+WGR PASS started in a directory that holds 'q r': set 119 works
+WGR PASS   ... and a release that is not a known one is refused
+WGR PASS R11-02: the residual interval: the end passes between the last look and the commit: the change IS made, and the same run suspends again
+WGR PASS R11-02: ... and if that run is killed there, the role is open past the decision, as the document now says
+WGR PASS   ... until set 119
+WGR PASS while a rollback or promotion runs: refused
+WGR PASS a migration may be running: refused
+WGR PASS role drift: refused
+WGR PASS   ... suspended through all of these, the file unused
+WGR PASS the ledger changes at the last moment: the transaction refuses, the decision is used up
+WGR PASS   ... suspended, no file left to use
+WGR PASS the service is restarted in the moment of the lift: suspended again
+WGR PASS   ... suspended
+WGR PASS the owner's file, everything as it says: LIFTED
+WGR PASS   ... the comment keeps decision, end and token
+WGR PASS   ... state: EXCEPTION and DANGER, exit 4
+WGR PASS   ... r1-m119-migrate.sh refuses
+WGR PASS   ... r1-p4-gate-promote.sh refuses
+WGR PASS   ... r1-rollback.sh refuses
+WGR PASS the same command again: nothing (the decision was used)
+WGR PASS suspended again while a job still writes: HELD
+WGR PASS   ... after it ended: SET
+WGR PASS   ... a new token, and the marker names the lift
+WGR PASS   ... r1-m119-migrate.sh accepts that marker
+WGR PASS   ... r1-p4-gate-promote.sh accepts that marker
+WGR PASS   ... r1-rollback.sh accepts that marker
+WGR PASS a lift for ten seconds, and it says that nothing ends it by itself
+WGR PASS R10-03: after the end of its decision the role is still open: the guarantee is the owner's own set
+WGR PASS after its end nothing is set by itself, and state says OVERDUE
+WGR PASS   ... set 119 ends it
+WGR PASS the printed block runs only the staged script: no SQL of its own
+WGR PASS the role enabled by hand alone: INCONSISTENT, exit 4
+WGR PASS   ... set 119 replaces it in one transaction: suspended, with a new token
+WGR PASS   ... that set killed before its change: still reported, never a plain open role
+WGR PASS   ... lifted by hand AND changed: left alone
+WGR PASS   ... undone: a new suspension
+WGR PASS a setting added: INCONSISTENT, and the setting is printed
+WGR PASS another attribute changed: INCONSISTENT, and the present values are printed
+WGR PASS   ... that change undone: SUSPENDED again
+WGR PASS the shipped script as it is, on another host and not as root: refused
+WGR PASS   ... the same with its constants set in the environment
+WGR RESULT wg-guard: 420 passed, 0 failed

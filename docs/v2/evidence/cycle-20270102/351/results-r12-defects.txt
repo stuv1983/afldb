@@ -1,0 +1,12 @@
+# the defects shown on the unchanged r12 release scripts; details stay private
+== wg-r12-defects 2027-01-02T04:56:02Z scripts 5cb72dbbde7864b5
+WGD SHOWN the control: the answer to the lift is lost: UNKNOWN, with the steps
+WGD SHOWN R12-02: first look, half a minute later: SUSPENDED, exit 0, while the original is still open
+WGD SHOWN R12-02: set 119 in between: nothing is written, RESULT SET, and the original is still open
+WGD SHOWN R12-02: second look, half a minute after that: SUSPENDED again: the steps call the lift not arrived
+WGD SHOWN R12-02: ... and then it arrives: the role is open
+WGD SHOWN R12-02: ... by that very lift
+WGD SHOWN the answer to a clear is lost: UNKNOWN, "run state in half a minute"
+WGD SHOWN R12-02: state after that clear: SUSPENDED, exit 0, while it is still open
+WGD SHOWN R12-02: ... and then it arrives: the role is open
+WGD RESULT r12 defects: 9 shown, 0 not shown
