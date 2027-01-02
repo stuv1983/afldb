@@ -1,6 +1,6 @@
 # The message for Astra, part 6, ready to send (2 January 2027)
 
-**Not sent.** The owner sends it: copy what is between the lines. It is the message prepared on PR #203 with one paragraph added ("Since that commit"). The revision under review and that branch were not touched.
+**Done with: the review of this revision arrived on 2 January 2027 ([outcome](REVIEW-PART6.md)). Kept as a record; do not send it again.** It was prepared for the owner to send. It is the message prepared on PR #203 with one paragraph added ("Since that commit"). The revision under review and that branch were not touched.
 
 ---
 

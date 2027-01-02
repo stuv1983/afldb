@@ -19,6 +19,7 @@ commit.
 
 - [Every open decision](docs/v2/evidence/cycle-20270102/OWNER-DECISIONS.md) with options, recommendation, risks and the sentence that would approve it, and [what stops each open issue](docs/v2/evidence/cycle-20270102/OPEN-ISSUES.md). No approval is recorded.
 - Proposed, not decided: [correcting a used link to a player without an AFL Tables page](docs/v2/evidence/cycle-20270102/447-RULE-AMENDMENT.md) (ISSUE-447). Found with it: a database promotion refuses links to people registered in AFLDB (ISSUE-454).
+- [Outcome of the independent review](docs/v2/evidence/cycle-20270102/REVIEW-PART6.md): release scripts C8 r12 need one more revision; five corrections to these records made.
 
 ### Long integration tests keep their database session (ISSUE-453) (2 January 2027; tests only)
 

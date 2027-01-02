@@ -1,6 +1,8 @@
 # ISSUE-447: correcting a used link for a person without an AFL Tables page (proposal, 2 January 2027)
 
-**Status: PROPOSAL. Nothing is changed.** It alters rule O-2, which the owner approved under ISSUE-238, so it needs the owner's own statement (end of this page).
+**Status: PROPOSAL. Nothing is changed.** It alters rule O-2, which the owner approved under ISSUE-238, so it needs the owner's own statement (end of this page). The [independent review](REVIEW-PART6.md) recommends allowing its **development**, with four more conditions; they are included below.
+
+**Two different things.** ISSUE-454, the promotion check that refuses registered people, is a defect and is needed because of ISSUE-332 whatever is decided here. ISSUE-447, this amendment, is optional.
 
 ## The problem
 
@@ -28,7 +30,11 @@ O-2's reason, in its own words: refuse "rather than create state that blocks eve
 > 3. An evidence file is given (already required), and the note names the source outside AFLDB.
 > 4. Players with the same or a near name, the same birth date, or a registration for the same club and season are listed. If there is any, the operator must name the one meant with its AFLDB number. A name alone never selects anybody.
 > 5. Every other stop of ISSUE-238 is unchanged: P′ holds another AFL API id, an id corrected before, ambiguous statistics, Brownlow votes, manual authority over a row, dry run and matching fingerprint, one provider per run, locks, an enabled super admin.
-> 6. The result says in plain words that this entry blocks a database promotion until step 4 of the plan is done.
+> 6. The result says in plain words that this entry blocks a database promotion until ISSUE-454 is done.
+> 7. No real correction with a `manual_admin_edit` identity before ISSUE-454 is built and independently verified.
+> 8. Before the first one, a complete rebuild and a promotion rehearsal have shown that the original and the corrected identity are both preserved.
+> 9. Missing or ambiguous evidence of the registration stops the operation.
+> 10. Approval to develop and test is not approval to correct production data. That is given for each case.
 
 **Unchanged:** nothing is offered on a page; no identity is invented; the token is not presented as an AFL Tables identity; the wrong link, its author and the old identity stay in the append-only record; `external_identities` keeps its row; promotion keeps refusing what it cannot evaluate.
 
@@ -41,7 +47,7 @@ O-2's reason, in its own words: refuse "rather than create state that blocks eve
 | 1 | The rule as one pure function, next to `evaluateWholePlanStops`; the flag; the list of similar people | `src/lib/acquisition/afl-api-identity-correction.ts`, `tools/migration/correct_afl_api_identity.ts` | each condition alone refuses; without the flag every result is as today |
 | 2 | The rebuild accepts a corrected entry with a token, by the same lookup it uses for links | `tools/migration/rebuild_afl_api_adjudications.ts`, `replay_afl_api_adjudications.ts` | capture, rebuild, check in both directions on a disposable database |
 | 3 | The three simulated cases of 28 December, with and without a page, on a replayed season copy: statistics moved, nothing lost, a second run changes nothing, two runs at once, failure rolls back | `docs/v2/evidence/cycle-20261228/332/undo-after-settle.mts` as the base | all rows of both players compared before and after |
-| 4 | **ISSUE-454: separate, and needed because of ISSUE-332 anyway before the next promotion.** It changes a gate approved with ISSUE-237, so it needs approval too: put registrations into the rebuilt database before the promotion check, as the rebuild already does, so that links and corrections to tokens can be evaluated | `tools/db/promotion-check.ts`, `docs/production-promotion.md` | the existing refusal tests stay; new ones for a registered person |
+| 4 | **ISSUE-454: separate, and needed because of ISSUE-332 anyway before the next promotion.** It changes a gate approved with ISSUE-237, so it needs approval too, of its own: put registrations into the rebuilt database before the promotion check, as the rebuild already does, so that links and corrections to tokens can be evaluated. **Two paths:** a linked entry with a token is graded `UNEVALUABLE`; a *corrected* entry is graded before that check, by whether the correction step has classified it (`classifyAflApiG2`). Each needs its own proof | `tools/db/promotion-check.ts`, `docs/production-promotion.md` | the existing refusal tests stay; new ones for a registered person, linked and corrected, and for one whose continuity cannot be shown: still refused |
 | 5 | Independent review, then documents | – | – |
 
 No migration. No production access to build or test it. Use on production: a release, and each correction attended.
@@ -58,10 +64,12 @@ No migration. No production access to build or test it. Use on production: a rel
 
 | | Gives | Cost |
 |---|---|---|
-| **A (recommended)** approve O-2a and steps 1 to 3; step 4 as work of its own | a way back in every case of a wrong person | the largest of the three: design, disposable rebuilds, review |
+| **A (recommended)** approve O-2a and steps 1 to 3; step 4 as work of its own | a way back in more cases, also without an AFL Tables page. Not in every case: Brownlow votes, ambiguous statistics and the other stops of ISSUE-238 stay | the largest of the three: design, disposable rebuilds, review |
 | B keep O-2, do only step 4 | promotions stay possible after 2027's links | a wrong link to someone without a page stays wrong |
 | C change nothing | – | both problems stay |
 
 **Statement** (nothing counts until the owner sends it):
 
-> "ISSUE-447: I approve the amendment O-2a of ISSUE-238 as worded in `docs/v2/evidence/cycle-20270102/447-RULE-AMENDMENT.md` at revision [REV], and building and testing steps 1 to 4 on disposable databases. It approves no merge, no release and no correction of real data."
+> "ISSUE-447: I approve the amendment O-2a of ISSUE-238 as worded in `docs/v2/evidence/cycle-20270102/447-RULE-AMENDMENT.md` at revision [REV], and building and testing steps 1 to 3 on disposable databases. It approves no merge, no release and no correction of real data."
+
+ISSUE-454 (step 4) has a statement of its own in [OWNER-DECISIONS.md](OWNER-DECISIONS.md).
