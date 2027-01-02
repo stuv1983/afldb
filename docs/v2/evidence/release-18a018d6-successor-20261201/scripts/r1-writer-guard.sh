@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; r10, 31 Dec 2026, answers to review part 3: the journal is read again after the last request and after the change, takeover and lift need the running release; r11, 1 Jan 2027, answers to review part 4: what the end of a lift's decision does and does not do, a repeated takeover says whether the service runs; r12, 1 Jan 2027, answers to review part 5: a lift whose answer was lost ends UNKNOWN, and the interval after the last look at the end of a decision is named; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
+# r1-writer-guard.sh (C8 r7; r8: clear reads the host itself; r9, 31 Dec 2026: one lock with promote and rollback, evidence bound to this suspension, takeover, lift; r10, 31 Dec 2026, answers to review part 3: the journal is read again after the last request and after the change, takeover and lift need the running release; r11, 1 Jan 2027, answers to review part 4: what the end of a lift's decision does and does not do, a repeated takeover says whether the service runs; r12, 1 Jan 2027, answers to review part 5: a lift whose answer was lost ends UNKNOWN, and the interval after the last look at the end of a decision is named; r13, 2 Jan 2027, answers to review part 6: a clear or lift without a known end stays UNRESOLVED until set has shut it out; UNDATED; the owner approved BUILDING AND REHEARSING it on 30 December 2026, review finding A11; its use on production is NOT approved; NOT RUN there)
 # The writer guard (D-R5): while the database and the serving release may be at different migrations, the database role afldb_import cannot log in. Every GAP-029
 # production stage writes with that role, from whatever checkout, revision or shell it is started. So do the nightly imports, the promotion of e-mail submissions and
 # most admin edits: they are refused too while the guard is set. Public pages, sign-in, telemetry and backups use other roles.
 #
 #   set 118 <HOLD_ID>   root; RUNBOOK row 5g, before row 5a: suspend, at ledger 118 with 7d92042f serving, inside the active access hold
 #   set 119             root; suspend (again) at ledger 119: before a rollback after a clear, or in a later sitting that starts at 119
+#                       Both: also the one way to settle a clear or a lift whose end is not known (r13, review R12-02): see wg_open
 #   state               root; READ-ONLY; what the role, the ledger and the serving release are, whether the release may go on, whether a clear is permitted
 #   clear aborted <TOKEN>                              root; nothing was migrated: ledger 118 and 7d92042f serving
 #   clear accepted <TOKEN> <NEW_ID> <INV> <EVIDENCE>   root; ledger 119, CAND serving and accepted (rows 10 to 15) SINCE THIS SUSPENSION. The host reads for itself, twice, the
@@ -31,8 +32,8 @@
 # start the old release without the guard (its emergency form, for a server that does not answer, moves the links and forbids the restart).
 # Last line: WG RESULT ... (exit 0) | WG STOP ... (1: this run changed nothing) | WG HELD ... (3: suspended, but the release may not go on)
 #            | WG UNKNOWN ... (4: also `state` when the role is inconsistent, lifted by hand, or open while the releases differ; run state; until it answers, the release is stopped; after a clear or a lift treat the
-#              writers as possibly open, after every other command the role as suspended, and count on neither)
-# <WG_DIR>/history gets one line before and one after each change, so a clear that was cut is recognised. Test seam: R1_LIB_ONLY=1 when sourced; every constant below is assigned here, so nothing in the environment changes a real run.
+#              writers as possibly open until set ends with WG RESULT SET: that the role reads as suspended settles nothing (r13); after every other command the role as suspended, and count on neither)
+# <WG_DIR>/history gets one line before each change and one after its end is known, so a clear or a lift that was cut, or whose answer was lost, is recognised (wg_open) until set has settled it. Test seam: R1_LIB_ONLY=1 when sourced; every constant below is assigned here, so nothing in the environment changes a real run.
 # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-m119-migrate.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
@@ -204,6 +205,13 @@ wg_busy() { # need|make|if-there: nothing else that activates a release runs now
 }
 wg_hist() { ( printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" >> "$WG_DIR/history" && sync -- "$WG_DIR/history" ) 2> /dev/null; }
 wg_cut() { [ -f "$WG_DIR/history" ] && [[ $(tail -n 1 "$WG_DIR/history") =~ ^[^\ ]+\ (CLEARING|LIFTING)\  ]]; }   # the last change was announced and never confirmed
+wg_open() { # 0 = a clear or a lift of the present suspension (W_TOKEN) was announced, and nothing shows how it ended: it may still arrive, however often the role reads as suspended (r13, review R12-02).
+  # 1 = none. Read from the history, which every clear and lift must have written before its change. A history that cannot be read, or does not know this suspension, shows nothing: 0
+  local h; WG_OWHY="a clear or a lift of this suspension was sent, and its end is not known"
+  h=$(grep -F " token=$W_TOKEN" -- "$WG_DIR/history" 2> /dev/null) || { WG_OWHY="$WG_DIR/history cannot be read or does not name this suspension, so whether a clear or a lift was sent is not known"; return 0; }
+  [[ $(tail -n 1 <<< "$h") =~ ^[^\ ]+\ (CLEARING|LIFTING)\  ]]
+}
+wg_ended() { wg_hist "$1 token=$2" || echo "  RECORD $WG_DIR/history could not be written: state will call this $3 unresolved until set has run"; }   # REFUSED (the server said no, so its transaction is over) or UNSENT (this run stopped before it sent anything)
 wg_mark() { # sets WG_TOK and WG_MARK for a new suspension by this release
   WG_TOK=$(tr -d - < /proc/sys/kernel/random/uuid) && [[ $WG_TOK =~ ^[0-9a-f]{32}$ ]] || return 1
   WG_MARK="afldb.writer_guard.v1 release=$WG_REL token=$WG_TOK set=$(date -u +%FT%TZ) was=login attrs=$W_ATTRS"; [ "$W_KIND" != exception ] || WG_MARK="$WG_MARK after=$W_XDEC"
@@ -230,10 +238,12 @@ wg_journal() { # ACTIVE-SINCE: 0 = the journal of the service can be read and ho
   [ -z "$j" ] || { WG_JWHY="$(grep -c '' <<< "$j") journal entries at priority err or worse since the start of the service"; return 1; }
 }
 wg_write() { # SQL-BODY MARKER WANT_LOGIN WANT_COMMENT LEDGER_DIGEST [UNTIL]: one transaction: re-check everything under a lock on the ledger, then the change. With UNTIL, only before that time by the server's own clock
+  # The lock shuts out the migrator and, since r13 (review R12-02), every other write of this function until its transaction has ended. Readers go on. Every write demands the exact
+  # marker it was prepared for. So once a later write is committed, an earlier one has either ended before it, or finds another marker and is refused: it cannot arrive any more.
   { cat << SQL
 SET TIME ZONE 'UTC'; SET statement_timeout = '15s'; SET lock_timeout = '5s';
 BEGIN;
-LOCK TABLE afldb_meta.schema_migrations IN SHARE MODE;
+LOCK TABLE afldb_meta.schema_migrations IN SHARE ROW EXCLUSIVE MODE;
 SELECT set_config('wg.comment', :'want_comment', true), set_config('wg.attrs', :'want_attrs', true), set_config('wg.names', :'want_names', true), set_config('wg.login', :'want_login', true), set_config('wg.until', :'until', true) \g /dev/null
 DO \$wg\$ BEGIN
   IF (SELECT system_identifier::text FROM pg_control_system()) <> '$WG_SYSID' OR current_database() <> '$WG_DB' OR (SELECT oid::text FROM pg_database WHERE datname = current_database()) <> '$WG_OID' THEN RAISE EXCEPTION 'wg: not the expected database'; END IF;
@@ -271,7 +281,7 @@ wg_finish_set() { # after a commit, or for a guard that is already there: is it 
     *) echo "WG UNKNOWN the state could not be read back: run state; do not go on"; return 4;; esac
 }
 wg_set() { # LEDGER(118|119|own head) [HOLD_ID]
-  local want=$1 out tok mark
+  local want=$1 out tok mark was=true old=
   wg_lock || return 1
   if [ "$want" = 118 ]; then afldb_lease "${2:-}" || { echo "WG STOP no active access hold (above); this run changed nothing"; return 1; }; fi
   wg_db || { echo "WG STOP nothing was changed by this run"; return 1; }
@@ -282,7 +292,8 @@ wg_set() { # LEDGER(118|119|own head) [HOLD_ID]
     [ "$S_HEAD" != "?" ] || { echo "WG STOP the serving release is not a known one; this run changed nothing"; return 1; }
     [ "$S_RUN" = yes ] || echo "  RECORD the service is not shown to run from that release; the guard is set all the same"; fi
   case $W_ROLE in
-    SUSPENDED|HELD) echo "  the guard is already set: nothing is written"; wg_finish_set "$want"; return;;
+    SUSPENDED|HELD) wg_open || { echo "  the guard is already set: nothing is written"; wg_finish_set "$want"; return; }
+      was=false; old=$W_TOKEN; echo "  RECORD $WG_OWHY (token $old). One transaction gives the suspension a new token: it waits until an earlier one has ended, and one that comes later is refused, because it was made for the old token";;
     PREDECESSOR) echo "WG STOP the role is suspended by $WG_PRED, the predecessor this packet names: nothing is set anew; use takeover; this run changed nothing"; return 1;;
     INCONSISTENT) if [ "$W_KIND/$W_LOGIN" = guard/true ] && [ "$W_ATTRS" = "$W_MATTRS" ]; then   # lifted by hand: writers were open, so this is a new suspension, never the old one again
         echo "  RECORD somebody lifted the guard by hand (its token was $W_TOKEN): one transaction suspends the role and gives it a new token; what was accepted before does not count"
@@ -294,19 +305,21 @@ wg_set() { # LEDGER(118|119|own head) [HOLD_ID]
   if [ "$W_SESS" != 0 ] && [ "$want" != 118 ]; then echo "  RECORD $W_SESS session(s) are open: at $want the login is suspended all the same, so that no new one starts; the run then ends HELD while they last"   # review F-011
   else [ "$W_SESS" = 0 ] || { echo "WG STOP $W_SESS session(s) of $WG_ROLE are open (above): let them finish, then run set again. None was ended; this run changed nothing"; return 1; }; fi
   wg_mark || { echo "WG STOP no token or marker could be made; this run changed nothing"; return 1; }
-  tok=$WG_TOK; mark=$WG_MARK; wg_hist "SETTING token=$tok" || echo "  RECORD $WG_DIR/history could not be written; the guard is set all the same"
+  tok=$WG_TOK; mark=$WG_MARK; wg_hist "SETTING token=$tok${old:+ settles=$old}" || echo "  RECORD $WG_DIR/history could not be written; the guard is set all the same"
   echo "WG SETTING token=$tok: if this output ends before a WG RESULT, WG STOP, WG HELD or WG UNKNOWN line, the role MAY be suspended: run state"
-  out=$(wg_write "$WG_NOLOGIN" "$mark" true "$W_COMMENT" "$(wg_names "$want")") || true
+  out=$(wg_write "$WG_NOLOGIN" "$mark" $was "$W_COMMENT" "$(wg_names "$want")") || true
   if ! grep -qx 'committed|ok' <<< "$out"; then
     printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'
     wg_db > /dev/null || { echo "WG UNKNOWN the change was sent, its result is not known and the state cannot be read: run state; do not go on"; return 4; }
+    [ "$W_TOKEN" = "$tok" ] || [ -z "$old" ] || { echo "WG UNKNOWN the earlier change is NOT settled (the role now reads $W_ROLE): it still runs, or has just arrived, or the database did not answer. Everything stays stopped; run state, then the same set again; owner"; return 4; }
     [ "$W_TOKEN" = "$tok" ] || { wg_refused "$out" && { echo "WG STOP the database refused the change (above); the role is $W_ROLE, as before"; return 1; }
-      echo "WG UNKNOWN the connection ended without an answer. The role does not carry the change now, but it may still arrive: run state in half a minute; do not go on"; return 4; }
+      echo "WG UNKNOWN the connection ended without an answer. The role does not carry the change now, but it may still arrive and suspend it, and no later look rules that out: run the same set again, until WG RESULT SET; do not go on"; return 4; }
   fi
+  [ -z "$old" ] || echo "WG SETTLED the change with the token $old has ended or is shut out: the role is suspended under a new token, and it cannot arrive any more. What was accepted before does not count"
   wg_finish_set "$want"
 }
 wg_state() { # read-only
-  local go=no why= clr="NOT PERMITTED" dang=0
+  local go=no why= clr="NOT PERMITTED" dang=0 unres=
   wg_db || { echo "WG UNKNOWN the state cannot be read (above). Until it can, treat the role as suspended and the release as stopped"; return 4; }
   wg_serving; wg_facts
   if [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ]; then
@@ -322,11 +335,14 @@ wg_state() { # read-only
     [ -z "$W_BAD" ] || clr="NOT PERMITTED: PROBLEM above"
   elif [ "$W_ROLE" = PREDECESSOR ]; then clr="NOT PERMITTED: the role is suspended by the predecessor $WG_PRED: takeover $W_TOKEN $WG_PRED $WG_REL <DECISION> adopts it"
   elif [ "$W_ROLE" = OPEN ]; then clr="nothing to clear"; fi
+  case $W_ROLE in SUSPENDED|HELD|PREDECESSOR) if wg_open; then unres=1; go=no; why="an earlier change is not settled"; clr="NOT PERMITTED: an earlier change is not settled"; fi;; esac
   echo "WG release rows 5a to 8 may go on: $go${why:+ ($why)}"; echo "WG clear: $clr"
   if [ "$W_LOGIN" = true ] && [ "$W_LEDGER/$S_HEAD" != 118/118 ] && [ "$S_HEAD" != "$W_LEDGER" ]; then dang=1; echo "WG DANGER the database is at $W_LEDGER, the release $S_ID (migration head $S_HEAD) and $WG_ROLE can log in (state $W_ROLE): D-R5 has no mechanical guard; run set $W_LEDGER"; fi
   if [ "$W_ROLE" = OPEN ] && [ "$W_LEDGER" != 118 ] && wg_cut; then dang=1; echo "WG DANGER the last clear or lift was cut after its change, so nobody confirmed that the accepted release was still serving: run set $W_LEDGER now, then rows 10 to 15 again"; fi
   if [ "$W_ROLE" = EXCEPTION ]; then echo "WG EXCEPTION decision=$W_XDEC: the owner lifted the guard until $W_UNTIL$([ "$(date -u +%FT%TZ)" \< "$W_UNTIL" ] || echo ': OVERDUE'). Nothing sets it again by itself: set $W_LEDGER"; fi
-  echo "WG STATE $W_ROLE ledger=$W_LEDGER release-head=$S_HEAD running=$S_RUN${W_TOKEN:+ token=$W_TOKEN}"
+  [ -z "$unres" ] || echo "WG UNRESOLVED $WG_OWHY. The role reads $W_ROLE now; that proves nothing, also when it is read again. Count the writers as possibly open. Only set $([ "$W_LEDGER" = 118 ] && echo '118 <HOLD_ID>' || echo "$W_LEDGER") with WG RESULT SET settles it"
+  echo "WG STATE ${unres:+UNRESOLVED role=}$W_ROLE ledger=$W_LEDGER release-head=$S_HEAD running=$S_RUN${W_TOKEN:+ token=$W_TOKEN}"
+  [ -z "$unres" ] || return 4
   case $W_ROLE in HELD|PREDECESSOR) return 3;; INCONSISTENT|EXCEPTION) return 4;; esac
   [ $dang = 0 ] || return 4
   [ -z "$W_BAD" ] || return 4
@@ -363,6 +379,7 @@ wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
   [ "$W_ROLE" != OPEN ] || { echo "WG STOP the role can log in and carries no marker: there is nothing to clear (already cleared, or never set); this run changed nothing"; return 1; }
   [ "$W_ROLE" = SUSPENDED ] || [ "$W_ROLE" = HELD ] || { echo "WG STOP the role is $W_ROLE: this procedure did not make this state and does not enable the role; owner; this run changed nothing"; return 1; }
   [ "$W_TOKEN" = "$tok" ] || { echo "WG STOP the marker's token is not the one given: this suspension is not the one you mean; this run changed nothing"; return 1; }
+  ! wg_open || { echo "WG STOP $WG_OWHY: run set $([ "$W_LEDGER" = 118 ] && echo '118 <HOLD_ID>' || echo "$W_LEDGER") first, which settles it; this run changed nothing"; return 1; }
   [ -z "$W_BAD" ] || { echo "WG STOP PROBLEM above; the guard stays"; return 1; }
   [ "$(wg_v migrator)" = 0 ] || { echo "WG STOP afldb_owner has a session in the database (a migration may be running); the guard stays"; return 1; }
   if [ "$form" = aborted ]; then want=118; kind=old
@@ -389,21 +406,21 @@ wg_clear() { # aborted TOKEN | accepted TOKEN NEW_ID INV EVIDENCE
   trap '' HUP INT TERM PIPE
   wg_hist "CLEARING token=$tok form=$form release=$S_ID invocation=$S_INV" || { echo "WG STOP $WG_DIR/history cannot be written; the guard stays"; return 1; }
   local attrs=$W_ATTRS sid=$S_ID sinv=$S_INV shead=$S_HEAD
-  if [ "$form" = accepted ]; then out=$(wg_host_accept "$since" "${S_ID#"$WG_REL-"}") || { grep 'NOT SHOWN' <<< "$out"; echo "WG STOP the last look no longer shows an accepted release; the guard stays"; return 1; }; fi
+  if [ "$form" = accepted ]; then out=$(wg_host_accept "$since" "${S_ID#"$WG_REL-"}") || { grep 'NOT SHOWN' <<< "$out"; wg_ended UNSENT "$tok" clear; echo "WG STOP the last look no longer shows an accepted release; the guard stays"; return 1; }; fi
   # The requests above can take a minute, so the release, its start, the role and the ledger are read after them: nothing but the write follows.
-  wg_db > /dev/null || { echo "WG STOP the last look could not read the database; the guard stays"; return 1; }
+  wg_db > /dev/null || { wg_ended UNSENT "$tok" clear; echo "WG STOP the last look could not read the database; the guard stays"; return 1; }
   wg_serving
   [ "$W_COMMENT" = "$mark" ] && [ "$W_LOGIN" = false ] && [ -z "$W_BAD" ] && [ "$(wg_v migrator)" = 0 ] && [ "$W_LEDGER/$S_ID/$S_INV/$S_RUN/$S_KIND/$S_HEAD" = "$want/$sid/$sinv/yes/$kind/$shead" ] \
-    || { echo "WG STOP the last look differs from the first (ledger $W_LEDGER, release $S_ID, start $S_INV, running $S_RUN, migration head $S_HEAD): the guard stays"; return 1; }
-  [ "$form" = aborted ] || wg_journal "$since" || { echo "WG STOP the last look no longer shows an accepted release: $WG_JWHY; the guard stays"; return 1; }   # the last read before the write
+    || { wg_ended UNSENT "$tok" clear; echo "WG STOP the last look differs from the first (ledger $W_LEDGER, release $S_ID, start $S_INV, running $S_RUN, migration head $S_HEAD): the guard stays"; return 1; }
+  [ "$form" = aborted ] || wg_journal "$since" || { wg_ended UNSENT "$tok" clear; echo "WG STOP the last look no longer shows an accepted release: $WG_JWHY; the guard stays"; return 1; }   # the last read before the write
   echo "  the last look agrees with the first"
   echo "WG CLEARING token=$tok: if this output ends before a WG RESULT, WG STOP, WG HELD or WG UNKNOWN line, run state"
   out=$(wg_write "ALTER ROLE $WG_ROLE LOGIN; COMMENT ON ROLE $WG_ROLE IS NULL;" - false "$mark" "$(wg_names "$want")") || true
   if ! grep -qx 'committed|ok' <<< "$out"; then printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'; fi
   wg_after OPEN "$want" "$sid" "$sinv" "$shead" "$kind" "$since" || rc=$?   # since is empty for aborted
-  [ $rc != 2 ] || { echo "WG UNKNOWN the change was sent and the state cannot be read: run state until it answers; if it says OPEN: set $want at once"; return 4; }
-  [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { wg_refused "$out" && { echo "WG STOP the database refused the change (above): the guard is still set"; return 1; }
-    echo "WG UNKNOWN the connection ended without an answer. The guard is still set now, but the change may still arrive: run state in half a minute"; return 4; }
+  [ $rc != 2 ] || { echo "WG UNKNOWN the change was sent and the state cannot be read: run state until it answers; if it says OPEN: set $want at once; if it says UNRESOLVED: only set $want settles it"; return 4; }
+  [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { wg_refused "$out" && { wg_ended REFUSED "$tok" clear; echo "WG STOP the database refused the change (above): the guard is still set"; return 1; }
+    echo "WG UNKNOWN the connection ended without an answer. The guard is still set now, but the change may still arrive, and no later look at the role rules that out: run set $want, until WG RESULT SET; nothing else settles it"; return 4; }
   [ "$W_ROLE" = OPEN ] && [ "$W_ATTRS" = "$attrs" ] || { echo "WG UNKNOWN the role reads back as $W_ROLE, not as it was before the guard: owner; run state"; return 4; }
   [ $rc = 0 ] || { wg_resuspend "$([ -n "$WG_JWHY" ] && echo "the accepted release shows an error directly after the change: $WG_JWHY" || echo "the ledger or the running release changed while the role was being enabled (now ledger $W_LEDGER, $S_ID, migration head $S_HEAD, start ${S_INV:-?}, running $S_RUN)")"; return; }
   wg_hist "CLEARED token=$tok form=$form release=$sid invocation=$sinv" || echo "  RECORD $WG_DIR/history could not be written: state will say that this clear is unconfirmed"
@@ -418,6 +435,7 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
   wg_lock && wg_busy make || return 1
   wg_db || { echo "WG STOP the suspension stays as it is"; return 1; }
   wg_serving; wg_facts
+  [ "$W_LOGIN/$W_TOKEN" != "false/$tok" ] || ! wg_open || { echo "WG STOP $WG_OWHY: it is settled first, with the script that began it (set); nothing is taken over; this run changed nothing"; return 1; }
   if [ "$W_KIND" = guard ] && [ "$W_TOKEN" = "$tok" ] && [ "${W_FROM##*,}" = "$WG_PRED" ]; then how=ALREADY
     [[ $W_COMMENT == *" decision=$dec" ]] || { echo "WG STOP it was taken over already, under another decision (${W_COMMENT##* decision=}); this run changed nothing"; return 1; }
   else
@@ -437,7 +455,7 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
     grep -qx 'committed|ok' <<< "$out" || printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'
     wg_db > /dev/null || { echo "WG UNKNOWN the state cannot be read: run state. The role was suspended before and nothing here enables it"; return 4; }
     [ "$W_COMMENT" = "$mark" ] || { wg_refused "$out" && { echo "WG STOP the database refused the change (above): the suspension is the predecessor's, as before"; return 1; }
-      echo "WG UNKNOWN the connection ended without an answer: run state in half a minute. The role is suspended either way"; return 4; }
+      echo "WG UNKNOWN the connection ended without an answer. The role is suspended either way: run the same takeover again, until it says ALREADY or DONE"; return 4; }
     how=DONE; wg_hist "TAKEN token=$tok by=$WG_REL"; wg_serving; wg_facts
     [ "$S_ID/$S_INV/$S_HEAD/$S_RUN" = "$sid/$sinv/$shead/yes" ] || { echo "WG HELD taken over and still suspended, but the running service changed meanwhile (now $S_ID, start ${S_INV:-?}, running $S_RUN); owner: state, before anything else"; return 3; }; fi
   [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ] || { echo "WG HELD taken over, but the suspension is not complete (above); owner"; return 3; }
@@ -448,10 +466,12 @@ wg_takeover() { # TOKEN PREDECESSOR SUCCESSOR DECISION: this packet's release ad
 }
 wg_unsure() { # LEDGER WHY: the last lines of a lift whose result is not known (r12, review R11-02)
   echo "  RECONCILE, in this order; until it is settled the writers count as POSSIBLY OPEN, and no stage, job, promotion or rollback starts:"
-  echo "  1. wait half a minute, then run state. EXCEPTION: the lift arrived, and its end binds the owner: set $1 by then, or at once if it is not wanted"
-  echo "  2. SUSPENDED: wait half a minute and run state again. Only two such answers in a row mean that it did not arrive. No answer, or any other state: not settled; owner; repeat state"
-  echo "  3. the decision file is used up either way: another lift needs a new decision. RECOVERY-DR5.md, \"An answer that was lost\""
-  echo "WG UNKNOWN $2: run state in half a minute and follow the steps above"
+  echo "  1. run state. EXCEPTION: the lift arrived, and its end binds the owner: set $1 by then, or at once if it is not wanted"
+  echo "  2. UNRESOLVED: run set $1. It waits for the lift's transaction to end and gives the suspension a new token, which shuts a later one out. Only WG RESULT SET settles it."
+  echo "     That the role reads as suspended settles nothing, however often and however long it is read"
+  echo "  3. no answer, any other state, or set ends otherwise: not settled, everything stays stopped; owner; begin again at 1"
+  echo "  4. the decision file is used up either way: another lift needs a new decision. RECOVERY-DR5.md, \"An answer that was lost\""
+  echo "WG UNKNOWN $2: follow the steps above; until WG RESULT SET nothing goes on"
 }
 wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED: it needs a file that only the owner writes, for exactly this suspension, and uses it up
   local tok=${1:-} dec=${2:-} f re until now mark old out rc=0 sid sinv shead kind led end at
@@ -460,6 +480,7 @@ wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED
   wg_db || { echo "WG STOP the guard stays as it is"; return 1; }
   wg_serving; wg_facts
   [ "$W_ROLE" = SUSPENDED ] && [ -z "$W_BAD" ] && [ "$W_TOKEN" = "$tok" ] || { echo "WG STOP the role is $W_ROLE, or the token is another suspension's: nothing is lifted; the guard stays"; return 1; }
+  ! wg_open || { echo "WG STOP $WG_OWHY: run set $W_LEDGER first, which settles it; nothing is lifted"; return 1; }
   [ "$W_LEDGER" = 119 ] || [ "$W_LEDGER" = "$WG_HEAD" ] || { echo "WG STOP the ledger is $W_LEDGER: at 118 the normal clear applies, any other state is not known; the guard stays"; return 1; }
   [ "$S_HEAD" != "?" ] && [ "$(wg_v migrator)" = 0 ] || { echo "WG STOP the serving release is not a known one, or afldb_owner has a session; the guard stays"; return 1; }
   [ "$S_RUN" = yes ] || { echo "WG STOP the service is not shown to run from $S_ID ($S_WHY): the decision names the release that serves, so none is shown to be the one it means. There is no lift for an outage (RECOVERY-DR5.md); the guard stays"; return 1; }   # r10, R9-05
@@ -472,14 +493,14 @@ wg_lift() { # TOKEN DECISION: the emergency lift (RECOVERY-DR5.md). NOT APPROVED
   [ $((now - at)) -le 3600 ] && [ "$end" -gt "$now" ] && [ $((end - now)) -le 604800 ] || { echo "WG STOP the decision is older than an hour, or its end is not within the next 7 days; the guard stays"; return 1; }
   old=$W_COMMENT; sid=$S_ID; sinv=$S_INV; shead=$S_HEAD; kind=$S_KIND; led=$W_LEDGER
   trap '' HUP INT TERM PIPE
-  wg_hist "LIFTING token=$tok decision=$dec until=$until" && mv -T -- "$f" "$f.used-$(date -u +%Y%m%dT%H%M%SZ)" || { echo "WG STOP the decision could not be recorded and used up; the guard stays"; return 1; }
+  wg_hist "LIFTING token=$tok decision=$dec until=$until" && mv -T -- "$f" "$f.used-$(date -u +%Y%m%dT%H%M%SZ)" || { wg_ended UNSENT "$tok" lift; echo "WG STOP the decision could not be recorded and used up; the guard stays"; return 1; }
   mark="afldb.writer_guard_exception.v1 release=$WG_REL decision=$dec at=$(date -u +%FT%TZ) until=$until token=$tok"
   echo "WG LIFTING token=$tok decision=$dec: if this output ends before a last line, run state"
   out=$(wg_write "ALTER ROLE $WG_ROLE LOGIN; COMMENT ON ROLE $WG_ROLE IS :'marker';" "$mark" false "$old" "$(wg_v names)" "$until") || true   # the transaction itself refuses an expired decision
   grep -qx 'committed|ok' <<< "$out" || printf '%s\n' "$out" | grep -iE 'error|fatal' | head -n 3 | sed 's/^/  /'
   wg_after EXCEPTION "$led" "$sid" "$sinv" "$shead" "$kind" || rc=$?
   [ $rc != 2 ] || { wg_unsure "$led" "the change was sent and the state cannot be read"; return 4; }
-  [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { wg_refused "$out" && { echo "WG STOP the database refused the lift (above): the role is still suspended. The decision file is used up"; return 1; }   # r12 (review R11-02): a refusal is only what the server itself said
+  [ "$W_ROLE" != SUSPENDED ] && [ "$W_ROLE" != HELD ] || { wg_refused "$out" && { wg_ended REFUSED "$tok" lift; echo "WG STOP the database refused the lift (above): the role is still suspended. The decision file is used up"; return 1; }   # r12 (review R11-02): a refusal is only what the server itself said
     wg_unsure "$led" "the connection ended without an answer. The role reads as suspended now, but the lift may still arrive"; return 4; }
   [ "$W_ROLE" = EXCEPTION ] || { echo "WG UNKNOWN the role reads back as $W_ROLE: owner; run state"; return 4; }
   [ $rc = 0 ] || { wg_resuspend "the ledger or the running release changed while the guard was being lifted"; return; }

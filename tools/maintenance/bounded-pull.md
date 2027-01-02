@@ -62,7 +62,8 @@ bash tools/maintenance/pull-volume.sh check "$D" "$I" 24576           # as the p
   the same command proves the result again (the image, its archived record, no mount, no unit, the directory's owner and mode, every copy)
   and prints `ROLLED BACK already, at <time>`. It changes nothing then, and can be run any number of times. If one of these does not
   hold it says which, and calls nothing complete. **`UNVERIFIED`, exit 3:** a copy that the volume held is not below any more. A later pull may have
-  removed it by its retention, or it was lost: nothing on the disk tells which. Every missing name is printed, each on a line of its own, before that line (since C8 r12 without a limit of 40). Compare them with the pull's log
+  removed it by its retention, or it was lost: nothing on the disk tells which. Every missing name is printed, each on a line of its own, before that line (since C8 r12 without a limit of 40).
+  If copies that are there also differ, all missing and all differing names are printed, with both numbers, and the command refuses, exit 1 (since C8 r13). Compare them with the pull's log
   (`retention: removed …`) and decide; the image still holds them. Do not remove it before that. It finds and unmounts what it had mounted itself at
   `$D.mount`, and stops at anything else there. Nobody unmounts or removes anything by hand, in `/tmp`
   or elsewhere. Until every copy is proved:
@@ -103,12 +104,18 @@ More than `AFLDB_OFFHOST_MAX_NEW` (3) new dumps are an excessive batch. The pull
   power cut in the same run take nothing away from the protection.
 - While a hold is there, every further verified dump is added to its list. Only the operator ends it: decide about each listed dump, put the unwanted ones in quarantine (dump, sidecar, marker), then remove the hold.
 
+**What earlier runs verified must be known completely (since C8 r13, review R12-01).** The pull reads the names of its markers and notes in one checked step and compares them with what the shell itself sees: before it finishes an old removal,
+before it counts, and again before it deletes. If that reading fails or is incomplete, or `.retention-batch` is not exactly what a pull writes (whole lines, each the name of a dump), the run ends with an alarm, exit 1. Before the
+transfer: nothing is transferred or deleted. Before the retention: nothing is deleted, and the note stays for the next run. "Cannot be read" never counts as "none". `AFLDB_OFFHOST_MAX_NEW` and `--keep` are checked like the other limits, exit 2.
+If the note is damaged every pull stops until the operator has acted: look which dumps are newer than the last run that ended in order, decide about each as under a hold, then remove the note.
+One case stays outside: if every marker is gone while dumps are there, the next pull cannot tell it from a first one, verifies every dump anew and sets no hold. A first pull deletes more than `--keep` allows only among what it has just verified.
+
 Two consequences. After four or more days on which no pull ended in order, a hold is to be expected, also when every dump is genuine. And if the very first pull into an empty directory is cut off, the next one sets a hold, because the copies that
 are there by then count as earlier ones: look at the list, then remove the hold.
 
 ## The earlier script: a decision that is open (owner)
 
-The script last recorded as installed (`a3775aea…`) and the one in `398fad96d` have the faults of C8 r11 and of C8 r12: markers that outlive their dump, markers taken from the source, and an excessive batch that a failed or cut run hides.
+The script last recorded as installed (`a3775aea…`) and the one in `398fad96d` have the faults of C8 r11, r12 and r13: markers that outlive their dump, markers taken from the source, and an excessive batch that a failed or cut run hides, or a failed reading of the directory.
 Step 5 and the way back below speak of restoring it. **Whether it may run again at all is the owner's decision, and nobody has made it.** Until it is written down, the schedule stays **suspended** after a failed installation or a way back. The choices:
 
 | Choice | What it means |
@@ -146,7 +153,7 @@ without its dump is there; the way back has not ended with ROLLED BACK, or ends 
 
 Run bash tools/maintenance/test-bounded-pull.sh OLD NEW IMAGE with an unbounded
 version that writes receipts (398fad96d), the candidate and a local Linux image
-providing bash: 72 checks. It refuses to run its inner part anywhere but in its own container.
+providing bash: 92 checks. It refuses to run its inner part anywhere but in its own container.
 Run bash tools/maintenance/test-pull-volume.sh OLD-PULL BASE-IMAGE for the volume: an
 emulated machine with systemd. Three starts cover install, both limits, a disk filled by
 others, the weekly trim, a power cut during a transfer, a missing file, a wrong image, a foreign

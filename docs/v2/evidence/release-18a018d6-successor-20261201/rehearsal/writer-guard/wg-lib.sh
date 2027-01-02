@@ -73,4 +73,12 @@ sess() { # ENV-KEY SECONDS [SQL...]: opens ONE session of this run under a name 
   [ "$(grep -c . <<< "$r")" = 1 ] && [ -n "$r" ] || die "the session $SNAME did not open"; SPID=${r%%|*}; SSTART=${r#*|}; }
 endsess() { end_session; wait "$SP" 2> /dev/null; SPID=; quiet || die "the session did not end"; }
 alive() { [ "$(su_ -c "SELECT count(*) FROM pg_stat_activity WHERE pid = $SPID AND backend_start::text = '$SSTART' AND application_name = '$SNAME'")" = 1 ]; }
+ev() { local x=${3:-$(date +%s)}; echo "wgev2:${1:-$NEW}:${2:-$INVN}:${4:-$(tok)}:${5:-$((x - 5))}:$x:$(printf a%.0s {1..64})"; }
+# C8 r13 (review R12-02): a change whose run loses its connection at once, while its transaction goes on in the server. Every statement inside it is shorter than any statement_timeout; together they take SECONDS
+LP='eval "$(declare -f wg_psql | sed "1s/wg_psql/wg_psql0/")";'
+late_open() { echo "$LP"' wg_psql() { case "$*" in *want_login=*) sed "s/^COMMIT;/$(for i in $(seq '"$(($1 / 5))"'); do printf "SELECT pg_sleep(5); "; done)COMMIT;/" > "$RUN/late.sql"; ( exec 5>&- 6>&- 8>&- 9>&-; PGAPPNAME='"$TAG"'-late wg_psql0 "$@" < "$RUN/late.sql" ) > "$RUN/late.out" 2>&1 & sleep 1; echo "server closed the connection unexpectedly" >&2; return 2;; *) wg_psql0 "$@";; esac; }'; }
+late_send() { echo "$LP"' wg_psql() { case "$*" in *want_login=*) cat > "$RUN/late.sql"; ( exec 5>&- 6>&- 8>&- 9>&-; sleep '"$1"'; wg_psql0 "$@" < "$RUN/late.sql"; echo sent ) > "$RUN/late.out" 2>&1 & echo "server closed the connection unexpectedly" >&2; return 2;; *) wg_psql0 "$@";; esac; }'; }   # the change reaches the server only SECONDS later
+never_sent() { echo "$LP"' wg_psql() { case "$*" in *want_login=*) cat > /dev/null; echo "server closed the connection unexpectedly" >&2; return 2;; *) wg_psql0 "$@";; esac; }'; }
+late_running() { [ "$(su_ -c "SELECT count(*) FROM pg_stat_activity WHERE application_name = '$TAG-late' AND xact_start IS NOT NULL")" = 1 ]; }
+late_over() { local i; for i in $(seq 150); do late_running || return 0; sleep 1; done; die "the late transaction did not end"; }
 finish() { hold_off; unguard; echo "WGR RESULT $1: $NP passed, $NF failed"; [ $NF = 0 ]; }

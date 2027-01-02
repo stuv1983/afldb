@@ -192,6 +192,47 @@ base; flood 01 02; dump 20261203-022500 60000; mv /tmp/src/afldb_prod-20261203-0
 fresh; flood 01 02 03 04 05 06; pull; ok "R11-01: control: the first pull into an empty directory may verify six" "$([ $rc = 0 ] && [ ! -e $H ] && [ ! -e /dst/d/.retention-batch ] && echo yes || echo no)"
 base; flood 01 02 03 04 05; mkdir $H; pull --keep 2; ok "R11-01: the hold cannot be written: no marker above the limit, nothing deleted, exit 1" "$([ $rc = 1 ] && kept && [ "$(ls /dst/d/.verified-afldb_prod-202612* 2> /dev/null | wc -l)" -le 3 ] && ! grep -q 'retention: removed' /tmp/out && echo yes || echo no)"; rmdir $H
 pull --keep 2; ok "R11-01: ... and when it can be written again, it is" "$([ $rc = 1 ] && [ -f $H ] && kept && listed 01 02 03 04 05 && echo yes || echo no)"
+# C8 r13 (review R12-01): what decides about the retention is read with outside commands. Each of those calls fails here in turn, in three ways: "fail" nothing and exit 1, "half" half of
+# the lines and exit 1, "short" half of the lines and exit 0. The same stand-ins serve the earlier scripts: they stand for every command that one of them reads this with
+mkdir /tmp/flt; for x in find sort cat stat ls; do cat > /tmp/flt/$x << 'STUB'
+#!/bin/bash
+c=${0##*/} hit=
+case "$c $*" in "find /dst/d "*" -name .* "*|"ls "*"/dst/d/.verified-"*|"cat "*"/dst/d/.retention-batch"|"stat "*"/dst/d/.retention-batch"|"cat "*"/dst/d/.retention-hold"|"stat "*"/dst/d/.retention-hold"|"sort -u") hit=1;; esac
+[ -n "$hit" ] && [ "$c" = "$FLTC" ] || exec "/usr/bin/$c" "$@"
+n=$(($(< /tmp/fltn) + 1)); echo $n > /tmp/fltn; [ $n = "$FLTN" ] || exec "/usr/bin/$c" "$@"
+: > /tmp/flthit; [ "$FLTM" != fail ] || exit 1
+mapfile -t l < <("/usr/bin/$c" "$@" 2> /dev/null); for ((i = 0; i < ${#l[@]} / 2; i++)); do printf '%s\n' "${l[i]}"; done; [ "$FLTM" = short ]
+STUB
+chmod +x /tmp/flt/$x; done
+faults() { # LABEL PREPARE CHECK: for every command, every call of it and every way to fail: PREPARE, the pull with that one fault, CHECK (prints what is wrong; $rc is that pull's exit code)
+  local l=$1 prep=$2 check=$3 c n m x total=0 bad=0; : > /tmp/loop
+  for c in find sort cat stat ls; do for m in fail half short; do for n in $(seq 20); do
+    $prep; echo 0 > /tmp/fltn; del /tmp/flthit; FLTC=$c FLTM=$m FLTN=$n PATH=/tmp/flt:$PATH pull --keep 2
+    [ -e /tmp/flthit ] || break; total=$((total + 1)); [ $n -lt 20 ] || bad=1
+    x=$($check) || { bad=1; echo "$c, call $n, $m (exit $rc): $x" | tr '\n' ' ' >> /tmp/loop; echo >> /tmp/loop; }
+  done; done; done; cp /tmp/loop /tmp/out; echo "INFO $total faults"; ok "$l ($total faults)" "$([ $bad = 0 ] && [ $total -ge 3 ] && echo yes || echo no)"; }
+after() { # the faulted pull deleted nothing and did not end well; two clean pulls after it delete nothing either, and the hold names the whole batch
+  local r=$rc a b m; m=$(kept); pull --keep 2; a=$rc; pull --keep 2; b=$rc; m="$m$(kept; [ -e $H ] && listed 01 02 03 04 05 || echo "no whole hold")"; [ -z "$m" ] && [ $r$a$b = 111 ] || { echo "then $a $b: $m"; return 1; }; }
+pb() { base; flood 01 02; dump 20261203-022500 60000; mv /tmp/src/afldb_prod-20261203-022500.dump.sha256 /tmp/late; pull --keep 2; flood 04 05; mv /tmp/late /tmp/src/afldb_prod-20261203-022500.dump.sha256; }   # two verified in a failed run, three more now
+pn() { base; flood 01 02 03 04 05; }
+pr() { three; nosrc; }
+ph() { pn; pull --keep 2; flood 06; }
+ah() { after && listed 06; }
+cr() { local m; genuine || { echo "a copy that had to stay is gone"; return 1; }; pull --keep 2; m=$(marks) && genuine && [ $rc = 0 ] && [ ! -e "/dst/d/$X" ] && [ ! -e $H ] || { echo "then $rc: $m"; return 1; }; }
+faults "R12-01: the batch of an earlier failed run cannot be read, or not completely: nothing is deleted, then or by the next clean pulls, and the hold names the whole batch" pb after
+faults "R12-01: the earlier markers cannot be counted, or not completely: an excessive batch is not taken for a first pull; the next clean pulls delete nothing" pn after
+faults "R12-01: the list of an earlier hold cannot be read, or not completely, when another dump joins it: no name is lost from it, nothing is deleted" ph ah
+faults "R12-01: control: ordinary retention with the same faults: only the oldest copy ever goes, and the next clean pull ends in order" pr cr
+note() { # LABEL FORMAT [ARGUMENT...]: the note of the earlier run is damaged: every pull stops before it transfers or deletes anything, until the operator has looked
+  local l=$1 a b m; shift; pb; printf "$@" > /dst/d/.retention-batch; pull --keep 2; a=$rc; grep -q 'cannot be read completely' /tmp/out || a=x; pull --keep 2; b=$rc; m=$(kept); ok "R12-01: the note $l: both pulls stop, nothing is transferred or deleted" "$([ -z "$m" ] && [ $a$b = 11 ] && [ ! -e /dst/d/afldb_prod-20261204-022500.dump ] && echo yes || echo no)"
+  pull --keep 2; [ -e /dst/d/.retention-batch ] || echo "INFO ... and that pull removed the note"; }
+n1=afldb_prod-20261201-022500.dump n2=afldb_prod-20261202-022500.dump
+note "is empty" ''; note "ends within its second name" '%s\n%s' $n1 ${n2%00.dump}; note "has lost the end of its last line" '%s\n%s' $n1 $n2; note "holds a line that no pull writes" '%s\nx\n%s\n' $n1 $n2; note "holds a zero byte" '%s\n\0%s\n' $n1 $n2
+pb; pull --keep 2; ok "R12-01: control: the whole note: hold, and all five named" "$([ $rc = 1 ] && kept && listed 01 02 03 04 05 && echo yes || echo no)"
+base; flood 01; for v in 0 x -5 1.5 010 '3 ' 999999999 99999999999999999999; do AFLDB_OFFHOST_MAX_NEW=$v pull --keep 2
+  ok "R12-01: AFLDB_OFFHOST_MAX_NEW='$v' refused, exit 2, before anything happens" "$([ $rc = 2 ] && kept && [ ! -e /dst/d/$n1 ] && echo yes || echo no)"; [ $rc = 2 ] || { base; flood 01; }; done
+base; flood 01 02; AFLDB_OFFHOST_MAX_NEW=1 pull --keep 2; ok "R12-01: control: a valid one counts: two new dumps with a limit of 1: hold" "$([ $rc = 1 ] && [ -e $H ] && kept && echo yes || echo no)"
+base; flood 01 02 03 04; AFLDB_OFFHOST_MAX_NEW= pull --keep 2; ok "R12-01: control: an empty one means 3: four new dumps: hold" "$([ $rc = 1 ] && [ -e $H ] && kept && echo yes || echo no)"
 fresh
 exec 8</dst/d
 flock -n 8 || exit 2

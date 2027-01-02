@@ -171,7 +171,12 @@ finished() { # there is no record: is this what a completed rollback leaves (its
   untrue "$tmp"; d=$(rsync -rlc --itemize-changes --dry-run --exclude='/.pull-stage' --exclude='/.retention-batch*' "${bad_marks[@]}" "$tmp/" "$dir/") || stop "the comparison itself failed; nothing was changed; repeat rollback"
   umount "$tmp"; rmdir -- "$tmp"; tmp=
   d=$(grep -v '^\.' <<< "$d" || true); n=$(sed -n 's/^[>c][fdL]+* //p' <<< "$d")   # n: what is missing altogether
-  x=$(grep -vE '^[>c][fdL](\++ |[^ ]* \.retention-hold$)' <<< "$d" || true); [[ -z "$x" ]] || { head -n 20 <<< "$x" >&2; stop "a copy in $dir differs from the one in $img; nothing was changed"; }
+  x=$(grep -vE '^[>c][fdL](\++ |[^ ]* \.retention-hold$)' <<< "$d" || true)
+  if [[ -n "$x" ]]; then   # C8 r13 (review R12-03): both lists, complete, and only then the refusal
+    [[ -z "$n" ]] || printf 'NOT IN %s, of what %s holds:\n%s\n' "$dir" "$img" "$n" >&2
+    printf 'DIFFERENT in %s and %s:\n%s\n' "$dir" "$img" "$x" >&2
+    stop "a copy in $dir differs from the one in $img: $(grep -c '' <<< "$x") different, $([[ -z "$n" ]] && echo 0 || grep -c '' <<< "$n") missing, all named above; nothing was changed"
+  fi
   if [[ -n "$n" ]]; then   # C8 r11 (review R10-02): the script of before the volume, which pulls here after a rollback, leaves no record of what it removed. So nothing here can tell retention from loss
     printf '%s\n' "$n" >&2   # every name (review R11-04)
     echo "UNVERIFIED: the rollback of $at is recorded as completed, but $(grep -c '' <<< "$n") file(s) that $img holds are not in $dir (above). Nothing here shows why: a later pull's retention may have removed them, or they were lost. Compare them with the log of the pull; $img still holds them; nothing was changed" >&2

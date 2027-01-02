@@ -22,6 +22,9 @@
 # C8 r12 (review R11-01): new dumps are counted from the last pull that ended in order, in .retention-batch, and the hold is written before the first marker
 # above the limit. So neither a failed run nor a cut one can hide an excessive batch from the next retention.
 #
+# C8 r13 (review R12-01): what decides about the retention (the markers, .retention-batch, .retention-hold) must be known completely. If it cannot be read, or two ways
+# of reading it disagree, the run ends with an alarm before it transfers or deletes anything. "Not known" is never taken for "none".
+#
 # r10: a "RECEIVED <dump> sha256=<h> bytes=<b> size=<s>" line is printed only for a dump THIS run transferred in full and then
 # verified (see "Receipt" below); a copy that was already present is never reported as received. The same record goes to fd 3
 # when the caller opened it; callers parse fd 3 only (stdout also carries source-side text).
@@ -35,7 +38,7 @@ umask 077
 
 SRC="${1:-}"; DEST="${2:-}"; KEEP=30
 [[ "${3:-}" == --keep ]] && KEEP="${4:-}"
-if [[ -z "$SRC" || -z "$DEST" ]] || ! [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]]; then
+if [[ -z "$SRC" || -z "$DEST" ]] || ! [[ "$KEEP" =~ ^[1-9][0-9]{0,7}$ ]]; then
   echo "usage: offhost-pull.sh <source> <dest-dir> [--keep N]" >&2; exit 2
 fi
 [[ "$DEST" == /* ]] || { echo "offhost-pull: <dest-dir> must be an absolute path" >&2; exit 2; }
@@ -81,8 +84,8 @@ flock -n 8 || { log "ALERT: destination lock unavailable"; exit 1; }
 # this margin; the size of the filesystem still holds.
 MAX_MIB="${AFLDB_OFFHOST_MAX_MIB:-300}"; TOTAL_MIB="${AFLDB_OFFHOST_TOTAL_MIB:-20480}"; RESERVE_MIB="${AFLDB_OFFHOST_RESERVE_MIB:-1024}"
 MAX_FILES="${AFLDB_OFFHOST_MAX_FILES:-5000}"; FS_MIB="${AFLDB_OFFHOST_FS_MIB:-24576}"
-SECONDS_LIMIT="${AFLDB_OFFHOST_SECONDS:-1500}"
-for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT" "$FS_MIB"; do
+SECONDS_LIMIT="${AFLDB_OFFHOST_SECONDS:-1500}"; MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}"   # MAX_NEW: new dumps before a retention hold, see "Retention" below
+for v in "$MAX_MIB" "$TOTAL_MIB" "$RESERVE_MIB" "$MAX_FILES" "$SECONDS_LIMIT" "$FS_MIB" "$MAX_NEW"; do
   [[ "$v" =~ ^[1-9][0-9]{0,7}$ ]] || { echo "offhost-pull: a limit is not a whole number of at least 1" >&2; exit 2; }
 done
 bounded_fs() { # true when <dest-dir> lies on a filesystem of at most FS_MIB in total; false when it is larger or cannot be told
@@ -121,7 +124,29 @@ if [[ -e "$stage" || -L "$stage" ]]; then
 fi
 # C8 r11 (review R10-01): what earlier runs left is put in order before any marker is trusted and before a dump of the same name can arrive.
 bad=0 checked=0 pending=0
-HOLD="$DEST/.retention-hold" BATCHF="$DEST/.retention-batch" MAX_NEW="${AFLDB_OFFHOST_MAX_NEW:-3}" new_hold=0
+HOLD="$DEST/.retention-hold" BATCHF="$DEST/.retention-batch" new_hold=0 held=0 markers=0
+declare -A OWN=()
+own_names() { # C8 r13 (review R12-01): sets OWN to the names in <dest-dir> that begin with a dot, and markers to the number of verified dumps. 1 = not known: a read failed, or find and the shell saw different names
+  local out x n=0
+  OWN=() markers=0
+  out=$(find "$DEST" -mindepth 1 -maxdepth 1 -name '.*' -printf '%f\n' && echo /end) || return 1
+  [[ "$out" == /end || "$out" == *$'\n/end' ]] || return 1
+  while IFS= read -r x; do
+    [[ "$x" != /end ]] || break
+    [[ -e "$DEST/$x" || -L "$DEST/$x" ]] || return 1
+    OWN["$x"]=1; [[ "$x" != .verified-*.dump ]] || markers=$((markers + 1))
+  done <<< "$out"
+  for x in "$DEST"/.*; do
+    x="${x##*/}"; [[ "$x" != . && "$x" != .. ]] || continue
+    [[ -e "$DEST/$x" || -L "$DEST/$x" ]] || continue   # the pattern itself: nothing matched
+    [[ -n "${OWN["$x"]:-}" ]] || return 1
+    n=$((n + 1))
+  done
+  (( n == ${#OWN[@]} ))
+}
+unknown() { log "ALERT: the markers and notes in $DEST cannot be read completely, so what earlier runs verified is not known; $1"; }
+own_names || { unknown "nothing was transferred, nothing is deleted"; exit 1; }
+[[ -z "${OWN[.retention-hold]:-}" ]] || held=1
 finish_removal() { # DUMP: its marker is gone already, durably. The note of the removal goes last. Only a plain dump name, never a path
   [[ "$1" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || return 1
   rm -f -- "$DEST/$1" "$DEST/$1.sha256" && sync -- "$DEST" && rm -f -- "$DEST/.removing-$1"
@@ -131,7 +156,7 @@ for m in "$DEST"/.removing-*; do
   b="${m##*/.removing-}"
   if [[ -e "$DEST/.verified-$b" ]]; then   # this script never leaves both: the copy was verified again since (an earlier version of the script, or a rollback of the volume)
     rm -f -- "$m" || exit 1; log "an earlier removal of $b was not finished, and the copy has a marker again: kept"
-  elif [[ -e "$HOLD" ]]; then log "an earlier removal of $b is not finished; the retention hold is in force, nothing is deleted"
+  elif (( held )); then log "an earlier removal of $b is not finished; the retention hold is in force, nothing is deleted"
   else finish_removal "$b" || { log "ALERT: the earlier removal of $b could not be finished"; exit 1; }; log "retention: finished the interrupted removal of $b"; fi
 done
 for m in "$DEST"/.verified-*; do
@@ -148,13 +173,14 @@ put_note() { # FILE: the input becomes the whole content of FILE, on the disk be
   cat > "$BATCHF.new" && sync -- "$BATCHF.new" && mv -T -- "$BATCHF.new" "$1" && sync -- "$DEST"
 }
 hold_names() { # DUMP...: adds the names that the hold does not list yet
-  local old x; local -a add=()
-  old=$(cat -- "$HOLD") || return 1
+  local old x size LC_ALL=C; local -a add=()   # LC_ALL: an operator may have added words, and the comparison below counts bytes
+  old=$(cat -- "$HOLD" && echo .) && size=$(stat -c %s -- "$HOLD") && old=${old%.} && [[ "$size" == "${#old}" ]] || return 1   # all of it (C8 r13, review R12-01): names that a short read left out would be gone from the hold
+  while [[ "$old" == *$'\n' ]]; do old=${old%$'\n'}; done
   for x in "$@"; do grep -qxF -- "$x" <<< "$old" || add+=("$x"); done
   (( ${#add[@]} == 0 )) || printf '%s\n' "$old" "${add[@]}" | put_note "$HOLD"
 }
 admit() { # DUMP: called BEFORE its marker is made, so that no marker above the limit ever exists without the hold. 1 = the note could not be written: no marker then
-  if [[ -e "$HOLD" ]]; then hold_names "$1"; return; fi
+  if (( held || new_hold )); then hold_names "$1"; return; fi
   (( prior > 0 )) || return 0   # the first (seeding) pull may verify many: there is no earlier copy to protect
   batch+=("$1"); printf '%s\n' "${batch[@]}" | put_note "$BATCHF" || return 1
   (( ${#batch[@]} > MAX_NEW )) || return 0
@@ -163,11 +189,22 @@ admit() { # DUMP: called BEFORE its marker is made, so that no marker above the 
   new_hold=1; log "ALERT: more than $MAX_NEW new dumps: $HOLD is written, nothing will be deleted"; rm -f -- "$BATCHF"
 }
 batch=()
+earlier_batch() { # C8 r13 (review R12-01): sets batch to the dumps of .retention-batch that have a marker. 1 = the note is not completely what put_note writes: whole lines, each the name of a dump
+  local names size b IFS=$'\n'; local -A seen=()
+  names=$(cat -- "$BATCHF") && size=$(stat -c %s -- "$BATCHF") && [[ -n "$names" && "$size" == "$((${#names} + 1))" ]] || return 1   # all of it, and the last line has its end
+  set -f
+  for b in $names; do
+    [[ "$b" =~ ^[A-Za-z0-9_]*-[0-9]{8}-[0-9]{6}\.dump$ ]] || { set +f; return 1; }
+    [[ -z "${seen["$b"]:-}" ]] || continue
+    seen["$b"]=1; [[ -z "${OWN[".verified-$b"]:-}" ]] || batch+=("$b")   # without a marker it was not verified, or is gone again
+  done; set +f
+}
 rm -f -- "$BATCHF.new" || exit 1
-if [[ -e "$BATCHF" || -L "$BATCHF" ]]; then
-  names=$(cat -- "$BATCHF") || { log "ALERT: $BATCHF cannot be read: what earlier runs verified is not known; nothing was transferred"; exit 1; }
-  while read -r b; do [[ -z "$b" || ! -e "$DEST/.verified-$b" ]] || batch+=("$b"); done < <(sort -u <<< "$names")   # without a marker it was not verified, or is gone again
-  if [[ -e "$HOLD" ]]; then   # cut off between the hold and the removal of the note
+own_names || { unknown "nothing was transferred, nothing is deleted"; exit 1; }   # again: the two loops above may have changed it
+prior=$markers
+if [[ -n "${OWN[.retention-batch]:-}" ]]; then
+  earlier_batch || { log "ALERT: $BATCHF cannot be read completely, or holds what no pull writes: what earlier runs verified is not known; nothing was transferred, nothing is deleted"; exit 1; }
+  if (( held )); then   # cut off between the hold and the removal of the note
     { (( ${#batch[@]} == 0 )) || hold_names "${batch[@]}"; } && rm -f -- "$BATCHF" || { log "ALERT: $HOLD could not be completed; nothing was transferred"; exit 1; }
     batch=()
   else log "the last pull did not end in order: ${#batch[@]} dump(s) that earlier runs verified still count as new"; fi
@@ -246,7 +283,6 @@ stamp_to_epoch() {
   [[ -n "$best" ]] || return 1
   printf '%s\n' "$best"
 }
-prior=$(ls -1 "$DEST"/.verified-*.dump 2> /dev/null | wc -l)
 quarantine() { # basename reason
   bad=$((bad + 1)); log "FAILED verification ($2), quarantined: $1"
   mv -- "$DEST/$1" "$DEST/quarantine/$1"; mv -- "$DEST/$1.sha256" "$DEST/quarantine/$1.sha256" 2> /dev/null || true
@@ -301,18 +337,21 @@ if (( new_hold )); then
 fi
 if (( bad || pending )); then log "ALERT: incomplete batch, retention suspended"; exit 1; fi
 if (( new_hold )); then bad=$((bad + 1))
-elif [[ -e "$HOLD" ]]; then
+elif ! own_names; then unknown "nothing is deleted"; bad=$((bad + 1))
+elif (( held )) || [[ -n "${OWN[.retention-hold]:-}" ]]; then
   log "ALERT: retention hold in force ($HOLD); nothing deleted until an operator reviews and removes it"
   bad=$((bad + 1))
-elif [[ -e "$BATCHF" ]] && ! { rm -f -- "$BATCHF" && sync -- "$DEST"; }; then   # this run ended in order and within the limit: the batch is closed, and only then is anything deleted
+elif [[ -n "${OWN[.retention-batch]:-}" ]] && ! { rm -f -- "$BATCHF" && sync -- "$DEST"; }; then   # this run ended in order and within the limit: the batch is closed, and only then is anything deleted
   log "ALERT: $BATCHF could not be removed; nothing deleted"; bad=$((bad + 1))
-else
-  while read -r marker; do
+elif (( markers > KEEP )); then
+  mapfile -t list < <(ls -1t -- "$DEST"/.verified-*.dump 2> /dev/null)
+  if (( ${#list[@]} != markers )); then unknown "nothing is deleted"; bad=$((bad + 1)); list=(); fi   # an incomplete list (R12-01)
+  for marker in "${list[@]:KEEP}"; do
     b="$(basename "$marker")"; b="${b#.verified-}"
     # One rename takes the marker away and notes the removal; it is on the disk before the dump goes (review R10-01).
     mv -T -- "$marker" "$DEST/.removing-$b" && sync -- "$DEST" && finish_removal "$b" || { log "ALERT: the removal of $b was not finished; the next run finishes it"; bad=$((bad + 1)); break; }
     log "retention: removed $b"
-  done < <(ls -1t "$DEST"/.verified-*.dump 2> /dev/null | tail -n +$((KEEP + 1)))
+  done
 fi
 
 log "done: ${checked} newly verified, ${pending} pending, ${bad} failed; $(ls -1 "$DEST"/*.dump 2> /dev/null | wc -l) dump(s) held"

@@ -149,7 +149,7 @@ fresh "8. interrupted SET and CLEAR, over the socket"
 KB='wg_write() { kill -9 $$; }'; KA='eval "$(declare -f wg_write | sed "1s/wg_write/wg_write0/")"; wg_write() { wg_write0 "$@"; kill -9 $$; }'   # $$ is the guard process this test started
 HK=$KB g set 118 $HOLD; t "SET killed before its transaction: nothing changed" role "$OFF"; HK=$KA g set 118 $HOLD; t "SET killed after its commit: suspended, with its marker" role "$ON"
 g state; t "  ... a new session finds it complete" is 0 "WG STATE SUSPENDED ledger=118"; K=$(tok); g set 118 $HOLD; t "  ... set again: the same guard" is 0 "already set" "token=$K"
-HK=$KB g clear aborted "$K"; t "CLEAR killed before its transaction: still set" role "$ON"; HK=$KA g clear aborted "$K"; t "CLEAR killed after its commit: open, no marker" role "$OFF"; g state; t "  ... state says OPEN" is 0 "WG STATE OPEN"; t "  ... a write runs" writes
+HK=$KB g clear aborted "$K"; t "CLEAR killed before its transaction: still set" role "$ON"; g set 118 $HOLD; t "  ... r13: nothing shows that it was not sent: set settles it, with a new token" is 0 "WG SETTLED" "WG RESULT SET ledger=118"; K=$(tok); HK=$KA g clear aborted "$K"; t "CLEAR killed after its commit: open, no marker" role "$OFF"; g state; t "  ... state says OPEN" is 0 "WG STATE OPEN"; t "  ... a write runs" writes
 g set 118 $HOLD; K=$(tok); m119 row5a_backup; BD=$(bdir)
 m119 killed_open; t "row 5a killed inside its bracket: the refs are left open" not refsok
 m119 row5a_apply "$BD"; t "  ... the next apply repairs them and migrates, under the same guard" is 0 "REPAIR an interrupted bracket" "M119 RESULT PASS ledger 118 -> 119"; t "  ... refs, guard" eval 'refsok && role "$ON"'
