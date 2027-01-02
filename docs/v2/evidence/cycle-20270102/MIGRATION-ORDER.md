@@ -40,6 +40,16 @@ The four files were applied after 120 in four orders, each on an empty scratch d
 
 If 425 must ship before 452 is approved, it takes the next free number at that time. A number is fixed at the merge, never before. Whoever renumbers changes three places: the file name, `tools/v2/gap029-ops/profile.production.env` and `tests/gap029-ops.test.ts`.
 
+## Three qualifications from the independent review (2 January 2027)
+
+The [review](REVIEW-PART6.md) agrees with the order as the default.
+
+1. **425 does not wait for 452 or 432.** If either threatens 17 March 2027, 425 takes the next number at once.
+2. **432 after 452 needs one rehearsal of both together**, not only the changed word. Still owed: the grants; deleting an account after it recorded a fixture decision; who the decision names afterwards; the removal of sessions; the fixture pages and queries; the duration and the locks of the migration on representative data. The four orders tried above do not cover these.
+3. **452 is made safe before the freeze.** First prove that the local branch and the bundle can be restored. Then the owner authorises the deletion of the remote branch, explicitly. Then the release check runs again. Nobody relies on GitHub keeping the draft pull request, and the check is not weakened.
+
+For 426 the review prefers retirement, unless evidence from production asks for it.
+
 ## The exception for ISSUE-452 (owner, 2 January 2027)
 
 The rule of ISSUE-351 reads: no migration numbered 121 or above on any `origin` branch until row N closes. The owner made one exception: the branch of ISSUE-452, with `121_auth_actors.sql`, may be pushed and opened as a **draft** pull request, for publication and review only. It allows no merge, no application to DEV or production and no change of the candidate. For every other branch the rule stands.
