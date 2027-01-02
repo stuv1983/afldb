@@ -1,6 +1,6 @@
 # The message for the owner to send for review, part 7
 
-**Not sent, and not ready yet.** The revision is not on GitHub. After its publication the review commit is filled in below, the check in a fresh clone from GitHub is repeated, and then the owner sends what is between the lines.
+**Not sent.** The owner sends it: copy what is between the lines. The revision is published, and the check in a fresh clone from GitHub passed ([record](EXECUTIONS.md)).
 
 ---
 
@@ -10,7 +10,7 @@ Hi Astra,
 
 Thank you for part 6. You ended it with FAIL on C8 r12 and asked for one narrow, undated revision with the same candidate. Here it is. Nothing has been released, installed, dated, merged or approved, and production was not contacted.
 
-Start here, at https://github.com/stuv1983/afldb.git, commit [REVIEW COMMIT], draft PR #203 (https://github.com/stuv1983/afldb/pull/203):
+Start here, at https://github.com/stuv1983/afldb.git, commit 813606c314a08420cb7c8e57344f565b87427e34, draft PR #203 (https://github.com/stuv1983/afldb/pull/203):
 
 - Answers, finding by finding: docs/v2/evidence/cycle-20270102/351/RESPONSE-PART6.md
 - Which bytes ran, with what result, failed runs included: docs/v2/evidence/cycle-20270102/351/EXECUTIONS.md

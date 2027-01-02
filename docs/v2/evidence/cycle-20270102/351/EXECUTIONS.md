@@ -60,12 +60,22 @@ Compared on the DEV host before the first run on r12 and after the last one: the
 
 ## Check in a fresh clone
 
-Done on 2 January 2027, 09:36 to 09:39 UTC, on the workstation, in a new clone (`git clone --no-local --single-branch`, no alternates) of the **local** branch at `d8ee6a79477763dc41af318dcdffcb2b2e21d367`; what follows it is records only. The branch was not on GitHub then, so this proves that the commits are complete, not that GitHub serves them.
+Done on 2 January 2027, 09:36 to 09:39 UTC, on the workstation, in a new clone (`git clone --no-local --single-branch`, no alternates) of the **local** branch at `d8ee6a79477763dc41af318dcdffcb2b2e21d367`; what follows it is records only. The branch was not on GitHub then, so this proves that the commits are complete, not that GitHub serves them. It was repeated from there after publication: see the next section.
 
 - Script folder: `sha256sum -c --strict`, 16 of 16, and the manifest is the pinned one (`44bc4679ed5dcd3e26aa9aa6cc2f53ef269c0e3ed0dfb8a7f7f89dfc1e02e628`). After the packet commit only the test of the bounded pull changed.
 - The SHA-256 of all 16 drivers named above, of the two tools and of the changed release script equals the file in the clone.
 - Printed commands, from the clone: **82 of 82** (raw output `0f78ebceaf594465`). Staging block, from the clone: **13 of 13** (raw output `2c2e34c742d341bb`). The block runs as printed and so reads the workstation's usual repository for its archive.
 - The file list `ASTRA-FILES.tsv` was made after this file. `verify-astra-files.sh` checks each of its rows against the Git objects.
+
+## Check in a fresh clone from GitHub
+
+Done on 2 January 2027, 12:36 to 12:39 UTC, on the workstation, after the publication. New clone of `https://github.com/stuv1983/afldb.git`, branch `claude/c8r8-part2`, at `813606c314a08420cb7c8e57344f565b87427e34`, without alternates. The remote branch and the head of PR #203 were that commit. **It is the revision under review.** What follows it on the branch is records only.
+
+- Script folder: `sha256sum -c --strict`, 16 of 16; the manifest is the pinned one.
+- File list: `verify-astra-files.sh`, 150 of 150 rows, against the objects of that clone. All 16 drivers named above are in it with the recorded SHA-256.
+- Printed commands: **82 of 82** (raw output `f02781b9a4c0581c`). Staging block: **13 of 13** (raw output `cbd4c300f658ecf2`).
+
+Limit: the staging block runs as printed, so it takes its archive from the workstation's usual repository, not from the clone. The script folder at `af36a720…` is the same Git tree in both (`21be531557e0ddfc72b7a1c040d2c293788cfbc7`). The long suites on the DEV host and in the emulated machine were not repeated; their bytes are unchanged.
 
 ## Result lines
 
