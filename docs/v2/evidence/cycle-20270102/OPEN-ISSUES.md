@@ -23,14 +23,14 @@ Each blocker was questioned: is it real, and does it stop engineering or only th
 | 405 other designs | awaiting owner approval | authorisation of one switch | none | optional |
 | 447 used wrong link | awaiting owner approval | changes rule O-2 of ISSUE-238 | none | [amendment](447-RULE-AMENDMENT.md) |
 | **454 promotion refuses links to registered people (new)** | awaiting owner approval | changes gate G2 of ISSUE-237 | none | the same page, step 4 |
-| 452 account deletion | implementation complete, merge not permitted | owner approval after row N of 351. Validation: see the [runbook](../../../../issues/open/AFLDB-ISSUE-452.md) | see runbook | 351, then a go |
+| 452 account deletion | implementation complete, merge not permitted | owner approval after row N of 351. Draft PR #206, for review only. Full validation passed on the final revision | none | 351, then a go |
 | 432 withdrawn fixtures | implementation complete, merge not permitted | no second migration above 120 on GitHub; must follow 452 with one changed word | rebase on 452, once 452 is approved | 351 |
 | 431 void a replaced fixture | replaced by 432 | closes with it | none | 432 |
 | 426 birth date conflicts | awaiting access | a count on production before the first promotion. The migration is not wanted by the owner | none | the owner's sign-in |
 | 406 keyboard focus | awaiting equipment | a person with NVDA and with Safari, 30 minutes | none | that person |
 | 451 page that stopped drawing | monitoring for recurrence | cause unknown; a failure now leaves evidence | none | the next failure |
 | 414 Node 24 | monitoring | nothing is wrong on Node 22 | none | the day Node 22 is left |
-| 453 test session lifetime | see its entry | merge of PR #205 | none | – |
+| 453 test session lifetime | **resolved today** | PR #205 merged as `f91e0be68`; full run of 11 profiles passed with it | none | – |
 
 **Blockers challenged today**
 

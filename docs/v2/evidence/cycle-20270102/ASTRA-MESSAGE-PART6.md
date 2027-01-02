@@ -20,7 +20,7 @@ Please review exactly that commit. The head of the PR is one commit further and 
 
 Since that commit, two things on GitHub have changed. They are not part of the review, but you will see them:
 
-- main has moved on by records and test changes only (PR #204, and PR #205 if it is merged when you read this). The candidate is the same.
+- main has moved on by records and test changes only (PRs #204 and #205). The candidate is the same.
 - Draft PR #206 holds a migration 121 (permanent deletion of administrator accounts). I allowed that one branch on GitHub for review, and nothing more. So input 8 of r1-ready.sh now answers STOP with "frozen-number 121_auth_actors.sql": that is the check working. The branch will be deleted from origin before the migration freeze, and the check must pass then. The check was not changed.
 
 What is under review:
