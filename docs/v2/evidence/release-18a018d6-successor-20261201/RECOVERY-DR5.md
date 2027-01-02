@@ -1,6 +1,6 @@
 # When the writer guard lasts longer than the sitting (D-R5, review finding A11)
 
-ISSUE-351, C8 r12, 1 January 2027 (first version: C8 r9). What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
+ISSUE-351, C8 r13, 2 January 2027 (first version: C8 r9). What 6 hours, a day, two days and a week mean, and the attended checklist: [decision paper](../cycle-20261230e/351/ROLLBACK-DECISION-PAPER.md). **A proposal. Neither the guard nor anything here is approved for production.** Commands and blocks: [RUNBOOK](RUNBOOK.md) §4d.
 
 ## The rule in short
 
@@ -143,17 +143,27 @@ ledger; no migration running; the serving release is a known one, **and the acti
 transaction, the end by the database server's clock. If the decision ends before the last look, which is the last statement before `COMMIT`, nothing is changed. **If it ends after that look, while the commit is still completing, the change is made all the same:** normally a matter of moments, longer if the server or its disk stalls there.
 The same run compares the time once more afterwards and suspends the role again. **If that run is killed or loses the host before it has done so, the role stays open** (`OVERDUE`), and the owner sets it. The file is used up before the change, so one decision lifts once.
 
-### An answer that was lost (C8 r12, review R11-02)
+### An answer that was lost (C8 r13, review R12-02; it holds for a lift and for a clear)
 
-`WG STOP` means that the script refused, or that the database itself said no: nothing was changed. **`WG UNKNOWN`, exit 4,** means that the change was sent and no answer came. A role that still reads as suspended proves nothing then: the change can arrive later.
+`WG STOP` means that the script refused, or that the database itself said no: nothing was changed. **`WG UNKNOWN`, exit 4,** means that the change was sent and no answer came. **That the role reads as suspended proves nothing then, however often and however long it
+is looked at:** the transaction can still be open in the server, and be committed after any number of looks. The limits for a single statement do not bound a whole transaction. C8 r12 took two looks half a minute apart for an end. That was wrong.
+
+**What counts as the end is one thing only: `G set 119` that ends with `WG RESULT SET`.** It makes one transaction that gives the suspension a new token, and a line `WG SETTLED` says so. Why that is proof:
+- It takes a lock on the migration ledger that every set, clear and lift of this script takes and keeps until its transaction is over. So it cannot be committed while the earlier one is open: it waits five seconds, is refused, and nothing is settled.
+- It changes the marker. A lift or clear that reaches the database later was made for the old marker, and the database refuses it.
+- If the earlier one was committed first, the role is open or carries another marker. Then the set is refused too, and `G state` shows what arrived.
+
+The script knows that an end is missing from its own history file, in which every clear and lift writes a line before it sends anything. Until a set has settled it, `G state` says **`WG STATE UNRESOLVED`**, exit 4, and a clear, a lift and a takeover refuse. A history that cannot be read counts as "not known", so as
+unresolved. The migration, promotion and rollback scripts run without root and cannot read that file: **for them the rule below is a rule for people.** Row Rg sets the guard before a rollback, and that settles it.
+
 Until it is settled the writers count as **possibly open**: no stage, job, edit, promotion or rollback starts. In this order, by the owner, in the root session:
 
-1. Wait half a minute, then `G state`.
-2. **`WG STATE EXCEPTION`:** the lift arrived and is in force until its `until=`. Wanted: the person named before sets the guard again by that time. Not wanted: `G set 119` at once, until `WG RESULT SET`.
-3. **`WG STATE SUSPENDED`:** wait half a minute and run `G state` again. Only two such answers in a row, half a minute apart, count as "it did not arrive".
-4. **No answer, or any other state:** not settled. Repair the connection or the database first, then begin again at 1. Nobody runs `ALTER ROLE` by hand.
-5. The decision file is used up in every case. Another lift needs a new written decision.
-6. Write into the sitting record: both answers of `G state` with their times, and from when to when the role may have been open. If it was open at any time: the reconciliation list (RUNBOOK §4d).
+1. `G state`.
+2. **`WG STATE EXCEPTION`:** the lift arrived and is in force until its `until=`. Wanted: the person named before sets the guard again by that time. Not wanted: `G set 119` at once, until `WG RESULT SET`. **`WG STATE OPEN`** (after a clear): the clear arrived.
+3. **`WG STATE UNRESOLVED`:** `G set 119`. `WG RESULT SET`: settled, the earlier change did not arrive and cannot arrive any more. Write the new token down; an acceptance for the old one does not count.
+4. **Any other answer** (`WG UNKNOWN … NOT settled`, none at all, another state): not settled. **Everything stays stopped, for as long as it takes.** Look for the cause: a connection or a database that does not answer, a transaction that is still open. This script ends no session. Then begin again at 1. Nobody runs `ALTER ROLE` by hand.
+5. The decision file of a lift is used up in every case. Another lift needs a new written decision.
+6. Write into the sitting record: every answer with its time, and from when to when the role may have been open. If it was open at any time: the reconciliation list (RUNBOOK §4d).
 
 **There is no lift for an outage.** If the site is down or its service does not run from the linked release, the script refuses: the decision could not name what serves. A lift in that state would be another form, with its own owner decision, its
 own rules and its own rehearsal. None is built, and none is proposed here.

@@ -189,7 +189,9 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 
 **Tested commit, 28 Dec 2026 (cycle c1228):** `e7de7cfd397b89ee3a280f394fd4df4841ef77e4` (one harness file, `d4p4-scen.sh`). `SREV4`, the manifest and every pin below are unchanged. `SUP_NEW` stays: it is the supervisor of CAND-M itself, not of `main`. Results: [REHEARSALS](../cycle-20261228/351/REHEARSALS.md).
 
-**C8 r12 (1 Jan 2027, this revision; PROPOSAL, unmerged, no approval; UNDATED; answers to part 5 of the external review):** `SREV4` = `ced657014b98c963dbdd5fac35d33c511ca85f9a` and the `scripts/SHA256SUMS` digest `5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27` (16 members, 17 entries). Changed: `r1-rollback.sh`, `r1-writer-guard.sh`. The verification bundle is unchanged, so `REV` in the owner procedure stays.
+**C8 r13 (2 Jan 2027, this revision; PROPOSAL, unmerged, no approval; UNDATED; answers to part 6 of the external review):** `SREV4` = `af36a720f94af68343f776b040023948710c4457` and the `scripts/SHA256SUMS` digest `44bc4679ed5dcd3e26aa9aa6cc2f53ef269c0e3ed0dfb8a7f7f89dfc1e02e628` (16 members, 17 entries). Changed: `r1-writer-guard.sh`. The verification bundle is unchanged, so `REV` in the owner procedure stays.
+
+**C8 r12 (1 Jan 2027, superseded by C8 r13; PROPOSAL, unmerged, no approval; UNDATED; answers to part 5 of the external review):** `SREV4` = `ced657014b98c963dbdd5fac35d33c511ca85f9a` and the `scripts/SHA256SUMS` digest `5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27` (16 members, 17 entries). Changed: `r1-rollback.sh`, `r1-writer-guard.sh`. The verification bundle is unchanged, so `REV` in the owner procedure stays.
 
 **C8 r11 (1 Jan 2027, superseded by C8 r12; PROPOSAL, unmerged, no approval; UNDATED; answers to part 4 of the external review):** `SREV4` = `3c8d2fd1f11cadca4a787c11f4717cf945ae8e69` and the `scripts/SHA256SUMS` digest `6aa47ad4c51c61c0be4e2fb07496e5ec4834576396a451f02d94a59804fbeea5` (16 members, 17 entries). Changed: `r1-rollback.sh`, `r1-writer-guard.sh`, `r1-next-morning.sh`. The verification bundle is unchanged, so `REV` in the owner procedure stays.
 

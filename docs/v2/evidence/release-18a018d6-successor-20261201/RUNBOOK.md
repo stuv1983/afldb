@@ -140,6 +140,10 @@ Finding by finding: [response](../cycle-20270101/351/RESPONSE-PART4.md).
 clean-up, and a failed recording is reported, before the move as a STOP (`r1-rollback.sh`; §4a). A lift whose answer was lost ends `WG UNKNOWN`, exit 4, with the steps of reconciliation, and the interval after the last look at the end
 of a decision is named (`r1-writer-guard.sh`; [RECOVERY-DR5.md](RECOVERY-DR5.md)). C8 r11 is superseded and stays in its commit. CAND is unchanged. Finding by finding: [response](../cycle-20270101b/351/RESPONSE-PART5.md).
 
+**2 Jan 2027 (C8 r13; answers to part 6 of the external review, which ended with FAIL; engineering only, nothing approved, UNDATED):** one member changes, `r1-writer-guard.sh`. A clear or a lift whose end is not known stays **`WG STATE UNRESOLVED`**, exit 4, however often the role reads
+as suspended. Only `G set` that ends with `WG RESULT SET` settles it: it waits for the earlier transaction and shuts a later one out ([RECOVERY-DR5.md](RECOVERY-DR5.md), "An answer that was lost"). **In every row of this document "anything else" includes `UNRESOLVED`: stop, then that section.**
+C8 r12 is superseded and stays in its commit. CAND is unchanged. Finding by finding: [response](../cycle-20270102/351/RESPONSE-PART6.md).
+
 ## 0. Staging (workstation Git Bash, in the owner's clone after `git -C /d/dev/afldb fetch origin`)
 
 Stage once, verify, and use only the staged copy. The block is one checked chain in a private directory. It sets `SUCC4` only when
@@ -148,17 +152,17 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=ced657014b98c963dbdd5fac35d33c511ca85f9a
+SREV4=af36a720f94af68343f776b040023948710c4457
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
 r4() { local m b; m=$(cat "${SUCC4:?}/SHA256SUMS"; echo .); b=$(cat "$1"; echo .)
   if [ "$(printf %s "${m%.}" | sha256sum | cut -c1-64)" = "${SM4:0:64}" ] && [ "$(printf %s "${b%.}" | sha256sum | cut -c1-64)" = "$(awk -v n="${1##*/}" '$2 == n { print $1 }' <<< "${m%.}")" ]; then printf %s "${b%.}"
   else echo "R4 STOP ${1##*/} is not the verified script any more: it was not sent; stage again" >&2; echo 'echo "R4 STOP the script was not sent"; exit 9'; fi; }
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 44bc4679ed5dcd3e26aa9aa6cc2f53ef269c0e3ed0dfb8a7f7f89dfc1e02e628 ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the sixteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`5cb72dbbde7864b5571b6ab437a693d173f2d26eb22b91a9cfd29e211e8faf27` at `SREV4` and the directory holds exactly the manifest and its sixteen members (seventeen entries). `SUCC4 STOP`, or any
+`44bc4679ed5dcd3e26aa9aa6cc2f53ef269c0e3ed0dfb8a7f7f89dfc1e02e628` at `SREV4` and the directory holds exactly the manifest and its sixteen members (seventeen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
